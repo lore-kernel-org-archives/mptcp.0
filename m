@@ -1,50 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796019970;
-	b=rf8Ga5zFmalAFLTdjvZDJhp9QTLaE6iBTuYp2TJNGSjXNv1pYgCpNZIdGOIBSVJMGgBG
-	 OSPTYNTTrq9mEMhMd+9BXuu7Y+ZogeckPtKkK3W7MG4WNz6bFoubz2pbCT4zqxYmw9drS
-	 geXMArYeelavSR1mBi2CeqQOlTHEeg7Fz33z9jne/Lusl43ObGNAv/Nms5ZOZYbIZh6Fe
-	 lKfUHR4kuxH7rzw3GUbA2oRGwpJ91R/V9xZx2SQHKK0GGuJLGx0r/d5Qn4Db9RstS3FIF
-	 5x+Xi1FCvo3UL/GVGBmLa7uuEoVJwxvaWuO/Eqpy/IUWyCKiUSK2946L7kKri4F/fUQ==
+	t=1796019971;
+	b=2u9u2+Blqk8xjeDZ5490dfoL9/puhJ8pQb0zeeyB5+PO0FcLRbtsZW0URODpkPzuA1da
+	 d95wgRiwl/dTLn4B2oevzJCo0UBB3X64as+cWF+TEler6oJFNcGfsxDXnekFhqNKc3RzL
+	 nwvTZamelZuU5Fu2MFxD4ne5Znw7ug3TRZ/dLKUKlTV52DQfcGyKWonwuy73JTWg7DI6a
+	 /oA+ckI8IILTs+qrtRRGFMpBChm47yfEs7tTBow9NdTuTO67uEsgKMWdyse++zzComaVJ
+	 OPlLOZw5RJNQ1UEkTELWS864IEHnVCFY4byfPUocOtUwLa/puECY7hGd8CC7T7/DI+g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796019970;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796019971;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=qjzVSDkyRctbGysNYaskZkqTQpFyE7jnSVdTF1Y78yY=;
-	b=qRXJWyDpnLFo582mmKZ4hZbDP8Dd6lC4vgmDMWhxWDttfjN3RJ6wbWRUpj/6S2/W61It
-	 QnWVJ6LsKYmm/b7uzTPFvigJe/JQKPvY+/RBLfhKi1HGder9NC+W9mGQi7YxyWvZAEC0X
-	 zvAWSxRp2pw1H+oQoUWJWpibutWRJKKp++CyXQNa2DwD0B+KmKg/uA/hldVeUSY2RHh8x
-	 nAOZxdVQ9cfNDOndn8TAslDoD34xw5bhmGyUXD9JXeagTLB521833L80Km7T+2b7EUmbL
-	 OX3etEGGfaLGtKzEuqFlLaxq+0CtnUJ9TxbywvvNi3SHb0H80f1e1qolYWb5XudaRLQ==
+	bh=Uvx3V+cYsj7D8+s+WhqvTp6ybQYMgrjTwhE4XEmfor8=;
+	b=TMsovLM7S4TcVuHKo624ZI80IFE58MOpfMLS9/pWzY05Wf/YmntJXDJvmmOm0edYyZtJ
+	 XhjVzhVhxBvSmVY9Fvfw+4Sw/FicSqjaNxdn6GdB58m6Uw/yloOr8W7/bNgd/ng7rZ2M4
+	 ToMG25Q+hXJCk6b10M86Dw5kPwbMowOY+23GJ1JWnITHhLROfHF15YayJENNbEkzquOie
+	 N0H1H72D1oBlvjfuSmoOSOSRT2q7nKUUlu+5YqQdf0+Rd060Pu2Od54nT5aO9jCHiRGyl
+	 xBb4akwsg0aU9ZCtuKB1XO3BLqFIcKwMJhu+rcxpWpfCI1f+xiYEAY6eAuNnrclQQJA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kbQ+6nB8;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="XfeSr/CP";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF428606A31C
-	for <mptcp@lists.linux.dev>; Mon, 30 Nov 2026 06:26:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCD4C606A31C
+	for <mptcp@lists.linux.dev>; Mon, 30 Nov 2026 06:26:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kbQ+6nB8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8B9821F00924;
-	Mon, 30 Nov 2026 06:26:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XfeSr/CP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A99D91F00896;
+	Mon, 30 Nov 2026 06:26:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796019969;
-	bh=qjzVSDkyRctbGysNYaskZkqTQpFyE7jnSVdTF1Y78yY=;
+	s=k20260515; t=1796019971;
+	bh=Uvx3V+cYsj7D8+s+WhqvTp6ybQYMgrjTwhE4XEmfor8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=kbQ+6nB80XmUcJn3YVHnFSEcBdgg7wEM27COXFmH8rsi06AsCsYiEHX2vHq20AUJi
-	 AffkAF7MvCYcBiIVFekuxPAtHH87MDBa3aEe+JOSsjti40mUTTqG5h9kbu+tgUa/FD
-	 G93jedDGxvgGbzi5CBn3kGrblV5FwRWe6Chfju2D/JW48oSjbEGWJx2GgmENL2AkH2
-	 WhdbWvqK0qKDXvDdgM51k3cfmytM52gyUIA+R0s0CYkovNoLr2hqaZFt0WGpHglL4e
-	 CYPhYQZk0nUeWV5PiTReIHIc+ATKqTLb8xp7JOeFP+61V6C3/IfP1n+Bar0LU7HTk/
-	 OcNNKuWpHfC7A==
+	b=XfeSr/CPq4pEMCsq1uHArYprmdPZYJnkGrhuDM2/5J+yPlOgQH1BJ++pDZJ163YnW
+	 +pba6XOPz1eNVDQoOsIlPKgnlKJERtj8DL8Uaw+pkbm9WLfRUA/B79Q7M7t5EL/j9G
+	 gvfN7RN6ePmO2EctAsPZzmH8mMQgVZ8ZJ7dx1cBhW0PT+ZcFOJ6/BRX3r5oAN57qMD
+	 mkSk0/Xrbw9i4ZRLjFPgmonLvgbtv49M7Lh2XzUmRV69QzDyu++vE/9ZpO9vjKYP6E
+	 u2SZBJ1iyqxwpgzXd218pjF/cVLCP0I3SRg/vWVMhaod18C9bQTAl2sdZ4ANnedThN
+	 SBYxrF4odnObQ==
 From: Geliang Tang <geliang@kernel.org>
 To: mptcp@lists.linux.dev
 Cc: Geliang Tang <tanggeliang@kylinos.cn>
-Subject: [PATCH mptcp-next v12 4/7] mptcp: handle SO_ZEROCOPY in setsockopt
-Date: Mon, 30 Nov 2026 14:25:51 +0800
-Message-ID: <04d1dc614279f7a7003ad5470b43bffb52ec1902.1796019473.git.tanggeliang@kylinos.cn>
+Subject: [PATCH mptcp-next v12 5/7] Documentation: msg_zerocopy: add MPTCP support
+Date: Mon, 30 Nov 2026 14:25:52 +0800
+Message-ID: <9211b5530d9dcedf2307274f01d56b21eb98e2fd.1796019473.git.tanggeliang@kylinos.cn>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <cover.1796019473.git.tanggeliang@kylinos.cn>
 References: <cover.1796019473.git.tanggeliang@kylinos.cn>
@@ -61,91 +61,49 @@ Content-Transfer-Encoding: 8bit
 
 From: Geliang Tang <tanggeliang@kylinos.cn>
 
-SO_ZEROCOPY is currently rejected by MPTCP setsockopt with -EOPNOTSUPP,
-even though the matching MSG_ZEROCOPY path in mptcp_sendmsg() is wired up.
-As a result MSG_ZEROCOPY silently falls back to a copy on MPTCP sockets
-because the opt-in flag is never set.
-
-Expose SO_ZEROCOPY through the SOL_SOCKET setsockopt dispatcher. The new
-mptcp_setsockopt_sol_socket_zerocopy() helper validates that val is 0 or 1
-(matching standard TCP sk_setsockopt), flips SOCK_ZEROCOPY on the msk, and
-propagates it to all subflows. sync_socket_options() also synchronizes the
-flag to keep subflows consistent.
+Update the MSG_ZEROCOPY documentation to list MPTCP as one of the
+protocols that support this feature, alongside TCP, UDP and VSOCK.
+Also mention MPTCP in the notification error queue and Loopback
+sections.
 
 Signed-off-by: Geliang Tang <tanggeliang@kylinos.cn>
 ---
- net/mptcp/sockopt.c | 30 +++++++++++++++++++++++++++++-
- 1 file changed, 29 insertions(+), 1 deletion(-)
+ Documentation/networking/msg_zerocopy.rst | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/net/mptcp/sockopt.c b/net/mptcp/sockopt.c
-index 922f6ae5c80c..3391f7a9d983 100644
---- a/net/mptcp/sockopt.c
-+++ b/net/mptcp/sockopt.c
-@@ -184,6 +184,31 @@ static int mptcp_setsockopt_sol_socket_tstamp(struct mptcp_sock *msk, int optnam
- 	return 0;
- }
+diff --git a/Documentation/networking/msg_zerocopy.rst b/Documentation/networking/msg_zerocopy.rst
+index 78fb70e748b7..a06055f1243a 100644
+--- a/Documentation/networking/msg_zerocopy.rst
++++ b/Documentation/networking/msg_zerocopy.rst
+@@ -7,8 +7,8 @@ Intro
+ =====
  
-+static int mptcp_setsockopt_sol_socket_zerocopy(struct mptcp_sock *msk, int val)
-+{
-+	struct mptcp_subflow_context *subflow;
-+	struct sock *sk = (struct sock *)msk;
-+
-+	if (val != 0 && val != 1)
-+		return -EINVAL;
-+
-+	lock_sock(sk);
-+	sock_valbool_flag(sk, SOCK_ZEROCOPY, val);
-+	sockopt_seq_inc(msk);
-+
-+	mptcp_for_each_subflow(msk, subflow) {
-+		struct sock *ssk = mptcp_subflow_tcp_sock(subflow);
-+		bool slow = lock_sock_fast(ssk);
-+
-+		sock_valbool_flag(ssk, SOCK_ZEROCOPY, val);
-+		subflow->setsockopt_seq = msk->setsockopt_seq;
-+		unlock_sock_fast(ssk, slow);
-+	}
-+
-+	release_sock(sk);
-+	return 0;
-+}
-+
- static int mptcp_setsockopt_sol_socket_int(struct mptcp_sock *msk, int optname,
- 					   sockptr_t optval,
- 					   unsigned int optlen)
-@@ -212,6 +237,8 @@ static int mptcp_setsockopt_sol_socket_int(struct mptcp_sock *msk, int optname,
- 	case SO_TIMESTAMPNS_OLD:
- 	case SO_TIMESTAMPNS_NEW:
- 		return mptcp_setsockopt_sol_socket_tstamp(msk, optname, val);
-+	case SO_ZEROCOPY:
-+		return mptcp_setsockopt_sol_socket_zerocopy(msk, val);
- 	}
+ The MSG_ZEROCOPY flag enables copy avoidance for socket send calls.
+-The feature is currently implemented for TCP, UDP and VSOCK (with
+-virtio transport) sockets.
++The feature is currently implemented for TCP, MPTCP, UDP and VSOCK
++(with virtio transport) sockets.
  
- 	return -ENOPROTOOPT;
-@@ -351,6 +378,7 @@ static int mptcp_setsockopt_sol_socket(struct mptcp_sock *msk, int optname,
- 	case SO_TIMESTAMP_NEW:
- 	case SO_TIMESTAMPNS_OLD:
- 	case SO_TIMESTAMPNS_NEW:
-+	case SO_ZEROCOPY:
- 		return mptcp_setsockopt_sol_socket_int(msk, optname, optval,
- 						       optlen);
- 	case SO_TIMESTAMPING_OLD:
-@@ -396,7 +424,6 @@ static int mptcp_setsockopt_sol_socket(struct mptcp_sock *msk, int optname,
- 	 * SO_CNX_ADVICE is currently unsupported, could possibly be relevant,
- 	 * but likely needs careful design
- 	 *
--	 * SO_ZEROCOPY is currently unsupported, TODO in sndmsg
- 	 * SO_TXTIME is currently unsupported
- 	 */
  
-@@ -1682,6 +1709,7 @@ static void sync_socket_options(struct mptcp_sock *msk, struct sock *ssk)
- 	}
+ Opportunity and Caveats
+@@ -175,7 +175,7 @@ read_notification() call in the previous snippet. A notification
+ is encoded in the standard error format, sock_extended_err.
  
- 	sock_valbool_flag(ssk, SOCK_DBG, sock_flag(sk, SOCK_DBG));
-+	sock_valbool_flag(ssk, SOCK_ZEROCOPY, sock_flag(sk, SOCK_ZEROCOPY));
+ The level and type fields in the control data are protocol family
+-specific, IP_RECVERR or IPV6_RECVERR (for TCP or UDP socket).
++specific, IP_RECVERR or IPV6_RECVERR (for TCP, MPTCP or UDP socket).
+ For VSOCK socket, cmsg_level will be SOL_VSOCK and cmsg_type will be
+ VSOCK_RECVERR.
  
- 	if (inet_csk(sk)->icsk_ca_ops != inet_csk(ssk)->icsk_ca_ops)
- 		tcp_set_congestion_control(ssk, msk->ca_name, false, true);
+@@ -238,7 +238,7 @@ Implementation
+ Loopback
+ --------
+ 
+-For TCP and UDP:
++For TCP, MPTCP and UDP:
+ Data sent to local sockets can be queued indefinitely if the receive
+ process does not read its socket. Unbound notification latency is not
+ acceptable. For this reason all packets generated with MSG_ZEROCOPY
 -- 
 2.55.0
 
