@@ -1,53 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796019976;
-	b=e+bMuA0Ch0bSxlzMOx8P0Uq/JPQpGJPrG1qTAbWypNO6NnGakHZzCFrQUTlFhoUy+Hhr
-	 V3b0CSWMKtO3rc1xxSExRq2CSJfbV4Mus5NF1gdToipvP/IqKcqzoOYeWv9FFEwqJSq6f
-	 OTcfUDXh0rfSv4TH7YSC7f/F5eOj7/WbSImYlwep7w2Z6shxvAogauON3Zcyevcb7tDjF
-	 P2L9GA82GwpueimSyc+oYQz0xSjvSo9Dq7EldPt6ZcT+lp5e/QFpkRjB4jhy3+zUtXKDG
-	 /CAv4Xk4MsDE0MyKV3Hew0TF0A6dZaCO9OUnlbfbcqciCguLFFaA/OP2+Jzolbk+tpQ==
+	t=1796020193;
+	b=P9vJtVcy7ZWRpPjZ45q09/1Uf3XTMknxo53fh8bZ62MDesiHHP/+ICcHrGudrI0puy6x
+	 CU/+YYXblsdNtO3ynhZai7M15gvigktse9+bz2eQavwbDvbzt9qLaVtvewK74QDK3O6NA
+	 T+/r4LfOK7lcyDBPvkNwYqeP2iphN71Cn4ARFrtq7rlFg3Jueqc50k0PSDNcvPsCpCWbY
+	 138WlpyCz2mu79jcF793WWtgttwOv/k37DT94xJXh/NDrlkpKiqdZ1zpzFDb9FtaMwZVz
+	 dLhpLY/ByZRBOx+WvBy/MsgRRGmHkpOESHOALiOFJqYuzPSX9DlMM3ZOZlk7PKIAExg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796019976;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=41W5fCDI7Bc2sP9p62UnSpcFmlFpaxiE3FotKy+PS1c=;
-	b=5m7BD72UWOU+1D6QztbNcDIzIII8ip4SkAVWFv8iX3qsHS5qgMEzFQTa01pKy2dAdaXc
-	 +H8ZWIlyiMUW4vjjtXGpI9qI0H1eNoNAEO0arYQVftl7KbkGGuAkX0SwrmfbJZSoFLPc8
-	 R2MD7CAOjQbapWGgJ4XqIffgT7f4pjLZKvio6JLCsIMNv5ZbrWeK/XpmFPe9w+q/ZPHWO
-	 U+PjJ64ffZ4x9HU7c/pwevU44DloNiqJQFiBgwqmXu3/bkgiJDm/uVpSLWL2prWSIDuP0
-	 9CYOHNxtZqiD64MocUF6zo3iOOIvjXuzhofsBLKA1RddKoOPVxbPJBzQBupYjwsDSuw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796020193;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=0dFGlNJ1ea3Aot7jVInGtci9uSzymmtrQnLAxCuy9XU=;
+	b=hrqWD4W2sH7j3+4ob+EbexwgK64dUOxIBtu4cIkxK/MhPvCcuxwBuTuMt08O3NuyVar1
+	 vby1chYzQ+kn9QemVu+KIimcZFKsmuOZL50T9XBQNoIt1hOCIUytKsiNmJaY5RRskIi61
+	 P8jbikhDE06nsA+LEA+UFkyJLOytPhxMgvZJboySHYjBR3uoItKx4argL46/z5SM0r2Uf
+	 GZ/3f+1qS8UVpQB0oHlzzDjfg1T+pQJx3ZLrjstiGTzAPspfe4pwaSFaC+f4RjbKXM6BZ
+	 Gz3P3C2GJ1HbAL+Mj8vs/Qlpbd+CL0YsvQ2RHIBgk9jR/SzEAO8njiEjXrNhQv1AkhQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b1GEowfz;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dolzdoxf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0029E606A31C
-	for <mptcp@lists.linux.dev>; Mon, 30 Nov 2026 06:26:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F864606A31C
+	for <mptcp@lists.linux.dev>; Mon, 30 Nov 2026 06:29:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b1GEowfz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 596071F008A0;
-	Mon, 30 Nov 2026 06:26:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dolzdoxf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 895DE1F00898;
+	Mon, 30 Nov 2026 06:29:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796019975;
-	bh=41W5fCDI7Bc2sP9p62UnSpcFmlFpaxiE3FotKy+PS1c=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=b1GEowfzSnHXdwa94B2qgcFl2fcw9EwGuabsjNQI95M6JxYRAKpZimFHPPsgjrIsS
-	 3k355fzkMmiG/FRlVDfFLh+0gmthkdGfPl1Lf3yGqhMitjUXPNm+/OqB6E7K1NysZO
-	 +ZnteyTjLHPzqfqOdR9uJPlPHJUDTeyHwMPIqy6mw/rh5IKHOc/K/U1pdmmp0uy8rG
-	 IVR1pzL1BCWI3+UnuUiSGX4iawN7MN7f/QeyGbq8DPhHXmTQKoC/oHk8PcjzcoInis
-	 XOViyPfBRKRzoebiusyaTy0yJK+z4gJdtG9lH26Wg2ybV6bc/YnIjMLDejzR/rgKLU
-	 jUaNeIiXopzcQ==
-From: Geliang Tang <geliang@kernel.org>
-To: mptcp@lists.linux.dev
-Cc: Geliang Tang <tanggeliang@kylinos.cn>
-Subject: [PATCH mptcp-next v12 7/7] selftests: mptcp: cover msg_zerocopy test
-Date: Mon, 30 Nov 2026 14:25:54 +0800
-Message-ID: <7e7e09aa0c307412e516ac35cadbe403c99d7a95.1796019473.git.tanggeliang@kylinos.cn>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <cover.1796019473.git.tanggeliang@kylinos.cn>
+	s=k20260515; t=1796020192;
+	bh=0dFGlNJ1ea3Aot7jVInGtci9uSzymmtrQnLAxCuy9XU=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=dolzdoxfGhmI0FgOg7BwEkrfAYiNzc3tEPtkXk4tJQZk/JYqPsF6+zh+m1om07RJ5
+	 mmkozOUsOC0cru1sEVt5A3Ya3kGgmFlLUtaCrjAJ9pO/a8oUII8sBWGymPdbe+7G0X
+	 R/cJh4IMHaHOoxE2mNCXrieJmcA1dn2K0csWSLcGpQkp2LZzhwviwcnsfNFEwWpoG9
+	 gVzj7KSNKT4QsL09HCbyzwDgGryRjyTPukVMYh2FJK5ScfX4/gIoM56uwNRbu13XgB
+	 j7RnwIEEkaSLJkqVSLSxksQPckgNj/fo9ilKVXWLcsvSrUjdOT8ySGb1LfJByUSQCN
+	 5BstQ+SC5GgyA==
+Message-ID: <sashiko-outbox-240480@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH mptcp-next v12 1/7] mptcp: use local variable tp in
+ sendmsg_frag
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Geliang Tang" <geliang@kernel.org>, mptcp@lists.linux.dev
+In-Reply-To: <5ea9abd443e8c9a73c094ce92610200f438a7a58.1796019473.git.tanggeliang@kylinos.cn>
 References: <cover.1796019473.git.tanggeliang@kylinos.cn>
+ <5ea9abd443e8c9a73c094ce92610200f438a7a58.1796019473.git.tanggeliang@kylinos.cn>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 30 Nov 2026 06:29:52 +0000
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -56,97 +59,84 @@ List-Subscribe: <mailto:mptcp+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:mptcp+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-From: Geliang Tang <tanggeliang@kylinos.cn>
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] mptcp: incomplete conversion to local variable tp in
+  mptcp_sendmsg_frag()
+--
 
-Add the msg_zerocopy test to the MPTCP selftest suite by creating a
-wrapper script that checks for MPTCP zerocopy support before executing
-the existing msg_zerocopy.sh script in the net selftests directory.
+commit e1a0fc5eae2c7cc5e3f3690ee2878f7fadb4d91b
+Author: Geliang Tang <geliang@kernel.org>
 
-Update the Makefile to add msg_zerocopy.sh to TEST_PROGS, add
-msg_zerocopy binary to TEST_GEN_FILES, add build rule to compile
-msg_zerocopy from ../msg_zerocopy.c, and add ../msg_zerocopy.sh to
-TEST_INCLUDES for out-of-tree builds. Also add msg_zerocopy binary
-to .gitignore and CONFIG_DUMMY=y to the config file.
+mptcp: use local variable tp in sendmsg_frag
 
-Signed-off-by: Geliang Tang <tanggeliang@kylinos.cn>
----
- tools/testing/selftests/net/mptcp/.gitignore      | 1 +
- tools/testing/selftests/net/mptcp/Makefile        | 7 ++++++-
- tools/testing/selftests/net/mptcp/config          | 1 +
- tools/testing/selftests/net/mptcp/msg_zerocopy.sh | 8 ++++++++
- 4 files changed, 16 insertions(+), 1 deletion(-)
- create mode 100755 tools/testing/selftests/net/mptcp/msg_zerocopy.sh
+This commit introduces a local variable tp for tcp_sk(ssk) in
+mptcp_sendmsg_frag() and replaces repeated tcp_sk(ssk) calls with it.
 
-diff --git a/tools/testing/selftests/net/mptcp/.gitignore b/tools/testing/selftests/net/mptcp/.gitignore
-index 833279fb34e2..1f318a297f70 100644
---- a/tools/testing/selftests/net/mptcp/.gitignore
-+++ b/tools/testing/selftests/net/mptcp/.gitignore
-@@ -3,5 +3,6 @@ mptcp_connect
- mptcp_diag
- mptcp_inq
- mptcp_sockopt
-+msg_zerocopy
- pm_nl_ctl
- *.pcap
-diff --git a/tools/testing/selftests/net/mptcp/Makefile b/tools/testing/selftests/net/mptcp/Makefile
-index 22ba0da2adb8..c23e36482194 100644
---- a/tools/testing/selftests/net/mptcp/Makefile
-+++ b/tools/testing/selftests/net/mptcp/Makefile
-@@ -14,6 +14,7 @@ TEST_PROGS := \
- 	mptcp_connect_splice.sh \
- 	mptcp_join.sh \
- 	mptcp_sockopt.sh \
-+	msg_zerocopy.sh \
- 	pm_netlink.sh \
- 	simult_flows.sh \
- 	userspace_pm.sh \
-@@ -24,6 +25,7 @@ TEST_GEN_FILES := \
- 	mptcp_diag \
- 	mptcp_inq \
- 	mptcp_sockopt \
-+	msg_zerocopy \
- 	pm_nl_ctl \
- # end of TEST_GEN_FILES
- 
-@@ -32,8 +34,11 @@ TEST_FILES := \
- 	settings \
- # end of TEST_FILES
- 
--TEST_INCLUDES := ../lib.sh $(wildcard ../lib/sh/*.sh)
-+TEST_INCLUDES := ../lib.sh ../msg_zerocopy.sh $(wildcard ../lib/sh/*.sh)
- 
- EXTRA_CLEAN := *.pcap
- 
- include ../../lib.mk
-+
-+$(OUTPUT)/msg_zerocopy: ../msg_zerocopy.c
-+	$(LINK.c) $^ $(LDLIBS) -o $@
-diff --git a/tools/testing/selftests/net/mptcp/config b/tools/testing/selftests/net/mptcp/config
-index 6a96cfbbc461..b44358c178af 100644
---- a/tools/testing/selftests/net/mptcp/config
-+++ b/tools/testing/selftests/net/mptcp/config
-@@ -1,3 +1,4 @@
-+CONFIG_DUMMY=y
- CONFIG_INET_DIAG=m
- CONFIG_INET_MPTCP_DIAG=m
- CONFIG_IP_ADVANCED_ROUTER=y
-diff --git a/tools/testing/selftests/net/mptcp/msg_zerocopy.sh b/tools/testing/selftests/net/mptcp/msg_zerocopy.sh
-new file mode 100755
-index 000000000000..118fff27dc5c
---- /dev/null
-+++ b/tools/testing/selftests/net/mptcp/msg_zerocopy.sh
-@@ -0,0 +1,8 @@
-+#!/bin/bash
-+# SPDX-License-Identifier: GPL-2.0
-+
-+. "$(dirname "${0}")/mptcp_lib.sh"
-+
-+mptcp_lib_check_mptcp
-+
-+exec "$(dirname "${0}")/../msg_zerocopy.sh" "$@"
--- 
-2.55.0
+> diff --git a/net/mptcp/protocol.c b/net/mptcp/protocol.c
+> index b9c6e5a615c8b..58cb11b25253d 100644
+> --- a/net/mptcp/protocol.c
+> +++ b/net/mptcp/protocol.c
+> @@ -1456,6 +1456,7 @@ static int mptcp_sendmsg_frag(struct sock *sk, stru=
+ct sock *ssk,
+>  	u64 data_seq =3D dfrag->data_seq + info->sent;
+>  	int offset =3D dfrag->offset + info->sent;
+>  	struct mptcp_sock *msk =3D mptcp_sk(sk);
+> +	struct tcp_sock *tp =3D tcp_sk(ssk);
+>  	bool zero_window_probe =3D false;
+>  	struct mptcp_ext *mpext =3D NULL;
+>  	bool can_coalesce =3D false;
+> @@ -1505,14 +1506,14 @@ static int mptcp_sendmsg_frag(struct sock *sk, st=
+ruct sock *ssk,
+>  		mpext =3D mptcp_get_ext(skb);
+>  		if (!mptcp_skb_can_collapse_to(data_seq, skb, mpext)) {
+>  			TCP_SKB_CB(skb)->eor =3D 1;
+> -			tcp_mark_push(tcp_sk(ssk), skb);
+> +			tcp_mark_push(tp, skb);
+>  			goto alloc_skb;
+>  		}
+> =20
+>  		i =3D skb_shinfo(skb)->nr_frags;
+>  		can_coalesce =3D skb_can_coalesce(skb, i, dfrag->page, offset);
+>  		if (!can_coalesce && i >=3D READ_ONCE(net_hotdata.sysctl_max_skb_frags=
+)) {
+> -			tcp_mark_push(tcp_sk(ssk), skb);
+> +			tcp_mark_push(tp, skb);
+>  			goto alloc_skb;
+>  		}
+> =20
+> @@ -1590,7 +1591,7 @@ static int mptcp_sendmsg_frag(struct sock *sk, stru=
+ct sock *ssk,
+>  	skb->truesize +=3D copy;
+>  	sk_wmem_queued_add(ssk, copy);
+>  	sk_mem_charge(ssk, copy);
+> -	WRITE_ONCE(tcp_sk(ssk)->write_seq, tcp_sk(ssk)->write_seq + copy);
+> +	WRITE_ONCE(tp->write_seq, tp->write_seq + copy);
+>  	TCP_SKB_CB(skb)->end_seq +=3D copy;
+>  	tcp_skb_pcount_set(skb, 0);
+> =20
 
+[Severity: Low]
+This isn't a bug, but two other tcp_sk(ssk) calls remain in
+mptcp_sendmsg_frag() and could also use tp:
+
+net/mptcp/protocol.c:mptcp_sendmsg_frag() {
+    ...
+	if (unlikely(before64(data_seq, msk->snd_nxt) &&
+		     !test_bit(MPTCP_JOINED, &msk->flags) &&
+		     after(tcp_sk(ssk)->snd_una, subflow->opt_ack_seq))) {
+    ...
+	if (unlikely(before64(data_seq, msk->snd_nxt))) {
+		mptcp_subflow_ctx(ssk)->old_data_end =3D tcp_sk(ssk)->write_seq;
+		mptcp_subflow_ctx(ssk)->old_data_pending =3D 1;
+	}
+    ...
+}
+
+Converting those as well would avoid the remaining tcp_sk(ssk) evaluations
+(including the redundant WARN_ON() check under CONFIG_DEBUG_NET).
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796019473.gi=
+t.tanggeliang@kylinos.cn?part=3D1
