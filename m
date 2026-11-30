@@ -1,50 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796008974;
-	b=xU1bhUNMSWJbwmPPO4AVww3yn2/rxVPBncbAa84JdkIgAGPOLygjsLowXbLbVfE7ovk6
-	 /BQgk+ml/a2lqZkGSWeLeoopGRLFhzBvkwqYkBsGcXSxxVSPrhKFSPysDe8VDtuLIhR2w
-	 Zd1m9UFGrGQA+1cwMQqz9InXw17qsMEFrd3ECR20PnLHJSQirBrITRCLCTiuaQ/NelLgl
-	 R8vu3BFNEA6qwPnCiTqq1LXi3vSpeDOfb2HSifMZTWVxZEjunAk2JKLApKbTif39IB49T
-	 TWxPOzXlGItyRPwBjh+oTjLRSCzORVuTo7TufjjPABd51lbXPbcbYQgD8wW32rjO0Zg==
+	t=1796008976;
+	b=Cp/6VDyD/ut3YYZgfPCAUNckQLotss6bBAr/QmyUFBe1GVy+gZg8Oa9YiBRoyisfgHE/
+	 SIGU3H0pAFOJzFHjdAy0OCx2Q7fysEbfLag7tYxIsIAHY4n/OM2kJgppWb2tZIBTn0LpJ
+	 dfmLJRdyDgRPsTcwiijrBLfPI8W7sxzRXfjFyb1KlgWcOasfLqN4EBdB7ipFzMrDMqmyv
+	 q8wTH6OmK7iahMqQpcLnuWRJ7D4G03ud1RNhZGC5mSIiZOoJkKbSZfx28Owvjs5P7YUFU
+	 nWBcZ7O8G7gjVBeOx4E/VsuF4m4HIEg5atcKFdaJ/TCI61HrOSr3uzqgXTdPDPd1VUw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796008974;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796008976;
 	h=Received:DKIM-Signature:From:To:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=7CD3plY/LtrlGc2O57gwSNoecm5XEEv3VE+osLijLqM=;
-	b=Tk1PlcnxCwq/1FJaUdwofaLEGjusBuP9XCC4hTGdXIIXuOlmLJ/viOYef5tTnRXGzTBj
-	 URUQ63fuNlI3giy5oZEaDkgCVkh1k76Hpx9jJirYhos5CTBSgidl87Qmmar8Jn4oJFGYY
-	 Q367TQ0k2/giZPW6JNhhihf97lQEROp7Hc0MwBmzVPOXuWoUWCNCMHfO9Ym8CphUM99Wd
-	 kSjS0ALImQCPqC/L0PAr0mNNTkeaiemiyRB1k65A+CAl5YBcY21EN03TO/Fhm4CydoiX4
-	 tDjfl9FrRRXbITYUjkYdc6tnSHmpljpOtmUkWpH1V4K8UhV4YUVqybPk1h1dgmU4M5Q==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=DPyL+X5NmKnlh6FCOJ4NwmKu5MzKHz8r61BUbfOvf7g=;
+	b=s/B2p/a4V78VHiMYFZMZf1DfjP5ekKm4Z0fh04+Bc2F/1fJycTchtJHarPcAf2S8udpF
+	 mpct+gqGPcp+sf6LM3GMQ+gmtXaIywraM4SzhcQEfA0WTkCOyY+VYJy2lcs/2sMbhUQS4
+	 48pCDXihbWw3ObqF0YvlmYj09GATJxtlyOEvo7Z/ovy8y6oCNkGl+5nwMGp+pXbwBBYzd
+	 V56LrAnRPs+0jW5RO+MClXq/JKx1Rj+a9NtFMyCh+08edhTN+PFbaTX9qgLobHw7a3adL
+	 9ax0i212iR/VaTVXqno0Y408MvrpH/otVYAZ3g0G8MVbpB81izTOaY9EKpsZxCGeg2A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AuBxyDTK;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l+yeZOUX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 197E8606A31C
-	for <mptcp@lists.linux.dev>; Mon, 30 Nov 2026 03:22:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42061606A31C
+	for <mptcp@lists.linux.dev>; Mon, 30 Nov 2026 03:22:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AuBxyDTK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8EFFF1F00897
-	for <mptcp@lists.linux.dev>; Mon, 30 Nov 2026 03:22:52 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l+yeZOUX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 985C71F0089B
+	for <mptcp@lists.linux.dev>; Mon, 30 Nov 2026 03:22:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796008973;
-	bh=7CD3plY/LtrlGc2O57gwSNoecm5XEEv3VE+osLijLqM=;
-	h=From:To:Subject:Date;
-	b=AuBxyDTKOEd4AQle6F9AW4JQNBLKvUTbl3k1ajK5YbKUKpXZzIqVURUkAkBLglE4x
-	 uTwEfInd3ZWFegqViq0iiAQCSvftKD9jk7BWW6wmkjIN9QJXuf04Hbr4DmHj5yYYLi
-	 Tce1GU0lgEo+d5kAXaGgZQfsQxrMOqu/vTET31Zxq8kbcoGLwAY0Z9JBG8+C4c+cb4
-	 ESF+QfWlvczABU2xSEAVEC3jFQIa0ZeYvS/YnKTF3WO/UsWrYJtWkqu0ipgVQKVTHg
-	 I/qoVo13R5cWbMxaPBMb2xHNQ2Q/LTkcrFOcscUQefsv1ojnB81iNVxC6HtGSvRKWi
-	 9Ny2onkp1FbFg==
+	s=k20260515; t=1796008975;
+	bh=DPyL+X5NmKnlh6FCOJ4NwmKu5MzKHz8r61BUbfOvf7g=;
+	h=From:To:Subject:Date:In-Reply-To:References;
+	b=l+yeZOUXq8IpdXS7P5WueR6P8gL3vDZGxEMpkl6efS4s1E7t/DM7e+aRFZSxTDHpF
+	 nK3McUgNE32xh5gW7DJgpGCUZ1ECYx8lSBY7n8kEGZeaffAWPs7ctmX2peDPUxF0vx
+	 vHoubE3Xy6Fu5U9u3RfhnZDf9CorJbtq/tfgGjy5hfiAJ5nIWPqGCABcU4gpEVCCkB
+	 O/RNF3p2yfV/6vgBEoNjekaM3B5F312hBN3m+9CRkE9j+gq9ZCklSIoC48LvSrZ5vz
+	 M4Gujhao3gXQpqLVKKMwVqmdlcbt5oP5/UiiFKLvUHFag12zI8wHVtnTQScPxQt2nj
+	 8iy5IgWxufFXQ==
 From: Geliang Tang <geliang@kernel.org>
 To: mptcp@lists.linux.dev
-Subject: [PATCH mptcp-net v5 0/4] mptcp: fixes for SIOCINQ
-Date: Mon, 30 Nov 2026 11:22:45 +0800
-Message-ID: <cover.1796008859.git.tanggeliang@kylinos.cn>
+Subject: [PATCH mptcp-net v5 1/4] mptcp: add missing memory barriers for rcv_data_fin_seq
+Date: Mon, 30 Nov 2026 11:22:46 +0800
+Message-ID: <bcc3e94fc00f54f7a5ac9fc1a2688c726db0f551.1796008859.git.tanggeliang@kylinos.cn>
 X-Mailer: git-send-email 2.55.0
+In-Reply-To: <cover.1796008859.git.tanggeliang@kylinos.cn>
+References: <cover.1796008859.git.tanggeliang@kylinos.cn>
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -58,65 +60,57 @@ Content-Transfer-Encoding: 8bit
 
 From: Geliang Tang <tanggeliang@kylinos.cn>
 
-v5:
- - patch 3: check fallback in mptcp_inq_hint
+mptcp_update_rcv_data_fin() writes rcv_data_fin_seq before setting
+rcv_data_fin, but there is no write barrier to ensure the ordering
+is visible to concurrent readers.
 
-v4:
- - drop patch 1 "handle ack_seq advancing past rcv_data_fin_seq": revert
-   '!before64()' back to '==' in mptcp_pending_data_fin(), the OFO queue
-   edge case is not a real issue
- - add patch 2 "use SOCK_DONE in mptcp_inq_hint": replace the
-   TCP_CLOSE/RCV_SHUTDOWN check with sock_flag(sk, SOCK_DONE), aligning
-   with tcp_inq_hint()
- - patch 3: use sock_flag(sk, SOCK_DONE) to add FIN byte instead of
-   checking TCP_CLOSE/RCV_SHUTDOWN and rcv_fastclose, simplifying the
-   condition.
- - https://patchwork.kernel.org/project/mptcp/cover/cover.1795863454.git.tanggeliang@kylinos.cn/
+mptcp_pending_data_fin() checks rcv_data_fin and then reads
+rcv_data_fin_seq, but has no read barrier. On weakly-ordered
+architectures, the reader could observe rcv_data_fin == 1 with a
+stale rcv_data_fin_seq. Since the workqueue guarantees ordering
+between mptcp_update_rcv_data_fin() and the worker that calls
+mptcp_check_data_fin(), the worst case for opportunistic readers
+is a short delay until the worker runs.
 
-v3:
- - patch 3: fix Sashiko AI review comment
-   avoid comparing ack_seq with unset rcv_data_fin_seq (0)
-   check TCP_CLOSE/RCV_SHUTDOWN directly, only call mptcp_data_fin() when
-   rcv_data_fin is true, exclude MP_FASTCLOSE from +1
- - https://patchwork.kernel.org/project/mptcp/cover/cover.1795396910.git.tanggeliang@kylinos.cn/
+Add smp_wmb() in mptcp_update_rcv_data_fin() between the two writes
+and a matching smp_rmb() in mptcp_pending_data_fin() between the
+two reads.
 
-v2:
- - patch 3: drop mptcp_data_fin_seq(), reuse mptcp_data_fin()
-   - u64 return couldn't distinguish "no DATA_FIN" from "DATA_FIN at seq 0"
-   - mptcp_inq_hint() checks rcv_data_fin/TCP_CLOSE/RCV_SHUTDOWN first
- - https://patchwork.kernel.org/project/mptcp/cover/cover.1795348666.git.tanggeliang@kylinos.cn/
+Fixes: 3721b9b64676 ("mptcp: Track received DATA_FIN sequence number and add related helpers")
+Signed-off-by: Geliang Tang <tanggeliang@kylinos.cn>
+---
+ net/mptcp/options.c  | 1 +
+ net/mptcp/protocol.c | 4 +++-
+ 2 files changed, 4 insertions(+), 1 deletion(-)
 
-v1:
- - https://patchwork.kernel.org/project/mptcp/cover/cover.1795318567.git.tanggeliang@kylinos.cn/
-
-The goal of this series is to make MPTCP's SIOCINQ fully consistent with
-TCP's: both report the number of readable data bytes, excluding the FIN
-byte.
-
-Patch 1 fixes mptcp_pending_data_fin() to use >= instead of == so that
-DATA_FIN is processed when ack_seq advances past rcv_data_fin_seq due to
-OFO queue processing.
-
-Patch 2 adds missing smp_wmb/smp_rmb barriers for rcv_data_fin_seq on
-weakly-ordered architectures.
-
-Patch 3 fixes mptcp_inq_hint() INT_MAX overflow on passive TFO by using
-mptcp_data_avail() instead of ack_seq minus map_seq, and reuses
-mptcp_data_fin() to guard the FIN byte (+1).
-
-Patch 4 adds mptcp_inq() that excludes the FIN byte, matching TCP's
-tcp_inq() behavior, and switches SIOCINQ to it.
-
-Geliang Tang (4):
-  mptcp: add missing memory barriers for rcv_data_fin_seq
-  mptcp: use SOCK_DONE in mptcp_inq_hint
-  mptcp: fix TFO SIOCINQ overflow in mptcp_inq_hint
-  mptcp: add mptcp_inq() for SIOCINQ
-
- net/mptcp/options.c  |  1 +
- net/mptcp/protocol.c | 64 +++++++++++++++++++++++++++++---------------
- 2 files changed, 43 insertions(+), 22 deletions(-)
-
+diff --git a/net/mptcp/options.c b/net/mptcp/options.c
+index 05b9c66aaed6..7c5e748105ea 100644
+--- a/net/mptcp/options.c
++++ b/net/mptcp/options.c
+@@ -1204,6 +1204,7 @@ bool mptcp_update_rcv_data_fin(struct mptcp_sock *msk, u64 data_fin_seq, bool us
+ 
+ 	WRITE_ONCE(msk->rcv_data_fin_seq,
+ 		   mptcp_expand_seq(READ_ONCE(msk->ack_seq), data_fin_seq, use_64bit));
++	smp_wmb(); /* ensure rcv_data_fin_seq is visible before rcv_data_fin */
+ 	WRITE_ONCE(msk->rcv_data_fin, 1);
+ 
+ 	return true;
+diff --git a/net/mptcp/protocol.c b/net/mptcp/protocol.c
+index 4ce6a2106228..c97ec5a4664b 100644
+--- a/net/mptcp/protocol.c
++++ b/net/mptcp/protocol.c
+@@ -573,8 +573,10 @@ static bool mptcp_pending_data_fin(struct sock *sk, u64 *seq)
+ 	if (READ_ONCE(msk->rcv_data_fin) &&
+ 	    ((1 << inet_sk_state_load(sk)) &
+ 	     (TCPF_ESTABLISHED | TCPF_FIN_WAIT1 | TCPF_FIN_WAIT2))) {
+-		u64 rcv_data_fin_seq = READ_ONCE(msk->rcv_data_fin_seq);
++		u64 rcv_data_fin_seq;
+ 
++		smp_rmb(); /* pair with smp_wmb in mptcp_update_rcv_data_fin */
++		rcv_data_fin_seq = READ_ONCE(msk->rcv_data_fin_seq);
+ 		if (READ_ONCE(msk->ack_seq) == rcv_data_fin_seq) {
+ 			if (seq)
+ 				*seq = rcv_data_fin_seq;
 -- 
 2.55.0
 
