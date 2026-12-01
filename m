@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796156051;
-	b=Q/Y9hWyCVGu7Bh6dmmXqBDUT8dwPbtDuNZHF0AFjMG8TrMBa+Bjkc4iFZGpBK8Hvyt2t
-	 c/kXZnntE3Rsb1UrKgTlLGV40t6B8+XCCgc4PiwXRgn7vfpPVcvVHssgZqnlM0ZxyPLA1
-	 O6k3dqtEAFYhmVp72JUcTEcstd4MWDv0WophHIvc+2M/yL6aa+5A+LP5AfM8s6CTkCazr
-	 nyv0UPsRNebsLnmQM9NtIn+mIBz7jDTjWTdlXkmvUhK393A7F6GfkVtNG14uAcVdvx7Ln
-	 2n2rrQvhJrkaGmb9QnM3bepZhfbdefSIa7+E8quNoX2kFvOSE8tp5+dUKyJimyr3lAA==
+	t=1796156052;
+	b=Lp2gEk1ZjBRRjhVG9Sw5xAAC6YGORvupCpb4I+3Qk/0jrfkg8I+50Btfn/HKCaKFr8Fv
+	 bJZEmPe/ntQIaX5GXuMRWDgtR7FBn3k/YnxUYXr5JlcLvpBxPnqZdJyhOz0yNDQj9tf+f
+	 VUUwVeJovt+rUVy+UtgFFizearZEvdiK8MX+Ng0Ohc3PQi1MRvJR5MZkNDUEpibPXz56U
+	 HgHQC8pulI76sahY3108WrCVAPIlp4HsD2deWmrPNCNokVLPTzgdRQBnCuv2hTaEduRA6
+	 s9QuieVzPYBO2yGlPXdFZL+u+VEps7zR2RCa2kFLKNZLo/kFZfjmk90uf8eSaiFvh5A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796156051;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796156052;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=TGeztfVh+mwCLYE5uUS57ybJJJiGWiRDA0qu3ESXREo=;
-	b=QQ8ro0Jgm7ijMrXRFPC2gP2rn6/kueHDqKvNKf+T7AiSvlnULQ5EWH/JkZuJ0NpcbeEs
-	 YkDodr69ZQ9dVH8pOCaeu9aFuM7NTAFKPfzpan3s+GvNO7OaNq9BoDYqnvMIPvF0fKY3Z
-	 8QDgx5hSiLK73kUs9FwWqpo9chgNAPuaYDFDw0uW5pA+7GBAl+D9/PqjjOH8+kW9yyOnX
-	 mgXlB9q6+ijeC7CBAKisJyH6fjkApndZPcKogksp8SSbtwyNtO1Q9EH0uiZfIiQkHSk3j
-	 KxB2ug7CRD1HsdmV7JWi71ZaKukNxc/ilYbwBuySO04+fNyRSYqTQkb6ugBYVpNRa1Q==
+	bh=yWJrpvUa5FUCjgO7996y5s7ukJocGjDt1uCso1JaXgI=;
+	b=eSH4fZPkf5ITIZS179ndRDSg/3L/0AuvrY6iZAJ65S3+T8TrVkzSfjXUORKhlRrbyEqG
+	 77xsBKG4smM4R94dYIZHGU91TlimwPSR+auOf2Da0rvjFZikRoHxTsenvVA2G9/9HVLuR
+	 CLFH5I7SxS6kqjNdvv9mhXB8LnTD39NURmEIQh+FshRhABaBSwpMxiCUbOdOMC8kdN6kl
+	 ag03pWjCAEoqJNIWRHR3KB9sfXEiEI6O4+53a+/kEvEZgs+6sjLx3hgXwGMPCq1wyJePd
+	 yh45vWtr3HdETX5MMXS/xS0IxtZMe1r6TXkGcFZ2xyb/UiXajT7/feayOuhVj3WDxfg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XmP6ZL+1;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QIFqelky;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76ADD60A260F
-	for <mptcp@lists.linux.dev>; Tue,  1 Dec 2026 20:14:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51A08606A689
+	for <mptcp@lists.linux.dev>; Tue,  1 Dec 2026 20:14:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XmP6ZL+1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9D9F21F031E6;
-	Tue,  1 Dec 2026 20:14:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QIFqelky
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DA6561F0092F;
+	Tue,  1 Dec 2026 20:14:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796156050;
-	bh=TGeztfVh+mwCLYE5uUS57ybJJJiGWiRDA0qu3ESXREo=;
+	s=k20260515; t=1796156052;
+	bh=yWJrpvUa5FUCjgO7996y5s7ukJocGjDt1uCso1JaXgI=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=XmP6ZL+1RDSVOvI9HVCuGvk99K984aggenIuLNnpTjvPLXKtos3tAkdzLI7O13DBd
-	 CnpvTaMg27QvBXn04tLMBe7UZqaUjvK/VMj8O+M8/EGVyV4neTNJtX193ID1t/slBv
-	 TfLhAstb6ld+XJozFrBMs0kJWrzw3uDWYnOPiV6ZBLjVDDbP+C1XHqJyRN4l0+VePu
-	 tCdq86Isus7cclzt8p3tohhq+9dwyyu3ZJzWBFgW8+jmZZ6/BW0Q8CHDUQqUPLwceh
-	 wZaLFH0C3xfhpstpK4Kz7HkHU06ZkKJVIPR1tCRrXWCxXhekWwkg3ubWTzs51pC4G+
-	 /X/zQOGhfODdg==
-Subject:
- Re: [PATCH mptcp-next v12 5/7] Documentation: msg_zerocopy: add MPTCP support
+	b=QIFqelkyfZ8Z/oVR4UXv8yOKj0Fh2EcmYR4GEvZUJMjKmE6Cgwd5zl+egknH/6Jzk
+	 H0uNMbqGTymmkgzxtzWX+xsP6W5kb6mgbuPSynBWmdWOnpKAvJK7tNwIbCpSYNWjaE
+	 sRbSZ9BNIj70/80nfeTdHJ3Lx3yAUD3H9j1VhiHmHHmQdS1vmHZwmBPPgeD1Eprc4t
+	 4vf/ubQrDTJV2GuL7mYZwHFrjb3dgporQIFErOgPB93qhxQbvHeYwFg+wi8xPebNM1
+	 MEVUPsMJvkGKJYvNRujRr11WvdIIn/uOG+jTIy/R43myt8GbDcq10VaT3j5ZSI7ioe
+	 ZrT3Y5alLJOzg==
+Subject: Re: [PATCH mptcp-next v12 6/7] selftests: net: msg_zerocopy: add
+ MPTCP support
 From: netdev-bot+sashiko@kernel.org
 To: geliang@kernel.org
 Cc: mptcp@lists.linux.dev, tanggeliang@kylinos.cn, kuba@kernel.org
-Date: Tue, 01 Dec 2026 20:14:10 +0000
-Message-ID: <179615605013.3143.13305468934241297477@kernel.org>
-In-Reply-To: <9211b5530d9dcedf2307274f01d56b21eb98e2fd.1796019473.git.tanggeliang@kylinos.cn>
-References: <9211b5530d9dcedf2307274f01d56b21eb98e2fd.1796019473.git.tanggeliang@kylinos.cn>
+Date: Tue, 01 Dec 2026 20:14:11 +0000
+Message-ID: <179615605145.3143.5025436139832986685@kernel.org>
+In-Reply-To: <cfec87fb7c8aae18dbc27fe952bca9d988722cb7.1796019473.git.tanggeliang@kylinos.cn>
+References: <cfec87fb7c8aae18dbc27fe952bca9d988722cb7.1796019473.git.tanggeliang@kylinos.cn>
 X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -73,90 +73,129 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] This patch adds MPTCP to the MSG_ZEROCOPY documentation
-  alongside TCP.
+- [Medium] In `tools/testing/selftests/net/msg_zerocopy.sh`, the default
+  run (no arguments, lines 35-45) only runs the MPTCP tests if two…
 
 --
 
-Documentation: msg_zerocopy: add MPTCP support
+selftests: net: msg_zerocopy: add MPTCP support
 
-This commit updates Documentation/networking/msg_zerocopy.rst to list
-MPTCP as a protocol that supports MSG_ZEROCOPY, alongside TCP, UDP and
-VSOCK. It also mentions MPTCP in the notification error queue and
-Loopback sections.
+This adds an "mptcp" test mode to msg_zerocopy, so the zerocopy send path
+also runs over IPPROTO_MPTCP sockets. It also adds a "check" mode that
+probes whether MPTCP sockets, and SO_ZEROCOPY on them, are available.
+msg_zerocopy.sh now runs the IPv4 and IPv6 MPTCP tests by default and
+skips them when the probe fails.
 
-> diff --git a/Documentation/networking/msg_zerocopy.rst b/Documentation/networking/msg_zerocopy.rst
-> index 78fb70e748b77..a06055f1243ad 100644
-> --- a/Documentation/networking/msg_zerocopy.rst
-> +++ b/Documentation/networking/msg_zerocopy.rst
-> @@ -7,8 +7,8 @@ Intro
->  =====
->  
->  The MSG_ZEROCOPY flag enables copy avoidance for socket send calls.
-> -The feature is currently implemented for TCP, UDP and VSOCK (with
-> -virtio transport) sockets.
-> +The feature is currently implemented for TCP, MPTCP, UDP and VSOCK
-> +(with virtio transport) sockets.
-
-[Severity: Medium]
-
-With MPTCP listed here, the "Deferred copies" section of this file now
-covers MPTCP too:
-
-  reason, the kernel signals if data was completed with a copy, by
-  setting flag SO_EE_CODE_ZEROCOPY_COPIED in field ee_code on return.
-
-Does MPTCP report SO_EE_CODE_ZEROCOPY_COPIED when a subflow route lacks
-NETIF_F_SG?
-
-In mptcp_sendmsg_frag() in net/mptcp/protocol.c, the ubuf is attached
-whether or not the route has SG. The NETIF_F_SG check only decides
-whether SKBFL_PURE_ZEROCOPY is set:
-
-	if (dfrag->ubuf && !skb_zcopy(skb)) {
-		skb_zcopy_set(skb, dfrag->ubuf, NULL);
-		if (ssk->sk_route_caps & NETIF_F_SG) {
-			skb_shinfo(skb)->flags |= SKBFL_PURE_ZEROCOPY;
-			zc = true;
-		}
-	}
-
-mptcp_sendmsg() clears uarg_to_msgzc(ubuf)->zerocopy in only three
-cases:
-
-  - PAGE_SIZE > U16_MAX + 1
-  - MSG_FASTOPEN or DEFER_CONNECT
-  - -EFAULT on the first chunk
-
-By contrast, tcp_sendmsg_locked() in net/ipv4/tcp.c handles the non-SG
-case directly:
-
-	if (sk->sk_route_caps & NETIF_F_SG)
-		zc = MSG_ZEROCOPY;
-	else
-		uarg_to_msgzc(uarg)->zerocopy = 0;
-
-On a non-SG MPTCP subflow, the user pages are copied later in the
-stack. Examples are __skb_linearize() called from validate_xmit_skb(),
-or ESP's skb_cow_data().
-
-msg_zerocopy_alloc() always sets SKBFL_DONT_ORPHAN. Because of that,
-skb_orphan_frags() returns 0 and skb_copy_ubufs() never runs, so
-uarg->zerocopy stays 1. __msg_zerocopy_callback() then sends the
-completion without the flag:
-
-	if (!is_zerocopy)
-		serr->ee.ee_code |= SO_EE_CODE_ZEROCOPY_COPIED;
-
-Would MPTCP applications then never get the documented signal to stop
-using MSG_ZEROCOPY? This could happen with IPsec without hardware
-offload, with sk_gso_disabled set, or on a device without SG. It would
-also happen when only some subflows of a connection lack SG.
-
-Should the MPTCP code clear ->zerocopy for non-SG subflows, as TCP
-does, before this document lists MPTCP alongside TCP?
+> diff --git a/tools/testing/selftests/net/msg_zerocopy.c b/tools/testing/selftests/net/msg_zerocopy.c
+> index 1d5d3c4e7e872..8c7567c79198b 100644
+> --- a/tools/testing/selftests/net/msg_zerocopy.c
+> +++ b/tools/testing/selftests/net/msg_zerocopy.c
 
 [ ... ]
+
+> @@ -798,6 +803,24 @@ static void parse_opts(int argc, char **argv)
+>  		usage(argv[0]);
+>  }
+>  
+> +static void check_mptcp_support(int family, bool zerocopy)
+> +{
+> +	int fd = socket(family, SOCK_STREAM, IPPROTO_MPTCP);
+> +	int val = 1;
+> +
+> +	if (fd == -1)
+> +		exit(1);
+> +	if (zerocopy) {
+> +		if (setsockopt(fd, SOL_SOCKET, SO_ZEROCOPY,
+> +			       &val, sizeof(val))) {
+> +			close(fd);
+> +			exit(1);
+> +		}
+> +	}
+> +	close(fd);
+> +	exit(0);
+> +}
+> +
+
+[ ... ]
+
+> diff --git a/tools/testing/selftests/net/msg_zerocopy.sh b/tools/testing/selftests/net/msg_zerocopy.sh
+> index 28178a38a4e7b..1dd471e3781b7 100755
+> --- a/tools/testing/selftests/net/msg_zerocopy.sh
+> +++ b/tools/testing/selftests/net/msg_zerocopy.sh
+> @@ -32,13 +32,25 @@ if [[ "$#" -eq "0" ]]; then
+>  	$0 4 udp -t 1 || ret=1
+>  	$0 6 udp -t 1 || ret=1
+>  
+> +	if ${BIN} -4 -t 1 check && ${BIN} -4 -t 1 -z check; then
+> +		$0 4 mptcp -t 1 || ret=1
+> +	else
+> +		echo "SKIP: MPTCP IPv4 tests (not supported)"
+> +	fi
+> +
+> +	if ${BIN} -6 -t 1 check && ${BIN} -6 -t 1 -z check; then
+> +		$0 6 mptcp -t 1 || ret=1
+> +	else
+> +		echo "SKIP: MPTCP IPv6 tests (not supported)"
+> +	fi
+> +
+>  	[[ "$ret" == "0" ]] && echo "OK. All tests passed"
+>  	exit $ret
+>  fi
+
+[Severity: Medium]
+Can this hide a regression in the very feature the test is meant to cover?
+
+check_mptcp_support() exits 1 if either socket(..., IPPROTO_MPTCP) or
+setsockopt(SO_ZEROCOPY) fails. The script then only prints the SKIP
+message. It leaves ret at 0, prints "OK. All tests passed" and exits 0.
+There is no KSFT_SKIP or failure status.
+
+This series adds SO_ZEROCOPY support for MPTCP sockets in "mptcp: handle
+SO_ZEROCOPY in setsockopt". Suppose that handling regresses, for example
+by returning -EOPNOTSUPP again. The MPTCP cases would then be skipped
+quietly and the run would still pass.
+
+tools/testing/selftests/net/config sets CONFIG_MPTCP=y. On a kernel built
+for selftests, a failed probe is therefore more likely a regression than
+missing support.
+
+The wrapper added later in the series by "selftests: mptcp: cover
+msg_zerocopy test" does not appear to change this:
+
+tools/testing/selftests/net/mptcp/msg_zerocopy.sh:
+    mptcp_lib_check_mptcp
+
+    exec "$(dirname "${0}")/../msg_zerocopy.sh" "$@"
+
+mptcp_lib_check_mptcp() only checks that /proc/sys/net/mptcp/enabled
+exists. The wrapper runs the net script with no arguments, so it takes
+this same path.
+
+The internal SKIP also bypasses SELFTESTS_MPTCP_LIB_EXPECT_ALL_FEATURES
+and mptcp_lib_fail_if_expected_feature(). Those exist to turn
+missing-feature skips into failures in MPTCP CI.
+
+The probes also run in the caller's network namespace. All the real tx/rx
+runs happen inside NS1/NS2, and net.mptcp.enabled is a per-netns setting:
+
+net/mptcp/protocol.c:mptcp_init_sock() {
+    ...
+	if (!mptcp_is_enabled(net))
+		return -ENOPROTOOPT;
+    ...
+}
+
+mptcp_pernet_set_defaults() enables MPTCP in new namespaces. If MPTCP is
+disabled in the caller's namespace, the tests are skipped even though
+they would work in NS1/NS2.
+
+Every failure prints the same "not supported" message: socket creation
+failing, IPv6 being unavailable, or SO_ZEROCOPY being rejected. The
+reason for a skip is not visible.
+
+Could the probe run inside the test namespaces, after they are set up? And
+should a failed -z probe, after the plain check has passed, count as a
+failure instead of a silent skip?
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/cover.1796019473.git.tanggeliang%40kylinos.cn
