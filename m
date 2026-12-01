@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796156050;
-	b=sHyR5jdKVqwKCRmuFYlNuYTko76Ov0GscAx/dcNOr/8hM+6gkeuKIuTUB1yK4B299oaB
-	 zHXwY6itSeKnzdC/7DA9DY+sTWce3uaKWlEi72R6hURXcma2skutzPCb4HzSzIELFTvk0
-	 lgpj1Rp18I3x6n2wVjRkh6Cjyd05jdKyLe8kv23ctX/jNT63NNup6L/RsgUzydxyR/pTR
-	 GTTLJSDyOk+PfOFmdW4FxfhpnGMagKyq8XPJp+tabunOY9TJQS8AbDx8jNiEOrDXZNSSO
-	 H/t58XSAOtm5/gPBN/qTSYiMAaO8Lr3naHzTdJQgld6zt5hJxYcvWEm76xSTZ42ehng==
+	t=1796156051;
+	b=Q/Y9hWyCVGu7Bh6dmmXqBDUT8dwPbtDuNZHF0AFjMG8TrMBa+Bjkc4iFZGpBK8Hvyt2t
+	 c/kXZnntE3Rsb1UrKgTlLGV40t6B8+XCCgc4PiwXRgn7vfpPVcvVHssgZqnlM0ZxyPLA1
+	 O6k3dqtEAFYhmVp72JUcTEcstd4MWDv0WophHIvc+2M/yL6aa+5A+LP5AfM8s6CTkCazr
+	 nyv0UPsRNebsLnmQM9NtIn+mIBz7jDTjWTdlXkmvUhK393A7F6GfkVtNG14uAcVdvx7Ln
+	 2n2rrQvhJrkaGmb9QnM3bepZhfbdefSIa7+E8quNoX2kFvOSE8tp5+dUKyJimyr3lAA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796156050;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796156051;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=g8cYFbDfRBHKbYFX/yZE0mueEYxCpDSqizUZUgW+h4g=;
-	b=qygYogG6KbdnAf39Q675gbyEHPATg4fV1h2Y1hZgohAyoy9szbilvOdTKHw+pnruAgJa
-	 efX7VMPTH8hf9ZX12YlAOMT18RkrK1b+/1JY/gvrwApZdGc4OkfHtK+IJaay3oIs/Aac1
-	 wgok/ksmFlQje8aJclu8djqnL1zU7WjFbAJysEW2ek5knM3G0nwNbtPwwNaXxSNLz5f88
-	 dwhh8mu8uGF0tu1TdMs+3QMvxN9igzJv/1xiBH0tzPOaqJmYDELuoKRuE1PzUk25Ef192
-	 6/DTIZvHlqgRzPFGxNtwllmuKOHtJ/H9ctBuT8/EGRMcWUhCVe29w8a/6jtfyXpVLYA==
+	bh=TGeztfVh+mwCLYE5uUS57ybJJJiGWiRDA0qu3ESXREo=;
+	b=QQ8ro0Jgm7ijMrXRFPC2gP2rn6/kueHDqKvNKf+T7AiSvlnULQ5EWH/JkZuJ0NpcbeEs
+	 YkDodr69ZQ9dVH8pOCaeu9aFuM7NTAFKPfzpan3s+GvNO7OaNq9BoDYqnvMIPvF0fKY3Z
+	 8QDgx5hSiLK73kUs9FwWqpo9chgNAPuaYDFDw0uW5pA+7GBAl+D9/PqjjOH8+kW9yyOnX
+	 mgXlB9q6+ijeC7CBAKisJyH6fjkApndZPcKogksp8SSbtwyNtO1Q9EH0uiZfIiQkHSk3j
+	 KxB2ug7CRD1HsdmV7JWi71ZaKukNxc/ilYbwBuySO04+fNyRSYqTQkb6ugBYVpNRa1Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SiwcQXG4;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XmP6ZL+1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E50D460A2635
-	for <mptcp@lists.linux.dev>; Tue,  1 Dec 2026 20:14:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76ADD60A260F
+	for <mptcp@lists.linux.dev>; Tue,  1 Dec 2026 20:14:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SiwcQXG4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 60BA21F02EF7;
-	Tue,  1 Dec 2026 20:14:09 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XmP6ZL+1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9D9F21F031E6;
+	Tue,  1 Dec 2026 20:14:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796156049;
-	bh=g8cYFbDfRBHKbYFX/yZE0mueEYxCpDSqizUZUgW+h4g=;
+	s=k20260515; t=1796156050;
+	bh=TGeztfVh+mwCLYE5uUS57ybJJJiGWiRDA0qu3ESXREo=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=SiwcQXG4tH5rePsf0Uy94ANW3qjBddRHspm4QlO72QgoWzXAhBOP0h6gLqntnMssX
-	 TFsntcwzzYqMqrn3xxL/ZYg6Vas5Qes5CRAuZ9P3+TGGPqbXJP9rUormGf8Mck5tGz
-	 d/w9dzkyk5/eXhPikmIHncFNMr3d5RymDEnkH+MrVLfV5R2cBGaqJfWqObpKOwwYRX
-	 IX+T7G36coZVein4nCkni1k1Muz9PYpNMHKE8J50uGIsJtqrCfwwcfKFODp7h1l7bv
-	 g5Qeu6dwQHzexwxj/a5jyqWYMV5ZdViiT+E6q5qf479/drsOAPIdnkYBxTwBXgGVLv
-	 nfNpCYVsEhL1A==
+	b=XmP6ZL+1RDSVOvI9HVCuGvk99K984aggenIuLNnpTjvPLXKtos3tAkdzLI7O13DBd
+	 CnpvTaMg27QvBXn04tLMBe7UZqaUjvK/VMj8O+M8/EGVyV4neTNJtX193ID1t/slBv
+	 TfLhAstb6ld+XJozFrBMs0kJWrzw3uDWYnOPiV6ZBLjVDDbP+C1XHqJyRN4l0+VePu
+	 tCdq86Isus7cclzt8p3tohhq+9dwyyu3ZJzWBFgW8+jmZZ6/BW0Q8CHDUQqUPLwceh
+	 wZaLFH0C3xfhpstpK4Kz7HkHU06ZkKJVIPR1tCRrXWCxXhekWwkg3ubWTzs51pC4G+
+	 /X/zQOGhfODdg==
 Subject:
- Re: [PATCH mptcp-next v12 4/7] mptcp: handle SO_ZEROCOPY in setsockopt
+ Re: [PATCH mptcp-next v12 5/7] Documentation: msg_zerocopy: add MPTCP support
 From: netdev-bot+sashiko@kernel.org
 To: geliang@kernel.org
 Cc: mptcp@lists.linux.dev, tanggeliang@kylinos.cn, kuba@kernel.org
-Date: Tue, 01 Dec 2026 20:14:08 +0000
-Message-ID: <179615604892.3143.13876680126133922788@kernel.org>
-In-Reply-To: <04d1dc614279f7a7003ad5470b43bffb52ec1902.1796019473.git.tanggeliang@kylinos.cn>
-References: <04d1dc614279f7a7003ad5470b43bffb52ec1902.1796019473.git.tanggeliang@kylinos.cn>
+Date: Tue, 01 Dec 2026 20:14:10 +0000
+Message-ID: <179615605013.3143.13305468934241297477@kernel.org>
+In-Reply-To: <9211b5530d9dcedf2307274f01d56b21eb98e2fd.1796019473.git.tanggeliang@kylinos.cn>
+References: <9211b5530d9dcedf2307274f01d56b21eb98e2fd.1796019473.git.tanggeliang@kylinos.cn>
 X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -73,103 +73,88 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] This patch makes SO_ZEROCOPY settable on MPTCP sockets, which
-  makes the MSG_ZEROCOPY transmit path from commit "mptcp: add…
+- [Medium] This patch adds MPTCP to the MSG_ZEROCOPY documentation
+  alongside TCP.
 
 --
 
-mptcp: handle SO_ZEROCOPY in setsockopt
+Documentation: msg_zerocopy: add MPTCP support
 
-With this patch, MPTCP's SOL_SOCKET setsockopt dispatcher accepts
-SO_ZEROCOPY instead of returning -EOPNOTSUPP. A new helper sets
-SOCK_ZEROCOPY on the msk and all its subflows, and
-sync_socket_options() copies the flag to new subflows.
+This commit updates Documentation/networking/msg_zerocopy.rst to list
+MPTCP as a protocol that supports MSG_ZEROCOPY, alongside TCP, UDP and
+VSOCK. It also mentions MPTCP in the notification error queue and
+Loopback sections.
 
-> diff --git a/net/mptcp/sockopt.c b/net/mptcp/sockopt.c
-> index 922f6ae5c80cb..3391f7a9d9834 100644
-> --- a/net/mptcp/sockopt.c
-> +++ b/net/mptcp/sockopt.c
-> @@ -184,6 +184,31 @@ static int mptcp_setsockopt_sol_socket_tstamp(struct mptcp_sock *msk, int optnam
->  	return 0;
->  }
+> diff --git a/Documentation/networking/msg_zerocopy.rst b/Documentation/networking/msg_zerocopy.rst
+> index 78fb70e748b77..a06055f1243ad 100644
+> --- a/Documentation/networking/msg_zerocopy.rst
+> +++ b/Documentation/networking/msg_zerocopy.rst
+> @@ -7,8 +7,8 @@ Intro
+>  =====
 >  
-> +static int mptcp_setsockopt_sol_socket_zerocopy(struct mptcp_sock *msk, int val)
-> +{
-> +	struct mptcp_subflow_context *subflow;
-> +	struct sock *sk = (struct sock *)msk;
-> +
-> +	if (val != 0 && val != 1)
-> +		return -EINVAL;
-> +
-> +	lock_sock(sk);
-> +	sock_valbool_flag(sk, SOCK_ZEROCOPY, val);
+>  The MSG_ZEROCOPY flag enables copy avoidance for socket send calls.
+> -The feature is currently implemented for TCP, UDP and VSOCK (with
+> -virtio transport) sockets.
+> +The feature is currently implemented for TCP, MPTCP, UDP and VSOCK
+> +(with virtio transport) sockets.
 
 [Severity: Medium]
-Once this flag is set, mptcp_sendmsg() no longer clears MSG_ZEROCOPY.
-That makes the MPTCP zerocopy send path reachable from userspace for the
-first time. When the subflow route lacks NETIF_F_SG, does that path
-charge subflow memory that was never reserved?
 
-In mptcp_sendmsg_frag() in net/mptcp/protocol.c, the reservation is
-skipped for every zerocopy dfrag:
+With MPTCP listed here, the "Deferred copies" section of this file now
+covers MPTCP too:
 
-	if (!dfrag->ubuf) {
-		/* like TCP, allow some progress up to tcp_wmem[0] */
-		avail = tcp_wmem_schedule(ssk, copy);
-		...
+  reason, the kernel signals if data was completed with a copy, by
+  setting flag SO_EE_CODE_ZEROCOPY_COPIED in field ee_code on return.
+
+Does MPTCP report SO_EE_CODE_ZEROCOPY_COPIED when a subflow route lacks
+NETIF_F_SG?
+
+In mptcp_sendmsg_frag() in net/mptcp/protocol.c, the ubuf is attached
+whether or not the route has SG. The NETIF_F_SG check only decides
+whether SKBFL_PURE_ZEROCOPY is set:
+
+	if (dfrag->ubuf && !skb_zcopy(skb)) {
+		skb_zcopy_set(skb, dfrag->ubuf, NULL);
+		if (ssk->sk_route_caps & NETIF_F_SG) {
+			skb_shinfo(skb)->flags |= SKBFL_PURE_ZEROCOPY;
+			zc = true;
+		}
 	}
 
-The skb is only marked pure when the route has SG:
+mptcp_sendmsg() clears uarg_to_msgzc(ubuf)->zerocopy in only three
+cases:
 
-		if (dfrag->ubuf && !skb_zcopy(skb)) {
-			skb_zcopy_set(skb, dfrag->ubuf, NULL);
-			if (ssk->sk_route_caps & NETIF_F_SG) {
-				skb_shinfo(skb)->flags |= SKBFL_PURE_ZEROCOPY;
-				zc = true;
-			}
-		}
-	...
-	if (!zc)
-		sk_mem_charge(ssk, copy);
+  - PAGE_SIZE > U16_MAX + 1
+  - MSG_FASTOPEN or DEFER_CONNECT
+  - -EFAULT on the first chunk
 
-Without NETIF_F_SG, zc stays false and skb_zcopy_pure(skb) is also
-false. In that case sk_mem_charge() takes copy bytes out of
-ssk->sk_forward_alloc, but no sk_wmem_schedule() call ever reserved them.
+By contrast, tcp_sendmsg_locked() in net/ipv4/tcp.c handles the non-SG
+case directly:
 
-Can sk_forward_alloc go negative here? The proto memory_allocated and
-memcg counters also look under-counted by those bytes for as long as the
-skb sits in the write and retransmit queues. Those bytes would then
-bypass the tcp_mem and memcg limits. The counters only balance again
-when tcp_wmem_free_skb() uncharges skb->truesize.
+	if (sk->sk_route_caps & NETIF_F_SG)
+		zc = MSG_ZEROCOPY;
+	else
+		uarg_to_msgzc(uarg)->zerocopy = 0;
 
-For comparison, tcp_sendmsg_locked() only uses zerocopy when SG is
-present:
+On a non-SG MPTCP subflow, the user pages are copied later in the
+stack. Examples are __skb_linearize() called from validate_xmit_skb(),
+or ESP's skb_cow_data().
 
-		if (sk->sk_route_caps & NETIF_F_SG)
-			zc = MSG_ZEROCOPY;
-		else
-			uarg_to_msgzc(uarg)->zerocopy = 0;
+msg_zerocopy_alloc() always sets SKBFL_DONT_ORPHAN. Because of that,
+skb_orphan_frags() returns 0 and skb_copy_ubufs() never runs, so
+uarg->zerocopy stays 1. __msg_zerocopy_callback() then sends the
+completion without the flag:
 
-Even on its zerocopy path, TCP still calls tcp_wmem_schedule() for any
-skb that is not pure zerocopy.
+	if (!is_zerocopy)
+		serr->ee.ee_code |= SO_EE_CODE_ZEROCOPY_COPIED;
 
-sk_setup_caps() does not force NETIF_F_SG for non-offloaded xfrm routes,
-or when sk_gso_disabled is set. That means a subflow running over IPsec
-without offload, on a device with SG turned off, looks able to reach
-this path.
+Would MPTCP applications then never get the documented signal to stop
+using MSG_ZEROCOPY? This could happen with IPsec without hardware
+offload, with sk_gso_disabled set, or on a device without SG. It would
+also happen when only some subflows of a connection lack SG.
 
-The commit message of "mptcp: add MSG_ZEROCOPY support" says subflow
-skbs are always marked SKBFL_PURE_ZEROCOPY. That does not seem to hold
-in the no-SG case.
-
-Later patches in this series don't touch net/, so this still appears to
-be present at the end of the series.
-
-Should MPTCP fall back to copying when the subflow has no SG? Or should
-it reserve memory for non-pure zerocopy skbs, the way TCP does?
-
-> +	sockopt_seq_inc(msk);
-> +
+Should the MPTCP code clear ->zerocopy for non-SG subflows, as TCP
+does, before this document lists MPTCP alongside TCP?
 
 [ ... ]
 
