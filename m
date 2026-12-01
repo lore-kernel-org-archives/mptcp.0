@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796083714;
-	b=bHF51H3I0bUYbMiZwztWHx3ASNEqvQqJQmsS2Z4tfE1+stYhvZN+XgIReUwr8uFMF1L2
-	 kreMb5dWzeuZqsZBj/iBiPRB+n88zjT5P5bc71HJLNb1BKAJWAS+2E9vnSP+l19GaZEmC
-	 uH4rSWf7f2SN+ylTDHYydGWpHu5vZjII2OtrdQ2Bf82siEu7YFoD9aTn/APuSNpOIDFkQ
-	 /GOguiZhu2kzqpbmR4j1AMxVY7B/+4xGTbQDqeNrFOUN3Qgp3kUHiuWwdnJIoPx4p7+Nc
-	 L10o3uLJ1Ejk2Iu7sqH0Ek5gax80+kajFsHEaVqSgU/Ywa7/lZ2xe1dQmtpbsJOJKrQ==
+	t=1796083800;
+	b=quRiwxhE7PTi88FlIj68K0+vwRsB44U9RNziiDV8HjdnDAH/pJKMukSbmGMdY/YXQ39g
+	 +HEXNmy40mBiiTrhf7rj1JG9LcwGaqkAHfAPHm3xWAJUVgyCxzgOfsZ0X/dOKE1IDpF0p
+	 OVNveUFnejP9stNsIXadFaLQ8ca1yrWKbuXAmygmfuO+oDswqayCnTekvWP+uA5w9rTqV
+	 cPqLFrHl2QCo5yWvJYh2x/ditd5o4uPRldfFLCS0MDAA84TOHAZ09TJOENJb+Zg/xq/Zo
+	 Iqjl4vPRVQyKHJQZFP9IjSkp4WmFPfPKx06dFWtlzrcETBTqyrIwQywVz+F/QHdc5tw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796083714;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796083800;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=TpfV3XGxVaZaOE0hQUsACdbFdAVaGyDGAqd3ApIW89o=;
-	b=DeR+tHcJ9fFCNvxiNEN3LESICdrih8+c30fc4tW1TSu+LkVG/RN0qAFTmdPZPEBGt+kk
-	 2cHjbVuGjKQ02PzUF4LtCEgAnIwPOyawrXElX5JzfGKWQSCL3XYohbtdz95fj12z9NEGr
-	 gWR8ggFx2nxzR5vj5kXqRUzR3LVCpExx3e2bBynIpzl1XdrF8kL3UkrE58dm6W0+T+iQv
-	 1ajFPOwBze2jmHwvT+Km3kOTAzrxANGpgB8G3I6m0HoDRLhXy/rUrWUD61x+G9UnMe4dW
-	 8MSMJeJB7Aej6BIc8ArU8mBbnAg/IJsIcaFc0B1QPqTmaCdQjkP5m/DqfkY10j9cxnw==
+	bh=g502YRYwSsZHedxVq2OteO1o9+dmuJFr3kfA3E4BooM=;
+	b=Zr8WKrrowKYs/wbDqdj+MYGPelcjYk029KEuceAVR6TU8O2HSDaWQ58HkgXBQKPneHIh
+	 btdd0BZZX08Sk3MXP5Nx59LcaJnqJgjdUwwwOZIHg0VCWHyPl4mAb4h7WXTT85ejTZQNC
+	 9Py9uGqf+mrwY3ANIKtVeFuUx9wzGzYxSzcUIV/8BqxD6DfXFpt4gs2lYsLY4RmiH8QJV
+	 1TE4YLwiMiWzH9RYIKPDd6u4o2Gwf8sG8MDMC1pbdQFpUnwdoD1lgcD2W+FewhY0blzZe
+	 mE8HL4aW8KXMXNIv9wNpFNFiBXCdgxT/hQkHOdPKbcZ5u+DRyYaYPQPCSAbups8uzWw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--kuniyu.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=gYgPYigj;
-	arc=none smtp.remote-ip=209.85.215.198
-Received: from mail-pg1-f198.google.com (mail-pg1-f198.google.com [209.85.215.198])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Cl3Ofoec;
+	arc=none smtp.remote-ip=209.85.214.199
+Received: from mail-pl1-f199.google.com (mail-pl1-f199.google.com [209.85.214.199])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C6F4606A325
-	for <mptcp@lists.linux.dev>; Tue,  1 Dec 2026 00:08:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8C6F4606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23839606A31A
+	for <mptcp@lists.linux.dev>; Tue,  1 Dec 2026 00:09:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 23839606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--kuniyu.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=gYgPYigj
-Received: by mail-pg1-f198.google.com with SMTP id 41be03b00d2f7-cdb91e288d7so8574776a12.3
-        for <mptcp@lists.linux.dev>; Mon, 30 Nov 2026 16:08:34 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Cl3Ofoec
+Received: by mail-pl1-f199.google.com with SMTP id d9443c01a7336-2f074b87307so77057985ad.2
+        for <mptcp@lists.linux.dev>; Mon, 30 Nov 2026 16:09:59 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796083714; x=1796688514; darn=lists.linux.dev;
+        d=google.com; s=20260707; t=1796083798; x=1796688598; darn=lists.linux.dev;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=TpfV3XGxVaZaOE0hQUsACdbFdAVaGyDGAqd3ApIW89o=;
-        b=gYgPYigjwp5kmlTHWs8qzzNuYyYobEA+z9D+7Xd8jeTW/hSaK1VEDaFHSdNr8pFSDs
-         yz9rfcE6d8l5Nj0zcMgHFyQIXUKy2n5vU67qdrD0/go5riOeio9ZCSIX/EZP2kHUbRas
-         fsKsqrV4DuRijeitMX6AgCPlD5ERzJQcok/7xY0OgE+5J4n//Bm6WDFolZBPB+X7VdA/
-         wF9ktHDmskhgXWnmejvfo7ZsbW5mfn31Knkl9MwYmFSc9N0EeMaM89ssQbOptQxd36YR
-         JOuSBU9POnS3oA3W95IwDUAVW4KX3YWS+UfgsaMR6jbfhltf89vFSQkHhxycqDNLxvNE
-         F1Aw==
+        bh=g502YRYwSsZHedxVq2OteO1o9+dmuJFr3kfA3E4BooM=;
+        b=Cl3Ofoecq8q8d+MwVNTpzLM+I6AN/l5BQ6Tljlx63Lyg6LrHkFT0Ni3R2Zg4LW2ZWe
+         m39/xVzRWzbHzc7ApaoRmjccSP32s56tXCzHbGo6SciVEGpihtTk1Vd7iXqnLq/qox5T
+         c/dfZYwDvbBYMdr+SNeCRc5GS/0uHq3vqtCziZBV8Q8bf+ZVq1JkA/WDMnUl6lJx6mR/
+         INFEuLG1gWVVTsF3RGPpEEsosNypEHzcf8M50jbVnVO8cnkL51eOKXhDQecMfAaHI+CP
+         0k7TwQw9qYhLaGRSjWL99cZ7CqCjwLzRr2JdJGAPoCHf0dqXHuEzjaKDUZl05y06BztV
+         8HAw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796083714; x=1796688514;
+        d=1e100.net; s=20260707; t=1796083798; x=1796688598;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=TpfV3XGxVaZaOE0hQUsACdbFdAVaGyDGAqd3ApIW89o=;
-        b=wmRsmHbmLYmPIn7RzZOuCy2ziTZIGsPr+Uy1ECxiafUemJOfCdqTIjOmCfGZvunNS1
-         kWsMarE2sv2ilOIUOtKR/I2j4y6ckmqDL+qZ8bEvxeTK4qH1eCMqTvYYUzVV77QB21Bw
-         N6SIDZtVKOBcNf++edEtrxHDvYqeeD/qSircWSVAz6HSS8LwcyvCbiU+KXii8OMW2vhS
-         avbMjhqA2ifGsHjrgNg1x3/rlW0w4tCR6cNhpgCD2o0LLVV9nNwF7Hd/1UuhChJBH4HP
-         2ZHXwH+jmxvnYGQKIDd0+Vb0kRpB3NJvG/t3pdyuNhPSnk77uGtMPSCq78Pda/nE7O7I
-         jpIA==
-X-Forwarded-Encrypted: i=1; AL+hErH9TUs4skRyd3NWWjuP4TtkBaivDLANEfdKWjqWgTr0tALauW6qBHCzSv83Z/XKEKaR1a6aMg==@lists.linux.dev
-X-Gm-Message-State: APuU4Z9dqeW3+2cutZDsA1TeWohAqNByI5ReBM5c4Pwv+3tadr9kNBfY
-	/8qsMCCaKNsqkN6p5/HktESaPPqrrZHuEyGh3xW+hR3vY0UBd6XoapCQ7uVNWWxwDXAPw2laHLD
-	IJyB1GA==
-X-Received: from pfak2.prod.google.com ([2002:aa7:92c2:0:b0:88c:e369:e5a4])
- (user=kuniyu job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6a20:ef0e:b0:3f9:7db7:735d
- with SMTP id adf61e73a8af0-4014bc55759mr31274960637.36.1796083713336; Mon, 30
- Nov 2026 16:08:33 -0800 (PST)
-Date: Tue, 1 Dec 2026 09:08:32 +0900
-In-Reply-To: <e0925dd9-6c13-41e4-a2dd-9c7aa7dc25cc@redhat.com>
+        bh=g502YRYwSsZHedxVq2OteO1o9+dmuJFr3kfA3E4BooM=;
+        b=TKqyN3wZoPg562Ra5uaUIx4IrI15tkbWm79UEOahZTiCSMHNgYmbycQCkSCfaTRvAo
+         6dKLk/PRf4A4g/iHowfexOlWfmDixKTHW3LrccB4GqYAcT/csE4rCmYItdns1zdDsaNt
+         MvzPVdJqmMBKFeJ6gQOZ3wE5VmuQDK9/HnxmwX4WW03SgMIKeG23Tmagdpi66zEm4Zuj
+         rpohW34ov/3Oaqk8v40z1Mwn533PDUmExq5N9Jgw9lk3/WL37v647PQ41slu1Cd1hWpS
+         MiEcKsZpjmoWkbSEDxZMH7wJct1ShXMvNA+swTVvYrmPZOYhX0mg3TCC9FcyLI9eAknP
+         oYPg==
+X-Forwarded-Encrypted: i=1; AL+hErFfTAIDJkTMeCkDGfkyOuURnfCgACE0PA3riB0murp0ZYdo49KZ2LBuT0e7p/eMqBF6RLR3xA==@lists.linux.dev
+X-Gm-Message-State: APuU4Z+PGSDpA0aLqWdaLg6U8FDA47XPTdSZvd8rLW3kpDzHpEIn2q+I
+	tEJXjTfF4Bgvgj863OqNY1VRYszPqrQHE9O/9vUZ9HNNakEE6LvhGo9dfGCtxbemlakxYHOpxcH
+	bqptDcQ==
+X-Received: from plpj15.prod.google.com ([2002:a17:903:3d8f:b0:2ef:a836:c1be])
+ (user=kuniyu job=prod-delivery.src-stubby-dispatcher) by 2002:a17:902:db08:b0:2ef:dff3:47e7
+ with SMTP id d9443c01a7336-2f03f170f5amr375687765ad.33.1796083798212; Mon, 30
+ Nov 2026 16:09:58 -0800 (PST)
+Date: Tue, 1 Dec 2026 09:09:57 +0900
+In-Reply-To: <20261123-net-mptcp-misc-fixes-7-4-rc5-v1-7-278042217e8d@kernel.org>
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -79,67 +79,36 @@ List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
 Mime-Version: 1.0
 References: <20261123-net-mptcp-misc-fixes-7-4-rc5-v1-0-278042217e8d@kernel.org>
- <20261123-net-mptcp-misc-fixes-7-4-rc5-v1-1-278042217e8d@kernel.org> <e0925dd9-6c13-41e4-a2dd-9c7aa7dc25cc@redhat.com>
-Message-ID: <aw4P1be0lK_ZJCZ-@google.com>
-Subject: Re: [PATCH net 01/10] tcp: drain the queues of a listen() that fails
+ <20261123-net-mptcp-misc-fixes-7-4-rc5-v1-7-278042217e8d@kernel.org>
+Message-ID: <aw4QS3cNo4yWK_LV@google.com>
+Subject: Re: [PATCH net 07/10] net: add __sk_net_refcnt_upgrade() with a GFP mask
 From: Kuniyuki Iwashima <kuniyu@google.com>
-To: Paolo Abeni <pabeni@redhat.com>
-Cc: Neal Cardwell <ncardwell@google.com>, netdev@vger.kernel.org, mptcp@lists.linux.dev, 
-	Davide Caratti <dcaratti@redhat.com>, Chris Mason <mason@kernel.org>, stable@vger.kernel.org, 
-	"David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, Simon Horman <horms@kernel.org>, 
-	Willem de Bruijn <willemb@google.com>, Christoph Paasch <cpaasch@openai.com>, 
-	"Matthieu Baerts (NGI0)" <matttbe@kernel.org>, Mat Martineau <martineau@kernel.org>, 
-	Eric Dumazet <edumazet@kernel.org>, Geliang Tang <geliang@kernel.org>, 
-	Florian Westphal <fw@strlen.de>
+To: "Matthieu Baerts (NGI0)" <matttbe@kernel.org>
+Cc: Eric Dumazet <edumazet@kernel.org>, "David S. Miller" <davem@davemloft.net>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, 
+	Mat Martineau <martineau@kernel.org>, Geliang Tang <geliang@kernel.org>, 
+	Christoph Paasch <cpaasch@openai.com>, Florian Westphal <fw@strlen.de>, netdev@vger.kernel.org, 
+	mptcp@lists.linux.dev, Davide Caratti <dcaratti@redhat.com>, stable@vger.kernel.org, 
+	Neal Cardwell <ncardwell@google.com>
 Content-Type: text/plain; charset="us-ascii"
 
-On Mon, 30 Nov 2026 19:15:49 +0100, Paolo Abeni wrote:
-> On 11/23/26 14:24, Matthieu Baerts (NGI0) wrote:
-> > From: Chris Mason <mason@kernel.org>
-> > 
-> > If listen() fails on a TCP socket that has listened before, the sockets
-> > of connections from the earlier listen() can leak, together with their
-> > network namespace.
-> > 
-> > inet_csk_listen_start() sets TCP_LISTEN before it calls get_port() and
-> > hash(), and its error path sets TCP_CLOSE again, then purges the Fast
-> > Open RST queue since commit 342e62fd34c2 ("tcp: purge Fast Open RST
-> > queue when listen() fails"), but not the accept queue. Pending request
-> > socks outlive an earlier listen() and still point to the socket, so in
-> > TCP_LISTEN, inet_csk_reqsk_queue_add() adds them to the accept queue,
-> > with their new child. These entries, and the sockets that they hold,
-> > are never freed, since close() drains this queue only in TCP_LISTEN and
-> > the next listen() stores NULL in rskq_accept_head.
-> > 
-> > The fix used here is to call inet_csk_listen_stop() after the error path
-> > sets TCP_CLOSE, which also purges the RST queue, except for an MPTCP
-> > subflow, which needs mptcp_subflow_queue_clean() first: only its RST
-> > queue is purged here, and mptcp_listen() has to drain its accept queue,
-> > which is done in the next patch, "mptcp: drain the queues of a listen()
-> > that fails".
-> > 
-> > This issue has been found with the help of an LLM, and reproduced in a
-> > VM, with the reproducer shared with the original version of this patch,
-> > run as an unprivileged user: listen() failing with EADDRINUSE in a loop,
-> > while the connections of an earlier listen() complete. Without this
-> > patch, sockets were leaked, and network namespaces too when each round
-> > was in its own one, without any message from the kernel:
-> > 
-> >    result: request socks: 10000 made, 2535 left. Sockets: 33373 made, 5070 left
-> >    [...]
-> >    result: namespaces: 1000 made, 694 taken down, 306 left
-> > 
-> > Fixes: 079096f103fa ("tcp/dccp: install syn_recv requests into ehash table")
-> > Cc: stable@vger.kernel.org
-> > Signed-off-by: Chris Mason <mason@kernel.org>
-> > [ Shorter comments. Commit message: how the issue was found, and its
-> >    symptoms. On top of commit 342e62fd34c2, with a Fixes tag for the
-> >    accept queue. ]
-> > Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
-> @Kuniyuki, @Neal: an explicit ack would be appreciated here.
-
-Sorry I missed this.
-
-Looks good, thanks !
+On Mon, 23 Nov 2026 14:24:55 +0100, Matthieu Baerts (NGI0) wrote:
+> sk_net_refcnt_upgrade() gives a kernel socket a reference on its network
+> namespace, with a netns tracker allocated with GFP_KERNEL. The next
+> commit needs to do that for a socket created in atomic context: the
+> child of a kernel MPTCP listener, created when an MP_JOIN request is
+> accepted.
+> 
+> Add __sk_net_refcnt_upgrade(), taking the GFP mask to use, and make
+> sk_net_refcnt_upgrade() call it with GFP_KERNEL: no functional change
+> for the existing callers.
+> 
+> The 'Fixes' tag here below is the same as the one from the next commit:
+> this patch is needed to fix the issue introduced by this commit ID.
+> 
+> Fixes: 1729cf186d8a ("mptcp: create the listening socket for new port")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
 
 Reviewed-by: Kuniyuki Iwashima <kuniyu@google.com>
