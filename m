@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796247122;
-	b=Wjh7HUNiLKA0nsixy86aOKFqsKSnVY1tjzxwxW3GDjsDKBSBst1m71UCV8WD+oOglioL
-	 prO88n1+im5NcDgo1cVIB0JvX8hMne7zoLCswkNjJjIFGkS2IrQ2QEps9PdZ3zOXqKlkk
-	 DhB3oyEGHyuMZDRQ3suK+gnlW5rr3Tk7dV/Bs+QJxbrJ3vUA6Qfh+M90kKFFuwMBUht9g
-	 jHXnEMWx1o4tm84zOGApP9rnNWtcPxWp2JnNpP+LRJ6R8kHGiSnmcUWqTnf/t1ay81DxJ
-	 lVVoyvw96MgVP32m4SCnz5pUT6FoUWMRdKwdJcqhxYuwsBcba7B4icuRPJNzk1tK7MA==
+	t=1796247128;
+	b=Vs9TBNoi+g7MgW67PS9dEDAVhL6ZtLaAYpYN5PX8CRSAoAMjfL41ci5yTin/O54tTLFT
+	 cxPgtNqI7UmeILwN1LySpub+TNsMJpFGglRAs4b6PqqYc1lQ9SpgcT/s9hP/7cG/gmcbv
+	 NHx9S1rsiXhABqAlAcFqxiBjCO5iVIL9UeMU0Ho7qJfPr0EMlLXkzpCwpO3hrXChxl6Px
+	 d/3cvrx+aVdMXYB8cd4SbJ4j5x2oNboRlP5Vsl46xFAI/YuNWFynk3TswyHEbvDnyo0xa
+	 1PS+OvbpCpy2tidiAJFzC6Hr+7THnnZ9BoEbZCWf2BIE/kRXJgl+2Zrga6TplGSP/FQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796247122;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796247128;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=u2bf0jjqHgh4O0E12PwCIkTQklMDtPRdhhCZQc2OIMI=;
-	b=F76eyU1dYFHy/fVZYV9upyxqILSr35j21Szh425iZ3WpfOd1RVp9xFjJK5Mo8iL+Qu1t
-	 l+OSztWo0uMOXLx7z3i2IoJPG3G4HdMCNAVwNL0mV/FRs71qB23jljbm4dvP9z97Xo4Og
-	 JSt8la/KcsnPFvBa2HeRIffiijYTVvp0jDNqMSLKfMYeQrA7Qk3epiXZIj91Vg1xsGres
-	 AemmyscykZ3hkFAKEwlffWXWR9b4aDqe0MXVdxIqSC7SusU5FqkYeDb9fJ6Z4njhRvcw7
-	 aX4FcigzJBiwJynwvvBQKhlacToTiOr5sn0j3kJ/Qbu0asy5cbyJxAFYOWy7FXTwxFw==
+	bh=B7o7765GxGpZo3pyFPBoSGUufF/DATDXK0sGMtCzTcM=;
+	b=mAWIdD0fPVXW1uELBQSUBFGrZhMoPJz8+Y3UgFwuT8vLOVQaHSgs0rGzfvrOznPstlr5
+	 uTQUgEMfADBnJwC96Vf2Gq7zQzZS3syzvUtb5IU7y0suvJ+7Vzhr0j43hULH89XNUMXkT
+	 mXZy8knJ+rZwX7GSVj6+zonKJUGGmwSxeMDJGKDCSdsEfn445coul2AwChzviFaVy624h
+	 AVvi7L91WNmKbqDjZXzNm96ezEOIIkqANw2WFCO0YT8VFbZhe4RjlZ8YXZ2QXjNI5LGnU
+	 Nit7ltuaQ12b9ZOXSA94VAP9dkATjcTBq0tVPuK1wb/Eg8hGQ9iY/GVUlu+3EPkzd6g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZSxuhZ58;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nu3ihxxO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99300606A32C;
-	Wed,  2 Dec 2026 21:32:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EB90606A699;
+	Wed,  2 Dec 2026 21:32:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZSxuhZ58
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 22E161F0089B;
-	Wed,  2 Dec 2026 21:31:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nu3ihxxO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 99FF41F000C1;
+	Wed,  2 Dec 2026 21:32:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796247122;
-	bh=u2bf0jjqHgh4O0E12PwCIkTQklMDtPRdhhCZQc2OIMI=;
+	s=k20260515; t=1796247127;
+	bh=B7o7765GxGpZo3pyFPBoSGUufF/DATDXK0sGMtCzTcM=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=ZSxuhZ589FM7PjyibaGKFQsj6bQr7yLG8lEN61sqUFuJfFXmCbUunptH1W0IIohj6
-	 y1VXHlg+uj3TOLn/vB7NPcxUtCSrjDu5pgNVJ+3uCP4mdoQECZbsKP2meXcJdrOc09
-	 xbIpE+vONkDmWQ1RKQxrEWifEom3rrlkQomyDL/SdjR35zAiEzBt/HSKzDONtFXHi9
-	 t9GqjbNxbdu6AmKFUo+nGxLEtqqrzYzRQCzz2VR2z/Y7LtRpXetPrP0gE4uX4BRGEX
-	 /Kg2wPKXTw0KW5XWCWmqvuddpg+UdRsdhzJqe5fztYGQy3xioVlWjeZVKFAeyGe7xx
-	 XaRSK84e042Ew==
+	b=Nu3ihxxO9grbjx+n78Qt2EOk4lqH7q1tKg7VdkdndKQ2vHMJWvyKmA5a9pgfwxNeK
+	 xO/OGjNJA6RaWGPZ5T0DVtUCxgRPYkmG+CIV6dUa8MAQqakxV+6ZJsbQbCnE59p5Y0
+	 hwJgFoM1FWxpWPzoNPSn8ipditq/XTJQRHaKxCrPbASRfrN27mz3ExpYlu+WrNfBHK
+	 as1xahoBDM8bJJGKBSvmGJaWsvkXJFx5G82VxOoI+H8rwa9du44btWDKaz3ouxpxOc
+	 mBt+em2QIJ059CaY/Z//aepKi8YzPriXLvttD9+/o5g3FHUo4OuqUWOdn4M1YQ7ERG
+	 tP4xoAF+pVIxQ==
 From: "Matthieu Baerts (NGI0)" <matttbe@kernel.org>
-Date: Wed, 02 Dec 2026 22:29:34 +0100
-Subject: [PATCH net 4/9] mptcp: count orphans as TCP does
+Date: Wed, 02 Dec 2026 22:29:36 +0100
+Subject: [PATCH net 6/9] mptcp: wake up blocked senders when no sf left
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -54,7 +54,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261202-net-mptcp-misc-fixes-7-4-rc7-v1-4-9f03efcb1a17@kernel.org>
+Message-Id: <20261202-net-mptcp-misc-fixes-7-4-rc7-v1-6-9f03efcb1a17@kernel.org>
 References: <20261202-net-mptcp-misc-fixes-7-4-rc7-v1-0-9f03efcb1a17@kernel.org>
 In-Reply-To: <20261202-net-mptcp-misc-fixes-7-4-rc7-v1-0-9f03efcb1a17@kernel.org>
 To: Mat Martineau <martineau@kernel.org>, Geliang Tang <geliang@kernel.org>, 
@@ -65,116 +65,66 @@ To: Mat Martineau <martineau@kernel.org>, Geliang Tang <geliang@kernel.org>,
 Cc: netdev@vger.kernel.org, mptcp@lists.linux.dev, 
  "Matthieu Baerts (NGI0)" <matttbe@kernel.org>, stable@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3756; i=matttbe@kernel.org;
- h=from:subject:message-id; bh=sSAB7RD9RGdiCvZe2ar3HxWs8pDGmr0zoTs2PMc/vEc=;
- b=owGbwMvMwCVWo/Th0Gd3rumMp9WSGLIF+uwfKLIFm5xQMfKbY/on36s5xKOS74Ni0+cPYXN/V
- stIOOV0lLIwiHExyIopski3RebPfF7FW+LlZwEzh5UJZAgDF6cATGRaASPD5jkz5/6w5RH3XH3t
- acuxtRMts2QZemVXlC+8/vTanZ2hEgx/pVqdJz3e5x22XIDpqMWS/HMRB/0Ftk7u0lczqlF18C/
- mBAA=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2383; i=matttbe@kernel.org;
+ h=from:subject:message-id; bh=awS2l3eeAl5ed2x/qT8QUOxMW9zmij6Xzpy5K4eQX30=;
+ b=owGbwMvMwCVWo/Th0Gd3rumMp9WSGLIF+hzzl5X+ST1Yr7P54mOTtRVsH293chx9MXn+gvubT
+ 2qLu/2a0FHKwiDGxSArpsgi3RaZP/N5FW+Jl58FzBxWJpAhDFycAjCR6W8YGa5z+kd/bRY8IX7i
+ +Xuu6Ou769V/Gp/YpWAmcHVWVPqBDQsYGR55Wb/hffFKp++70FUJDsHecv8ttYerdG+yX2u+z/g
+ qmRkA
 X-Developer-Key: i=matttbe@kernel.org; a=openpgp;
  fpr=E8CB85F76877057A6E27F77AF6B7824F4269A073
 
-The MPTCP sockets orphaned by close() were not counted in
-tcp_orphan_count, contrary to TCP: tcp_max_orphans did not limit them,
-and they were not visible in /proc/net/sockstat.
+When an MPTCP socket moves to TCP_CLOSE because its last subflow is
+closed, after the close timeout or not, sk_shutdown was not updated, and
+no error was set in most cases. A thread blocked in send() was then
+never woken up for good.
 
-This is all the more needed since commit "mptcp: keep an orphan while it
-can send its data": an orphan can then be kept longer than its close
-timeout, e.g., as Sashiko noticed, by a peer acking the data at the TCP
-level only, without moving the DATA_ACK.
+Set SEND_SHUTDOWN in these cases: no more data can be sent. The blocked
+send() then returns EPIPE, as a send() called after the close timeout
+already does. Reporting another error first, e.g. ETIMEDOUT as TCP does
+after a timeout, would change the behaviour seen by the applications:
+this is left for net-next.
 
-Count them, and as TCP does, reset an orphan when there are too many
-orphans, or when TCP uses too much memory: at close(), and when its
-close timeout expires while it is kept to send its data. This is similar
-to what tcp_out_of_resources() does from the TCP timers, without the
-stricter limit for the stalled orphans. These resets are counted in
-TCPAbortOnMemory, not in a new MPTCP counter: the MPTCP orphans now
-share the TCP orphan count and limits.
+This was reported on GitHub, with a reproducer: the only subflow dies by
+RTO, and send() was never woken up, while it returned ETIMEDOUT after a
+few seconds with TCP. With this patch, send() returns EPIPE after the
+subflow timeout (like TCP) and the close timeout (by default at 60
+seconds). This is also validated with new Packetdrill tests, with the
+close timeout, and with a reset received in CLOSE_WAIT. Without this
+patch, send() stayed blocked in both cases:
 
-This has been found by a review agent, and validated with a script
-closing 8 connections whose peer doesn't read, with tcp_max_orphans set
-to 4: the MPTCP orphans were all kept, without being counted, while
-other orphans were reset. Now, only 5 or 6 are kept, vs 4 or 5 with TCP,
-which also checks the limit from the timers of its orphans.
+  close_timeout_blocked_send.pkt:24: runtime error: exiting while a blocking system call is in progress
+  close_wait_reset_blocked_send.pkt:25: runtime error: exiting while a blocking system call is in progress
 
-Fixes: e16163b6e2b7 ("mptcp: refactor shutdown and close")
+Fixes: 27e5ccc2d5a5 ("mptcp: fix dangling connection hang-up")
 Cc: stable@vger.kernel.org
-Reviewed-by: Mat Martineau <martineau@kernel.org>
+Closes: https://github.com/multipath-tcp/mptcp_net-next/issues/648
 Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
 ---
- net/mptcp/protocol.c | 24 ++++++++++++++++++++++--
- net/mptcp/protocol.h |  1 +
- 2 files changed, 23 insertions(+), 2 deletions(-)
+ net/mptcp/protocol.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
 diff --git a/net/mptcp/protocol.c b/net/mptcp/protocol.c
-index 96b3baef341f..fc8aad7e2fde 100644
+index 1f045348764a..e89ed0b1e421 100644
 --- a/net/mptcp/protocol.c
 +++ b/net/mptcp/protocol.c
-@@ -2840,6 +2840,16 @@ static bool mptcp_subflow_probe_timed_out(struct sock *ssk)
- 	return ret;
- }
- 
-+/* As TCP orphans: limited in number and memory */
-+static bool mptcp_orphan_oom(struct sock *sk)
-+{
-+	if (!tcp_check_oom(sk, 0))
-+		return false;
-+
-+	NET_INC_STATS(sock_net(sk), LINUX_MIB_TCPABORTONMEMORY);
-+	return true;
-+}
-+
- /* Before its DATA_FIN, keep an orphan while a subflow can send its data */
- static bool mptcp_orphan_keep(struct sock *sk)
- {
-@@ -2857,7 +2867,7 @@ static bool mptcp_orphan_keep(struct sock *sk)
- 		    tcp_jiffies32 - READ_ONCE(tcp_sk(ssk)->rcv_tstamp) <
- 		    2 * TCP_RTO_MAX &&
- 		    !mptcp_subflow_probe_timed_out(ssk))
--			return true;
-+			return !mptcp_orphan_oom(sk);
+@@ -2756,6 +2756,8 @@ static void __mptcp_close_ssk(struct sock *sk, struct sock *ssk,
+ 		} else if (sk->sk_state != TCP_ESTABLISHED ||
+ 			   msk->in_accept_queue) {
+ 			mptcp_set_state(sk, TCP_CLOSE);
++			WRITE_ONCE(sk->sk_shutdown,
++				   sk->sk_shutdown | SEND_SHUTDOWN);
+ 			mptcp_close_wake_up(sk);
+ 		} else {
+ 			mptcp_start_tout_timer(sk);
+@@ -3247,6 +3249,7 @@ static void mptcp_worker(struct work_struct *work)
+ 		mptcp_do_fastclose(sk);
+ 		mptcp_for_each_subflow_safe(msk, subflow, tmp)
+ 			__mptcp_close_ssk(sk, subflow->tcp_sock, subflow, 0);
++		WRITE_ONCE(sk->sk_shutdown, sk->sk_shutdown | SEND_SHUTDOWN);
+ 		mptcp_close_wake_up(sk);
  	}
  
- 	return false;
-@@ -3490,6 +3500,9 @@ static void __mptcp_destroy_sock(struct sock *sk)
- 	sk_stream_kill_queues(sk);
- 	xfrm_sk_free_policy(sk);
- 
-+	if (test_and_clear_bit(MPTCP_ORPHAN_COUNTED, &msk->flags))
-+		tcp_orphan_count_dec();
-+
- 	sock_put(sk);
- }
- 
-@@ -3579,8 +3592,15 @@ bool __mptcp_close(struct sock *sk, long timeout)
- 	/* all the subflows are closed, only timeout can change the msk
- 	 * state, let's not keep resources busy for no reasons
- 	 */
--	if (subflows_alive == 0)
-+	if (subflows_alive == 0) {
- 		mptcp_set_state(sk, TCP_CLOSE);
-+	} else if (sk->sk_state != TCP_CLOSE) {
-+		/* as TCP orphans: counted, and limited */
-+		tcp_orphan_count_inc();
-+		set_bit(MPTCP_ORPHAN_COUNTED, &msk->flags);
-+		if (mptcp_orphan_oom(sk))
-+			mptcp_do_fastclose(sk);
-+	}
- 
- 	sock_hold(sk);
- 	pr_debug("msk=%p state=%d\n", sk, sk->sk_state);
-diff --git a/net/mptcp/protocol.h b/net/mptcp/protocol.h
-index 7644651f01a8..05bf9c3f11b4 100644
---- a/net/mptcp/protocol.h
-+++ b/net/mptcp/protocol.h
-@@ -117,6 +117,7 @@
- #define MPTCP_FALLBACK_DONE	2
- #define MPTCP_WORK_CLOSE_SUBFLOW 3
- #define MPTCP_RTX_ENABLED	4
-+#define MPTCP_ORPHAN_COUNTED	5
- 
- /* MPTCP socket release cb flags */
- #define MPTCP_PUSH_PENDING	1
 
 -- 
 2.55.0
