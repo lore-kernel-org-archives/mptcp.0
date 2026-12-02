@@ -1,49 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796247113;
-	b=5p6PxLxRI15FJV5a3lLtO5rrMBKCMtDuGh5+rX7VCV4VnNGEXXDH9i4P0KFurAVYpK8R
-	 c2oaZ6hsxvX7zdNNvpoFK065H+/PNCN34DOIkYhLN8SV8dfj14DRrTwbHzP0zbNTIXiBP
-	 HyJCBfiwJMP8yDhgbYrT3iIR50hYDrF7CrWs9QqHHaddEtb6hWQ6llHaPRcBaP4ONyCXQ
-	 O3zhvn7OKJDFkPb/b5zBwUfeNh5yUtQcEuYC4XOXEUW0soIP4kWTZbBwsstAcGoj6J/8K
-	 lRprvUIziy+8j4rpqbsFxnIH8UQeDUpRqqrWoM5Xt+ZuRu/8OIkcdN0npuhMClz+4qg==
+	t=1796247116;
+	b=tCMBgVmVo4X44vRUXUe530kMO6OqC+j7ZeQigMcIKkjd/VCFnC3b9CeaXzHDRGQPqFFR
+	 oTV4UyO3cSUvn+8w+8J/BxeIfLbLFZayDjbrd2Efg/2VcQA53eOKLuVsNprahfExWhaI+
+	 C1HjaMApQcE3LwMbIG+yDNAMroakVskANXZG7XGZoXYTxTF14PLyWDLHaeLTeARNp7BU4
+	 Alsg50I6qdX7MzmlhEbWu9gUjiKe0f27aUjqN2W0AqM2mYF9Jp3FZOGddjQ6cWazKVDwA
+	 u++K9oQzMdA00GGedH63AQBMkPt/yXrrXFw086OAfOxeTsiKpO8do6vm6/USynED1Ug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796247113;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796247116;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=VOq1vfguNf6VeaqPdOIz/hfpWVdFyxoYXzvmKYeoLr0=;
-	b=RsGMNY5y7UocanyiV4ce5Szi+4H3PunGAMcYwBL4uzxPjKzkBXfQp+yny/TNNQqS22t5
-	 Cac8tfXWKB6uu7ieOr/RlJyihPmP73YcQiaDKNkuczuqD64ORTRxsCbBSXkkk3MsfsxVA
-	 pX5b56jQhn8lizwfAU4CXuquAH/wcxzMxmGWxteN38RQTdiGYEn64ttlfpKXHDQbZK+yv
-	 d/QgoTLp8zlrGBY0Aug5kkV6+v1wMVFr4qjgPQaiMNhvLOKQaybvA52p3lwBF6W8AxV4K
-	 dFQbEwjUT6fw58PuLNtt12Y/wNaWFLZKSLwgUqnMO4aE3ksWALSC3xGxPfsiY220YoA==
+	bh=BV4wMUPNbXCAPYABgwHQWVYTNE3NHB0TNbtw4oLBRpU=;
+	b=lB/jEqH3dS52/IjSL1mA87ng80Uskszz4FlagC1bhSw+/EKRjD6dB3DE+Wn4iEuKS/7z
+	 53Vo4/PrvxhOzmkAnj2mJlrWrFVqdU4pOZKGocK4u2mm0QBkYpKaeFrqWBTYqymYSuuoJ
+	 1K+LCgwTOHFdVYp/VSjrx0EQdCN0p/5EZ34ZKnZmNCCRe9/NV7zBdh4+gY+zoxcG3mEz0
+	 L7T32erQICRkbcGDoSW7tv1H1vBRz4PqKeZsTGFw97HGyNmcdP8wjOwMk921gZ2yNRqSd
+	 Ojt6NTEz3mMyV23/bykITi2yusw/VAc5ZTrG/QSrBLTq6vdpueWqUhVWR4F5ZFjCOlg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aehf7xbF;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CfK4V+yb;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7D5B606A322;
-	Wed,  2 Dec 2026 21:31:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7A1D606A322;
+	Wed,  2 Dec 2026 21:31:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aehf7xbF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 146041F0089B;
-	Wed,  2 Dec 2026 21:31:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CfK4V+yb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2897F1F00896;
+	Wed,  2 Dec 2026 21:31:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796247113;
-	bh=VOq1vfguNf6VeaqPdOIz/hfpWVdFyxoYXzvmKYeoLr0=;
+	s=k20260515; t=1796247116;
+	bh=BV4wMUPNbXCAPYABgwHQWVYTNE3NHB0TNbtw4oLBRpU=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=aehf7xbF1MH6i+oTvFbZzamfVdYe/+wo0chq29qNzMoZ0SkZWvhq8ZbZPD4yyOX9E
-	 89Ku8wQ07hsisKWepXBz720v3vAM6KHJhgpKdXn9YAMXTE7wiRbwgYxjSLCOvo26wj
-	 in/I7xC9T8UiVsEKg18KTZqB2fM+QsjLWk4rdsgZTW3exL6y4Srvzj2dXKtcmA1wC1
-	 yaaSbV2vhZc9iQxGnltpxZjpX5X+6aZMTUMJx6TR3Obk+SCfI661808JbuMVMYw4ad
-	 Dj5gvAveEUO7YrmnIC2AwC65cALp5zOB+TIlnTfZOAty7fHSdhd2Y0b5O9ze1VYBNA
-	 fssV36M4b/1AQ==
+	b=CfK4V+yb4RRr2uPaZMoEr+zVmZl9AIAk0QfR6yfV3oZlCQwV1FtlqA+WwTOkhjK58
+	 WnttNnN1hcEyfwVq3bihmiv3VXtLVuLaNqQzluWNVl204I2Ij7KEWYh9RHNhnfRVsj
+	 CM0BcDsMQcqq/x4QzMisid6i+w0MG5OMh5VOyPL33yKLLmRiTiWWp0hFzLQ90FFA5n
+	 Me4yI7MvbWriGiF/uMSfg0gGOIcGOXTW/ue8UM1avP1Zn9SZmHIsn+KATY1eTqpn8j
+	 lcTqbuLhc5uCEW0AaLcALi/USSYuoRTGopy6zNKRIIjQPQrslYgEBt7v0eCl4y55/u
+	 UVReNf/Az56+g==
 From: "Matthieu Baerts (NGI0)" <matttbe@kernel.org>
-Date: Wed, 02 Dec 2026 22:29:31 +0100
-Subject: [PATCH net 1/9] mptcp: pm: kernel: c-flag: keep local_addr_used in
- sync
+Date: Wed, 02 Dec 2026 22:29:32 +0100
+Subject: [PATCH net 2/9] mptcp: keep an orphan while it can send its data
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -55,7 +54,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261202-net-mptcp-misc-fixes-7-4-rc7-v1-1-9f03efcb1a17@kernel.org>
+Message-Id: <20261202-net-mptcp-misc-fixes-7-4-rc7-v1-2-9f03efcb1a17@kernel.org>
 References: <20261202-net-mptcp-misc-fixes-7-4-rc7-v1-0-9f03efcb1a17@kernel.org>
 In-Reply-To: <20261202-net-mptcp-misc-fixes-7-4-rc7-v1-0-9f03efcb1a17@kernel.org>
 To: Mat Martineau <martineau@kernel.org>, Geliang Tang <geliang@kernel.org>, 
@@ -64,69 +63,104 @@ To: Mat Martineau <martineau@kernel.org>, Geliang Tang <geliang@kernel.org>,
  Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, 
  Davide Caratti <dcaratti@redhat.com>
 Cc: netdev@vger.kernel.org, mptcp@lists.linux.dev, 
- "Matthieu Baerts (NGI0)" <matttbe@kernel.org>, stable@vger.kernel.org, 
- Yiming Qian <yimingqian591@gmail.com>
+ "Matthieu Baerts (NGI0)" <matttbe@kernel.org>, stable@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2171; i=matttbe@kernel.org;
- h=from:subject:message-id; bh=axcgn9bBC1LrGiL7ZTisRxYm/d9b66nYFjptypHpUzE=;
- b=owGbwMvMwCVWo/Th0Gd3rumMp9WSGLIF+mwcV4ffieOfedGh4c2vXtNbV2f3cfxIk3omuavoO
- tPWvw6uHaUsDGJcDLJiiizSbZH5M59X8ZZ4+VnAzGFlAhnCwMUpABP5EczI8Cs5MrY7K+3iQRX7
- Izs+PN04ff4rN5Yb+zM+ZBrN4SttLmRkaGF6eLC8zuDixX8lD8oyXqf0/fN4wT3BKCH+Z2Gf5JN
- 7nAA=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3583; i=matttbe@kernel.org;
+ h=from:subject:message-id; bh=AyhMNA66WRkOaygGQsogwq36/Mh+2ly45BoU9gQdeIQ=;
+ b=owGbwMvMwCVWo/Th0Gd3rumMp9WSGLIF+mzPP/jqX+dhWOTW887f80mR7yWeElMJ1d+tZ0pYy
+ l0ehxh1lLIwiHExyIopski3RebPfF7FW+LlZwEzh5UJZAgDF6cATMRNj5Fh04zUTc9DIs50X9x5
+ /JaI0dFCxm3s4ZVS58y5Q79Kc/svZmT4E9fWGm1Sukfl0bJgZ9FDV34FNfA0fV7zVMpW8lrs7oX
+ sAA==
 X-Developer-Key: i=matttbe@kernel.org; a=openpgp;
  fpr=E8CB85F76877057A6E27F77AF6B7824F4269A073
 
-The ID was marked as used before incrementing local_addr_used counter
-when the families were not matching.
+The close timeout of an orphaned MPTCP socket started at close(), and
+its expiry reset the connection, while some data could still be waiting
+for the peer to open its window: a peer reading slowly or pausing got a
+reset 60 seconds after close(), and lost the end of the data, while TCP
+delivers it.
 
-Marking endpoints as used while they are not can have an impact on the
-local_addr_used counter when endpoints not linked to the initial subflow
-are removed -- CAP_NET_ADMIN is required -- and active connections have
-such badly marked endpoints. In this case, the local counter will be
-decremented while it shouldn't. If the counter was already at 0, this
-warning will be emitted:
+This timeout is there for the DATA_FIN exchange, see commit d866ae9aaa43
+("mptcp: add a new sysctl for make after break timeout"), and for an
+orphan that can no longer send anything. So restart it when the DATA_FIN
+is sent, and when it expires before, as long as a subflow can still send
+the data, which is then pushed again: an established subflow, on which
+the peer acked something recently, at least the window probes. Until
+then, as for a TCP socket that is not orphaned, nothing limits how long
+the peer can keep its window closed, while it acks the window probes.
+The timeout still starts at close(): the subflows are not TCP orphans,
+so its expiry is the only check that the orphan can still send.
 
-  WARNING: net/mptcp/pm_kernel.c:1080 at __mark_subflow_endp_available+0x46/0x50, CPU#0: a.out/149
-  RIP: 0010:__mark_subflow_endp_available (net/mptcp/pm_kernel.c:1080 (discriminator 2) net/mptcp/pm_kernel.c:1076 (discriminator 2))
-  Call Trace:
-   mptcp_pm_nl_del_addr_doit (net/mptcp/pm_kernel.c:1112 net/mptcp/pm_kernel.c:1227)
-   genl_family_rcv_msg_doit (net/netlink/genetlink.c:1114)
+This was reported on GitHub, with a reproducer: a server writes 2 MB,
+then calls close(), while the client pauses before reading the rest.
+After a pause of 90 seconds, the client got ECONNRESET, while TCP
+delivered everything, as MPTCP now does. If the client vanishes instead,
+the orphan is now reset as TCP does.
 
-The fix is easy: increment local_addr_used similar to what is done in
-mptcp_pm_create_subflow_or_signal_addr() for the non C-flag case.
-
-Fixes: 4b1ff850e0c1 ("mptcp: pm: in-kernel: usable client side with C-flag")
+Fixes: e16163b6e2b7 ("mptcp: refactor shutdown and close")
 Cc: stable@vger.kernel.org
-Reported-by: Yiming Qian <yimingqian591@gmail.com>
-Closes: https://lore.kernel.org/20261006114409.117190-1-yimingqian591@gmail.com
-Reviewed-by: Geliang Tang <geliang@kernel.org>
+Closes: https://github.com/multipath-tcp/mptcp_net-next/issues/647
+Reviewed-by: Mat Martineau <martineau@kernel.org>
 Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
 ---
- net/mptcp/pm_kernel.c | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ net/mptcp/protocol.c | 31 +++++++++++++++++++++++++++++++
+ 1 file changed, 31 insertions(+)
 
-diff --git a/net/mptcp/pm_kernel.c b/net/mptcp/pm_kernel.c
-index f7396628490e..d465524902f0 100644
---- a/net/mptcp/pm_kernel.c
-+++ b/net/mptcp/pm_kernel.c
-@@ -584,13 +584,15 @@ fill_local_addresses_vec_c_flag(struct mptcp_sock *msk,
+diff --git a/net/mptcp/protocol.c b/net/mptcp/protocol.c
+index d6a07fa4b4e4..82a0cbe38192 100644
+--- a/net/mptcp/protocol.c
++++ b/net/mptcp/protocol.c
+@@ -2814,6 +2814,28 @@ static bool mptcp_close_tout_expired(const struct sock *sk)
+ 		  inet_csk(sk)->icsk_mtup.probe_timestamp + mptcp_close_timeout(sk));
+ }
  
- 		__clear_bit(local->addr.id, msk->pm.id_avail_bitmap);
- 
--		if (!mptcp_pm_addr_families_match(sk, &local->addr, remote))
--			continue;
--
- 		if (local->addr.id == msk->mpc_endpoint_id)
- 			continue;
- 
-+		/* Increment before checking families, similar to non C-flag */
- 		msk->pm.local_addr_used++;
++/* Before its DATA_FIN, keep an orphan while a subflow can send its data */
++static bool mptcp_orphan_keep(struct sock *sk)
++{
++	struct mptcp_sock *msk = mptcp_sk(sk);
++	struct mptcp_subflow_context *subflow;
 +
-+		if (!mptcp_pm_addr_families_match(sk, &local->addr, remote))
-+			continue;
++	if (!sock_flag(sk, SOCK_DEAD) || msk->snd_nxt == msk->write_seq)
++		return false;
 +
- 		msk->pm.extra_subflows++;
- 		i++;
++	mptcp_for_each_subflow(msk, subflow) {
++		struct sock *ssk = mptcp_subflow_tcp_sock(subflow);
++
++		/* a live peer acks at least the probes, every TCP_RTO_MAX */
++		if (__mptcp_subflow_active(subflow) &&
++		    tcp_jiffies32 - READ_ONCE(tcp_sk(ssk)->rcv_tstamp) <
++		    2 * TCP_RTO_MAX)
++			return true;
++	}
++
++	return false;
++}
++
+ static void mptcp_check_fastclose(struct mptcp_sock *msk)
+ {
+ 	struct mptcp_subflow_context *subflow, *tmp;
+@@ -3151,6 +3173,11 @@ static void mptcp_worker(struct work_struct *work)
+ 	if (test_and_clear_bit(MPTCP_WORK_CLOSE_SUBFLOW, &msk->flags))
+ 		__mptcp_close_subflow(sk);
+ 
++	if (mptcp_close_tout_expired(sk) && mptcp_orphan_keep(sk)) {
++		mptcp_start_tout_timer(sk);
++		__mptcp_push_pending(sk, 0);
++	}
++
+ 	if (mptcp_close_tout_expired(sk)) {
+ 		struct mptcp_subflow_context *subflow, *tmp;
+ 
+@@ -3392,6 +3419,10 @@ static void mptcp_check_send_data_fin(struct sock *sk)
+ 
+ 	WRITE_ONCE(msk->snd_nxt, msk->write_seq);
+ 
++	/* an orphan's close timeout is for the DATA_FIN exchange */
++	if (sock_flag(sk, SOCK_DEAD))
++		mptcp_start_tout_timer(sk);
++
+ 	mptcp_for_each_subflow(msk, subflow) {
+ 		struct sock *tcp_sk = mptcp_subflow_tcp_sock(subflow);
  
 
 -- 
