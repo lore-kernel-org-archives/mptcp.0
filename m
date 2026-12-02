@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796203565;
-	b=UWecAuZ0/X5p4PyA4h34vx4Ae/jzcxAgqSrLO+7YPML+hAkhZ3wcKKowhaAniNvaWi3f
-	 HVIokhWAZZJ++iVGqX6zXngjG2+ZZMFlFR9sLU3vnlecCp3rNXsWQJGrmE6n3RhmiqDzN
-	 zcBhyoHEMnlZka5Jpuya6kuUUJIO79W6nj7tbu9dpMZ0d0+MBTiESCYsJWssP0JlnC33b
-	 HJ2RejY5JzBH+w4SMADv2Axs/aMImcCXvi108JAB9d3NdZjLZsFn1VHaAoO2RdLNFCWAX
-	 DdQ/Wgc5eTRTk5yPJ0eo9CiDW3bIut/7/+n5OAl75XePIRMWU20yVhZ1Gc3rOrlHnTg==
+	t=1796203566;
+	b=rAiBtaVgrEKjThzySxrjSXIozbjaPiRM2hSv0BfW595DAik7Cz50o83GbBe78SQFl3Hj
+	 IHAoUl6OC/h/qVjxZJHkw+aPGrbicfgfiIh/9HtbPtqTN5boRzdZWFjBvC22o7sFL+gsD
+	 tCB3f7rPpLU6305+i+dT2qpCBJzzuxlLDWHzrnnQsr13rtdU/SbCde9+aWTb09jFpLw8i
+	 Jelm4r7ocpPqlB1VrT+uCkEc7f+tv/Lmn/IQ8Sgzb7F+sdRGzK7b4wbZl1S/pZrQGilVO
+	 KW8qDD6PUz7y1RBSYKkpqk5ynKgYwPYT4YSnQxPLsXiHtE5nuGrhRbEJmrsI8XGa+Kw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796203565;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796203566;
 	h=Received:DKIM-Signature:From:To:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=HXc8McMaH2yIExvoqtj/3lUCMjrwubEYKnlYCbHrYFs=;
-	b=ur12JoAfc4Ib9oa70xy/B6hoCLSY9b/0+tbh6J2qUKUXPckXxsHHc8RTnTekRoOuNAnR
-	 AM9GITgGlWtFdijuXSMrAQf+LJV9UT3aFyh0W43fojysKv4TeFsBlGNZQrATNENiGJioe
-	 xk7I81UoziSAeYiWQ+vFMe4QFj27E42n+I4dyXmRBzR86oL6rktN6qYgW1bX/18fupZIp
-	 68T13u66pPRY8Ibz6alji0tfb/RiAC48bmIvSrXzItJpcoItht6NjNse3spEr9k+IG28D
-	 r39P2KYG4BzN7R7PDp3H1rnEvJMheifeQbXRNhwusJYb+JLGTuPM1IytwrZdrMsDHrg==
+	bh=Jm6D6H9GCR40/LnRPePn1OdsX9OyVhUcoqyYbNLyGY4=;
+	b=nfzunnHyI6KriB5emGzgXfHPR+3IA0wL7KkoorxaZcSz8/wDeE2otTcI0QCpEJbwMI5F
+	 uDcWRJF62zA2eQajGVcbZGsqA1euOueUBVmHJQEDmWALOSdx3gguxyR+hjT4dVcrFD275
+	 YwFClpIoY5wx8M7/gflTuYXINeO150qw2Ki/HovjX0j7rRoMrnjaO2+cvd3ZZzqxjToIh
+	 r8u+tZvbXB2dOEQPza/Zf30DD1u4gNT50WUa8lnnu1qmZiIVGDkS+magxzMVEIV/km2ej
+	 QmJfJuh2z254O3Tqx+oCMr96W5O9WPHtxtKhI5MWb2YFD6mGM6+CgyX15zKldGcOLSg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XiAB1Jly;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HAKLr2T4;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28555606A32C
-	for <mptcp@lists.linux.dev>; Wed,  2 Dec 2026 09:26:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7908A606A336
+	for <mptcp@lists.linux.dev>; Wed,  2 Dec 2026 09:26:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XiAB1Jly
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CE4DA1F0089F
-	for <mptcp@lists.linux.dev>; Wed,  2 Dec 2026 09:26:03 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HAKLr2T4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 43E2B1F00896
+	for <mptcp@lists.linux.dev>; Wed,  2 Dec 2026 09:26:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796203564;
-	bh=HXc8McMaH2yIExvoqtj/3lUCMjrwubEYKnlYCbHrYFs=;
+	s=k20260515; t=1796203566;
+	bh=Jm6D6H9GCR40/LnRPePn1OdsX9OyVhUcoqyYbNLyGY4=;
 	h=From:To:Subject:Date:In-Reply-To:References;
-	b=XiAB1JlyATvGcrxMXFHcwTXlf+kAl2fSJhBfqA8r4vLYBlYyGOnb1e5YHVnMy9Uoe
-	 vERrSJL6NkQuRnL9sxGYBSyyrMHIiTIQSVfPl6+S5y3w3NKiQXx2l9JsI/mBjAsjh9
-	 GL2dxskz6EjIkZ1Mm7Ys6DndpMXdpEZrKhBiElfIuiV78C9ZBoLxPjj8Z8ZBwqvV3H
-	 yMtnvp0kXy9B75391km2BQo8yxioXecgs+mfTQQBkzzGhguCbOE/2jz2QBtmQhaoA6
-	 hm/tmUerTjJ4j7EdtgJzgIoVmi1IGv7RB8vJ3MNNUVr9eKZpb6UD5PY8t1iFlPh9A9
-	 O11JD9xRejP/w==
+	b=HAKLr2T4VjmPr4TEMhZjQTB9jMV8GmlPsiDm0iyJJ47svXsJAfbdvuDurxaUt7gzk
+	 KiXYiFOSlXp0UZSQHopewgvxZb5L/o2PvPIxF2AO2QlNwKKNUiUOUwAJVyFnO5Qdkf
+	 XQ/h4OEkIa7QJzaUxQH1XClaVR+KMtTF29+lNlqI5EnDK6ocAJ3D1O9HOZnZM6T+Pi
+	 zwJJLNPz+becHf6cJcn9eOSOlN0oTdiWrVrCD1B/fvQiLy8WaRPF/9uIrWG+FCugwW
+	 X9+UReZAxTgB8fJk9k7xqUcMdx8LBYQDjMZi8MKH3wq1z/ay4wXbdsPgZ1RwxclCjl
+	 mfwuMP/qyLxcQ==
 From: Geliang Tang <geliang@kernel.org>
 To: mptcp@lists.linux.dev
-Subject: [PATCH mptcp-next v30 4/9] mptcp: fix TFO SIOCINQ overflow in mptcp_inq_hint
-Date: Wed,  2 Dec 2026 17:25:40 +0800
-Message-ID: <cf64772fec8311fe93fa7e67973cc4e2da2f7d49.1796202728.git.tanggeliang@kylinos.cn>
+Subject: [PATCH mptcp-next v30 5/9] mptcp: drop the mptcp_ooo_try_coalesce() helper
+Date: Wed,  2 Dec 2026 17:25:41 +0800
+Message-ID: <76d75c8665ed11c96de63285804ff2ced241dfab.1796202728.git.tanggeliang@kylinos.cn>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <cover.1796202728.git.tanggeliang@kylinos.cn>
 References: <cover.1796202728.git.tanggeliang@kylinos.cn>
@@ -58,61 +58,87 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Geliang Tang <tanggeliang@kylinos.cn>
+From: Paolo Abeni <pabeni@redhat.com>
 
-On passive TFO the head skb's map_seq is -skb->len, so mptcp_inq_hint()
-computing "ack_seq - map_seq" yields iasn + len, usually >= INT_MAX, and
-SIOCINQ/FIONREAD/TCP_CM_INQ report INT_MAX. This also breaks receive
-buffer autotuning via mptcp_rcv_space_adjust().
+It's used to save an additional comparison for in-order skbs, but is
+also a barrier to remove CB offset. Remove the helper, let
+__mptcp_try_coalesce() always perform the sequence check and remove
+duplicate checks from the callers.
 
-Use mptcp_data_avail() (bytes_received - bytes_consumed) instead. Add the
-FIN byte (+1) when SOCK_DONE is set, or when not in fallback and
-mptcp_data_fin() reports ack_seq caught up; the fallback path is excluded
-since subflow_sched_work_if_closed() sets rcv_data_fin on any subflow
-close (including RST), which would count a spurious FIN byte.
-
-Fixes: f03afb3aeb9d ("mptcp: drop __mptcp_fastopen_gen_msk_ackseq()")
-Co-developed-by: Paolo Abeni <pabeni@redhat.com>
+Co-developed-by: Geliang Tang <geliang@kernel.org>
+Signed-off-by: Geliang Tang <geliang@kernel.org>
 Signed-off-by: Paolo Abeni <pabeni@redhat.com>
-Signed-off-by: Geliang Tang <tanggeliang@kylinos.cn>
 ---
- net/mptcp/protocol.c | 20 +++++++-------------
- 1 file changed, 7 insertions(+), 13 deletions(-)
+ net/mptcp/protocol.c | 21 ++++++---------------
+ 1 file changed, 6 insertions(+), 15 deletions(-)
 
 diff --git a/net/mptcp/protocol.c b/net/mptcp/protocol.c
-index c7c65ba86b3f..c400c6edd034 100644
+index c400c6edd034..bea3ec746a5f 100644
 --- a/net/mptcp/protocol.c
 +++ b/net/mptcp/protocol.c
-@@ -2487,22 +2487,16 @@ static bool mptcp_move_skbs(struct sock *sk)
- static unsigned int mptcp_inq_hint(const struct sock *sk)
+@@ -167,7 +167,8 @@ static bool __mptcp_try_coalesce(struct sock *sk, struct sk_buff *to,
  {
- 	const struct mptcp_sock *msk = mptcp_sk(sk);
--	const struct sk_buff *skb;
-+	u64 hint_val = mptcp_data_avail(msk);
+ 	int limit = READ_ONCE(sk->sk_rcvbuf);
  
--	skb = skb_peek(&sk->sk_receive_queue);
--	if (skb) {
--		u64 hint_val = READ_ONCE(msk->ack_seq) - MPTCP_SKB_CB(skb)->map_seq;
-+	if (hint_val >= INT_MAX)
-+		return INT_MAX;
- 
--		if (hint_val >= INT_MAX)
--			return INT_MAX;
-+	if (sock_flag(sk, SOCK_DONE) ||
-+	    (!__mptcp_check_fallback(msk) && mptcp_data_fin(sk, NULL)))
-+		hint_val += 1;
- 
--		return (unsigned int)hint_val;
--	}
--
--	if (sock_flag(sk, SOCK_DONE))
--		return 1;
--
--	return 0;
-+	return (unsigned int)hint_val;
+-	if (unlikely(MPTCP_SKB_CB(to)->cant_coalesce) ||
++	if (MPTCP_SKB_CB(from)->map_seq != MPTCP_SKB_CB(to)->end_seq ||
++	    unlikely(MPTCP_SKB_CB(to)->cant_coalesce) ||
+ 	    MPTCP_SKB_CB(from)->offset ||
+ 	    ((to->len + from->len) > (limit >> 3)) ||
+ 	    !skb_try_coalesce(to, from, fragstolen, delta))
+@@ -203,15 +204,6 @@ static bool mptcp_try_coalesce(struct sock *sk, struct sk_buff *to,
+ 	return true;
  }
  
- static int mptcp_recvmsg(struct sock *sk, struct msghdr *msg, size_t len,
+-static bool mptcp_ooo_try_coalesce(struct mptcp_sock *msk, struct sk_buff *to,
+-				   struct sk_buff *from)
+-{
+-	if (MPTCP_SKB_CB(from)->map_seq != MPTCP_SKB_CB(to)->end_seq)
+-		return false;
+-
+-	return mptcp_try_coalesce((struct sock *)msk, to, from);
+-}
+-
+ /* "inspired" by tcp_rcvbuf_grow(), main difference:
+  * - mptcp does not maintain a msk-level window clamp
+  * - returns true when  the receive buffer is actually updated
+@@ -351,7 +343,7 @@ static void mptcp_data_queue_ofo(struct mptcp_sock *msk, struct sk_buff *skb)
+ 	/* with 2 subflows, adding at end of ooo queue is quite likely
+ 	 * Use of ooo_last_skb avoids the O(Log(N)) rbtree lookup.
+ 	 */
+-	if (mptcp_ooo_try_coalesce(msk, msk->ooo_last_skb, skb)) {
++	if (mptcp_try_coalesce(sk, msk->ooo_last_skb, skb)) {
+ 		MPTCP_INC_STATS(sock_net(sk), MPTCP_MIB_OFOMERGE);
+ 		MPTCP_INC_STATS(sock_net(sk), MPTCP_MIB_OFOQUEUETAIL);
+ 		return;
+@@ -397,7 +389,7 @@ static void mptcp_data_queue_ofo(struct mptcp_sock *msk, struct sk_buff *skb)
+ 				MPTCP_INC_STATS(sock_net(sk), MPTCP_MIB_DUPDATA);
+ 				goto merge_right;
+ 			}
+-		} else if (mptcp_ooo_try_coalesce(msk, skb1, skb)) {
++		} else if (mptcp_try_coalesce(sk, skb1, skb)) {
+ 			MPTCP_INC_STATS(sock_net(sk), MPTCP_MIB_OFOMERGE);
+ 			return;
+ 		}
+@@ -790,8 +782,7 @@ static void __mptcp_add_backlog(struct sock *sk,
+ 	if (!list_empty(&msk->backlog_list))
+ 		tail = list_last_entry(&msk->backlog_list, struct sk_buff, list);
+ 
+-	if (tail && MPTCP_SKB_CB(skb)->map_seq == MPTCP_SKB_CB(tail)->end_seq &&
+-	    ssk == tail->sk &&
++	if (tail && ssk == tail->sk &&
+ 	    __mptcp_try_coalesce(sk, tail, skb, &fragstolen, &delta)) {
+ 		skb->truesize -= delta;
+ 		kfree_skb_partial(skb, fragstolen);
+@@ -909,7 +900,7 @@ static bool __mptcp_ofo_queue(struct mptcp_sock *msk)
+ 
+ 		end_seq = MPTCP_SKB_CB(skb)->end_seq;
+ 		tail = skb_peek_tail(&sk->sk_receive_queue);
+-		if (!tail || !mptcp_ooo_try_coalesce(msk, tail, skb)) {
++		if (!tail || !mptcp_try_coalesce(sk, tail, skb)) {
+ 			int delta = msk->ack_seq - MPTCP_SKB_CB(skb)->map_seq;
+ 
+ 			/* skip overlapping data, if any */
 -- 
 2.55.0
 
