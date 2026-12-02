@@ -1,48 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796247125;
-	b=b0ETK8eglWPGEcfGpHjwx+FlXxI5Xyvm+Ab02WsvKQ4x3L4LhxqnFxkDPIImeNJdYuYt
-	 0vWeGpV8D8lUg8dDAsEyQLnzQ3dJoyF/HTZUR3nnKVU/Egehv4ZxHMd8OT5kn1lJnYz2A
-	 kg9EYP+3j0eDadlvjLJ7qstO3pz3LA7OpTLscCpcAzpdmWXzZMDS3BS3tWR1fAz94n1al
-	 kR19klXlp/IDcibef8A0cQIm5ke0h3/f5R1jYvMQ8Xhmp/DpjIV3h8LJySLdOrZjBeLBO
-	 jP/zTGic3kRt/m3w3es3YmCdAoybInny9322ydDsDbXfHh1mQ+ZFDLInYOmzLlUvr0g==
+	t=1796247131;
+	b=Ky81Y0riAjO8ZxoKEaofFpLUIGz9+n7jHH3PhiTPJKKh/Z5CXdJUg6ys0c58W6/cEU67
+	 y4iOgHE5pyGfDXb644l/GOxATOf0ib6AbXpR5dHt8O2OkpDioFk+NzG4tFdtKMNQWQ7Po
+	 j+OSKXMnkfbPI9Dp8hPPXdF+TVykq4kBrBuHElBCYksWhkAXHG6ixu7bnZAF+vujb7EC8
+	 eDZKBKvuLZB89/wsWLWHWpBNpMRhzXEZ1inC9nuU/P6DRQ1j+Al7b3eCOvC6+fgyj0lph
+	 B+sV5eogR4GJZiswA4cKj7jdLWyX1+VVELkgCzt2pjl0OoaLrz5n8A/AyItagCe8ZHA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796247125;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796247131;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=Tnp5M2H1NRTdp8pHsz7WEO5yTE4xQGRbI4wpRzqM644=;
-	b=cu73kSbefwJY348D/5t8+EmEKLoPslQenvDa0ai5TSbu7lcmyWDjXk2OpTVxdJNDuiUc
-	 eru9EIxseaRjyr/FbikeJMsajle/m144ew+fXYkA6n5iJC7o9h5hOW69xriLiBOOhqD2I
-	 yyvynJXYWs3ChVXAJP4wCPxlQ7YZ9S5f8LgA0kVRdCP46QlYWhmPRaHCRUiSflvF++5eF
-	 t+BrRWQfFDcxiMlwF97HAcefWX5PiiyXIGUALKZiu8Qb348CpLq2lCiaU/vjniyB4ygRO
-	 GRCBKdOSijuj1+IJBrL9EQ5U+7r0OM702jaBP9E0dUC8g598VFK9FcINOEi6N3kYkgQ==
+	bh=K9ZJlT59nwcTitgWC03Bt3N52Ps4nGsDxhxS8uif1Mc=;
+	b=V3fu4ksZcMjkuRUpk+mXgIjo2Xl0Mm/MSNyhviw/CWJ0oM3MTKA68khJqMqKBHGNGjoP
+	 R52tjir3yxUawjg2SUApBUyqEx57nD378ILcUSBuv6WQpq2nWeT1ZE4D5jTDy4Gp9aS9u
+	 dMEC5WfLoOk5CAcQ9/ooOd2J7aIi2FzY9zJ5yRYN+lV+aUj/GlH1CJWguc98zakoBasZx
+	 /vzZCi5SGgZVUINqfa70ZWfOpdODoNFgO42O7mwpivPeKFcLsm66rJ+Xg809AyGgwdYV8
+	 lcjVYlJayEpayqR9f0CxDXKWCU/G+XGmXzBsmt102IDLvXBux40c9v6ilNEgsqDHaAg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hSAQcX8D;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="m7/b+mBN";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7167606A32F;
-	Wed,  2 Dec 2026 21:32:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 004D6606A32F;
+	Wed,  2 Dec 2026 21:32:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hSAQcX8D
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1E98B1F00919;
-	Wed,  2 Dec 2026 21:32:02 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m7/b+mBN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7A4721F0089C;
+	Wed,  2 Dec 2026 21:32:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796247125;
-	bh=Tnp5M2H1NRTdp8pHsz7WEO5yTE4xQGRbI4wpRzqM644=;
+	s=k20260515; t=1796247130;
+	bh=K9ZJlT59nwcTitgWC03Bt3N52Ps4nGsDxhxS8uif1Mc=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=hSAQcX8D1k/EVTgeXakrjM1C93NcagTYHdQbTzChGXl30IV2cPL9ZWx/tz/AMRHt3
-	 KQK16WpRbXxqf/6Dx+/aGye2u5ZnX4pFSiK7OQbo4rSCH4MPw5dcUEB53NID2zg2r4
-	 8D0tMWrIFoKjzfyJGaEYC7qdhLRmfkGvV+sHlE7eVZueT67znr11KWr3da1182zI+M
-	 DeIDqnR453k09R+QjWwXb8bE4X1fwr8ltk1hcB8zb1VCt8T9Cz22wlKbotM5PlB6zz
-	 8NCRNfCG8Oczmt686S3yF6C8dObu8+IIlDJsabW/6z9gBL6LN9vyntgsN/6mZ3Fo4K
-	 fk7ev4qIIgU7Q==
+	b=m7/b+mBNASf5noltVgy7wKBnp4B8P6qWDOroxlL3eLmPIjI/cw9TuddOytNGlIbEi
+	 nFGl6AWKJ8FGNMb59ZQrCV/ebB0DPELalWl54piZhCZRqmw+LPNGosc6+CwzomJbQK
+	 GbQAL0CTBW3j3Pn1r7r5U7yx1DVnNFIyFTPPp7lYKFUy8H+vJRYbo2wm7mTPaxf5Vb
+	 TIRYktvS/FKflfTDpfk3tZ4giuOMj7REb8IABTr58sBiqFO0Mu9N7ysgzgR9XM9/ws
+	 wZZB7SZHHzCsn3VA50PQB4ngnBn3d0+e5BHk9BDM+aLDv5MtQkr+DpgWPzGp5g2Wis
+	 9lJczJ84xhPtA==
 From: "Matthieu Baerts (NGI0)" <matttbe@kernel.org>
-Date: Wed, 02 Dec 2026 22:29:35 +0100
-Subject: [PATCH net 5/9] mptcp: return EOF after a DATA_FIN, as TCP does
+Date: Wed, 02 Dec 2026 22:29:37 +0100
+Subject: [PATCH net 7/9] mptcp: reclaim forward memory after coalescing
+ skbs
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -54,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261202-net-mptcp-misc-fixes-7-4-rc7-v1-5-9f03efcb1a17@kernel.org>
+Message-Id: <20261202-net-mptcp-misc-fixes-7-4-rc7-v1-7-9f03efcb1a17@kernel.org>
 References: <20261202-net-mptcp-misc-fixes-7-4-rc7-v1-0-9f03efcb1a17@kernel.org>
 In-Reply-To: <20261202-net-mptcp-misc-fixes-7-4-rc7-v1-0-9f03efcb1a17@kernel.org>
 To: Mat Martineau <martineau@kernel.org>, Geliang Tang <geliang@kernel.org>, 
@@ -63,172 +64,86 @@ To: Mat Martineau <martineau@kernel.org>, Geliang Tang <geliang@kernel.org>,
  Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, 
  Davide Caratti <dcaratti@redhat.com>
 Cc: netdev@vger.kernel.org, mptcp@lists.linux.dev, 
- "Matthieu Baerts (NGI0)" <matttbe@kernel.org>, stable@vger.kernel.org
+ "Matthieu Baerts (NGI0)" <matttbe@kernel.org>, 
+ Chris Mason <mason@kernel.org>, stable@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=6526; i=matttbe@kernel.org;
- h=from:subject:message-id; bh=a9nbfKpubXwtIwcHRlnd7Xo1v2ZlB128t0pzDyoMg8w=;
- b=owGbwMvMwCVWo/Th0Gd3rumMp9WSGLIF+hwO2giWHd/R7XvjoWpLk8Cab8cK3FJuTnCcVVKY0
- vRFz3tdRykLgxgXg6yYIot0W2T+zOdVvCVefhYwc1iZQIYwcHEKwEQOn2T4nzfFMTNF0yH92duP
- T8oWPj9zWPq12crYk88OfZhYvIRzchAjw7GzMgbz+E2iavO1w6uauJ5NX5veaFwW/C7j727hGE9
- DXgA=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2985; i=matttbe@kernel.org;
+ h=from:subject:message-id; bh=NQktYGrkhF9dobfoB4r3hpVbA0ZEFlP8gkq9gAoa5DQ=;
+ b=owGbwMvMwCVWo/Th0Gd3rumMp9WSGLIF+hx3MFlflgyrWHhH1qz4xtLz/dzKN2alnjdPdAtdE
+ RQwo6S5o5SFQYyLQVZMkUW6LTJ/5vMq3hIvPwuYOaxMIEMYuDgFYCJf1jEyvDf2vb7UruIW+3Fm
+ tn+3Ztbz7wxnfD9xwq+W0xeec1/p9WH4nxoiJ570YIGmVba4oGdIY7dXy8yUxt3e6WofPSalBps
+ xAQA=
 X-Developer-Key: i=matttbe@kernel.org; a=openpgp;
  fpr=E8CB85F76877057A6E27F77AF6B7824F4269A073
 
-Once an MPTCP socket has received a DATA_FIN, recv() returns the
-remaining data, then EOF. But if the connection was then reset, e.g. by
-an MP_FASTCLOSE, recv() returned an error after the data, e.g. EPIPE,
-instead of EOF as TCP does. A proxy resetting the other connection on
-read errors then dropped the data it still had to forward.
+From: Chris Mason <mason@kernel.org>
 
-As TCP does with a FIN, set SOCK_DONE when processing the DATA_FIN, and
-check it before the socket error in recvmsg(). With an MP_FASTCLOSE, the
-data still in the backlog is moved first, not to miss the DATA_FIN.
-After a fallback, a DATA_FIN is also emulated after a reset: only set
-SOCK_DONE after a FIN, not to hide a reset behind an EOF. This FIN is
-cleared when the first subflow is disconnected: emulate this DATA_FIN
-before scheduling the disconnection, and process it before
-disconnecting.
+If MPTCP sockets receive many small segments whose data stays queued,
+TCP can stall on the whole host, and an MPTCP server can be OOM killed
+in its memory cgroup, although almost no memory is in use.
 
-As with TCP, splice() then returns EOF too, and the error after an
-MP_FASTCLOSE depends on the state reached with the DATA_FIN, e.g. EPIPE
-in CLOSE_WAIT.
+When the MPTCP socket (msk) takes over an skb from a subflow,
+mptcp_borrow_fwdmem() adds skb->truesize to the sk_forward_alloc of the
+msk, and the subflow reserves new memory for the next skb. Both
+sk_forward_alloc and sk_rmem_alloc count against tcp_mem and the memory
+cgroup, but only sk_rmem_alloc has a limit, sk_rcvbuf, so what queueing
+the skb does not move to sk_rmem_alloc has to be released. But
+mptcp_try_coalesce() moves only the increase in truesize of the skb that
+receives the data, and skb_condense() in mptcp_data_queue_ofo() can
+lower skb->truesize, so the rest piles up in sk_forward_alloc.
 
-This was reported on GitHub, and is validated with new Packetdrill
-tests: data and a DATA_FIN are received, then an MP_FASTCLOSE; and
-after a fallback, data, a FIN and a reset. Without this patch, the
-second read() returned EPIPE in both cases:
+The fix used here is to return every whole page of sk_forward_alloc with
+sk_mem_reclaim(), in mptcp_try_coalesce() once the merged skb is freed,
+and in mptcp_data_queue_ofo() once the skb is queued.
 
-  receive_fastclose_after_data_fin.pkt:27: runtime error in read call: Expected result 0 but got -1 with errno 32 (Broken pipe)
-  v1_connect_tcpfallback_fin_reset.pkt:19: runtime error in read call: Expected result 0 but got -1 with errno 32 (Broken pipe)
+This issue has been found with the help of an LLM, and reproduced in a
+VM, with the reproducer shared with the original version of this patch:
+a remote peer sends 33000 segments of one byte after a hole in the data
+sequence, which are merged in the out-of-order queue. Without this
+patch, the memory forward-allocated by the MPTCP socket -- msk_f -- grew
+with each merged segment, above 29 MB, versus 3200 bytes with it:
 
-Note for the backports: the issue with an MP_FASTCLOSE comes from commit
-69800e516e96 ("mptcp: propagate fastclose error"), in v6.1. Before that,
-the modification in mptcp_check_fastclose() is not needed.
+  SNAP label=stage1-1-connections tcp_mem_pages=7168 [...] msk_f=29445248 [...]
+  [...] OFOQueue=33000 OFOMerge=32862 [...]
 
-Fixes: 15cc10453398 ("mptcp: deliver ssk errors to msk")
+With more connections, the original version of this patch reported that
+the TCP memory went above tcp_mem[2], stalling the other TCP
+connections, or that the memory cgroup went above its limit.
+
+Fixes: 9db5b3cec4ec ("mptcp: borrow forward memory from subflow")
 Cc: stable@vger.kernel.org
-Link: https://github.com/multipath-tcp/mptcp_net-next/issues/647
-Reviewed-by: Mat Martineau <martineau@kernel.org>
-Acked-by: Geliang Tang <geliang@kernel.org>
+Signed-off-by: Chris Mason <mason@kernel.org>
+[ Shorter comment. Commit message: the rest of the borrowed amount has
+  to be released + how the issue was found, and its symptoms. ]
 Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
 ---
- net/mptcp/protocol.c | 31 +++++++++++++++++++++++++++++--
- net/mptcp/subflow.c  |  7 ++++---
- 2 files changed, 33 insertions(+), 5 deletions(-)
+ net/mptcp/protocol.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
 diff --git a/net/mptcp/protocol.c b/net/mptcp/protocol.c
-index fc8aad7e2fde..1f045348764a 100644
+index e89ed0b1e421..8649e739ae50 100644
 --- a/net/mptcp/protocol.c
 +++ b/net/mptcp/protocol.c
-@@ -707,6 +707,10 @@ static void mptcp_check_data_fin(struct sock *sk)
- 		WRITE_ONCE(msk->rcv_data_fin, 0);
+@@ -196,6 +196,9 @@ static bool mptcp_try_coalesce(struct sock *sk, struct sk_buff *to,
+ 	sk_mem_charge(sk, delta);
+ 	kfree_skb_partial(from, fragstolen);
  
- 		WRITE_ONCE(sk->sk_shutdown, sk->sk_shutdown | RCV_SHUTDOWN);
-+		/* on fallback, also emulated after a reset: check for a FIN */
-+		if (!__mptcp_check_fallback(msk) ||
-+		    (msk->first && sock_flag(msk->first, SOCK_DONE)))
-+			sock_set_flag(sk, SOCK_DONE);
- 		smp_mb__before_atomic(); /* SHUTDOWN must be visible first */
- 
- 		switch (sk->sk_state) {
-@@ -934,6 +938,9 @@ static bool __mptcp_subflow_error_report(struct sock *sk, struct sock *ssk)
- 	 * destroy the msk as needed.
- 	 */
- 	ssk_state = inet_sk_state_load(ssk);
-+	/* a FIN received before still leads to EOF, as with TCP */
-+	if (sock_flag(ssk, SOCK_DONE) && mptcp_pending_data_fin(sk, NULL))
-+		sock_set_flag(sk, SOCK_DONE);
- 	if (ssk_state == TCP_CLOSE && !sock_flag(sk, SOCK_DEAD))
- 		mptcp_set_state(sk, ssk_state);
- 	WRITE_ONCE(sk->sk_err, -err);
-@@ -2437,6 +2444,9 @@ static int mptcp_recvmsg(struct sock *sk, struct msghdr *msg, size_t len,
- 			    !timeo)
- 				break;
- 		} else {
-+			if (sock_flag(sk, SOCK_DONE))
-+				break;
++	/* release what is left of the borrowed 'from' truesize */
++	sk_mem_reclaim(sk);
 +
- 			copied = sock_error(sk);
- 			if (copied)
- 				break;
-@@ -2756,6 +2766,8 @@ static void __mptcp_close_ssk(struct sock *sk, struct sock *ssk,
- void mptcp_close_ssk(struct sock *sk, struct sock *ssk,
- 		     struct mptcp_subflow_context *subflow)
- {
-+	struct mptcp_sock *msk = mptcp_sk(sk);
-+
- 	/* The first subflow can already be closed or disconnected */
- 	if (subflow->close_event_done || READ_ONCE(subflow->local_id) < 0)
- 		return;
-@@ -2763,12 +2775,21 @@ void mptcp_close_ssk(struct sock *sk, struct sock *ssk,
- 	subflow->close_event_done = true;
- 
- 	if (sk->sk_state == TCP_ESTABLISHED)
--		mptcp_event(MPTCP_EVENT_SUB_CLOSED, mptcp_sk(sk), ssk, GFP_KERNEL);
-+		mptcp_event(MPTCP_EVENT_SUB_CLOSED, msk, ssk, GFP_KERNEL);
- 
- 	/* subflow aborted before reaching the fully_established status
- 	 * attempt the creation of the next subflow
- 	 */
--	mptcp_pm_subflow_check_next(mptcp_sk(sk), subflow);
-+	mptcp_pm_subflow_check_next(msk, subflow);
-+
-+	/* On fallback, the FIN of the first subflow is cleared when it is
-+	 * disconnected: process the DATA_FIN emulated from it before.
-+	 */
-+	if (ssk == msk->first && __mptcp_check_fallback(msk) &&
-+	    READ_ONCE(msk->rcv_data_fin) && !sock_flag(sk, SOCK_DEAD)) {
-+		mptcp_move_skbs(sk);
-+		mptcp_check_data_fin(sk);
-+	}
- 
- 	__mptcp_close_ssk(sk, ssk, subflow, MPTCP_CF_PUSH);
- }
-@@ -2881,6 +2902,11 @@ static void mptcp_check_fastclose(struct mptcp_sock *msk)
- 	if (likely(!READ_ONCE(msk->rcv_fastclose)))
- 		return;
- 
-+	/* a DATA_FIN received before still leads to EOF, as with TCP */
-+	if (READ_ONCE(msk->rcv_data_fin))
-+		mptcp_move_skbs(sk);
-+	mptcp_check_data_fin(sk);
-+
- 	mptcp_token_destroy(msk);
- 
- 	mptcp_for_each_subflow_safe(msk, subflow, tmp) {
-@@ -3740,6 +3766,7 @@ static int mptcp_disconnect(struct sock *sk, int flags)
- 	atomic64_set(&msk->rcv_wnd_sent, 0);
- 
- 	WRITE_ONCE(sk->sk_shutdown, 0);
-+	sock_reset_flag(sk, SOCK_DONE);
- 	sk_error_report(sk);
- 	return 0;
- }
-diff --git a/net/mptcp/subflow.c b/net/mptcp/subflow.c
-index 054ee992904e..3c2aff563575 100644
---- a/net/mptcp/subflow.c
-+++ b/net/mptcp/subflow.c
-@@ -1379,9 +1379,6 @@ static void subflow_sched_work_if_closed(struct mptcp_sock *msk, struct sock *ss
- 	if (!skb_queue_empty(&ssk->sk_receive_queue))
- 		return;
- 
--	if (!test_and_set_bit(MPTCP_WORK_CLOSE_SUBFLOW, &msk->flags))
--		mptcp_schedule_work(sk);
--
- 	/* when the fallback subflow closes the rx side, trigger a 'dummy'
- 	 * ingress data fin, so that the msk state will follow along
- 	 */
-@@ -1390,6 +1387,10 @@ static void subflow_sched_work_if_closed(struct mptcp_sock *msk, struct sock *ss
- 	    mptcp_update_rcv_data_fin(msk, subflow->map_seq +
- 				      subflow->map_data_len, true))
- 		mptcp_schedule_work(sk);
-+
-+	/* after the 'dummy' data fin: mptcp_close_ssk() checks it */
-+	if (!test_and_set_bit(MPTCP_WORK_CLOSE_SUBFLOW, &msk->flags))
-+		mptcp_schedule_work(sk);
+ 	return true;
  }
  
- static bool mptcp_subflow_fail(struct mptcp_sock *msk, struct sock *ssk)
+@@ -421,6 +424,9 @@ static void mptcp_data_queue_ofo(struct mptcp_sock *msk, struct sk_buff *skb)
+ end:
+ 	skb_condense(skb);
+ 	skb_set_owner_r(skb, sk);
++
++	/* skb_condense() can shrink the truesize borrowed from the subflow */
++	sk_mem_reclaim(sk);
+ }
+ 
+ static void mptcp_init_skb(struct sock *ssk, struct sk_buff *skb, int offset,
 
 -- 
 2.55.0
