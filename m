@@ -1,94 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796273909;
-	b=QsjJf7UczSMg/hnEMG5Vs8hxeBuWb8ARRtI8n45bt5rYS9V5dTVWXbrq7II/fa6UJtno
-	 AT+XPVVkPEV9DKIhQ5nKCnD61lW9RoDlQ/pqaHAT04vQoCzNkS1uGtLbkFuk12iLfOrst
-	 ZKjnrpUJ2wxFEN26WP37fo75Fh3YPRlKUmsSuKmE8JggwfqKy1iV0qMSufiFp7xIAAN8D
-	 MHeB+Met0CfOZNRYxI6BiqVdtsffl+1siG8uS6zpY971ADfcr0vHJA13Qw94ddvkHoS4q
-	 MIkn0dNMdxA3CkXWLPf8CMzJB6qQKX/BI3yABpWz8qWZ0tv+G++XuNXEIHOjbwDP62A==
+	t=1796281241;
+	b=iknDUNO9olkfNGfnttfzIeyDeIakc2jxXwT1hBmnSsMJ0DNUC+cqMsHOrBUWp2s/cZrD
+	 V9bJBgJXs+GvhoOlxw+mWBE6iRirbFJhbIjDU18BEhoqa5qjH1YE0fbMksU4Y6y8WHXXq
+	 oG62ipRWvnjy0pyoYgG73dvHVUMbKjj03DPXMFQUXoGpUJsr0LvrRdZ4WzUSHPw9U4NVV
+	 fZpfAum32sFOtA+2znRFcq3cCgZ9LHm1SDfjF7NdjYMqJV73P9ZpvOd08v1JWthj0/rC2
+	 K1JaEW6HPmYJnskp2jMCmA8gGH7eYDLwvvCpxNA1GJ96NTOWJ1mUAsQV2iQJsNVSNyg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796273909;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Reply-To:
-	 In-Reply-To:References:Subject:Message-ID:Content-Transfer-Encoding:
-	 Date:MIME-Version:Content-Type;
-	bh=MHuigQBXWYYC0Wqju6zAe/Pcn3Dh6TF++1qIfow4Yv0=;
-	b=HlyookF5gvDGYbO/esgvwUiSvM6bHjSoRnpiapySGBgSTqI4pLHw2PrIG+3+mI3F0TNk
-	 rjkJFpwmw0VFoqqC3iVUK60V1zRtvAHhzkvBr7LiM7pvh9StFssfSmg50RE3hxrdY+Xha
-	 6RV9UmF5tPA80ObJjZySItsSthNhRvpW24na+FrPtsSuEV90xL2SqUNhkoqOzbnKAYyyr
-	 oGbboPU8awuPfq/5mZ8U7Ayqi79ckGia4b+9qkKN7zY2HDMeL7mJdis1TbtkjP8iYujlI
-	 TVaWSSS20qEucfNmGE1AkYlq4llCMoYoNLjsN/Idzef5pklG7rNPfXJOmq4vyf2KIZQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796281241;
+	h=Received:DKIM-Signature:From:To:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=BCRzqyR35cnUV39CDqY7T5t3ZORC5dHXz1b4ebN1vJs=;
+	b=2KgyABEx8i+1Bvu6zyQ5tcs34jQnqT3nEYx7rU56fekV5iVdl6XgxN9W+Q1jIP57pyp+
+	 zgF9Phy/3W/uzBCAye+klZq5iHUGU397aINVtlBn7d97vbd2CgCjJuZ8+p6SbeID8O/rF
+	 Eo17z4OnkM6dBodEd6jgigbZhjR2PHNfdkGQv7x7u3OqZm4f2qXC8Gp+umiIecvX35ojM
+	 FnXLTP3GOf+UEsz5bjwW3GeTTNJPxr6BHV+C2lOhey/X0hjS/703NSsKDr4rXqDMv77jF
+	 UfNlNCzVBNcD3DkwjliNgmIxb1OXJyjx7y3rtrLv8iqHuSQmHbz5mXvgt2ecClW3nVw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AfLZRtnP;
-	arc=none smtp.remote-ip=209.85.210.177
-Received: from mail-pf1-f177.google.com (mail-pf1-f177.google.com [209.85.210.177])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NgnTLHmM;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35016606A689
-	for <mptcp@lists.linux.dev>; Thu,  3 Dec 2026 04:58:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 35016606A689
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A42D5606A333
+	for <mptcp@lists.linux.dev>; Thu,  3 Dec 2026 07:00:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AfLZRtnP
-Received: by mail-pf1-f177.google.com with SMTP id d2e1a72fcca58-8c70c2ab5a2so5600894b3a.3
-        for <mptcp@lists.linux.dev>; Wed, 02 Dec 2026 20:58:29 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796273908; x=1796878708; darn=lists.linux.dev;
-        h=content-type:mime-version:date:content-transfer-encoding:message-id
-         :subject:references:in-reply-to:reply-to:cc:to:from:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=MHuigQBXWYYC0Wqju6zAe/Pcn3Dh6TF++1qIfow4Yv0=;
-        b=AfLZRtnPexVDvafMhCA2hr+QoSthEJF5cP34tcGfxOFU12Rt741Sf32zvoZbAg+kbn
-         Fy9MCLzX8YHbljBNxmssJFv2VdWvVYuVSJYL5KW1bMo0Jts9SKwxhtmv0NhbU9d8B0Cm
-         SuBCrBSMqkSFXPYsXBsM9Avb0Rf66gMO+x9VpkHtZNXGCusIvLgaZgCMEVMAbcb5S6x3
-         SmbBdu6sqZGsAp6i+3yCxCV5IQ9vcdygPrG7QjcLlcyvFXSHdXDm/n1AhQBHZVJoDu9/
-         JjdunqFhhsuUvziYfbKLfnz56gbsrE2g9JyWjqrIZTnp+RMZ7TtihIDjLKzf7A/ZBSAj
-         v8Lg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796273908; x=1796878708;
-        h=content-type:mime-version:date:content-transfer-encoding:message-id
-         :subject:references:in-reply-to:reply-to:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=MHuigQBXWYYC0Wqju6zAe/Pcn3Dh6TF++1qIfow4Yv0=;
-        b=K+4/zvMTWyyBFSfo4eDa0MHUP7mmeee80bQgWlgD4iLifWSb0+1h2BHdF/Vu/dYu9K
-         iHayD1Y2bx8aChYGeX+yYVZMLLiN8Eg8eqz7hI4rfaI2PEmQpyZadk/ZJNRZyAQmxLsd
-         zCSgevlIinkFgzGEyxlzQXFUB/AxkRb61tp0SIOovei3HiEH26YAJ32gTIhu5BXKiPGy
-         l0hD0sLLM0iHstDT4s0noqOpF0+WVv7AX5CA0vFx8+IoEAHt4XPHUHNp+YvAHVQAqSw+
-         f45jRiAVxuKN36lcbK8vlFpeBgEoJNnPTCkr39+Jewfet7i9O1GUflbqpCqemLneHXnK
-         jdeA==
-X-Gm-Message-State: APuU4Z/44OKgO+vpvkbQxfkeqj2EIQ435cjn6EXebEBcdUTIhbqbY64J
-	9RAjBA5/ZDrnat19COozLhrIKZKaSZnBUi/eFnv9BSBUXqG6bfRdlTLXYvUw
-X-Gm-Gg: AZFdTZf4GA/Qg2HaMAErpiRG0+bRbKNEESkPnazxDm4+087+z0PdTO82gzd0Grs+rSj
-	AphYLx5X9z0KtehCLanRDTUa4AKSf3YwYYcmQbYfpINlF6pvnekEui2ULLPdBQn1HGeBm2s2+si
-	+N72si8Ah1mxtswx4CVf77hPEuZgPELrgfyWRTAZszvoGMrFy8o4DPnJaBKzbqvtcofUb050l3D
-	yYnNFH2TlgwC40erE5J92HqJZOHgG5vZHcC1WnejBtshrVZDqwB3LbEUm9OuNcK0l8t3JIIQrJr
-	c52BXx/xUkARH1nCHg8prYO2HxPmHBUPQ1Fx+QkH7XC6pQ22JNPZPx5E3lYrQsR0Iq6DUNnutwt
-	7VaSBObgxhjt2ErtHQx0/YYV6aHjfeGJ59HJUoznd3rWb4T6M49bTvfV89tPT/e5ZYOny0pIYoI
-	dMPqdq0zBBOfxPG9TSB56ldGvNCvLBJv87B7MS0m/peSAdmGIaPGmjQoHA1+NGRG4oivA7CXtPo
-	HWVzSOjBmSE4s9tVo0ZFolZAVJ6FYupJT8VRu+geki9U/YHqqScUIw9ueuzCgdgYn68XabRR0lO
-	tQsT8McOmiVVzBBalggVL+jMS7BaIPMC2zQN2br3
-X-Received: by 2002:a05:6a20:9e47:b0:40c:70dc:13ab with SMTP id adf61e73a8af0-40c70dc17e2mr19396936637.80.1796273908317;
-        Wed, 02 Dec 2026 20:58:28 -0800 (PST)
-Received: from github.com ([68.220.61.12])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-cde6d028a54sm21509305a12.18.2026.12.02.20.58.27
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 20:58:27 -0800 (PST)
-From: MPTCP CI <wpasupplicant.patchew@gmail.com>
-To: Gang Yan <yangang@kylinos.cn>
-Cc: mptcp@lists.linux.dev
-Reply-To: mptcp@lists.linux.dev
-In-Reply-To: <cover.1796269554.git.tanggeliang@kylinos.cn>
-References: <cover.1796269554.git.tanggeliang@kylinos.cn>
-Subject: Re: [PATCH mptcp-next v9 0/4] prepare interfaces for kTLS and
- sockmap support
-Message-ID: <429fbaaf-be22-7aa7-c4b7-34f43be07a19@gmail.com>
-Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 04:58:26 +0000
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NgnTLHmM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8A98E1F000C1
+	for <mptcp@lists.linux.dev>; Thu,  3 Dec 2026 07:00:40 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796281241;
+	bh=BCRzqyR35cnUV39CDqY7T5t3ZORC5dHXz1b4ebN1vJs=;
+	h=From:To:Subject:Date;
+	b=NgnTLHmM8T1cynvj0WwRlItu316QmAOM2eDp1E/q8kVc8GmUkUpLtFNM/ghJ70DIa
+	 pRgnNS4VS3wcdJ5axGeYrQTMbH4nwkJC6b88eAv4DiT0XC0t8sCPjp+gg/pEqZyfFz
+	 AWSCynosEFnVIrHbDxoy6BluAhDoBamsKA5jMEcnRAwd+OfSgvysE19ctmUCNnBYJX
+	 Vqd0IrKu+/+9rlgWSwK6dJ+h5UyNSAJp43C/x2Ewlj75MUKOFROVvDgLoI0NtUjRtB
+	 AJmjtZoikOVG3obiaOGPZg5EYr/NO8dxBd7TKFTCYPdRBafA7Q6HDhn/BuEow4DJvQ
+	 Y8ovSld90oUrg==
+From: Geliang Tang <geliang@kernel.org>
+To: mptcp@lists.linux.dev
+Subject: [PATCH mptcp-next v10 0/4] prepare interfaces for kTLS and sockmap support
+Date: Thu,  3 Dec 2026 15:00:28 +0800
+Message-ID: <cover.1796281059.git.tanggeliang@kylinos.cn>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -98,61 +54,110 @@ List-Unsubscribe: <mailto:mptcp+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
 
-Hi Gang,
+From: Geliang Tang <tanggeliang@kylinos.cn>
 
-Thank you for your modifications, that's great!
+v10:
+ - patch 1, clear app_limited flag in __subflow_push_pending.
 
-Our CI did some validations and here is its report:
+v9:
+ - Move SIOCINQ patches out of this set.
+ - patch 1, add app_limited flag in struct mptcp_sock, call
+   tcp_rate_check_app_limited in __subflow_push_pending instead of
+   mptcp_sendmsg.
+ - https://patchwork.kernel.org/project/mptcp/cover/cover.1796269554.git.tanggeliang@kylinos.cn/
 
-- KVM Validation: normal (except selftest_mptcp_join): Unstable: 1 failed =
-test(s): packetdrill_sockopts =E2=9A=A0=EF=B8=8F=20
-- KVM Validation: normal (only selftest_mptcp_join): Success! =E2=9C=85
-- KVM Validation: debug (except selftest_mptcp_join): Success! =E2=9C=85
-- KVM Validation: debug (only selftest_mptcp_join): Success! =E2=9C=85
-- KVM Validation: btf-normal (only bpftest_all): Success! =E2=9C=85
-- KVM Validation: btf-debug (only bpftest_all): Success! =E2=9C=85
-- Perf: Unstable: error:sched-mem-pressure(2) regression:sched-bbr =
-validation:sched-bbr validation:sched-loss(2) =E2=9A=A0=EF=B8=8F  (61 new =
-outliers to review)
-- Task: https://github.com/multipath-tcp/mptcp_net-next=
-/actions/runs/47033591043
+v8:
+ - patch 1: change mptcp_inq_hint() to maintain TCP semantics by adding 1
+   to hint_val when RCV_SHUTDOWN is set or sk_state is TCP_CLOSE, matching
+   TCP behavior where FIN consumes a sequence number.
+ - patch 2: update the test.
+ - patches 3-7: no changes.
+ - https://patchwork.kernel.org/project/mptcp/cover/cover.1794826541.git.geliang@kernel.org/
 
-Initiator: Patchew Applier
-Commits: https://github.com/multipath-tcp/mptcp_net-next/commits/98eee6d33d=
-a7
-Patchwork: https://patchwork.kernel.org/project/mptcp/list/?=
-series=3D1230149
+v7:
+ - patch 1: add 1 to hint_val when RCV_SHUTDOWN is set to include the FIN
+   byte, matching the previous ack_seq - map_seq behavior. Simplify the
+   EOF condition accordingly.
+ - patch 2: replace poll()-based check with a wait_for_remote_key() helper
+   that polls MPTCP_INFO until MPTCP_INFO_FLAG_REMOTE_KEY_RECEIVED is set,
+   ensuring the third ACK has been processed before checking SIOCINQ. Add
+   SOL_MPTCP fallback definition and handle ENOPROTOOPT/EOPNOTSUPP for
+   TCP or fallback sockets.
+ - patches 3-7: no changes.
+ - https://patchwork.kernel.org/project/mptcp/cover/cover.1794053683.git.tanggeliang@kylinos.cn/
 
+v6:
+ - patch 2: add Fixes tag, and use '-net' prefix.
+ - patch 3: remove poll() call, check SIOCINQ directly after accept().
+ - patch 6: add READ_ONCE() for msk->flags and msk->cb_flags reads in
+   mptcp_rate_check_app_limited() to annotate intentionally racy accesses.
+ - update commit logs.
+ - https://patchwork.kernel.org/project/mptcp/cover/cover.1793860134.git.tanggeliang@kylinos.cn/
 
-If there are some issues, you can reproduce them using =
-the same environment as
-the one used by the CI thanks to a docker image, e.=
-g.:
+v5:
+ - patch 2: new patch - rewrite mptcp_inq_hint() to use mptcp_data_avail()
+   instead of ack_seq - map_seq, completely avoiding TFO overflow issues.
+ - patch 3: new patch - add TFO SIOCINQ overflow detection in
+   mptcp_connect test to catch INT_MAX returns on TFO connections.
+ - patch 4: mptcp_inq() now returns INT_MAX instead of 0 when avail >=
+   INT_MAX. Removed mptcp_inq_hint() changes (moved to patch 2).
+ - patch 6: replace mptcp_rtx_head() check with MPTCP_WORK_RTX and
+   MPTCP_RETRANSMIT flag checks in mptcp_rate_check_app_limited() to
+   properly detect pending retransmissions without data race issues.
+ - https://patchwork.kernel.org/project/mptcp/cover/cover.1793676064.git.tanggeliang@kylinos.cn/
 
-    $ cd [kernel source code]
-    $ docker run -v "${PWD}:${PWD}:rw" =
--w "${PWD}" --privileged --rm -it \
-        --pull always =
-mptcp/mptcp-upstream-virtme-docker:latest \
-        auto-normal
+v4:
+ - patch 2: fix mptcp_inq_hint() to return 0 instead of INT_MAX on
+   passive TFO overflow (ack_seq - map_seq >= INT_MAX).
+ - patch 4: add mptcp_rtx_head(sk) to the early-return check in
+   mptcp_rate_check_app_limited() so pending retransmissions also
+   prevent false app-limited marking.
+ - patch 5: update comment message.
+ - https://patchwork.kernel.org/project/mptcp/cover/cover.1793588257.git.tanggeliang@kylinos.cn/
 
-For more details:
+v3:
+ - patch 2: drop DATA_FIN subtraction in mptcp_inq(), remove the
+   intermediate 'answ' variable and return (unsigned int)avail
+   directly. Update commit message accordingly.
+ - https://patchwork.kernel.org/project/mptcp/cover/cover.1793324316.git.tanggeliang@kylinos.cn/
 
-    https://github.com/multipath-tcp/mptcp-upstream-virt=
-me-docker
+v2:
+ - drop the patch "prevent dummy DATA_FIN on RST in fallback mode".
+ - keep mptcp_inq_hint in mptcp_ioctl unchanged.
+ - use mptcp_data_avail in mptcp_inq.
+ - add msk_owned_by_me check in mptcp_sendmsg_locked.
+ - https://patchwork.kernel.org/project/mptcp/cover/cover.1793258749.git.tanggeliang@kylinos.cn/
 
+v1:
+ - https://patchwork.kernel.org/project/mptcp/cover/cover.1792999988.git.tanggeliang@kylinos.cn/
 
-Please note that despite all the efforts that have been already=
- done to have a
-stable tests suite when executed on a public CI like here, =
-it is possible some
-reported issues are not due to your modifications. =
-Still, do not hesitate to
-help us improve that ;-)
+This series was previously posted as part of "Reduce the differences
+between TCP and MPTCP for TLS usage" v15. It creates the mptcp_inq()
+and mptcp_sendmsg_locked() interfaces that are required for the upcoming
+MPTCP kTLS and MPTCP sockmap implementations.
 
-Cheers,
-MPTCP GH Action bot
-Bot operated by Matthieu Baerts (NGI0 =
-Core)
+The series has been rebased and no longer depends on Paolo's CB layout
+refactoring patches (mptcp: drop the mptcp_ooo_try_coalesce() helper,
+mptcp: drop the cant_coalesce CB field, mptcp: remove CB offset field,
+mptcp: sync mptcp skb cb layout with tcp one, mptcp: defer read_sock
+cleanup to mptcp_worker). Those patches are more complex and will be
+sent in a separate series.
+
+Gang Yan (1):
+  mptcp: update mptcp_check_readable
+
+Geliang Tang (3):
+  mptcp: track app-limited state in mptcp_sendmsg
+  selftests: mptcp: sockopt: check app_limited
+  mptcp: add sendmsg_locked to proto_ops
+
+ net/mptcp/protocol.c                          | 51 ++++++++++++++++---
+ net/mptcp/protocol.h                          |  3 +-
+ .../selftests/net/mptcp/mptcp_sockopt.c       |  7 +++
+ 3 files changed, 53 insertions(+), 8 deletions(-)
+
+-- 
+2.55.0
+
