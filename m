@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796318320;
-	b=g8gLaOs8LxzNeYpygPN9NQwnEZNn4BkSi4nrnmqByN95Sk4cBzJf2OHfCifqPMPl8Eh1
-	 zz1fktrA6AAUU2jXhcBBbBUmitEIEDlU5Dwri3p0QG4nxB+yfOm3sy7REfb0E+uhNW9cb
-	 Sp1iOoXfkKuECI+EzQiQROXMhHA+zHVkC4u9XJt8mBzLl+VFsZ/fsScs/f+Tyiqjd56wQ
-	 AsesEHbDlhMOE7R+IGccRCZ77M2TIWO/gHnxi6mfEAW2vDzK1kUxf+t5fklMsLWvorc4R
-	 FtYkN3vyOkLo6JSfTkPHSIztiXQm1F27U/aJeQOTWu0qp0NZ5c8mCA5WH/Gq/c9b60w==
+	t=1796318984;
+	b=tzIVrmX5jDIj1fzNDrDQth7QrS76Qq3KScWwwn8+BH/iq1b2855pfPImQJt/mIL0ulSl
+	 vKsuj8FQZWCRJ0UKm2TeC7d73plc84fUiRovljEYyd2qwL/cGIzka7a0AR0xUWP/I7/7Z
+	 ya+a7hAq4XUz902Z+ZhxawnfxlvrkVRp5V2M8trD6XKxucPKmx7JuqBm9goYFDhIcNjzw
+	 fKa66whPZ9FIfvZFgnPco5h98jIzBShPMrqE9SzyIod+cqbfHxzLjJHHmS4/oXDLIMvFj
+	 1z8BMQLcAx1tMkdHLSMjxtw+fzXAtf/PY4HeS1JrrP2vKT81qIbvAK2vUWk4nGSk7ZA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796318320;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796318984;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:Content-Language:To:References:From:Cc:Autocrypt:Organization:
+	 Subject:Content-Language:To:References:From:Autocrypt:Organization:
 	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=HTFhm08sqYbpC5hHUCK1soqAHd5QrPuw9ria60pzQ0E=;
-	b=RDVNVAgRaoaYE/k4d21NP1WINu0Lr1clLp+AT9OQIkjsn+WJHNONXJH1/9CitaLVD/2d
-	 AUH1aThsCSua2/aoKP9VRUtenIPaMevEX3w9ynmNBEQBuP3jp7+Z5SV9h0GFazLlfg4l9
-	 ON+slUriwAjMaFioFpsow2e09HtqdLX1VTPzkdmC51m1qvHJ6qUF2fRFR3vqVyhEz+BjJ
-	 8Ki8Cm2OG/w6dd94y/5q4kz38wZxsqsNMM/G9Tn1vah1U589eWx1HTdUBXyqYAawhm5dd
-	 tQZylDDWLilrGedDKLwp3xJSXGOF68bJ5tv7WKY+vwnYoMHf9y9mVdVuOUwR18akjOg==
+	bh=e9imkcOtb3Ku3uc51e6kilLVy8LaQd7XnavFamja+2E=;
+	b=zV2PqRZ60S4TlGqJPY76g5A9xGQa/UcDLleVSOa+7R/YmTBC7T6MIDCZnCoNC38UCRyK
+	 ATkgPobi2A5qI3WGchLnDq+1/D9EMLvnFoNb97bi0hp/nTUUcIGaBjnjvrE3PvlVmrZlr
+	 pHFtt2UVn7/uEkn5T7itfjmtHv+eLl5xIqrrwtIjQAiLJYzUFA6uwwk0qqkKnjrOPnpXS
+	 ty9eM9rOV33NQDuNdnDpCdgD8fnRSHb31QPEkKcUAdoInwqYe/WaUqsjV8sExU1yNH822
+	 B1BLMxWQfFbDp+KNGe4L2m1bE19IKzCSOOtxnQuInwmGWb3TiwPsjR8Hunsve6POPkA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YB4eWdeR;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="jsDou/Uj";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 288B7606A332
-	for <mptcp@lists.linux.dev>; Thu,  3 Dec 2026 17:18:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C423F606A32D
+	for <mptcp@lists.linux.dev>; Thu,  3 Dec 2026 17:29:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YB4eWdeR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C520C1F00899;
-	Thu,  3 Dec 2026 17:18:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jsDou/Uj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 440A61F00898
+	for <mptcp@lists.linux.dev>; Thu,  3 Dec 2026 17:29:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796318319;
-	bh=HTFhm08sqYbpC5hHUCK1soqAHd5QrPuw9ria60pzQ0E=;
-	h=Date:Subject:To:References:From:Cc:In-Reply-To;
-	b=YB4eWdeRM0MMjcgAMrDZraBisT3rsNNZWV5pCS0Y/xUTD6qIw/euswJA9vAAytvmA
-	 srEkyDxNoUbhs2k2zRr3at+EjVCydakWDoVOWZzLB45HjWJSKbwlrycNl991FRsKeB
-	 CZUARfIUcMoD22sH/OssPuboQEsuVM5ge8cZKoibH25Blvsxif43tDf0My02r4L8/j
-	 heJMkO0w/5M3TmMvDNr9aHeT3uVhR4cwIWT4FNt2IjxdSsuI+9CBVq6tP1NSnsyMYB
-	 4Q1DWsXBn16zIoX6ofEfJPhDKo3Os9SXUIlR++mCTeuvTQNo1+VAh5wOg6c+//1ez2
-	 MWF1MQOibfyFg==
-Message-ID: <300a022f-2daa-42e2-9ebc-cbcbcb1711f0@kernel.org>
-Date: Thu, 3 Dec 2026 18:18:36 +0100
+	s=k20260515; t=1796318984;
+	bh=e9imkcOtb3Ku3uc51e6kilLVy8LaQd7XnavFamja+2E=;
+	h=Date:Subject:To:References:From:In-Reply-To;
+	b=jsDou/UjYIRsgJdkOiTennDfSVUC4l5xghmqtEBZfOoGUN8attj45fIgpky4sLjcO
+	 2WnB2YSYBprV9QM/IoGc/kPWyy3tcpAg4z1L4wQnTxIfDI95jWROEaaovt352ct+wo
+	 x4D0BZ+KUkwOdVYpN5WKzW2+N86YLoU42hEkSUE30ZULpjziqXCNFAmDF3ik8eYBrS
+	 kNcPBFy1E6xUVRcCx0Ut2XOMOlPwnneYx6UKiEnNzYcd8h3Srmnwbx3NnKm9w27sWE
+	 i2EKAZcguDzNxxtud6fr8lmSpTVZFIVrV1s98tXg97qrWUBvigT67ZIYoGUcsVGu+r
+	 /rg7i/X0Bps7A==
+Message-ID: <f8dfca3d-00b4-40db-92e7-0e7d14abd74d@kernel.org>
+Date: Thu, 3 Dec 2026 18:29:42 +0100
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -52,12 +52,12 @@ List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird Beta
-Subject: Re: MPTCP WAN failback measurements on v6.12.51 and v7.4-rc5
+Subject: Re: [PATCH mptcp-next 0/2] selftests: mptcp: exercise socket options
+ across listen and accept
 Content-Language: fr
-To: zibuyu <zibuyu423@gmail.com>
-References: <179630947107.20.1865277057750003534@gmail.com>
+To: mptcp@lists.linux.dev
+References: <179630953224.20.3586549954582163150.mptcp-525-0000@gmail.com>
 From: Matthieu Baerts <matttbe@kernel.org>
-Cc: mptcp@lists.linux.dev
 Autocrypt: addr=matttbe@kernel.org; keydata=
  xsFNBFXj+ekBEADxVr99p2guPcqHFeI/JcFxls6KibzyZD5TQTyfuYlzEp7C7A9swoK5iCvf
  YBNdx5Xl74NLSgx6y/1NiMQGuKeu+2BmtnkiGxBNanfXcnl4L4Lzz+iXBvvbtCbynnnqDDqU
@@ -102,62 +102,44 @@ Autocrypt: addr=matttbe@kernel.org; keydata=
  JY6dglzGKnCi/zsmp2+1w559frz4+IC7j/igvJGX4KDDKUs0mlld8J2u2sBXv7CGxdzQoHaz
  lzVbFe7fduHbABmYz9cefQpO7wDE/Q==
 Organization: NGI0 Core
-In-Reply-To: <179630947107.20.1865277057750003534@gmail.com>
+In-Reply-To: <179630953224.20.3586549954582163150.mptcp-525-0000@gmail.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-Hi,
+Hi Ruilin,
 
-On 03/12/2026 15:51, zibuyu wrote:
-> In issue #581 a long-lived OpenWrt connection stalls after WAN service
-> returns and the remaining cellular capacity drops below the application
-> rate. A fresh connection can use the restored WAN. Here are measurements
-> from the corresponding topology on two upstream kernels.
-> 
-> The QEMU test used BBR, the default MPTCP scheduler, the in-kernel path
-> manager and a 10 Mbit/s upload. It removed the WAN endpoint, brought
-> the link down for 32 seconds, then restored the route and endpoint at
-> the original address. Eight seconds later it took two of three cellular
-> paths down and limited the remaining one to 2 Mbit/s.
-> 
-> Aggregate acknowledged throughput in Mbit/s with high-resolution timers:
-> 
->     Kernel        Existing connection    Fresh connection
->     v6.12.51                     9.99               10.00
->     v7.4-rc5 based              10.00                9.97
-> 
-> The existing-connection rates cover seconds 100-180 of the upload. The
-> fresh connection was measured over seconds 5-15 under the same final
-> link settings. MPTCP_FULL_INFO showed that the original WAN subflow
-> (ID 1) stopped acknowledging data during the outage. The new same-IP
-> WAN subflow (ID 5) had already acknowledged data in the first sample
-> one second after restoration on both kernels.
-> 
-> A separate carrier-only experiment kept the original TCP subflow alive.
-> It took about 24 seconds after link-up for WAN ACKs to advance. The TCP
-> backoff was 7 and the retransmission timer was about 27 seconds at
-> link-up. This offers one way to distinguish the two cases in a trace.
-> 
-> The sustained stall from the OpenWrt report did not reproduce here.
-> A subflow ID, bytes_acked, RTO and backoff sampled before and after
-> failback on the affected router would help identify which case it hits.
-> 
-> Codex prepared the test harness and ran the emulated experiments.
-> https://github.com/multipath-tcp/mptcp_net-next/issues/581
+On 03/12/2026 15:52, Ruilin Mao wrote:> The late_bind test currently
+creates a TCP socket for its MPTCP and
+> SCTP variants. The first patch uses the fixture protocol. The second
+> checks which options reach an accepted socket, including the difference
+> between an orderly close and an abortive close with SO_LINGER. It also
+> exercises receive timestamps on negotiated MPTCP connections.
 
-If that's not an issue for you to comment on GitHub, please continue the
-discussion there instead of splitting it here.
+Thank you for working on that.
 
-So from what I understand, this issue is still visible on v7.4-rc5.
-Thank you for having reproduce it. Feel free to share the reproducer on
-GitHub.
+> https://github.com/multipath-tcp/mptcp_net-next/issues/525
 
-BTW, did you try our 'export' branch? Also, I'm working on additional
-improvements around the scheduler, it might be worth to wait for the v3
-to be sent before working on a fix:
+The ticket suggests to use Packetdrill:
 
+  https://github.com/multipath-tcp/packetdrill/
 
-https://lore.kernel.org/20261031-mptcp-sched-opp-retrans-v2-0-e9c4a30f6841@kernel.org
+Why did you not use it? I think it would be better to do that there,
+with small and readable .pkt scripts instead of new long .c files.
+
+You can use this docker image to help to set up everything:
+
+  https://github.com/multipath-tcp/mptcp-upstream-virtme-docker#packetdrill
+
+Also, check what is not cover today: things have changed since 2024 when
+the ticket has been created.
+
+  https://ci-results.mptcp.dev/lcov/export/mptcp/sockopt.c.gcov.html
+
+One last important thing: please work on one series at a time (except if
+one is stall), and wait at least 24h for Clashiko to review your patches
+before sending any new version:
+
+  https://netdev-ai.bots.linux.dev/sashiko/
 
 Cheers,
 Matt
