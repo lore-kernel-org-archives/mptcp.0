@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796296863;
-	b=sgX8butHnxyq6lF9QmDRVqkptKuV5z2UgqW9ro1KTDBTeR1/xA2UU/9hLtv6CzcN1EUX
-	 eDpOoVMF4zeSq9YAPLkCHnM4bvhDrytEOO9IaFGiD9a10C8Z4n/H0PCGixhMmaO8a2sia
-	 QojV4ZGe+E4xeBgaHIFePD/r+NWABDF6tAmAgdGUi5p7/an1QWUY2O6/9beVqoyUiX3G+
-	 fONBD6AbAizW855SgXi19XPUExZFjoOiEketr4H6pvGBDODIcRqSfD5b3nu0K3orfH544
-	 1zZqw8sNi/Jq7JeT8iC3i15Iqd6UAT/Z076p1Nlo4tL9hFPAdMgt/mFtgJmlsYQzNtw==
+	t=1796297189;
+	b=jZhtJPRqCBiLeQ2IPYs/JKtThVyy2mfMPyJfYQRCW3RqMvSsOT2IM58v9jJhxL9OtHqa
+	 KVzRoB+aNO/z/jEiHe3fVzpFIKHF7Ii0TwBnvmhgmlDEgAOEYwYX/jb2HNCwqV+TkbweM
+	 evM6ylsb2feubKbvIFfhg3GSR6aNrZFMLNoOySTURXrZ7NuEXrUnFsG0X4mEQxcEL2ky/
+	 YG4t+9zCKbN03CZYAkCbQkL37UEBqSFHbmCUUMsxFrDpf4pW4qIugv4BzyizfiIFA0qQt
+	 pmN2C71VMgtg2jcurdt0zA7xcbqplTfmNRckB68kC+DuhnR1n6jCOaZm0JaXp1Xbfrg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796296863;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796297189;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:Content-Language:To:Cc:References:From:Autocrypt:Organization:
+	 Subject:Content-Language:To:References:From:Cc:Autocrypt:Organization:
 	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=qKEnXeMKTX29rFxVCDdnQnPCwJDLw8yGdAskbW6Ia6g=;
-	b=FBCDo53WdJU0nKuj6z21Cd+fQKt5KaIPbHYyQqFAd1J74jEdw5D+bmVjakIS3BHo9QUy
-	 /2IXo9z5V3UF+QdZ/8lJ3iWrpFOwFiHRnkzgDLBDRtqIs2igXtymFijC72QCXcs0La+UA
-	 bawFYseKXz9UfzhX2QcWc5h6LmNsRqQuEeD+IxPsjilGSuCXkglX+Yl6qkMgkfXv1ZH6k
-	 Vlfa115dJfthI0jRWtq4VsLVkPGkUsr3pN19Fce9Ev5CyPW5MO4ap1qCRw2V0OCCOlZ0M
-	 M2I8moI2aRJqAsNlfi1MZ6DgEqb7cz49i5eUVJLIHQ6MBgjdLJLMzpBQbtVai5TuGWg==
+	bh=9FDl3HdpltI+yBD1dNxCuDnoS3tNhuYhn3g/NCrypL8=;
+	b=HUNzImJ9+3hbKvtEf07pNuqgoJYSS/blqm0dlyTfWPNcgOZA3xMYbLciMLsrX1B+edmV
+	 cbKuvWKEhlUQHu6jPaQq/NFEgYsgIujgYaxt7cTwEnYUznj7xaLPBL/KVL34ak8Utudcw
+	 5CZT+TVgz0aJ1oYBXMNuIIhVeDty3YdNE7AEB+ftZdp++o2BtKZFKCEBuaLQqFzbb7p/g
+	 yI3jqpYdm19nte9AVMvwgkCbFOt8ztz9zv5f2VQLzTZOF8qjCDiDjlUsJFRQUFDqquk/X
+	 oczMJS8jRtBga2prCZhJycXa80FFMVJ2MhJR4+/+ss4HDADiryizxlPqVnMu0nIAKcw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oMN3vXyT;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hYWtsN0v;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52840606A322
-	for <mptcp@lists.linux.dev>; Thu,  3 Dec 2026 11:21:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACD43606A322
+	for <mptcp@lists.linux.dev>; Thu,  3 Dec 2026 11:26:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oMN3vXyT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9D8CC1F0089F;
-	Thu,  3 Dec 2026 11:21:02 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hYWtsN0v
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CD3441F00893;
+	Thu,  3 Dec 2026 11:26:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796296863;
-	bh=qKEnXeMKTX29rFxVCDdnQnPCwJDLw8yGdAskbW6Ia6g=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=oMN3vXyT69DU+QaBFaJfcXc66pz7TSTYyw52royMCE7CwY2PhKCXYpJx/BU/3R9/G
-	 M0uw/EmKVP4NA38vWOH6vZQLYdQlgWfP5bmD2Aek669on3uhe/8607qMQsowkgZfor
-	 5hUkL+bcz7wdWDe3q/KR3wUempTA2zwBY8+vy3HWIXDpoms0LTqFBThpt92sZiBToR
-	 8fuh8QPFYPUp47+NucV3hcFYRI8VhG99/LDcSNp0YbHII5981/FlKFyV9CmZF9CrzX
-	 RLQDvqJTsHHX3O9CnzMKnpUKRYyPax6ZawWOYtY7Lr4chfDLEjKWJrkpivqXqnp3j3
-	 CLd4TtgAXTatA==
-Message-ID: <828c9682-fd82-4ab3-9475-87953fc6c035@kernel.org>
-Date: Thu, 3 Dec 2026 12:21:00 +0100
+	s=k20260515; t=1796297189;
+	bh=9FDl3HdpltI+yBD1dNxCuDnoS3tNhuYhn3g/NCrypL8=;
+	h=Date:Subject:To:References:From:Cc:In-Reply-To;
+	b=hYWtsN0vCgP3OHUNjWgm4dY3HqBTmCns4gIR/hYXeSwlyBH0XUwXjuP5SPGQWIqzE
+	 8ttTitgrA6mxN0RsPIQUTvIylc+6iqGihZ3jFbh1oS/eL4Z4WfSSf/4+CKmtuf1qT/
+	 kjfo2uoTQfbvCdgGHIJwzCvEi1K9531hIBeQ2hxz+vUr1BKsK/Q6ZyAru5CITsmXrC
+	 BSOoe4+9n8y/wYS1NTQnOBDbvDKHlOMidEjeIXXmqQ0TXH6RttJJTK5tm9AnP6oS6p
+	 n4QyOAF/eH0HpvUQV6ScI1Gn+63eGmJrW4SNAw4qVc60CphXg0x22kn00RkAxPwonS
+	 Pcy2za36TEqdg==
+Message-ID: <a49b4f6e-e8bc-4a39-bb0d-62f826b60991@kernel.org>
+Date: Thu, 3 Dec 2026 12:26:26 +0100
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -55,12 +55,10 @@ User-Agent: Mozilla Thunderbird Beta
 Subject: Re: [PATCH mptcp-net] mptcp: return EINVAL for send queue ioctls on
  listening sockets
 Content-Language: fr
-To: =?UTF-8?B?7J207IOB66+8?= <45sangmin99@gmail.com>
-Cc: mptcp@lists.linux.dev
+To: 45sangmin99@gmail.com
 References: <CAJC8Ox+KGGbiuBzEsQ6iCjXV-yRCkwoFqV+AcQBqCEE2XQEMtA@mail.gmail.com>
- <ac4cb5d1-60f8-446a-bbfc-6448a947c2c0@kernel.org>
- <CAJC8Ox+R5U331To1UZrT2jTLnUj1LPnXfeOSANGBa_Vz2XCY4w@mail.gmail.com>
 From: Matthieu Baerts <matttbe@kernel.org>
+Cc: mptcp@lists.linux.dev
 Autocrypt: addr=matttbe@kernel.org; keydata=
  xsFNBFXj+ekBEADxVr99p2guPcqHFeI/JcFxls6KibzyZD5TQTyfuYlzEp7C7A9swoK5iCvf
  YBNdx5Xl74NLSgx6y/1NiMQGuKeu+2BmtnkiGxBNanfXcnl4L4Lzz+iXBvvbtCbynnnqDDqU
@@ -105,35 +103,63 @@ Autocrypt: addr=matttbe@kernel.org; keydata=
  JY6dglzGKnCi/zsmp2+1w559frz4+IC7j/igvJGX4KDDKUs0mlld8J2u2sBXv7CGxdzQoHaz
  lzVbFe7fduHbABmYz9cefQpO7wDE/Q==
 Organization: NGI0 Core
-In-Reply-To: <CAJC8Ox+R5U331To1UZrT2jTLnUj1LPnXfeOSANGBa_Vz2XCY4w@mail.gmail.com>
+In-Reply-To: <CAJC8Ox+KGGbiuBzEsQ6iCjXV-yRCkwoFqV+AcQBqCEE2XQEMtA@mail.gmail.com>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: 7bit
 
-Hi Sangmin,
-
-On 03/12/2026 12:09, 이상민 wrote:> Hi,
+On 03/12/2026 11:14, 45sangmin99@gmail.com wrote:> On a listening MPTCP
+socket, SIOCOUTQ and SIOCOUTQNSD succeed and
+> report -EINVAL as the queue length. mptcp_ioctl_outq() detects the
+> listener, but its caller copies the error to the output argument and
+> returns zero.
 > 
->> Did you send the patch because of the report from Sashiko on my v4? (or
->> because your LLM saw it from there?)
+> Reject listening sockets in each send queue ioctl before taking the
+> socket lock, as TCP does. Keep the queue length calculation under
+> the existing lock.
 > 
-> I first heard about Sashiko's report from your reply. This came up
-> while I was reading through the MPTCP code with Codex to learn more
-> about Linux sockets.
-
-OK, I see. Note that I have quite a few small pending fixes trying to
-imitate TCP in all these corner cases. I will try to send a new version
-tomorrow.
-
->> Here, I need this patch to silence Sashiko on my next batch, so I suggest
->> adding your Co-dev-by + Signed-of-by to my patch. OK with that?
+> Codex helped identify this in code review and reproduce the bug.
+> On unmodified arm64 Debian 6.12.117 and Alpine 6.18.60 kernels,
+> bind an IPPROTO_MPTCP stream socket to loopback,
+> call listen(), then call ioctl(fd, SIOCOUTQ, &n) or
+> ioctl(fd, SIOCOUTQNSD, &n). With IPv4 and IPv6, both calls returned
+> zero and set n to -22.
 > 
-> Yes, I'd be honored! I'm just getting started with kernel development,
-> so it means a lot to be included.
+> A standalone test of the two patched functions returned -EINVAL for
+> both commands and preserved the output argument. On arm64,
+> net/mptcp/protocol.o built without warnings with W=1 under both
+> allyesconfig and allmodconfig.
 > 
-> Co-developed-by: Sangmin Lee <45sangmin99@gmail.com>
+> Fixes: 644807e3e462 ("mptcp: add SIOCINQ, OUTQ and OUTQNSD ioctls")
+> Cc: stable@vger.kernel.org
 > Signed-off-by: Sangmin Lee <45sangmin99@gmail.com>
+> ---
+>  net/mptcp/protocol.c | 9 ++++++---
+>  1 file changed, 6 insertions(+), 3 deletions(-)
+> 
+> diff --git a/net/mptcp/protocol.c b/net/mptcp/protocol.c
+> index 550e7aed42a8..a309ef4ad4df 100644
+> --- a/net/mptcp/protocol.c
+> +++ b/net/mptcp/protocol.c
+> @@ -4350,9 +4350,6 @@ static int mptcp_ioctl_outq(const struct
+> mptcp_sock *msk, u64 v)
+>  	const struct sock *sk = (void *)msk;
+>  	u64 delta;
+> 
+> -	if (sk->sk_state == TCP_LISTEN)
+> -		return -EINVAL;
+> -
+>  	if ((1 << sk->sk_state) & (TCPF_SYN_SENT | TCPF_SYN_RECV))
+>  		return 0;
+> 
 
-Thank you, added!
+How did you send the patch? It looks like something trimmed the trailing
+whitespaces, corrupting the patch, see:
+
+https://patchwork.kernel.org/project/mptcp/patch/CAJC8Ox+KGGbiuBzEsQ6iCjXV-yRCkwoFqV+AcQBqCEE2XQEMtA@mail.gmail.com/
+
+I recommend using b4 to send patches:
+
+  https://www.mptcp.dev/contributing.html#it-is-easy-with-b4
 
 Cheers,
 Matt
