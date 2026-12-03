@@ -1,97 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.215.174
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796292859;
-	b=nq62Dc9rDrvVfuAFeBMjYKdbqgcU7DQTZqxuYkofdU5y3DkoN3vwZi+fZnBhcI7yT5Mn
-	 MBK50cmvo2iX/QYFtEq7biF6oyP//tqrIZVUSQY8ea+g1ruxU+SpuR26QqPw1tT2XZeDH
-	 0ir8gNo+H9GvyKcJFOL7CWzlW4t55jjuDDAIeLoxNOZZe1UYm3QnkeI/7KBlIEUtKR3VV
-	 LuTt5DWocuUFmRoV76a8vInZnmfrEttKxBR9BKEwvGXsfdmB90VT3SYReZFd14ovo6iAl
-	 K7U2qrSh0p61+A5WXyW7XAFAGZ958M1E9q5Ji4BWDGttCyJ2vVGtSLqpHCLsXzqw8QA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796292859;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:MIME-Version:From:Date:
-	 X-Gm-Features:Message-ID:Subject:To:Content-Type;
-	bh=ctZnuX2+9ZhnrE1mYxcQyycfGLrDy8rvSm564bSO3u8=;
-	b=wclEnRpaVhuDp9yfwXGlUBz0Bfhvy1TPFdna1kISgTOEfVlAC/B1d/9n64LpuZR/L26m
-	 FS4ACTPxegW7g5Lz7RbY2vic1gsx2PRXX0xPxKx0LdR8thcTSV6eeNEe0jCe+fUlIx4DT
-	 p8eLrI4g9EUBfvd9x7gnTHH6f5AHtsY5bEjqYRZPrrAYhu9eeBiJLIfvaRKt/BiJcucxv
-	 C+rIOov8fIHWDSRk+yDaHqeRUKR983n8/xndRCUPzF06xVSnvb9iMNfZGsu9MCxNFBF44
-	 rXgm6qW9qXlWOCVVwXf88M7yml8wiBIIZF/rdRiLwMK5BizKwPVPzKCYQzoxmnx9JCg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="XU/3tBim";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.215.174
-Received: from mail-pg1-f174.google.com (mail-pg1-f174.google.com [209.85.215.174])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796293657;
+	b=OpKZwwQdVuHUT51tBuQJ+lqjDDEUkEdDisAM/ZwWgPhfYEcxmfXhbAf1MPeJzHgKwMWv
+	 izRvs+Qepw2nD6ZrpVv+N2fiSDdsMZ0b07naBxg90qVFDUQs9lGDOMsdTtkANAMZpzmfi
+	 IgBxu93CAl2snBGdYqsINBiNxpYONjuOjhpG8w68b1yq/GRmruVSLQCuCsHzdymHKKcM9
+	 kfu69WG7pUIBd05mUMxR04333YS3xq2LWs4iwC1eJlWApfuyhea/mjmJmI8E18uPJGqkR
+	 yy0EveJj5pEg1rGozZeVtzm/q+3Y88/qC1klLx8KNnrEY5ChsbO967KmwnRS6Zn3ThQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796293657;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:Content-Language:To:References:From:Cc:Autocrypt:Organization:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=ll1gKXuPDISV/sC7SxjLugC3fqQVSO/cBDDMry5oDt0=;
+	b=m9F/WXCZziUrS6b0qo6paLTBWywVewA2m42iW9xDeEfgW8ZvpAku1hzWXszHjaDWruMw
+	 XSJKTqXVYb7VIzcunXL8B2bJc1XSi+8auxLWhYUg5ihRCSB6AErkei77PAshxI/SuAzCC
+	 qE2b30i75+lVKio4O7PQK1ftpumc4I9KEmPJEo0EEWuyLs1WrdNu+iCorCGBdMnAtV/x9
+	 3mPXtRlXoJxSDsGd9VB3NZV4ElHmfpdNWxDcSu1wq1Lt5GTPC5R0/HyeEuXD+AYTCzP5F
+	 1DTGvIF6DXc9v9jcM6iE0IN6ivmIDGuOOY84FmBs0nNCBGjmNi+uY3IQBOJvcKqEn6g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ohW3yURQ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6340606A322
-	for <mptcp@lists.linux.dev>; Thu,  3 Dec 2026 10:14:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6340606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60BCF606A322
+	for <mptcp@lists.linux.dev>; Thu,  3 Dec 2026 10:27:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XU/3tBim
-Received: by mail-pg1-f174.google.com with SMTP id 41be03b00d2f7-cdab938dc83so5599522a12.3
-        for <mptcp@lists.linux.dev>; Thu, 03 Dec 2026 02:14:18 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796292858; cv=none;
-        d=google.com; s=arc-20260327;
-        b=UQ80yyvnku5cYJ2pNDrKW+BLi5zHR9QTygxaxgJdpK0MeRzAAib+7iPb7gZV96Hyq5
-         qXlewIeYqZIRqANCfD4+Cq0lD1DMzBe23w24Mh2oUnvsqELrg9TI29YHExTN/RL4bySA
-         M/SMUBRA4hK4gFAq4/mRl64/M6XP1QiJTBb7XfhgK6R0Nsjz6UCTlPzNUPW7VyNKCQfp
-         1JBDzusBhdVyCKtFFYUhud4BVa2MbBtv1TwT3zMIZPiLWqtB1kqGJbryo9FW810lUv5b
-         tBRW5+DLj56KSaR0KSj84bi1RW5HVSAKSXsc3bZl2sH0Kzjpbsg6kf1ejUVmAn+b24gs
-         RMmA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=to:subject:message-id:date:from:mime-version:dkim-signature;
-        bh=ctZnuX2+9ZhnrE1mYxcQyycfGLrDy8rvSm564bSO3u8=;
-        fh=KoOOhf6J2pokZKo/B0+oz08+WVYAFzmgcZVfHglZF2o=;
-        b=K6UuOvGreIAYPGaZM1zLRRRrJdiL8tqFrYg3zRKbanZyR7oTSuU27HgbOCIJWpYM7O
-         IzbDXL4s3ahoyS6Ay0NGjnUyTUnYvLq8ID4HnZqvdr0lJxsqSr8PnigunoSL1oetpam6
-         RkhyCVa611qloY7lB3Z/Reub8Bgxg2Z3tKBXBUpORQkuRaPY6KTnse0Tl+klyf5CMMO1
-         uWTOvnwWBE2DwP4am8C+2Q3cO1/Z7WjvyA/HZiuFf071gWLtAg9EZuu6XCDx20yfLSAm
-         VXHzKwKNY6FhzXxHr7DaysmgkfqRuw3cAY5gSrE2S0ZeKYRXGYEtj/Fe8QfNOIDVvZtt
-         curg==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796292858; x=1796897658; darn=lists.linux.dev;
-        h=content-type:to:subject:message-id:date:from:mime-version:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=ctZnuX2+9ZhnrE1mYxcQyycfGLrDy8rvSm564bSO3u8=;
-        b=XU/3tBimp2xrbovoEla/mbg0Shx3Dhm8awP9plvo8ybPbtXBzMjZGHAB5ssrGYWVSk
-         0N2PG4CbV+2zQ7if0cAwCaZ0GBK81qjQm4DPo9qaZHuJZxiyhKRehS95dYX3LGSE5RLP
-         vBVGfNid84mYCGhVcv8uY3vxw0RB3JSjkTl/+F8mJy7dEkG2y5EwkIFP80uGoTGmcfk7
-         2BwsJCh7bRhyGopRCksCn3u7RFQh3bjBlhZAmgE8Vn3GN7vuoWq4ab8tqF6FkAHNACv+
-         u4lOAxB/eQuwr0LcJGes0zmPuT6uL2nZ4JQDXSoCHRDfI+zu+CY2LP/pr3SaT6JXC1NI
-         ylDw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796292858; x=1796897658;
-        h=content-type:to:subject:message-id:date:from:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ctZnuX2+9ZhnrE1mYxcQyycfGLrDy8rvSm564bSO3u8=;
-        b=1tPZ+cm+rOMgb7xF43y4dJKLMCVjQU+/07bRmcfd5yXStC4mzdRGBDBVVebR26/4cP
-         DkiOW3O3V7SbdA6ZYpDCI3TqstBxvcSycZz5/fYoNZJvnbA7aDSmhtCqP/Lk7Z8uDPco
-         SBdoxbLnYviUndLxbQBHLy5CEU/0D0+rB8uK+NSwEDSL8IfrHfRUMm/3/Lqe82GuLfIf
-         KSeDTTsGKQKuzN1MnluOTQf926We8H+YsBBr/Ek2PL2gHet6drxBcU9KmkwxgJf1sQha
-         C6ZD0H3BvdXuEuZdVBw1ZjOdWzvAfygK16YUa1zmRJjo8li5rxIG3EoIhiUpfAYpvJkO
-         8jmw==
-X-Gm-Message-State: APuU4Z/wZswm6R0kKXb1c03LmFUBMHhc0Wp7iE57mDERGJfBBMHjlGYU
-	pXMuuUCQDnno6uqFj0R/TihhefGxqTIx2X6QdgvKAJUjXkROiM8ItGxihGkr0DXjht2FJW7MYqh
-	5oYalqTYAVjMJIJNfupdY0xSwJiNu2u0Z+g==
-X-Gm-Gg: AZFdTZe3kR3ACPKJDB4cU2OgSa4Ptz4iH0utnk6QFWfo9Usaj6aYBiPXixh6CEPmOWL
-	jLgPHaB1lZuMLAipxUpTIPgygjA/BBCE5yi34xJRAoxH/RVmQTBYg7cMxvfSUyzXYDS5rid/PaF
-	FqDdfMhNvUKfYgrl2kTkSlKFgdaxwMKdABaCHdhmuOsRAS78yRmYxyMNUvrlTApPhiSeGFbd31d
-	ey9P62KMFaCUNKwOjnFekwHf5YPAuTAg/7U0i/wnNCAB9YuhJhrn3lPBy1NeztxyNRWQ+zwbOcX
-	1Y5LQFwevDQbwP4D+eaFrn0jUzRnz5K1OtDgRw7WoG48W76mbBfd5PQX4LdKnK80cv8XC0OZHSq
-	iOGXHmZ0RB7XY86rFQRa5oj5asy1/pzgoUxvXb3k=
-X-Received: by 2002:a17:90b:3e81:b0:3b3:b92a:aff9 with SMTP id
- 98e67ed59e1d1-3b41c977019mr38660026a91.56.1796292857756; Thu, 03 Dec 2026
- 02:14:17 -0800 (PST)
-Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
- Thu, 3 Dec 2026 02:14:17 -0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ohW3yURQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5E27B1F000C1;
+	Thu,  3 Dec 2026 10:27:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796293656;
+	bh=ll1gKXuPDISV/sC7SxjLugC3fqQVSO/cBDDMry5oDt0=;
+	h=Date:Subject:To:References:From:Cc:In-Reply-To;
+	b=ohW3yURQo1VVq34Cf7JPDQJ0lUMhBLR8ZqeSE9rvUKbjYbJPabom1195sjXcPE2gj
+	 nvrwhv4pVZaMtQKqqL76T10Yxl9HG5UDdNKWqmzkR/Vm2SyB7DGkSTKe4FaHE4OlyN
+	 yZNnaAic4aYH6JbOGv4N4WmX0tpby3sl5fF7rz+UqDl5wEc0yzp73CjOJmCC6vUvcH
+	 erNLuq7ANPtr44nJ9o3SFPsO4s6GsAoJuiXEpuIR84k1r+sqPhrH0W8VYYjxcgWBD6
+	 mmmpByAFKC87TfoYUTt88HbAJcBr/fys4L7bhuBVEjycE9G4A3Fdlh9JCWp+iS/TAf
+	 ck4572h0K9Zuw==
+Message-ID: <ac4cb5d1-60f8-446a-bbfc-6448a947c2c0@kernel.org>
+Date: Thu, 3 Dec 2026 11:27:34 +0100
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -101,60 +51,140 @@ List-Unsubscribe: <mailto:mptcp+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-From: 45sangmin99@gmail.com
-Date: Thu, 3 Dec 2026 02:14:17 -0800
-X-Gm-Features: Aa3M54oiUR2dlTsWe1dXn-Iy_H7PPvaLXcpQDYvE55-RSa4iuuOO_VXayaDnH04
-Message-ID: <CAJC8Ox+KGGbiuBzEsQ6iCjXV-yRCkwoFqV+AcQBqCEE2XQEMtA@mail.gmail.com>
-Subject: [PATCH mptcp-net] mptcp: return EINVAL for send queue ioctls on
+User-Agent: Mozilla Thunderbird Beta
+Subject: Re: [PATCH mptcp-net] mptcp: return EINVAL for send queue ioctls on
  listening sockets
-To: mptcp@lists.linux.dev
-Content-Type: text/plain; charset="UTF-8"
+Content-Language: fr
+To: 45sangmin99@gmail.com
+References: <CAJC8Ox+KGGbiuBzEsQ6iCjXV-yRCkwoFqV+AcQBqCEE2XQEMtA@mail.gmail.com>
+From: Matthieu Baerts <matttbe@kernel.org>
+Cc: mptcp@lists.linux.dev
+Autocrypt: addr=matttbe@kernel.org; keydata=
+ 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
+ lzVbFe7fduHbABmYz9cefQpO7wDE/Q==
+Organization: NGI0 Core
+In-Reply-To: <CAJC8Ox+KGGbiuBzEsQ6iCjXV-yRCkwoFqV+AcQBqCEE2XQEMtA@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On a listening MPTCP socket, SIOCOUTQ and SIOCOUTQNSD succeed and
-report -EINVAL as the queue length. mptcp_ioctl_outq() detects the
-listener, but its caller copies the error to the output argument and
-returns zero.
+Hi,
 
-Reject listening sockets in each send queue ioctl before taking the
-socket lock, as TCP does. Keep the queue length calculation under
-the existing lock.
+On 03/12/2026 11:14, 45sangmin99@gmail.com wrote:
+> On a listening MPTCP socket, SIOCOUTQ and SIOCOUTQNSD succeed and
+> report -EINVAL as the queue length. mptcp_ioctl_outq() detects the
+> listener, but its caller copies the error to the output argument and
+> returns zero.
+> 
+> Reject listening sockets in each send queue ioctl before taking the
+> socket lock, as TCP does. Keep the queue length calculation under
+> the existing lock.
+> 
+> Codex helped identify this in code review and reproduce the bug.
+> On unmodified arm64 Debian 6.12.117 and Alpine 6.18.60 kernels,
+> bind an IPPROTO_MPTCP stream socket to loopback,
+> call listen(), then call ioctl(fd, SIOCOUTQ, &n) or
+> ioctl(fd, SIOCOUTQNSD, &n). With IPv4 and IPv6, both calls returned
+> zero and set n to -22.
+> 
+> A standalone test of the two patched functions returned -EINVAL for
+> both commands and preserved the output argument. On arm64,
+> net/mptcp/protocol.o built without warnings with W=1 under both
+> allyesconfig and allmodconfig.
 
-Codex helped identify this in code review and reproduce the bug.
-On unmodified arm64 Debian 6.12.117 and Alpine 6.18.60 kernels,
-bind an IPPROTO_MPTCP stream socket to loopback,
-call listen(), then call ioctl(fd, SIOCOUTQ, &n) or
-ioctl(fd, SIOCOUTQNSD, &n). With IPv4 and IPv6, both calls returned
-zero and set n to -22.
+It looks like I have the exact same commit on my side, but I was waiting
+for Geliang's branch to be applied first:
 
-A standalone test of the two patched functions returned -EINVAL for
-both commands and preserved the output argument. On arm64,
-net/mptcp/protocol.o built without warnings with W=1 under both
-allyesconfig and allmodconfig.
+https://lore.kernel.org/cover.1796101973.git.tanggeliang@kylinos.cn
 
-Fixes: 644807e3e462 ("mptcp: add SIOCINQ, OUTQ and OUTQNSD ioctls")
-Cc: stable@vger.kernel.org
-Signed-off-by: Sangmin Lee <45sangmin99@gmail.com>
----
- net/mptcp/protocol.c | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+Did you send the patch because of the report from Sashiko on my v4? (or
+because your LLM saw it from there?) If yes, please send a message first
+to avoid such confusion and extra work.
+
+Here, I need this patch to silence Sashiko on my next batch, so I suggest
+adding your Co-dev-by + Signed-of-by to my patch. OK with that?
+
+(Also, I don't think that's urgent (an API detail), so need to cc stable.)
+
+=================================== 8< ===================================
+commit f69800fa7b2e0ed7ac93cb314c4b3b1a16be1d13
+Author: Matthieu Baerts (NGI0) <matttbe@kernel.org>
+Date:   Wed Dec 2 09:31:08 2026 +0100
+
+    [mptcp-next] mptcp: ioctl: EINVAL for SIOCOUTQ on listeners
+    
+    The SIOCOUTQ and SIOCOUTQNSD ioctls on a listening MPTCP socket returned
+    0, with -EINVAL as the number of bytes: the error of mptcp_ioctl_outq()
+    was not returned as an error.
+    
+    As with SIOCINQ, and as TCP does, return EINVAL in this case.
+    
+    This issue has been found by an AI code review agent (Sashiko), while
+    reviewing a selftest using SIOCOUTQ, and confirmed with a small program
+    calling these ioctls on a listener. Without this patch, it got:
+    
+      listener: ioctl(SIOCOUTQ) = 0, value -22
+      listener: ioctl(SIOCOUTQNSD) = 0, value -22
+    
+    Fixes: 644807e3e462 ("mptcp: add SIOCINQ, OUTQ and OUTQNSD ioctls")
+    Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
+    ---
+    v5: new, for mptcp-next, for an issue spotted by Sashiko
 
 diff --git a/net/mptcp/protocol.c b/net/mptcp/protocol.c
-index 550e7aed42a8..a309ef4ad4df 100644
+index 69ec4023ffaa..0448d7147979 100644
 --- a/net/mptcp/protocol.c
 +++ b/net/mptcp/protocol.c
-@@ -4350,9 +4350,6 @@ static int mptcp_ioctl_outq(const struct
-mptcp_sock *msk, u64 v)
+@@ -4474,9 +4474,6 @@ static int mptcp_ioctl_outq(const struct mptcp_sock *msk, u64 v)
  	const struct sock *sk = (void *)msk;
  	u64 delta;
-
+ 
 -	if (sk->sk_state == TCP_LISTEN)
 -		return -EINVAL;
 -
  	if ((1 << sk->sk_state) & (TCPF_SYN_SENT | TCPF_SYN_RECV))
  		return 0;
-
-@@ -4391,11 +4388,17 @@ static int mptcp_ioctl(struct sock *sk, int
-cmd, int *karg)
+ 
+@@ -4515,11 +4512,17 @@ static int mptcp_ioctl(struct sock *sk, int cmd, int *karg)
  		release_sock(sk);
  		break;
  	case SIOCOUTQ:
@@ -172,5 +202,10 @@ cmd, int *karg)
  		slow = lock_sock_fast(sk);
  		*karg = mptcp_ioctl_outq(msk, msk->snd_nxt);
  		unlock_sock_fast(sk, slow);
+=================================== 8< ===================================
 
-base-commit: 9442ea6c3dc61f5d85d5062eb31a5437c260eba6
+Cheers,
+Matt
+-- 
+Sponsored by the NGI0 Core fund.
+
