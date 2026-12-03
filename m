@@ -1,88 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796306017;
-	b=gXooWoIWu86oSx6Dr4OfaKtPcmUqgGCpN677tfDMFHhkLevNpQkfEE1Kbh9FbzagvkbQ
-	 6DXowWwmVdunHqkA2qAdPNW+6hcN0QEHdBEFa0ueZzZaSYOBvsDHRC/GQx6cGjJ2+iLnr
-	 TJu6gqevYWc60GxlM0xR/Q8XhUFja+r24C8GtWKNF3yQ09YLOe59H77iTKqrHUAiqBFSX
-	 u+Q2k3TpIuUPqaJrrwWo4xcPcoZ/yqYQt6OrmvGPuOb7aqyFcwx6x16n5avF0yAyJ6mWb
-	 Z1mQn8zLtM9rYRIOBrtXjEZ8uT8VcLPnlrdbjZS+lxbwIsK8GD2goZfWIirwVJq+rQQ==
+	t=1796308339;
+	b=EAhIQoMCr2RhTAyzNLi7J9ddSedmuMQStc5Zr2MAFbVgdNgCmdhgKGdxRGyaTUmczate
+	 Twin3H7qK3QmyUK/nLAplzUTetyIFcZ8ABfjSkbDuHOxU5GjK3wAz5xlfWz2YZXxkcSAT
+	 NcoUQXnouZFP6jsnGSPG+6psmNHSKMdSl12G7lzzxRrVoEpAldnM01w5tGc6YrCrRGRvM
+	 2zoWv9RdVJATz6/dxpKNle+g2zVBR9ijxoRPYyALBVZ4umW8mr5Bz/PuIuQXXVbaD1L0r
+	 wqQBNUMw7y3pwRDwGpQb8BQNWHO9SuWUKMWlDmLv8PLoxuYgWG5PJG5RKQPS3buZrew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796306017;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=7PDY2lcRaomoqUTr5jhRIDKzYxtKaePPHCQDsDxeito=;
-	b=OHYmR3nTsoe+EI/5h1Tz5rgXS6gSMQ7nupAkwc0NOIg+gdnGevdo5EZIDdY9RvQ/lhvc
-	 3UQVfcQGK9f1IDDc/cF/Qo5hRo8jQAsjRlmhXAi2eCfN1qNyjQ1y7O3FmVQJOpN9e+abR
-	 qlF0KrE5oTd0sBu1t+8HCG6Yq1PkWk4pE34RqaPUkS9z3WbriwDHMgoSoDstLnWh2+VGa
-	 20anEwh9IdVSLnDEYLN3keTDBkfxPiSgFsMJ+WmWHc8/6wQ9RLMjHV6SqrN3/PXgplpDA
-	 c1F2hh4naCIccwKVYnvPwch567JrskRGNMgHQhUTlxFKHuc1PRlvUpapDAkH+IDUt1A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796308339;
+	h=Received:DKIM-Signature:From:To:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=d+8mKs+naU6edGGyI8d1GpV2GjLrO+7RpW3SAPmjRHw=;
+	b=PIlREXk5fAis/O6DWo3b8tXMbv3bvMi6W92oql3DIZcYgM6wo+2ICevfezQiucQplmj4
+	 oEBjR7gzoJIMDO18MFY5fIrqnZ2M8NlLHZs0OAMzDu2OeWvfay/aOjAOCeg3l1uyHGqzP
+	 X5aIhjmE/JdBCNpiH+teSE1XTMJ/Fz85jWf/KOvCBF9oYXNkIJZErcWIG3hAP6Z07cFsJ
+	 alCkVxn8TubEwhOY4drD147llQBq9LsQVQJMTs7dqIz9c+lZi4N9i+Spn0zPLrqvFXolx
+	 rpB0w+RPf8RgJjA6kHh/kVvzPaqTS5WOZA7iVS2VpWVoYcxLIXdbdNTNwd9wcoPazpw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xPFFsmg9;
-	arc=none smtp.remote-ip=74.125.82.179
-Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZshQgb43;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30C19606A322
-	for <mptcp@lists.linux.dev>; Thu,  3 Dec 2026 13:53:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 30C19606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EECB0606A322
+	for <mptcp@lists.linux.dev>; Thu,  3 Dec 2026 14:32:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xPFFsmg9
-Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-385d8a00598so24730033eec.1
-        for <mptcp@lists.linux.dev>; Thu, 03 Dec 2026 05:53:36 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796306016; x=1796910816; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:to
-         :from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=7PDY2lcRaomoqUTr5jhRIDKzYxtKaePPHCQDsDxeito=;
-        b=xPFFsmg9TtFt4VGiY1JazQ/9HCGE5uAmcPBVPU8S0fIdUcarwiLCBPYTeylBtp2alL
-         G87iBe9PEEZHW1qCUMUMVeidEig1N3reVAvuFjLNUS3dPAPQ9s7zAXNwieaoeFtw+89R
-         EZiU94IkUtBbDGfCOBK8ksoexFSyz0GqWGGYuIkP5E1WPGlBRYERWBGz8BDQFAxPpLvv
-         8EFAtCSRzmx40dkD2PdqKmML9A6BGOIBpd/1G/c1EyvvvpPenw5bob+Hpd84MdKSaFxK
-         rZq3mMmtrHF2iRT9zl2JBzikxVCo3HtHl/G0K3PsZ1S9oTLMnZaMpauDBPBvoUewi5Va
-         K/EQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796306016; x=1796910816;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:to
-         :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=7PDY2lcRaomoqUTr5jhRIDKzYxtKaePPHCQDsDxeito=;
-        b=cDa2WfB9829Vi1MDePKBMF0ZWkeQ6VZo3/GrHhRGuRV80PTH7Y3vy/myqum2XpwIxH
-         fI83sVGBGIGypPksLVWdYQeAufKB7+U+wy9mT9CHzBw5sVT0Q8YIX7xSKfcH9Kw3x/M9
-         DJu8+W/n5MkiIfJIo6/YwD3nCBPaVCV2uU7I89h4z5Kn9WBXGbza2wCo6SqkwkEJPuHm
-         jhlrhmLo5l9ow8T9cU4jGDBr/fu/yFJCDXnk2ID/bWj4x2ItQl4+vpTUjVPBqGS2rhcB
-         hWzPN9ljaWd6gtnjiEr7XOdvilLEUngxgk4Qv9zd5XwGlXhjkWTOPHgZaVW/kq3ZMCFg
-         V6Cg==
-X-Gm-Message-State: APuU4Z9c6WmZ/p2Uby7ZIWdP2fmRNfsrTN2rdTKpXKeLXRyL9YLyTNf4
-	zoiPCkquPDb7cGMbFo68W5JoegkSQ7SFoHoqTJFO9oPx1PikMkfZVP7CW7xn4UKt/T4=
-X-Gm-Gg: AZFdTZcAUtvZFqxjpZcsXJnqJwwDE5FnyaCtCSVy1kmTD/780K3CEDw+coc9nMFotde
-	6F8Qj3nSr5mWRCwR2jUUKg915vIEhZJa6tUrsnlbq5+p9aB3cpe1jHR1TCOgSVXxfYQkXtN1aCN
-	ZXEEbII0x/nKRUkpvIvgdYariELrF2oxDWOCts4uf7tahPvcg6cpxPe6orRmtjOfpR+OgIc69jq
-	S3jSXB6X2tg1J/Bd4WFDQSzJpzTQdrZKdi07k6PDZuxkT0R7Clm0TCox+u1dt0auhU/6QY7F7g7
-	lCLN7YUeLNI1LAMjDWcWiyyn8U19i0zXxt8MHGLCPOYvRQFflq/mn27WMdqBaPAhCZt4seXIBCu
-	paUkvXNUkvHy4SM5Z251sIt6O77HfI/FxvplFWxTSwGYCHIfSzQqywhQ1oPaTxqEDmBkdE25cih
-	a1Z5ECVdyr9sPg9cIHaQaL9CM6/KbIC3A4lcm2L/82TewU+OdwE7CrNPrK1rVV9A94CDlPxVzuW
-	hw0kMcIgfqZFOxnCLwxtst/37sgnBRBkoMT+axSKUS8jnfiHOD/JFkE7mgem+PxAWSLhhIrFxzS
-	upax/571/3RmxGhBsVoFUTbgwAso4R8r85oGAtyP+e/5ThmloNPAo1n5tsVX4z4j+2l0xvxQYPK
-	nVRfZ8KG/cGMXRXT63BLZ5dJQe428ytcSYGvBu/Y=
-X-Received: by 2002:a05:7301:488d:b0:366:83dd:46f7 with SMTP id 5a478bee46e88-3856f85220amr45344176eec.17.1796306015854;
-        Thu, 03 Dec 2026 05:53:35 -0800 (PST)
-Received: from zibuyu-fedora ([38.255.17.51])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38707b612cbsm78770404eec.4.2026.12.03.05.53.34
-        for <mptcp@lists.linux.dev>
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 05:53:35 -0800 (PST)
-From: zibuyu <zibuyu423@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZshQgb43
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4E4AD1F00893
+	for <mptcp@lists.linux.dev>; Thu,  3 Dec 2026 14:32:17 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796308338;
+	bh=d+8mKs+naU6edGGyI8d1GpV2GjLrO+7RpW3SAPmjRHw=;
+	h=From:To:Subject:Date;
+	b=ZshQgb43rCb2LcOGQf7nLCV7Qo7u9AnrVx7EKMmRakYSGXWah3RdbgNKQGYPH6apx
+	 1QiZfHw0voiYIZXCGt70QJ0/OFix2KBCkm4Ojm846oaHJYtt7KBOpfSdvIDYv8jLhp
+	 z3qFXUYLM5wiHRAGOceRXwhCW7N8lkdjcddmGE86deCLQyhj9iGduf985TwkWvPsdx
+	 /f8pDNkNa78VUtkfvHsiSHmHx3cEqYkLLuGpHa31EXbwWlAlCtIcjQ9P9uSOiiSbDN
+	 TUkBFqbH/xyEIJz5Ld0AELNImCTJhDhnv2PMqxjjiW/W65UZKL4ZgPI83KK7TnSnnO
+	 RBdty1lFgtGMw==
+From: Geliang Tang <geliang@kernel.org>
 To: mptcp@lists.linux.dev
-Subject: [PATCH mptcp-next v2] selftests: mptcp: cover mixed accepts on one listener
-Date: Thu,  3 Dec 2026 21:51:51 +0800
-Message-ID: <179630585724.2.6064655453761563853@gmail.com>
-X-Mailer: git-send-email 2.56.1
+Subject: [PATCH mptcp-next v11 0/4] prepare interfaces for kTLS and sockmap support
+Date: Thu,  3 Dec 2026 22:32:10 +0800
+Message-ID: <cover.1796308130.git.geliang@kernel.org>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -94,113 +56,115 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The socket option test handles one MPTCP connection per listener. It
-leaves the passive TCP fallback path untested when other children of
-the same listener negotiate MPTCP.
+v11:
+ - patch 1, clear app_limited on sendmsg exit and in the wait_for_memory
+   path instead of in __subflow_push_pending, so all subflows pushed
+   within one sendmsg are marked; read MPTCP_RETRANSMIT under
+   mptcp_data_lock; move app_limited to a separate u8 bitfield.
+ - patch 2, guard the app_limited assertion with tcpi_delivery_rate
+   instead of asserting tcpi_delivery_rate > 0.
 
-Connect an MPTCP client, a TCP client and another MPTCP client to the
-same listener. Keep all three connections open, check SO_PROTOCOL on
-each accepted socket and verify that it reads its own client's byte.
-The existing socket option test runs this sequence for IPv4 and IPv6.
+v10:
+ - patch 1, clear app_limited flag in __subflow_push_pending.
+ - https://patchwork.kernel.org/project/mptcp/cover/cover.1796281059.git.tanggeliang@kylinos.cn/
 
-OpenAI Codex generated the test and ran the socket option selftests.
+v9:
+ - Move SIOCINQ patches out of this set.
+ - patch 1, add app_limited flag in struct mptcp_sock, call
+   tcp_rate_check_app_limited in __subflow_push_pending instead of
+   mptcp_sendmsg.
+ - https://patchwork.kernel.org/project/mptcp/cover/cover.1796269554.git.tanggeliang@kylinos.cn/
 
-Link: https://github.com/multipath-tcp/mptcp_net-next/issues/426
-Signed-off-by: zibuyu <zibuyu423@gmail.com>
----
-Changes in v2:
-- Include kselftest.h for ARRAY_SIZE(). With the UAPI headers installed,
-  <linux/kernel.h> resolves to the exported header and the build fails.
+v8:
+ - patch 1: change mptcp_inq_hint() to maintain TCP semantics by adding 1
+   to hint_val when RCV_SHUTDOWN is set or sk_state is TCP_CLOSE, matching
+   TCP behavior where FIN consumes a sequence number.
+ - patch 2: update the test.
+ - patches 3-7: no changes.
+ - https://patchwork.kernel.org/project/mptcp/cover/cover.1794826541.git.geliang@kernel.org/
 
-Built the MPTCP selftests with the installed UAPI headers. All 11
-mptcp_sockopt.sh subtests passed, including IPv4 and IPv6. The host
-kernel skipped the optional IP_RECVERR and IPV6_RECVERR checks.
+v7:
+ - patch 1: add 1 to hint_val when RCV_SHUTDOWN is set to include the FIN
+   byte, matching the previous ack_seq - map_seq behavior. Simplify the
+   EOF condition accordingly.
+ - patch 2: replace poll()-based check with a wait_for_remote_key() helper
+   that polls MPTCP_INFO until MPTCP_INFO_FLAG_REMOTE_KEY_RECEIVED is set,
+   ensuring the third ACK has been processed before checking SIOCINQ. Add
+   SOL_MPTCP fallback definition and handle ENOPROTOOPT/EOPNOTSUPP for
+   TCP or fallback sockets.
+ - patches 3-7: no changes.
+ - https://patchwork.kernel.org/project/mptcp/cover/cover.1794053683.git.tanggeliang@kylinos.cn/
 
-v1: https://lore.kernel.org/mptcp/20261203094509.3382752-1-zibuyu423@gmail.com/
+v6:
+ - patch 2: add Fixes tag, and use '-net' prefix.
+ - patch 3: remove poll() call, check SIOCINQ directly after accept().
+ - patch 6: add READ_ONCE() for msk->flags and msk->cb_flags reads in
+   mptcp_rate_check_app_limited() to annotate intentionally racy accesses.
+ - update commit logs.
+ - https://patchwork.kernel.org/project/mptcp/cover/cover.1793860134.git.tanggeliang@kylinos.cn/
 
- tools/testing/selftests/net/mptcp/mptcp_sockopt.c | 54 ++++++++++++++++++-----
- 1 file changed, 42 insertions(+), 12 deletions(-)
+v5:
+ - patch 2: new patch - rewrite mptcp_inq_hint() to use mptcp_data_avail()
+   instead of ack_seq - map_seq, completely avoiding TFO overflow issues.
+ - patch 3: new patch - add TFO SIOCINQ overflow detection in
+   mptcp_connect test to catch INT_MAX returns on TFO connections.
+ - patch 4: mptcp_inq() now returns INT_MAX instead of 0 when avail >=
+   INT_MAX. Removed mptcp_inq_hint() changes (moved to patch 2).
+ - patch 6: replace mptcp_rtx_head() check with MPTCP_WORK_RTX and
+   MPTCP_RETRANSMIT flag checks in mptcp_rate_check_app_limited() to
+   properly detect pending retransmissions without data race issues.
+ - https://patchwork.kernel.org/project/mptcp/cover/cover.1793676064.git.tanggeliang@kylinos.cn/
 
-diff --git a/tools/testing/selftests/net/mptcp/mptcp_sockopt.c b/tools/testing/selftests/net/mptcp/mptcp_sockopt.c
-index b8158a1..aa90fe5 100644
---- a/tools/testing/selftests/net/mptcp/mptcp_sockopt.c
-+++ b/tools/testing/selftests/net/mptcp/mptcp_sockopt.c
-@@ -27,6 +27,8 @@
- #include <linux/tcp.h>
- #include <linux/compiler.h>
- 
-+#include "../../kselftest.h"
-+
- static int pf = AF_INET;
- 
- #ifndef IPPROTO_MPTCP
-@@ -705,22 +707,49 @@ static int xaccept(int s)
- 	return fd;
- }
- 
--static int server(int pipefd)
-+static void test_mixed_accept(int listener, const char *addr, const char *port)
- {
--	int fd = -1, r;
-+	static const int protos[] = { IPPROTO_MPTCP, IPPROTO_TCP, IPPROTO_MPTCP };
-+	int clients[ARRAY_SIZE(protos)], accepted[ARRAY_SIZE(protos)];
-+	size_t i;
- 
--	switch (pf) {
--	case AF_INET:
--		fd = sock_listen_mptcp("127.0.0.1", "15432");
--		break;
--	case AF_INET6:
--		fd = sock_listen_mptcp("::1", "15432");
--		break;
--	default:
--		xerror("Unknown pf %d\n", pf);
--		break;
-+	for (i = 0; i < ARRAY_SIZE(protos); i++) {
-+		char tag = 'A' + i;
-+
-+		clients[i] = sock_connect_mptcp(addr, port, protos[i]);
-+		accepted[i] = xaccept(listener);
-+		if (write(clients[i], &tag, 1) != 1)
-+			die_perror("write client tag");
- 	}
- 
-+	/* Check each child while the negotiated and fallback sockets coexist. */
-+	for (i = 0; i < ARRAY_SIZE(protos); i++) {
-+		int proto;
-+		socklen_t len = sizeof(proto);
-+		char tag;
-+
-+		if (getsockopt(accepted[i], SOL_SOCKET, SO_PROTOCOL, &proto, &len))
-+			die_perror("getsockopt SO_PROTOCOL");
-+		if (proto != protos[i])
-+			xerror("accept %zu: got protocol %d, expected %d", i, proto, protos[i]);
-+
-+		if (read(accepted[i], &tag, 1) != 1 || tag != 'A' + i)
-+			xerror("accept %zu: did not receive its client tag", i);
-+	}
-+
-+	for (i = 0; i < ARRAY_SIZE(protos); i++) {
-+		close(accepted[i]);
-+		close(clients[i]);
-+	}
-+}
-+
-+static int server(int pipefd)
-+{
-+	const char *addr = pf == AF_INET6 ? "::1" : "127.0.0.1";
-+	const char *port = "15432";
-+	int fd, r;
-+
-+	fd = sock_listen_mptcp(addr, port);
- 	r = write(pipefd, "conn", 4);
- 	assert(r == 4);
- 
-@@ -728,6 +757,7 @@ static int server(int pipefd)
- 	r = xaccept(fd);
- 
- 	process_one_client(r, pipefd);
-+	test_mixed_accept(fd, addr, port);
- 
- 	close(fd);
- 	return 0;
+v4:
+ - patch 2: fix mptcp_inq_hint() to return 0 instead of INT_MAX on
+   passive TFO overflow (ack_seq - map_seq >= INT_MAX).
+ - patch 4: add mptcp_rtx_head(sk) to the early-return check in
+   mptcp_rate_check_app_limited() so pending retransmissions also
+   prevent false app-limited marking.
+ - patch 5: update comment message.
+ - https://patchwork.kernel.org/project/mptcp/cover/cover.1793588257.git.tanggeliang@kylinos.cn/
+
+v3:
+ - patch 2: drop DATA_FIN subtraction in mptcp_inq(), remove the
+   intermediate 'answ' variable and return (unsigned int)avail
+   directly. Update commit message accordingly.
+ - https://patchwork.kernel.org/project/mptcp/cover/cover.1793324316.git.tanggeliang@kylinos.cn/
+
+v2:
+ - drop the patch "prevent dummy DATA_FIN on RST in fallback mode".
+ - keep mptcp_inq_hint in mptcp_ioctl unchanged.
+ - use mptcp_data_avail in mptcp_inq.
+ - add msk_owned_by_me check in mptcp_sendmsg_locked.
+ - https://patchwork.kernel.org/project/mptcp/cover/cover.1793258749.git.tanggeliang@kylinos.cn/
+
+v1:
+ - https://patchwork.kernel.org/project/mptcp/cover/cover.1792999988.git.tanggeliang@kylinos.cn/
+
+This series was previously posted as part of "Reduce the differences
+between TCP and MPTCP for TLS usage" v15. It creates the mptcp_inq()
+and mptcp_sendmsg_locked() interfaces that are required for the upcoming
+MPTCP kTLS and MPTCP sockmap implementations.
+
+The series has been rebased and no longer depends on Paolo's CB layout
+refactoring patches (mptcp: drop the mptcp_ooo_try_coalesce() helper,
+mptcp: drop the cant_coalesce CB field, mptcp: remove CB offset field,
+mptcp: sync mptcp skb cb layout with tcp one, mptcp: defer read_sock
+cleanup to mptcp_worker). Those patches are more complex and will be
+sent in a separate series.
+
+Gang Yan (1):
+  mptcp: update mptcp_check_readable
+
+Geliang Tang (3):
+  mptcp: track app-limited state in mptcp_sendmsg
+  selftests: mptcp: sockopt: check app_limited
+  mptcp: add sendmsg_locked to proto_ops
+
+ net/mptcp/protocol.c                          | 54 ++++++++++++++++---
+ net/mptcp/protocol.h                          |  1 +
+ .../selftests/net/mptcp/mptcp_sockopt.c       |  5 ++
+ 3 files changed, 53 insertions(+), 7 deletions(-)
+
+-- 
+2.55.0
+
