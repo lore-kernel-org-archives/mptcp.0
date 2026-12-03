@@ -1,55 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796291683;
-	b=he+8LWrG784YiaAuY1HhQtVF3vXaanpWVFt4npIk4sA6gblSqe3HEf4HsPevR8y+eeFB
-	 fy2zkf4DciR+25Dfn0Jt95LoVEcBWhplCRiAdhhGbB2WKiYGWQFS9YvdGX+wMMr0vQtZM
-	 2W2jmbfL68XCMGU6CWDOic8kxfmaIa6h63GNTiB+06/uAEC1zyIkRHaTqQ0ALJ3arzqcB
-	 yFL9JwEHJpyChYIpAiI2jJT3o4eketiKcl/lmpQbGzgUyCiwVeR4T1dRg6duYkthhREcN
-	 74pEcMZLpQILlsG8lydj8a0GQkVaoZ5dqDH1pGjZ222wWuDReOyWitGZSUSgXnmTP4Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796291683;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=4TAa11mFEQ8UCDrXlFSeh9A9hjttGVsugdR1W4TxWUk=;
-	b=ngFawwz/AudGVfDn711jsFq8qndhMj/pz+nnxfK0lxeBqvYyfTFJj74J2rpKBYmXFYXj
-	 ZWVtMTnNe5we2JABi7YDJ1NU+0PzO5pTXS1vARaS8UWNYkpCfhLug21CG4WWbq5+jCxLZ
-	 b/ge/QElJcl1SUQPNDhdKXRTIUJL31XDX68mytnMQ0W1O9rzr0Fp4aRVQVSP0AmRq9ncl
-	 PZvFhk70X1todeQqNkFRly3L/G9sMfY1MBNoi2fkGVN7XKtmUFdwpNn3px7+Js6RW8zD6
-	 rmoCleBZT/YjMr2+Ven3X/AX2yvWNnFHswR6D+4+X2u0pxpd3vLlUN8znUTfk/GamPw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J43lW2QS;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.215.174
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796292859;
+	b=nq62Dc9rDrvVfuAFeBMjYKdbqgcU7DQTZqxuYkofdU5y3DkoN3vwZi+fZnBhcI7yT5Mn
+	 MBK50cmvo2iX/QYFtEq7biF6oyP//tqrIZVUSQY8ea+g1ruxU+SpuR26QqPw1tT2XZeDH
+	 0ir8gNo+H9GvyKcJFOL7CWzlW4t55jjuDDAIeLoxNOZZe1UYm3QnkeI/7KBlIEUtKR3VV
+	 LuTt5DWocuUFmRoV76a8vInZnmfrEttKxBR9BKEwvGXsfdmB90VT3SYReZFd14ovo6iAl
+	 K7U2qrSh0p61+A5WXyW7XAFAGZ958M1E9q5Ji4BWDGttCyJ2vVGtSLqpHCLsXzqw8QA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796292859;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:MIME-Version:From:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Content-Type;
+	bh=ctZnuX2+9ZhnrE1mYxcQyycfGLrDy8rvSm564bSO3u8=;
+	b=wclEnRpaVhuDp9yfwXGlUBz0Bfhvy1TPFdna1kISgTOEfVlAC/B1d/9n64LpuZR/L26m
+	 FS4ACTPxegW7g5Lz7RbY2vic1gsx2PRXX0xPxKx0LdR8thcTSV6eeNEe0jCe+fUlIx4DT
+	 p8eLrI4g9EUBfvd9x7gnTHH6f5AHtsY5bEjqYRZPrrAYhu9eeBiJLIfvaRKt/BiJcucxv
+	 C+rIOov8fIHWDSRk+yDaHqeRUKR983n8/xndRCUPzF06xVSnvb9iMNfZGsu9MCxNFBF44
+	 rXgm6qW9qXlWOCVVwXf88M7yml8wiBIIZF/rdRiLwMK5BizKwPVPzKCYQzoxmnx9JCg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="XU/3tBim";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.215.174
+Received: from mail-pg1-f174.google.com (mail-pg1-f174.google.com [209.85.215.174])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32ABF606A32C
-	for <mptcp@lists.linux.dev>; Thu,  3 Dec 2026 09:54:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6340606A322
+	for <mptcp@lists.linux.dev>; Thu,  3 Dec 2026 10:14:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6340606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J43lW2QS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EFF851F00893;
-	Thu,  3 Dec 2026 09:54:42 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796291683;
-	bh=4TAa11mFEQ8UCDrXlFSeh9A9hjttGVsugdR1W4TxWUk=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=J43lW2QS0KGewWoeQQKp31VqPXxDQptzYlovJ0hUtkX3aOK6mwy9ao2pn1deyyx4K
-	 N3OO3hEwUKNmeCa6yh6Z7/binEPW12u7m/C6CqBNjBRpWstNc/nO/a2iE6PVYd6dJ2
-	 MF1EKwzbv1YZRsn08xlUMREgpFUsiJyfUvX7cCcST0suj4uUEXhiQlKCRfwRFplztX
-	 ncFeDQl3eGnFs5QJiAUsPa3BH3stXPTsxPnvPH8nSYO2ENMoE/pAPwe3lNTcCcin6V
-	 5lrF9CGRwR0VgHSY3QoFmasRgKfWtIlUXw+YWrbfRq9FKms48ZFRWJ6Qp9ammdP9YP
-	 /ENJoMQPXRctg==
-Message-ID: <sashiko-outbox-247509@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH mptcp-next] selftests: mptcp: cover mixed accepts on one
- listener
-Reply-To: sashiko-reviews@lists.linux.dev
-To: zibuyu <zibuyu423@gmail.com>, mptcp@lists.linux.dev
-In-Reply-To: <20261203094509.3382752-1-zibuyu423@gmail.com>
-References: <20261203094509.3382752-1-zibuyu423@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 09:54:42 +0000
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XU/3tBim
+Received: by mail-pg1-f174.google.com with SMTP id 41be03b00d2f7-cdab938dc83so5599522a12.3
+        for <mptcp@lists.linux.dev>; Thu, 03 Dec 2026 02:14:18 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796292858; cv=none;
+        d=google.com; s=arc-20260327;
+        b=UQ80yyvnku5cYJ2pNDrKW+BLi5zHR9QTygxaxgJdpK0MeRzAAib+7iPb7gZV96Hyq5
+         qXlewIeYqZIRqANCfD4+Cq0lD1DMzBe23w24Mh2oUnvsqELrg9TI29YHExTN/RL4bySA
+         M/SMUBRA4hK4gFAq4/mRl64/M6XP1QiJTBb7XfhgK6R0Nsjz6UCTlPzNUPW7VyNKCQfp
+         1JBDzusBhdVyCKtFFYUhud4BVa2MbBtv1TwT3zMIZPiLWqtB1kqGJbryo9FW810lUv5b
+         tBRW5+DLj56KSaR0KSj84bi1RW5HVSAKSXsc3bZl2sH0Kzjpbsg6kf1ejUVmAn+b24gs
+         RMmA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=ctZnuX2+9ZhnrE1mYxcQyycfGLrDy8rvSm564bSO3u8=;
+        fh=KoOOhf6J2pokZKo/B0+oz08+WVYAFzmgcZVfHglZF2o=;
+        b=K6UuOvGreIAYPGaZM1zLRRRrJdiL8tqFrYg3zRKbanZyR7oTSuU27HgbOCIJWpYM7O
+         IzbDXL4s3ahoyS6Ay0NGjnUyTUnYvLq8ID4HnZqvdr0lJxsqSr8PnigunoSL1oetpam6
+         RkhyCVa611qloY7lB3Z/Reub8Bgxg2Z3tKBXBUpORQkuRaPY6KTnse0Tl+klyf5CMMO1
+         uWTOvnwWBE2DwP4am8C+2Q3cO1/Z7WjvyA/HZiuFf071gWLtAg9EZuu6XCDx20yfLSAm
+         VXHzKwKNY6FhzXxHr7DaysmgkfqRuw3cAY5gSrE2S0ZeKYRXGYEtj/Fe8QfNOIDVvZtt
+         curg==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796292858; x=1796897658; darn=lists.linux.dev;
+        h=content-type:to:subject:message-id:date:from:mime-version:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=ctZnuX2+9ZhnrE1mYxcQyycfGLrDy8rvSm564bSO3u8=;
+        b=XU/3tBimp2xrbovoEla/mbg0Shx3Dhm8awP9plvo8ybPbtXBzMjZGHAB5ssrGYWVSk
+         0N2PG4CbV+2zQ7if0cAwCaZ0GBK81qjQm4DPo9qaZHuJZxiyhKRehS95dYX3LGSE5RLP
+         vBVGfNid84mYCGhVcv8uY3vxw0RB3JSjkTl/+F8mJy7dEkG2y5EwkIFP80uGoTGmcfk7
+         2BwsJCh7bRhyGopRCksCn3u7RFQh3bjBlhZAmgE8Vn3GN7vuoWq4ab8tqF6FkAHNACv+
+         u4lOAxB/eQuwr0LcJGes0zmPuT6uL2nZ4JQDXSoCHRDfI+zu+CY2LP/pr3SaT6JXC1NI
+         ylDw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796292858; x=1796897658;
+        h=content-type:to:subject:message-id:date:from:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ctZnuX2+9ZhnrE1mYxcQyycfGLrDy8rvSm564bSO3u8=;
+        b=1tPZ+cm+rOMgb7xF43y4dJKLMCVjQU+/07bRmcfd5yXStC4mzdRGBDBVVebR26/4cP
+         DkiOW3O3V7SbdA6ZYpDCI3TqstBxvcSycZz5/fYoNZJvnbA7aDSmhtCqP/Lk7Z8uDPco
+         SBdoxbLnYviUndLxbQBHLy5CEU/0D0+rB8uK+NSwEDSL8IfrHfRUMm/3/Lqe82GuLfIf
+         KSeDTTsGKQKuzN1MnluOTQf926We8H+YsBBr/Ek2PL2gHet6drxBcU9KmkwxgJf1sQha
+         C6ZD0H3BvdXuEuZdVBw1ZjOdWzvAfygK16YUa1zmRJjo8li5rxIG3EoIhiUpfAYpvJkO
+         8jmw==
+X-Gm-Message-State: APuU4Z/wZswm6R0kKXb1c03LmFUBMHhc0Wp7iE57mDERGJfBBMHjlGYU
+	pXMuuUCQDnno6uqFj0R/TihhefGxqTIx2X6QdgvKAJUjXkROiM8ItGxihGkr0DXjht2FJW7MYqh
+	5oYalqTYAVjMJIJNfupdY0xSwJiNu2u0Z+g==
+X-Gm-Gg: AZFdTZe3kR3ACPKJDB4cU2OgSa4Ptz4iH0utnk6QFWfo9Usaj6aYBiPXixh6CEPmOWL
+	jLgPHaB1lZuMLAipxUpTIPgygjA/BBCE5yi34xJRAoxH/RVmQTBYg7cMxvfSUyzXYDS5rid/PaF
+	FqDdfMhNvUKfYgrl2kTkSlKFgdaxwMKdABaCHdhmuOsRAS78yRmYxyMNUvrlTApPhiSeGFbd31d
+	ey9P62KMFaCUNKwOjnFekwHf5YPAuTAg/7U0i/wnNCAB9YuhJhrn3lPBy1NeztxyNRWQ+zwbOcX
+	1Y5LQFwevDQbwP4D+eaFrn0jUzRnz5K1OtDgRw7WoG48W76mbBfd5PQX4LdKnK80cv8XC0OZHSq
+	iOGXHmZ0RB7XY86rFQRa5oj5asy1/pzgoUxvXb3k=
+X-Received: by 2002:a17:90b:3e81:b0:3b3:b92a:aff9 with SMTP id
+ 98e67ed59e1d1-3b41c977019mr38660026a91.56.1796292857756; Thu, 03 Dec 2026
+ 02:14:17 -0800 (PST)
+Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
+ Thu, 3 Dec 2026 02:14:17 -0800
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -58,71 +100,77 @@ List-Subscribe: <mailto:mptcp+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:mptcp+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
+From: 45sangmin99@gmail.com
+Date: Thu, 3 Dec 2026 02:14:17 -0800
+X-Gm-Features: Aa3M54oiUR2dlTsWe1dXn-Iy_H7PPvaLXcpQDYvE55-RSa4iuuOO_VXayaDnH04
+Message-ID: <CAJC8Ox+KGGbiuBzEsQ6iCjXV-yRCkwoFqV+AcQBqCEE2XQEMtA@mail.gmail.com>
+Subject: [PATCH mptcp-net] mptcp: return EINVAL for send queue ioctls on
+ listening sockets
+To: mptcp@lists.linux.dev
+Content-Type: text/plain; charset="UTF-8"
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] selftests: mptcp: UAPI linux/kernel.h shadows ARRAY_SIZE and
-  breaks build
---
+On a listening MPTCP socket, SIOCOUTQ and SIOCOUTQNSD succeed and
+report -EINVAL as the queue length. mptcp_ioctl_outq() detects the
+listener, but its caller copies the error to the output argument and
+returns zero.
 
-commit aa719ae60eaeb0cc26e571bc88875f675f4fdba7
-Author: zibuyu <zibuyu423@gmail.com>
+Reject listening sockets in each send queue ioctl before taking the
+socket lock, as TCP does. Keep the queue length calculation under
+the existing lock.
 
-selftests: mptcp: cover mixed accepts on one listener
+Codex helped identify this in code review and reproduce the bug.
+On unmodified arm64 Debian 6.12.117 and Alpine 6.18.60 kernels,
+bind an IPPROTO_MPTCP stream socket to loopback,
+call listen(), then call ioctl(fd, SIOCOUTQ, &n) or
+ioctl(fd, SIOCOUTQNSD, &n). With IPv4 and IPv6, both calls returned
+zero and set n to -22.
 
-This commit adds test_mixed_accept() to mptcp_sockopt.c to connect MPTCP,
-TCP, and MPTCP clients to the same listener and verify SO_PROTOCOL and
-client data on each accepted socket.
+A standalone test of the two patched functions returned -EINVAL for
+both commands and preserved the output argument. On arm64,
+net/mptcp/protocol.o built without warnings with W=1 under both
+allyesconfig and allmodconfig.
 
-Link: https://github.com/multipath-tcp/mptcp_net-next/issues/426
+Fixes: 644807e3e462 ("mptcp: add SIOCINQ, OUTQ and OUTQNSD ioctls")
+Cc: stable@vger.kernel.org
+Signed-off-by: Sangmin Lee <45sangmin99@gmail.com>
+---
+ net/mptcp/protocol.c | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-> diff --git a/tools/testing/selftests/net/mptcp/mptcp_sockopt.c b/tools/te=
-sting/selftests/net/mptcp/mptcp_sockopt.c
-> index b8158a1198eba..cb3e8b2e0b8eb 100644
-> --- a/tools/testing/selftests/net/mptcp/mptcp_sockopt.c
-> +++ b/tools/testing/selftests/net/mptcp/mptcp_sockopt.c
-> @@ -26,6 +26,7 @@
-> =20
->  #include <linux/tcp.h>
->  #include <linux/compiler.h>
-> +#include <linux/kernel.h>
-> =20
->  static int pf =3D AF_INET;
-> =20
-> @@ -705,22 +706,49 @@ static int xaccept(int s)
->  	return fd;
->  }
-> =20
-> -static int server(int pipefd)
-> +static void test_mixed_accept(int listener, const char *addr, const char=
- *port)
->  {
-> -	int fd =3D -1, r;
-> +	static const int protos[] =3D { IPPROTO_MPTCP, IPPROTO_TCP, IPPROTO_MPT=
-CP };
-> +	int clients[ARRAY_SIZE(protos)], accepted[ARRAY_SIZE(protos)];
+diff --git a/net/mptcp/protocol.c b/net/mptcp/protocol.c
+index 550e7aed42a8..a309ef4ad4df 100644
+--- a/net/mptcp/protocol.c
++++ b/net/mptcp/protocol.c
+@@ -4350,9 +4350,6 @@ static int mptcp_ioctl_outq(const struct
+mptcp_sock *msk, u64 v)
+ 	const struct sock *sk = (void *)msk;
+ 	u64 delta;
 
-[Severity: Medium]
-Can #include <linux/kernel.h> fail to provide ARRAY_SIZE() when UAPI headers
-are installed, breaking the mptcp_sockopt build?
+-	if (sk->sk_state == TCP_LISTEN)
+-		return -EINVAL;
+-
+ 	if ((1 << sk->sk_state) & (TCPF_SYN_SENT | TCPF_SYN_RECV))
+ 		return 0;
 
-tools/testing/selftests/net/mptcp/Makefile puts -I$(top_srcdir)/usr/include
-ahead of -I$(top_srcdir)/tools/include:
+@@ -4391,11 +4388,17 @@ static int mptcp_ioctl(struct sock *sk, int
+cmd, int *karg)
+ 		release_sock(sk);
+ 		break;
+ 	case SIOCOUTQ:
++		if (sk->sk_state == TCP_LISTEN)
++			return -EINVAL;
++
+ 		slow = lock_sock_fast(sk);
+ 		*karg = mptcp_ioctl_outq(msk, READ_ONCE(msk->snd_una));
+ 		unlock_sock_fast(sk, slow);
+ 		break;
+ 	case SIOCOUTQNSD:
++		if (sk->sk_state == TCP_LISTEN)
++			return -EINVAL;
++
+ 		slow = lock_sock_fast(sk);
+ 		*karg = mptcp_ioctl_outq(msk, msk->snd_nxt);
+ 		unlock_sock_fast(sk, slow);
 
-tools/testing/selftests/net/mptcp/Makefile:
-	CFLAGS +=3D -Wall -Wl,--no-as-needed -O2 -g -I$(top_srcdir)/usr/include $(=
-KHDR_INCLUDES)
-	CFLAGS +=3D -I$(top_srcdir)/tools/include
-
-When UAPI headers are installed (for example via make kselftest),
-#include <linux/kernel.h> resolves to $(top_srcdir)/usr/include/linux/kerne=
-l.h
-instead of tools/include/linux/kernel.h.  The UAPI header does not define
-ARRAY_SIZE(), so compiling mptcp_sockopt.c fails in test_mixed_accept().
-
-Including kselftest.h instead of linux/kernel.h would provide ARRAY_SIZE()
-without colliding with the UAPI header.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203094509.3382=
-752-1-zibuyu423@gmail.com?part=3D1
+base-commit: 9442ea6c3dc61f5d85d5062eb31a5437c260eba6
