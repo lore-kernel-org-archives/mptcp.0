@@ -1,98 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.181
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796296206;
-	b=CxrALECwAAPvl5sN60vVCSPcvt7nTlD1ztM9baHtiKxegZpKRG2A1sxNa5nDYdbLrlNW
-	 lFNzFvIYROnfayzC6wyEYDcHiGWT6swvuQfvG9UvvaBo8dyqqWApHSkOuw3m/hx0GV7OY
-	 ic5e+ktoBIzY/7f0/8NQV12szhQFsjLoQ4OZG7o8qqfZuY+/28WnS/bu3oyAArv4X8DgI
-	 cIyzrt0pU/9CGvHtV4Rm/SnkRuUWx1Aovi7cvL9J+0F+bLrqRplwvIBfr+Q3NK+qy49dQ
-	 W7/VqD6QOvoyUGrAKa6Ekne7BOWinXlxojYZAY5L5iXkwSfe7THCadlMUYyVRPHFJkA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796296206;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type;
-	bh=Dej5ubgooSI1IseWZCdcvxY/7Edv5kwilnhVC3FQ5Kw=;
-	b=KYe3nX8ACbkmrtuM1So6T606kAWrkukrSL7uy2IMTn7SiCS2JeHNDbi/zfH+C8CgFBCA
-	 CzUHhl/BdmkYKMrU3h45G5ZIrnw0AedMPWJ/JDQHQBlR5T5Q19iKljdDTbWS/OCoTaqVI
-	 jKWqK+1HUjbcfAWnBHL7eX6tHaQXz8bTxjiX0juWT/55kejTAc9VeJXLlA6OxSwbR4Fv1
-	 SXdyoNhweEJ+kyqD/J3QnV3oDn/6W0CtP5yzUktgWf39sFdv33Hc0ezsylICZ0kiw/A9v
-	 P2C9PLwbgkCW7u4D/x7PlSw/dVMzsWcPeETH9Ku4kBy3IC1rREFSQi8j4dPRCUbSPxw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=I+zIHgXm;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.181
-Received: from mail-pl1-f181.google.com (mail-pl1-f181.google.com [209.85.214.181])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796296221;
+	b=biUGivn5p0x8NhIvJ9206kQwJaTYwPOUrL/j91J3Dvjn2uEM2AGuWDEQXPkN+6t/OYlN
+	 R5BoPo9hCc/3IV7lALgQbYjeMgmlElxWMKdHvR9f7+xvtTmDv2HlM5GhiBn8AeotBsM41
+	 t3IlAKweBxSZVQHjQZjtn8wfaZibvyImQ7AtPlZn05bbv+XwPC1nbMdgQEaviop7HSAj1
+	 JEeVdDMTNaM/3crHwYEFRFCXMf4sa27DuzU07e8CGdDps7HlEJfv+I62+1r+JAi7N+LGL
+	 1FEzPvwLsj97yqIurdOPPeQTHeVgb6O/XJkMDDvvhd5n+gbZx5e2cYzZJjAIKf4sGRg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796296221;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:Content-Language:To:References:From:Cc:Autocrypt:Organization:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=LiYNpPxFJFAWIIUoTGym806nDhR6m0mFZOJUsTWU0R0=;
+	b=qCZ7VSmVO9lwEUxmfiWPeA5muyryHLWsJG4o4i16JLBTEIP1fpmKR7AAQNwVvpAexjTP
+	 vmm/Jl8kNb+flr3rgNvp0a9RL2NnOZ7750tGR4rwd7JJDdFL5m5QKgRyif1nidj7yUg5d
+	 U72DUEkgk3DD5wPo7w1AM1oYRe6/ghfROj/WqO7U1mia3BGuIMhpj8eSrnshyruiK01u3
+	 LBhZJ9b7+q0JkL1QFeGEKj+D6j7t/Eoy5Ks7HoORpuQ61K2IPBqJ9XSWxqLCTYega+wz/
+	 +chyAT5MG3PUJXBDKY8cJcJlJk+//cHtXeZfRvbP6ogso4Ezf21WFd8lnOIy1U9kLpQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NxTUgGa5;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 533DF606A322
-	for <mptcp@lists.linux.dev>; Thu,  3 Dec 2026 11:10:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 533DF606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 081C3606A32C
+	for <mptcp@lists.linux.dev>; Thu,  3 Dec 2026 11:10:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=I+zIHgXm
-Received: by mail-pl1-f181.google.com with SMTP id d9443c01a7336-2e9ae391a05so6367395ad.1
-        for <mptcp@lists.linux.dev>; Thu, 03 Dec 2026 03:10:06 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796296205; cv=none;
-        d=google.com; s=arc-20260327;
-        b=CTUastxGeYCrldkqOKcrxMi/FxLYdijSHdaGXYK6ST/ldEG9YhmaVzcZo46faX0/Cg
-         iWKZdVsMFgyInLgC3pJngAIa8X1y7W2avu6vsBzizawCWsRQFeNauC4FiCE/QtOdz1/O
-         nfsOOUCwIXUfSDFSt4k4yy0uXtr9X5Sxp7DgMlCw2UDAErJHgGlbuRWmKPOKl9MK60iJ
-         aGSJlqxunqsOkGtTOuG7htHspszDt/fxK/ijcBAll4iSiqSM+pWoOuIgz+1kHmKm/S2z
-         eaypyQZEWr+9DmgLcLTceDCK9//v5xldggZAq83XkFVob6GpBni0Smt+Rl2TsV5gc8t+
-         rx4Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=Dej5ubgooSI1IseWZCdcvxY/7Edv5kwilnhVC3FQ5Kw=;
-        fh=ta3oWJNUUOGDBubb9ZsHOPUNokkPfzxKTkR8JEtaNGw=;
-        b=sdU9AUR+/Y66XrAvZgQY4A+I8TWeos/OcmnKOcbWkgGfxXHe48oSaXIlNIt6dB5EV+
-         cVPLP4vjqRrRx3Qr0n+FVO0mBFPgibwh0ts6q9gHOPMcGf7fajy/hVY9zJi/JTampT9u
-         RY5KZdwbTVWvIQp+JPJ9BPvSlZs3DkApk6G/oq5rQEpkHcW9Vg7cz3uGtlr2xi8o2/42
-         FvOZGRNVwB+cfGGpCpoWG8nyseblK9xdqN0MN8jpoI8/ZTwczdJGxwUzxrYtE3O0rM0l
-         InIaHWm0n88IdZYGClplNlaVO0c6nNZK9zQ/G+lJSF6jeZZMezLX90rNLZwqzd+amoKI
-         t+6Q==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796296205; x=1796901005; darn=lists.linux.dev;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Dej5ubgooSI1IseWZCdcvxY/7Edv5kwilnhVC3FQ5Kw=;
-        b=I+zIHgXmsFkpBn1fR5mTbACQGBBzxTCY2vj0ymbY59N3ikb3NmdfNTJKAHPMv9osRz
-         tzsmsjte/X6R/Y0ZrWKm2vRTpUren6KmK5gkCvxzxq9RW1Mq4ssFqaXGY731eD9VkLVY
-         YSA82N1M4oKnyAPLGkzr1960pZIQrMd1/IbWgbH3I4c7GPBfK1VDw3VgmVzJRUpKCQZO
-         C35wVEQJsv74YVX3bf7Nn7tMKJCtLYM5i4x4Xr28RexJR0Q/NSzzM9mOGjzFrkc9En2C
-         DeR0U5fkZz7i9F5JX7a4s2HwcfrOpdcJT8VVbtcftDgXObZ4BN2BMiiaORjXYkQorYwW
-         N69Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796296205; x=1796901005;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=Dej5ubgooSI1IseWZCdcvxY/7Edv5kwilnhVC3FQ5Kw=;
-        b=fsGb82ZgZ7A81LIHDp3aBqa6qXXqySkLhbWs6DIyfnIiaaoemEfI16rXjDjh2PwZnQ
-         OYR15T4ZsVCvd64+x6S/HWuhjsM3WX2SMI2X5vO+u7vhBEhGFQyxCe4GwOIoMSqHN0S9
-         QFLkvu8NuiO1PxRqMvuSWBbz6r5fb5DL3gLx7/uwjNEIXLxNvnV/71q8Htwa1otXebhb
-         k0xAzhkxh88ekF3WK7Iroy9D/pSSBkH3SSnEVDIwy/qnlZB5n1Bi3RpAcoItWfbIJTgq
-         arChFpyO7R7Df21plZXn1MQy189vsuUWF4a4Qclk+W8AIcgMrJTEeyKA+x98kkw+3G6q
-         lOaw==
-X-Gm-Message-State: APuU4Z8f7C9aoYGYNI0vuqKOShhyFrW5dXEl/dSQAL1wGXDodYoQP5lx
-	xWy8FrRFbXpRQjVOMIp52S4bDoU2oeHZ1emPyRJRsOG+AipOgwQpduMuDtCZmXLQKMGJHqbfSRY
-	UZUcIiaAedrNJ9y3gtR6/6JpUy6/LClxOsSI6Lw4=
-X-Gm-Gg: AZFdTZcTh2EY3qSgqxLIoIky5ZltFpewyXdgZfZ7uUq3mDb/stpJs913yH25D/JRRnc
-	bdEjkRVxc+Y6+UfkFcZYC81IzLLuSG/uBAneGlccNtNVxDI8888LgXB+7/exjN68aIGRT5c5/t/
-	fZ0/gzXRILl6FyH5l+lOVWgQmjLiW1bTOr4ggIMokfrkJySRmWAWGyi8YtOUeihnH40tf/sfldb
-	0jpi6q8FchscIM8fO+BuyIJgj6cWlaQpJ+xPQqAYeaz8WQ8lYXHNB+cET5mYkT7Xg6R676+rCB+
-	sSRxmghN8FmTCUyUkQV8fgrybdS2sNsEFGTWyS5WCO47EqE7p0RIvoCT91oUU2N2Y/7iC/BWEaV
-	VCS0WEdma/4yUViuW1tX/U0ONMkwq31ysQy6/
-X-Received: by 2002:a17:903:1905:b0:2f0:a36e:6e08 with SMTP id
- d9443c01a7336-2f197193966mr12785825ad.30.1796296205501; Thu, 03 Dec 2026
- 03:10:05 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NxTUgGa5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F0C5D1F00893;
+	Thu,  3 Dec 2026 11:10:19 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796296220;
+	bh=LiYNpPxFJFAWIIUoTGym806nDhR6m0mFZOJUsTWU0R0=;
+	h=Date:Subject:To:References:From:Cc:In-Reply-To;
+	b=NxTUgGa5hkhwsA+LZ58FmxxNYo2tzWVNeQG38cuy0QMcL2suVATAIy00pw7xCbQ1o
+	 wy1GSGScV5+XdN6kI0gIpcDTqGOG7+IvWxGjuyKnDXZ/2m16h5ScT0bVDmBWJsbgjz
+	 W/fNpQW1wridvIJa7xtygB7pwcCT+hPR0PG+LgPJlKAvqIZkQ3fWfus0ilENEsqsTq
+	 5Wuw/TshKSZzcFCSYcQVRPWV9XwBWw7skjW82cmJyGcRtKx8FUjgm3xJkm8PH05cDL
+	 MW585WDkypik8eEVb3Ppjt2gwCR0Bk8FDImuiQ/lxJ+SbiwmTh+Br1TDYLEj4l2ObZ
+	 rsXLCCRhJhIpw==
+Message-ID: <3d485900-7da0-458b-8343-5b02bca01ef3@kernel.org>
+Date: Thu, 3 Dec 2026 12:10:17 +0100
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -102,40 +51,89 @@ List-Unsubscribe: <mailto:mptcp+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <CAJC8Ox+KGGbiuBzEsQ6iCjXV-yRCkwoFqV+AcQBqCEE2XQEMtA@mail.gmail.com>
- <ac4cb5d1-60f8-446a-bbfc-6448a947c2c0@kernel.org>
-In-Reply-To: <ac4cb5d1-60f8-446a-bbfc-6448a947c2c0@kernel.org>
-From: =?UTF-8?B?7J207IOB66+8?= <45sangmin99@gmail.com>
-Date: Thu, 3 Dec 2026 20:09:54 +0900
-X-Gm-Features: Aa3M54qan1Ukbq7pjtLCp9RyAGQ3i425I2sr7-4pRUy1lHHH-tZFBCv4Eb3L438
-Message-ID: <CAJC8Ox+R5U331To1UZrT2jTLnUj1LPnXfeOSANGBa_Vz2XCY4w@mail.gmail.com>
-Subject: Re: [PATCH mptcp-net] mptcp: return EINVAL for send queue ioctls on
- listening sockets
-To: Matthieu Baerts <matttbe@kernel.org>
+User-Agent: Mozilla Thunderbird Beta
+Subject: Re: [PATCH mptcp-net v6 4/5] mptcp: fix TFO SIOCINQ overflow in
+ mptcp_inq_hint
+Content-Language: fr
+To: Geliang Tang <geliang@kernel.org>
+References: <cover.1796101973.git.tanggeliang@kylinos.cn>
+ <9cb018944482b1625b02935a0bdc042cf8328501.1796101973.git.tanggeliang@kylinos.cn>
+From: Matthieu Baerts <matttbe@kernel.org>
 Cc: mptcp@lists.linux.dev
-Content-Type: text/plain; charset="UTF-8"
+Autocrypt: addr=matttbe@kernel.org; keydata=
+ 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
+ lzVbFe7fduHbABmYz9cefQpO7wDE/Q==
+Organization: NGI0 Core
+In-Reply-To: <9cb018944482b1625b02935a0bdc042cf8328501.1796101973.git.tanggeliang@kylinos.cn>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Hi,
+Hi Geliang,
 
-> Did you send the patch because of the report from Sashiko on my v4? (or
-> because your LLM saw it from there?)
+On 01/12/2026 06:20, Geliang Tang wrote:
+> From: Geliang Tang <tanggeliang@kylinos.cn>
+> 
+> On passive TFO the head skb's map_seq is -skb->len, so mptcp_inq_hint()
+> computing "ack_seq - map_seq" yields iasn + len, usually >= INT_MAX, and
+> SIOCINQ/FIONREAD/TCP_CM_INQ report INT_MAX. This also breaks receive
+> buffer autotuning via mptcp_rcv_space_adjust().
+> 
+> Use mptcp_data_avail() (bytes_received - bytes_consumed) instead. Add the
+> FIN byte (+1) when SOCK_DONE is set, or when not in fallback and
+> mptcp_data_fin() reports ack_seq caught up; the fallback path is excluded
+> since subflow_sched_work_if_closed() sets rcv_data_fin on any subflow
+> close (including RST), which would count a spurious FIN byte.
 
-I first heard about Sashiko's report from your reply. This came up
-while I was reading through the MPTCP code with Codex to learn more
-about Linux sockets.
+Thank you for this series!
 
-> Here, I need this patch to silence Sashiko on my next batch, so I suggest
-> adding your Co-dev-by + Signed-of-by to my patch. OK with that?
+I would like to include this patch for -net, and the rest for -next, but
+I see it also depends on the two previous patches. Let me check if we
+couldn't have a shorter fix (replacing the head-skb computation with
+mptcp_data_avail()?) to fix this specific TFO case wouldn't be better.
+I'm going to check that today, and get back to you.
 
-Yes, I'd be honored! I'm just getting started with kernel development,
-so it means a lot to be included.
+Cheers,
+Matt
+-- 
+Sponsored by the NGI0 Core fund.
 
-Co-developed-by: Sangmin Lee <45sangmin99@gmail.com>
-Signed-off-by: Sangmin Lee <45sangmin99@gmail.com>
-
-> (Also, I don't think that's urgent (an API detail), so need to cc stable.)
-
-I'll follow your recommendation on the stable cc.
-
-Thanks,
-Sangmin
