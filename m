@@ -1,56 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796311757;
-	b=BI3gUkwpA0aWh8vHMDWkAvD00HXa1m7jWercj5pNW0Pck/N8rnf6cPqPwHu7Vynlu7Pn
-	 x9YIprGJySPKmAOter953zorIi0STz5vWZnQzPmCWhlyr4JWlerNt/lBlnONxyBXOMU0g
-	 W6hQrcKrwAkIrFiOSFWPCxPefraxFfpPFZzhaocB+C+hnDJQ36ALEj1GKqoIbnrWhtUs+
-	 iucY/jRrmzt40o5IcwDpn4Y85W9F7kc8iwEj87xMidzdi9tkYQYUP/JsB6oEyvrnh0xAH
-	 Oow1n+hm2S3PHJ8dMaGAeLRGCmjPrVqstT3A0N7AHzO2g52oMlXq+fQmZQFDFgfU+LQ==
+	t=1796316508;
+	b=Sw5Lw/ED4GEd6HZALoTrgB/Qd9Ln00oK+GaNVZ3sv5MrDfjBacwXJL4Yo1T+EZbmkYug
+	 P3YOErATtw4RBAl7jUaZdZD7UcCnpk1GOLAKJE1gM7DpkqnFwQsbhp5xAFni4H+t1DSjY
+	 7BQVw5Dbfb3duIPbrJoeVYrSJgGyS1s2PJamRWqY2e0bVfNfqHDdqmhwKvQS+yJx9zP8o
+	 qm8mwxz2nvE+6NG7O+CmUwhsiynuWl4m83RvRg/qkZM5Ture2q0Tu/w1Q+2EFj9YLQq4p
+	 QW0A5xKRN9k7rfO4JPLNyzNTU7urp2YZIpb3/xniDKI0LcKm/qZmdSpO6YE8TKqYt5g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796311757;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=NKr94JK9ayHAty5cEiZE5b+70F00+hTeJ0re2Jbb7Gc=;
-	b=KrjTJ09sfjameZ9GybWZphj7maOWKL8qocOYgv1ecWdYLQdDdXOXc74AMPl7n6jhFjO/
-	 iTyFeTrwUlFAjXSE9AfJgX6q0Al+QE80ndTNVNBK/uvOf9IhgpKIb7Z4l6dZUdTF3vrvr
-	 zoEu+Z+ep/cBVEsD9txF+umteR+wKU+vEV3jpHGNjznelXC6N0KyUVdSvbwUFUELxiDeo
-	 GiYU1KqpMauiN2gSEApmZwKUP91z6bw9D6d32wRchkGVUViI035NmIqf4ksHQ3Tw7J2uJ
-	 Blrqcm57Lygvb4wrdQqmbnHQ0fuvwkPv5LlQMYtY1lF/r37gOZvmW8HhZ4/IT4vCxlw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796316508;
+	h=Received:DKIM-Signature:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=qHPfPCjg1Nlh4/oPty5LjfVoiRSZeUV0sHbPqSDNypI=;
+	b=dHU1areLzkTu5JyaU1pp6bkmiuqwrN+tihYZAY5PbyaG6C4Yu1b5qOrnYfs7ZtMoTDvF
+	 +MD7syW9tVg2ID4zxKs1UJZT2ExqeQft4euNgAm99NDIfIct+5xmi0AhcXpgFsvV/XYV4
+	 uPwAOVhZlvNIcR1v3HndFUE333Id6+W8VsJthY7Yjbt3bOz0gHrE6CzMn+cocsqEHjhgD
+	 kCx9pK6u4DzPWaG+XsQl5ZaGhhcR7ixIQoUiDrKW45390hFtsBQvw52hDCF7BofY/y1HU
+	 95JvPrxujq5W+0GE0Rp422z24bIGqO9CCKzHj0lVot3+mK+AfZRweW5aC8tGKI53uUQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b+l0pgjs;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=acQoGFzJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95337606A322
-	for <mptcp@lists.linux.dev>; Thu,  3 Dec 2026 15:29:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C4C0606A322
+	for <mptcp@lists.linux.dev>; Thu,  3 Dec 2026 16:48:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b+l0pgjs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1C6491F000C1;
-	Thu,  3 Dec 2026 15:29:17 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=acQoGFzJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 46B571F00893;
+	Thu,  3 Dec 2026 16:48:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796311757;
-	bh=NKr94JK9ayHAty5cEiZE5b+70F00+hTeJ0re2Jbb7Gc=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=b+l0pgjs9AhpCIHgB75zB6MT7W6DqQoEmrpjNoFiv9K/+NcEqy+EozCXUA1szisqw
-	 SpNjMucMg9f0+qNwzMJUBo2xlIPEhLs26jlH8Q7rBz3OGvPsIfv+2DyjSJWQACMYlv
-	 2gEvH810vDBhxlpRWXPFAm8mcm/yYAncmG3oDQXF/atj2zSOiEqnRuGFnoZHhJe/Hz
-	 AQ3Hbtl95tZR8B5zk9vo3/bp5bO0yil8zjrEmSnxNRO5ILFNqjrRQfCF8NTKQtBiV9
-	 UfdEBWXm3k93Ab1g9XhRSX1IRf1omX6wMDGCl2v0nJ01RoR50N1b5xCoB4VFLH3Qs6
-	 NbhB2tunbquNg==
-Message-ID: <sashiko-outbox-248110@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH mptcp-next 1/2] mptcp: support a connection-wide
- SO_MAX_PACING_RATE
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Ruilin Mao" <zibuyu423@gmail.com>, mptcp@lists.linux.dev
-In-Reply-To: <179630953225.20.6842896706912408920.mptcp-578-0001@gmail.com>
-References: <179630953225.20.4977913523988952504.mptcp-578-0000@gmail.com>
- <179630953225.20.6842896706912408920.mptcp-578-0001@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 15:29:16 +0000
+	s=k20260515; t=1796316508;
+	bh=qHPfPCjg1Nlh4/oPty5LjfVoiRSZeUV0sHbPqSDNypI=;
+	h=From:Subject:Date:To:Cc;
+	b=acQoGFzJ8A/13WOUiM5ulEzd3PHIJ6s1u2ED5kTXvHdwXc+h2SF4zN1bPJR3riU8y
+	 AAm5WwyGLyEEpuxFeDrnYb97d+gLqLaCnzjrBT6Xb4Ff9KpHIBhZ9nR4B6CwnAqxCo
+	 mBssIa9PUn96FrdKv/4HvcGBbG+NSKsB64DYkYnRnIp3ho+W05lwz2O1UEYBsCZoS1
+	 B9tojpdvQCf3PK3NB7uOlzt/pqnPCJaRe95L4+wAxrUw/Qqqt2sWtEd7r37nfRpm+p
+	 CO1wZO0MSbC/VRTLRetzg022c3GnOEzZz0LiFZ7MC3Nmb1RPqOPygM5laiE1j3mdDZ
+	 G6pyNi2un+VQA==
+From: "Matthieu Baerts (NGI0)" <matttbe@kernel.org>
+Subject: [PATCH mptcp-net v7 0/6] mptcp: fixes for SIOCINQ
+Date: Thu, 03 Dec 2026 17:48:14 +0100
+Message-Id: <20261203-mptcp-fixes-for-siocinq-v7-0-e6d589de9cf8@kernel.org>
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -59,290 +52,120 @@ List-Subscribe: <mailto:mptcp+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:mptcp+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWOwQ6CMBBEf4Xs2TZtQSqe/A/jAcsCq9JiW4mG8
+ O8WOG0mO29mZgjoCQOcsxk8ThTI2ST0IQPT17ZDRk3SoIQqpRI5G8ZoRtbSFwNrnWcJMGTfrDk
+ VKtdCF/pYQqJHj5spwVfYIYsRbvsrfO4PNHFNXs2tdwOLvcd6KzNuQs+lrkopZKVz3lHkMa3p8
+ EXpXJ6/F1kXuLGwLH9mrhzRxAAAAA==
+X-Change-ID: 20261203-mptcp-fixes-for-siocinq-d84237074756
+To: MPTCP Linux <mptcp@lists.linux.dev>
+Cc: "Matthieu Baerts (NGI0)" <matttbe@kernel.org>, 
+ Zqiang <qiang.zhang@linux.dev>, Paolo Abeni <pabeni@redhat.com>, 
+ Geliang Tang <geliang@kernel.org>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=4266; i=matttbe@kernel.org;
+ h=from:subject:message-id; bh=cHLKlTFhQqUGDv7RIzVDrzlid6tmCLANIsCw8ha34RU=;
+ b=owGbwMvMwCVWo/Th0Gd3rumMp9WSGLIF54bNfMXVlVa3ePqjO89PrzlWuIOtp6vC4WoEm8b84
+ wUrpt++0FHKwiDGxSArpsgi3RaZP/N5FW+Jl58FzBxWJpAhDFycAjCRnCpGhvc8vz6w/16uE7tm
+ 1+HHO+937H1up/u+RKSsKbpvy+W4510MfzgTm/ysrE7nxKww+7Ln7MtFiibTXG7eMonfFDR9omj
+ oTUYA
+X-Developer-Key: i=matttbe@kernel.org; a=openpgp;
+ fpr=E8CB85F76877057A6E27F77AF6B7824F4269A073
 
-Thank you for your contribution! Sashiko AI review found 6 potential
-issues to consider:
-- [Medium] mptcp: tcp_pacing_delay() ignores mptcp_pacing_deadline()
-  causing early probe0
-- [Medium] mptcp: shared pacing_next_ns deadline causes O(K) subflow
-  hrtimer thundering herd
-- [Medium] mptcp: uncapped subflow pacing rate breaks TSO autosize and
-  probe0 pacing
-- [Medium] mptcp: hot-path pacing_lock with redundant division and false
-  sharing
-- [Medium] mptcp: mptcp_disconnect() does not synchronously cancel first
-  pacing_timer
-- [Low] mptcp: stale tcp_clock_cache used in pacing on PMTU retransmit
---
+The goal of this series is to make MPTCP's SIOCINQ fully consistent with
+TCP's: both report the number of readable data bytes, excluding the FIN
+byte.
 
-commit bc7e0a2fc4a3882e9bcb10532b68035acd7262f9
-Author: Ruilin Mao <zibuyu423@gmail.com>
+Patch 1 fixes mptcp_inq_hint() INT_MAX overflow on passive TFO by using
+mptcp_data_avail() instead of ack_seq minus map_seq. A fix for v6.2.
 
-mptcp: support a connection-wide SO_MAX_PACING_RATE
+The next patches are for mptcp-next, as they are not urgent:
 
-This commit adds connection-wide SO_MAX_PACING_RATE support for MPTCP by
-charging transmitted subflow payload bytes to a shared departure clock and
-gating subflow transmission on it in tcp_pacing_check().
+- Patch 2 adds missing smp_wmb/smp_rmb barriers for rcv_data_fin_seq on
+  weakly-ordered architectures. A fix for v5.9.
 
-Link: https://github.com/multipath-tcp/mptcp_net-next/issues/578
+- Patch 3 extracts the DATA_FIN check of mptcp_pending_data_fin() into a
+  helper, for patch 6.
 
-[ ... ]
+- Patch 4 adds mptcp_inq() that excludes the FIN byte, matching TCP's
+  tcp_inq() behavior, and switches SIOCINQ to it. A fix for v5.17.
 
-> diff --git a/net/ipv4/tcp_output.c b/net/ipv4/tcp_output.c
-> index e9313f39c7b81..57c7aeaec3af5 100644
-> --- a/net/ipv4/tcp_output.c
-> +++ b/net/ipv4/tcp_output.c
+- Patch 5 uses SOCK_DONE in mptcp_inq_hint(), as tcp_inq_hint() does.
 
-[ ... ]
+- Patch 6 counts the DATA_FIN in mptcp_inq_hint(), as TCP does with the
+  FIN in TCP_CM_INQ.
 
-> @@ -2885,16 +2887,18 @@ static int tcp_mtu_probe(struct sock *sk)
->  static bool tcp_pacing_check(struct sock *sk)
->  {
->  	struct tcp_sock *tp =3D tcp_sk(sk);
-> +	u64 deadline =3D tcp_needs_internal_pacing(sk) ? tp->tcp_wstamp_ns : 0;
-> =20
-> -	if (!tcp_needs_internal_pacing(sk))
-> -		return false;
-> +	/* fq can pace a TCP flow but cannot see the other subflows. */
-> +	if (mptcp_needs_pacing(sk))
-> +		deadline =3D max(deadline, mptcp_pacing_deadline(sk));
-> =20
-> -	if (tp->tcp_wstamp_ns <=3D tp->tcp_clock_cache)
-> +	if (deadline <=3D tp->tcp_clock_cache)
->  		return false;
-> =20
->  	if (!hrtimer_is_queued(&tp->pacing_timer)) {
->  		hrtimer_start(&tp->pacing_timer,
-> -			      ns_to_ktime(tp->tcp_wstamp_ns),
-> +			      ns_to_ktime(deadline),
->  			      HRTIMER_MODE_ABS_PINNED_SOFT);
->  		sock_hold(sk);
->  	}
+Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
+---
+Changes in v7:
+- Patch 1: new, the TFO fix of v6's patch 4 alone, for -net, with the
+  Fixes tag of v6.2, where the issue is also visible. The other patches
+  are now for mptcp-next. Note: I re-used Geliang's commit message from
+  the previous version of patch 6, and kept him as author. I hope that's
+  OK. (I removed Paolo's suggested-by because it is no longer something
+  he suggested.) After the new fix, patch 6 title had to be modified.
+- Patch 3: helper renamed to mptcp_rcv_data_fin_in_seq().
+- Patch 4: moved before the mptcp_inq_hint() changes, not to count the
+  FIN byte in SIOCINQ again after patch 1.
+- Patch 6: the DATA_FIN changes of v6's patch 4.
+- Patches 4-6: commit msg: the Packetdrill tests reproducing the issues.
+- Link to v6: https://patch.msgid.link/cover.1796101973.git.tanggeliang@kylinos.cn
 
-[Severity: Medium]
-Should tcp_pacing_delay() also take mptcp_pacing_deadline() into account?
+Changes in v6:
+- add patch 2: factor mptcp_data_fin() out of mptcp_pending_data_fin() as
+  a standalone preparation.
+- patch 4: move the mptcp_data_fin() introduction to patch 2, and drop the
+  rcv_data_fin_seq reset in mptcp_disconnect().
+- Link to v5: https://patch.msgid.link/cover.1796008859.git.tanggeliang@kylinos.cn
 
-When packets_out drops to zero while sk_write_queue is non-empty,
-__tcp_push_pending_frames() sees tcp_write_xmit() stop on
-tcp_pacing_check() and calls tcp_check_probe_timer() ->
-tcp_reset_xmit_timer(..., true).  Because tcp_pacing_delay() only inspects
-tp->tcp_wstamp_ns, it returns 0 and arms ICSK_TIME_PROBE0 for about 200 ms.
+Changes in v5:
+- patch 3: check fallback in mptcp_inq_hint
+- Link to v4: https://patch.msgid.link/cover.1795863454.git.tanggeliang@kylinos.cn
 
-If the MPTCP pacing gap is longer than that, tcp_send_probe0() ->
-tcp_write_wakeup() sends a full MSS directly via tcp_transmit_skb() without
-checking tcp_pacing_check(), bypassing SO_MAX_PACING_RATE and pushing
-msk->pacing_next_ns even further ahead.  Other tcp_reset_xmit_timer(...,
-true) callers such as tcp_schedule_loss_probe() and tcp_rearm_rto() also
-underestimate the pacing delay.
+Changes in v4:
+- drop patch 1 "handle ack_seq advancing past rcv_data_fin_seq": revert
+  '!before64()' back to '==' in mptcp_pending_data_fin(), the OFO queue
+  edge case is not a real issue
+- add patch 2 "use SOCK_DONE in mptcp_inq_hint": replace the
+  TCP_CLOSE/RCV_SHUTDOWN check with sock_flag(sk, SOCK_DONE), aligning
+  with tcp_inq_hint()
+- patch 3: use sock_flag(sk, SOCK_DONE) to add FIN byte instead of
+  checking TCP_CLOSE/RCV_SHUTDOWN and rcv_fastclose, simplifying the
+  condition.
+- Link to v3: https://patch.msgid.link/cover.1795396910.git.tanggeliang@kylinos.cn
 
-> diff --git a/net/mptcp/protocol.c b/net/mptcp/protocol.c
-> index b9c6e5a615c8b..1ffab3ece0002 100644
-> --- a/net/mptcp/protocol.c
-> +++ b/net/mptcp/protocol.c
-> @@ -1684,6 +1684,42 @@ bool mptcp_subflow_active(struct mptcp_subflow_con=
-text *subflow)
->  #define SSK_MODE_BACKUP	1
->  #define SSK_MODE_MAX	2
-> =20
-> +u64 mptcp_pacing_deadline(const struct sock *ssk)
-> +{
-> +	const struct sock *sk =3D mptcp_subflow_ctx(ssk)->conn;
-> +
-> +	return sk ? atomic64_read(&mptcp_sk(sk)->pacing_next_ns) : 0;
-> +}
+Changes in v3:
+- patch 3: fix Sashiko AI review comment
+  avoid comparing ack_seq with unset rcv_data_fin_seq (0)
+  check TCP_CLOSE/RCV_SHUTDOWN directly, only call mptcp_data_fin() when
+  rcv_data_fin is true, exclude MP_FASTCLOSE from +1
+- Link to v2: https://patch.msgid.link/cover.1795348666.git.tanggeliang@kylinos.cn
 
-[Severity: Medium]
-Does returning the same un-staggered msk->pacing_next_ns to every subflow
-create an hrtimer thundering herd?
+Changes in v2:
+- patch 3: drop mptcp_data_fin_seq(), reuse mptcp_data_fin()
+  - u64 return couldn't distinguish "no DATA_FIN" from "DATA_FIN at seq 0"
+  - mptcp_inq_hint() checks rcv_data_fin/TCP_CLOSE/RCV_SHUTDOWN first
+- Link to v1: https://patch.msgid.link/cover.1795318567.git.tanggeliang@kylinos.cn
 
-During bulk transfer, mptcp_subflow_get_send() spreads unsent data across
-all active subflows, so all K subflows arm their pacing_timer for the exact
-same deadline.  On one CPU, K - 1 subflows wake via tcp_pace_kick() ->
-tcp_write_xmit(), send nothing, and re-arm on every pacing interval; across
-CPUs, multiple subflows can pass tcp_pacing_check() together, burst
-simultaneously, and contend on msk->pacing_lock.
+---
+Geliang Tang (6):
+      mptcp: fix TFO SIOCINQ overflow in mptcp_inq_hint
+      [mptcp-next] mptcp: add missing memory barriers for rcv_data_fin_seq
+      [mptcp-next] mptcp: extract mptcp_rcv_data_fin_in_seq helper
+      [mptcp-next] mptcp: add mptcp_inq() for SIOCINQ
+      [mptcp-next] mptcp: use SOCK_DONE in mptcp_inq_hint
+      [mptcp-next] mptcp: count the DATA_FIN in mptcp_inq_hint
 
-> +void mptcp_pacing_account(const struct sock *ssk, unsigned int len)
-> +{
-> +	struct sock *sk =3D mptcp_subflow_ctx(ssk)->conn;
-> +	s64 now, next, interval, credit;
-> +	struct mptcp_sock *msk;
-> +	unsigned long rate;
-> +
-> +	if (!sk || !len)
-> +		return;
-> +
-> +	msk =3D mptcp_sk(sk);
-> +	spin_lock_bh(&msk->pacing_lock);
-> +	rate =3D READ_ONCE(sk->sk_max_pacing_rate);
-> +	if (rate && rate !=3D ~0UL) {
-> +		/* Keep enough credit for one timer tick. Without GSO a tick can
-> +		 * cover several packets, all of which should be sent on wakeup.
-> +		 * Limit idle credit to one MPTCP burst on fast connections.
-> +		 */
-> +		now =3D tcp_sk(ssk)->tcp_clock_cache;
-> +		interval =3D div64_ul((u64)len * NSEC_PER_SEC, rate);
-> +		credit =3D min_t(s64, hrtimer_resolution,
-> +			       div64_ul((u64)MPTCP_SEND_BURST_SIZE * NSEC_PER_SEC, rate));
-> +		credit =3D max(credit, interval / 2);
-> +		next =3D max_t(s64, atomic64_read(&msk->pacing_next_ns), now - credit);
-> +		atomic64_set(&msk->pacing_next_ns, next + interval);
-> +	}
-> +	spin_unlock_bh(&msk->pacing_lock);
-> +}
+ net/mptcp/options.c  |  1 +
+ net/mptcp/protocol.c | 61 ++++++++++++++++++++++++++++++++++------------------
+ 2 files changed, 41 insertions(+), 21 deletions(-)
+---
+base-commit: a65588052e99335b9659dff59586854ba0215c81
+change-id: 20261203-mptcp-fixes-for-siocinq-d84237074756
 
-[Severity: Medium]
-Can mptcp_pacing_account() avoid the per-packet spin_lock_bh and the
-redundant 64-bit division inside it?
+Best regards,
+--  
+Matthieu Baerts (NGI0) <matttbe@kernel.org>
 
-tcp_update_skb_after_send() calls this on every transmitted skb, so holding
-a connection-wide pacing_lock across two div64_ul() calls adds contention
-and hold time on the TX hot path.  The second division for
-MPTCP_SEND_BURST_SIZE depends only on rate, and on CONFIG_HIGH_RES_TIMERS
-kernels hrtimer_resolution is 1 ns, so min_t() clamps it to 1 ns before
-max(credit, interval / 2) discards it anyway.
-
-In struct mptcp_sock, placing pacing_next_ns and pacing_lock directly
-between hot RX/ACK fields (bytes_received, ack_seq, rcv_wnd_sent) and
-bytes_retrans/bytes_consumed also introduces cacheline false sharing on
-every transmitted packet.
-
-[Severity: Low]
-Can tcp_clock_cache be stale here on the PMTU reduction retransmit path?
-
-tcp_v4_mtu_reduced() and tcp_v6_mtu_reduced() reach
-tcp_xmit_retransmit_queue() via tcp_simple_retransmit() without calling
-tcp_mstamp_refresh().  Because this patch compares the cross-subflow
-pacing_next_ns against tp->tcp_clock_cache in tcp_pacing_check() and
-charges relative to it here, a quiet subflow with an old clock cache can
-either arm pacing_timer for an already-expired deadline or charge the
-retransmit against a past timestamp so it goes uncharged at current time.
-Refreshing tp->tcp_clock_cache in tcp_simple_retransmit() would avoid this.
-
-[ ... ]
-
-> @@ -3920,6 +3958,7 @@ static int mptcp_disconnect(struct sock *sk, int fl=
-ags)
->  	WRITE_ONCE(msk->csum_enabled, mptcp_is_checksum_enabled(sock_net(sk)));
->  	mptcp_pm_data_reset(msk);
->  	mptcp_ca_reset(sk);
-> +	atomic64_set(&msk->pacing_next_ns, 0);
->  	msk->bytes_consumed =3D 0;
->  	msk->bytes_acked =3D 0;
->  	msk->bytes_received =3D 0;
-
-[Severity: Medium]
-Can mptcp_disconnect() leave a stale future pacing_timer queued on
-msk->first?
-
-tcp_clear_xmit_timers(), called from tcp_disconnect(), only calls
-hrtimer_try_to_cancel(&tp->pacing_timer) once and ignores a -1 return when
-tcp_pace_kick() is still exiting after re-arming the timer:
-
-CPU0                              CPU1
-mptcp_disconnect()
-  mptcp_do_fastclose()
-    release_sock(ssk)
-                                  __run_hrtimer()
-                                    base->running =3D timer
-                                    tcp_pace_kick() -> tcp_tsq_handler()
-                                      bh_lock_sock(ssk)
-                                      tcp_write_xmit() -> tcp_pacing_check()
-                                        hrtimer_start(timer, T1)
-                                      bh_unlock_sock(ssk)
-  mptcp_destroy_common()
-    ... -> tcp_disconnect(ssk, 0)
-      tcp_clear_xmit_timers(ssk)
-        hrtimer_try_to_cancel()   <-- returns -1; timer stays queued for T1
-  atomic64_set(pacing_next_ns, 0)
-                                    base->running =3D NULL
-
-After reconnecting the socket (reusing msk->first), new sends compute an
-earlier deadline T2 < T1, but tcp_pacing_check() sees hrtimer_is_queued()
-is true and skips re-arming, stalling transmission on msk->first until T1
-expires.  Calling hrtimer_cancel() (and __sock_put(ssk) if it returns 1)
-after tcp_disconnect() would close this race.
-
-[ ... ]
-
-> diff --git a/net/mptcp/sockopt.c b/net/mptcp/sockopt.c
-> index 922f6ae5c80cb..4b14fe539ec9b 100644
-> --- a/net/mptcp/sockopt.c
-> +++ b/net/mptcp/sockopt.c
-> @@ -306,6 +306,49 @@ static int mptcp_setsockopt_sol_socket_linger(struct=
- mptcp_sock *msk, sockptr_t
->  	return 0;
->  }
-> =20
-> +static int mptcp_setsockopt_pacing_rate(struct mptcp_sock *msk, sockptr_=
-t optval,
-> +					unsigned int optlen)
-> +{
-> +	struct mptcp_subflow_context *subflow;
-> +	struct sock *sk =3D (struct sock *)msk;
-> +	unsigned long old, rate;
-> +	bool relaxed;
-> +	int ret;
-> +
-> +	lock_sock(sk);
-> +	old =3D READ_ONCE(sk->sk_max_pacing_rate);
-> +	ret =3D sk_setsockopt(sk, SOL_SOCKET, SO_MAX_PACING_RATE, optval, optle=
-n);
-> +	if (ret)
-> +		goto out;
-> +
-> +	rate =3D READ_ONCE(sk->sk_max_pacing_rate);
-> +	if (rate =3D=3D old)
-> +		goto out;
-> +
-> +	relaxed =3D old && old !=3D ~0UL && (!rate || rate > old);
-> +	if (relaxed) {
-> +		/* Account sends using the previous rate before clearing its debt. */
-> +		spin_lock_bh(&msk->pacing_lock);
-> +		atomic64_set(&msk->pacing_next_ns, 0);
-> +		spin_unlock_bh(&msk->pacing_lock);
-> +	}
-> +	mptcp_for_each_subflow(msk, subflow) {
-> +		struct sock *ssk =3D mptcp_subflow_tcp_sock(subflow);
-> +		struct hrtimer *timer =3D &tcp_sk(ssk)->pacing_timer;
-> +
-> +		/* The timer callback takes the subflow's BH lock. */
-> +		lock_sock_nested(ssk, SINGLE_DEPTH_NESTING);
-> +		tcp_sk(ssk)->mptcp_pacing =3D mptcp_pacing_enabled(sk);
-> +		/* Re-evaluate the deadline, retaining the queued timer's ref. */
-> +		if (relaxed && hrtimer_cancel(timer))
-> +			hrtimer_start(timer, 0, HRTIMER_MODE_ABS_PINNED_SOFT);
-> +		release_sock(ssk);
-> +	}
-> +out:
-> +	release_sock(sk);
-> +	return ret;
-> +}
-
-[Severity: Medium]
-Does leaving ssk->sk_max_pacing_rate at ~0UL and ssk->sk_pacing_status at
-SK_PACING_NONE break subflow TSO autosizing and pacing-dependent checks?
-
-Because tcp_update_pacing_rate() caps sk_pacing_rate against
-sk_max_pacing_rate, each subflow computes an uncapped sk_pacing_rate and
-tcp_tso_autosize() can emit up to ~64 KB GSO bursts even at a low
-SO_MAX_PACING_RATE cap.  Charging such a burst in mptcp_pacing_account()
-then stalls all subflows for hundreds of milliseconds or seconds.
-
-When a burst-induced stall exceeds msk->timer_ival (200 ms),
-mptcp_retransmit_timer() reinjects duplicate dfrags onto idle subflows, and
-ICSK_TIME_PROBE0 fires early via tcp_write_wakeup() without checking
-tcp_pacing_check().  Uncapped subflow pacing state also leaves
-tcp_small_queue_check() uncapped, causes CUBIC hystart_update() to treat
-paced subflows as unpaced, and leaves TCP_INFO reporting
-tcpi_max_pacing_rate as ~0ULL on the first subflow and after active
-fallback.
-
-Since no single subflow can legitimately exceed the connection-wide cap,
-propagating the upper bound to subflow sk_max_pacing_rate and
-sk_pacing_status would keep TSO sizing, TSQ, congestion control, and
-TCP_INFO consistent with plain TCP.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/179630953225.20.497=
-7913523988952504.mptcp-578-0000@gmail.com?part=3D1
