@@ -1,56 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796282535;
-	b=qkeCywq9kVz7pFZTa2wSGCH6+5WYMRgbRQ2J/pSHww1Pmjrji8wDPql/P7PD0Gh2A3+1
-	 MC66YStFeSTiwPVzPjospycYSq7G1HO1HviQUwV0IFKTkp/lQEO/s4Wa608HoWwBZMkDg
-	 WHgAzXXRBPGGip7dQma0qOuqYJQ05nxCd+8Mmxw50T5+xiwvpHF1OGYhEzbMvyYOYndYe
-	 h1ziF5FGrvroqgPqdmyyULEzHM7sxkQ9/J7+iS+HJ3wP/w9UUX5wMiMwQPi9BtkpTLbI8
-	 Nn0WEbfDxKsf/UjUtCOYuzSo5zG4hx5kH0hfU5FU66+Wd3kI33k7EAHlakNcd2bkTnA==
+	t=1796291191;
+	b=pDqo8xVM6NDkR8WJcVxfusgaUUh0jwpqwHz8njhzJHvf7ik3UNZIkRS4oMREueyXiYsQ
+	 4AA6dzTgwTB1woGZohVIMFo2cpdD07oHu8o6Gv52DfQWytoC/a1RTeLFKo4R8fbmTq98X
+	 A8zmKjCIWP4MWwvdKIqi2rA6lN0/bn40yWVMXjLsrJxMJUY+zhf7sdlmYpkMjPHsUsi46
+	 K4C+uIuTGgmZEB1/kbtSiFvOkoAWenHlvWUcWV/0sr+l7WL052yDxNwnML9ZtLqKXDwj1
+	 8Rq4TxkoVjAHMpt0i03gQ8mwyJItU394U4/a4+asC9MG3bMgAyedwXfxJ9jSJedvxlQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796282535;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=3iccCNRxEfrawATy1t1EG9z8TlEJTNeNEgfVCuzuBGg=;
-	b=xu99mKND82IpEU0P+3JNmIzg4R9oVvFtBrPgtEKle2aaxydOeTaKx3y8UoODCHUCHAV5
-	 Hyp7no+rY51JFIEWw+87VUKFJkgTz8Aiff0vJA8ojtTSrC/vfPIT8L4H7ySaMiU2oPgaw
-	 SCm9m3kec1yYM4CTfW/mJji7gRlbTv7qvzroZlPzjeEfoz9PA8ZU9Uc2Yq8GPlZ1HAHGc
-	 WHKO9d5F3yn1zond5UQjbZScwkK+gsol5HhB2jamQj/b5WO/biJF6fW+HiL/KD4YRKxsG
-	 49/wLKon4++oHOdLcKh0LBZG64gh7liB0Zq9eH+PEDJ4+PZeXP4AeySx5YSFJoBiuaw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796291191;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=NeIyrp79Cdpnqnw0f3in5D569diuQsrqjvrXlLXFDI8=;
+	b=FC/tMcTt/q6vsIaCE23j6AjAPPTecnNY7SVX3N470D++GyALZwAVk6bU9bI0X99KrVgW
+	 X7Ok2Qk/hNWWQsvAK52AZ0JTVZH2X/SfNEBYMMLBwm8P84OMw62cUg8S31O/Y9H+m4bmk
+	 UYJjgSj5Pi/ZUD97aYxu6evto9wrswfN8Sb9vtAwupvcXTf1dV2BtOLvHYwouHt7G9uUn
+	 pisun4jQp7KOwjSULVHlacqUo3cLSMQeJkhY5nOEkTRQuFFFZ9zpKe0GbnG0IL4LL0Suw
+	 A5uoipdwhoMZ3f3rkcApIiEeLX4OMlcu0Z9Xd6S9xcuXQXZ1BdnPROweac7M5OB0XSA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gy0QC8wA;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eQYhApE9;
+	arc=none smtp.remote-ip=209.85.215.172
+Received: from mail-pg1-f172.google.com (mail-pg1-f172.google.com [209.85.215.172])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48923606A322
-	for <mptcp@lists.linux.dev>; Thu,  3 Dec 2026 07:22:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3951606A33F
+	for <mptcp@lists.linux.dev>; Thu,  3 Dec 2026 09:46:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3951606A33F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gy0QC8wA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C0E5F1F00893;
-	Thu,  3 Dec 2026 07:22:14 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796282534;
-	bh=3iccCNRxEfrawATy1t1EG9z8TlEJTNeNEgfVCuzuBGg=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=gy0QC8wAa/n8TNjtqbJU5R+LfT2RfgLsEz644XZvqX35XO8SWJfivsWSYn5ovamu7
-	 uHNuJFMFn9PoqeUIGwwBmVzfE4UdQs9s5Eie0JTiVQpEbmuClSl11LglwVBCvMPZB6
-	 25keGrGbyXj8duScSYoyXAWdVQNs85QE1KP3qlKWflFBvadGs6oveu+5BWznqJrOUO
-	 tjP3ZdpDz+KhX1TPmOMOZdlcL4QMG2I9Jtq/NL2/ZWxwCcHyov85bN5WGtJb8d3rpi
-	 6WrOV6fC6CFAJLDdBb4UMAG9oGuWC2FSaXeDjlp2TKUBOvehCLaSUG/DTk6ZB/Ire5
-	 FlpFGFRfPqrDA==
-Message-ID: <sashiko-outbox-247284@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH mptcp-next v10 1/4] mptcp: track app-limited state in
- mptcp_sendmsg
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Geliang Tang" <geliang@kernel.org>, mptcp@lists.linux.dev
-In-Reply-To: <3311ba5fb214546589dbeddb9051eee19201c63d.1796281059.git.tanggeliang@kylinos.cn>
-References: <cover.1796281059.git.tanggeliang@kylinos.cn>
- <3311ba5fb214546589dbeddb9051eee19201c63d.1796281059.git.tanggeliang@kylinos.cn>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 07:22:14 +0000
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eQYhApE9
+Received: by mail-pg1-f172.google.com with SMTP id 41be03b00d2f7-cde827b7b95so5250195a12.0
+        for <mptcp@lists.linux.dev>; Thu, 03 Dec 2026 01:46:30 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796291190; x=1796895990; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:to
+         :from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=NeIyrp79Cdpnqnw0f3in5D569diuQsrqjvrXlLXFDI8=;
+        b=eQYhApE9KGqnBBQynFK/EH/rpdDpQ7SAEr8SHJNIYNa37aP02sos2TZds6QYNeMP8O
+         WUPdYte/XB0m/W1KSv2704D+nn/Ud2Kwa/uqme5hfpaQNX5W8d5h2Lbf+XmdadJ3WsYu
+         X8btgnsHeywl4+dSFB+MQgk4QzXMY+s0mlzm5tNv01gcTdLRSeK3f+FujrgfScVGFh5a
+         6Cj1NKl1VvN20nGi8yzvTD4ttU0LoK+MFPLVLiNc689FOICb245LBuvV2zg39til1kvc
+         4yF4nhwsR+MoRdFI7CP2jI6xH8WEE5LsRUmE6TRn0mf0xdBwOd5O2ucZGTAztPoF/y1X
+         d1kA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796291190; x=1796895990;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:to
+         :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=NeIyrp79Cdpnqnw0f3in5D569diuQsrqjvrXlLXFDI8=;
+        b=tsFapSW0FfU4iNlm5cRZBSGqVTctyQBvgr+SAMaXAyzbdcjAFmTgMis8DjhwPF8LAm
+         QCtfyaIhsv7SlA7URZPDxtCGivCm1KAl9/DvW/KKvfBopFj5yOQYn9JH9Br9ElgampB9
+         6O9dkMnF/J4wZToqZtGmNKNIBUY05YbOsjJDWSEwGcPYxNAQ+jQa0XCQrlO1HiPzxwFt
+         upJHaJ1MosJ0HCf6yNiUIxGVZ/TQgvCDLE6z4c6On2mGmvto7pw+UzfMn716HusVQ1qn
+         HVwYc3ne6sGBHDE2uvxVI4zp/q0gtyKpBJyVV8DCwACc/Bb3G63P4tdmWXkg2vdySAfp
+         XPoA==
+X-Gm-Message-State: APuU4Z/mgPtvZYdYUOYuu9v6171fEX5jwW4+zK5SkcCs6eV2lOoS6EP9
+	q/+sZMVh6tuUuoGNH4ehMADOtkUs0CXH3blg210O0Cpk4HAI/COTKdUCj6tHB49677Q=
+X-Gm-Gg: AZFdTZeKi7jvVKsfLvKID4jtWCYJZ7D2VjobvQdHWxHFqUCt7ajDBakhipTL+GL34Q7
+	dwETCmIdavUYZ87WJSufgpDHXDoWRmBYTzoFBhVtDZR3puaU5Yl8FkJAX2HztP0L8wrC8Z0QIV2
+	kDj6TWGvxB4SeSVsj8Zl/ylwJ38B3/ZQBdPL+oHH86k93agOHBGZD+CEy752MxuJDdNPIuSpb6B
+	ojNvZ88dDu0Nu8G0k0Sy2eR2T0us21rYprhEfl2GDU4gbbyimyh0qV6QoZFqNHHZqY0XSVr+aWb
+	YH2dKjfN1snT0pvhwYbgE5iKiXB45NJHSgJKNVeTb2X3FDlxHVQEfRj0HgSUweTdnRDv4vJphNP
+	3BzfOGq3dGOgcmv7Dz3pOcHV3dHOQA7PIyjT7k4GxJAkCq1sJhFeBiWWgQOj0ZGJJFKX0u3lqS7
+	t49xpwWlTuAMWiUg+LCHm0T0jAVpX181ZVch9lpsy331YPMmhxdI7ng6JqIz1HJo/50818ubO4F
+	aWFwLXIQ3awHO3PgQ8E5z1EqJ8OirujVXSS8WdOvNV0hTPJkcSBBXmwRrdY8QZlDccbfDWlWB0Z
+	amf60qbJYbD0hz48o244XQRbzCmCbitRXe84w8KOXMw9PpglCKnGHbQhOmbgDh0dY0GSLL0vSmj
+	lvXPgQQVkgCEcKb9urlSCkMQ9fZECwO98jIEesM0=
+X-Received: by 2002:a17:90b:1e4f:b0:3b5:35eb:5e88 with SMTP id 98e67ed59e1d1-3b535eb5fadmr21067029a91.27.1796291189887;
+        Thu, 03 Dec 2026 01:46:29 -0800 (PST)
+Received: from zibuyu-fedora ([38.255.17.51])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5d0e49285sm1517489a91.11.2026.12.03.01.46.28
+        for <mptcp@lists.linux.dev>
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 01:46:29 -0800 (PST)
+From: zibuyu <zibuyu423@gmail.com>
+To: mptcp@lists.linux.dev
+Subject: [PATCH mptcp-next] selftests: mptcp: cover mixed accepts on one listener
+Date: Thu,  3 Dec 2026 17:45:03 +0800
+Message-ID: <20261203094509.3382752-1-zibuyu423@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -59,169 +91,108 @@ List-Subscribe: <mailto:mptcp+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:mptcp+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [Medium] mptcp: stale msk->app_limited persists past mptcp_sendmsg()
-  into later pushes
-- [Medium] mptcp: clearing msk->app_limited on first subflow skips other
-  subflows
-- [Low] mptcp: unlocked read of msk->cb_flags in
-  mptcp_rate_check_app_limited()
-- [Low] mptcp: overflowing u8 bitfield with app_limited grows struct
-  mptcp_sock
---
+The socket option test handles one MPTCP connection per listener. It
+leaves the passive TCP fallback path untested when other children of
+the same listener negotiate MPTCP.
 
-commit e31ed458b18e6de3bbc4393082fedf86b119c7a2
-Author: Geliang Tang <geliang@kernel.org>
+Connect an MPTCP client, a TCP client and another MPTCP client to the
+same listener. Keep all three connections open, check SO_PROTOCOL on
+each accepted socket and verify that it reads its own client's byte.
+The existing socket option test runs this sequence for IPv4 and IPv6.
 
-mptcp: track app-limited state in mptcp_sendmsg
+OpenAI Codex generated the test and ran the socket option selftests.
 
-This commit adds mptcp_rate_check_app_limited() to latch MPTCP-level
-application-limited state in msk->app_limited at the start of
-mptcp_sendmsg(), and consumes it in __subflow_push_pending() by calling
-tcp_rate_check_app_limited() on the scheduled subflow.
+Link: https://github.com/multipath-tcp/mptcp_net-next/issues/426
+Signed-off-by: zibuyu <zibuyu423@gmail.com>
+---
+ .../selftests/net/mptcp/mptcp_sockopt.c       | 53 ++++++++++++++-----
+ 1 file changed, 41 insertions(+), 12 deletions(-)
 
-> diff --git a/net/mptcp/protocol.c b/net/mptcp/protocol.c
-> index b9c6e5a615c8b..7e0bafef6735c 100644
-> --- a/net/mptcp/protocol.c
-> +++ b/net/mptcp/protocol.c
-> @@ -1815,6 +1815,11 @@ static int __subflow_push_pending(struct sock *sk,=
- struct sock *ssk,
->  	struct mptcp_data_frag *dfrag;
->  	int len, copied =3D 0, err =3D 0;
-> =20
-> +	if (msk->app_limited) {
-> +		tcp_rate_check_app_limited(ssk);
-> +		msk->app_limited =3D 0;
-> +	}
-> +
->  	while ((dfrag =3D mptcp_send_head(sk))) {
->  		info->sent =3D dfrag->already_sent;
->  		info->limit =3D dfrag->data_len;
+diff --git a/tools/testing/selftests/net/mptcp/mptcp_sockopt.c b/tools/testing/selftests/net/mptcp/mptcp_sockopt.c
+index b6e58d936ebe..5c027f7d43a7 100644
+--- a/tools/testing/selftests/net/mptcp/mptcp_sockopt.c
++++ b/tools/testing/selftests/net/mptcp/mptcp_sockopt.c
+@@ -26,6 +26,7 @@
+ 
+ #include <linux/tcp.h>
+ #include <linux/compiler.h>
++#include <linux/kernel.h>
+ 
+ static int pf = AF_INET;
+ 
+@@ -703,22 +704,49 @@ static int xaccept(int s)
+ 	return fd;
+ }
+ 
+-static int server(int pipefd)
++static void test_mixed_accept(int listener, const char *addr, const char *port)
+ {
+-	int fd = -1, r;
++	static const int protos[] = { IPPROTO_MPTCP, IPPROTO_TCP, IPPROTO_MPTCP };
++	int clients[ARRAY_SIZE(protos)], accepted[ARRAY_SIZE(protos)];
++	size_t i;
+ 
+-	switch (pf) {
+-	case AF_INET:
+-		fd = sock_listen_mptcp("127.0.0.1", "15432");
+-		break;
+-	case AF_INET6:
+-		fd = sock_listen_mptcp("::1", "15432");
+-		break;
+-	default:
+-		xerror("Unknown pf %d\n", pf);
+-		break;
++	for (i = 0; i < ARRAY_SIZE(protos); i++) {
++		char tag = 'A' + i;
++
++		clients[i] = sock_connect_mptcp(addr, port, protos[i]);
++		accepted[i] = xaccept(listener);
++		if (write(clients[i], &tag, 1) != 1)
++			die_perror("write client tag");
+ 	}
+ 
++	/* Check each child while the negotiated and fallback sockets coexist. */
++	for (i = 0; i < ARRAY_SIZE(protos); i++) {
++		int proto;
++		socklen_t len = sizeof(proto);
++		char tag;
++
++		if (getsockopt(accepted[i], SOL_SOCKET, SO_PROTOCOL, &proto, &len))
++			die_perror("getsockopt SO_PROTOCOL");
++		if (proto != protos[i])
++			xerror("accept %zu: got protocol %d, expected %d", i, proto, protos[i]);
++
++		if (read(accepted[i], &tag, 1) != 1 || tag != 'A' + i)
++			xerror("accept %zu: did not receive its client tag", i);
++	}
++
++	for (i = 0; i < ARRAY_SIZE(protos); i++) {
++		close(accepted[i]);
++		close(clients[i]);
++	}
++}
++
++static int server(int pipefd)
++{
++	const char *addr = pf == AF_INET6 ? "::1" : "127.0.0.1";
++	const char *port = "15432";
++	int fd, r;
++
++	fd = sock_listen_mptcp(addr, port);
+ 	r = write(pipefd, "conn", 4);
+ 	assert(r == 4);
+ 
+@@ -726,6 +754,7 @@ static int server(int pipefd)
+ 	r = xaccept(fd);
+ 
+ 	process_one_client(r, pipefd);
++	test_mixed_accept(fd, addr, port);
+ 
+ 	close(fd);
+ 	return 0;
+-- 
+2.56.1
 
-[Severity: Medium]
-Does clearing msk->app_limited here skip tcp_rate_check_app_limited() on
-other idle subflows?
-
-When a burst after an idle gap exceeds MPTCP_SEND_BURST_SIZE (or a
-scheduler marks multiple subflows in one mptcp_sched_get_send() call),
-__mptcp_push_pending() pushes across multiple subflows, but every subflow
-after the first sees msk->app_limited =3D=3D 0.  Because
-mptcp_subflow_get_send() compares linger_time with strict less-than, the
-first idle subflow on conn_list is always picked first and clears the
-flag, leaving secondary subflows running BBR to treat app-limited samples
-as non-app-limited.
-
-Clearing msk->app_limited before mptcp_sendmsg_frag() also loses the flag
-when the first scheduled subflow fails to enqueue any data, so the next
-subflow that actually transmits misses the check.
-
-> @@ -2112,6 +2117,20 @@ static void mptcp_rps_record_subflows(const struct=
- mptcp_sock *msk)
->  	}
->  }
-> =20
-> +static void mptcp_rate_check_app_limited(struct sock *sk)
-> +{
-> +	struct mptcp_sock *msk =3D mptcp_sk(sk);
-> +	unsigned long flags, cb_flags;
-> +
-> +	flags =3D READ_ONCE(msk->flags);
-> +	cb_flags =3D READ_ONCE(msk->cb_flags);
-> +
-> +	msk->app_limited =3D msk->write_seq =3D=3D msk->snd_nxt &&
-> +			   !mptcp_send_head(sk) &&
-> +			   !test_bit(MPTCP_WORK_RTX, &flags) &&
-> +			   !test_bit(MPTCP_RETRANSMIT, &cb_flags);
-> +}
-> +
->  static int mptcp_sendmsg(struct sock *sk, struct msghdr *msg, size_t len)
->  {
->  	struct mptcp_sock *msk =3D mptcp_sk(sk);
-
-[Severity: Low]
-Is reading msk->cb_flags without mptcp_data_lock(sk) a data race?
-
-mptcp_sendmsg() holds lock_sock(sk) without mptcp_data_lock(sk), while
-softirq and timer handlers modify msk->cb_flags with non-atomic
-__set_bit() under bh_lock_sock(sk) specifically when sock_owned_by_user()
-is true:
-
-CPU0                              CPU1 (<softirq>)
-mptcp_sendmsg()
-  lock_sock(sk)
-  mptcp_rate_check_app_limited()
-    READ_ONCE(msk->cb_flags)      mptcp_retransmit_timer()
-                                    bh_lock_sock(sk)
-                                    __set_bit(MPTCP_RETRANSMIT,
-                                              &msk->cb_flags) <-- data race
-
-Pairing an unmarked non-atomic __set_bit() with an unlocked READ_ONCE()
-violates msk->cb_flags locking and triggers KCSAN under
-CONFIG_KCSAN_STRICT=3Dy.
-
-> @@ -2142,6 +2161,9 @@ static int mptcp_sendmsg(struct sock *sk, struct ms=
-ghdr *msg, size_t len)
-> =20
->  	timeo =3D sock_sndtimeo(sk, msg->msg_flags & MSG_DONTWAIT);
-> =20
-> +	/* is sending application-limited? */
-> +	mptcp_rate_check_app_limited(sk);
-> +
->  	if ((1 << sk->sk_state) & ~(TCPF_ESTABLISHED | TCPF_CLOSE_WAIT)) {
->  		ret =3D sk_stream_wait_connect(sk, &timeo);
->  		if (ret)
-
-[Severity: Medium]
-Can msk->app_limited remain stale past this mptcp_sendmsg() call and
-falsely mark a later push as application-limited?
-
-msk->app_limited is only cleared inside __subflow_push_pending().  Because
-__mptcp_sync_sndbuf() sets sk->sk_sndbuf larger than each subflow's
-sk_sndbuf, a prior push routinely drains msk->rtx_queue (leaving write_seq
-=3D=3D snd_nxt and !mptcp_send_head(sk)) while filling ssk so
-!sk_stream_memory_free(ssk).  On the next back-to-back mptcp_sendmsg(),
-mptcp_rate_check_app_limited() sets msk->app_limited =3D 1, the copy loop
-enqueues new dfrags, and __mptcp_push_pending() breaks out when
-mptcp_sched_get_send() finds no subflow with free memory.
-
-msk->app_limited then stays 1 while unsent dfrags sit queued.  When an ACK
-later drains ssk and triggers ack_update_msk() -> __mptcp_check_push() ->
-__subflow_push_pending(), it consumes the stale flag and calls
-tcp_rate_check_app_limited(ssk), letting BBR misclassify non-app-limited
-samples and degrading bandwidth estimation.
-
-The same stale flag survives across sk_stream_wait_memory() when msk's
-send buffer is full, as well as early exits with copied =3D=3D 0.  Clearing
-msk->app_limited before sleeping in wait_for_memory and on exit from
-mptcp_sendmsg() would keep it scoped to the current send.
-
-> diff --git a/net/mptcp/protocol.h b/net/mptcp/protocol.h
-> index 7cdd0a7e8296b..97c6e3281acc4 100644
-> --- a/net/mptcp/protocol.h
-> +++ b/net/mptcp/protocol.h
-> @@ -349,7 +349,8 @@ struct mptcp_sock {
->  			in_accept_queue:1,
->  			free_first:1,
->  			rcvspace_init:1,
-> -			fastclosing:1;
-> +			fastclosing:1,
-> +			app_limited:1;
->  	u32		notsent_lowat;
->  	int		keepalive_cnt;
->  	int		keepalive_idle;
-
-[Severity: Low]
-Does adding app_limited:1 as a 9th bit to this u8 bitfield grow struct
-mptcp_sock by 8 bytes?
-
-Overflowing the 8-bit group adds 3 bytes of padding before notsent_lowat
-and 4 bytes of padding after maxseg before struct work_struct work,
-enlarging both struct mptcp_sock and struct mptcp6_sock.  Placing a bool
-app_limited in the existing 2-byte hole between allow_subflows and
-subflow_id avoids any size increase.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796281059.gi=
-t.tanggeliang@kylinos.cn?part=3D1
