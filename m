@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796318984;
-	b=tzIVrmX5jDIj1fzNDrDQth7QrS76Qq3KScWwwn8+BH/iq1b2855pfPImQJt/mIL0ulSl
-	 vKsuj8FQZWCRJ0UKm2TeC7d73plc84fUiRovljEYyd2qwL/cGIzka7a0AR0xUWP/I7/7Z
-	 ya+a7hAq4XUz902Z+ZhxawnfxlvrkVRp5V2M8trD6XKxucPKmx7JuqBm9goYFDhIcNjzw
-	 fKa66whPZ9FIfvZFgnPco5h98jIzBShPMrqE9SzyIod+cqbfHxzLjJHHmS4/oXDLIMvFj
-	 1z8BMQLcAx1tMkdHLSMjxtw+fzXAtf/PY4HeS1JrrP2vKT81qIbvAK2vUWk4nGSk7ZA==
+	t=1796319170;
+	b=kAMriPzkYdcNrDd6Uo1+hMottd5J9Argj3n5QcRRqR9Y/+Q7HB3wLBMjXSGNm5ADeePi
+	 g9E1wZzsWYQfAuuNwitWNpLnCqqNwpzJV5ncP6gRbWjQLmzOf08i4bedKLjgQPulFE2cU
+	 bkQ+imn3WBCBdn1dxOoA7J/bs8laV0E+WGNZUQHmuqvEHMMFT2r3D4hyxvg7Vwo/HaNiH
+	 tbXqNtGi0fk4m4NI/QJTqEb5pS+UKrrtCzrQMPlzTiEk2DrnJIe0ucAsipAgb4pWn756F
+	 mTnB3pBJ4NXM8eXj1rjXQQUeKrJb09H7THfbfy/xR3U/QeukhZ3LoCI0ltwF7b/KJHg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796318984;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796319170;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:Content-Language:To:References:From:Autocrypt:Organization:
+	 Subject:Content-Language:To:References:From:Cc:Autocrypt:Organization:
 	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=e9imkcOtb3Ku3uc51e6kilLVy8LaQd7XnavFamja+2E=;
-	b=zV2PqRZ60S4TlGqJPY76g5A9xGQa/UcDLleVSOa+7R/YmTBC7T6MIDCZnCoNC38UCRyK
-	 ATkgPobi2A5qI3WGchLnDq+1/D9EMLvnFoNb97bi0hp/nTUUcIGaBjnjvrE3PvlVmrZlr
-	 pHFtt2UVn7/uEkn5T7itfjmtHv+eLl5xIqrrwtIjQAiLJYzUFA6uwwk0qqkKnjrOPnpXS
-	 ty9eM9rOV33NQDuNdnDpCdgD8fnRSHb31QPEkKcUAdoInwqYe/WaUqsjV8sExU1yNH822
-	 B1BLMxWQfFbDp+KNGe4L2m1bE19IKzCSOOtxnQuInwmGWb3TiwPsjR8Hunsve6POPkA==
+	bh=VKEo3KK7N/FLD/Ea47MPx7sivrOSqfc/7a01fE0+Ang=;
+	b=2F0yc9ClW2nr2aeKQnlNUxKFhaY9bdDCysydAiyM8eD/zfVF3ldAF1cIJ6Se7+jkimBU
+	 nJzLJcwpMZamT09CD/ja1wZxed8yn4hDa8IoocNAv0id0ZfnEgTf6RB7j2w6aT/zd5fQf
+	 fnywxqUSL7TuXQ/Gxp4ep9ELJnBChfE34xGqvdfDJINWomoYDU6M15ZWFTNEU6uSR6hDV
+	 6Ck7vtKmeHDvH+Q1Au8Pp9gFeB356XuSkwF9+qHPc+u8UbzrBk8hyQuVDYPB/vHhI/6PS
+	 vu6q/JOEMm0VRkCobwJSZQEXwrSAitir61wOGRJ+/rOVXESgMGgYbfSwnlYqx5UVrOg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="jsDou/Uj";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=da7RATf0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C423F606A32D
-	for <mptcp@lists.linux.dev>; Thu,  3 Dec 2026 17:29:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03FD8606A322
+	for <mptcp@lists.linux.dev>; Thu,  3 Dec 2026 17:32:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jsDou/Uj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 440A61F00898
-	for <mptcp@lists.linux.dev>; Thu,  3 Dec 2026 17:29:44 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=da7RATf0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CE9471F000C1;
+	Thu,  3 Dec 2026 17:32:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796318984;
-	bh=e9imkcOtb3Ku3uc51e6kilLVy8LaQd7XnavFamja+2E=;
-	h=Date:Subject:To:References:From:In-Reply-To;
-	b=jsDou/UjYIRsgJdkOiTennDfSVUC4l5xghmqtEBZfOoGUN8attj45fIgpky4sLjcO
-	 2WnB2YSYBprV9QM/IoGc/kPWyy3tcpAg4z1L4wQnTxIfDI95jWROEaaovt352ct+wo
-	 x4D0BZ+KUkwOdVYpN5WKzW2+N86YLoU42hEkSUE30ZULpjziqXCNFAmDF3ik8eYBrS
-	 kNcPBFy1E6xUVRcCx0Ut2XOMOlPwnneYx6UKiEnNzYcd8h3Srmnwbx3NnKm9w27sWE
-	 i2EKAZcguDzNxxtud6fr8lmSpTVZFIVrV1s98tXg97qrWUBvigT67ZIYoGUcsVGu+r
-	 /rg7i/X0Bps7A==
-Message-ID: <f8dfca3d-00b4-40db-92e7-0e7d14abd74d@kernel.org>
-Date: Thu, 3 Dec 2026 18:29:42 +0100
+	s=k20260515; t=1796319169;
+	bh=VKEo3KK7N/FLD/Ea47MPx7sivrOSqfc/7a01fE0+Ang=;
+	h=Date:Subject:To:References:From:Cc:In-Reply-To;
+	b=da7RATf0XSgnzfpCzyUDef3NLz8yoQLuZ/qxUY20IzS3LCstEBFOMsrd+5JQFLGBr
+	 Byqm2itLA+d50pwgevSSxWRINEuwAgoZeI2fy1EGMC6fsjfUh1U2FPOJBp2cNnS9rh
+	 Fa/OKCN+0wIgGczzJ6qVqWmscxLG4HbZpfcJ+nqWDnqJmuAyt06m+bFqz5789EUY5X
+	 zEC2BLGt+1KOaJEG5clNrjHRuoaKsX4LWa1+53c76Roje+zXt/op7tYdbqUK9phATg
+	 CfZwCs5PyrQYuMEkxBKKouCzTWOOX2okdYssOjUYxyhfctKkamlTfWfNTzIU/jQKNp
+	 is6Mz1whpjbtA==
+Message-ID: <cae28399-b152-411f-93df-d6000e05249e@kernel.org>
+Date: Thu, 3 Dec 2026 18:32:47 +0100
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -52,12 +52,14 @@ List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird Beta
-Subject: Re: [PATCH mptcp-next 0/2] selftests: mptcp: exercise socket options
- across listen and accept
+Subject: Re: [PATCH mptcp-next 1/2] selftests/net: use the fixture protocol in
+ the late bind test
 Content-Language: fr
-To: mptcp@lists.linux.dev
+To: Ruilin Mao <zibuyu423@gmail.com>
 References: <179630953224.20.3586549954582163150.mptcp-525-0000@gmail.com>
+ <179630953224.20.9618691930737532790.mptcp-525-0001@gmail.com>
 From: Matthieu Baerts <matttbe@kernel.org>
+Cc: mptcp@lists.linux.dev
 Autocrypt: addr=matttbe@kernel.org; keydata=
  xsFNBFXj+ekBEADxVr99p2guPcqHFeI/JcFxls6KibzyZD5TQTyfuYlzEp7C7A9swoK5iCvf
  YBNdx5Xl74NLSgx6y/1NiMQGuKeu+2BmtnkiGxBNanfXcnl4L4Lzz+iXBvvbtCbynnnqDDqU
@@ -102,44 +104,21 @@ Autocrypt: addr=matttbe@kernel.org; keydata=
  JY6dglzGKnCi/zsmp2+1w559frz4+IC7j/igvJGX4KDDKUs0mlld8J2u2sBXv7CGxdzQoHaz
  lzVbFe7fduHbABmYz9cefQpO7wDE/Q==
 Organization: NGI0 Core
-In-Reply-To: <179630953224.20.3586549954582163150.mptcp-525-0000@gmail.com>
+In-Reply-To: <179630953224.20.9618691930737532790.mptcp-525-0001@gmail.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
 Hi Ruilin,
 
-On 03/12/2026 15:52, Ruilin Mao wrote:> The late_bind test currently
-creates a TCP socket for its MPTCP and
-> SCTP variants. The first patch uses the fixture protocol. The second
-> checks which options reach an accepted socket, including the difference
-> between an orderly close and an abortive close with SO_LINGER. It also
-> exercises receive timestamps on negotiated MPTCP connections.
+On 03/12/2026 15:52, Ruilin Mao wrote:
+> The late bind test passes protocol zero to socket(), so its MPTCP and
+> SCTP variants actually exercise TCP. Use the fixture's protocol, as
+> the other tests do. This covers delayed port allocation on MPTCP and
+> makes the documented SCTP expected failures observable.
 
-Thank you for working on that.
-
-> https://github.com/multipath-tcp/mptcp_net-next/issues/525
-
-The ticket suggests to use Packetdrill:
-
-  https://github.com/multipath-tcp/packetdrill/
-
-Why did you not use it? I think it would be better to do that there,
-with small and readable .pkt scripts instead of new long .c files.
-
-You can use this docker image to help to set up everything:
-
-  https://github.com/multipath-tcp/mptcp-upstream-virtme-docker#packetdrill
-
-Also, check what is not cover today: things have changed since 2024 when
-the ticket has been created.
-
-  https://ci-results.mptcp.dev/lcov/export/mptcp/sockopt.c.gcov.html
-
-One last important thing: please work on one series at a time (except if
-one is stall), and wait at least 24h for Clashiko to review your patches
-before sending any new version:
-
-  https://netdev-ai.bots.linux.dev/sashiko/
+Thank you for this patch. It looks good, but could you please send this
+patch directly to netdev: it is not specific to MPTCP and in a file we
+don't maintain.
 
 Cheers,
 Matt
