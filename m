@@ -1,52 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796281248;
-	b=zFel4hG+k3xYKSVf4gNrBe9uf9Zp+DA3E4cQCJMAeEy+FDTJAgeIfyfoWsFtsHdMdxKs
-	 NOIDazgLJOfjV2BxahanXnWSQyASFGUwZuRBLvISGCOZqGCZxtuYWFSdukJiRjenpQg/b
-	 2dPfvhBQyqf0vBRR+3YrW1+mYQ852LRJPIwSAeRRNVdX4mJqrCoipTl0WCVVxtU2gdS3K
-	 WzURSjU0mx0vxtpMxhUpO1eD32ylVQiR4Ae3nuIPU7MsKaU/Y9eFrf56guggvAZd6+1dg
-	 GGqzmLhV4fb6hsYjDM731h3y3LzWjjrE9FcYSOJ6LCeIhrNP2YxbVvCiqx2yrPpeUiA==
+	t=1796282434;
+	b=ycYIIITVqZ1mvO0gP87bpvyfrlAzjcpIp8t0EM/ETyjq5znq3e0em6d0XXj60gP3Bphq
+	 PJQv802saFMVs1y+XX4m3ZlYCvm9c2X5HGucagULBwx1BPurywIbMLIzTVuOV/T+Tgr+Z
+	 0LslGEkGTpKTrICQvLkmMwwzaBSNc30/LwXB4Fql88rklLq6XS1ylS4OwVB9R5QrA1Orh
+	 fh/r9Y4l9hRoEsajIwStrSp1F28MdxuLMoJuVGvYUFw01exbd/D1Et8T4F9xW3Hi6vWFr
+	 mjz94xlq0OnzVps6bU72bXwiEzaIFRefAb2vqm+1uWX+Z3XznYIHiWQovoipvoo506A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796281248;
-	h=Received:DKIM-Signature:From:To:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=pD40JNJUU9eqj3QoAMtTYpjND24mhw4PAcCA0pHKuRE=;
-	b=x7Qur1CLDd0F+CXMurja7Gcr0xmQ4sSeqDeAuiBlrhIEtmfbQ1avc0cdY9tUKYYMRoYl
-	 u7ylK4aN2Rr22FqLppBkUVoFslhrhYvaQGGfubZfbNSt7b6TLcV61wcCiTBoBQ7sY+zRe
-	 TKSSG3/+eUX+5X7+pYFZ+qt5uTod9gKKGO2pMxKe24fO9nyPk0CEcqYBpO7c1NJZStSSO
-	 tzJ9+0HDdo713vSz/XMW/S2L8BP6sqkfirVizVLwdyvvN6/TUeo1c9RloSHh9eooz0yU1
-	 erE67XLVJK0dRVEI2rd3+AQQpm6fkzTw6c6zglQiCNEcXnYbDHijzwANf0KPjugE55Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796282434;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=FYrwJwyQDFpS/bax8dGzG4kHN9irpEw+UldzHLQoi8M=;
+	b=Csxlb2HBMFvTPBbCG2eBFWYqYNd5uWbZ4XcZLamZniKIKhoLVrwlQPT2en30S/nBc1mW
+	 IqVsg2V5lZkBSDKazlLzhWyRKX5tZw4/WkUVXXGDLWP8rG8GJThex57kaoYbajwDlsjXx
+	 847DCqgcusY3F7j7qq2OIgZ0eQsdz8tLWQti5lUhvO3UZCoaGXUEQDMN6AHQig1OnkaFe
+	 z8rV8UpM4aEBQg09RfqTMVW85RXzK3MzIQJk+7bIuBGI0aB9thaLk9K4BURul4AGTDhtK
+	 eGKgDyC8lTmgPHvX8Q+GHNUANGm5FhlVMN7MmMvb6w6HUpI5VYjgz8PwqsJlZ55sgdQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ht1xk6ou;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cdrtTFnj;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B00F8606A32C
-	for <mptcp@lists.linux.dev>; Thu,  3 Dec 2026 07:00:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8E46606A33F
+	for <mptcp@lists.linux.dev>; Thu,  3 Dec 2026 07:20:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ht1xk6ou
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6842E1F00893
-	for <mptcp@lists.linux.dev>; Thu,  3 Dec 2026 07:00:47 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cdrtTFnj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4BEE01F00896;
+	Thu,  3 Dec 2026 07:20:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796281248;
-	bh=pD40JNJUU9eqj3QoAMtTYpjND24mhw4PAcCA0pHKuRE=;
-	h=From:To:Subject:Date:In-Reply-To:References;
-	b=ht1xk6oupTlB8LAZKEhxHYmevPY9fduA7i2sxaOfSmnfuJrHY5yUKdM0O8DJF/kEI
-	 /BVViUcZhRlkg3b9YOy6BLrpSXMuLHf7tkvBigZJqHYyL0yRleod51AeIQi96CM+Sv
-	 0TlxbD48QfpLPHBTuteg0IesZDQbhD8xOSa4qOjZqJetXygvrocU3/3+sNFrW57FPg
-	 NeHY1YNqykSmin7HY+vQcEVQRX/QcNbTNMWsdCVNmStX5mZu4pe57vooB0jGRi/3mO
-	 SnzE0TeznK3KurFwSPdKSOzJldPVjWPxRMEJZH033Ze7ro6EJ80VJoqouI3o89FLrv
-	 Q2vtEAlM6YoBg==
-From: Geliang Tang <geliang@kernel.org>
-To: mptcp@lists.linux.dev
-Subject: [PATCH mptcp-next v10 4/4] mptcp: update mptcp_check_readable
-Date: Thu,  3 Dec 2026 15:00:32 +0800
-Message-ID: <30ce74cf7ef5b96c94148950ecb841399986f97b.1796281059.git.tanggeliang@kylinos.cn>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <cover.1796281059.git.tanggeliang@kylinos.cn>
+	s=k20260515; t=1796282434;
+	bh=FYrwJwyQDFpS/bax8dGzG4kHN9irpEw+UldzHLQoi8M=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=cdrtTFnjU7sOanw6Rq0BF/+txN/QGBq/H9KrnD67AMABzPXqFEWs8zs4NCtVPN43y
+	 owgQsSt8uzz4DIkRWaLYKsZ0KRmNgM4JJyYkE2GPBJtEfZAa8nMSYQsuerhk/fP+bl
+	 e5i/BVG6AcbxRbHfV8nn2Wjj9o7gH94iVchawHwe++k6xsVwathDzoQ0zpBXVa8Ukh
+	 tKeckvV6jxUns0Egnwi7Iedz04rtKY6ux+mC4IQQwEM41GwWw/VEh6mwKwMFg35z1v
+	 6b5EA5BKoVQMhYu9rXGdmT4xZAPv2cAxqqs15yYUqPIFsEmCqfu8W5w6b1D0sxUSmn
+	 zJ1tRWNArJQAQ==
+Message-ID: <sashiko-outbox-247283@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH mptcp-next v10 2/4] selftests: mptcp: sockopt: check
+ app_limited
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Geliang Tang" <geliang@kernel.org>, mptcp@lists.linux.dev
+In-Reply-To: <7ecf3c9c0a9cb09839f7c17559edc8afa32466ac.1796281059.git.tanggeliang@kylinos.cn>
 References: <cover.1796281059.git.tanggeliang@kylinos.cn>
+ <7ecf3c9c0a9cb09839f7c17559edc8afa32466ac.1796281059.git.tanggeliang@kylinos.cn>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Thu, 03 Dec 2026 07:20:34 +0000
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -55,51 +59,66 @@ List-Subscribe: <mailto:mptcp+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:mptcp+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-From: Gang Yan <yangang@kylinos.cn>
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Low] selftests: mptcp: commit message misstates app_limited subflow
+  push behavior
+- [Low] selftests: mptcp: tcpi_delivery_rate > 0 check flakes on 0-us
+  loopback RTT
+--
 
-This patch makes mptcp_check_readable() aligned with TCP, and renames it to
-mptcp_stream_is_readable(). It will be used in the case of KTLS, because
-'prot' will be modified, tls_sw_sock_is_readable() is expected to be called
-from prot->sock_is_readable().
+commit 042e6ce0b42dd2699eec6851a0abd9b2fc579482
+Author: Geliang Tang <geliang@kernel.org>
 
-Co-developed-by: Geliang Tang <geliang@kernel.org>
-Signed-off-by: Geliang Tang <geliang@kernel.org>
-Signed-off-by: Gang Yan <yangang@kylinos.cn>
----
- net/mptcp/protocol.c | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+selftests: mptcp: sockopt: check app_limited
 
-diff --git a/net/mptcp/protocol.c b/net/mptcp/protocol.c
-index e93650e36bd8..6cb2ac59e174 100644
---- a/net/mptcp/protocol.c
-+++ b/net/mptcp/protocol.c
-@@ -3738,9 +3738,11 @@ void __mptcp_unaccepted_force_close(struct sock *sk)
- 	__mptcp_destroy_sock(sk);
- }
- 
--static __poll_t mptcp_check_readable(struct sock *sk)
-+static bool mptcp_stream_is_readable(struct sock *sk)
- {
--	return mptcp_epollin_ready(sk) ? EPOLLIN | EPOLLRDNORM : 0;
-+	if (mptcp_epollin_ready(sk))
-+		return true;
-+	return sk_is_readable(sk);
- }
- 
- static void mptcp_check_listen_stop(struct sock *sk)
-@@ -4868,7 +4870,8 @@ static __poll_t mptcp_poll(struct file *file, struct socket *sock,
- 		mask |= EPOLLIN | EPOLLRDNORM | EPOLLRDHUP;
- 
- 	if (state != TCP_SYN_SENT && state != TCP_SYN_RECV) {
--		mask |= mptcp_check_readable(sk);
-+		if (mptcp_stream_is_readable(sk))
-+			mask |= EPOLLIN | EPOLLRDNORM;
- 		if (shutdown & SEND_SHUTDOWN)
- 			mask |= EPOLLOUT | EPOLLWRNORM;
- 		else
--- 
-2.55.0
+This commit adds assertions in connect_one_server() to verify that
+tcpi_delivery_rate_app_limited is 1 and tcpi_delivery_rate is positive
+after a small data exchange when expect_all_features() is enabled.
 
+> The preceding commit evaluates MPTCP-level
+> conditions in mptcp_rate_check_app_limited(), stores the result in
+> msk->app_limited, and calls tcp_rate_check_app_limited() on each
+> scheduled subflow during push.
+
+[Severity: Low]
+Is this description of the preceding commit accurate?  In commit
+"mptcp: track app-limited state in mptcp_sendmsg",
+__subflow_push_pending() clears msk->app_limited right after calling
+tcp_rate_check_app_limited(ssk), so it only runs on the first scheduled
+subflow rather than each scheduled subflow.
+
+> diff --git a/tools/testing/selftests/net/mptcp/mptcp_sockopt.c b/tools/te=
+sting/selftests/net/mptcp/mptcp_sockopt.c
+> index b8158a1198eba..f5605c7f3b994 100644
+> --- a/tools/testing/selftests/net/mptcp/mptcp_sockopt.c
+> +++ b/tools/testing/selftests/net/mptcp/mptcp_sockopt.c
+> @@ -635,6 +635,13 @@ static void connect_one_server(int fd, int pipefd)
+>  	do_getsockopts(&s, fd, total, total);
+> =20
+>  	assert(s.mptcpi_rcv_delta =3D=3D (uint64_t)total);
+> +
+> +	/* app-limited accounting only checked under EXPECT_ALL_FEATURES */
+> +	if (expect_all_features()) {
+> +		assert(s.tcp_info.tcpi_delivery_rate_app_limited =3D=3D 1);
+> +		assert(s.tcp_info.tcpi_delivery_rate > 0);
+> +	}
+
+[Severity: Low]
+Can assert(s.tcp_info.tcpi_delivery_rate > 0) flake over loopback when the
+exchange finishes within a single microsecond tick?
+
+SYN-ACK does not record a rate sample because tcp_connect() increments
+tp->packets_out before tcp_rate_skb_sent(), leaving the SYN's
+tx.delivered_mstamp at 0.  connect_one_server() then sends a single small
+segment over loopback with no delay.
+
+If both transmit and ACK processing read the same microsecond timestamp,
+rs->interval_us is 0 while tcp_update_rtt_min() clamps tcp_min_rtt(tp) to
+at least jiffies_to_usecs(1).  tcp_rate_gen() then drops the sole rate
+sample, leaving tcpi_delivery_rate at 0 and aborting the test.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796281059.gi=
+t.tanggeliang@kylinos.cn?part=3D2
