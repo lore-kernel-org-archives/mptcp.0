@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796281243;
-	b=r9S3D0Ov4vxd+hWY6BQT4I9ySmREQrxGUW8aU3jhPxPkVkunE0ZNYl6HFZBOaIr69tYx
-	 YAnn01Fgkvzi9wiuvXiK0JVqgWkRAWyivk/AShYan++HLIc4TJu6Vh6tvbx0gnA6Bi625
-	 C9VPg4VMBr2sAM7HUF+3iQzj51v8jk3J3sCCkdhCGHCFgc0ZZOlBR1uT1QpiqAtWpFu4x
-	 Uo2QE16IcvNAMkLu58G2B/Q/t7+8QywPUL7BG2roVL6au4yTgGUpIkscZmwn878fEh3c/
-	 K9Uurum2S6/b+CqYAlB7Bc+ZDFY9GlFfQNnJmYvlH0Z/T0Iq2m4ET9CcN0UE3Xsg5jQ==
+	t=1796281245;
+	b=GtFhAIMpnPlR9QKDwt+P1PlULj1n4mh8FJkcdoqBgbAmFLfOgecAIZKa117p1C5sFuoi
+	 U6YL2A+2pEEoMSPUXU0B6pjjH3hfk2hK9qBotXPjeniij9y88xMGmKOeTLxWrKL75q/8X
+	 1v0HlyRfqtOqIVGOLV2x4rGT2qWoe7+6CBA1mbaLC86XGiN8BcPa6sms8m2hTKHI/ZoMx
+	 /KDrGmq48PNWeKu4wuziMw2Ux8ob6CO/ID6/sV+6gx/pwZaLxieWgdFrKkkuwsz2BPbMw
+	 WOvj0pTsw90fewcltyYzTWl99Kc1FqW0EIL/BkXcysMI9B882rVDYTjtYAtmS926cIA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796281243;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796281245;
 	h=Received:DKIM-Signature:From:To:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=Rw706f5CAlQVZWxrZBV4oJOYhh9WM336WdGx0icLG80=;
-	b=Gnhw2xBN2TzhqO6tNxGqW/+z3wS6/f7SnJnALFbe10c2wIkqpeA7ubhcipOAS81UIPxO
-	 LGSmsjjN4iIjsmUkBidh1ywMWOYlTlpBEmdq0uuAVJoEDzQNlMYFSb0Z2TraTXJ+E08yC
-	 0+ywAXESmuSwiqk162IqLurOGV9mvPFIpXA3XrJ5dM7lo7LnMpuIe+bGv33Bqtw++YCDq
-	 11/CuMJ8sH4XsIpD86EE3oG45kldGw/XdxHlFWrHZZYTw6dFBrO6Xs1u2rzeWaZAOoPKu
-	 YIyK8BE1TsFgFUF3FyiaoziGY4jCw44q8mRTlUSnIjrQymSCZXxkwnpfeM5XrnLxzUQ==
+	bh=e7/AQvbL0RB5QKtUrdWiQzH1NQ+LHuY6EI74x4sNEwk=;
+	b=lNdLw1cXrYl+XKV+AOGTDEZ9l0pxQ0wWKv3Pfqwiz8Upm8YuIW/Knv7upTEX+TNaw6iS
+	 Vui+MvROppcYMvmDkoHin2BflROiDrqLyHZktH0I2ofyoH4j1Ais4hUPOsDNKGXyx8PhB
+	 eH+CkHJYtjZhQE+AmO+sjtp5RnR0tP0QJPtS70oSk16XooRNRIBQyypGTLpu/Dlr3b0Tg
+	 4OaKqGV2AtuygErt/Jo3vQZth6eDVmz84+XdY04gEST2Q2rDg1d91B4+Fn+m1Bl5pxwhc
+	 0Udvm3/rsqaaVJxZU8JDudpm4tqRHyOH2qtli+8YZvWZqyWP1RaEbrIESI58FHGZsDg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CPYUT4ZH;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UpHfICcL;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F06C606A333
-	for <mptcp@lists.linux.dev>; Thu,  3 Dec 2026 07:00:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F9D7606A338
+	for <mptcp@lists.linux.dev>; Thu,  3 Dec 2026 07:00:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CPYUT4ZH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 285651F00899
-	for <mptcp@lists.linux.dev>; Thu,  3 Dec 2026 07:00:41 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UpHfICcL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E705F1F0089A
+	for <mptcp@lists.linux.dev>; Thu,  3 Dec 2026 07:00:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796281243;
-	bh=Rw706f5CAlQVZWxrZBV4oJOYhh9WM336WdGx0icLG80=;
+	s=k20260515; t=1796281245;
+	bh=e7/AQvbL0RB5QKtUrdWiQzH1NQ+LHuY6EI74x4sNEwk=;
 	h=From:To:Subject:Date:In-Reply-To:References;
-	b=CPYUT4ZHeCKIzB/2HF/TxE0ynfH9YeS0TxtRh5X2co9T54CYKdPX9IlD/CFPql8yF
-	 NNk2Yi1+BvatoLNJb97siy/SGrT2lMEuEFDtWdeNMLb8YzzZ/3pim9nv5RkOsnLlM5
-	 b7vjWnZZxcnqF4Tt62+JqV5IFnNj83vGrR/9+ZK2qp2BN+rFzsVH/RepV45QmKk9gj
-	 bqQ6BYx/n3LHr0EkulBvhSYXbv5fwInHTuWamfQlUZdTEIBht1v16ToJWBDIcmEOS6
-	 B6R6AbNxEagApAsCBnw821h3y+RyWvjMdVttgtJWFZUFMlZZBMdtt7dIbdhcDdTuWY
-	 Mwhnk8BRMog5g==
+	b=UpHfICcLvVNImK6lYNw5zfCaaYmHmv1S/Z4ZVLKGyzM7ryRELdU24d+lCnD+p1ZWz
+	 s/5XWqabIetE/fBNdftM7cZkOR8RbN+JPv8Jz1dMPmBEogBnn4TB9l85Ne4fLKk7gP
+	 aKMSD1AvUgEqE+Q8e8+pJHNGv4SOvRJu61a4pnyW3xexjLIlmbtBlBsskzAJw1Ih2F
+	 l+fXn73bLAp7dXEnlZoClsdyKvNUwFJ3B5QVIo5EEdHmMHuwWylH+/4Jb6CCdgAWVu
+	 vFwVdThZz/iyZ9FNo1PBt/2w8pyJsw1TQeU39eZwJIP4gbFqLMbXdf5Em9f91kD6aL
+	 BQFl3nmMW64Tg==
 From: Geliang Tang <geliang@kernel.org>
 To: mptcp@lists.linux.dev
-Subject: [PATCH mptcp-next v10 1/4] mptcp: track app-limited state in mptcp_sendmsg
-Date: Thu,  3 Dec 2026 15:00:29 +0800
-Message-ID: <3311ba5fb214546589dbeddb9051eee19201c63d.1796281059.git.tanggeliang@kylinos.cn>
+Subject: [PATCH mptcp-next v10 2/4] selftests: mptcp: sockopt: check app_limited
+Date: Thu,  3 Dec 2026 15:00:30 +0800
+Message-ID: <7ecf3c9c0a9cb09839f7c17559edc8afa32466ac.1796281059.git.tanggeliang@kylinos.cn>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <cover.1796281059.git.tanggeliang@kylinos.cn>
 References: <cover.1796281059.git.tanggeliang@kylinos.cn>
@@ -60,83 +60,42 @@ Content-Transfer-Encoding: 8bit
 
 From: Geliang Tang <tanggeliang@kylinos.cn>
 
-Add mptcp_rate_check_app_limited() that evaluates MPTCP-level conditions
-(write_seq == snd_nxt, no pending dfrags, no pending retransmission)
-and stores the result in msk->app_limited. Called from mptcp_sendmsg()
-before the data copy loop. In __subflow_push_pending(), if
-msk->app_limited is set, call tcp_rate_check_app_limited() on the
-scheduled subflow, then clear the flag so it is consumed only once.
-This mirrors TCP's once-per-sendmsg check and prevents later pushes
-from re-marking the subflow while unsent dfrags are still queued, which
-would let BBR treat non-app-limited samples as application-limited.
+After a small data exchange, assert tcpi_delivery_rate_app_limited == 1
+and tcpi_delivery_rate > 0 when expect_all_features() is enabled.
+
+rate_app_limited starts at 1 (tcp_init_sock) and is cleared only by
+non-app-limited rate samples. The preceding commit evaluates MPTCP-level
+conditions in mptcp_rate_check_app_limited(), stores the result in
+msk->app_limited, and calls tcp_rate_check_app_limited() on each
+scheduled subflow during push. This marks outgoing skbs as app-limited
+so rate samples don't clear rate_app_limited.
+
+The tcpi_delivery_rate > 0 check confirms a rate sample was actually
+measured, not just the initial value of 1.
 
 Signed-off-by: Geliang Tang <tanggeliang@kylinos.cn>
 ---
- net/mptcp/protocol.c | 22 ++++++++++++++++++++++
- net/mptcp/protocol.h |  3 ++-
- 2 files changed, 24 insertions(+), 1 deletion(-)
+ tools/testing/selftests/net/mptcp/mptcp_sockopt.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/net/mptcp/protocol.c b/net/mptcp/protocol.c
-index b9c6e5a615c8..7e0bafef6735 100644
---- a/net/mptcp/protocol.c
-+++ b/net/mptcp/protocol.c
-@@ -1815,6 +1815,11 @@ static int __subflow_push_pending(struct sock *sk, struct sock *ssk,
- 	struct mptcp_data_frag *dfrag;
- 	int len, copied = 0, err = 0;
+diff --git a/tools/testing/selftests/net/mptcp/mptcp_sockopt.c b/tools/testing/selftests/net/mptcp/mptcp_sockopt.c
+index b8158a1198eb..f5605c7f3b99 100644
+--- a/tools/testing/selftests/net/mptcp/mptcp_sockopt.c
++++ b/tools/testing/selftests/net/mptcp/mptcp_sockopt.c
+@@ -635,6 +635,13 @@ static void connect_one_server(int fd, int pipefd)
+ 	do_getsockopts(&s, fd, total, total);
  
-+	if (msk->app_limited) {
-+		tcp_rate_check_app_limited(ssk);
-+		msk->app_limited = 0;
+ 	assert(s.mptcpi_rcv_delta == (uint64_t)total);
++
++	/* app-limited accounting only checked under EXPECT_ALL_FEATURES */
++	if (expect_all_features()) {
++		assert(s.tcp_info.tcpi_delivery_rate_app_limited == 1);
++		assert(s.tcp_info.tcpi_delivery_rate > 0);
 +	}
 +
- 	while ((dfrag = mptcp_send_head(sk))) {
- 		info->sent = dfrag->already_sent;
- 		info->limit = dfrag->data_len;
-@@ -2112,6 +2117,20 @@ static void mptcp_rps_record_subflows(const struct mptcp_sock *msk)
- 	}
+ 	close(fd);
  }
  
-+static void mptcp_rate_check_app_limited(struct sock *sk)
-+{
-+	struct mptcp_sock *msk = mptcp_sk(sk);
-+	unsigned long flags, cb_flags;
-+
-+	flags = READ_ONCE(msk->flags);
-+	cb_flags = READ_ONCE(msk->cb_flags);
-+
-+	msk->app_limited = msk->write_seq == msk->snd_nxt &&
-+			   !mptcp_send_head(sk) &&
-+			   !test_bit(MPTCP_WORK_RTX, &flags) &&
-+			   !test_bit(MPTCP_RETRANSMIT, &cb_flags);
-+}
-+
- static int mptcp_sendmsg(struct sock *sk, struct msghdr *msg, size_t len)
- {
- 	struct mptcp_sock *msk = mptcp_sk(sk);
-@@ -2142,6 +2161,9 @@ static int mptcp_sendmsg(struct sock *sk, struct msghdr *msg, size_t len)
- 
- 	timeo = sock_sndtimeo(sk, msg->msg_flags & MSG_DONTWAIT);
- 
-+	/* is sending application-limited? */
-+	mptcp_rate_check_app_limited(sk);
-+
- 	if ((1 << sk->sk_state) & ~(TCPF_ESTABLISHED | TCPF_CLOSE_WAIT)) {
- 		ret = sk_stream_wait_connect(sk, &timeo);
- 		if (ret)
-diff --git a/net/mptcp/protocol.h b/net/mptcp/protocol.h
-index 7cdd0a7e8296..97c6e3281acc 100644
---- a/net/mptcp/protocol.h
-+++ b/net/mptcp/protocol.h
-@@ -349,7 +349,8 @@ struct mptcp_sock {
- 			in_accept_queue:1,
- 			free_first:1,
- 			rcvspace_init:1,
--			fastclosing:1;
-+			fastclosing:1,
-+			app_limited:1;
- 	u32		notsent_lowat;
- 	int		keepalive_cnt;
- 	int		keepalive_idle;
 -- 
 2.55.0
 
