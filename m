@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796296221;
-	b=biUGivn5p0x8NhIvJ9206kQwJaTYwPOUrL/j91J3Dvjn2uEM2AGuWDEQXPkN+6t/OYlN
-	 R5BoPo9hCc/3IV7lALgQbYjeMgmlElxWMKdHvR9f7+xvtTmDv2HlM5GhiBn8AeotBsM41
-	 t3IlAKweBxSZVQHjQZjtn8wfaZibvyImQ7AtPlZn05bbv+XwPC1nbMdgQEaviop7HSAj1
-	 JEeVdDMTNaM/3crHwYEFRFCXMf4sa27DuzU07e8CGdDps7HlEJfv+I62+1r+JAi7N+LGL
-	 1FEzPvwLsj97yqIurdOPPeQTHeVgb6O/XJkMDDvvhd5n+gbZx5e2cYzZJjAIKf4sGRg==
+	t=1796296863;
+	b=sgX8butHnxyq6lF9QmDRVqkptKuV5z2UgqW9ro1KTDBTeR1/xA2UU/9hLtv6CzcN1EUX
+	 eDpOoVMF4zeSq9YAPLkCHnM4bvhDrytEOO9IaFGiD9a10C8Z4n/H0PCGixhMmaO8a2sia
+	 QojV4ZGe+E4xeBgaHIFePD/r+NWABDF6tAmAgdGUi5p7/an1QWUY2O6/9beVqoyUiX3G+
+	 fONBD6AbAizW855SgXi19XPUExZFjoOiEketr4H6pvGBDODIcRqSfD5b3nu0K3orfH544
+	 1zZqw8sNi/Jq7JeT8iC3i15Iqd6UAT/Z076p1Nlo4tL9hFPAdMgt/mFtgJmlsYQzNtw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796296221;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796296863;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:Content-Language:To:References:From:Cc:Autocrypt:Organization:
+	 Subject:Content-Language:To:Cc:References:From:Autocrypt:Organization:
 	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=LiYNpPxFJFAWIIUoTGym806nDhR6m0mFZOJUsTWU0R0=;
-	b=qCZ7VSmVO9lwEUxmfiWPeA5muyryHLWsJG4o4i16JLBTEIP1fpmKR7AAQNwVvpAexjTP
-	 vmm/Jl8kNb+flr3rgNvp0a9RL2NnOZ7750tGR4rwd7JJDdFL5m5QKgRyif1nidj7yUg5d
-	 U72DUEkgk3DD5wPo7w1AM1oYRe6/ghfROj/WqO7U1mia3BGuIMhpj8eSrnshyruiK01u3
-	 LBhZJ9b7+q0JkL1QFeGEKj+D6j7t/Eoy5Ks7HoORpuQ61K2IPBqJ9XSWxqLCTYega+wz/
-	 +chyAT5MG3PUJXBDKY8cJcJlJk+//cHtXeZfRvbP6ogso4Ezf21WFd8lnOIy1U9kLpQ==
+	bh=qKEnXeMKTX29rFxVCDdnQnPCwJDLw8yGdAskbW6Ia6g=;
+	b=FBCDo53WdJU0nKuj6z21Cd+fQKt5KaIPbHYyQqFAd1J74jEdw5D+bmVjakIS3BHo9QUy
+	 /2IXo9z5V3UF+QdZ/8lJ3iWrpFOwFiHRnkzgDLBDRtqIs2igXtymFijC72QCXcs0La+UA
+	 bawFYseKXz9UfzhX2QcWc5h6LmNsRqQuEeD+IxPsjilGSuCXkglX+Yl6qkMgkfXv1ZH6k
+	 Vlfa115dJfthI0jRWtq4VsLVkPGkUsr3pN19Fce9Ev5CyPW5MO4ap1qCRw2V0OCCOlZ0M
+	 M2I8moI2aRJqAsNlfi1MZ6DgEqb7cz49i5eUVJLIHQ6MBgjdLJLMzpBQbtVai5TuGWg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NxTUgGa5;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oMN3vXyT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 081C3606A32C
-	for <mptcp@lists.linux.dev>; Thu,  3 Dec 2026 11:10:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52840606A322
+	for <mptcp@lists.linux.dev>; Thu,  3 Dec 2026 11:21:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NxTUgGa5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F0C5D1F00893;
-	Thu,  3 Dec 2026 11:10:19 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oMN3vXyT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9D8CC1F0089F;
+	Thu,  3 Dec 2026 11:21:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796296220;
-	bh=LiYNpPxFJFAWIIUoTGym806nDhR6m0mFZOJUsTWU0R0=;
-	h=Date:Subject:To:References:From:Cc:In-Reply-To;
-	b=NxTUgGa5hkhwsA+LZ58FmxxNYo2tzWVNeQG38cuy0QMcL2suVATAIy00pw7xCbQ1o
-	 wy1GSGScV5+XdN6kI0gIpcDTqGOG7+IvWxGjuyKnDXZ/2m16h5ScT0bVDmBWJsbgjz
-	 W/fNpQW1wridvIJa7xtygB7pwcCT+hPR0PG+LgPJlKAvqIZkQ3fWfus0ilENEsqsTq
-	 5Wuw/TshKSZzcFCSYcQVRPWV9XwBWw7skjW82cmJyGcRtKx8FUjgm3xJkm8PH05cDL
-	 MW585WDkypik8eEVb3Ppjt2gwCR0Bk8FDImuiQ/lxJ+SbiwmTh+Br1TDYLEj4l2ObZ
-	 rsXLCCRhJhIpw==
-Message-ID: <3d485900-7da0-458b-8343-5b02bca01ef3@kernel.org>
-Date: Thu, 3 Dec 2026 12:10:17 +0100
+	s=k20260515; t=1796296863;
+	bh=qKEnXeMKTX29rFxVCDdnQnPCwJDLw8yGdAskbW6Ia6g=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=oMN3vXyT69DU+QaBFaJfcXc66pz7TSTYyw52royMCE7CwY2PhKCXYpJx/BU/3R9/G
+	 M0uw/EmKVP4NA38vWOH6vZQLYdQlgWfP5bmD2Aek669on3uhe/8607qMQsowkgZfor
+	 5hUkL+bcz7wdWDe3q/KR3wUempTA2zwBY8+vy3HWIXDpoms0LTqFBThpt92sZiBToR
+	 8fuh8QPFYPUp47+NucV3hcFYRI8VhG99/LDcSNp0YbHII5981/FlKFyV9CmZF9CrzX
+	 RLQDvqJTsHHX3O9CnzMKnpUKRYyPax6ZawWOYtY7Lr4chfDLEjKWJrkpivqXqnp3j3
+	 CLd4TtgAXTatA==
+Message-ID: <828c9682-fd82-4ab3-9475-87953fc6c035@kernel.org>
+Date: Thu, 3 Dec 2026 12:21:00 +0100
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -52,14 +52,15 @@ List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird Beta
-Subject: Re: [PATCH mptcp-net v6 4/5] mptcp: fix TFO SIOCINQ overflow in
- mptcp_inq_hint
+Subject: Re: [PATCH mptcp-net] mptcp: return EINVAL for send queue ioctls on
+ listening sockets
 Content-Language: fr
-To: Geliang Tang <geliang@kernel.org>
-References: <cover.1796101973.git.tanggeliang@kylinos.cn>
- <9cb018944482b1625b02935a0bdc042cf8328501.1796101973.git.tanggeliang@kylinos.cn>
-From: Matthieu Baerts <matttbe@kernel.org>
+To: =?UTF-8?B?7J207IOB66+8?= <45sangmin99@gmail.com>
 Cc: mptcp@lists.linux.dev
+References: <CAJC8Ox+KGGbiuBzEsQ6iCjXV-yRCkwoFqV+AcQBqCEE2XQEMtA@mail.gmail.com>
+ <ac4cb5d1-60f8-446a-bbfc-6448a947c2c0@kernel.org>
+ <CAJC8Ox+R5U331To1UZrT2jTLnUj1LPnXfeOSANGBa_Vz2XCY4w@mail.gmail.com>
+From: Matthieu Baerts <matttbe@kernel.org>
 Autocrypt: addr=matttbe@kernel.org; keydata=
  xsFNBFXj+ekBEADxVr99p2guPcqHFeI/JcFxls6KibzyZD5TQTyfuYlzEp7C7A9swoK5iCvf
  YBNdx5Xl74NLSgx6y/1NiMQGuKeu+2BmtnkiGxBNanfXcnl4L4Lzz+iXBvvbtCbynnnqDDqU
@@ -104,33 +105,35 @@ Autocrypt: addr=matttbe@kernel.org; keydata=
  JY6dglzGKnCi/zsmp2+1w559frz4+IC7j/igvJGX4KDDKUs0mlld8J2u2sBXv7CGxdzQoHaz
  lzVbFe7fduHbABmYz9cefQpO7wDE/Q==
 Organization: NGI0 Core
-In-Reply-To: <9cb018944482b1625b02935a0bdc042cf8328501.1796101973.git.tanggeliang@kylinos.cn>
+In-Reply-To: <CAJC8Ox+R5U331To1UZrT2jTLnUj1LPnXfeOSANGBa_Vz2XCY4w@mail.gmail.com>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-Hi Geliang,
+Hi Sangmin,
 
-On 01/12/2026 06:20, Geliang Tang wrote:
-> From: Geliang Tang <tanggeliang@kylinos.cn>
+On 03/12/2026 12:09, 이상민 wrote:> Hi,
 > 
-> On passive TFO the head skb's map_seq is -skb->len, so mptcp_inq_hint()
-> computing "ack_seq - map_seq" yields iasn + len, usually >= INT_MAX, and
-> SIOCINQ/FIONREAD/TCP_CM_INQ report INT_MAX. This also breaks receive
-> buffer autotuning via mptcp_rcv_space_adjust().
+>> Did you send the patch because of the report from Sashiko on my v4? (or
+>> because your LLM saw it from there?)
 > 
-> Use mptcp_data_avail() (bytes_received - bytes_consumed) instead. Add the
-> FIN byte (+1) when SOCK_DONE is set, or when not in fallback and
-> mptcp_data_fin() reports ack_seq caught up; the fallback path is excluded
-> since subflow_sched_work_if_closed() sets rcv_data_fin on any subflow
-> close (including RST), which would count a spurious FIN byte.
+> I first heard about Sashiko's report from your reply. This came up
+> while I was reading through the MPTCP code with Codex to learn more
+> about Linux sockets.
 
-Thank you for this series!
+OK, I see. Note that I have quite a few small pending fixes trying to
+imitate TCP in all these corner cases. I will try to send a new version
+tomorrow.
 
-I would like to include this patch for -net, and the rest for -next, but
-I see it also depends on the two previous patches. Let me check if we
-couldn't have a shorter fix (replacing the head-skb computation with
-mptcp_data_avail()?) to fix this specific TFO case wouldn't be better.
-I'm going to check that today, and get back to you.
+>> Here, I need this patch to silence Sashiko on my next batch, so I suggest
+>> adding your Co-dev-by + Signed-of-by to my patch. OK with that?
+> 
+> Yes, I'd be honored! I'm just getting started with kernel development,
+> so it means a lot to be included.
+> 
+> Co-developed-by: Sangmin Lee <45sangmin99@gmail.com>
+> Signed-off-by: Sangmin Lee <45sangmin99@gmail.com>
+
+Thank you, added!
 
 Cheers,
 Matt
