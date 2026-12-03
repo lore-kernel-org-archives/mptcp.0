@@ -1,50 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796308339;
-	b=EAhIQoMCr2RhTAyzNLi7J9ddSedmuMQStc5Zr2MAFbVgdNgCmdhgKGdxRGyaTUmczate
-	 Twin3H7qK3QmyUK/nLAplzUTetyIFcZ8ABfjSkbDuHOxU5GjK3wAz5xlfWz2YZXxkcSAT
-	 NcoUQXnouZFP6jsnGSPG+6psmNHSKMdSl12G7lzzxRrVoEpAldnM01w5tGc6YrCrRGRvM
-	 2zoWv9RdVJATz6/dxpKNle+g2zVBR9ijxoRPYyALBVZ4umW8mr5Bz/PuIuQXXVbaD1L0r
-	 wqQBNUMw7y3pwRDwGpQb8BQNWHO9SuWUKMWlDmLv8PLoxuYgWG5PJG5RKQPS3buZrew==
+	t=1796308340;
+	b=A8eUwxqcFcYZY6vpkAztolkUyMGvClk+JWHAVe98pKDYE5QyrbPKu4oT5maiJJAkQQ7G
+	 Nxz91PuqE7RZpitmkrVf0MUnFyD6IylZTJYdjkqZx3XiToAS+ZEdY9r1Y36G+7y4lztz5
+	 DW9kv/IS9SPV6hNGfrysnww/Ujt52pfZSjvd4jPMrYdpVjL/3T69ncrX9vZ9M63IDiN92
+	 kDB8YpHHGCcdCXKKmjp4ttDx5w4QO4drS2wJyd0isLn4Af2rR3E/QuH8zE9k350OErrMd
+	 3+T8XisWXrq+nzW1P5sMs7YVtdv65TCteW3ckx0h/2nbHQZyy7zcPNHaGoL3Xwn3zVg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796308339;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796308340;
 	h=Received:DKIM-Signature:From:To:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=d+8mKs+naU6edGGyI8d1GpV2GjLrO+7RpW3SAPmjRHw=;
-	b=PIlREXk5fAis/O6DWo3b8tXMbv3bvMi6W92oql3DIZcYgM6wo+2ICevfezQiucQplmj4
-	 oEBjR7gzoJIMDO18MFY5fIrqnZ2M8NlLHZs0OAMzDu2OeWvfay/aOjAOCeg3l1uyHGqzP
-	 X5aIhjmE/JdBCNpiH+teSE1XTMJ/Fz85jWf/KOvCBF9oYXNkIJZErcWIG3hAP6Z07cFsJ
-	 alCkVxn8TubEwhOY4drD147llQBq9LsQVQJMTs7dqIz9c+lZi4N9i+Spn0zPLrqvFXolx
-	 rpB0w+RPf8RgJjA6kHh/kVvzPaqTS5WOZA7iVS2VpWVoYcxLIXdbdNTNwd9wcoPazpw==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=i+G2JLP9Eg3J3nLAS1nzNq1TShk1Xc6qoUiCiT7+SW8=;
+	b=fzxRXrffwQ5iCX0ue1x1pB66GW8G63VXuVTkdl9UY66nbFKh016Wd9iQ//7Ak1o2IIgD
+	 9F1h4S1KE/RBKrtKczqdqVbcdC804+AdQvIphVl/WvJzNOazekZSrB/Ddj8IxI/jt6SMN
+	 Ev0lWbhGlYQhrqOVfAttGuDN10a7e1ddTTDlYA3kZcUN7Hctpmh8afgWxFOmYYIPsYCPt
+	 p7x/nbB+5eKTtMNIyXVHJaExp3t46IljIhwkLo94Pgi/Paku+GR7E4gf5p8H0c1CesOSi
+	 XY/1IpmXg5t7phnMcEY7WeqZITBmU0HoQhf0+Vdz5iVUCM7E2cOb3lcm39XUu4Yahaw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZshQgb43;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jArnZcEe;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EECB0606A322
-	for <mptcp@lists.linux.dev>; Thu,  3 Dec 2026 14:32:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73C05606A322
+	for <mptcp@lists.linux.dev>; Thu,  3 Dec 2026 14:32:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZshQgb43
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4E4AD1F00893
-	for <mptcp@lists.linux.dev>; Thu,  3 Dec 2026 14:32:17 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jArnZcEe
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 59AC11F0089C
+	for <mptcp@lists.linux.dev>; Thu,  3 Dec 2026 14:32:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796308338;
-	bh=d+8mKs+naU6edGGyI8d1GpV2GjLrO+7RpW3SAPmjRHw=;
-	h=From:To:Subject:Date;
-	b=ZshQgb43rCb2LcOGQf7nLCV7Qo7u9AnrVx7EKMmRakYSGXWah3RdbgNKQGYPH6apx
-	 1QiZfHw0voiYIZXCGt70QJ0/OFix2KBCkm4Ojm846oaHJYtt7KBOpfSdvIDYv8jLhp
-	 z3qFXUYLM5wiHRAGOceRXwhCW7N8lkdjcddmGE86deCLQyhj9iGduf985TwkWvPsdx
-	 /f8pDNkNa78VUtkfvHsiSHmHx3cEqYkLLuGpHa31EXbwWlAlCtIcjQ9P9uSOiiSbDN
-	 TUkBFqbH/xyEIJz5Ld0AELNImCTJhDhnv2PMqxjjiW/W65UZKL4ZgPI83KK7TnSnnO
-	 RBdty1lFgtGMw==
+	s=k20260515; t=1796308340;
+	bh=i+G2JLP9Eg3J3nLAS1nzNq1TShk1Xc6qoUiCiT7+SW8=;
+	h=From:To:Subject:Date:In-Reply-To:References;
+	b=jArnZcEeyRyrtcWqMDLMq4Ev6Cxclt5h/4sVqpMBXmwXCH6LFmXSPi+F9nL2ucKPh
+	 DOwJxrim12ZZLvfjQBh8nwppWJS4cXUIpiw/dUJQI5hN0LxyYvA0I+nsKzHClecI1N
+	 yi3Sx1+hXDDQ7SN2SwyBiENJKpbUvJa09yIgVMJJ7FGyM3KIDrwoFTgBOzBgtKLOb3
+	 w3BpZRW5EYdIp3XBTzWqMaevG8Qaa9K/gbZE7FJ9srBDxGZ+6/izYixND/m5f3DMfn
+	 7KVL5P+YSSoakcw2swfsWZ2HxUYH6io0oAqmyBnD6eDLz2mfCeVHcc/FeRZ+d8k3Xr
+	 iH8/2z6ihm/Pg==
 From: Geliang Tang <geliang@kernel.org>
 To: mptcp@lists.linux.dev
-Subject: [PATCH mptcp-next v11 0/4] prepare interfaces for kTLS and sockmap support
-Date: Thu,  3 Dec 2026 22:32:10 +0800
-Message-ID: <cover.1796308130.git.geliang@kernel.org>
+Subject: [PATCH mptcp-next v11 1/4] mptcp: track app-limited state in mptcp_sendmsg
+Date: Thu,  3 Dec 2026 22:32:11 +0800
+Message-ID: <4fc318fc6b3764ff8ff0547f7a9d69ff707fa3b1.1796308130.git.geliang@kernel.org>
 X-Mailer: git-send-email 2.55.0
+In-Reply-To: <cover.1796308130.git.geliang@kernel.org>
+References: <cover.1796308130.git.geliang@kernel.org>
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -56,115 +58,100 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-v11:
- - patch 1, clear app_limited on sendmsg exit and in the wait_for_memory
-   path instead of in __subflow_push_pending, so all subflows pushed
-   within one sendmsg are marked; read MPTCP_RETRANSMIT under
-   mptcp_data_lock; move app_limited to a separate u8 bitfield.
- - patch 2, guard the app_limited assertion with tcpi_delivery_rate
-   instead of asserting tcpi_delivery_rate > 0.
+From: Geliang Tang <tanggeliang@kylinos.cn>
 
-v10:
- - patch 1, clear app_limited flag in __subflow_push_pending.
- - https://patchwork.kernel.org/project/mptcp/cover/cover.1796281059.git.tanggeliang@kylinos.cn/
+Add mptcp_rate_check_app_limited() that evaluates MPTCP-level conditions
+(write_seq == snd_nxt, no pending dfrags, no pending retransmission)
+and stores the result in msk->app_limited. Called from mptcp_sendmsg()
+before the data copy loop. In __subflow_push_pending(), if
+msk->app_limited is set, call tcp_rate_check_app_limited() on the
+scheduled subflow. The flag is cleared in the wait_for_memory path and
+on sendmsg exit, so it is evaluated once per sendmsg and later pushes
+do not re-mark subflows while unsent dfrags are still queued, which
+would let BBR treat non-app-limited samples as application-limited.
 
-v9:
- - Move SIOCINQ patches out of this set.
- - patch 1, add app_limited flag in struct mptcp_sock, call
-   tcp_rate_check_app_limited in __subflow_push_pending instead of
-   mptcp_sendmsg.
- - https://patchwork.kernel.org/project/mptcp/cover/cover.1796269554.git.tanggeliang@kylinos.cn/
+Signed-off-by: Geliang Tang <tanggeliang@kylinos.cn>
+---
+ net/mptcp/protocol.c | 25 +++++++++++++++++++++++++
+ net/mptcp/protocol.h |  1 +
+ 2 files changed, 26 insertions(+)
 
-v8:
- - patch 1: change mptcp_inq_hint() to maintain TCP semantics by adding 1
-   to hint_val when RCV_SHUTDOWN is set or sk_state is TCP_CLOSE, matching
-   TCP behavior where FIN consumes a sequence number.
- - patch 2: update the test.
- - patches 3-7: no changes.
- - https://patchwork.kernel.org/project/mptcp/cover/cover.1794826541.git.geliang@kernel.org/
-
-v7:
- - patch 1: add 1 to hint_val when RCV_SHUTDOWN is set to include the FIN
-   byte, matching the previous ack_seq - map_seq behavior. Simplify the
-   EOF condition accordingly.
- - patch 2: replace poll()-based check with a wait_for_remote_key() helper
-   that polls MPTCP_INFO until MPTCP_INFO_FLAG_REMOTE_KEY_RECEIVED is set,
-   ensuring the third ACK has been processed before checking SIOCINQ. Add
-   SOL_MPTCP fallback definition and handle ENOPROTOOPT/EOPNOTSUPP for
-   TCP or fallback sockets.
- - patches 3-7: no changes.
- - https://patchwork.kernel.org/project/mptcp/cover/cover.1794053683.git.tanggeliang@kylinos.cn/
-
-v6:
- - patch 2: add Fixes tag, and use '-net' prefix.
- - patch 3: remove poll() call, check SIOCINQ directly after accept().
- - patch 6: add READ_ONCE() for msk->flags and msk->cb_flags reads in
-   mptcp_rate_check_app_limited() to annotate intentionally racy accesses.
- - update commit logs.
- - https://patchwork.kernel.org/project/mptcp/cover/cover.1793860134.git.tanggeliang@kylinos.cn/
-
-v5:
- - patch 2: new patch - rewrite mptcp_inq_hint() to use mptcp_data_avail()
-   instead of ack_seq - map_seq, completely avoiding TFO overflow issues.
- - patch 3: new patch - add TFO SIOCINQ overflow detection in
-   mptcp_connect test to catch INT_MAX returns on TFO connections.
- - patch 4: mptcp_inq() now returns INT_MAX instead of 0 when avail >=
-   INT_MAX. Removed mptcp_inq_hint() changes (moved to patch 2).
- - patch 6: replace mptcp_rtx_head() check with MPTCP_WORK_RTX and
-   MPTCP_RETRANSMIT flag checks in mptcp_rate_check_app_limited() to
-   properly detect pending retransmissions without data race issues.
- - https://patchwork.kernel.org/project/mptcp/cover/cover.1793676064.git.tanggeliang@kylinos.cn/
-
-v4:
- - patch 2: fix mptcp_inq_hint() to return 0 instead of INT_MAX on
-   passive TFO overflow (ack_seq - map_seq >= INT_MAX).
- - patch 4: add mptcp_rtx_head(sk) to the early-return check in
-   mptcp_rate_check_app_limited() so pending retransmissions also
-   prevent false app-limited marking.
- - patch 5: update comment message.
- - https://patchwork.kernel.org/project/mptcp/cover/cover.1793588257.git.tanggeliang@kylinos.cn/
-
-v3:
- - patch 2: drop DATA_FIN subtraction in mptcp_inq(), remove the
-   intermediate 'answ' variable and return (unsigned int)avail
-   directly. Update commit message accordingly.
- - https://patchwork.kernel.org/project/mptcp/cover/cover.1793324316.git.tanggeliang@kylinos.cn/
-
-v2:
- - drop the patch "prevent dummy DATA_FIN on RST in fallback mode".
- - keep mptcp_inq_hint in mptcp_ioctl unchanged.
- - use mptcp_data_avail in mptcp_inq.
- - add msk_owned_by_me check in mptcp_sendmsg_locked.
- - https://patchwork.kernel.org/project/mptcp/cover/cover.1793258749.git.tanggeliang@kylinos.cn/
-
-v1:
- - https://patchwork.kernel.org/project/mptcp/cover/cover.1792999988.git.tanggeliang@kylinos.cn/
-
-This series was previously posted as part of "Reduce the differences
-between TCP and MPTCP for TLS usage" v15. It creates the mptcp_inq()
-and mptcp_sendmsg_locked() interfaces that are required for the upcoming
-MPTCP kTLS and MPTCP sockmap implementations.
-
-The series has been rebased and no longer depends on Paolo's CB layout
-refactoring patches (mptcp: drop the mptcp_ooo_try_coalesce() helper,
-mptcp: drop the cant_coalesce CB field, mptcp: remove CB offset field,
-mptcp: sync mptcp skb cb layout with tcp one, mptcp: defer read_sock
-cleanup to mptcp_worker). Those patches are more complex and will be
-sent in a separate series.
-
-Gang Yan (1):
-  mptcp: update mptcp_check_readable
-
-Geliang Tang (3):
-  mptcp: track app-limited state in mptcp_sendmsg
-  selftests: mptcp: sockopt: check app_limited
-  mptcp: add sendmsg_locked to proto_ops
-
- net/mptcp/protocol.c                          | 54 ++++++++++++++++---
- net/mptcp/protocol.h                          |  1 +
- .../selftests/net/mptcp/mptcp_sockopt.c       |  5 ++
- 3 files changed, 53 insertions(+), 7 deletions(-)
-
+diff --git a/net/mptcp/protocol.c b/net/mptcp/protocol.c
+index b9c6e5a615c8..4be1990e2a24 100644
+--- a/net/mptcp/protocol.c
++++ b/net/mptcp/protocol.c
+@@ -1815,6 +1815,9 @@ static int __subflow_push_pending(struct sock *sk, struct sock *ssk,
+ 	struct mptcp_data_frag *dfrag;
+ 	int len, copied = 0, err = 0;
+ 
++	if (msk->app_limited)
++		tcp_rate_check_app_limited(ssk);
++
+ 	while ((dfrag = mptcp_send_head(sk))) {
+ 		info->sent = dfrag->already_sent;
+ 		info->limit = dfrag->data_len;
+@@ -2112,6 +2115,23 @@ static void mptcp_rps_record_subflows(const struct mptcp_sock *msk)
+ 	}
+ }
+ 
++static void mptcp_rate_check_app_limited(struct sock *sk)
++{
++	struct mptcp_sock *msk = mptcp_sk(sk);
++	unsigned long flags;
++	bool retransmit;
++
++	flags = READ_ONCE(msk->flags);
++	mptcp_data_lock(sk);
++	retransmit = test_bit(MPTCP_RETRANSMIT, &msk->cb_flags);
++	mptcp_data_unlock(sk);
++
++	msk->app_limited = msk->write_seq == msk->snd_nxt &&
++			   !mptcp_send_head(sk) &&
++			   !test_bit(MPTCP_WORK_RTX, &flags) &&
++			   !retransmit;
++}
++
+ static int mptcp_sendmsg(struct sock *sk, struct msghdr *msg, size_t len)
+ {
+ 	struct mptcp_sock *msk = mptcp_sk(sk);
+@@ -2142,6 +2162,9 @@ static int mptcp_sendmsg(struct sock *sk, struct msghdr *msg, size_t len)
+ 
+ 	timeo = sock_sndtimeo(sk, msg->msg_flags & MSG_DONTWAIT);
+ 
++	/* is sending application-limited? */
++	mptcp_rate_check_app_limited(sk);
++
+ 	if ((1 << sk->sk_state) & ~(TCPF_ESTABLISHED | TCPF_CLOSE_WAIT)) {
+ 		ret = sk_stream_wait_connect(sk, &timeo);
+ 		if (ret)
+@@ -2224,6 +2247,7 @@ static int mptcp_sendmsg(struct sock *sk, struct msghdr *msg, size_t len)
+ wait_for_memory:
+ 		sk_set_nospace(sk);
+ 		__mptcp_push_pending(sk, msg->msg_flags);
++		msk->app_limited = 0;
+ 		ret = sk_stream_wait_memory(sk, &timeo);
+ 		if (ret)
+ 			goto do_error;
+@@ -2241,6 +2265,7 @@ static int mptcp_sendmsg(struct sock *sk, struct msghdr *msg, size_t len)
+ 	}
+ 
+ out:
++	msk->app_limited = 0;
+ 	release_sock(sk);
+ 	return copied;
+ 
+diff --git a/net/mptcp/protocol.h b/net/mptcp/protocol.h
+index 7cdd0a7e8296..9dde6502a429 100644
+--- a/net/mptcp/protocol.h
++++ b/net/mptcp/protocol.h
+@@ -350,6 +350,7 @@ struct mptcp_sock {
+ 			free_first:1,
+ 			rcvspace_init:1,
+ 			fastclosing:1;
++	u8		app_limited:1;
+ 	u32		notsent_lowat;
+ 	int		keepalive_cnt;
+ 	int		keepalive_idle;
 -- 
 2.55.0
 
