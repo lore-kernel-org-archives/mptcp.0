@@ -1,48 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796247137;
-	b=taNc2RqN2/b3CnoqebTFnaYONZE+ZIdv8k+KN14PD2KlGTgmjlrk0zocRGf5aKNNWqVO
-	 sfai5kd6vQz4anA6Eqe27GFV5pvFjMf5FlvqkWoBug9w2aoWrgmIJPI9JGCmFrxzYgqe3
-	 hAbMwNyE+H+/DXIMnLunkKd2YO8a3T3v5Fq0FNG8IDdTzpNs+H3pbltNIh7qja3l1ZAJA
-	 HErxq3HQ8Eq/HzgpPMiqGKErKNNG+KT8zNPospubylmX/tQ5ygLovGrAzmz9AKbSY5PDb
-	 wyqIeTQNjGFRpnfjVBicWtaNphgZxwfUuJ6bl4/p0RCYwow0gkovtgOrBHko5goR1zw==
+	t=1796269815;
+	b=H4Z6J+CirPoo4Cy9v1hUYbMoQkp8P7Ouk3UN8YgDPPLhx2KAmeVqg31ZenWp0zwqJxoR
+	 GyJPh/24lB1qtWOUEICold1vY8gtvSmE3V6B0qVBzJldHoNuicRWJI88JoeZ7JmwcNz7v
+	 9GShM6ccVNricDZoHduhor7TurJa2s7NEicM9qPTt5Bfx/b6SQ+4Sz5Cyfdm7EJsJG/sI
+	 ouNRwk8AVwh7ssJTmyqIiE+XYyjLcoUIWBhz2rFacS7wyjLApbVaQfzwPjjZId5hXEkkF
+	 td/QLvEZMte11TcjahNUocGBZbpMDVvVJSIUNY1mKPEXeSG+ed+aaNFIUb2FTdOV5mQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796247137;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=0ANvI99rKQcf0LNeRNLGISp+njNcPfTEXiZ7cLLvQxA=;
-	b=juSCygD7Z7X2E0ZtK1KH2cSBGoB3zopCQ2sdlpKZFSYK0pOBLYY8bY6OgXKyaUWj5iHJ
-	 nJwmE2SWwwXvfa1Q1W9vFhAkuMNr5Fbyqyh5dofnQ+aq6lm4Q4N8ZqSo3vx2UBKIgEO65
-	 dr9DJbDC2kZOKh/oZ2RQN0Y7OFuWHFA23YjOGUQUqrrn5bvUhlPqCbyHDperNaFtDnPXv
-	 2sLj/LUPA2ZzNG3mjryx4Fr7LNJiSrXg5ZnHLYmQN4Us3gPL9niYXxhwUELcNPNn+mma1
-	 si93ZvguyIA+lX6Wj9Nkx8dY/Rh2aZ6KabCP1vnZGexUkxaul539/Uo/nMdh4vHIqbg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796269815;
+	h=Received:DKIM-Signature:From:To:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=iNLEJe7QgtZjEELiv/PmORL7p26HoyLXXk4vSxJvEac=;
+	b=oRRZbHdt+eB8GA0o2iJzjaRVwgnzCnuVj78bfqMin66DddJTtARJZ9mHa9I38AxEGVt2
+	 JhdyBvpgGNDZvc+eTysiUPezqkQj9mTes8bXLv8LDj/QOILWenBfoo1CYiqZFo8C7D/fb
+	 AnXEyCofTdyEcfCZHCHtz5Q0CGx4eQx97nL979CXLe7be5mHTMZFasFrMa7TgkObgBE3f
+	 w98s8sc+oL5RS5vbxvQbx2JgK+Deu7acujeIWrr40VvsFIKLiQ0QE209zdFjduGEzSzfA
+	 wdZ6pkATbOVtGtzc8kfjl30m8quJVkYUlJSzfnXcBXLc344673a6x0qrUozbaZIxb6Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="STp/ws6e";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mvTtZm+1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64CC7606A33E;
-	Wed,  2 Dec 2026 21:32:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C83C606A32D
+	for <mptcp@lists.linux.dev>; Thu,  3 Dec 2026 03:50:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=STp/ws6e
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AF0B31F0092A;
-	Wed,  2 Dec 2026 21:32:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mvTtZm+1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6D6051F00893
+	for <mptcp@lists.linux.dev>; Thu,  3 Dec 2026 03:50:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796247137;
-	bh=0ANvI99rKQcf0LNeRNLGISp+njNcPfTEXiZ7cLLvQxA=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=STp/ws6eWcoz3/lucWWV6USmB7JPTNTiTOL2lEmtcagZMK11drvbbCkcYC2GNojiL
-	 YOhvsDYelyQGweeshrgHte/cKMJa0+PQoJx3r0TP6pYxkyHK5luJkoe8OjRwg2wSd0
-	 M2n99d4x80ye39EMexEsx+vyJp4byQiwLtti8/C45AzF8yP0F0r/N0UDj6iemE1pGa
-	 3mKXrGxNKNpM9t/yKV6Uacc9Lubfo6SMrtMsyXv8FNLFfGTy3ehfLE10qz46BpvAHL
-	 AVq+wOCyr7/92j2Juf0MoBybf6KUeOw7KTAeodac61tzIU+3MdiyXlEGrOHaHIBM8F
-	 TH0TLxoHrD79A==
-From: "Matthieu Baerts (NGI0)" <matttbe@kernel.org>
-Date: Wed, 02 Dec 2026 22:29:39 +0100
-Subject: [PATCH net 9/9] mptcp: don't charge the backlog twice at accept()
+	s=k20260515; t=1796269815;
+	bh=iNLEJe7QgtZjEELiv/PmORL7p26HoyLXXk4vSxJvEac=;
+	h=From:To:Subject:Date;
+	b=mvTtZm+1/j/DjSRUYubcGW6VIJtk4ym/7k+rujxB9vloOR4PswObU2Vbv6jCyxf5V
+	 3ZKVPHW3WIqVGH9UuRR5FjW4VcRX4M8FClYw3H83FFnboNPPoLewwz70G7Jcn6+NTO
+	 GNKPjQQmM/7hAy9rtsCSMLsO6Z5d1oBM+SewRPjECvFzoZ6QUbzYx4atD3TZkfMUn3
+	 kQWXPvydF19hIFnacwgbc1m1uBDxBuhRQUNQvT/chlfg+Z/gRrSyYESKkAvBIEXMGU
+	 uMXYj8xCB2Jr3edh03d2rvMQyEV+h/nvjRGBFSSx0mNIVAExw6pTQJ9vewg0uSgjq6
+	 RaXQRqjCQuUIQ==
+From: Geliang Tang <geliang@kernel.org>
+To: mptcp@lists.linux.dev
+Subject: [PATCH mptcp-next v9 0/4] prepare interfaces for kTLS and sockmap support
+Date: Thu,  3 Dec 2026 11:50:07 +0800
+Message-ID: <cover.1796269554.git.tanggeliang@kylinos.cn>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -52,162 +54,136 @@ List-Unsubscribe: <mailto:mptcp+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261202-net-mptcp-misc-fixes-7-4-rc7-v1-9-9f03efcb1a17@kernel.org>
-References: <20261202-net-mptcp-misc-fixes-7-4-rc7-v1-0-9f03efcb1a17@kernel.org>
-In-Reply-To: <20261202-net-mptcp-misc-fixes-7-4-rc7-v1-0-9f03efcb1a17@kernel.org>
-To: Mat Martineau <martineau@kernel.org>, Geliang Tang <geliang@kernel.org>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, 
- Davide Caratti <dcaratti@redhat.com>
-Cc: netdev@vger.kernel.org, mptcp@lists.linux.dev, 
- "Matthieu Baerts (NGI0)" <matttbe@kernel.org>, 
- Chris Mason <mason@kernel.org>, stable@vger.kernel.org
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=5413; i=matttbe@kernel.org;
- h=from:subject:message-id; bh=JTTVu33PCaZdem1obu6qfXZ8r6czdoRo939zl9L5oeA=;
- b=owGbwMvMwCVWo/Th0Gd3rumMp9WSGLIF+pzjpeYcdlq7yHTBnAxvOw2JxAqd5VUbRNy2mAuJ+
- Fq5P5bpKGVhEONikBVTZJFui8yf+byKt8TLzwJmDisTyBAGLk4BmMj7HEaGpjd/3T87qZk839SR
- 8U5z77SjdqyF8ZbyOwuuT5h6Orcxl+F/7XvWGK3d79l3Fyw2eSB/+N7XWXGBXtcF98h1Hcsoy77
- PDQA=
-X-Developer-Key: i=matttbe@kernel.org; a=openpgp;
- fpr=E8CB85F76877057A6E27F77AF6B7824F4269A073
+Content-Transfer-Encoding: 8bit
 
-From: Chris Mason <mason@kernel.org>
+From: Geliang Tang <tanggeliang@kylinos.cn>
 
-accept() can permanently overcharge the memory cgroup of an MPTCP
-server, so the server can be OOM killed, if the new connection received
-data while its MPTCP socket was locked.
+v9:
+ - Move SIOCINQ patches out of this set.
+ - patch 1, add app_limited flag in struct mptcp_sock, call
+   tcp_rate_check_app_limited in __subflow_push_pending instead of
+   mptcp_sendmsg.
 
-The sockets of an MPTCP connection have no memory cgroup before
-accept(), which then charges the sk_forward_alloc and the sk_rmem_alloc
-of the MPTCP socket (msk) and of each subflow. mptcp_graft_subflows()
-also charges msk->backlog_unaccounted: the truesize of the skbs that
-__mptcp_add_backlog() queued while the socket lock of the msk was held
-and their subflow had no memory cgroup. But the first charge already
-covers each of these skbs that has not been freed, in the sk_rmem_alloc
-of its subflow or of the msk, so no later uncharge matches the extra
-charge.
+v8:
+ - patch 1: change mptcp_inq_hint() to maintain TCP semantics by adding 1
+   to hint_val when RCV_SHUTDOWN is set or sk_state is TCP_CLOSE, matching
+   TCP behavior where FIN consumes a sequence number.
+ - patch 2: update the test.
+ - patches 3-7: no changes.
+ - https://patchwork.kernel.org/project/mptcp/cover/cover.1794826541.git.geliang@kernel.org/
 
-The fix used here is to remove msk->backlog_unaccounted, its charge in
-mptcp_graft_subflows() and the warning that tests it in
-mptcp_can_spool_backlog(). An RFC patch [1] removes the same lines, as
-part of another approach.
+v7:
+ - patch 1: add 1 to hint_val when RCV_SHUTDOWN is set to include the FIN
+   byte, matching the previous ack_seq - map_seq behavior. Simplify the
+   EOF condition accordingly.
+ - patch 2: replace poll()-based check with a wait_for_remote_key() helper
+   that polls MPTCP_INFO until MPTCP_INFO_FLAG_REMOTE_KEY_RECEIVED is set,
+   ensuring the third ACK has been processed before checking SIOCINQ. Add
+   SOL_MPTCP fallback definition and handle ENOPROTOOPT/EOPNOTSUPP for
+   TCP or fallback sockets.
+ - patches 3-7: no changes.
+ - https://patchwork.kernel.org/project/mptcp/cover/cover.1794053683.git.tanggeliang@kylinos.cn/
 
-This issue has been found with the help of an LLM, and reproduced in a
-VM, with the reproducer shared with the original version of this patch,
-on a kernel with the previous patch: 100,000 connections to an MPTCP
-server in a memory cgroup. Without this patch, about 63 MB stayed
-charged to this memory cgroup once all the connections were closed, and
-to its parent after its removal:
+v6:
+ - patch 2: add Fixes tag, and use '-net' prefix.
+ - patch 3: remove poll() call, check SIOCINQ directly after accept().
+ - patch 6: add READ_ONCE() for msk->flags and msk->cb_flags reads in
+   mptcp_rate_check_app_limited() to annotate intentionally racy accesses.
+ - update commit logs.
+ - https://patchwork.kernel.org/project/mptcp/cover/cover.1793860134.git.tanggeliang@kylinos.cn/
 
-  SNAP label=after-100000 rounds=100000 sockets_left_in_srv=0 tcp_mem_pages=0 [...] c_sock=63295488 [...]
-  [...]
-  SNAP label=c-removed rounds=100000 sockets_left_in_srv=0 tcp_mem_pages=0 c=removed [...] p_sock=63295488 [...]
+v5:
+ - patch 2: new patch - rewrite mptcp_inq_hint() to use mptcp_data_avail()
+   instead of ack_seq - map_seq, completely avoiding TFO overflow issues.
+ - patch 3: new patch - add TFO SIOCINQ overflow detection in
+   mptcp_connect test to catch INT_MAX returns on TFO connections.
+ - patch 4: mptcp_inq() now returns INT_MAX instead of 0 when avail >=
+   INT_MAX. Removed mptcp_inq_hint() changes (moved to patch 2).
+ - patch 6: replace mptcp_rtx_head() check with MPTCP_WORK_RTX and
+   MPTCP_RETRANSMIT flag checks in mptcp_rate_check_app_limited() to
+   properly detect pending retransmissions without data race issues.
+ - https://patchwork.kernel.org/project/mptcp/cover/cover.1793676064.git.tanggeliang@kylinos.cn/
 
-And about 12 MB with only 50 connections, each getting 20,000 one-byte
-segments before accept(), new for TCP but with the same data sequence
-number, so the msk drops them as duplicates. Bare ACKs with RM_ADDR,
-sent at the same time, make the MPTCP worker take the socket lock, so
-that some of these segments go through the backlog:
+v4:
+ - patch 2: fix mptcp_inq_hint() to return 0 instead of INT_MAX on
+   passive TFO overflow (ack_seq - map_seq >= INT_MAX).
+ - patch 4: add mptcp_rtx_head(sk) to the early-return check in
+   mptcp_rate_check_app_limited() so pending retransmissions also
+   prevent false app-limited marking.
+ - patch 5: update comment message.
+ - https://patchwork.kernel.org/project/mptcp/cover/cover.1793588257.git.tanggeliang@kylinos.cn/
 
-  SNAP label=after-50 rounds=50 sockets_left_in_srv=0 tcp_mem_pages=256 [...] c_sock=12881920 [...]
+v3:
+ - patch 2: drop DATA_FIN subtraction in mptcp_inq(), remove the
+   intermediate 'answ' variable and return (unsigned int)avail
+   directly. Update commit message accordingly.
+ - https://patchwork.kernel.org/project/mptcp/cover/cover.1793324316.git.tanggeliang@kylinos.cn/
 
-Fixes: 6228efe0cc01 ("mptcp: leverage the backlog for RX packet processing")
-Cc: stable@vger.kernel.org
-Link: https://lore.kernel.org/all/20260924080219.1036588-4-caixinchen1@huawei.com/ [1]
-Signed-off-by: Chris Mason <mason@kernel.org>
-[ No comment change: the commit message explains why the backlog is
-  covered. Commit message: refer to the RFC [1] removing the same lines
-  + how the issue was found, and its symptoms. ]
-Reviewed-by: Mat Martineau <martineau@kernel.org>
-Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
----
- net/mptcp/protocol.c | 35 +----------------------------------
- net/mptcp/protocol.h |  1 -
- 2 files changed, 1 insertion(+), 35 deletions(-)
+v2:
+ - drop the patch "prevent dummy DATA_FIN on RST in fallback mode".
+ - keep mptcp_inq_hint in mptcp_ioctl unchanged.
+ - use mptcp_data_avail in mptcp_inq.
+ - add msk_owned_by_me check in mptcp_sendmsg_locked.
+ - https://patchwork.kernel.org/project/mptcp/cover/cover.1793258749.git.tanggeliang@kylinos.cn/
 
-diff --git a/net/mptcp/protocol.c b/net/mptcp/protocol.c
-index ed8606fb1a90..cef861ea026e 100644
---- a/net/mptcp/protocol.c
-+++ b/net/mptcp/protocol.c
-@@ -795,12 +795,6 @@ static void __mptcp_add_backlog(struct sock *sk,
- 
- account:
- 	WRITE_ONCE(msk->backlog_len, msk->backlog_len + delta);
--
--	/* Possibly not accept()ed yet, keep track of memory not CG
--	 * accounted, mptcp_graft_subflows() will handle it.
--	 */
--	if (!mem_cgroup_from_sk(ssk))
--		msk->backlog_unaccounted += delta;
- }
- 
- static bool __mptcp_move_skbs_from_subflow(struct mptcp_sock *msk,
-@@ -2334,12 +2328,6 @@ static bool mptcp_can_spool_backlog(struct sock *sk, struct list_head *skbs)
- {
- 	struct mptcp_sock *msk = mptcp_sk(sk);
- 
--	/* After CG initialization, subflows should never add skb before
--	 * gaining the CG themself.
--	 */
--	DEBUG_NET_WARN_ON_ONCE(msk->backlog_unaccounted && sk->sk_socket &&
--			       mem_cgroup_from_sk(sk));
--
- 	if (list_empty(&msk->backlog_list))
- 		return false;
- 
-@@ -4508,8 +4496,7 @@ static void mptcp_graft_subflows(struct sock *sk)
- 		/* Subflows joining after __inet_accept() will get the
- 		 * mem CG properly initialized at mptcp_finish_join() time,
- 		 * but subflows pending in join_list need explicit
--		 * initialization before flushing `backlog_unaccounted`
--		 * or MPTCP can later unexpectedly observe unaccounted memory.
-+		 * initialization by the loop below.
- 		 */
- 		mptcp_data_lock(sk);
- 		list_splice_init(&msk->join_list, &join_list);
-@@ -4541,26 +4528,6 @@ static void mptcp_graft_subflows(struct sock *sk)
- unlock:
- 		release_sock(ssk);
- 	}
--
--	if (mem_cgroup_sk_enabled(sk)) {
--		gfp_t gfp = GFP_KERNEL | __GFP_NOFAIL;
--		int amt;
--
--		/* Account the backlog memory; prior accept() is aware of
--		 * fwd and rmem only.
--		 */
--		mptcp_data_lock(sk);
--		amt = sk_mem_pages(sk->sk_forward_alloc +
--				   msk->backlog_unaccounted +
--				   atomic_read(&sk->sk_rmem_alloc)) -
--		      sk_mem_pages(sk->sk_forward_alloc +
--				   atomic_read(&sk->sk_rmem_alloc));
--		msk->backlog_unaccounted = 0;
--		mptcp_data_unlock(sk);
--
--		if (amt)
--			mem_cgroup_sk_charge(sk, amt, gfp);
--	}
- }
- 
- static int mptcp_stream_accept(struct socket *sock, struct socket *newsock,
-diff --git a/net/mptcp/protocol.h b/net/mptcp/protocol.h
-index 05bf9c3f11b4..73bd9a3008f6 100644
---- a/net/mptcp/protocol.h
-+++ b/net/mptcp/protocol.h
-@@ -392,7 +392,6 @@ struct mptcp_sock {
- 
- 	struct list_head backlog_list;	/* protected by the data lock */
- 	u32		backlog_len;
--	u32		backlog_unaccounted;
- };
- 
- #define mptcp_data_lock(sk) spin_lock_bh(&(sk)->sk_lock.slock)
+v1:
+ - https://patchwork.kernel.org/project/mptcp/cover/cover.1792999988.git.tanggeliang@kylinos.cn/
+
+This series was previously posted as part of "Reduce the differences
+between TCP and MPTCP for TLS usage" v15. It creates the mptcp_inq()
+and mptcp_sendmsg_locked() interfaces that are required for the upcoming
+MPTCP kTLS and MPTCP sockmap implementations.
+
+The series has been rebased and no longer depends on Paolo's CB layout
+refactoring patches (mptcp: drop the mptcp_ooo_try_coalesce() helper,
+mptcp: drop the cant_coalesce CB field, mptcp: remove CB offset field,
+mptcp: sync mptcp skb cb layout with tcp one, mptcp: defer read_sock
+cleanup to mptcp_worker). Those patches are more complex and will be
+sent in a separate series.
+
+Patch overview:
+
+1. mptcp: update mptcp_check_readable
+ - Align with TCP's sock_is_readable for better TLS compatibility
+
+2. mptcp: prevent dummy DATA_FIN on RST in fallback mode
+ - Fix semantic issue where RST on fallback connections would create
+   dummy DATA_FIN, causing unnecessary state transitions
+ - Add sk_err check to subflow_is_done() to distinguish abortive
+   closes (RST) from clean closes (FIN)
+
+3. mptcp: implement peek_len for proto_ops
+ - Add mptcp_inq() to report readable bytes at MPTCP level
+ - Wire into .peek_len proto_ops for both IPv4 and IPv6
+ - Handle 32-bit torn reads by returning 0 instead of INT_MAX
+ - Prepare for TLS strparser integration
+
+4. mptcp: add sendmsg_locked to proto_ops
+ - Split mptcp_sendmsg() into locked/unlocked variants
+ - Expose .sendmsg_locked in proto_ops for TLS send path
+
+5. mptcp: track app-limited state in mptcp_sendmsg
+ - Add mptcp_rate_check_app_limited() to mark subflows as app-limited
+ - Bail out when MPTCP has unsent data (write_seq != snd_nxt or
+   mptcp_send_head() != NULL) to avoid false app-limited marking
+ - Enable accurate delivery rate estimation for BBR
+
+6. selftests: mptcp: sockopt: check app_limited
+ - Add regression test for app-limited accounting
+ - Verify tcpi_delivery_rate_app_limited == 1 after small transfers
+
+Gang Yan (1):
+  mptcp: update mptcp_check_readable
+
+Geliang Tang (3):
+  mptcp: track app-limited state in mptcp_sendmsg
+  selftests: mptcp: sockopt: check app_limited
+  mptcp: add sendmsg_locked to proto_ops
+
+ net/mptcp/protocol.c                          | 49 ++++++++++++++++---
+ net/mptcp/protocol.h                          |  3 +-
+ .../selftests/net/mptcp/mptcp_sockopt.c       |  7 +++
+ 3 files changed, 51 insertions(+), 8 deletions(-)
 
 -- 
 2.55.0
