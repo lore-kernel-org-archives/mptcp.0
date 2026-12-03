@@ -1,56 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796333545;
-	b=lqx2b9HjTqIuVhqEVhEI2irFS1ONLqvrTpT1urWmQfIRiPIaVXjqiKYkZY/bjj6M87gI
-	 noZ0p7riiylIF4KKn7fvrRuDsyGcESg/H61MPUgRlKpsbHzVpZjWySPVzmyJYFwgTxzF8
-	 58zo53Gvi+AXugD93X0FaK6GVi4Bv2hWP0bMBJzUCZn+W7w/KJu2Da148M4DxOEX2X+G+
-	 CfVawN0cl2Vp54oK6nplheZMNUY9fVmsW5xUIgjP6DrYWinT6ZfhOPKTpFww6GqKFA03P
-	 J59OXcAfZDSVjVXYXgBANI4OvxPcrBBeTQqOCWvoMQurQ9t1SnQ3i0Kzd0IV46lNqtg==
+	t=1796334710;
+	b=zmUZX8/joQt06O+9P86XLy0pjjpGXq8jTRsQJi+VYOjtnVFockM0hW5m4Q1OmApw68CP
+	 8CB0K5YGMAKgE2lA1jOiM9bVyu8SnYnpkD//DrnkGHtW/zJlmUR6bLIpuOP1xYrVrXxDb
+	 AtPks2L6zotbwh4+xj9FP11oU9MQ75lbZoH1KZsm/vxYDAMuZAox9mk57IqCfcVs5n7GK
+	 25zrKXH4Q+UNo++/eA2QHBPxOOrtKbfRvFwXXQzhBXc4gho+Lo6tbMNmvv5xnrLyMjgy2
+	 u6mo7ZDDVeibtLmkuWZCGTIajZ3E88HdIQUKhq1YdRUEPUk5zkyPFr199JyNhixQ/Zw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796333545;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=ARO6uBx5xqhEHWiGzQgzBCcJZJwhC/DqNb9TqQs7NvE=;
-	b=480IDbgQQ1WI/IOGemLpREcXEnmYkxBSlQqwQXOEK/UXhuSZsL09Y7ZL8we5D/Dmpi3A
-	 l3Eyi6ejIE+C+4j3kzKDb2cSG4oTgqlGNuIWIHuJZJGBN1TIJb1veEV8Ig0d6sVrJcPs4
-	 dSIQ4Ob2/v5eSgIOBa+0nyZVnIVFOqcoHpKn/FnF9aldx5Elv3gxb/RhZIIc/EZa0b2UT
-	 McpAg6m6Vjrbac+jVnx7aiquDB7FdgEW1K6KDPCdPIugkwKEr4ZZ2zXiuVHIoS2b1cvgv
-	 kfxih4S20ozw2w68m388vLUpG4KxCS3WG4gwXkYZwbbxfHzPPljyLFtxwMl84tIJnGg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796334710;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=qTqeKyhTuhMnkw5Z6NenzDSpDpylvG533DRYE4IA+Oo=;
+	b=HA6RNjMzu9lZvHJt2wkRwCRWBKVTFM/jG0Sa62toz2JuGibKvmWlweOD/ib5Lt/3beUT
+	 THTF6h7faa2K+G3H3kEeJ8MRcztLpMmVy2omdXXAeSBnP93ghktp7pgkbZr5bZZ4uCwRC
+	 yx1zHmSf2dZKYGeo8KA0AKDQ6Ro4iZ+1JaNb8O+OjNGhnkclPNBpyG4xY88jVkCWSmimb
+	 hVdLFAPnUYKQFLlyDJH4BCYsoz59KVcYgct+NnrtTtBlmP94RI8qWerxB8XWdI45Jexv/
+	 3F7EbeVhEUtrF7EvTDysXpTiF4Ys1aATHSXUB2KzeQXyMSGu3zNnFzPV36f7O7bXE3g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N44+h1wO;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R09QPqsO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85C83606A322
-	for <mptcp@lists.linux.dev>; Thu,  3 Dec 2026 21:32:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0AC3606A322;
+	Thu,  3 Dec 2026 21:51:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N44+h1wO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 412551F000C2;
-	Thu,  3 Dec 2026 21:32:25 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R09QPqsO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 810131F000CE;
+	Thu,  3 Dec 2026 21:51:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796333545;
-	bh=ARO6uBx5xqhEHWiGzQgzBCcJZJwhC/DqNb9TqQs7NvE=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=N44+h1wOyjGPnlNMPgAD3WCyrpKAFgbYZblDaBcO4OKURDbcFHQaKWVNtCiZmdXpi
-	 F4l5dEkIk/ZMih0NNZhDX44MbBmg24tj+z5DIN3wLM6JFNYYPp3DZHnpBUhys2tClC
-	 4yotZOwgRsJKUwHmK1u2p5ffbi24FbD83Eg5EEe5WI5jfYqSbfCb/b+DkJE75O729Y
-	 lOI4oThr+Kl6JkqU+3+KMCrwj9RN2dXXGhwvKmuHeJPKrzN8bxfejHt2vdMNwlX9nT
-	 E2yKD9LqQYaIvLsqJ0gq0hmO47ymX2J6I6AEK10O7OFaBV9VxCj65JRazPRIb+RHG0
-	 HyulrrDlkRv/Q==
-Message-ID: <sashiko-outbox-248694@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net 5/9] mptcp: return EOF after a DATA_FIN, as TCP does
-Reply-To: sashiko-reviews@lists.linux.dev
-To: =?utf-8?b?TWF0dGhpZXUgQmFlcnRzIChOR0kwKQ==?= <matttbe@kernel.org>
-Cc: mptcp@lists.linux.dev
-In-Reply-To: <20261202-net-mptcp-misc-fixes-7-4-rc7-v1-5-9f03efcb1a17@kernel.org>
-References: <20261202-net-mptcp-misc-fixes-7-4-rc7-v1-0-9f03efcb1a17@kernel.org>
- <20261202-net-mptcp-misc-fixes-7-4-rc7-v1-5-9f03efcb1a17@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 21:32:24 +0000
+	s=k20260515; t=1796334710;
+	bh=qTqeKyhTuhMnkw5Z6NenzDSpDpylvG533DRYE4IA+Oo=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=R09QPqsO9K7onZCMXNRLKQiHeuk6zjw2yW2my0qXb9uRyzN6wozV17gd1+/uGYIzm
+	 6XLEGHxTsDvb2OJskv7PaSA7vJio/Gp8V5z8oG3t/cwyv2OyB5wNlAGU4+IG4eHeYu
+	 BmLZo50xX5x60ek9A2z79iTc/vt2tpIE7C864efFAyw5Z5y5hY/PLv+hE1lnewPzQK
+	 G4NJz2kdPN4Qk7A0g010exTk4bpSoQVhn02TkX8W/rbYDR5JWCICbTSEsq2dJe1l9g
+	 gyLBYRtNQ3aAx8lz2dKvGc2OBBxLlxf+CJBNfHxEFgmoQO1IJe6411DeoIN5n8yvtG
+	 fRjJV69ylBHbA==
+Subject: Re: [PATCH net 2/9] mptcp: keep an orphan while it can send its data
+From: netdev-bot+sashiko@kernel.org
+To: matttbe@kernel.org
+Cc: martineau@kernel.org, geliang@kernel.org, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
+ horms@kernel.org, dcaratti@redhat.com, netdev@vger.kernel.org,
+ mptcp@lists.linux.dev, mason@kernel.org, stable@vger.kernel.org
+Date: Thu, 03 Dec 2026 21:51:49 +0000
+Message-ID: <179633470902.3146.5343522154219240904@kernel.org>
+In-Reply-To: <20261202-net-mptcp-misc-fixes-7-4-rc7-v1-2-9f03efcb1a17@kernel.org>
+References: <20261202-net-mptcp-misc-fixes-7-4-rc7-v1-2-9f03efcb1a17@kernel.org>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -59,164 +62,238 @@ List-Subscribe: <mailto:mptcp+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:mptcp+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] mptcp: incomplete DATA_FIN state in
-  __mptcp_subflow_error_report()
-- [Medium] mptcp: setting TCP_CLOSE before mptcp_close_ssk() in
-  mptcp_stream_accept()
-- [Medium] mptcp: early return in mptcp_check_fastclose() skips subflow
-  cleanup
+Thank you for your contribution! Sashiko AI review found 4 potential
+issue(s) to consider.
+
+Critical: 0 · High: 1 · Medium: 1 · Low: 2
+
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [High] The fix does not cover MPTCP connections that fell back to TCP
+  (plain TCP peer), so they still get the reset this commit claims to…
+- [Medium] Unbounded orphan lifetime controlled by the remote peer
+  (baseline decision: resolved later in the series).
+- [Low] The new timer restart in mptcp_check_send_data_fin() can
+  overwrite a deliberately backdated close timeout.
+- [Low] mptcp_orphan_keep() evaluates `tcp_jiffies32 -
+  READ_ONCE(tcp_sk(ssk)->rcv_tstamp) < 2 * TCP_RTO_MAX` under the msk…
+
 --
 
-commit 6fb285f716a7250c7468727d6c38e6ff75defbfa
-Author: Matthieu Baerts (NGI0) <matttbe@kernel.org>
+mptcp: keep an orphan while it can send its data
 
-mptcp: return EOF after a DATA_FIN, as TCP does
+This commit keeps an orphaned MPTCP socket alive past its close timeout
+while data is still pending and an active subflow recently received an
+ACK. In that case mptcp_worker() re-arms the timeout and pushes the
+pending data again, and the close timeout is also restarted when the
+DATA_FIN is sent for an orphan.
 
-This commit sets SOCK_DONE on the MPTCP socket when processing a DATA_FIN
-(or an emulated DATA_FIN after a TCP fallback FIN) and checks SOCK_DONE
-before sock_error() in mptcp_recvmsg() so that recv() returns EOF even if
-the connection is subsequently reset.
-
-Link: https://github.com/multipath-tcp/mptcp_net-next/issues/647
+Closes: https://github.com/multipath-tcp/mptcp_net-next/issues/647
 
 > diff --git a/net/mptcp/protocol.c b/net/mptcp/protocol.c
-> index fc8aad7e2fde9..1f045348764ad 100644
+> index d6a07fa4b4e4c..82a0cbe38192e 100644
 > --- a/net/mptcp/protocol.c
 > +++ b/net/mptcp/protocol.c
-[ ... ]
-> @@ -934,6 +938,9 @@ static bool __mptcp_subflow_error_report(struct sock =
-*sk, struct sock *ssk)
->  	 * destroy the msk as needed.
->  	 */
->  	ssk_state =3D inet_sk_state_load(ssk);
-> +	/* a FIN received before still leads to EOF, as with TCP */
-> +	if (sock_flag(ssk, SOCK_DONE) && mptcp_pending_data_fin(sk, NULL))
-> +		sock_set_flag(sk, SOCK_DONE);
->  	if (ssk_state =3D=3D TCP_CLOSE && !sock_flag(sk, SOCK_DEAD))
->  		mptcp_set_state(sk, ssk_state);
->  	WRITE_ONCE(sk->sk_err, -err);
-
-[Severity: Medium]
-When a fallback subflow receives a FIN followed by a RST before
-mptcp_worker() runs, does setting SOCK_DONE and moving sk->sk_state to
-TCP_CLOSE here skip the rest of the DATA_FIN and subflow close handling?
-
-Once sk->sk_state is set to TCP_CLOSE, mptcp_worker() bails out at its
-TCPF_CLOSE check before reaching mptcp_check_data_fin() and
-__mptcp_close_subflow().  As a result, RCV_SHUTDOWN is never set on
-sk->sk_shutdown (so mptcp_poll() does not report EPOLLIN | EPOLLRDNORM |
-EPOLLRDHUP once queued data is drained), msk->ack_seq is not incremented
-for the DATA_FIN (leaving mptcp_inq_hint() off by one while data is
-queued), and mptcp_close_ssk() is skipped until the socket is closed.
-
-[ ... ]
-
-> @@ -2763,12 +2775,21 @@ void mptcp_close_ssk(struct sock *sk, struct sock=
- *ssk,
->  	subflow->close_event_done =3D true;
-> =20
->  	if (sk->sk_state =3D=3D TCP_ESTABLISHED)
-> -		mptcp_event(MPTCP_EVENT_SUB_CLOSED, mptcp_sk(sk), ssk, GFP_KERNEL);
-> +		mptcp_event(MPTCP_EVENT_SUB_CLOSED, msk, ssk, GFP_KERNEL);
-> =20
->  	/* subflow aborted before reaching the fully_established status
->  	 * attempt the creation of the next subflow
->  	 */
-> -	mptcp_pm_subflow_check_next(mptcp_sk(sk), subflow);
-> +	mptcp_pm_subflow_check_next(msk, subflow);
-> +
-> +	/* On fallback, the FIN of the first subflow is cleared when it is
-> +	 * disconnected: process the DATA_FIN emulated from it before.
-> +	 */
-> +	if (ssk =3D=3D msk->first && __mptcp_check_fallback(msk) &&
-> +	    READ_ONCE(msk->rcv_data_fin) && !sock_flag(sk, SOCK_DEAD)) {
-> +		mptcp_move_skbs(sk);
-> +		mptcp_check_data_fin(sk);
-> +	}
-> =20
->  	__mptcp_close_ssk(sk, ssk, subflow, MPTCP_CF_PUSH);
+> @@ -2814,6 +2814,28 @@ static bool mptcp_close_tout_expired(const struct sock *sk)
+>  		  inet_csk(sk)->icsk_mtup.probe_timestamp + mptcp_close_timeout(sk));
 >  }
-
-[Severity: Medium]
-Can mptcp_check_data_fin() here fail to set SOCK_DONE when a passive
-fallback socket receives a FIN and a RST before accept() and before
-mptcp_worker() runs?
-
-In mptcp_stream_accept(), newsk->sk_state is set to TCP_CLOSE before
-calling mptcp_close_ssk():
-
-net/mptcp/protocol.c:mptcp_stream_accept() {
-	...
-		if (unlikely(inet_sk_state_load(msk->first) =3D=3D TCP_CLOSE)) {
-			if (unlikely(list_is_singular(&msk->conn_list)))
-				mptcp_set_state(newsk, TCP_CLOSE);
-			mptcp_close_ssk(newsk, msk->first,
-					mptcp_subflow_ctx(msk->first));
-		}
-	...
-}
-
-Because mptcp_pending_data_fin() requires sk->sk_state to be in
-TCPF_ESTABLISHED | TCPF_FIN_WAIT1 | TCPF_FIN_WAIT2, mptcp_check_data_fin()
-does nothing when called from mptcp_close_ssk().  __mptcp_close_ssk() then
-disconnects msk->first (clearing SOCK_DONE on the subflow) and propagates
-EPIPE to newsk->sk_err without SOCK_DONE set on newsk, so recv() returns
--EPIPE instead of EOF after draining the received data.
-
-> @@ -2881,6 +2902,11 @@ static void mptcp_check_fastclose(struct mptcp_soc=
-k *msk)
->  	if (likely(!READ_ONCE(msk->rcv_fastclose)))
->  		return;
-> =20
-> +	/* a DATA_FIN received before still leads to EOF, as with TCP */
-> +	if (READ_ONCE(msk->rcv_data_fin))
-> +		mptcp_move_skbs(sk);
-> +	mptcp_check_data_fin(sk);
+>  
+> +/* Before its DATA_FIN, keep an orphan while a subflow can send its data */
+> +static bool mptcp_orphan_keep(struct sock *sk)
+> +{
+> +	struct mptcp_sock *msk = mptcp_sk(sk);
+> +	struct mptcp_subflow_context *subflow;
 > +
->  	mptcp_token_destroy(msk);
-> =20
->  	mptcp_for_each_subflow_safe(msk, subflow, tmp) {
+> +	if (!sock_flag(sk, SOCK_DEAD) || msk->snd_nxt == msk->write_seq)
+> +		return false;
 
-[Severity: Medium]
-If sk is in TCP_FIN_WAIT2 when DATA_FIN and MP_FASTCLOSE are processed,
-does calling mptcp_check_data_fin() here cause mptcp_check_fastclose() to
-return early without scheduling subflow cleanup?
+[Severity: High]
+Does this cover connections that fell back to plain TCP? The
+snd_nxt == write_seq check only counts data still queued at the MPTCP
+level. It does not count data that is already in the subflow's TCP
+write queue but has not been sent.
 
-In TCP_FIN_WAIT2, mptcp_check_data_fin() calls mptcp_shutdown_subflows()
-and sets sk->sk_state to TCP_CLOSE.  mptcp_check_fastclose() then sends
-active resets and sets each subflow to TCP_CLOSE via tcp_set_state(), but
-hits case TCP_CLOSE: return; in switch (sk->sk_state) before reaching
-set_bit(MPTCP_WORK_CLOSE_SUBFLOW, &msk->flags):
+On fallback, mptcp_check_allowed_size() doesn't apply the peer window:
 
-net/mptcp/protocol.c:mptcp_check_fastclose() {
-	...
-	switch (sk->sk_state) {
-	case TCP_SYN_SENT:
-		WRITE_ONCE(sk->sk_err, ECONNREFUSED);
-		break;
-	case TCP_CLOSE_WAIT:
-		WRITE_ONCE(sk->sk_err, EPIPE);
-		break;
-	case TCP_CLOSE:
-		return;
-	default:
-		WRITE_ONCE(sk->sk_err, ECONNRESET);
-	}
-
-	mptcp_set_state(sk, TCP_CLOSE);
-	WRITE_ONCE(sk->sk_shutdown, SHUTDOWN_MASK);
-	smp_mb__before_atomic(); /* SHUTDOWN must be visible first */
-	set_bit(MPTCP_WORK_CLOSE_SUBFLOW, &msk->flags);
-	...
+net/mptcp/protocol.c:mptcp_check_allowed_size() {
+    ...
+	if (__mptcp_check_fallback(msk))
+		return avail_size;
+    ...
 }
 
-Because tcp_set_state() does not trigger subflow_state_change(),
-__mptcp_close_subflow() will not run in mptcp_worker(), leaving the
-subflows unclosed until the application closes the MPTCP socket.
+So the whole tail can move into msk->first as soon as it fits in the
+subflow sndbuf, even while the peer window is closed.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202-net-mptcp-=
-misc-fixes-7-4-rc7-v1-0-9f03efcb1a17@kernel.org?part=3D5
+__mptcp_push_pending() then calls mptcp_check_send_data_fin(). That
+sets snd_nxt = write_seq, restarts the close timeout (the new code
+further below) and calls mptcp_subflow_shutdown(). On fallback, that
+queues the TCP FIN behind the undelivered data and simulates the
+DATA_FIN ack:
+
+net/mptcp/protocol.c:mptcp_subflow_shutdown() {
+    ...
+		if (__mptcp_check_fallback(mptcp_sk(sk))) {
+			pr_debug("Fallback\n");
+			ssk->sk_shutdown |= how;
+			tcp_shutdown(ssk, how);
+			...
+			WRITE_ONCE(mptcp_sk(sk)->snd_una, mptcp_sk(sk)->snd_nxt);
+    ...
+}
+
+>From then on, mptcp_orphan_keep() can never return true. When the
+restarted TCP_TIMEWAIT_LEN expires:
+
+mptcp_worker()
+  mptcp_do_fastclose()      /* sets fastclosing, returns early on fallback */
+  __mptcp_close_ssk(sk, ssk, subflow, 0)
+    __mptcp_subflow_disconnect(ssk, subflow, fastclosing)
+      tcp_disconnect(ssk, 0)  /* RST, write queue purged */
+
+Take an MPTCP server with a plain TCP client. The server writes data
+that fits in the subflow sndbuf, then calls close(), and the client
+pauses for more than 60 seconds. Would the client still get ECONNRESET
+and lose the tail?
+
+That is the symptom the commit message describes as fixed ("TCP
+delivered everything, as MPTCP now does"). The same logic is still
+there at the end of the series.
+
+Should the keep check also account for data queued in the subflows on
+fallback, or should fallback orphans be left to TCP's orphan handling?
+
+> +
+> +	mptcp_for_each_subflow(msk, subflow) {
+> +		struct sock *ssk = mptcp_subflow_tcp_sock(subflow);
+> +
+> +		/* a live peer acks at least the probes, every TCP_RTO_MAX */
+> +		if (__mptcp_subflow_active(subflow) &&
+> +		    tcp_jiffies32 - READ_ONCE(tcp_sk(ssk)->rcv_tstamp) <
+> +		    2 * TCP_RTO_MAX)
+> +			return true;
+
+[Severity: Low]
+Can this unsigned subtraction underflow? tcp_ack() writes
+tp->rcv_tstamp in softirq, under the subflow lock:
+
+	tp->rcv_tstamp = tcp_jiffies32;
+
+This check runs under the msk socket lock only, and the order of the
+two loads here is unspecified. Consider this sequence:
+
+- the worker loads tcp_jiffies32 (T)
+- jiffies ticks
+- another CPU processes an ACK and stores rcv_tstamp = T + 1
+- the worker loads rcv_tstamp
+
+The difference is then 0xffffffff, so a subflow that has just received
+an ACK is treated as not live. If it is the only active subflow, the
+orphan is fastclosed.
+
+Would taking a single tcp_jiffies32 snapshot and using a signed
+comparison avoid this? mptcp_close_tout_expired() just above already
+uses time_after32().
+
+> +	}
+> +
+> +	return false;
+> +}
+> +
+
+[ ... ]
+
+> @@ -3151,6 +3173,11 @@ static void mptcp_worker(struct work_struct *work)
+>  	if (test_and_clear_bit(MPTCP_WORK_CLOSE_SUBFLOW, &msk->flags))
+>  		__mptcp_close_subflow(sk);
+>  
+> +	if (mptcp_close_tout_expired(sk) && mptcp_orphan_keep(sk)) {
+> +		mptcp_start_tout_timer(sk);
+> +		__mptcp_push_pending(sk, 0);
+> +	}
+
+[Severity: Medium]
+With only this patch applied, what limits how long an orphan can be
+kept? Each time the close timeout expires, it is re-armed here as long
+as these hold:
+
+- snd_nxt != write_seq
+- an active subflow got any ACK within 2 * TCP_RTO_MAX
+
+There is no cap, no orphan count check and no memory pressure check.
+A peer that advertises a zero window and acks the probes could keep
+the msk and its send buffers pinned forever. The commit message notes
+that "nothing limits how long the peer can keep its window closed".
+
+The TCP orphan limits in tcp_probe_timer() (tcp_orphan_retries() and
+tcp_out_of_resources()) don't apply, because the subflows are not
+SOCK_DEAD. __mptcp_close() also doesn't count MPTCP orphans in
+tcp_orphan_count.
+
+This seems to be fixed later in the series:
+
+- "mptcp: limit an orphan probing a zero window" adds
+  mptcp_subflow_probe_timed_out()
+- "mptcp: count orphans as TCP does" adds tcp_orphan_count_inc() and
+  mptcp_orphan_oom()
+
+Since this patch has Cc: stable, could it be backported without those
+follow-ups?
+
+>  	if (mptcp_close_tout_expired(sk)) {
+>  		struct mptcp_subflow_context *subflow, *tmp;
+>  
+
+[ ... ]
+
+> @@ -3392,6 +3419,10 @@ static void mptcp_check_send_data_fin(struct sock *sk)
+>  
+>  	WRITE_ONCE(msk->snd_nxt, msk->write_seq);
+>  
+> +	/* an orphan's close timeout is for the DATA_FIN exchange */
+> +	if (sock_flag(sk, SOCK_DEAD))
+> +		mptcp_start_tout_timer(sk);
+
+[Severity: Low]
+Can this restart overwrite a close timeout that was backdated on
+purpose? When the last subflow of an orphan is closed while msk->first
+is already in TCP_CLOSE, __mptcp_close_ssk() does:
+
+		if (sock_flag(sk, SOCK_DEAD)) {
+			/* let the worker close and destroy the orphan */
+			mptcp_set_close_tout(sk, tcp_jiffies32 -
+					     (mptcp_close_timeout(sk) + 1));
+			mptcp_schedule_work(sk);
+
+There are two ways this can run before mptcp_check_send_data_fin():
+
+- inside mptcp_worker() itself, earlier in the same run, via
+  mptcp_pm_worker()->mptcp_pm_rm_addr_recv()->
+  mptcp_pm_rm_addr_or_subflow()->mptcp_close_ssk()
+- from netlink PM paths such as mptcp_pm_nl_subflow_destroy_doit(),
+  before the worker runs
+
+A DATA_FIN may still be pending at that point. For example,
+__mptcp_subflow_push_pending() pushed the last data and only scheduled
+the worker, and all the data was DATA_ACKed. In that case, the new
+mptcp_start_tout_timer() call resets probe_timestamp to now. Then
+mptcp_close_tout_expired() is false and the state is not TCP_CLOSE, so
+__mptcp_destroy_sock() is skipped.
+
+Would the orphan then stay around for another TCP_TIMEWAIT_LEN with no
+usable subflow, instead of being destroyed in this worker run as it
+was before? This code is unchanged at the end of the series.
+
+> +
+>  	mptcp_for_each_subflow(msk, subflow) {
+>  		struct sock *tcp_sk = mptcp_subflow_tcp_sock(subflow);
+>
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261202-net-mptcp-misc-fixes-7-4-rc7-v1-0-9f03efcb1a17%40kernel.org
