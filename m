@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796316511;
-	b=wudy/12aiStoyjszbniCEstIYQKOhGxnRm3KQJs6uINwTh6Mwdftg298qRSrQ+ttwdfg
-	 KwlnTsDelFTJwSWq4SM9ZqHjB3zKGnhw9ax64rXbqP+F0Nns8JSv2LPATwMyyZxLCA40c
-	 esXM0DflWcezTxN+tHYiMSbGId4P5nkIs2Q0YTjMnGyfreATPnThRXixVeHz1i0VCkJqK
-	 m7xCcTzDajECiIJ9ceNSMSvAOL3zIhWtRylPCv205E6NlrZhaw0s7wayqhogUWpK6cRzS
-	 5FCF1WeBZt8VV0M1IJXkS3unT4C20DxC7GL4xt8IT9y1wnCrOR4Is61ryAREOU0i33g==
+	t=1796316512;
+	b=5P4dnC2gKIVX66jaRwSlimC+1g0rhCIwkSeICefxsFPXu1huLHa1S7Nz+kuAiwax+wjX
+	 sm2vaC6p7BOzDPObOh+0OU6avwxCp8kCdFTMao2Re4oHHflfJ5RLRhyJyrd+rbHrAdZXm
+	 6S8zsMDDQg6nuiKQXgx7hgPl2t58FbsmSRKEh0Y4xTDfK64+vWswQ/fdWWnvMM+lGrffZ
+	 2+ZTWYFNFsJSsCyPB3WxJeNyTBGWLoqjad/wN7s6UVO7OSrIFq8M5SJKVmIgP/ACRX0u+
+	 pEOZDE/qU0v8zwpb5QuyjlYgEYpwDEKtTF/fgkb7jcAybUuKWkhfBRd0JqBNnL+LbYg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796316511;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796316512;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=W9RtRP+tX3Wvpfsw1FihCa3WIYmzhQq4tm7NEg72Z1c=;
-	b=DKzkvawpiCTBfSJ0hOhT3KLzfPCWxE66RaCwgD0B+iSo7oVodppaXYi5w1FHMfo5gAM0
-	 vc8KNT6AkRlpyPHPPqwuq20VYJSgguRKZhqQKgY9L0IEXN705GBEaClJXHuvfznDM3SGM
-	 PLTag3ldDrgzXZSygbaA7ajT0tRXf/tbg9aXb20kY7+A+HxGUxK27aKNIHcw1l9gBidOq
-	 g1z+3eNYVXHWfXwIouqMfh6NO1RBSebmlf1GRgrjjzCF6ofTvuNbr+HhkQ93FRhSEP2Vl
-	 ybTT9nzE8wtXpkXVBXKvL4jWjspDFqc6gO5MPWu8WzBj4PbK6Vp+j0n8NCmi6GYeIxA==
+	bh=WFWIpRQ4dgjzR8LzFk3DfLt7fcf204ftlgIQg9PHJ2Y=;
+	b=TfVdjgbadbXUQsUb99dKNwGvZzhVtLDuTGzppt+YOiMZB75SWiSc2MPVzJEk8cfkUx3N
+	 2UkoE1K34kzSyANiW4QGOOZXq62gSBbS1hwclEID7UtuzIM1UHJR1wljqikyd1IvYH7/C
+	 d1jHQ4ojYK84WqU5v624kgpZZExpro4y98kU4STOEnojscZ5uRjMmHNoBwPk3OFwCi6EQ
+	 O6GbInGWyFRLzujP+lvJLdckjKw4hlZytAU13gMMFHJ8O6UfNwvSoQL4G3fZ5QrNn6nCM
+	 Z8NVDW5ZhqqwFPpZ0AQB8n/8znHwPN8m85FJC77f2qMBI9jvIdJLWCYzhCpcotjMLMg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="fPZ1/wKK";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="c7Q/mghM";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 454CC606A33A
-	for <mptcp@lists.linux.dev>; Thu,  3 Dec 2026 16:48:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2BC1606A322
+	for <mptcp@lists.linux.dev>; Thu,  3 Dec 2026 16:48:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fPZ1/wKK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 868151F000C1;
-	Thu,  3 Dec 2026 16:48:30 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c7Q/mghM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 828CA1F0089A;
+	Thu,  3 Dec 2026 16:48:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796316511;
-	bh=W9RtRP+tX3Wvpfsw1FihCa3WIYmzhQq4tm7NEg72Z1c=;
+	s=k20260515; t=1796316512;
+	bh=WFWIpRQ4dgjzR8LzFk3DfLt7fcf204ftlgIQg9PHJ2Y=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=fPZ1/wKKGyIWsYvy1RlSSNG+GbjAJqZ+JdySGST7F9wcolY7xYm6s1pja6d4fTTBU
-	 1eE8VPthXUpmG/AZAP19jBc+RU7917xgV8dTtZZgy+31vReehMboy9QtN6Zwi0PIHs
-	 AVO4bkUn7ILIoC7SmPFATqUq5dAf4B7/q7D8kLqL2zQ3qK4h6PMXTQdpDpUae/jHxQ
-	 +OVYpo3Zgdgu11McGuhh+qbDJBK2avmF6FORDGQHD2cT5n6i6YxM81IWT7AFnM/acA
-	 +8YNMx7lVB8wU5dtRuEpLvtrrpzCgrAdpKF3v/f6u5/S1a+Dzj4WUxhU0RAZRTqcD3
-	 YJc/mo7eR2LFA==
+	b=c7Q/mghM0GrmWP9SJLYJZEBbIZWi8Jv6FPoepyre5uHkY7BHUFf0MF3WRAfBq7B+m
+	 +yA200QlZoLpJRhl+s8ryodMPohwVG6SU/f5NCto3WJYgWPJslcMayr0+1P6Ayo5yu
+	 d4r0YAHDNYXId4P70xEFQoJkbYvmqne5KrlxWeajqc7Va63u3RymYpxMweghoBst3M
+	 zT9s3Qlc1K7SBUibKlswOBY35bhoCoq8DKY9i/DlseeQ5XyvaKQML2HYXA3t1YoLfT
+	 s5HC2DQtx2a+UZB/UgE2NvyCC+7f7/aKa0TUwGocoaOJQDtbXJaTX7TptrHOJKKEnM
+	 BFAmhUtUi6Y7Q==
 From: "Matthieu Baerts (NGI0)" <matttbe@kernel.org>
-Date: Thu, 03 Dec 2026 17:48:17 +0100
-Subject: [PATCH mptcp-next mptcp-net v7 3/6] mptcp: extract
- mptcp_rcv_data_fin_in_seq helper
+Date: Thu, 03 Dec 2026 17:48:18 +0100
+Subject: [PATCH mptcp-next mptcp-net v7 4/6] mptcp: add mptcp_inq() for
+ SIOCINQ
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -55,77 +55,86 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261203-mptcp-fixes-for-siocinq-v7-3-e6d589de9cf8@kernel.org>
+Message-Id: <20261203-mptcp-fixes-for-siocinq-v7-4-e6d589de9cf8@kernel.org>
 References: <20261203-mptcp-fixes-for-siocinq-v7-0-e6d589de9cf8@kernel.org>
 In-Reply-To: <20261203-mptcp-fixes-for-siocinq-v7-0-e6d589de9cf8@kernel.org>
 To: MPTCP Linux <mptcp@lists.linux.dev>
 Cc: "Matthieu Baerts (NGI0)" <matttbe@kernel.org>, 
- Geliang Tang <geliang@kernel.org>
+ Zqiang <qiang.zhang@linux.dev>, Geliang Tang <geliang@kernel.org>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1943; i=matttbe@kernel.org;
- h=from:subject:message-id; bh=XvCRVNdHcFvCXF0RZccPJhATh63waEirmXFstXFS02A=;
- b=owGbwMvMwCVWo/Th0Gd3rumMp9WSGLIF50YI50yvvHPzxBERvfrTq7xusUupF5nzmqSwTZ2h+
- 2l20FLDjlIWBjEuBlkxRRbptsj8mc+reEu8/Cxg5rAygQxh4OIUgInY3GVk+NioVmQ982/4lcKj
- gXeVDr+MKHIUeHvLWFmL12Dqia+XlzMyvMjWmar1+NSdY0d09/rtcjpyLVBG1SmA8aciW997kcf
- 8rAA=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2241; i=matttbe@kernel.org;
+ h=from:subject:message-id; bh=Jv+HEPIP6c9rcoNDNxRE3nJrN9erY+kRwTWsX5M9Y5g=;
+ b=owGbwMvMwCVWo/Th0Gd3rumMp9WSGLIF50Y63PpjxDn3wJ+Xbaslfse/rXj81nfZtaM3+h9yC
+ PwwnxbU0FHKwiDGxSArpsgi3RaZP/N5FW+Jl58FzBxWJpAhDFycAjCR2fYM/zNWJL94sotJScTi
+ YuC1m8fZZEvTv956ad5w1ceNc9fdN2cYGbr3Zk1Nfpe2XO7escLj77WPvjLQMiw5HPjk6YQFgf8
+ idBgB
 X-Developer-Key: i=matttbe@kernel.org; a=openpgp;
  fpr=E8CB85F76877057A6E27F77AF6B7824F4269A073
 
 From: Geliang Tang <tanggeliang@kylinos.cn>
 
-Factor the rcv_data_fin and ack_seq == rcv_data_fin_seq check out of
-mptcp_pending_data_fin() into mptcp_rcv_data_fin_in_seq(), without the
-socket state restriction. mptcp_pending_data_fin() keeps the state check
-and calls the helper, so the DATA_FIN condition can also be tested
-regardless of the socket state, e.g. in mptcp_inq_hint().
+Add mptcp_inq() to compute readable bytes at the MPTCP level using
+mptcp_data_avail() (bytes_received - bytes_consumed). It returns 0 during
+handshake (TCPF_SYN_SENT/TCPF_SYN_RECV), INT_MAX when avail >= INT_MAX,
+otherwise the actual byte count.
 
+Unlike mptcp_inq_hint(), mptcp_inq() does not include the FIN byte.
+Switch SIOCINQ from mptcp_inq_hint() to mptcp_inq() so that FIONREAD
+reports 0 (not 1) when there is nothing left to read, e.g. after a
+DATA_FIN, matching TCP's tcp_ioctl() which subtracts the FIN byte.
+
+This has been reproduced with a new Packetdrill test, checking SIOCINQ
+once all the data has been read, after the reception of a DATA_FIN:
+
+  mptcp_inq.pkt:29: runtime error in ioctl call: Bad ioctl optval: expected: 0 actual: 1
+
+Fixes: 644807e3e462 ("mptcp: add SIOCINQ, OUTQ and OUTQNSD ioctls")
+Co-developed-by: Zqiang <qiang.zhang@linux.dev>
+Signed-off-by: Zqiang <qiang.zhang@linux.dev>
 Signed-off-by: Geliang Tang <tanggeliang@kylinos.cn>
 Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
 ---
-v7: helper renamed, for mptcp-next: not urgent
+v7: moved before the inq_hint changes, for mptcp-next: not urgent, and
+    commit msg: Packetdrill reproducer
 ---
- net/mptcp/protocol.c | 19 +++++++++++++------
- 1 file changed, 13 insertions(+), 6 deletions(-)
+ net/mptcp/protocol.c | 17 ++++++++++++++++-
+ 1 file changed, 16 insertions(+), 1 deletion(-)
 
 diff --git a/net/mptcp/protocol.c b/net/mptcp/protocol.c
-index 45d0276a242f..56f06b2fb452 100644
+index 56f06b2fb452..c706468d4709 100644
 --- a/net/mptcp/protocol.c
 +++ b/net/mptcp/protocol.c
-@@ -565,14 +565,11 @@ static void mptcp_check_data_fin_ack(struct sock *sk)
- 	}
+@@ -4425,6 +4425,21 @@ static int mptcp_ioctl_outq(const struct mptcp_sock *msk, u64 v)
+ 	return (int)delta;
  }
  
--/* can be called with no lock acquired */
--static bool mptcp_pending_data_fin(struct sock *sk, u64 *seq)
-+static bool mptcp_rcv_data_fin_in_seq(const struct sock *sk, u64 *seq)
- {
--	struct mptcp_sock *msk = mptcp_sk(sk);
-+	const struct mptcp_sock *msk = mptcp_sk(sk);
- 
--	if (READ_ONCE(msk->rcv_data_fin) &&
--	    ((1 << inet_sk_state_load(sk)) &
--	     (TCPF_ESTABLISHED | TCPF_FIN_WAIT1 | TCPF_FIN_WAIT2))) {
-+	if (READ_ONCE(msk->rcv_data_fin)) {
- 		u64 rcv_data_fin_seq;
- 
- 		smp_rmb(); /* pair with smp_wmb in mptcp_update_rcv_data_fin */
-@@ -588,6 +585,16 @@ static bool mptcp_pending_data_fin(struct sock *sk, u64 *seq)
- 	return false;
- }
- 
-+/* can be called with no lock acquired */
-+static bool mptcp_pending_data_fin(struct sock *sk, u64 *seq)
++static int mptcp_inq(struct sock *sk)
 +{
-+	if ((1 << inet_sk_state_load(sk)) &
-+	    (TCPF_ESTABLISHED | TCPF_FIN_WAIT1 | TCPF_FIN_WAIT2))
-+		return mptcp_rcv_data_fin_in_seq(sk, seq);
++	const struct mptcp_sock *msk = mptcp_sk(sk);
++	u64 avail;
 +
-+	return false;
++	if ((1 << sk->sk_state) & (TCPF_SYN_SENT | TCPF_SYN_RECV))
++		return 0;
++
++	avail = mptcp_data_avail(msk);
++	if (avail >= INT_MAX)
++		return INT_MAX;
++
++	return (unsigned int)avail;
 +}
 +
- static void mptcp_set_datafin_timeout(struct sock *sk)
+ static int mptcp_ioctl(struct sock *sk, int cmd, int *karg)
  {
- 	struct inet_connection_sock *icsk = inet_csk(sk);
+ 	struct mptcp_sock *msk = mptcp_sk(sk);
+@@ -4438,7 +4453,7 @@ static int mptcp_ioctl(struct sock *sk, int cmd, int *karg)
+ 		lock_sock(sk);
+ 		if (mptcp_move_skbs(sk))
+ 			mptcp_cleanup_rbuf(msk, 0);
+-		*karg = mptcp_inq_hint(sk);
++		*karg = mptcp_inq(sk);
+ 		release_sock(sk);
+ 		break;
+ 	case SIOCOUTQ:
 
 -- 
 2.55.0
