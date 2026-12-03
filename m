@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796334713;
-	b=dyKscCT+MXnU4jwwP3e+rdZQDZKQYNiG0i0hFf3Xu57nR3IWjk1xu1tUH4nzcgqGz/pz
-	 TyHU6B4JOmj6e+y9j+menKhtbBNDrCQBJ+uUh3WslgX1J2LzxFO1nhpzWy01JG9P6PlU9
-	 71FPuTORqdLTaXkTmt3xm5MxST6AiOZgz8+nSkAOF/e5hXhlDNgkS/ybzKwoo5yoc7SXI
-	 ugP9QIwLgXuNl39xHaZ3544VrT6ZuIEsFC1BoudOtK9nxhpJQGqiBJNpuLzOLZGPHNTwW
-	 qppXYrnAi3Is+jXWyrYxGCqwes9KKvIdOsdxB7ZaoAjwMtreZ+n5ROt3RhPf4fKPzbg==
+	t=1796334714;
+	b=S19q+F5ed7iSgZZZBlvcmJwvYEgWz1wcndIJErhFcdsN+WxGCIoKsS3rC4s0KlPWztJb
+	 jXvswX1GHh3LYvufimDuOlvm3YMIsxWxJ1VlaMl1lXTkC4rPe+3dMp5nLoUjifIts+Z7/
+	 vGbWlvLhU94iarXyS1TWfwhu78f/9kVoJpg3BLqlf04P0AtULpUbGeK2WwBzjreQLsITB
+	 rhlV4Mcqh4ZHm0UcWnZ1gWbSnNRidH8VhjYD50d4rMzrQz7DXCcFWVvQzX2XQ8s21kqPC
+	 FMVtit+jp41NF5eclPtIq0kn1QZZDhhSkstbtdrsFm6hYclADS9mxQ2QLK4Bu15vrtg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796334713;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796334714;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=B2ynsbDLc0ctCKqac6w4btSpcFUbh0gFdloh9+eFNWg=;
-	b=xcSVU31IO1j+yVbJS7m5VBXCR2l6hjeAAfTEMXgUg5Ykn/hkORX0lBLWnx6eFhkTKhKQ
-	 Ry5TXXzw0wN2c7x1zeXnEi37jCARH7OORIAwZ2G3kgRS3WN5BZxsJLZ5n6T9w2sXHBbI4
-	 yNgAIemRnG+zJkEwEvGJpKCoikKEhvNFhcRrn4kc191fCySHmWs7YXft+eJ9oRX4B375V
-	 LsJladZEUPjOuSZy3r9JY5V//K5Apdz/CLi9brkn/lONOnmRBv6/5tnYR4TtC2OF/Itq+
-	 fmREViWl5U44LCVz56i2P5IWz+A2JoMS+h57htg/xk42xUyW5ped49ePUmuQFsSoBzA==
+	bh=3cs9IyuyTh0WU6CriC3CXNce117vgtDwWeMIzbzEWyc=;
+	b=sa+Lc50yRuBJUE2iVEarvk2WxZo9ltLwzw1muA4A3+tHT0Rx11HJMVWsOyvtc8nnZUpA
+	 0OSRA4ChF3M/XJgZ+kpqyyUIfGyvd8ZNzPWRQqaOgApx8smbx+4cruMV5C9qvuc87hnzZ
+	 erjkLRPHKjkUyvQw0Aw7f4jM6N+o3GIeFJ7qncDXY0HwaeI/IrmebwcbPjCN9rF5Q+cEw
+	 lJy8JnAcUgBkZbIuxXRwVkxD7wfqZQ0sLV0yohpuA/Ryv+o9KImYd6tPirwnU5HvnIFFU
+	 LwecqNhNbztSipbvCK7gS6x6t0vatDDRId6efSC0+ZnRGmV+02GEPjbk/MCQweK2PDQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QtY4eq+K;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J01dUiYZ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D629606A687;
-	Thu,  3 Dec 2026 21:51:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89951606A697;
+	Thu,  3 Dec 2026 21:51:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QtY4eq+K
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 54F071F00933;
-	Thu,  3 Dec 2026 21:51:52 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J01dUiYZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A20F81F00933;
+	Thu,  3 Dec 2026 21:51:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796334713;
-	bh=B2ynsbDLc0ctCKqac6w4btSpcFUbh0gFdloh9+eFNWg=;
+	s=k20260515; t=1796334714;
+	bh=3cs9IyuyTh0WU6CriC3CXNce117vgtDwWeMIzbzEWyc=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=QtY4eq+KjfZl4zJCc4gjlsyrAJKUBl6FDUf3u5C5CGTgaPx+OiAOcRuw6/hsizyhc
-	 KDCb0JwBZHHkIkGR46XKtomwH0Seh/5M5ANbk4yoab4EB5csorCELykvi/1lkiqBcm
-	 Oav5yezGLmYZ7kSQPr6qonEdMrXERmzIOpgTrJzRokrc6I5N9zo/oSTE9tfbeIDUf5
-	 LZXYerm4qR+ToeXZVYNGBT9RNlAt1QHjo0eS7U4JzgnasJILN4c2VUU6beFRM4i/Dw
-	 1pWl4KoWEhQB0bQEjuw80nSXHYlPCpeagCSpC+JS04zEIOrdCXGrwIi5sTQTuekdY8
-	 PxTyYpTiqf8ng==
-Subject: Re: [PATCH net 4/9] mptcp: count orphans as TCP does
+	b=J01dUiYZCOkJ8waYXb/+xx7u/rR8vj8037wYegG8VUeipi58AkBIDBrXISNy2eqC1
+	 quhcws6HdYp+VEpxbQFKWHFAohiGI8zHsuySnqcB+oVCFTq+74Ctcv68NhjzKwmuU1
+	 y4uoJwlvUmEAlNukWzKqAekWU+WiNrwNIOPPdkg2fdfGOBrd12pI/zVVtoK0NSDYzZ
+	 q0vHRZ63tVQi9zGDGTOAac07oeQxRdSmYCUnfffcG3bp9mEn4kFakTO2W1wJ2ejDdw
+	 GgEQjTCxLPMpeWaIpHLCCtghYxQuL3SHMpnAUgpM1fhfhA+0L0Qu2hvn6AFsjBJrgY
+	 PF0023FueZAeg==
+Subject: Re: [PATCH net 5/9] mptcp: return EOF after a DATA_FIN, as TCP does
 From: netdev-bot+sashiko@kernel.org
 To: matttbe@kernel.org
 Cc: martineau@kernel.org, geliang@kernel.org, davem@davemloft.net,
  edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
  horms@kernel.org, dcaratti@redhat.com, netdev@vger.kernel.org,
  mptcp@lists.linux.dev, mason@kernel.org, stable@vger.kernel.org
-Date: Thu, 03 Dec 2026 21:51:51 +0000
-Message-ID: <179633471192.3146.8810228234232955911@kernel.org>
-In-Reply-To: <20261202-net-mptcp-misc-fixes-7-4-rc7-v1-4-9f03efcb1a17@kernel.org>
-References: <20261202-net-mptcp-misc-fixes-7-4-rc7-v1-4-9f03efcb1a17@kernel.org>
+Date: Thu, 03 Dec 2026 21:51:53 +0000
+Message-ID: <179633471320.3146.5929327584163174012@kernel.org>
+In-Reply-To: <20261202-net-mptcp-misc-fixes-7-4-rc7-v1-5-9f03efcb1a17@kernel.org>
+References: <20261202-net-mptcp-misc-fixes-7-4-rc7-v1-5-9f03efcb1a17@kernel.org>
 X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -75,137 +75,155 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] For fallback MPTCP connections, the new OOM abort at close()
-  does not reset the connection.
-- [Low] The MIB counter and the RST reason disagree for the new MPTCP OOM
-  abort.
+- [Medium] This patch's fix (EOF after a DATA_FIN even when a reset
+  follows) does not cover the passive side when accept() gets the msk…
+- [Low] mptcp_close_ssk() (net/mptcp/protocol.c:2787-2788) reads
+  msk->rcv_data_fin with READ_ONCE() before it takes the first subflow's…
 
 --
 
-mptcp: count orphans as TCP does
+mptcp: return EOF after a DATA_FIN, as TCP does
 
-This commit adds MPTCP sockets orphaned by close() to tcp_orphan_count.
-That way tcp_max_orphans and the TCP memory limits apply to them. If
-tcp_check_oom() reports too many orphans or too much memory, the orphan
-is reset at close() or when its close timeout expires, and the abort is
-counted in TCPAbortOnMemory.
+Once a DATA_FIN has been processed, this patch sets SOCK_DONE on the msk.
+mptcp_recvmsg() now checks that flag before the socket error, so recv()
+returns EOF after the data even if a reset or MP_FASTCLOSE follows. After
+a fallback, the emulated DATA_FIN is now set before the subflow close is
+scheduled, and mptcp_close_ssk() processes it before the first subflow is
+disconnected.
+
+Link: https://github.com/multipath-tcp/mptcp_net-next/issues/647
 
 > diff --git a/net/mptcp/protocol.c b/net/mptcp/protocol.c
-> index 96b3baef341f3..fc8aad7e2fde9 100644
+> index fc8aad7e2fde9..1f045348764ad 100644
 > --- a/net/mptcp/protocol.c
 > +++ b/net/mptcp/protocol.c
-> @@ -2840,6 +2840,16 @@ static bool mptcp_subflow_probe_timed_out(struct sock *ssk)
->  	return ret;
->  }
->  
-> +/* As TCP orphans: limited in number and memory */
-> +static bool mptcp_orphan_oom(struct sock *sk)
-> +{
-> +	if (!tcp_check_oom(sk, 0))
-> +		return false;
-> +
-> +	NET_INC_STATS(sock_net(sk), LINUX_MIB_TCPABORTONMEMORY);
-> +	return true;
-> +}
-
-[Severity: Low]
-Should the reset sent for this abort use SK_RST_REASON_TCP_ABORT_ON_MEMORY?
-
-Both new abort paths end up in mptcp_do_fastclose(). One is a direct call
-from __mptcp_close(). The other is from mptcp_worker() once
-mptcp_orphan_keep() returns false. mptcp_do_fastclose() hard-codes the
-close reason:
-
-net/mptcp/protocol.c:mptcp_do_fastclose() {
-    ...
-		tcp_send_active_reset(ssk, SK_RST_REASON_TCP_ABORT_ON_CLOSE);
-    ...
-}
-
-include/net/rstreason.h pairs SK_RST_REASON_TCP_ABORT_ON_MEMORY with
-LINUX_MIB_TCPABORTONMEMORY, and __tcp_close() uses the two together:
-
-	if (tcp_check_oom(sk, 0)) {
-		tcp_set_state(sk, TCP_CLOSE);
-		tcp_send_active_reset(sk, SK_RST_REASON_TCP_ABORT_ON_MEMORY);
-		__NET_INC_STATS(sock_net(sk), LINUX_MIB_TCPABORTONMEMORY);
-
-With this patch, a non-fallback MPTCP OOM abort is counted in
-TCPAbortOnMemory, but the tcp_send_reset tracepoint reports
-ABORT_ON_CLOSE for it.
-
-The hard-coded reason was already there, but this patch is the first to
-use it for memory aborts.
 
 [ ... ]
 
-> @@ -3579,8 +3592,15 @@ bool __mptcp_close(struct sock *sk, long timeout)
->  	/* all the subflows are closed, only timeout can change the msk
->  	 * state, let's not keep resources busy for no reasons
->  	 */
-> -	if (subflows_alive == 0)
-> +	if (subflows_alive == 0) {
->  		mptcp_set_state(sk, TCP_CLOSE);
-> +	} else if (sk->sk_state != TCP_CLOSE) {
-> +		/* as TCP orphans: counted, and limited */
-> +		tcp_orphan_count_inc();
-> +		set_bit(MPTCP_ORPHAN_COUNTED, &msk->flags);
-> +		if (mptcp_orphan_oom(sk))
-> +			mptcp_do_fastclose(sk);
+> @@ -2763,12 +2775,21 @@ void mptcp_close_ssk(struct sock *sk, struct sock *ssk,
+
+[ ... ]
+
+> +	mptcp_pm_subflow_check_next(msk, subflow);
+> +
+> +	/* On fallback, the FIN of the first subflow is cleared when it is
+> +	 * disconnected: process the DATA_FIN emulated from it before.
+> +	 */
+> +	if (ssk == msk->first && __mptcp_check_fallback(msk) &&
+> +	    READ_ONCE(msk->rcv_data_fin) && !sock_flag(sk, SOCK_DEAD)) {
+> +		mptcp_move_skbs(sk);
+> +		mptcp_check_data_fin(sk);
 > +	}
 
 [Severity: Medium]
-Does this branch reset the connection when the msk has fallen back to
-TCP?
+Is the passive side covered when accept() takes the msk lock before
+mptcp_worker() has handled the emulated DATA_FIN?
 
-On fallback sockets, mptcp_do_fastclose() sets TCP_CLOSE and returns
-before it sends any RST:
+When the first subflow is already closed and is the only subflow,
+mptcp_stream_accept() moves newsk to TCP_CLOSE before it calls
+mptcp_close_ssk():
 
-	/* Explicitly send the fastclose reset as need */
-	if (__mptcp_check_fallback(msk))
-		return;
+net/mptcp/protocol.c:mptcp_stream_accept() {
+    ...
+		if (unlikely(inet_sk_state_load(msk->first) == TCP_CLOSE)) {
+			if (unlikely(list_is_singular(&msk->conn_list)))
+				mptcp_set_state(newsk, TCP_CLOSE);
+			mptcp_close_ssk(newsk, msk->first,
+					mptcp_subflow_ctx(msk->first));
+		}
+    ...
+}
 
-So subflow->send_fastclose stays 0. Since the msk is now TCP_CLOSE, the
-destroy path runs right away:
+The new block above then matches. This is the first subflow, the msk has
+fallen back, subflow_sched_work_if_closed() has set rcv_data_fin, and the
+msk is not SOCK_DEAD.
 
-__mptcp_close()
-  __mptcp_destroy_sock()
-    mptcp_destroy()                  /* sets free_first */
-      mptcp_destroy_common()
-        __mptcp_clear_xmit(sk)       /* drops unsent msk-level data */
-        __mptcp_close_ssk(sk, ssk, subflow, 0)
-          __tcp_close(ssk, 0)        /* dispose_it is true */
+But mptcp_check_data_fin() does nothing here. mptcp_pending_data_fin()
+only accepts TCPF_ESTABLISHED | TCPF_FIN_WAIT1 | TCPF_FIN_WAIT2, so the
+msk gets neither RCV_SHUTDOWN nor SOCK_DONE.
 
-If close() ran with data still pending at the msk level,
-mptcp_check_send_data_fin() returned early. The subflow is therefore
-still ESTABLISHED, and __tcp_close() sends a normal FIN on it. A RST
-follows only if TCP's own tcp_check_oom(ssk, 0) in __tcp_close() also
-fires.
+Next, __mptcp_close_ssk()->__mptcp_subflow_disconnect()->tcp_disconnect()
+clears SOCK_DONE on the subflow. It keeps sk_err, which tcp_reset() set
+to EPIPE in CLOSE_WAIT.
 
-In the orphan-limit case, both checks read the same cached orphan count.
-TCP then resets as well, and TCPAbortOnMemory is incremented a second
-time for the same connection.
+The accept() caller owns the msk, so the error report is deferred as
+MPTCP_ERROR_REPORT. Then at release_sock():
 
-In the memory case, tcp_out_of_memory() checks the subflow's
-sk_wmem_queued against SOCK_MIN_SNDBUF. That value can be small while the
-msk's queue is large, for example when msk-to-subflow pushes fail under
-tcp_mem[2] pressure. Can the peer then get a clean FIN after
-__mptcp_clear_xmit() has silently dropped the rest of the stream?
+mptcp_release_cb()
+  __mptcp_error_report()
+    __mptcp_subflow_error_report()
 
-The close timeout path in mptcp_worker() handles the same fallback socket
-differently. There, free_first is still 0, so __mptcp_close_ssk() goes
-through __mptcp_subflow_disconnect() and tcp_disconnect(), which sends a
-RST.
+This skips the new SOCK_DONE propagation, because the subflow flag is
+already cleared, and sets sk_err = EPIPE on the msk.
 
-The commit message says:
+mptcp_worker() then bails out on TCPF_CLOSE, so nothing corrects this
+later. Doesn't mptcp_recvmsg() then return the data followed by -EPIPE
+instead of EOF? The commit message says this case is fixed.
 
-    reset an orphan when there are too many orphans, or when TCP uses
-    too much memory: at close(), and when its close timeout expires
+The non-fallback case looks similar. Data, a DATA_FIN and an MP_FASTCLOSE
+can all arrive before accept(), with the worker not yet run. In that case
+mptcp_check_fastclose() and mptcp_check_data_fin() are never called, and
+recv() returns -ENOTCONN after the data instead of EOF.
 
-Should the fallback case get an explicit reset here, with
-TCPAbortOnMemory counted only once? Later patches in this series don't
-seem to change mptcp_do_fastclose(), mptcp_orphan_oom() or this branch of
-__mptcp_close().
+Could the pending DATA_FIN be processed before mptcp_set_state(newsk,
+TCP_CLOSE) in mptcp_stream_accept()?
+
+>  
+>  	__mptcp_close_ssk(sk, ssk, subflow, MPTCP_CF_PUSH);
+>  }
+
+[Severity: Low]
+Can the lockless READ_ONCE(msk->rcv_data_fin) check in mptcp_close_ssk()
+race with the subflow side?
+
+The check runs before lock_sock_nested() in __mptcp_close_ssk() takes the
+first subflow's lock. The emulated DATA_FIN is written from the subflow's
+softirq / state_change context:
+
+subflow_sched_work_if_closed()
+  mptcp_update_rcv_data_fin()
+
+and the msk lock does not exclude that path.
+
+mptcp_pm_nl_subflow_destroy_doit() in net/mptcp/pm_userspace.c holds only
+the msk lock and has no fallback check. It can select msk->first and
+does:
+
+	mptcp_subflow_shutdown(sk, ssk, RCV_SHUTDOWN | SEND_SHUTDOWN);
+	mptcp_close_ssk(sk, ssk, mptcp_subflow_ctx(ssk));
+
+Consider this interleaving:
+
+1. mptcp_close_ssk() reads rcv_data_fin == 0 and is then preempted.
+
+2. The subflow receives a FIN (tcp_fin() sets SOCK_DONE), then a RST.
+   sk_err is set and the error report is deferred as MPTCP_ERROR_REPORT.
+   tcp_done() moves the subflow to TCP_CLOSE, and
+   subflow_sched_work_if_closed() sets the dummy rcv_data_fin.
+
+3. __mptcp_close_ssk() locks the subflow, sees TCP_CLOSE and calls
+   tcp_disconnect(), which clears SOCK_DONE.
+
+4. At release_sock(msk), __mptcp_subflow_error_report() finds no
+   SOCK_DONE on the subflow. It moves the msk to TCP_CLOSE and sets
+   sk_err.
+
+mptcp_check_data_fin() never runs on this path, so recv() would return
+the error instead of EOF.
+
+Moving the MPTCP_WORK_CLOSE_SUBFLOW bit after the dummy DATA_FIN in
+subflow_sched_work_if_closed() only orders the worker runs that the bit
+triggers, so it does not help this caller.
+
+This is a rare corner case. It needs a userspace PM (CAP_NET_ADMIN)
+tearing down the only subflow of a fallback connection, plus precisely
+timed peer packets.
+
+Would it make sense to re-check rcv_data_fin under the subflow lock
+before disconnecting, or to stop relying on SOCK_DONE surviving on the
+subflow?
+
+[ ... ]
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261202-net-mptcp-misc-fixes-7-4-rc7-v1-0-9f03efcb1a17%40kernel.org
