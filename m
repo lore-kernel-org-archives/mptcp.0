@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796310547;
-	b=DhoY6tWLaLWptVwqwzaDYnsgdDOgNZGINa+tp5gLaD8bGAPUor55ofAwxgpLFPUZ2Nm8
-	 NnBJfBuHf/2WZg0rsnZlci5K3bZbQQUzf8ZcAKpdKcIyAcZkTy8o1NkKJQzvz7AYe9w2k
-	 hsOQZz0igE9OaUB2k3OBFjQs616kUBwzQOZAut2fvr7FUz8G0Z5FqWWZueCi0LaalLTmO
-	 wdtIICp4FZWfzxY5YYDp9veWmbD+jus7O2bH+lD6N83QIpG+0A6pcNRr3ohSMXK4DNicP
-	 u0tt37MYO9TQGuWexnDVV5B9RX1SwYskIf31CvpVhsoNVhGpPIr6syUQjdT/zB+FFCg==
+	t=1796311339;
+	b=ARf27Dg9FjzddtG6Z/Pr7zkEuhncTWCA+sccMFafhL+UyLhMDLfYxn5/9dtziPvS4wFJ
+	 qZ5P+oAU5zcTtd0K5CJCibOdm4+3qWD8hbcw7Tztl83PNgmTui1OXA53cYeMTyDui1HHQ
+	 wylsr/roQsJspvkTHbH6W5sYvzDyL8vIQpYz0pt2rpWvGEHsHFdVe8ehTT7rf3G5xqvL5
+	 CqNqLIhoOri2qqLSWxO2tACOlTJvyYpC29uTzbii1736+e9YEPgTpkcw7LR3TcCqF7rp1
+	 z356dYnJiudUi55nj/cr1eFi1og9U0tyImK5rlYd4qsApP8bOcgsZuZixEe9SqpWGmA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796310547;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796311339;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=oleFf6ntc02Te1vo775IemKxblp4GsTKivVBoySGa+k=;
-	b=B2lJIT5ex3BiegIVg5FBs/IcjL+o7xX3euu4S5ittJT5yCx/1eFNxzPcLmg00AI/YjpN
-	 2QkHbeAl8B7mt9v08/qiQnjnlkyEowJUdCp3t+k2IR8iRH+cFFDbFTD4fwu409eVwxFhV
-	 9BXV5dOBRRUPrLlkHLjT9fkD9RZMOxkaB6/tNGa/iIVrbQKxAVk+9nMMjj3d61xClRXFA
-	 /SXbxrcJhpu0jarF3CJ3HSWjPxdYDNpQpK2OjOZJTJ5zGydwsaZ9qKX43BcvhFcpHaFb7
-	 xxB3mQhlNLYNonDIefHTSWCi7Y2VoAsc5quV04RBERWtCFBq0SYWKQ+nuBm72KnS49A==
+	bh=KEgR8p2//KXKaLsqEg6xSUuk5meQalwW45dnHdpz738=;
+	b=If6C+Wo2AV1GG548S4+Sy/ypQJ/NNsOukx8DDBZshOt2bqeHR/Kv4zWYTOaZy5KbENms
+	 b8Fwi4kLDwtOVgHbTSLMSJfWZK4ZVXU5HHdiYeC3h43LztUGxpgHxaSguRm7sSHGpYIoV
+	 nHYMTVKV3q2Jgqs43MUohznNRuURvocB++cVJvHT1dL1BZiNSXgR+6Z5A0Bd7xYWxDVfB
+	 ViMHoakcn7y7C+vhE/6SP0lyUCpNLOn16fCjPVnfzdwmbY+5IUNOgFhxr2PL1uKFG5w8h
+	 O2QU6yxJ4HTByRKO+mjwhZH+rGa/PVscr+2LlDAssFLT51zmbqRyWWQNx+4LYEYuPNA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F8hQFB9M;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RHaPLAKZ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CCB1606A322
-	for <mptcp@lists.linux.dev>; Thu,  3 Dec 2026 15:09:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8930606A322
+	for <mptcp@lists.linux.dev>; Thu,  3 Dec 2026 15:22:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F8hQFB9M
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B47D61F00893;
-	Thu,  3 Dec 2026 15:09:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RHaPLAKZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5223F1F00893;
+	Thu,  3 Dec 2026 15:22:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796310546;
-	bh=oleFf6ntc02Te1vo775IemKxblp4GsTKivVBoySGa+k=;
+	s=k20260515; t=1796311339;
+	bh=KEgR8p2//KXKaLsqEg6xSUuk5meQalwW45dnHdpz738=;
 	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=F8hQFB9Mi2xGLyjVsovtZKpJAQm3AswmmD2/WcS+zU3JYiVTd0zMYDXDGmLtIQC2J
-	 ejnjlrgBB8q9LFdixCK3+PK/z2cV+aWnRW3ejEnMGVX41kpChMG2r369Nk/QM6kEvS
-	 4DgewCZh8BTwUePDB52eXRKtc44huXzQtcHDcxw2pyXEiuXi8vWFtYAU0gcFa9b6RB
-	 Q8VHjqDSdX0HxdY88DB8IrkjJUWsy0NB9NdHn/bSjWxMNkB2AKBSn0GYKlC1cNNRfn
-	 6MkWkHxZBLz1/CcvUtZccdnwNznriHE5t8/i4SzLyssDPcmWbiEvDo1MQINVQ1DH7B
-	 k2RDlcUWofs0A==
-Message-ID: <sashiko-outbox-248073@kernel.org>
+	b=RHaPLAKZ+SyUrsPZt7vgWplANUdA9FU0pXFMFxYTNJSDNB6f0ivqYUwE69Xw2GT8B
+	 Ts+b4wn5CfOd87RtBYGNhvxzuPy/rh88iHIelWDKORBzsusFZnO3jQGms9FBysrmS4
+	 gYBl7DE13Vhnq5k1YrfzS+ZjmdFVsLVt5ImoY6mlyOedmcSU1gm/OjAlYr1BANvIbh
+	 Aeo04c4HQZSGSnxH5YjNMaUZ9mwgprlB6swsv81vv5xLHKanx6+v1/klgapB1lrKOR
+	 +ryOGdIwh1vjWrpD0RJBiioy9StJy+C7S2aGHnWoWWQ9HHE76++xDT/lIvIkQv8VYC
+	 dImz2XZ/iNTwQ==
+Message-ID: <sashiko-outbox-248099@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH mptcp-next 2/2] selftests: mptcp: check the aggregate
- pacing rate across two paths
+Subject: Re: [PATCH mptcp-next 2/2] selftests: mptcp: exercise socket option
+ propagation and behavior
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Ruilin Mao" <zibuyu423@gmail.com>, mptcp@lists.linux.dev
-In-Reply-To: <179630953226.20.8856777451271939865.mptcp-578-0002@gmail.com>
-References: <179630953225.20.4977913523988952504.mptcp-578-0000@gmail.com>
- <179630953226.20.8856777451271939865.mptcp-578-0002@gmail.com>
+In-Reply-To: <179630953225.20.15369199654780650380.mptcp-525-0002@gmail.com>
+References: <179630953224.20.3586549954582163150.mptcp-525-0000@gmail.com>
+ <179630953225.20.15369199654780650380.mptcp-525-0002@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 15:09:06 +0000
+Date: Thu, 03 Dec 2026 15:22:17 +0000
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -62,116 +62,161 @@ Precedence: list
 
 Thank you for your contribution! Sashiko AI review found 4 potential
 issues to consider:
-- [Medium] selftests: mptcp: mid-script mptcp_lib_kallsyms_has() aborts
-  simult_flows.sh
-- [Low] selftests: mptcp: silent skip in simult_flows.sh lacks reason
-  string
-- [Low] selftests: mptcp: loose max_time in simult_flows.sh misses
-  over-throttling
-- [Low] selftests: mptcp: unconditional pacing checks overwrite retc in
-  do_transfer()
+- [Medium] selftests/mptcp: rx_timestamp test races with async
+  net_enable_timestamp()
+- [Low] selftests/mptcp: uninitialized buffer read in
+  check_bound_device()
+- [Low] selftests/mptcp: buffer_sizes SO_SNDBUF 8192 doubles to default
+  tcp_wmem[1]
+- [Low] selftests: mptcp: missing netns isolation and EADDRNOTAVAIL skip
 --
 
-commit d7318c01326d99e2d3acfdbd5eb6d1d7164dba08
+commit 10945eef75cc34706855384a71c16cd54ded5d2b
 Author: Ruilin Mao <zibuyu423@gmail.com>
 
-selftests: mptcp: check the aggregate pacing rate across two paths
+selftests: mptcp: exercise socket option propagation and behavior
 
-This commit adds a -a option to mptcp_connect to set SO_MAX_PACING_RATE
-and adds an aggregate pacing rate subtest to simult_flows.sh over two
-10-Mbit/s paths.
+This commit adds a new kselftest harness binary, mptcp_sockopt_test, to
+verify listener socket option propagation onto fallback TCP children and
+software RX timestamping on MPTCP connections.
 
-Link: https://github.com/multipath-tcp/mptcp_net-next/issues/578
+Link: https://github.com/multipath-tcp/mptcp_net-next/issues/525
 
-> diff --git a/tools/testing/selftests/net/mptcp/simult_flows.sh b/tools/te=
-sting/selftests/net/mptcp/simult_flows.sh
-> index 3ea3d1efe32e1..d4a6bda0e3a24 100755
-> --- a/tools/testing/selftests/net/mptcp/simult_flows.sh
-> +++ b/tools/testing/selftests/net/mptcp/simult_flows.sh
-
-[ ... ]
-
-> @@ -184,6 +198,23 @@ do_transfer()
->  	wait $spid
->  	local rets=3D$?
+> diff --git a/tools/testing/selftests/net/mptcp/Makefile b/tools/testing/s=
+elftests/net/mptcp/Makefile
+> index 22ba0da2adb85..a4c2a611dd5ed 100644
+> --- a/tools/testing/selftests/net/mptcp/Makefile
+> +++ b/tools/testing/selftests/net/mptcp/Makefile
+> @@ -19,6 +19,8 @@ TEST_PROGS :=3D \
+>  	userspace_pm.sh \
+>  # end of TEST_PROGS
 > =20
-> +	if ((rate)); then
-> +		end=3D$(date +%s%N)
-> +		elapsed=3D$(((end - start) / 1000000))
-> +		# Allow one GSO burst and timer jitter at the endpoints.
-> +		min_time=3D$((size * 1000 / rate * 90 / 100))
-> +		if ((elapsed < min_time)); then
-> +			mptcp_lib_print_err "pacing: ${elapsed}ms, minimum ${min_time}ms"
-> +			retc=3D1
-> +		fi
-> +		tx1=3D$(($(get_tx_bytes ns1eth1) - tx1))
-> +		tx2=3D$(($(get_tx_bytes ns1eth2) - tx2))
-> +		if ((tx1 < 65536 || tx2 < 65536)); then
-> +			mptcp_lib_print_err "path byte counts too low: $tx1 and $tx2"
-> +			retc=3D1
-> +		fi
-> +	fi
+> +TEST_GEN_PROGS :=3D mptcp_sockopt_test
+> +
+>  TEST_GEN_FILES :=3D \
+>  	mptcp_connect \
+>  	mptcp_diag \
 
 [Severity: Low]
-Should these pacing checks require retc and rets to be zero and track
-failures in a separate variable?
+Can running mptcp_sockopt_test directly in the host network namespace cause
+spurious failures from host sysctl settings?
 
-When mptcp_connect fails early, elapsed and tx1/tx2 miss their thresholds,
-printing spurious pacing errors and overwriting retc with 1 before
-mptcp_lib_pr_fail() reports it.  Even when both peers exit 0, mutating retc
-makes mptcp_lib_pr_fail() misreport a client exit code of 1.
+With net.ipv4.tcp_syncookies=3D2 on the host, tcp_conn_request() issues a S=
+YN
+cookie and the peer's bare ACK bypasses tcp_check_req() where
+rskq_defer_accept drops bare ACKs, waking the listener early and failing the
+poll() check in defer_accept.  Running the test in an isolated network
+namespace (like the other MPTCP selftests, while keeping unprivileged runs
+working) avoids host sysctl interference.
+
+Separately, when IPv6 is disabled on lo via net.ipv6.conf.lo.disable_ipv6=
+=3D1
+or ipv6.disable_ipv6=3D1, socket(AF_INET6, ...) still succeeds in
+FIXTURE_SETUP() and bind() in start_listener() fails with EADDRNOTAVAIL
+instead of skipping the IPv6 variant.
+
+> diff --git a/tools/testing/selftests/net/mptcp/mptcp_sockopt_test.c b/too=
+ls/testing/selftests/net/mptcp/mptcp_sockopt_test.c
+> new file mode 100644
+> index 0000000000000..48ca5522ed0b7
+> --- /dev/null
+> +++ b/tools/testing/selftests/net/mptcp/mptcp_sockopt_test.c
 
 [ ... ]
 
-> @@ -309,6 +340,23 @@ done
->  setup
->  mptcp_lib_subtests_last_ts_reset
->  run_test 10 10 0 0  20 20 "balanced bwidth"
-> +
-> +# Keep the two 10-Mbit/s paths from the previous test. A 14-Mbit/s
-> +# connection cap leaves room to use both while exposing independent caps.
-> +msg=3D"aggregate pacing rate"
-> +mptcp_lib_print_title "$msg"
-> +if mptcp_lib_kallsyms_has 'mptcp_pacing_account$'; then
+> +TEST_F(sockopt, rx_timestamp)
+> +{
+
+[ ... ]
+
+> +		connect_pair(_metadata, &self->server, IPPROTO_MPTCP, &client, &child);
+> +		ASSERT_EQ(setsockopt(child, SOL_SOCKET, SO_TIMESTAMPING_NEW, &opt, opt=
+len), 0);
+> +		ASSERT_EQ(write(client, &byte, 1), 1);
+> +		ASSERT_EQ(recvmsg(child, &msg, 0), 1);
+> +		ASSERT_EQ(msg.msg_flags & MSG_CTRUNC, 0);
+> +		cmsg =3D CMSG_FIRSTHDR(&msg);
+> +		ASSERT_NE(cmsg, NULL);
 
 [Severity: Medium]
-Can calling mptcp_lib_kallsyms_has() mid-script abort simult_flows.sh when
-CONFIG_KALLSYMS is disabled?
+Can rx_timestamp race with asynchronous timestamping activation and fail
+flakily?
 
-mptcp_lib_kallsyms_has() calls mptcp_lib_check_kallsyms(), which runs
-exit ${KSFT_SKIP} when /proc/kallsyms is absent.  Terminating after the
-first run_test() skips the remaining subtests, drops the TAP summary, and
-masks any failure already recorded in ret.
+Under CONFIG_JUMP_LABEL, when no other socket holds RX software timestamping
+active, net_enable_timestamp() defers enabling netstamp_needed_key to
+netstamp_work instead of enabling it synchronously:
 
-Calling mptcp_lib_check_kallsyms() at startup like the sibling MPTCP
-selftests, or checking for /proc/kallsyms before this test, would avoid
-exiting mid-run.
+CPU0 (test / softirq)           kworker
+setsockopt(SO_TIMESTAMPING_NEW)
+  net_enable_timestamp()
+    schedule_work(&netstamp_work)
+write(client, &byte, 1)
+  loopback_xmit()
+    skb_clear_tstamp(skb)
+    __netif_rx(skb)
+      net_timestamp_check()     <-- netstamp_needed_key still off
+recvmsg(child, &msg, 0)         <-- no cmsg, ASSERT_NE fails
+                                netstamp_clear()
+                                  static_branch_enable(&netstamp_needed_key)
 
-> +	do_transfer "$large" "$small" "$((timeout_poll * 1000))" 1750000
-
-[Severity: Low]
-Is passing $((timeout_poll * 1000)) (30000 ms) as max_time too loose to cat=
-ch
-over-throttling?
-
-For a 16 MiB transfer capped at 14 Mbit/s (~9.6 s expected), a 30 s upper
-bound lets a 7-Mbit/s over-throttled transfer or a mostly single-path
-10-Mbit/s transfer (after 64 KiB on the second path) pass.  Deriving max_ti=
-me
-from the 14-Mbit/s rate and slack, like run_test() does, would catch that.
+Without a timestamp, __mptcp_recvmsg_mskq() omits the SO_TIMESTAMPING_NEW
+control message and ASSERT_NE(cmsg, NULL) fails.  Waiting briefly before
+sending traffic (as tools/testing/selftests/net/rxtimestamp.c does) or
+retrying would avoid the race.
 
 [ ... ]
 
-> +else
-> +	mptcp_lib_pr_skip
-> +	mptcp_lib_result_skip "$msg"
-> +fi
+> +static void check_bound_device(struct __test_metadata *_metadata,
+> +			       struct listener *server)
+> +{
+> +	int client, child;
+> +	socklen_t len;
+> +	char name[IFNAMSIZ];
+> +
+> +	start_listener(_metadata, server);
+> +	connect_pair(_metadata, server, IPPROTO_TCP, &client, &child);
+> +	len =3D sizeof(name);
+> +	ASSERT_EQ(getsockopt(child, SOL_SOCKET, SO_BINDTODEVICE, name, &len), 0=
+);
+> +	ASSERT_STREQ(name, "lo");
 
 [Severity: Low]
-Should mptcp_lib_pr_skip take a reason string here?  Calling it with no
-arguments prints a bare "[SKIP]" without saying which kernel feature is
-missing (for example, "SO_MAX_PACING_RATE not supported by the kernel").
+Can ASSERT_STREQ() read uninitialized stack bytes from name[] if the child
+socket is not bound to a device?
+
+In net/core/sock.c, sock_getbindtodevice() returns 0 with *optlen set to 0
+and leaves the caller's buffer untouched when bound_dev_if =3D=3D 0.  On a
+regression where the binding does not propagate, ASSERT_STREQ() passes an
+uninitialized, non-NUL-terminated name[] to strcmp() and failure formatting.
+Zero-initializing name and checking ASSERT_EQ(len, sizeof("lo")) before
+ASSERT_STREQ() prevents that.
+
+[ ... ]
+
+> +TEST_F(sockopt, buffer_sizes)
+> +{
+> +	static const int opts[] =3D { SO_SNDBUF, SO_RCVBUF };
+> +	int child, client, size =3D 8192;
+> +	unsigned int i;
+> +
+> +	for (i =3D 0; i < ARRAY_SIZE(opts); i++)
+> +		ASSERT_EQ(setsockopt(self->server.fd, SOL_SOCKET, opts[i],
+> +				     &size, sizeof(size)), 0);
+> +	start_listener(_metadata, &self->server);
+> +	connect_pair(_metadata, &self->server, IPPROTO_TCP, &client, &child);
+> +	for (i =3D 0; i < ARRAY_SIZE(opts); i++)
+> +		ASSERT_EQ(read_int_opt(_metadata, child, SOL_SOCKET, opts[i]),
+> +			  read_int_opt(_metadata, self->server.fd, SOL_SOCKET, opts[i]));
+
+[Severity: Low]
+Does setting SO_SNDBUF to 8192 leave sk_sndbuf at its initial default?
+
+sk_setsockopt() doubles the requested value to 16384, which equals the
+default sysctl_tcp_wmem[1] (16 * 1024) used for new TCP and MPTCP sockets,
+so this test would not catch a regression that fails to copy sk_sndbuf onto
+the child.  Using a size whose doubled value differs from both default
+tcp_wmem[1] and tcp_rmem[1] (for example 12288) avoids matching the default.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/179630953225.20.497=
-7913523988952504.mptcp-578-0000@gmail.com?part=3D2
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/179630953224.20.358=
+6549954582163150.mptcp-525-0000@gmail.com?part=3D2
