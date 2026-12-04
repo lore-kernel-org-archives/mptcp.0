@@ -1,49 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796420723;
-	b=G6EKbSY5AxN1naTE90dAIwS/HhbHyKpQiULZ62GPwiZzJLwq89DkLxwRt1Bn91Bs2kgd
-	 D8mWSwBUJXdKPwa8nOqM6woKsnrpt3NLNTzU6rYOhqtrr9bQ6AbkivCuPvHQ/cKeJFIcE
-	 tO718gZooCmbUXZW7gNqCMtAcarG3kMRyXkYbJRpJN9QSqazBsuFaF6FuptAX8+YVrf4p
-	 hNdooHbOSr209VDAu9LsTwMvsHflMwdYcnno0Ig/iEU74+WvaJ5X7YLMMsi8VpXbtuLCa
-	 begf/knbXtsjK0W4cz4ea+ASQ89EQi0TvnUyLkiy7QaOLZGJB34Gj6zNO5yzDDCn7OQ==
+	t=1796420726;
+	b=GPC6WmR8plJexnXJhCczSQsNpHRYS/uA2oxtudCWn2J61GC7gnTO6hGe1fED87wPZdBr
+	 d299htt29sP0DytXdZhPBvyZ5Y2q2/namkYXm1LXKRudnaWotFQAUEgdaQjEqPV0PUdwI
+	 lCY+NJ0pydo/+MRJqhx49HDnu1aRkk23lV2aLdvlS9TZE6yF5g2/a4B7o9/A2x/VS0JSu
+	 MTmF8pAsQo3ZhHOECQiayN0zlKfoBd2Y9n63BFR0ImZ0qW6xM6oMy+VW4ditWL8CYv9Ar
+	 VyFD6c3bGjMeLcPTaGMH1/zoQ8As0TzSj/7IwdLeUu0PZ5VIcBB59sdJskYWbHDMY9w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796420723;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796420726;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=DQqODfsTk/shpBjjmrorzvR0jW99XSlJi0hY7csv7fc=;
-	b=PaB+Tpeq9lq0Uz0Wm5YclonlQgXyBBZ7O08LlLCZ5bbAW8kn4Sjm6Ze18C1cW6ba7u8X
-	 pEdTlKVkiCiiAhckllBQpAGWqcelwJoci9npMHSuL9Tlp0zfv9qkz23/1FSamuV/Ikl7t
-	 SpCDezxPZy3JMoTRnw6AOndJGC8tSRXVNKaESG0yJIw5bcNOEF7HXaoSrKZGhZkmGbEPz
-	 B5e39nJCB422alNHdZzdJtelJzHukXJD6IG7UK43qv6Qhd3MQXVRRvleYE8HD26xK1ZW8
-	 6LzuB4YbN7b8lBDEr4olqSfnFY9c2DYSxLJoLsPZNlGurTbecoy3EW20e5HR4smnsXA==
+	bh=LohzqWoDVeA2EH7Gx7PuBG1MZatoEo6NUocvGmgY9cA=;
+	b=iFbKiTQ3GGsHSlmZ6jpdtTp1xiAJgYI/NbTE6oMI7hLILeUMl5ZemFnyf10amuN7lPfL
+	 qjrAuz7vxt+7WR9pBKINki93lVjU3f5ysp9vl0kgZqsiCC1R4586KVhOvUoO3vKTFQ10D
+	 h6ovyzzXBbBSS//igUl5OH4gjCd/QkgWMOUTfYDCpCvIX7yUTWq2gXW0SfvDVwHZpBtB9
+	 HtzX4tN9l9k9Hw9s5MAaBzzn3f9KDpb6i61YGUwq4Tp2VdUa1Tdq8zYH0MtZ2eoRiH91/
+	 3nRPHrKsik3JzbdnLf0Yqz9G+pIuPMi500FGCI6k0ISF/ONgp3rFpsZCcTbKQxQNORw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cTiWC6F9;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GOYRqUFv;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A3A2606A32C;
-	Fri,  4 Dec 2026 21:45:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B859606A32C;
+	Fri,  4 Dec 2026 21:45:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cTiWC6F9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 46F171F00A06;
-	Fri,  4 Dec 2026 21:45:20 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GOYRqUFv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 53FF11F00A06;
+	Fri,  4 Dec 2026 21:45:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796420722;
-	bh=DQqODfsTk/shpBjjmrorzvR0jW99XSlJi0hY7csv7fc=;
+	s=k20260515; t=1796420725;
+	bh=LohzqWoDVeA2EH7Gx7PuBG1MZatoEo6NUocvGmgY9cA=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=cTiWC6F9JG9CzZ+EroeeGHbJxfnyRMHYulGcHGcCGcx9UxhzuxDHPdnLDd73AkK8O
-	 B8c/Ws0HX1tR4E+wCiTIEUvRbv6+ZxgU9zx9hl0Zt3JVvX4QyJRqUVHXrNzGNBiBNp
-	 ihVRMhulWcmQ3H2/rm5u8/+T8xGkV/sWfB3wu/d9u04/6X3BWKhRK8r33dWd7lvmRI
-	 6kzszlrhh0z0Z8TcIuLp/YP4xhPxFsutjt2lOJ/cUxig8ewHiRHBauFimGHMRVJLpc
-	 lSL50u8iyF+//nL5xaOYOE+siyiak+Wo1kwkhaiIQy/sKCOaaM/l6r+JvkUrx7rLNn
-	 54+XndNvYEwPQ==
+	b=GOYRqUFvTEnXGRYGKLZm6xSX1FD8c2sHeVCpK41ckf/2WgO3O40zkirJEeqBUeOOi
+	 oRgjgB4tsK15/QpB5cR55vhu9CUdeSoeT6GG3SUnn+oj9DjwsMfYzhNQAMoiGXJ7Ep
+	 TbNGX9hrroaD6667mh4nWM1B9YBh1A9FkmlSan0d/IyRTTWUX4pS1fkWWGNFfbSBzH
+	 Ub7Kbi0q0TM5iyjGKCwDJwEjxxLZMxBeNbIh/kNca75fCv5O5NlPPCN4hm0fmejMoT
+	 0a72TONOjAgAdGEHMVuMF/nMGXANRsY7MaAkC0tuUi74KHTUkFCjhSRQfLGci1w2rA
+	 v40R+R0yOtXoQ==
 From: "Matthieu Baerts (NGI0)" <matttbe@kernel.org>
-Date: Fri, 04 Dec 2026 22:44:40 +0100
-Subject: [PATCH net-next 08/10] selftests: mptcp: sockopt: drop unreachable
- FIN accounting
+Date: Fri, 04 Dec 2026 22:44:41 +0100
+Subject: [PATCH net-next 09/10] mptcp: add msk_is_mptcp() helper
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -54,8 +53,8 @@ List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261204-net-next-mptcp-misc-feat-7-5-v1-8-1449de51adae@kernel.org>
+Content-Transfer-Encoding: 8bit
+Message-Id: <20261204-net-next-mptcp-misc-feat-7-5-v1-9-1449de51adae@kernel.org>
 References: <20261204-net-next-mptcp-misc-feat-7-5-v1-0-1449de51adae@kernel.org>
 In-Reply-To: <20261204-net-next-mptcp-misc-feat-7-5-v1-0-1449de51adae@kernel.org>
 To: Mat Martineau <martineau@kernel.org>, Geliang Tang <geliang@kernel.org>, 
@@ -67,86 +66,68 @@ To: Mat Martineau <martineau@kernel.org>, Geliang Tang <geliang@kernel.org>,
 Cc: netdev@vger.kernel.org, mptcp@lists.linux.dev, 
  linux-kselftest@vger.kernel.org, 
  "Matthieu Baerts (NGI0)" <matttbe@kernel.org>, 
- Quanye Yang <quanyeyang@proton.me>
+ =?utf-8?q?G=C3=BCnther_Noack?= <gnoack3000@gmail.com>, 
+ Geliang Tang <geliang@kernel.org>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2529; i=matttbe@kernel.org;
- h=from:subject:message-id; bh=Ibn+QjCgEugdyCH/EIs1IPvM0jTtAXDs1MxbJYtv1zE=;
- b=owGbwMvMwCVWo/Th0Gd3rumMp9WSGLKFTUIuhe1rbxU7kPQ1coNp4tW0N5G7Ui4f5tqeWH65n
- ZkpT9Cko5SFQYyLQVZMkUW6LTJ/5vMq3hIvPwuYOaxMIEMYuDgFYCIezxj+KSyM2vjoRM3m1aU5
- 913WsckJT9KY7qnfvUnL/mMek6FmMCPDQgsZSyGznTOnrzZIWn39ptKELfsmMZ+5cUGcsa88cuF
- RZgA=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1863; i=matttbe@kernel.org;
+ h=from:subject:message-id; bh=eNDBQQg23cb1QCvrbG7g6V1qSaWKNJkU3tDD5UiVrJo=;
+ b=owGbwMvMwCVWo/Th0Gd3rumMp9WSGLKFTULt+19PDWwXXPWL+eBeT3YWOcfYddvuhXC9bpxy/
+ W1i0vSPHaUsDGJcDLJiiizSbZH5M59X8ZZ4+VnAzGFlAhnCwMUpABP50M/wP6F3153nfBn5HnaR
+ LZNSrHTZC3odNbdGiTP1CLYo5HibMzJ07IgoXPfsQ90qHichSVuGnOkBRzR9Wuqny744V7YhPoc
+ NAA==
 X-Developer-Key: i=matttbe@kernel.org; a=openpgp;
  fpr=E8CB85F76877057A6E27F77AF6B7824F4269A073
 
-From: Quanye Yang <quanyeyang@proton.me>
+From: Geliang Tang <tanggeliang@kylinos.cn>
 
-connect_one_server() sets eof when read() returns 0, then immediately
-checks total != len. The receive loop only observes EOF while total is
-still below len, so that check always fires and xerror() terminates the
-process. The later if (eof) block that increments total for DATA_FIN is
-therefore unreachable.
+Introduce msk_is_mptcp() to check whether a socket is an MPTCP socket
+(IPPROTO_MPTCP on SOCK_STREAM), modeled after sk_is_tcp(). Unlike
+sk_is_mptcp() which tests a TCP subflow socket, this helper takes an
+MPTCP socket directly.
 
-The client also does not wait for the peer to close: process_one_client()
-blocks on hangup first, so a peer DATA_FIN cannot arrive before this
-assertion. DATA_FIN sequence advancement is already checked on the server
-after EOF. Treat an early EOF as a hard error and drop the dead
-adjustment.
+The naming follows the convention of rsk_is_mptcp() to distinguish it
+from sk_is_mptcp(). This helper will be used alongside sk_is_tcp() to
+add MPTCP support for BPF sockmap, Landlock and in other places where
+MPTCP socket type checking is going to be needed.
 
-This issue has been reported by Sashiko and not seen in CI environments.
-Yet, it could be visible, especially when the test is launched manually.
-
-Fixes: ce9979129a0b ("selftests: mptcp: add mptcp getsockopt test cases")
-Closes: https://github.com/multipath-tcp/mptcp_net-next/issues/637
-Signed-off-by: Quanye Yang <quanyeyang@proton.me>
+Signed-off-by: Geliang Tang <tanggeliang@kylinos.cn>
+Reviewed-by: Günther Noack <gnoack3000@gmail.com>
 Reviewed-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
 Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
 ---
- tools/testing/selftests/net/mptcp/mptcp_sockopt.c | 13 ++++---------
- 1 file changed, 4 insertions(+), 9 deletions(-)
+ include/net/mptcp.h | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
-diff --git a/tools/testing/selftests/net/mptcp/mptcp_sockopt.c b/tools/testing/selftests/net/mptcp/mptcp_sockopt.c
-index 7b4ccbe10ae1..10bef56acc6c 100644
---- a/tools/testing/selftests/net/mptcp/mptcp_sockopt.c
-+++ b/tools/testing/selftests/net/mptcp/mptcp_sockopt.c
-@@ -572,7 +572,6 @@ static void connect_one_server(int fd, int pipefd)
- 	char buf[4096], buf2[4096];
- 	size_t len, i, total;
- 	struct so_state s;
--	bool eof = false;
- 	ssize_t ret;
- 
- 	memset(&s, 0, sizeof(s));
-@@ -610,16 +609,15 @@ static void connect_one_server(int fd, int pipefd)
- 		ret = read(fd, buf2 + total, sizeof(buf2) - total);
- 		if (ret < 0)
- 			die_perror("read");
--		if (ret == 0) {
--			eof = true;
--			break;
--		}
-+		if (ret == 0)
-+			xerror("unexpected EOF, total %lu, len %lu\n",
-+			       total, len);
- 
- 		total += ret;
- 	} while (total < len);
- 
- 	if (total != len)
--		xerror("total %lu, len %lu eof %d\n", total, len, eof);
-+		xerror("total %lu, len %lu\n", total, len);
- 
- 	if (memcmp(buf, buf2, len))
- 		xerror("data corruption");
-@@ -629,9 +627,6 @@ static void connect_one_server(int fd, int pipefd)
- 
- 	do_getsockopts(&s, fd, total, total);
- 
--	if (eof)
--		total += 1; /* sequence advances due to FIN */
--
- 	assert(s.mptcpi_rcv_delta == (uint64_t)total);
- 	close(fd);
+diff --git a/include/net/mptcp.h b/include/net/mptcp.h
+index ad7005b574bb..53ec88673368 100644
+--- a/include/net/mptcp.h
++++ b/include/net/mptcp.h
+@@ -144,6 +144,13 @@ static inline bool rsk_drop_req(const struct request_sock *req)
+ 	return tcp_rsk(req)->is_mptcp && tcp_rsk(req)->drop_req;
  }
+ 
++static inline bool msk_is_mptcp(const struct sock *sk)
++{
++	return sk_is_inet(sk) &&
++	       sk->sk_type == SOCK_STREAM &&
++	       sk->sk_protocol == IPPROTO_MPTCP;
++}
++
+ void mptcp_space(const struct sock *ssk, int *space, int *full_space);
+ bool mptcp_syn_options(struct sock *sk, const struct sk_buff *skb,
+ 		       unsigned int *size, struct mptcp_out_options *opts);
+@@ -255,6 +262,11 @@ static inline bool rsk_drop_req(const struct request_sock *req)
+ 	return false;
+ }
+ 
++static inline bool msk_is_mptcp(const struct sock *sk)
++{
++	return false;
++}
++
+ static inline bool mptcp_syn_options(struct sock *sk, const struct sk_buff *skb,
+ 				     unsigned int *size,
+ 				     struct mptcp_out_options *opts)
 
 -- 
 2.55.0
