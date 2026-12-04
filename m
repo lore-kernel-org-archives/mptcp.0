@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796420704;
-	b=gkO3GTcsFI8+vIE0p827SE1F0zf5/oGY/agwYrHfrfsShRDbgNeT1arRfmqqW6etMmxC
-	 OthojkrVsYdJ/9WYW5gA5NZRtAt3hRe/2YHaDv8qrX4QGn88V6AHjbMyBdkGSZARo1Pij
-	 wPpCoIXM+8mVs+1FRvlNg3MtUema+s+J+o7va17P2tJUnTJ+JzCwN6n8Otlzro/1C+pqF
-	 dXoGhd5+t3RwvOWLOwOYeMw9qCfGQpxACmxwks2+yJ1SFN+v74LCx5ToU9KmaA+kCPsKO
-	 jqY8xhM6kcKXfd1zfu7BlqdP7SgQErCteupkutkmUWxdEo3SLs53C4bWE1qOcBarJew==
+	t=1796420707;
+	b=g2FREGQt2ajyq4bAhjrNUJkqUW8FXjwUtXUS3IP1IOkuabds0p/SG2cc5QI3+t8cgSJP
+	 R8T4ztJaPSj4EKCkW/UXkImJt84GBjrXobNwq+Pj8lXRhV61e3azlV09F6xgeVqljitO0
+	 NXCxBTC5YYAgRFWhdruHr9ESJyQ8y4cND2kOv1ZX7Qd5HYI6DZOCQq5VZ84+AFRBmt8wU
+	 oujL3XR380pfsjUp/4aAZUMDI9pChiF3gVqeAmnmcKakgdeEdWyEkuEf9jHzr+gCICNz6
+	 ROltNNSclpW2PEgzCMUo1ujwpZkhpxx/A4uLWgNAw6P3hYUKv8/t4BYHoqE2USvItSg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796420704;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796420707;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=Loq8+cRbV3aoRy+GdawIQ9xzFm0ecw/0yOPnLtLm8/s=;
-	b=N5UeUX9zrGfFZX8Fs+MQX/WP2AhOu8j51m65wIxpoZXl4/mwOTo9xJ//4UAAlQp9eTEL
-	 ldDzMtWD8yGcS/lNEu+e4+gnl0b5wRyx1SPf+RolJI6FoRFON6Kd9geg4/vr5Q3FmLjqD
-	 AMkRrgceOYCaLG7QRlAGij9WraeWx2Xv+3O+KXZlQe/nrd9peTshqFgCJCPPcaT1FcLNu
-	 YMU92ZrK/lcXTdeGyZRsv78Fem447zfv/UhxHUsaoq2Myc6nBpggqd6nM2rhmJWdHzUet
-	 LrRWaxnxNHDYdCB94V9nDN6rZudRglKiP93/t4YUkL1+SKyNFlxhFXbszF7+I7Mxlmg==
+	bh=LO8aFfHpSaZGER4IpP8jRqJSNlSglIG0r0cyjYz56DA=;
+	b=TOHZir3RSesA2EpB+BWb98ncR1otXGaLd4Urs5eSRIfsbeP2ktkl4DP90mKAo7nBxE3r
+	 GSPU9pchzkmwTCcAaFCRI0gOz2HZ+qmn9uwIQO5U36MjdkmjEVAgvb2cG/TwtuNSpzcIs
+	 R4wAJcvANbULCYQivGFafi+gL10xiJvGD8TEVXKMMZZD9kX3SHYtVEpFnaOX8TVmiHy1r
+	 09Ge2xvHd0lwbU1xEgHSf6h5XB7JsLHToEKXcVVy/a+zcEHM/BIo7JyijpG+v2kSKcJd7
+	 wqeAY5q59qy9F0UOXhCLP6urdBdw/zMZSHfHWyy110ZPoH6fpp3/Si9tsbkKat4qs4Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xip9BlsF;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G+6LqMNl;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C9B0606A680;
-	Fri,  4 Dec 2026 21:45:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEA31606A32D;
+	Fri,  4 Dec 2026 21:45:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xip9BlsF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B04C01F0093B;
-	Fri,  4 Dec 2026 21:45:01 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G+6LqMNl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C68E51F0093B;
+	Fri,  4 Dec 2026 21:45:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796420704;
-	bh=Loq8+cRbV3aoRy+GdawIQ9xzFm0ecw/0yOPnLtLm8/s=;
+	s=k20260515; t=1796420707;
+	bh=LO8aFfHpSaZGER4IpP8jRqJSNlSglIG0r0cyjYz56DA=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=Xip9BlsFSTYPoZGXmJ+Kb6Nvis/fQ/fn6H3E6igaknsKZ0sxpphar+xlD3nNa+jio
-	 qdEXdRZvg760j6l8IIhQkdQApHj40nbDTLFZAioPqYZK5z8pbXqRr6B1Usy9H9Ny+8
-	 LVOReJA1J5nfOa3Y5JA63ykP6ZLHeb0JYIGKoTYozoeV/9IfZ+sXo+PysrLJ2ueSOo
-	 VNTiNoQvijXRAN0STZK47zqe1ZxHU0s+UCBV7KlLOYw5aLh2LS9ZWT4pIheMuJRb65
-	 883Iagc/OPaVG1wcbiDjMkmKB7cgHnDiZZq0RkK41wdgX7UsyykZz3J8d10HMrlmTs
-	 wIly2dq7JqOwg==
+	b=G+6LqMNlMu3ukEIpLb5lIsgczjKnwlBMv8ovGJun2JJpdct+UNoALmvCpB9rj3sVk
+	 jTkV5nzxnMKygZNfMmHp77Gxf8wzcIGazkJMgFw4jHGXIBki9BzwRmdNvdOfDDE40Z
+	 H1n5kvZWLOuE6Dju1e82svG1TG1R8q74/cxCi8/YepkAjro6iP51H94KcuuIU5DTNy
+	 EDXd8hCGJ1zfAQNxjWfzLC7BlESBHUC5qPth9mRIR7mX9E6E7pW1AQ6Kx6z14e2iE4
+	 tpD9M4bsYqsZsGFjn+pOmSnpfcVw/dtqupLDodNR0EpQ3i5OLNEh7kEykBOLnDwBXW
+	 eBPdpQ7Ha6nQg==
 From: "Matthieu Baerts (NGI0)" <matttbe@kernel.org>
-Date: Fri, 04 Dec 2026 22:44:34 +0100
-Subject: [PATCH net-next 02/10] mptcp: pm: don't drop an RM_ADDR behind a
- pending one
+Date: Fri, 04 Dec 2026 22:44:35 +0100
+Subject: [PATCH net-next 03/10] mptcp: pm: don't drop an RM_ADDR because of
+ an ADD_ADDR
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -55,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261204-net-next-mptcp-misc-feat-7-5-v1-2-1449de51adae@kernel.org>
+Message-Id: <20261204-net-next-mptcp-misc-feat-7-5-v1-3-1449de51adae@kernel.org>
 References: <20261204-net-next-mptcp-misc-feat-7-5-v1-0-1449de51adae@kernel.org>
 In-Reply-To: <20261204-net-next-mptcp-misc-feat-7-5-v1-0-1449de51adae@kernel.org>
 To: Mat Martineau <martineau@kernel.org>, Geliang Tang <geliang@kernel.org>, 
@@ -69,85 +69,70 @@ Cc: netdev@vger.kernel.org, mptcp@lists.linux.dev,
  "Matthieu Baerts (NGI0)" <matttbe@kernel.org>, 
  Josef Bacik <josef@toxicpanda.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2728; i=matttbe@kernel.org;
- h=from:subject:message-id; bh=CJQkf9uHHQxTARZ+7CHnkDN8CIfJdLD4qAK19G842DI=;
- b=owGbwMvMwCVWo/Th0Gd3rumMp9WSGLKFTQImfqi0sSw/5hWQI/3kfQZPapVdt/OlFe+lA5l+B
- bpeVrLuKGVhEONikBVTZJFui8yf+byKt8TLzwJmDisTyBAGLk4BmAi3HSPDfPlDHkUbIsrZ01gV
- JCfNvM4zvX5foqCBUpNeZrL5zwVGjAwPXx9n/HrHSS0vzDo/5GMZo9PK+Gm3Zf/sMM1X+TN7hxs
- zAA==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2580; i=matttbe@kernel.org;
+ h=from:subject:message-id; bh=9WnwUEuQOzYpSovafhvBmaCHNO9qs45SpAaeo9qycWo=;
+ b=owGbwMvMwCVWo/Th0Gd3rumMp9WSGLKFTQJ3aXtMqzrw6ufzh0lRF3taPEXN/ytutxDyCme9p
+ mzVv+hLRykLgxgXg6yYIot0W2T+zOdVvCVefhYwc1iZQIYwcHEKwEROLGD4H5cd/fdqyI5dhev/
+ 9xgXbS2Y3bv3RNq5+boO16RWhpiG9jL8z+4N5NF43fnh5K37HyYsm59ySrFmocI+9Q//d1huLzr
+ 9nRkA
 X-Developer-Key: i=matttbe@kernel.org; a=openpgp;
  fpr=E8CB85F76877057A6E27F77AF6B7824F4269A073
 
 From: Josef Bacik <josef@toxicpanda.com>
 
-There is room for one received list of address ids.  An RM_ADDR that
-arrives before the worker has taken the previous one is counted as
-RmAddrDrop and forgotten, although the netlink events for its ids have
-been sent already.  Two options follow each other at once if, for
-instance, the path manager in user space of the peer removes two of its
-addresses.  The subflows to the second address stay.
+mptcp_pm_remove_addr() gives up, and counts RmAddrTxDrop, if any bit of
+pm.addr_signal is set. That dates from the time when the byte was
+cleared as a whole after a signal had been sent. Since
+commit 119c022096f5 ("mptcp: fix ADD_ADDR and RM_ADDR maybe flush
+addr_signal each other") an ADD_ADDR, an echo and an RM_ADDR each clear
+their own bit, and they have storage of their own: pm.local, pm.remote
+and pm.rm_list_tx. mptcp_pm_announce_addr() looks at its own bit only.
 
-Add the new ids to the pending list.  Only the ids that do not fit in
-the list of MPTCP_RM_IDS_MAX ids are dropped, and the RM_ADDR is then
-counted as RmAddrDrop.  The netlink events are not sent for the
-dropped ids, and they are sent before the worker can act on the others.
+The callers have updated their state by then and ignore the result: the
+endpoint is gone, the announcement is forgotten, and the peer never
+learns that the address is not valid any more.
+
+When the bit of an echo is set at the arrival of the peer's ADD_ADDR,
+it stays set until the PM worker has sent the ACK. An endpoint that is
+removed in between loses its RM_ADDR.
+
+Only a pending RM_ADDR stands in the way, as rm_list_tx would be
+overwritten. The ACK that is sent at once carries the ADD_ADDR or the
+echo then, and the RM_ADDR goes with a later packet. That is fine: an
+ADD_ADDR, an echo and an RM_ADDR should rarely have to be sent at the
+same time.
 
 This issue has been found with the help of an LLM. It has not been
-reproduced: the second RM_ADDR has to be processed before the PM worker
-gets to the first one, a window that a Packetdrill script cannot
+reproduced: the endpoint has to be removed before the PM worker sends
+the pending ADD_ADDR or echo, a window that a Packetdrill script cannot
 target. This fix is based on code inspection only, which is acceptable
-here: the issue is clear from the code, and the fix is simple.
+here: the issue is clear from the code, and the fix is a one-liner.
 
-Fixes: d0876b2284cf ("mptcp: add the incoming RM_ADDR support")
+Fixes: 119c022096f5 ("mptcp: fix ADD_ADDR and RM_ADDR maybe flush addr_signal each other")
 Signed-off-by: Josef Bacik <josef@toxicpanda.com>
-[ Commit message: only the ids that do not fit are dropped + how the
-  issue was found, and why it is fine without a reproducer. No netlink
-  event for the dropped ids. ]
+[ Use mptcp_pm_should_rm_signal() instead of a comment. Fixes tag:
+  119c022096f5 instead of 42842a425ad6. Commit message: remove the
+  number of attempts, say which packet carries the RM_ADDR then, and
+  when the echo bit is set + how the issue was found, and why it is fine
+  without a reproducer. ]
 Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
 ---
- net/mptcp/pm.c | 23 ++++++++++++++++++-----
- 1 file changed, 18 insertions(+), 5 deletions(-)
+ net/mptcp/pm.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/net/mptcp/pm.c b/net/mptcp/pm.c
-index fd8dc1132ad1..dacd3cf358f5 100644
+index dacd3cf358f5..f12a8bfbb2a9 100644
 --- a/net/mptcp/pm.c
 +++ b/net/mptcp/pm.c
-@@ -843,17 +843,30 @@ void mptcp_pm_rm_addr_received(struct mptcp_sock *msk,
- 			       const struct mptcp_rm_list *rm_list)
- {
- 	struct mptcp_pm_data *pm = &msk->pm;
-+	bool drop = false;
- 	u8 i;
+@@ -529,7 +529,7 @@ int mptcp_pm_remove_addr(struct mptcp_sock *msk, const struct mptcp_rm_list *rm_
  
- 	pr_debug("msk=%p remote_ids_nr=%d\n", msk, rm_list->nr);
+ 	pr_debug("msk=%p, rm_list_nr=%d\n", msk, rm_list->nr);
  
--	for (i = 0; i < rm_list->nr; i++)
--		mptcp_event_addr_removed(msk, rm_list->ids[i]);
--
- 	spin_lock_bh(&pm->lock);
- 	if (mptcp_pm_schedule_work(msk, MPTCP_PM_RM_ADDR_RECEIVED))
--		pm->rm_list_rx = *rm_list;
--	else
-+		pm->rm_list_rx.nr = 0;
-+
-+	/* the worker may not have got to the previous RM_ADDR yet */
-+	for (i = 0; i < rm_list->nr; i++) {
-+		u8 id = rm_list->ids[i];
-+
-+		if (!memchr(pm->rm_list_rx.ids, id, pm->rm_list_rx.nr)) {
-+			if (pm->rm_list_rx.nr == MPTCP_RM_IDS_MAX) {
-+				drop = true;
-+				continue;
-+			}
-+			pm->rm_list_rx.ids[pm->rm_list_rx.nr++] = id;
-+		}
-+		/* not for the dropped ids, and before the worker acts */
-+		mptcp_event_addr_removed(msk, id);
-+	}
-+	if (drop)
- 		__MPTCP_INC_STATS(sock_net((struct sock *)msk), MPTCP_MIB_RMADDRDROP);
- 	spin_unlock_bh(&pm->lock);
- }
+-	if (rm_addr) {
++	if (mptcp_pm_should_rm_signal(msk)) {
+ 		MPTCP_ADD_STATS(sock_net((struct sock *)msk),
+ 				MPTCP_MIB_RMADDRTXDROP, rm_list->nr);
+ 		return -EINVAL;
 
 -- 
 2.55.0
