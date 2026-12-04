@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382780;
-	b=iMq+D5ZzRMjlVALWDpURZ4wf86Ltrb8mA+YCNRpz1s0m8jR/wWxXdvrbWwDLE6eIkCdW
-	 bXOIupfsKmjMoss9opG1P5j3/wwByXOZMs3U5g3/1m1nwhGBkCwSQrIDqShNLpuJSdjyk
-	 IEisrKznJw+/yu6BXm3EhygpiRToz5sfz3ZRD6r7Ix9EO33eiYO08tIu8rauW7I6O7aws
-	 EPEFuHInER/C6iqjwaLI1Plu1jHGWUf494T1LHI3zn/dzeIxxBSXKnIO07hGgWjCTWR5u
-	 GEBfDttIAN8XjcQuk9JxumpiUdPnRSwTbEPNC7OLLmqGHQruArZYhZfjejtjV43G7IA==
+	t=1796385870;
+	b=j5d8b4NJTGFD+bz9bP1NPwZo9AD5ITr43QXk7QkSLp6yPIn+lisw51wp0QFgKv5AWn0h
+	 dzw5FcafqU43qHeSsm/UZcDgI20xEtVOpCFHmavBI25nVetulHbnB5l/ZfPH8UEftdarK
+	 xHQUsem6Har72RQ6y5AGnR8sQQ19+Ssfb85Hnxyw+M8AW30KiPg3vCZVOQSheVLD+h3PV
+	 yCiprUqsaa3ZDXOXLVMgLU18B2NRCdIkYFSbirza7a2VkLZ6L7mpoBY/EVIRPi4cqPs/4
+	 NV57ttkiHZnv5XPWGf2WhllVxmskdUPzKrOEN9l5VgNWVdjxBZJfS5kfIsUTbrpFnvg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382780;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796385870;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:Content-Language:To:Cc:References:From:Autocrypt:Organization:
 	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=nMe9hwK8/lNhUWzl6jT5RL1CAKLN3eKfeWq9vpjSM1c=;
-	b=HHnYKecNGIdPuVYgUWA+KOqq1Kw/Fihx8Uaf1HLl60mE7g47M5qDJ24CODQOv8DK5i8c
-	 S85KVPhCxKWrUDMELoEDik6GSqFxLsaQ4XbOCubzPqMTwKaj00botKsHskNncc9+AFl0V
-	 LOX8hnki3Ywbwq8NBG/W6M+zOgCFy2jbH3N/qrlQIj5VhneGXfoo7khheDhsiwmzzNloJ
-	 gVanDa6hVJnixvljZz0CB09vAzBvWP2y8AWngtQYx++w/UU1SofXne3nTZpHlQybw7FWL
-	 7+lyZqYtTLbKcojHhDUMhuUoy3Gpig+j2sGgq9mPwyXz0fKjQSIPtFJzb9MEfjA579Q==
+	bh=Vyeopx/wMdx3hzouoHe8gR6DXh4KpMLHGyT5SIdIg80=;
+	b=46+bUWRq4iraL7i0Ltme0azGVi6bzi1DJ+4L5co24VYvDyDEMYb/nSXq4LrgPSBm/LXV
+	 BzWjQZ2zN52BCWvBKGUl1DHRcv9Pv3RTXH6erpzKahoEPZE3AZDSBovHi4fRZgH3WTvfZ
+	 T1IeVgfeCCFZEPHxlD9cvYqlecVRBtM3CcL2+aJ+p8bgukUSYed1RSqObJzE44OpwVC93
+	 UBL2Pcfk7WdGGIflb/e57Qqn45F3YxQpSEBXDRpr6IxI5i9Qtx//kieUxBtwhUVQJossv
+	 W4eOVF9K0Xk2TqC3+V+XWYDM61ltOhSJERX0JmYVi9wjD+9gNDcJ4/aFXEkYcvVFMpw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fAACeo4F;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XNwZfmQ1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91B63606A32C;
-	Fri,  4 Dec 2026 11:13:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4116E606A32C;
+	Fri,  4 Dec 2026 12:04:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fAACeo4F
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 281421F000C2;
-	Fri,  4 Dec 2026 11:12:58 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XNwZfmQ1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 465E61F000CE;
+	Fri,  4 Dec 2026 12:04:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796382780;
-	bh=nMe9hwK8/lNhUWzl6jT5RL1CAKLN3eKfeWq9vpjSM1c=;
+	s=k20260515; t=1796385870;
+	bh=Vyeopx/wMdx3hzouoHe8gR6DXh4KpMLHGyT5SIdIg80=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=fAACeo4FVzscSUqxtZg3T3nyxNdbTZdN2GbRTSX1omYxRrpb9GQis2iB4siZlUb4A
-	 kZ0LC0OLACryDfs0bAQLjTZlCSH3hQ09/HspQ7jRx9pFV7LHjf7vtlPKJOI5pguvcI
-	 Unu4pA/fbifuFaOh9lCH5/elLmQ/KmDSZH/p84RYT9bpf8VYB4db+z1tV6YsoORQl9
-	 OvuHnUeFn70RoGE3U7OvprlXd6xpWa0puAAFsmwPpVlLMEWqGxqpZ9fopj0GOTO5r/
-	 m5bo7t0teN8hRAgR1+t9X2ndoFrXgmT+4R6RWbd1j+Ft/fqY9PbZUPIHOE80B6VyFk
-	 jU3F7DLLaFpxg==
-Message-ID: <e9f1a43d-f00a-4a79-aa11-b8e5a2a9567e@kernel.org>
-Date: Fri, 4 Dec 2026 12:12:57 +0100
+	b=XNwZfmQ1ygSRMpteTgPNwz3G8wmA8Er9cFsdRTyCLUgvcg0Msjcl7wYMF/ncFi4mo
+	 BdjOxTiQevkT/Zpt4Dh9ZAk8lgGccygEGY22irrC+54QroI1YYilm49DySJDZ+4FW5
+	 OX4wLJJqIFuy0Y3v8ic69KaBhKF5fjgFCo7jkYxrio1d328LYUa1yR7LSJSSquZwNt
+	 wx15zrPcsg1bMeJbkHlOmNzkJ2rA94+Kv0lnkcuqKtJuG1VJXqWs/sZTgy1wGsZ1I2
+	 E5Ak4CPCy51COHnWks2CmBS46DMVVZaIWypyZWS1reX3wLssK0Ro1ojD56QpCeLDhu
+	 Nb6nULRGDutfw==
+Message-ID: <45598bd4-f7b7-46ff-a937-6996cb6ae8b9@kernel.org>
+Date: Fri, 4 Dec 2026 13:04:24 +0100
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -52,15 +52,15 @@ List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird Beta
-Subject: Re: [PATCH mptcp-net] mptcp: check app-limited status on subflow
- sends
+Subject: Re: [PATCH net 2/9] mptcp: keep an orphan while it can send its data
 Content-Language: fr
-To: Lin Lei <llleigoing@gmail.com>
-Cc: gang.yan@linux.dev, Geliang Tang <geliang@kernel.org>,
- MPTCP Linux <mptcp@lists.linux.dev>, sashiko-reviews@lists.linux.dev
-References: <20261204020611.3657002-1-llleigoing@gmail.com>
- <a4fd047804d037db1e66bd4c3931e7e5f73db453@linux.dev>
- <20261204104336.3774965-1-llleigoing@gmail.com>
+To: netdev-bot+sashiko@kernel.org
+Cc: martineau@kernel.org, geliang@kernel.org, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
+ horms@kernel.org, dcaratti@redhat.com, netdev@vger.kernel.org,
+ mptcp@lists.linux.dev, mason@kernel.org, stable@vger.kernel.org
+References: <20261202-net-mptcp-misc-fixes-7-4-rc7-v1-2-9f03efcb1a17@kernel.org>
+ <179633470902.3146.5343522154219240904@kernel.org>
 From: Matthieu Baerts <matttbe@kernel.org>
 Autocrypt: addr=matttbe@kernel.org; keydata=
  xsFNBFXj+ekBEADxVr99p2guPcqHFeI/JcFxls6KibzyZD5TQTyfuYlzEp7C7A9swoK5iCvf
@@ -106,38 +106,78 @@ Autocrypt: addr=matttbe@kernel.org; keydata=
  JY6dglzGKnCi/zsmp2+1w559frz4+IC7j/igvJGX4KDDKUs0mlld8J2u2sBXv7CGxdzQoHaz
  lzVbFe7fduHbABmYz9cefQpO7wDE/Q==
 Organization: NGI0 Core
-In-Reply-To: <20261204104336.3774965-1-llleigoing@gmail.com>
+In-Reply-To: <179633470902.3146.5343522154219240904@kernel.org>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-Hi Lin, Gang, Geliang,
+Hello,
 
-On 04/12/2026 11:43, Lin Lei wrote:
-> Hi Gang,
+On 03/12/2026 22:51, netdev-bot+sashiko@kernel.org wrote:
+
+(...)
+
+> [Severity: High]
+> Does this cover connections that fell back to plain TCP? 
+
+(...)
+
+> Should the keep check also account for data queued in the subflows on
+> fallback, or should fallback orphans be left to TCP's orphan handling?
+
+The latter. This is a separate issue, since v6.1, so a different patch:
+after a fallback, these orphans were already reset before this patch. It
+is fixed by a patch already in the MPTCP tree, but with the "please send
+smaller series" request, I couldn't add it here:
+
+
+https://lore.kernel.org/20261124-mptcp-cmason-fixes-v3-5-416c0920c73f@kernel.org
+
+>> +
+>> +	mptcp_for_each_subflow(msk, subflow) {
+>> +		struct sock *ssk = mptcp_subflow_tcp_sock(subflow);
+>> +
+>> +		/* a live peer acks at least the probes, every TCP_RTO_MAX */
+>> +		if (__mptcp_subflow_active(subflow) &&
+>> +		    tcp_jiffies32 - READ_ONCE(tcp_sk(ssk)->rcv_tstamp) <
+>> +		    2 * TCP_RTO_MAX)
+>> +			return true;
 > 
-> On Fri, 04 Dec 2026 09:08:29 +0000, gang.yan@linux.dev wrote:
->> It seems to address the same issue like a recent patch from Geliang [1]. Right?
->>
->> If so, could you plase test your scenario based on Geliang's patch, share your
->> test results on that thread, and add your Tested-by tag if it works for you.
-> 
-> Yes, it is the same issue, sorry I missed Geliang's patch!
-> 
-> I tested Geliang's patch [1] with our MPTCP + BBR scenario (as well as
-> the rwnd-limited bulk case Sashiko pointed out on mine) and it works
-> well.
+> [Severity: Low]
+> Can this unsigned subtraction underflow?
 
-Sashiko also has a few comments about that one.
+(...)
 
-Note: I'm working on a series that improves the performances (but it is
-on top of a huge pile of fixes, so we might need to be patient). To
-avoid working on conflicting areas, we might need to sync. I could
-eventually share my WIP work on a branch somewhere once I manage to send
-the current fixes patches I have.
+> Would taking a single tcp_jiffies32 snapshot and using a signed
+> comparison avoid this? mptcp_close_tout_expired() just above already
+> uses time_after32().
 
-> Please mark my patch as Superseded.
+Yes, as in tcp_rtx_probe0_timed_out(). In this rare case, the orphan is
+reset, as before this patch: this can be improved in net-next.
 
-Done.
+> [Severity: Medium]
+> With only this patch applied, what limits how long an orphan can be
+> kept?
+
+(...)
+
+> Since this patch has Cc: stable, could it be backported without those
+> follow-ups?
+
+No: the next two patches have the same Fixes tag, and the next one has a
+note for the backports about that.
+
+> [Severity: Low]
+> Can this restart overwrite a close timeout that was backdated on
+> purpose? 
+
+(...)
+
+> Would the orphan then stay around for another TCP_TIMEWAIT_LEN with no
+> usable subflow, instead of being destroyed in this worker run as it
+> was before?
+
+Yes, in this rare case, the orphan is freed one close timeout later.
+This can be improved in net-next too.
 
 Cheers,
 Matt
