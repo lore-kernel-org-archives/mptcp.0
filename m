@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796385888;
-	b=UK9DqRrnYrIvwxNrGP0C2UDnWi3oUA2SeP8Ivo5NqJpOgT+osWyZmxcFO2mNIYaK+LEc
-	 jXAikhn62VRIgNqrLNUl/uDi52f9rSY8n3ZZjAtKRIMTJphkxtAL4gSYpzKhYThhc0YCy
-	 +47/eF4c2JWpmQklP0nrbQrbk4RZ/nKlUJOPVaB7JTJx6IIRyRdB9l5NrQjF0RMXYHwuD
-	 PH4Hw1dlpeXVZMtXw7uhwu4hUO0+utkQKhe45Cl/biexoJzHiotRAzDZnsBCn6XnRme84
-	 c0Ly7iDWnGGYrBumC3UVTuQeC15YVigsLeFQFLgVOxlhgRZtyH1acpkh32uMlqqiZTw==
+	t=1796385897;
+	b=SdDnw+wkTJYwvKeRaePYCXV29UF6NKbCkXJ/kRLYsT14/PhzcE04jh5Xm92Nlb8aYRzM
+	 6D3m3CSGBiRMgH9Sn1hq1SNiXNq0/dw129dxu37gim7C2nVvS7yZ8IR9mHH1BxacsKPZo
+	 qCjTyplSKMgkdJd6rvFpV6WN/tQN5NdzZFz3xQetFI9ia/mc9M2rZTZDdUu9S+0WnhT8x
+	 krC3amaon8Z+QqFwF9wr4NG9a+n7B2GuO8fbk4QUP95nx1SWikBie96TZTGgSXtpRLfNq
+	 4IXsSTweetXXlybax95WB+eVdb4sHxuwgWIrTEDTkEqj+924bmUIc18Qs0Z5aFKCG1g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796385888;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796385897;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:Content-Language:To:Cc:References:From:Autocrypt:Organization:
 	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=caw81JV5z2JvW/lBfeKWryD0aaHxryMLQDUExBO0U1U=;
-	b=B1O3kjyN0dAL0SkOEZC98JDjqOFQ4lmxhgQl2Z8DLwqqgZ0FXI16wAO4YWxfzMjYxPFp
-	 UdFtFkNuZUcA9xHyOIgcYlaurXWiEyHaDkRVBfIBXePHWjUALqsWeULxZ3Xu+5wIh/Bx2
-	 kgrAN2H/RYzvHuOtOCetxI4V32pIZoHqsS7mURq+tqOLUGHlzY4mha0OA8vylCUqbqmy/
-	 ixQJUeJZyGVWxjqo2nZ7nc4Z+HWDv7m8ltvPFtapO2L7ahhhTvcZws38xOBxF7wEkJpGS
-	 hYiMjBKXW6jZyIerXJ/9rk+m0SFbTIyYB+BNvDzdWu3MuWA3DaxJkpse+ZMnOM+TgGw==
+	bh=ADIs1rW3/UJoorjni5bIpZbI6tbwJ+hUm5vmAKery5M=;
+	b=CyhfLwK2hmnDNH4wiwNyP97eK0qVhqu45GqM5/6opNozPlZsigXDgW1dRIuQm1XlnHm7
+	 YIcX1bfxOQinNlMIjzKgYkyPW5EKNemQqpBmcLuUYHAsnLPQCIg0/XZyR9VRIxpF2/inp
+	 hVxv4SHXHvAdGtPvrINR+e498Yzr22H1hCRDy8M+bqoTTnKjGx2RjBgpmcgRx2ryL7CDu
+	 9NIlEr1qUpSiI5GCMeERc6IslyXj6ipeoWy8K/kog1FpT94V+lIkHC4w24YtxLHvSDHIt
+	 4H6/QkCvpZZ7gz3CaQGkD+Oi2BFuVR6JJeDJUMdpzdh3ASd1R8P2AQDadvxrBod5HDQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bOxQsXS0;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FXLYyarg;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1EFF0606A322;
-	Fri,  4 Dec 2026 12:04:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1ABC6606A322;
+	Fri,  4 Dec 2026 12:04:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bOxQsXS0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A9AB31F000CE;
-	Fri,  4 Dec 2026 12:04:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FXLYyarg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6EAD31F000CE;
+	Fri,  4 Dec 2026 12:04:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796385888;
-	bh=caw81JV5z2JvW/lBfeKWryD0aaHxryMLQDUExBO0U1U=;
+	s=k20260515; t=1796385896;
+	bh=ADIs1rW3/UJoorjni5bIpZbI6tbwJ+hUm5vmAKery5M=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=bOxQsXS0AcplR2CKEDbyTU0/FXdrfQH3/p6EiMuqKiAqIZZWx7OLwPBFX9u9ONRQk
-	 c3Lzcg/GE1wdeDckzEhnY2cOzgRGjk8f+pCrYKmM2eV++F0L2wPEQ77F7XzZYLDon7
-	 I6yFkOOY+TONClcleotu6qEj8DQdwG/SU+d4+v0LkGqF5tc0+/zt+E44S8GSFN8D7j
-	 snNUMFiCEZne6RBxgRMD55cv2C5d4tU8HbwbgXqcHlZZPKf2yYg4P24IzeC6iPWAKB
-	 jvNRUpOLQWdGH5LnaJKK53PlmjaWNm2MugA3DH1NxGu7mp9TFC5nmvOzr2BEyYLm2d
-	 fvcZNVfMk+XaA==
-Message-ID: <58146e18-d462-4fa1-a22d-180c4aa3cbd1@kernel.org>
-Date: Fri, 4 Dec 2026 13:04:38 +0100
+	b=FXLYyargHbHgKp4latEPlHfBRMqArFWRy14aNNRfTx09K4W9f5aeNRXTvy2tuH8Of
+	 Y3GzylVWWR+5UrEDn2D/WaQpto5NwAD2yW4nSp+GL4pXGf/j9xqLdIv/I5eXWaboNR
+	 rjD8SSrUDBiVp7gmLINCNdkZj+qgGfpk2DFmaXCD0zKrQWcizOcz4KU1D192Cz2W6T
+	 NygWlNOcjivsHBOcQDQA9odiXdLNTHF9xBjb83Pxpa5ODBC5dxNwYjJJYw/1jIwEi7
+	 7KkeBGGZuiMbZ6XAUYuhDzWue3vB5bi3lF4YcMaCTqHTYJnx97KmRAmvbPKDCX1LLY
+	 ogkzRdrIB8cXA==
+Message-ID: <9742bf09-13dd-46be-81c5-468e13d2cb33@kernel.org>
+Date: Fri, 4 Dec 2026 13:04:43 +0100
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -52,15 +52,15 @@ List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird Beta
-Subject: Re: [PATCH net 3/9] mptcp: limit an orphan probing a zero window
+Subject: Re: [PATCH net 4/9] mptcp: count orphans as TCP does
 Content-Language: fr
 To: netdev-bot+sashiko@kernel.org
 Cc: martineau@kernel.org, geliang@kernel.org, davem@davemloft.net,
  edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
  horms@kernel.org, dcaratti@redhat.com, netdev@vger.kernel.org,
  mptcp@lists.linux.dev, mason@kernel.org, stable@vger.kernel.org
-References: <20261202-net-mptcp-misc-fixes-7-4-rc7-v1-3-9f03efcb1a17@kernel.org>
- <179633471049.3146.15947480918525815086@kernel.org>
+References: <20261202-net-mptcp-misc-fixes-7-4-rc7-v1-4-9f03efcb1a17@kernel.org>
+ <179633471192.3146.8810228234232955911@kernel.org>
 From: Matthieu Baerts <matttbe@kernel.org>
 Autocrypt: addr=matttbe@kernel.org; keydata=
  xsFNBFXj+ekBEADxVr99p2guPcqHFeI/JcFxls6KibzyZD5TQTyfuYlzEp7C7A9swoK5iCvf
@@ -106,7 +106,7 @@ Autocrypt: addr=matttbe@kernel.org; keydata=
  JY6dglzGKnCi/zsmp2+1w559frz4+IC7j/igvJGX4KDDKUs0mlld8J2u2sBXv7CGxdzQoHaz
  lzVbFe7fduHbABmYz9cefQpO7wDE/Q==
 Organization: NGI0 Core
-In-Reply-To: <179633471049.3146.15947480918525815086@kernel.org>
+In-Reply-To: <179633471192.3146.8810228234232955911@kernel.org>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
@@ -116,40 +116,26 @@ On 03/12/2026 22:51, netdev-bot+sashiko@kernel.org wrote:
 
 (...)
 
-> [Severity: Medium]
-> Can icsk_rto ever reach tcp_rto_max() here when
-> net.ipv4.tcp_thin_linear_timeouts=1?
+> [Severity: Low]
+> Should the reset sent for this abort use SK_RST_REASON_TCP_ABORT_ON_MEMORY?
 
-No, but this needs this non-default sysctl, and a peer shrinking its
-window to zero with data in flight. Such orphans are then still limited
-by tcp_max_orphans and the TCP memory limits, since patch 4. This can be
-improved in net-next.
-
-(...)
-
-> [Severity: High]
-> For an idle subflow with packets_out == 0 and no send head, this always
-> returns false. With default settings, could a remote peer use a second,
-> idle backup subflow to keep the orphan forever?
-
-Yes, a misbehaving peer could do that, by sending pure ACKs on this idle
-backup subflow. As with a peer acking the data at the TCP level only,
-the case mentioned in patch 4, such orphans are then limited by
-tcp_max_orphans and the TCP memory limits. That's not a regression, so I
-suggest looking at not counting such idle subflows in a follow-up.
-
-(...)
+Good point, but this can be done in net-next.
 
 > [Severity: Medium]
-> Should this also check MPTCP-level progress?
+> Does this branch reset the connection when the msk has fallen back to
+> TCP?
 
 (...)
 
-> This needs a misbehaving peer that withholds DATA_ACK while still
-> sending TCP ACKs.
+> Should the fallback case get an explicit reset here, with
+> TCPAbortOnMemory counted only once?
 
-Yep, again, this is the case mentioned in patch 4: these orphans are now
-limited as the TCP ones, by tcp_max_orphans and the TCP memory limits.
+Yes. This is a separate issue, so a different commit: after a fallback,
+mptcp_do_fastclose() didn't send any reset, e.g. when closing with
+unread data. It is fixed by a patch already in the MPTCP tree:
+
+
+https://lore.kernel.org/20261124-mptcp-cmason-fixes-v3-6-416c0920c73f@kernel.org
 
 Cheers,
 Matt
