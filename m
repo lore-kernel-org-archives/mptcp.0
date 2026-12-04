@@ -1,47 +1,81 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796386478;
-	b=CozVml8nXmaj5yZ8haRdoP/lCe32grel6G4Ad4w/C9eLHSsfqBLgyIs8sGdm4bR9beSr
-	 yqj4Zo6qzz2xJ0B+cuRtE2WhteGRZ1RczqV6prcAn+KhVgSQJTWzZFc9wXEGZVUSrLryz
-	 Iu6esdTnQ3Bgg0wTdi38/SI3tNAuNDDvKIMfwUrqgx+0N3pGhDrmrYth3ArZ7P+AjZyy4
-	 wZZnvN3YXTDQ/0MbkUAL7fTgvtwbg6LZZeeZNzW/q2ZZLHibd7MXLJY2B9BLDNicOfLZE
-	 NJVLDThdn7J+Ar3emMdJWN6i7mMjidfuqztWBdUsy34orXS66MxfSv7/hn2T9A6CN1w==
+	t=1796403775;
+	b=MawIS6AxQmHJeCE/L153/NXIrahMTDv1yw3nX3Z8d61rV5W2rkoPGbiiDREH9eLIhBDH
+	 JwKTcvlva+WZby0aLN9wpAaHv1Lm6suvZRkBrkWXS2Xmu62mX63Lsm7Vw5nfknDsIY6zS
+	 R12y4t67tYPVNgp05fqbjqwc517TaZi3qDCJ7Xt1ZteqNzHujXsaHtQiowNErVRzl0rdh
+	 mrq5TsZDxS36gJqIZ5l3Ud9tDGD8DnN4cMb0LHkqcD1tw3/SULPJFQin+/DQijfcY+sME
+	 /0nQ8+GjYO4PxdG125cQWKmRc1zZkf2BF8H71LodKEUCm/x0cCQr9RD8e744PsfIl8Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796386478;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:Content-Language:From:To:Cc:References:Autocrypt:Organization:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=iAHCjCGRp8ZQBXqOP7cLU2sDvcwPQDiGJn80QkimHgM=;
-	b=vGz+Gid16VR9YXYMntNdEMvoz2UszUr5aqt9qpIdGd2Gs8W+3tQ+fUafysNASHZfxqnQ
-	 tSqejY08F+YO+m0XtuzhFOw3LEwVnM7E8lS6xhf3PfvVxOjdtaR+LIA6y7AetuMulyRAd
-	 ANhf1SGAFtzq5WgEgFw8mx4Sk3Y6Nq8QkF+zN3ULShPVTlsnZogEYkUkhdK4Va0R4cvjW
-	 xqDcDV84hkv/oEs4u7uHR4c2MGGf1U2eqyIM5Kz8UXebboP6X/y/obSb2q8mbMIEiTySL
-	 TlSV/rS8TYhx2WToctoTQpP73z4MfzmtIDOgwnH1qjf8OdUe+y4BRMSYn87G9qhuY+w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796403775;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=DtjY2dd+NFR+xqiURxIUX9aBDHFLn2UWlq2hfF/zN0c=;
+	b=35BVgEycNu36MYIJlr8kI2YgRBde7KExyzoQAiMGZvYlfXF2m4b34tTg/Fmn7e8Yesh2
+	 w4P+yp3vK4+gzMechhqyOhVYg8C60R3zSYmduS4FyMyyPYtMHLKLOIZbTOHxa5rg37SOT
+	 KT9tIjpTVj94ZYG8klTrGqMUNvkFqHTgx5hzlPRtcK6IwJ7jJ8avKaJ23bNqSbyO+TWxY
+	 q+8g6ajvxX1kQfI1StyCU5GTOG2HV3VQ6QiLuiImawtGX5uEm8j8Y3jehRUOeTv3I5mw9
+	 rqJYEWF7EL2d7VD9qWD+t4GbhXFR4EoPDiZpbsNiQXcstdFWo0YlqWGmRNvMt3ZTicg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=luhetnZg;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kV4i0v9k;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF322606A32C;
-	Fri,  4 Dec 2026 12:14:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDE9C606A322;
+	Fri,  4 Dec 2026 17:02:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=luhetnZg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B635C1F00897;
-	Fri,  4 Dec 2026 12:14:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kV4i0v9k
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 12DC01F00A0F;
+	Fri,  4 Dec 2026 17:02:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796386478;
-	bh=iAHCjCGRp8ZQBXqOP7cLU2sDvcwPQDiGJn80QkimHgM=;
-	h=Date:Subject:From:To:Cc:References:In-Reply-To;
-	b=luhetnZgOcKdzLTxaxuHk3nm7f4svGx4oUHLeywrFYHeKU3StAoJJix3W74BtMQlK
-	 m+9uCY4JisuZ9ZOSpw+QpxeaXAzUNBIDdOjcPo9okwa3bv8ibMeWstj6l1hwL4ywh7
-	 nabirfUJAaoHRmMJd09uBWIp5pDlNwX7LM/hLD2T+/A3LK6c1XYZi3ZRzrR6cQQTad
-	 RKFoHyEQiGuy/Q3B6xaJ3cLzaQYlMYUFKThMQ/tr388E+i2v43ZAJxPWeE/5yakGNT
-	 DWil6ZNt98C7iJrZJCxGzWhfD4QIncKY0cBu9oE/e6iVqrlEn61j7Irk0ia2T8s4FH
-	 0yhupnYicgpQg==
-Message-ID: <f5d1a2bc-33f7-4681-95fc-4397277c9d6f@kernel.org>
-Date: Fri, 4 Dec 2026 13:14:35 +0100
+	s=k20260515; t=1796403775;
+	bh=DtjY2dd+NFR+xqiURxIUX9aBDHFLn2UWlq2hfF/zN0c=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=kV4i0v9kyn4GF7CxpO6KbPAIGLln/abdkGfOHvE+dlYyrCN3nWofvwPrybYC95j7D
+	 CFg1Z0ag/7MT+MvwLUC2R069/blVd3rHNJl97ZQnQ0y43ZXgIMmd95UnsWyuSYkQb4
+	 u/P/wF6pjH+ZIWEyZusNgjTL+RpRT2MLgI7w8HCeZg6OC/O8ziYIVkzpNzrUUMQDCk
+	 HkJhdUuRcFPc60UEaLF+l0ZOtF/2rhUqVQXLxTgeLcrsOOes2FTESFbG9V5p/ECmba
+	 NTgTEG1ktMc4NTap2wonrwVv2JIRH37+veF51tK3GnTjE7OMjgk61ywxEjB+RkL6Yv
+	 hrPPgbD/lI1yQ==
+Date: Fri, 4 Dec 2026 17:02:46 +0000
+From: Simon Horman <horms@kernel.org>
+To: David Laight <david.laight.linux@gmail.com>
+Cc: Xuanqiang Luo <xuanqiang.luo@linux.dev>, netdev@vger.kernel.org,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	John Fastabend <john.fastabend@gmail.com>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	Matthieu Baerts <matttbe@kernel.org>,
+	Mat Martineau <martineau@kernel.org>,
+	Geliang Tang <geliang@kernel.org>, David Ahern <dsahern@kernel.org>,
+	Ido Schimmel <idosch@nvidia.com>,
+	Stanislav Fomichev <sdf@fomichev.me>,
+	Neal Cardwell <ncardwell@google.com>,
+	Kuniyuki Iwashima <kuniyu@google.com>,
+	Pablo Neira Ayuso <pablo@netfilter.org>,
+	Florian Westphal <fw@strlen.de>, Phil Sutter <phil@nwl.cc>,
+	bpf@vger.kernel.org, linux-kernel@vger.kernel.org,
+	mptcp@lists.linux.dev, netfilter-devel@vger.kernel.org,
+	coreteam@netfilter.org, Xuanqiang Luo <luoxuanqiang@kylinos.cn>
+Subject: Re: [PATCH net-next v1 0/6] net: avoid stack canaries in TCP/IPv4
+ fast paths
+Message-ID: <20261204170246.GA192805@horms.kernel.org>
+References: <20261124130631.1886963-1-xuanqiang.luo@linux.dev>
+ <20261126102058.1fecf50f@pumpkin>
+ <bffee809-2992-40eb-97c7-72d919de0aed@linux.dev>
+ <20261127104100.3c915088@pumpkin>
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -51,77 +85,82 @@ List-Unsubscribe: <mailto:mptcp+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird Beta
-Subject: Re: [PATCH mptcp-next mptcp-net v7 6/6] mptcp: count the DATA_FIN in
- mptcp_inq_hint
-Content-Language: fr
-From: Matthieu Baerts <matttbe@kernel.org>
-To: Geliang Tang <geliang@kernel.org>
-Cc: sashiko-reviews@lists.linux.dev, MPTCP Linux <mptcp@lists.linux.dev>
-References: <20261203-mptcp-fixes-for-siocinq-v7-0-e6d589de9cf8@kernel.org>
- <20261203-mptcp-fixes-for-siocinq-v7-6-e6d589de9cf8@kernel.org>
- <sashiko-outbox-248428@kernel.org>
- <0ac04e420bb265f1f57e8ecf0961a309ace105ff.camel@kernel.org>
- <b178238f-f013-4f9a-83e1-d38c42eb1c98@kernel.org>
-Autocrypt: addr=matttbe@kernel.org; keydata=
- xsFNBFXj+ekBEADxVr99p2guPcqHFeI/JcFxls6KibzyZD5TQTyfuYlzEp7C7A9swoK5iCvf
- YBNdx5Xl74NLSgx6y/1NiMQGuKeu+2BmtnkiGxBNanfXcnl4L4Lzz+iXBvvbtCbynnnqDDqU
- c7SPFMpMesgpcu1xFt0F6bcxE+0ojRtSCZ5HDElKlHJNYtD1uwY4UYVGWUGCF/+cY1YLmtfb
- WdNb/SFo+Mp0HItfBC12qtDIXYvbfNUGVnA5jXeWMEyYhSNktLnpDL2gBUCsdbkov5VjiOX7
- CRTkX0UgNWRjyFZwThaZADEvAOo12M5uSBk7h07yJ97gqvBtcx45IsJwfUJE4hy8qZqsA62A
- nTRflBvp647IXAiCcwWsEgE5AXKwA3aL6dcpVR17JXJ6nwHHnslVi8WesiqzUI9sbO/hXeXw
- TDSB+YhErbNOxvHqCzZEnGAAFf6ges26fRVyuU119AzO40sjdLV0l6LE7GshddyazWZf0iac
- nEhX9NKxGnuhMu5SXmo2poIQttJuYAvTVUNwQVEx/0yY5xmiuyqvXa+XT7NKJkOZSiAPlNt6
- VffjgOP62S7M9wDShUghN3F7CPOrrRsOHWO/l6I/qJdUMW+MHSFYPfYiFXoLUZyPvNVCYSgs
- 3oQaFhHapq1f345XBtfG3fOYp1K2wTXd4ThFraTLl8PHxCn4ywARAQABzSRNYXR0aGlldSBC
- YWVydHMgPG1hdHR0YmVAa2VybmVsLm9yZz7CwZEEEwEIADsCGwMFCwkIBwIGFQoJCAsCBBYC
- AwECHgECF4AWIQToy4X3aHcFem4n93r2t4JPQmmgcwUCZUDpDAIZAQAKCRD2t4JPQmmgcz33
- EACjROM3nj9FGclR5AlyPUbAq/txEX7E0EFQCDtdLPrjBcLAoaYJIQUV8IDCcPjZMJy2ADp7
- /zSwYba2rE2C9vRgjXZJNt21mySvKnnkPbNQGkNRl3TZAinO1Ddq3fp2c/GmYaW1NWFSfOmw
- MvB5CJaN0UK5l0/drnaA6Hxsu62V5UnpvxWgexqDuo0wfpEeP1PEqMNzyiVPvJ8bJxgM8qoC
- cpXLp1Rq/jq7pbUycY8GeYw2j+FVZJHlhL0w0Zm9CFHThHxRAm1tsIPc+oTorx7haXP+nN0J
- iqBXVAxLK2KxrHtMygim50xk2QpUotWYfZpRRv8dMygEPIB3f1Vi5JMwP4M47NZNdpqVkHrm
- jvcNuLfDgf/vqUvuXs2eA2/BkIHcOuAAbsvreX1WX1rTHmx5ud3OhsWQQRVL2rt+0p1DpROI
- 3Ob8F78W5rKr4HYvjX2Inpy3WahAm7FzUY184OyfPO/2zadKCqg8n01mWA9PXxs84bFEV2mP
- VzC5j6K8U3RNA6cb9bpE5bzXut6T2gxj6j+7TsgMQFhbyH/tZgpDjWvAiPZHb3sV29t8XaOF
- BwzqiI2AEkiWMySiHwCCMsIH9WUH7r7vpwROko89Tk+InpEbiphPjd7qAkyJ+tNIEWd1+MlX
- ZPtOaFLVHhLQ3PLFLkrU3+Yi3tXqpvLE3gO3LM7BTQRV4/npARAA5+u/Sx1n9anIqcgHpA7l
- 5SUCP1e/qF7n5DK8LiM10gYglgY0XHOBi0S7vHppH8hrtpizx+7t5DBdPJgVtR6SilyK0/mp
- 9nWHDhc9rwU3KmHYgFFsnX58eEmZxz2qsIY8juFor5r7kpcM5dRR9aB+HjlOOJJgyDxcJTwM
- 1ey4L/79P72wuXRhMibN14SX6TZzf+/XIOrM6TsULVJEIv1+NdczQbs6pBTpEK/G2apME7vf
- mjTsZU26Ezn+LDMX16lHTmIJi7Hlh7eifCGGM+g/AlDV6aWKFS+sBbwy+YoS0Zc3Yz8zrdbi
- Kzn3kbKd+99//mysSVsHaekQYyVvO0KD2KPKBs1S/ImrBb6XecqxGy/y/3HWHdngGEY2v2IP
- Qox7mAPznyKyXEfG+0rrVseZSEssKmY01IsgwwbmN9ZcqUKYNhjv67WMX7tNwiVbSrGLZoqf
- Xlgw4aAdnIMQyTW8nE6hH/Iwqay4S2str4HZtWwyWLitk7N+e+vxuK5qto4AxtB7VdimvKUs
- x6kQO5F3YWcC3vCXCgPwyV8133+fIR2L81R1L1q3swaEuh95vWj6iskxeNWSTyFAVKYYVskG
- V+OTtB71P1XCnb6AJCW9cKpC25+zxQqD2Zy0dK3u2RuKErajKBa/YWzuSaKAOkneFxG3LJIv
- Hl7iqPF+JDCjB5sAEQEAAcLBXwQYAQIACQUCVeP56QIbDAAKCRD2t4JPQmmgc5VnD/9YgbCr
- HR1FbMbm7td54UrYvZV/i7m3dIQNXK2e+Cbv5PXf19ce3XluaE+wA8D+vnIW5mbAAiojt3Mb
- 6p0WJS3QzbObzHNgAp3zy/L4lXwc6WW5vnpWAzqXFHP8D9PTpqvBALbXqL06smP47JqbyQxj
- Xf7D2rrPeIqbYmVY9da1KzMOVf3gReazYa89zZSdVkMojfWsbq05zwYU+SCWS3NiyF6QghbW
- voxbFwX1i/0xRwJiX9NNbRj1huVKQuS4W7rbWA87TrVQPXUAdkyd7FRYICNW+0gddysIwPoa
- KrLfx3Ba6Rpx0JznbrVOtXlihjl4KV8mtOPjYDY9u+8x412xXnlGl6AC4HLu2F3ECkamY4G6
- UxejX+E6vW6Xe4n7H+rEX5UFgPRdYkS1TA/X3nMen9bouxNsvIJv7C6adZmMHqu/2azX7S7I
- vrxxySzOw9GxjoVTuzWMKWpDGP8n71IFeOot8JuPZtJ8omz+DZel+WCNZMVdVNLPOd5frqOv
- mpz0VhFAlNTjU1Vy0CnuxX3AM51J8dpdNyG0S8rADh6C8AKCDOfUstpq28/6oTaQv7QZdge0
- JY6dglzGKnCi/zsmp2+1w559frz4+IC7j/igvJGX4KDDKUs0mlld8J2u2sBXv7CGxdzQoHaz
- lzVbFe7fduHbABmYz9cefQpO7wDE/Q==
-Organization: NGI0 Core
-In-Reply-To: <b178238f-f013-4f9a-83e1-d38c42eb1c98@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261127104100.3c915088@pumpkin>
 
-On 04/12/2026 13:12, Matthieu Baerts wrote:
-> - (Optional) The fallback condition duplicates the one from
->   mptcp_check_data_fin(): a small helper used by both would keep them in
->   sync? (I didn't check in details)
+On Fri, Nov 27, 2026 at 10:41:00AM +0000, David Laight wrote:
+> On Fri, 27 Nov 2026 15:33:15 +0900
+> Xuanqiang Luo <xuanqiang.luo@linux.dev> wrote:
+> 
+> > On 2026/11/26 at 19:20 David Laight wrote:
+> > > On Tue, 24 Nov 2026 22:06:25 +0900
+> > > Xuanqiang Luo <xuanqiang.luo@linux.dev> wrote:
+> > >   
+> > >> From: Xuanqiang Luo <luoxuanqiang@kylinos.cn>
+> > >>
+> > >> With CONFIG_STACKPROTECTOR_STRONG=y, a function that has a local array or
+> > >> passes the address of one of its locals to another function needs a stack
+> > >> canary. The canary is set up and checked on every call, also when the
+> > >> local is only used on a path that almost never runs.
+> > >>
+> > >> This series removes the canary from functions of the TCP/IPv4 fast paths,
+> > >> by returning results by value, by using storage that is not on the stack,
+> > >> or by not calling a function that has nothing to do.
+> > >>
+> > >> Patch 1 returns the two mptcp_space() values in a structure, so that
+> > >> __tcp_select_window() no longer needs a canary.  
+> > > 
+> > > While all (I think) architectures can return a big integer in two
+> > > registers (dx:ax on x86), not all ABI do the same for small structures.
+> > > For those architectures returning a struct by value is implemented by
+> > > passing the address of a hidden on stack structure.
+> > > So code generation may be worse than passing the values by reference.
+> > > I can't remember the list of architectures, mostly old ones - but not
+> > > 32bit x86 because the compiler option was set when regparm=3 was added
+> > > for 2.6.
+> > > (Note that this is different from passing small structures by value.)
+> > > 
+> > > David  
+> > 
+> > Hi David,
+> > 
+> > Good point! thanks for bringing that up.
+> > 
+> > The small-struct-by-value pattern in patches 1 and 4 follows the same
+> > approach Eric used in commit 7a4cd71fa451 ("net: add
+> > vlan_get_protocol_offset_inline() helper"), which returns a 2-field
+> > struct vlan_type_depth to avoid stack canaries in callers.
+> > 
+> > I did note the 8-byte struct ABI distinction you mentioned:
+> > - On the main 64-bit targets (x86_64, arm64, riscv64, ppc64le, loongarch64)
+> >    as well as 32-bit x86 (with -mregparm=3 / reg-struct-return), both
+> >    8-byte structs (struct mptcp_space_info and struct skb_coalesce_res) are
+> >    returned in registers and the stack canaries are dropped cleanly.
+> > - On ABIs that return structs (> 4 bytes on 32-bit ARM EABI, or any struct
+> >    on s390x) via a hidden stack buffer, it indeed falls back to a hidden
+> >    pointer. Even there, the callers previously passed *two* pointers to
+> >    locals (&space/&full_space in patch 1, &fragstolen/&delta_truesize in
+> >    patch 4), so passing one hidden 8-byte return slot should not be worse
+> >    than before, while keeping the code cleaner and type-safe.
+> 
+> There might be a subtle difference in the function itself.
+> I think the result structure gets allocated on stack and then a memcpy()
+> used to copy that to the caller's buffer during the function return.
+> That may, or may not, be faster.
+> 
+> > 
+> > That said, if maintainers prefer packing the two fields into a u64 so that
+> > even 32-bit ARM / s390x return them in registers, I'd be happy to change
+> > patches 1 and 4 to do that in v2.
+> 
+> That is horrid ... and you'd need to use a u128 on 64bit.
+> It really is a shame that C doesn't have a syntax for returning 2 integers
+> even though pretty much all ABI have always supported it.
 
-(but no need to have a dedicated commit for such small new helper: only
-create a new commit when it is a bigger move or when you need to modify
-the new helper compared to the original code → not the case here)
+I think this patch-set takes the right approach.
 
-Cheers,
-Matt
--- 
-Sponsored by the NGI0 Core fund.
+For the series:
+
+Reviewed-by: Simon Horman <horms@kernel.org>
 
