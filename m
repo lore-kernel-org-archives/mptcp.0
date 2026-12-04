@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382316;
-	b=yn/H2CTIEeKmGu9uo3tQ2398IkY3G0cSSoCvbc10GoKnOkfgDkSUXQQplxd9jUW9+oGc
-	 PhrhPlCdcrLA7iK404wvSr/cwRxib1/r+BVmYfxCrPA34G/qGwBU7WVSzZFZJcHS1ib4h
-	 YOpcNbMDlsALSt1+dB0LAXOP6ijcbfHSxxNM1dOX3ZcebtEQpkAaKcevUftQAgaHsHhCf
-	 WIoS0DEjhqMHu60R7KvLUE28xNgAuWMv+etLi1TrbXUJgi8QPP9jqgDuA+g06x+/SpsCu
-	 jrOOuHPYREI3OJPeduioMMVEjufOTWRhJI2ZBTzBYxmRWjpZAon9fjXU+jsZDYR7NWA==
+	t=1796382780;
+	b=iMq+D5ZzRMjlVALWDpURZ4wf86Ltrb8mA+YCNRpz1s0m8jR/wWxXdvrbWwDLE6eIkCdW
+	 bXOIupfsKmjMoss9opG1P5j3/wwByXOZMs3U5g3/1m1nwhGBkCwSQrIDqShNLpuJSdjyk
+	 IEisrKznJw+/yu6BXm3EhygpiRToz5sfz3ZRD6r7Ix9EO33eiYO08tIu8rauW7I6O7aws
+	 EPEFuHInER/C6iqjwaLI1Plu1jHGWUf494T1LHI3zn/dzeIxxBSXKnIO07hGgWjCTWR5u
+	 GEBfDttIAN8XjcQuk9JxumpiUdPnRSwTbEPNC7OLLmqGHQruArZYhZfjejtjV43G7IA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382316;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382780;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:Content-Language:To:Cc:References:From:Autocrypt:Organization:
 	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=S8qwLx7mxLMxpnl+QeHH6RxIja/ntT+uIRgZ9opjQx0=;
-	b=bhfh4c2GidXn0hL32DngI7uWXLdsvdKBR4pJsWtcIFrVtJCwTq8qqTcu74q6nmtPwapq
-	 xnWNe13hyGlJ4YeC7zDVS8L3jYs7kxK8FmTsxDawUaAoYHTR2tRAtPFCzBnNIUVEOu36+
-	 JBkxCsjC9/F+R7AlOGygMguj0hqEWGBkQGnXEMXuPkAGUPh/As+DAQ3jJ/YkjdMOCv3LU
-	 eaDHbpNhpC2hjNADP6taVjsluNgWLvlWlOygVEk4SKYgQZnahdAQCtT0yXP7F7L3r4UXI
-	 FVhuOagDevm1NL2tyrq3UEcMuZeuQJ8y8jq3SrawFOz+Ys4rP11ZsVCUZz7yT2Bq32A==
+	bh=nMe9hwK8/lNhUWzl6jT5RL1CAKLN3eKfeWq9vpjSM1c=;
+	b=HHnYKecNGIdPuVYgUWA+KOqq1Kw/Fihx8Uaf1HLl60mE7g47M5qDJ24CODQOv8DK5i8c
+	 S85KVPhCxKWrUDMELoEDik6GSqFxLsaQ4XbOCubzPqMTwKaj00botKsHskNncc9+AFl0V
+	 LOX8hnki3Ywbwq8NBG/W6M+zOgCFy2jbH3N/qrlQIj5VhneGXfoo7khheDhsiwmzzNloJ
+	 gVanDa6hVJnixvljZz0CB09vAzBvWP2y8AWngtQYx++w/UU1SofXne3nTZpHlQybw7FWL
+	 7+lyZqYtTLbKcojHhDUMhuUoy3Gpig+j2sGgq9mPwyXz0fKjQSIPtFJzb9MEfjA579Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FjlPKf5F;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fAACeo4F;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1EA72606A333;
-	Fri,  4 Dec 2026 11:05:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91B63606A32C;
+	Fri,  4 Dec 2026 11:13:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FjlPKf5F
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5A6551F0092C;
-	Fri,  4 Dec 2026 11:05:13 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fAACeo4F
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 281421F000C2;
+	Fri,  4 Dec 2026 11:12:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796382315;
-	bh=S8qwLx7mxLMxpnl+QeHH6RxIja/ntT+uIRgZ9opjQx0=;
+	s=k20260515; t=1796382780;
+	bh=nMe9hwK8/lNhUWzl6jT5RL1CAKLN3eKfeWq9vpjSM1c=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=FjlPKf5FJcs3+h7wG71DhGvbLJk4LPfoyay68FoMa50w4954hMBXhgEYmGgaAB7ex
-	 lOwAu86cVqHWVtjzla83Gm4Y53GT1fJ+jNXmJox9vbnwQAw2DTGRUMWrzJLADvECvi
-	 2Rc3l+UlgmPeearuWVWpnxs1wwxMaxF9GgVPH753148UbG8me4JY2BcbOyHngVT3QR
-	 7OIWqf1UkkcbjoFe1VJ1h6ZtZFSdKFwyu9H2RDD/iRn+CoPS4/fIrmha2rkM78lWz7
-	 fN+dR91sg1JqBDmnyAWkiPdoprspzuoSM7dmh/jwbo8Ws222K8q7INs1flMSIqun1e
-	 vSxuDzreZ4NFA==
-Message-ID: <d021e6e0-1c96-40f0-8aca-e6096761eb85@kernel.org>
-Date: Fri, 4 Dec 2026 12:05:09 +0100
+	b=fAACeo4FVzscSUqxtZg3T3nyxNdbTZdN2GbRTSX1omYxRrpb9GQis2iB4siZlUb4A
+	 kZ0LC0OLACryDfs0bAQLjTZlCSH3hQ09/HspQ7jRx9pFV7LHjf7vtlPKJOI5pguvcI
+	 Unu4pA/fbifuFaOh9lCH5/elLmQ/KmDSZH/p84RYT9bpf8VYB4db+z1tV6YsoORQl9
+	 OvuHnUeFn70RoGE3U7OvprlXd6xpWa0puAAFsmwPpVlLMEWqGxqpZ9fopj0GOTO5r/
+	 m5bo7t0teN8hRAgR1+t9X2ndoFrXgmT+4R6RWbd1j+Ft/fqY9PbZUPIHOE80B6VyFk
+	 jU3F7DLLaFpxg==
+Message-ID: <e9f1a43d-f00a-4a79-aa11-b8e5a2a9567e@kernel.org>
+Date: Fri, 4 Dec 2026 12:12:57 +0100
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -52,17 +52,15 @@ List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird Beta
-Subject: Re: [PATCH net] mptcp: pm: preserve the port when removing ID 0
+Subject: Re: [PATCH mptcp-net] mptcp: check app-limited status on subflow
+ sends
 Content-Language: fr
-To: Kyuwon Cho <kyuwon.cho@skku.edu>
-Cc: Mat Martineau <martineau@kernel.org>, Geliang Tang <geliang@kernel.org>,
- "David S . Miller" <davem@davemloft.net>, Eric Dumazet
- <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>,
- Simon Horman <horms@kernel.org>, Kalpan Jani
- <kalpan.jani@mpiricsoftware.com>, netdev@vger.kernel.org,
- mptcp@lists.linux.dev
-References: <179633974213.577499.3953204420789445318@skku.edu>
+To: Lin Lei <llleigoing@gmail.com>
+Cc: gang.yan@linux.dev, Geliang Tang <geliang@kernel.org>,
+ MPTCP Linux <mptcp@lists.linux.dev>, sashiko-reviews@lists.linux.dev
+References: <20261204020611.3657002-1-llleigoing@gmail.com>
+ <a4fd047804d037db1e66bd4c3931e7e5f73db453@linux.dev>
+ <20261204104336.3774965-1-llleigoing@gmail.com>
 From: Matthieu Baerts <matttbe@kernel.org>
 Autocrypt: addr=matttbe@kernel.org; keydata=
  xsFNBFXj+ekBEADxVr99p2guPcqHFeI/JcFxls6KibzyZD5TQTyfuYlzEp7C7A9swoK5iCvf
@@ -108,88 +106,38 @@ Autocrypt: addr=matttbe@kernel.org; keydata=
  JY6dglzGKnCi/zsmp2+1w559frz4+IC7j/igvJGX4KDDKUs0mlld8J2u2sBXv7CGxdzQoHaz
  lzVbFe7fduHbABmYz9cefQpO7wDE/Q==
 Organization: NGI0 Core
-In-Reply-To: <179633974213.577499.3953204420789445318@skku.edu>
+In-Reply-To: <20261204104336.3774965-1-llleigoing@gmail.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-Hi Kyuwon,
+Hi Lin, Gang, Geliang,
 
-Thank you for sharing this patch.
-
-On 04/12/2026 06:11, Kyuwon Cho wrote:
-> The ID 0 removal path copies the MPTCP socket's local address, then clears
-> its port before looking for a pending ADD_ADDR.  An ID 0 ADD_ADDR that was
-> announced with a port is stored with that port
-
-I think the root cause of your issue is there: an ID 0 ADD_ADDR
-shouldn't be announced with a port: the ID0 is a bit special: it is
-linked to the initial subflow IP address and port. It should then use
-the "default" port (set to 0 then), the one linked to the msk, so the
-initial one.
-
-> so removal misses the
-> entry.  A later announcement of the same address finds the stale entry and
-> warns:
+On 04/12/2026 11:43, Lin Lei wrote:
+> Hi Gang,
 > 
->   WARNING: net/mptcp/pm.c:451 at mptcp_pm_announced_alloc
->   RIP: 0010:mptcp_pm_announced_alloc (net/mptcp/pm.c:451)
->   Call Trace:
->    mptcp_pm_create_subflow_or_signal_addr (net/mptcp/pm_kernel.c:377)
->    mptcp_pm_nl_add_addr_doit
->      (net/mptcp/pm_kernel.c:983 net/mptcp/pm_kernel.c:1049)
->    genl_family_rcv_msg_doit (net/netlink/genetlink.c:1114)
+> On Fri, 04 Dec 2026 09:08:29 +0000, gang.yan@linux.dev wrote:
+>> It seems to address the same issue like a recent patch from Geliang [1]. Right?
+>>
+>> If so, could you plase test your scenario based on Geliang's patch, share your
+>> test results on that thread, and add your Tested-by tag if it works for you.
 > 
-> Use the port supplied with the removal request.  Portless removals continue
-> to use zero, while port-specific entries can now be found and removed.
+> Yes, it is the same issue, sorry I missed Geliang's patch!
 > 
-> Fixes: 2ac7d6e62076 ("mptcp: pm: kernel: drop pending ADD_ADDR when removing ID0")
-I started working on a fix when this patch was sent upstream. I was
-doing that:
+> I tested Geliang's patch [1] with our MPTCP + BBR scenario (as well as
+> the rwnd-limited bulk case Sashiko pointed out on mine) and it works
+> well.
 
-================================= 8< =================================
-diff --git a/net/mptcp/pm_kernel.c b/net/mptcp/pm_kernel.c
-index d3014bf57bf3..cd9df9f56d96 100644
---- a/net/mptcp/pm_kernel.c
-+++ b/net/mptcp/pm_kernel.c
-@@ -314,6 +314,7 @@ static void mptcp_mpc_endpoint_setup(struct mptcp_sock *msk)
- 	pernet = pm_nl_get_pernet_from_msk(msk);
- 
- 	mptcp_local_address((struct sock_common *)msk->first, &mpc_addr);
-+	mpc_addr.port = 0; /* entries for ID0 don't have a specific port */
- 	rcu_read_lock();
- 	entry = __lookup_addr(pernet, &mpc_addr);
- 	if (entry) {
-@@ -368,7 +369,7 @@ static void mptcp_pm_create_subflow_or_signal_addr(struct mptcp_sock *msk)
- 
- 		/* Special case for ID0: set the correct ID */
- 		endp_id = local.addr.id;
--		if (endp_id == msk->mpc_endpoint_id)
-+		if (endp_id == msk->mpc_endpoint_id && local.addr.port == 0)
- 			local.addr.id = 0;
- 
- 		/* If the alloc fails, we are on memory pressure, not worth
-@@ -409,7 +410,7 @@ static void mptcp_pm_create_subflow_or_signal_addr(struct mptcp_sock *msk)
- 		__clear_bit(local.addr.id, msk->pm.id_avail_bitmap);
- 
- 		/* Special case for ID0: set the correct ID */
--		if (local.addr.id == msk->mpc_endpoint_id)
-+		if (local.addr.id == msk->mpc_endpoint_id && !local.addr.port)
- 			local.addr.id = 0;
- 		else /* local_addr_used is not decr for ID 0 */
- 			msk->pm.local_addr_used++;
-@@ -975,6 +976,7 @@ static int mptcp_nl_add_subflow_or_signal_addr(struct net *net,
- 
- 		/* if the endp linked to the init sf is re-added with a != ID */
- 		mptcp_local_address((struct sock_common *)msk, &mpc_addr);
-+		mpc_addr.port = 0; /* entries for ID0 don't have a port */
- 
- 		lock_sock(sk);
- 		spin_lock_bh(&msk->pm.lock);
-================================= 8< =================================
+Sashiko also has a few comments about that one.
 
-Could that help for your case? (Note: not tested, it might break
-selftests / packetdrill tests: you might want to validate the whole
-test suite with: https://github.com/multipath-tcp/mptcp-upstream-virtme-docker)
+Note: I'm working on a series that improves the performances (but it is
+on top of a huge pile of fixes, so we might need to be patient). To
+avoid working on conflicting areas, we might need to sync. I could
+eventually share my WIP work on a branch somewhere once I manage to send
+the current fixes patches I have.
+
+> Please mark my patch as Superseded.
+
+Done.
 
 Cheers,
 Matt
