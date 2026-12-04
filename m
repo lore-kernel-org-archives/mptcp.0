@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796385911;
-	b=R3xlh+UubGpVYmEgbg8fateSrnmzur5qj/axMY5itMuYoZ3CVbC17ApaYOxQoTiPehTb
-	 oT+5jqleljToxQ7sKjEFiple7qib+cv9PnjywqoE6RmWEEQtKjYw2+SDNUOImB/FTWKgK
-	 ZxKVtUYlaW5eddpBmS+bfJdHSbisMXjuGpWm9grmCkWcw4YG/+yuaGgU9Shcr0Yaewxvu
-	 Le2UQ5DesGoVt3k13Ja0gJmgwrEPUgty30+ilckqNSaSaR+k6EKYVCUTiiGezoJCwyS9p
-	 wSrghZfP69lmJJXMj5tLIiRTLxHDoO6ytA3yBTecrbKLnoo/jFILWt/EaiSKH5WI9mQ==
+	t=1796385921;
+	b=nVg+cNvtY6z8ZV/dhAfyYAGuluabZPUVwIIEpvq2gnLUjwIz4WKPyU1eZYrqgTsHlIX+
+	 8+CNGWEBQynFPVQ89s2tfGTkU03vqJHjHL6kRTWJJNXnLCZLEKetb8ATw2bSy9W8jIrut
+	 C4mRp15pb6VWzNSYjUhuqxsiLiJRlZIUNU7UrV8s4+VjK5rAEgT5luMt3132VE1Ek7KOA
+	 iNWrDZp4Vrm5PrjnN1guXbqbMvFsocxEb3efoVOYiz8XpFTEM0O7qK8B2beqVpNUAYXkC
+	 TlP4F7PyTTnFdtKqmkFYqsquTVhBuObmSgHsIbXenkADHVleevZiVOGMWuB11zUs6bQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796385911;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796385921;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:Content-Language:To:Cc:References:From:Autocrypt:Organization:
 	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=l7C+Qwi0xUACXPrvV1vg/ZJ3s3LHQzjcS9ui3NL/MlU=;
-	b=obd7EEpt8rKJA/biBM13pmQ24cwcv5nAwqgJJokHVSllJmcr3mH04H93OQVTtXcQmPkf
-	 hEqw3U7kmPFHObeEMQGfHf0H/GaYumNiMpT0m+Tlq4nFX+V1XpdcTRBoeNtxYz9Ht0DMc
-	 C4VmHiLSLxIfpW6jM5cNaf8Ln+tzM7aP9HFHHdJPCzTd+Cr2370pXut9aA6ZS+XTLiLqT
-	 vCWluWaUND0/t46RB1ZKaePTh4IVf58qyaFN5RJ3CM82P66wPToiLdTnunbohErSgZg/x
-	 TmWmhGN3xii0nCzkgYsc9N+OkNF6vXJ4QUdyWcQjjLxzJDSR+cHKOuOilemksjhyAFQ==
+	bh=FpsXXdzr+yWmX6zyt4W0P7/9LNGYy3ZwDR2czC72WPw=;
+	b=oa1aImRcabeJIcEaBv4GrtjuyznRKQH+FUIVQkWpaZPbIn3V+I3HgVqhjrTHyjHpYvmy
+	 bkSGqNgscxFVt1b9usPzFN2aFqx+sCzQ/cBZ7mqiOUmbjb0gXWbbykdLJvpgTfTiKJIUV
+	 0whuULdNl743KpQT6lv9Kv61YIbrtYboIaPBVt0lf/kddvOvs4oHmRBwweDqqZgIIpSrq
+	 7Rjn6gUYOv68Hu2JRB037hSwfkyu7YL64PHFBZx1BHD+ScGDCLvzSBqRORYCN92q2cuUD
+	 mohDVFqjJvmJHt3r5w/yI2df+JHRFGEWuhmzgxfQXVlLiop3TEAyNmzjjd2dOZXyXSQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N8fUOGYd;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="BcC/YzPp";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02298606A337;
-	Fri,  4 Dec 2026 12:05:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D844606A32F;
+	Fri,  4 Dec 2026 12:05:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N8fUOGYd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 631721F00931;
-	Fri,  4 Dec 2026 12:05:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BcC/YzPp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6D6911F000C2;
+	Fri,  4 Dec 2026 12:05:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796385910;
-	bh=l7C+Qwi0xUACXPrvV1vg/ZJ3s3LHQzjcS9ui3NL/MlU=;
+	s=k20260515; t=1796385920;
+	bh=FpsXXdzr+yWmX6zyt4W0P7/9LNGYy3ZwDR2czC72WPw=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=N8fUOGYdDvGaoX96qTmMQ/bZdHlzQJxapZhI69FrooU7cPfdRXvJxwZbZhlFbI7Dp
-	 /Sq+aUS3EC18QXTk+BM2kSf1clp27DM8J7lSJnaHShLvvlpPWWEaxXqawVUYZERHYY
-	 edQkZw5zdF/aaGW/Vfrsvha4Ta76KTgS5tZuT+O61lPsRZT12yw8Le9iI6DTEYh1Um
-	 sTX6GTBd9dp69eFN0lwc2NxK4CxsVKwe1p4WLCK8BzOlgwIV11anAemtzy9Mtf91Ah
-	 1ds1FBtDm7n1VRF4JFdZcycFgbdKK43gU4PpV2xeXx9tTBsnNeXjB3Bp6Zmoa6WYMQ
-	 CTH/fZSuaGMvw==
-Message-ID: <ff3edfde-7e8a-4093-9da5-f2c3370ca6fc@kernel.org>
-Date: Fri, 4 Dec 2026 13:05:05 +0100
+	b=BcC/YzPp1kr9m+2dfPIkPIdDm0TR4gv79CbXJRH4hD4qdwx9tWyoUGvgcigZ40zUt
+	 Atd83GW7jsY1+ppcPI1p6EVSZnJ1PtA9kr5hMIMTedfS98AZ1hxW1cISmERiWdLSRi
+	 XEBl9mhfdQkr5NH4wrZTYbr7JioTUrgXEHoPIg1Fh8dnzOulCf9LSfBg7fhtfDqX9u
+	 YGGYRdXCbL/+ptI8SNSV5vLgfHZ7vovlLGRFC+ypREEhqVQbwqlOb/wFOkBLHKbA2L
+	 4a/EgHrbsJzEnqUroGGBa3Kfe/JR4+lhW1Cnimk+iCQXLYW49SE0+evH8dKv7Ey9Xr
+	 r5ABDWH7RRLNg==
+Message-ID: <4a5a9f5b-83f4-48cc-8e5d-ea5cb4cf3f14@kernel.org>
+Date: Fri, 4 Dec 2026 13:05:14 +0100
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -52,15 +52,16 @@ List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird Beta
-Subject: Re: [PATCH net 6/9] mptcp: wake up blocked senders when no sf left
+Subject: Re: [PATCH net 7/9] mptcp: reclaim forward memory after coalescing
+ skbs
 Content-Language: fr
 To: netdev-bot+sashiko@kernel.org
 Cc: martineau@kernel.org, geliang@kernel.org, davem@davemloft.net,
  edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
  horms@kernel.org, dcaratti@redhat.com, netdev@vger.kernel.org,
  mptcp@lists.linux.dev, mason@kernel.org, stable@vger.kernel.org
-References: <20261202-net-mptcp-misc-fixes-7-4-rc7-v1-6-9f03efcb1a17@kernel.org>
- <179633471458.3146.5840974819566449849@kernel.org>
+References: <20261202-net-mptcp-misc-fixes-7-4-rc7-v1-7-9f03efcb1a17@kernel.org>
+ <179633471597.3146.16650809270259188045@kernel.org>
 From: Matthieu Baerts <matttbe@kernel.org>
 Autocrypt: addr=matttbe@kernel.org; keydata=
  xsFNBFXj+ekBEADxVr99p2guPcqHFeI/JcFxls6KibzyZD5TQTyfuYlzEp7C7A9swoK5iCvf
@@ -106,7 +107,7 @@ Autocrypt: addr=matttbe@kernel.org; keydata=
  JY6dglzGKnCi/zsmp2+1w559frz4+IC7j/igvJGX4KDDKUs0mlld8J2u2sBXv7CGxdzQoHaz
  lzVbFe7fduHbABmYz9cefQpO7wDE/Q==
 Organization: NGI0 Core
-In-Reply-To: <179633471458.3146.5840974819566449849@kernel.org>
+In-Reply-To: <179633471597.3146.16650809270259188045@kernel.org>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
@@ -116,20 +117,16 @@ On 03/12/2026 22:51, netdev-bot+sashiko@kernel.org wrote:
 
 (...)
 
-> [Severity: High]
-> Can a blocked send() still hang forever if the only remaining subflow is
-> msk->first and the path manager closes it gracefully?
+> [Severity: Low]
+> This isn't a bug, but after this change the two comments in
+> mptcp_try_coalesce() disagree about the 'from' skb. Each one is wrong for
+> one kind of caller.
 
 (...)
 
-> Should this path re-check "all subflows closed" when a FIN-shut first
-> subflow later reaches TCP_CLOSE, even with close_event_done set? Or
-> should it arm the close timeout here?
-The latter. This is a separate issue, so for another patch. It is fixed
-by a patch already in the MPTCP tree, for a next batch:
+> Could the comments in mptcp_try_coalesce() be updated to cover both cases?
 
-
-https://lore.kernel.org/20261124-mptcp-cmason-fixes-v3-9-416c0920c73f@kernel.org
+Yes, this can be done in net-next.
 
 Cheers,
 Matt
