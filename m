@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796420710;
-	b=U4d7f4P7xaOtioqnB74OREZsbS6idmlclWB+zM+t/F7JY7F4ff3Bi21Q/ioPRGAVx4l/
-	 0DzaNphL9ORAYzMQoBZs6w/5Ap6yZGhTVk387gfv2pcgji6GYTc4faci1uwj9ZrVOz2sT
-	 8+T4wlhWep/MAWKBnff19VuZuANoA+TpOcFXCM3ypi/g5vxj0lfiidEw4dcwuX2OlcY4E
-	 +ypjapqQYcHVoTIYh84XQn+LAIr2f4mmlk4ZNTCDyYQ5r5cKsnEIiEKBfkJ4FJpU6Umf/
-	 /+xMoktcl73toqrNp4NVYScLTfNdmpCSYJBrElWYOl+NdXbeiVCcXX5qU0AB87DllZA==
+	t=1796420714;
+	b=Jp+F7gSY0vjQZUHm6EDXT+uWjpcrcmjisf4A60L8ITHtSa+Q/sMzViLy1mShhB0LKOTU
+	 OAYrtmrCM/0YEFhqdOxt6puiniJaqIa36uyGKck8owhVy5mgvxTJB/J2EfeoQ0xcKfnCi
+	 it+LQtW2gpd+WwM8xMI9wHXboHCjgtp5yu3xTrGXCKWZNFMnJxqltWMNGZKX1SP5bvIV+
+	 1cmMCg0AGBmaSzb59uMEBbakZtZEujb0HJBT4JlKHpHKzNdIztW+6JJFlGgrxg/SvyoSe
+	 ZMM1vyHHjQE7tTH+asKA4eIS040u/7YLOxlMAe0hPaebtIPK8whKZW+VQAhgY2iwphw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796420710;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796420714;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=B3As8HDg5QUNU7oC8xi2KgBi3VbA/SVV3dxBgp8OeIo=;
-	b=dnC5zt1j/lOfBOk/Mpmucx0Iu4b2K//9Cu0tmCC/DiXBvxXkwn9gc6vUKvmReu6ocKHs
-	 rce8YPGRMDzkpR1HyljiJHwV65oJ/JWfXw3DWCAAq9C0Kr1ChjqJundqM4s0Ln/iBcR2i
-	 zvA19bt6N56Xf770fsJsWZtm9DJVDFDLoyo45hyzt3xOLgf2MF/RlxTr0TZQAmbw0nP27
-	 MjHXshMOqnp8UE5Lz3qghsHEoKGLYbvqYh5EMBi86fWCcSwyFeD8uflaQSiIh6C63STYQ
-	 1Vdys2eCCcZ8dtdoRpYdob+5iSus5bjj+j9i3lC2vsfiqBIR9mpe7QettTVUHrQCPdg==
+	bh=NWKHM7M44Z9Yd9bVMZM3XGr7V6dGzAFzSVxZlo6gsO0=;
+	b=4x5kCv0WBdN1YHWNdkCbRIYqX14sw7PIKd9B3dOxFIv9ly9owbe93qhnyXlPHb+DrwkI
+	 Iu2synbrHmiUmKCy+1crCI6su0uRb90kd8K/zUzDjjun0oVGcRfuOhsDnWNQgtnqmNwzW
+	 hi22z1OBZ4s4LdLzIWTwuj5TmX2m9nmu24nE0Bl0I+LR2QUZPO/5nck/yOwjpgSiL9uAk
+	 yZk0XaIQ/TGEewg/X2+mRrq9NGYMTkdiOJLCNdfjApqITeOCa+94Wdrj2sjQfO/utofyl
+	 40hdgshZWlnTqJD05ZAzXdzArgTKTIIMXLJjkCIhLU3qQnCYi8/VQ0A2Pm3GM9tGzCw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=laJYZA9U;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="OJzH2OM/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75A00606A32D;
-	Fri,  4 Dec 2026 21:45:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74BD1606A330;
+	Fri,  4 Dec 2026 21:45:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=laJYZA9U
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D41E61F00A13;
-	Fri,  4 Dec 2026 21:45:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OJzH2OM/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B15BF1F00A06;
+	Fri,  4 Dec 2026 21:45:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796420710;
-	bh=B3As8HDg5QUNU7oC8xi2KgBi3VbA/SVV3dxBgp8OeIo=;
+	s=k20260515; t=1796420714;
+	bh=NWKHM7M44Z9Yd9bVMZM3XGr7V6dGzAFzSVxZlo6gsO0=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=laJYZA9UhpsHvf3tW28jBQ/oq0AzCS23WB8UhLiUrXFOyO7nKAxsuzQSLNWNqDDzC
-	 I4hy/133MXk80vDRGfN+JSzZ3HLMmnBouDC6MXK2ttnv+xnM0/36/PyE7aooFx3dmq
-	 +SKpxpgiqyZ6/Ei0jM4dtDIDmEpxLaCPcInLR2mhTvfkhJuZ1zsftPyEh8htQdvVAX
-	 Wd13+QVQ8rExPZqujohl5ETvEi7+TOK1/4PzBxT0NyqtsesJfDdKgkuLbAxJ89jCNh
-	 aP/FlkzWsEWs9dBDa89AlvX7c95DcbAI/BcCJn6Nq1DSAnMKeLp7KDK4u/MtpCPPU6
-	 d05ZxnjUmiZLw==
+	b=OJzH2OM/TSjTstO0rbTfpAs/ZvuVI5OfP6RjCNO3mbMeLckS0FVzVlI/OTmuHfW+4
+	 BrSwgSJynMrvHu7luskJSdAPA7OwrJRaHuFnj2SMr/CmqTZSjgc0amk/14EARQjbG/
+	 AkeAMyosHazw8gqyncmEdxBgSbvwyvgblHpQ0jXEHE9VrwN8Zf+i9lkpMMe5I1pbJb
+	 xb5Ib8J6MXqvqb2bBbSTknFqKvl6aEh25HPlboGfSoqvcyeRfgBi85ah0b4oV8OLqh
+	 UNuYFNQbycGD6E07TnHlW1ZJM8DgPbKcCp9+Py3PYY4TadacwhNFmmZX0eYZZ4ZRan
+	 fxpdpSay/e1IQ==
 From: "Matthieu Baerts (NGI0)" <matttbe@kernel.org>
-Date: Fri, 04 Dec 2026 22:44:36 +0100
-Subject: [PATCH net-next 04/10] mptcp: pm: keep an RM_ADDR when computing
- the MSS
+Date: Fri, 04 Dec 2026 22:44:37 +0100
+Subject: [PATCH net-next 05/10] mptcp: annotate lockless access to
+ msk->scaling_ratio
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -55,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261204-net-next-mptcp-misc-feat-7-5-v1-4-1449de51adae@kernel.org>
+Message-Id: <20261204-net-next-mptcp-misc-feat-7-5-v1-5-1449de51adae@kernel.org>
 References: <20261204-net-next-mptcp-misc-feat-7-5-v1-0-1449de51adae@kernel.org>
 In-Reply-To: <20261204-net-next-mptcp-misc-feat-7-5-v1-0-1449de51adae@kernel.org>
 To: Mat Martineau <martineau@kernel.org>, Geliang Tang <geliang@kernel.org>, 
@@ -66,120 +66,142 @@ To: Mat Martineau <martineau@kernel.org>, Geliang Tang <geliang@kernel.org>,
  Florian Westphal <fw@strlen.de>
 Cc: netdev@vger.kernel.org, mptcp@lists.linux.dev, 
  linux-kselftest@vger.kernel.org, 
- "Matthieu Baerts (NGI0)" <matttbe@kernel.org>
+ "Matthieu Baerts (NGI0)" <matttbe@kernel.org>, 
+ Quanye Yang <quanyeyang@proton.me>, Steven Rostedt <rostedt@goodmis.org>, 
+ Masami Hiramatsu <mhiramat@kernel.org>, 
+ Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, 
+ linux-trace-kernel@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=4024; i=matttbe@kernel.org;
- h=from:subject:message-id; bh=tBXfnvNd8kfxlEdeWXbp7pEWazpGyeVGT3s+rGnaITY=;
- b=owGbwMvMwCVWo/Th0Gd3rumMp9WSGLKFTQKD+LPspnJn8le/2PD7sFJGtp4O+xThF3aT9T00E
- pL+KOV2lLIwiHExyIopski3RebPfF7FW+LlZwEzh5UJZAgDF6cATOQ3KyPDsjtZ+gfLsh7IX6zP
- VazI6Zz+uF766Eul7QzC7YfdPSOmM/yPd8//JLIwNCZvbdTb3ecvz9gxUSvhvNgv1llpx66KXbn
- NCAA=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=5071; i=matttbe@kernel.org;
+ h=from:subject:message-id; bh=mHhGhGc+gdhznL0rqUjAIT5dEQmps+TK03UI5Spg3q4=;
+ b=owGbwMvMwCVWo/Th0Gd3rumMp9WSGLKFTYJ6939Y8v1TqGnbtsAfN5ceXn6263lmoZnzthOpC
+ 7Q57/663FHKwiDGxSArpsgi3RaZP/N5FW+Jl58FzBxWJpAhDFycAjCRY+kM/5QDrs5c4jfhqvIZ
+ 6ZU2CXOvSupLyH9RiBXi5uhpfSPGF8jI8NR1ZfW+cz0vFxzSaE9xuVscf6Fz1ctlxz5uTJxx7PR
+ MHRYA
 X-Developer-Key: i=matttbe@kernel.org; a=openpgp;
  fpr=E8CB85F76877057A6E27F77AF6B7824F4269A073
 
-tcp_current_mss() calls mptcp_established_options() without skb, to
-know the size of the options. A pending RM_ADDR was then taken: its
-signal bit was cleared, and RmAddrTx was incremented, but it was not
-sent. The peer then never learnt that the address was not valid any
-more. An ADD_ADDR is not affected: it is only sent with a pure ACK.
+From: Quanye Yang <quanyeyang@proton.me>
 
-Without skb, only reserve the size of the RM_ADDR, and keep it pending
-for the packet that will be sent.
+mptcp_rcv_rtt_update() writes msk->scaling_ratio from BH while holding
+the msk data lock (sk->sk_lock.slock). mptcp_cleanup_rbuf() reads the
+same byte via mptcp_win_from_space() after mptcp_release_cb() drops
+that lock, so it can run concurrently with the RX path.
 
-This issue has been reported by Clashiko, while reviewing commit
-"mptcp: pm: don't drop an RM_ADDR because of an ADD_ADDR", and
-confirmed with a script: data was sent while the RM_ADDR was pending.
-RmAddrTx was then 1 on the sender, but RmAddr 0 on the receiver.
+KCSAN reports:
 
-Fixes: 5cb104ae55e9 ("mptcp: add the outgoing RM_ADDR support")
+  BUG: KCSAN: data-race in mptcp_cleanup_rbuf / mptcp_data_ready
+
+  write to 0xffff888014978790 of 1 bytes by interrupt on cpu 1:
+   mptcp_rcv_rtt_update net/mptcp/protocol.c:1045 [inline]
+   mptcp_data_ready+0x1c1/0x4d0 net/mptcp/protocol.c:1062
+   subflow_data_ready+0x271/0x350 net/mptcp/subflow.c:1536
+   tcp_data_ready+0x92/0x2c0 net/ipv4/tcp_input.c:5604
+   tcp_data_queue+0x1236/0x26c0 net/ipv4/tcp_input.c:5694
+   tcp_rcv_established+0x695/0x1fb0 net/ipv4/tcp_input.c:6689
+   tcp_v4_do_rcv+0x356/0x6e0 net/ipv4/tcp_ipv4.c:1854
+   tcp_v4_rcv+0x1b04/0x26b0 net/ipv4/tcp_ipv4.c:2248
+
+  read to 0xffff888014978790 of 1 bytes by task 2624 on cpu 0:
+   mptcp_win_from_space net/mptcp/protocol.h:421 [inline]
+   __mptcp_space net/mptcp/protocol.h:431 [inline]
+   mptcp_cleanup_rbuf+0x8a/0x380 net/mptcp/protocol.c:680
+   mptcp_release_cb+0x375/0x900 net/mptcp/protocol.c:3889
+   release_sock+0x100/0x150 net/core/sock.c:3866
+   sk_wait_data+0x141/0x2f0 net/core/sock.c:3314
+   mptcp_recvmsg+0x6cd/0xd50 net/mptcp/protocol.c:2496
+
+  value changed: 0xd0 -> 0xd5
+
+  Reported by Kernel Concurrency Sanitizer on:
+  CPU: 0 UID: 0 PID: 2624 Comm: syz.7.22 Not tainted 7.3.0-rc1-gbaff4b3d06ef #77 PREEMPT(full)
+
+The u8 EWMA is used only to convert sk_rcvbuf occupancy into an
+advertised window. A slightly stale ratio is acceptable, so annotate
+the lockless accesses with READ_ONCE()/WRITE_ONCE() instead of
+widening the data lock. Do the same in mptcp_space_from_win(), which
+reads the same field from DRS and SO_RCVLOWAT.
+
+Fixes: d2000361e4dd ("mptcp: better mptcp-level RTT estimator")
+Reported-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
+Closes: https://github.com/multipath-tcp/mptcp_net-next/issues/634
+Signed-off-by: Quanye Yang <quanyeyang@proton.me>
+Reviewed-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
 Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
 ---
- net/mptcp/options.c  | 12 +++++++++---
- net/mptcp/pm.c       |  8 ++++++--
- net/mptcp/protocol.h |  3 ++-
- 3 files changed, 17 insertions(+), 6 deletions(-)
+To: Steven Rostedt <rostedt@goodmis.org>
+To: Masami Hiramatsu <mhiramat@kernel.org>
+To: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+Cc: linux-trace-kernel@vger.kernel.org
+---
+ include/trace/events/mptcp.h |  2 +-
+ net/mptcp/protocol.c         | 11 ++++++++---
+ net/mptcp/protocol.h         |  6 ++++--
+ 3 files changed, 13 insertions(+), 6 deletions(-)
 
-diff --git a/net/mptcp/options.c b/net/mptcp/options.c
-index 617358ff7f99..3b10884526b0 100644
---- a/net/mptcp/options.c
-+++ b/net/mptcp/options.c
-@@ -762,7 +762,8 @@ static bool mptcp_established_options_add_addr(struct sock *sk,
- 	return true;
+diff --git a/include/trace/events/mptcp.h b/include/trace/events/mptcp.h
+index 22882bd03459..c47fa2672b84 100644
+--- a/include/trace/events/mptcp.h
++++ b/include/trace/events/mptcp.h
+@@ -229,7 +229,7 @@ TRACE_EVENT(mptcp_rcvbuf_grow,
+ 		__entry->rcvbuf = sk->sk_rcvbuf;
+ 		__entry->rcv_wnd = atomic64_read(&msk->rcv_wnd_sent) -
+ 				   msk->ack_seq;
+-		__entry->scaling_ratio = msk->scaling_ratio;
++		__entry->scaling_ratio = READ_ONCE(msk->scaling_ratio);
+ 		__entry->sport = ntohs(inet->inet_sport);
+ 		__entry->dport = ntohs(inet->inet_dport);
+ 		__entry->family = sk->sk_family;
+diff --git a/net/mptcp/protocol.c b/net/mptcp/protocol.c
+index 667cbd7895a7..4505f5a75042 100644
+--- a/net/mptcp/protocol.c
++++ b/net/mptcp/protocol.c
+@@ -982,6 +982,7 @@ static void mptcp_rcv_rtt_update(struct mptcp_sock *msk,
+ {
+ 	const struct tcp_sock *tp = tcp_sk(subflow->tcp_sock);
+ 	u32 rtt_us = tp->rcv_rtt_est.rtt_us;
++	u8 scaling_ratio;
+ 	int id;
+ 
+ 	/* Update once per subflow per rcvwnd to avoid touching the msk
+@@ -998,9 +999,13 @@ static void mptcp_rcv_rtt_update(struct mptcp_sock *msk,
+ 	if (++msk->rcv_rtt_est.next_sample == MPTCP_RTT_SAMPLES)
+ 		msk->rcv_rtt_est.next_sample = 0;
+ 
+-	/* EWMA among the incoming subflows */
+-	msk->scaling_ratio = ((msk->scaling_ratio << 3) - msk->scaling_ratio +
+-			     tp->scaling_ratio) >> 3;
++	/* EWMA among the incoming subflows.
++	 * Pairs with READ_ONCE() in mptcp_win_from_space().
++	 */
++	scaling_ratio = READ_ONCE(msk->scaling_ratio);
++	WRITE_ONCE(msk->scaling_ratio,
++		   ((scaling_ratio << 3) - scaling_ratio +
++		    tp->scaling_ratio) >> 3);
  }
  
--static bool mptcp_established_options_rm_addr(struct sock *sk, int *size,
-+static bool mptcp_established_options_rm_addr(struct sock *sk,
-+					      struct sk_buff *skb, int *size,
- 					      unsigned int remaining,
- 					      struct mptcp_out_options *opts)
- {
-@@ -772,9 +773,13 @@ static bool mptcp_established_options_rm_addr(struct sock *sk, int *size,
- 	int i;
- 
- 	if (!mptcp_pm_should_rm_signal(msk) ||
--	    !(mptcp_pm_rm_addr_signal(msk, remaining, &rm_list, size)))
-+	    !(mptcp_pm_rm_addr_signal(msk, remaining, &rm_list, size, !skb)))
- 		return false;
- 
-+	/* without skb, only the size is needed: keep it for the next packet */
-+	if (!skb)
-+		return true;
-+
- 	opts->suboptions |= OPTION_MPTCP_RM_ADDR;
- 	opts->rm_list = rm_list;
- 
-@@ -933,7 +938,8 @@ int mptcp_established_options(struct sock *sk, struct sk_buff *skb,
- 		total_size += opt_size;
- 		remaining -= opt_size;
- 		ret = true;
--	} else if (mptcp_established_options_rm_addr(sk, &opt_size, remaining, opts)) {
-+	} else if (mptcp_established_options_rm_addr(sk, skb, &opt_size,
-+						     remaining, opts)) {
- 		total_size += opt_size;
- 		remaining -= opt_size;
- 		ret = true;
-diff --git a/net/mptcp/pm.c b/net/mptcp/pm.c
-index f12a8bfbb2a9..1d114e3b3284 100644
---- a/net/mptcp/pm.c
-+++ b/net/mptcp/pm.c
-@@ -1016,7 +1016,8 @@ static int mptcp_rm_addr_len(const struct mptcp_rm_list *rm_list)
- }
- 
- bool mptcp_pm_rm_addr_signal(struct mptcp_sock *msk, unsigned int remaining,
--			     struct mptcp_rm_list *rm_list, int *size)
-+			     struct mptcp_rm_list *rm_list, int *size,
-+			     bool size_only)
- {
- 	int ret = false, len;
- 	u8 rm_addr;
-@@ -1037,9 +1038,12 @@ bool mptcp_pm_rm_addr_signal(struct mptcp_sock *msk, unsigned int remaining,
- 		goto out_unlock;
- 
- 	*size = len;
-+	ret = true;
-+	if (size_only)
-+		goto out_unlock;
-+
- 	*rm_list = msk->pm.rm_list_tx;
- 	WRITE_ONCE(msk->pm.addr_signal, rm_addr);
--	ret = true;
- 
- out_unlock:
- 	spin_unlock_bh(&msk->pm.lock);
+ void mptcp_data_ready(struct sock *sk, struct sock *ssk)
 diff --git a/net/mptcp/protocol.h b/net/mptcp/protocol.h
-index 7644651f01a8..255b2e761f7d 100644
+index 255b2e761f7d..a96b999731a6 100644
 --- a/net/mptcp/protocol.h
 +++ b/net/mptcp/protocol.h
-@@ -1243,7 +1243,8 @@ bool mptcp_pm_add_addr_signal(struct mptcp_sock *msk, int *size, int remaining,
- 			      struct mptcp_addr_info *addr, bool *echo,
- 			      bool *drop_ts);
- bool mptcp_pm_rm_addr_signal(struct mptcp_sock *msk, unsigned int remaining,
--			     struct mptcp_rm_list *rm_list, int *len);
-+			     struct mptcp_rm_list *rm_list, int *len,
-+			     bool size_only);
- int mptcp_pm_get_local_id(struct mptcp_sock *msk, struct sock_common *skc);
- int mptcp_pm_nl_get_local_id(struct mptcp_sock *msk,
- 			     struct mptcp_pm_addr_entry *skc);
+@@ -431,12 +431,14 @@ static inline void msk_owned_by_me(const struct mptcp_sock *msk)
+ 
+ static inline int mptcp_win_from_space(const struct sock *sk, int space)
+ {
+-	return __tcp_win_from_space(mptcp_sk(sk)->scaling_ratio, space);
++	return __tcp_win_from_space(READ_ONCE(mptcp_sk(sk)->scaling_ratio),
++				    space);
+ }
+ 
+ static inline int mptcp_space_from_win(const struct sock *sk, int win)
+ {
+-	return __tcp_space_from_win(mptcp_sk(sk)->scaling_ratio, win);
++	return __tcp_space_from_win(READ_ONCE(mptcp_sk(sk)->scaling_ratio),
++				    win);
+ }
+ 
+ static inline int __mptcp_space(const struct sock *sk)
 
 -- 
 2.55.0
