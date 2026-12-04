@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796386351;
-	b=e8cXtq8dWiB5ZPRsJrfxWX96cnhHM9TPqPwYnL/N4E803VYCuLH8NoqOVdPq4sAPbmgW
-	 k/Tzkui0fOp7h0f6NR4YsMinNXEhtRKpMupeXHpklO4f8YPgh3cziFRXz+TVkDvSdJIqG
-	 5HfTCWwEohDRN+GIbLnLIZS/Dxv6LbcsCN+qbcE89u4QSPI4SV8FFbPBcxN/BpYbcHHaw
-	 /iWz1goxeGWEJyeAXjqCHCnHBpRVWl0kuiNz46CHoSKC3bGM/Reow7s5/BRH3CcVHa9zR
-	 Va3ZRC60299FEPPz6WEzPcJOBEJz+yYRt/FfdGp6c57mzLFhJJ4+A7A71BzmxOz6Etw==
+	t=1796386478;
+	b=CozVml8nXmaj5yZ8haRdoP/lCe32grel6G4Ad4w/C9eLHSsfqBLgyIs8sGdm4bR9beSr
+	 yqj4Zo6qzz2xJ0B+cuRtE2WhteGRZ1RczqV6prcAn+KhVgSQJTWzZFc9wXEGZVUSrLryz
+	 Iu6esdTnQ3Bgg0wTdi38/SI3tNAuNDDvKIMfwUrqgx+0N3pGhDrmrYth3ArZ7P+AjZyy4
+	 wZZnvN3YXTDQ/0MbkUAL7fTgvtwbg6LZZeeZNzW/q2ZZLHibd7MXLJY2B9BLDNicOfLZE
+	 NJVLDThdn7J+Ar3emMdJWN6i7mMjidfuqztWBdUsy34orXS66MxfSv7/hn2T9A6CN1w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796386351;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796386478;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:Content-Language:To:References:From:Cc:Autocrypt:Organization:
+	 Subject:Content-Language:From:To:Cc:References:Autocrypt:Organization:
 	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=U4VoCrOulLLgpn7Hrnv7A5mEL39kucu0pVTlgkPkkoo=;
-	b=Ilw+rgWh2VDu1Dy45oYhO1AKnxzg5OMr6PwasE9cEaeBvvrZp74A3e4fl4H/v8JRSVf3
-	 LNKmnZCEC56rcsFFdgy5I6pwog04jaigrr2w70KE9lK+Fu6sD6ClrFeEGDCBpSndYyVNB
-	 PBAZHMaIgLSUUIGfEPsrSjzCDLRKMyLxdtRsNMeFNgtApmd5LsmnmuF6JtXdDJMerMzkU
-	 J0uTvnputRR7xhwAC1JI1G87UiO+nv5aKU13hy4hs/yvFNqlU8fsi6MpSBUnDSGwLI2qm
-	 aQTM6L28QkfOQw5souj9tYH4M++M81+eCc2/vKYkHmoKSWjJjb3MR89CoUm+odG+npA==
+	bh=iAHCjCGRp8ZQBXqOP7cLU2sDvcwPQDiGJn80QkimHgM=;
+	b=vGz+Gid16VR9YXYMntNdEMvoz2UszUr5aqt9qpIdGd2Gs8W+3tQ+fUafysNASHZfxqnQ
+	 tSqejY08F+YO+m0XtuzhFOw3LEwVnM7E8lS6xhf3PfvVxOjdtaR+LIA6y7AetuMulyRAd
+	 ANhf1SGAFtzq5WgEgFw8mx4Sk3Y6Nq8QkF+zN3ULShPVTlsnZogEYkUkhdK4Va0R4cvjW
+	 xqDcDV84hkv/oEs4u7uHR4c2MGGf1U2eqyIM5Kz8UXebboP6X/y/obSb2q8mbMIEiTySL
+	 TlSV/rS8TYhx2WToctoTQpP73z4MfzmtIDOgwnH1qjf8OdUe+y4BRMSYn87G9qhuY+w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hWM3b3d2;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=luhetnZg;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E21F2606A32F;
-	Fri,  4 Dec 2026 12:12:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF322606A32C;
+	Fri,  4 Dec 2026 12:14:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hWM3b3d2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CA5301F000C2;
-	Fri,  4 Dec 2026 12:12:29 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=luhetnZg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B635C1F00897;
+	Fri,  4 Dec 2026 12:14:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796386350;
-	bh=U4VoCrOulLLgpn7Hrnv7A5mEL39kucu0pVTlgkPkkoo=;
-	h=Date:Subject:To:References:From:Cc:In-Reply-To;
-	b=hWM3b3d26bC8ircxkZTo9yCDXuHwYah59I3RDhgS1W8btInclCQpx0AojNQSTFdbe
-	 A15fa+auikVe6/YkPgPGGBgOc6LK1L0LzVdGseuZJTfdZx2xA37cPTkwH/WSDiB2dd
-	 yjYZsWJCOLWo6AbEisBWUV71yClr3Pd1og3OeVfyCepWobWjK3aeWh1jgG+r5QuIgg
-	 0fsfUI23nqymqw6jDv9ryOxXqyGiW0zQGCm2+Qad3LrbMiV69cpfMjPLJcakUYw9xX
-	 iDnkrQw7X4xmZAEC2qyzk8Gba7uCIwiHnn8ukSxgQv4bIqDNuhU0TIR6Wt8mFwF9Lj
-	 Nd4eYfQG4omHQ==
-Message-ID: <b178238f-f013-4f9a-83e1-d38c42eb1c98@kernel.org>
-Date: Fri, 4 Dec 2026 13:12:27 +0100
+	s=k20260515; t=1796386478;
+	bh=iAHCjCGRp8ZQBXqOP7cLU2sDvcwPQDiGJn80QkimHgM=;
+	h=Date:Subject:From:To:Cc:References:In-Reply-To;
+	b=luhetnZgOcKdzLTxaxuHk3nm7f4svGx4oUHLeywrFYHeKU3StAoJJix3W74BtMQlK
+	 m+9uCY4JisuZ9ZOSpw+QpxeaXAzUNBIDdOjcPo9okwa3bv8ibMeWstj6l1hwL4ywh7
+	 nabirfUJAaoHRmMJd09uBWIp5pDlNwX7LM/hLD2T+/A3LK6c1XYZi3ZRzrR6cQQTad
+	 RKFoHyEQiGuy/Q3B6xaJ3cLzaQYlMYUFKThMQ/tr388E+i2v43ZAJxPWeE/5yakGNT
+	 DWil6ZNt98C7iJrZJCxGzWhfD4QIncKY0cBu9oE/e6iVqrlEn61j7Irk0ia2T8s4FH
+	 0yhupnYicgpQg==
+Message-ID: <f5d1a2bc-33f7-4681-95fc-4397277c9d6f@kernel.org>
+Date: Fri, 4 Dec 2026 13:14:35 +0100
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -55,13 +55,14 @@ User-Agent: Mozilla Thunderbird Beta
 Subject: Re: [PATCH mptcp-next mptcp-net v7 6/6] mptcp: count the DATA_FIN in
  mptcp_inq_hint
 Content-Language: fr
+From: Matthieu Baerts <matttbe@kernel.org>
 To: Geliang Tang <geliang@kernel.org>
+Cc: sashiko-reviews@lists.linux.dev, MPTCP Linux <mptcp@lists.linux.dev>
 References: <20261203-mptcp-fixes-for-siocinq-v7-0-e6d589de9cf8@kernel.org>
  <20261203-mptcp-fixes-for-siocinq-v7-6-e6d589de9cf8@kernel.org>
  <sashiko-outbox-248428@kernel.org>
  <0ac04e420bb265f1f57e8ecf0961a309ace105ff.camel@kernel.org>
-From: Matthieu Baerts <matttbe@kernel.org>
-Cc: sashiko-reviews@lists.linux.dev, MPTCP Linux <mptcp@lists.linux.dev>
+ <b178238f-f013-4f9a-83e1-d38c42eb1c98@kernel.org>
 Autocrypt: addr=matttbe@kernel.org; keydata=
  xsFNBFXj+ekBEADxVr99p2guPcqHFeI/JcFxls6KibzyZD5TQTyfuYlzEp7C7A9swoK5iCvf
  YBNdx5Xl74NLSgx6y/1NiMQGuKeu+2BmtnkiGxBNanfXcnl4L4Lzz+iXBvvbtCbynnnqDDqU
@@ -106,84 +107,18 @@ Autocrypt: addr=matttbe@kernel.org; keydata=
  JY6dglzGKnCi/zsmp2+1w559frz4+IC7j/igvJGX4KDDKUs0mlld8J2u2sBXv7CGxdzQoHaz
  lzVbFe7fduHbABmYz9cefQpO7wDE/Q==
 Organization: NGI0 Core
-In-Reply-To: <0ac04e420bb265f1f57e8ecf0961a309ace105ff.camel@kernel.org>
+In-Reply-To: <b178238f-f013-4f9a-83e1-d38c42eb1c98@kernel.org>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-Hi Geliang,
+On 04/12/2026 13:12, Matthieu Baerts wrote:
+> - (Optional) The fallback condition duplicates the one from
+>   mptcp_check_data_fin(): a small helper used by both would keep them in
+>   sync? (I didn't check in details)
 
-On 04/12/2026 11:55, Geliang Tang wrote:
-
-> Thank you very much for helping me send this v7.
-
-You're welcome!
-
-> On Thu, 2026-12-03 at 18:50 +0000, sashiko-bot@kernel.org wrote:
->> Thank you for your contribution! Sashiko AI review found 3 potential
->> issues to consider:
->> - [Medium] mptcp: mptcp_inq_hint() omits pending FIN byte on fallback
->>   sockets
->> - [Medium] mptcp: race in mptcp_inq_hint() counts spurious FIN on
->>   fallback RST
->> - [Low] mptcp: mptcp_inq_hint() omits TCP_CLOSE check for rcv_data_fin
->> --
-> 
-> I plan to address all three points by replacing the open-coded check in
-> mptcp_inq_hint() with a new helper:
-> 
->         static bool mptcp_pending_eof(const struct sock *sk, u64 *seq)
->         {
->                 const struct mptcp_sock *msk = mptcp_sk(sk);
-> 
->                 if (!mptcp_pending_data_fin(sk, seq))
->                         return false;
-> 
->                 return !__mptcp_check_fallback(msk) ||
->                        (msk->first && sock_flag(msk->first, SOCK_DONE));
->         }
-> 
-> and calling it from mptcp_inq_hint():
-> 
->         if (sock_flag(sk, SOCK_DONE) || mptcp_pending_eof(sk, NULL))
->                 hint_val += 1;
-> 
-> Also, the mptcp_rcv_data_fin_in_seq helper can be deleted.
-
-Good idea, thank you: the DATA_FIN is then counted in the conditions
-where mptcp_check_data_fin() will set SOCK_DONE. That fixes the three
-points, and the series gets shorter!
-
-Some small details:
-
-- mptcp_pending_data_fin() takes a non-const 'sk': it needs to be
-  constified, with its 'msk', otherwise the compiler will complain.
-
-- The 'seq' parameter can be dropped: it is always NULL, no?
-
-- (Optional) The fallback condition duplicates the one from
-  mptcp_check_data_fin(): a small helper used by both would keep them in
-  sync? (I didn't check in details)
-
-Also, it might be good to add a short note in the commit (under '---')
-for the 3 notes from Clashiko (or improving the commit message?)
-
-> If you think this is okay, I'll send a v8.
-
-Yes please, but I think it is always best to wait for Clashiko review
-before sending a new version:
-
-https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261203-mptcp-fixes-for-siocinq-v7-0-e6d589de9cf8@kernel.org
-
-Also, if there are no complain about the 2 first patches, I could
-already apply them. (But if you are ready before I applied then, feel
-free to send them in a v8)
-
-One last point, if you want to easily take over, you can launch these
-commands:
-
-  $ git switch t/upstream && git pull     # or export or for-review
-  $ b4 prep -n mptcp-fixes-for-SIOCINQ \
-       -F 20261203-mptcp-fixes-for-siocinq-v7-0-e6d589de9cf8@kernel.org
+(but no need to have a dedicated commit for such small new helper: only
+create a new commit when it is a bigger move or when you need to modify
+the new helper compared to the original code → not the case here)
 
 Cheers,
 Matt
