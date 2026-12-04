@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796385897;
-	b=SdDnw+wkTJYwvKeRaePYCXV29UF6NKbCkXJ/kRLYsT14/PhzcE04jh5Xm92Nlb8aYRzM
-	 6D3m3CSGBiRMgH9Sn1hq1SNiXNq0/dw129dxu37gim7C2nVvS7yZ8IR9mHH1BxacsKPZo
-	 qCjTyplSKMgkdJd6rvFpV6WN/tQN5NdzZFz3xQetFI9ia/mc9M2rZTZDdUu9S+0WnhT8x
-	 krC3amaon8Z+QqFwF9wr4NG9a+n7B2GuO8fbk4QUP95nx1SWikBie96TZTGgSXtpRLfNq
-	 4IXsSTweetXXlybax95WB+eVdb4sHxuwgWIrTEDTkEqj+924bmUIc18Qs0Z5aFKCG1g==
+	t=1796385900;
+	b=vf1AX899bBidNexTqhGZ2sH3P6RRr4NHBwXzBP0QQ0Nq8RUMKC33bwIYx9kyXDzVcxVq
+	 DknnMgTXQqrpqj+Pxvhs46yDdNkkRnzSr7RxJt/7r/+s+Lk9duKeMi4+CbHvnkzdLq87T
+	 jhya57hv4B3ZpTQG5d20OKbzLXak9a2wQR1M4lPRlwQ1v9Vl26HCcPZBwJBUT2XbjMFNW
+	 U/CMZOhAaWytUrnoOg1d4m/zmpBdrE8Lf1fgv75eMSCY/PE60e6xbolTZSscdJSN8+EBg
+	 /dJ3uDBVzT9WqoNOrBYUOUKxm9wiYD2c+sifHw/YzMX+xTB/zyxeRS5WSXXXbRhdBOg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796385897;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796385900;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:Content-Language:To:Cc:References:From:Autocrypt:Organization:
 	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=ADIs1rW3/UJoorjni5bIpZbI6tbwJ+hUm5vmAKery5M=;
-	b=CyhfLwK2hmnDNH4wiwNyP97eK0qVhqu45GqM5/6opNozPlZsigXDgW1dRIuQm1XlnHm7
-	 YIcX1bfxOQinNlMIjzKgYkyPW5EKNemQqpBmcLuUYHAsnLPQCIg0/XZyR9VRIxpF2/inp
-	 hVxv4SHXHvAdGtPvrINR+e498Yzr22H1hCRDy8M+bqoTTnKjGx2RjBgpmcgRx2ryL7CDu
-	 9NIlEr1qUpSiI5GCMeERc6IslyXj6ipeoWy8K/kog1FpT94V+lIkHC4w24YtxLHvSDHIt
-	 4H6/QkCvpZZ7gz3CaQGkD+Oi2BFuVR6JJeDJUMdpzdh3ASd1R8P2AQDadvxrBod5HDQ==
+	bh=1wwLJSI5mIHaBEvCaQC47/UWbRb1OFcZK0Mmq4Ht9BI=;
+	b=IiTgJ3ljTyjGqOYLb2G0SaCtQq9bgzuKFNtsqzYQ51PP/GN+V37vh6VqDB+ePjCR0tFo
+	 226uqoepLjSwSHTlYiVMrVcQ7QCJmbYFuR2736z/hDDLYe8cz8rKE6uAn9RHZMgKZAoJT
+	 zkBRIkqOQMg6kT4bSAZXZKdtG0bJYUouXbM/w4Os0n2cV6Z2fEm57sQ/aGePIUZPU2sKJ
+	 nYZ2rgniGrH04deD0XNY/elzXH6r33JkIIx+cPHIqB5ezEuMjz9C2J40+pJNV4Zs8D5Iw
+	 Bc6sciGUUDb7OtNeHUKkeAbvBrtBSDmMAAK3sgDDITy1f5x4e3eWULVeopCXrPrpDXA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FXLYyarg;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AIGG+d1r;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1ABC6606A322;
-	Fri,  4 Dec 2026 12:04:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FC36606A322;
+	Fri,  4 Dec 2026 12:05:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FXLYyarg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6EAD31F000CE;
-	Fri,  4 Dec 2026 12:04:48 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AIGG+d1r
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 49B5D1F00931;
+	Fri,  4 Dec 2026 12:04:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796385896;
-	bh=ADIs1rW3/UJoorjni5bIpZbI6tbwJ+hUm5vmAKery5M=;
+	s=k20260515; t=1796385900;
+	bh=1wwLJSI5mIHaBEvCaQC47/UWbRb1OFcZK0Mmq4Ht9BI=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=FXLYyargHbHgKp4latEPlHfBRMqArFWRy14aNNRfTx09K4W9f5aeNRXTvy2tuH8Of
-	 Y3GzylVWWR+5UrEDn2D/WaQpto5NwAD2yW4nSp+GL4pXGf/j9xqLdIv/I5eXWaboNR
-	 rjD8SSrUDBiVp7gmLINCNdkZj+qgGfpk2DFmaXCD0zKrQWcizOcz4KU1D192Cz2W6T
-	 NygWlNOcjivsHBOcQDQA9odiXdLNTHF9xBjb83Pxpa5ODBC5dxNwYjJJYw/1jIwEi7
-	 7KkeBGGZuiMbZ6XAUYuhDzWue3vB5bi3lF4YcMaCTqHTYJnx97KmRAmvbPKDCX1LLY
-	 ogkzRdrIB8cXA==
-Message-ID: <9742bf09-13dd-46be-81c5-468e13d2cb33@kernel.org>
-Date: Fri, 4 Dec 2026 13:04:43 +0100
+	b=AIGG+d1r7UHrvTj3fPjJw44tSqiPC0rmAh1Riv69+jMVEJLRkkMKm4jajAacsudPg
+	 k8GsVYAF0/fCygWimhL7DFvFLz1AmLBFNodjiIyKK9u7cII/A+0oIxsoTOR75e5hAV
+	 FOsaad4ziFyUIKJ55uaEjMiMQbLmb3MHmQrWnnBmQ1TPVswIi/YcLM9bhyzhGg0IMt
+	 Hq1twr5T+lzL+qvwVG0JAXIIr6P8yZIyJXgC8vAr+I/urjE7DCP+VTBRssMeQeykFA
+	 QDptwWYZO6GxdTmQ7dTmMfsdt3LWNfjaaR/vVvPbs19SMW6SgcZHf0/3H49YvunlSu
+	 0ZAvm0M/80Pbw==
+Message-ID: <6cdd3c32-2b2d-437a-bb0f-eb034731db2e@kernel.org>
+Date: Fri, 4 Dec 2026 13:04:53 +0100
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -52,15 +52,15 @@ List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird Beta
-Subject: Re: [PATCH net 4/9] mptcp: count orphans as TCP does
+Subject: Re: [PATCH net 5/9] mptcp: return EOF after a DATA_FIN, as TCP does
 Content-Language: fr
 To: netdev-bot+sashiko@kernel.org
 Cc: martineau@kernel.org, geliang@kernel.org, davem@davemloft.net,
  edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
  horms@kernel.org, dcaratti@redhat.com, netdev@vger.kernel.org,
  mptcp@lists.linux.dev, mason@kernel.org, stable@vger.kernel.org
-References: <20261202-net-mptcp-misc-fixes-7-4-rc7-v1-4-9f03efcb1a17@kernel.org>
- <179633471192.3146.8810228234232955911@kernel.org>
+References: <20261202-net-mptcp-misc-fixes-7-4-rc7-v1-5-9f03efcb1a17@kernel.org>
+ <179633471320.3146.5929327584163174012@kernel.org>
 From: Matthieu Baerts <matttbe@kernel.org>
 Autocrypt: addr=matttbe@kernel.org; keydata=
  xsFNBFXj+ekBEADxVr99p2guPcqHFeI/JcFxls6KibzyZD5TQTyfuYlzEp7C7A9swoK5iCvf
@@ -106,7 +106,7 @@ Autocrypt: addr=matttbe@kernel.org; keydata=
  JY6dglzGKnCi/zsmp2+1w559frz4+IC7j/igvJGX4KDDKUs0mlld8J2u2sBXv7CGxdzQoHaz
  lzVbFe7fduHbABmYz9cefQpO7wDE/Q==
 Organization: NGI0 Core
-In-Reply-To: <179633471192.3146.8810228234232955911@kernel.org>
+In-Reply-To: <179633471320.3146.5929327584163174012@kernel.org>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
@@ -116,26 +116,33 @@ On 03/12/2026 22:51, netdev-bot+sashiko@kernel.org wrote:
 
 (...)
 
-> [Severity: Low]
-> Should the reset sent for this abort use SK_RST_REASON_TCP_ABORT_ON_MEMORY?
-
-Good point, but this can be done in net-next.
-
 > [Severity: Medium]
-> Does this branch reset the connection when the msk has fallen back to
-> TCP?
+> Is the passive side covered when accept() takes the msk lock before
+> mptcp_worker() has handled the emulated DATA_FIN?
 
 (...)
 
-> Should the fallback case get an explicit reset here, with
-> TCPAbortOnMemory counted only once?
+> Could the pending DATA_FIN be processed before mptcp_set_state(newsk,
+> TCP_CLOSE) in mptcp_stream_accept()?
 
-Yes. This is a separate issue, so a different commit: after a fallback,
-mptcp_do_fastclose() didn't send any reset, e.g. when closing with
-unread data. It is fixed by a patch already in the MPTCP tree:
+Yes. This race is a separate issue, so a different commit. It is fixed
+by a patch already in the MPTCP tree, for a next batch:
 
 
-https://lore.kernel.org/20261124-mptcp-cmason-fixes-v3-6-416c0920c73f@kernel.org
+https://lore.kernel.org/20261124-mptcp-cmason-fixes-v3-13-416c0920c73f@kernel.org
+
+> [Severity: Low]
+> Can the lockless READ_ONCE(msk->rcv_data_fin) check in mptcp_close_ssk()
+> race with the subflow side?
+
+(...)
+
+> This is a rare corner case. It needs a userspace PM (CAP_NET_ADMIN)
+> tearing down the only subflow of a fallback connection, plus precisely
+> timed peer packets.
+
+Indeed, and the error is then reported as before this patch. So no need
+to modify this patch here.
 
 Cheers,
 Matt
