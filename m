@@ -1,49 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796420729;
-	b=bKtWssjNqrUgX7Rk0kvv65lvsPSAjkNC/YL9TGUrnSo22DS8zloEqxgimQ0uSAI3dBEt
-	 br0i4rG2di1wB7C3Du7D4fj7OsCL4a5NKTRfM/PilT3THnQcaYfCcUk1Xmj3zkEZ7IVlt
-	 NHM54b8OBLi9mzPjZ5oyzdXvp/mYoUxLXx3Z8qy6ijI4oVnJ4oJFhUHZ5OFyklVke0WJE
-	 YejVwQHSoblG6miJnWSJhD8uW9rPuXol28rBP7WjuukYFTlAw/K8FQ2ZuZTzgx66Hpc0Y
-	 BjUUo0/WGqEEIOtiVTXoSZijU4+TDaZRu0K6WXdjZEzwXcqP05w/TWY2+F3nuVN1YAg==
+	t=1796425605;
+	b=gq2WKUiXaqIoOVnK+ebUOd9phP/6vGugzN+Dqmkr/IlYqW3qbGC7mtCPAqegQPtbif/B
+	 bq+aOf+R1lKY5vcltp8fBLhgU8GBn/u+3R5jQXbMnmLdrTKzXFAQZNe8V/rfWgDR0I+sL
+	 drO6DdsZQZ2EnlTM/BWshpiScQS0UNgx269lP893yR28Ms98ewR5diZ2aneir79y26evN
+	 5lputVpr79CsRRRyISXzxjpnbIMARl68FWkZhBcbxJovClOPtk2kUL6zHAJf3IOHV9oJS
+	 EhPymcPF7AmhrbKc/1xgHpyfRdg5qIcn2tnbcH3YTRPCqxpeGS3XxvcT5X2H1kFqkaw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796420729;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=cbXqO/bHIWQkS6P5R61JmnpV6B1rfcgiCdXUyDiHA6g=;
-	b=F91ayEJy1tztn0yAJQlk/jK8uV1ZDK3s937FlKtU50wfCE00nPym0Ug5sjt8HOj2I4yC
-	 tUXFsmFAAGZ5zukNj6eiPHOKrYcpB67BCZtKkx+0zofuxiDZJj5kuL1aoSKU4QaM+lb7U
-	 JpnGn58pC5++AiljAxS/1B6hDKnD5ythGd34WMUULhRDby/xjpPbONEnu9g06u9hr4xwS
-	 UBah8sRBg3BAzfzgQq1WyteiSASvfFyB3UiKlrqXGMilSFYVcMTa/ETX6X1EjsISEgAph
-	 xrGNnPQUVxy0wLztPxh4dKDebZSFzvEtVPCTWQE5RErgEgCM0ErMXRe2R3loFUpb4iA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796425605;
+	h=Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:Date:
+	 In-Reply-To:References:Content-Type:User-Agent:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=tJ1hvXtDylsvGbPuoEEY2Seq73FNWGyDYPWXTngMcXs=;
+	b=mVOPEIWrgUO5AUaI0xYF9mgXIsFEpYYz43iw+SPfl1+DJYTCrCx9x7fb632LTbo78mR9
+	 V2RmuJkQ6RV/lwAV2mWHkBOX1RpQFG/95JTJ9x+BgCMAUEC/buXCqcCmVEyBibis2sziw
+	 cX3QTKssef3vwDIYyeT4cR/tyGToGMkiK/COZiClOPE2JXhYs9OZXw8rkz1FaNNCQ7liW
+	 HOnU0z2AyJdlo68Q3VtmYwYCc8XZB0GEZnS2rP9t2ABEvh4DrYJJ/vTx71hhQDtcriaD/
+	 MF9u6zkJMy2LI6cnns+TquoRa6TeH8C3joFvpIXyX9EDvLeNTpLUZU7px/ryzaPJjQg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AJ0Kr7bA;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XbUnNV0U;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF2B5606A32C;
-	Fri,  4 Dec 2026 21:45:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06FB5606A322;
+	Fri,  4 Dec 2026 23:06:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AJ0Kr7bA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 57AEC1F00A06;
-	Fri,  4 Dec 2026 21:45:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XbUnNV0U
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1F06F1F00936;
+	Fri,  4 Dec 2026 23:06:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796420728;
-	bh=cbXqO/bHIWQkS6P5R61JmnpV6B1rfcgiCdXUyDiHA6g=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=AJ0Kr7bA9zP9s/Vf73xzv99hIS9/d/rx5PRtoq4AdsoXyxi2hAUU+CbUIU7A+8nA0
-	 o6wOvgnHs7C40Vn8qED4QsZDrXJ5fGM/QJFV1zbIQDqHGhR8D1MTEte/0DwkpkAhPb
-	 mVTpPMqJxyRDEczooASTpM6idotKbYA9ZOMxr3ZZJzJWoCO1OZfzutcJ7DlnfDacCb
-	 ZSYzKJIGzsBuJ5Qbe7i/BpgkFSDCJGDxb8duUKr1wbhbSRRZo5KJcL5Ie3C17gHryU
-	 lA8tFR8Dq5dx2BC0nXxXxxQp0XTDmVibz81R21oSwbbOvL5ZeMKF93H5JIyVV4L7+5
-	 jx2hW5gqqZErA==
-From: "Matthieu Baerts (NGI0)" <matttbe@kernel.org>
-Date: Fri, 04 Dec 2026 22:44:42 +0100
-Subject: [PATCH net-next 10/10] selftests: mptcp: print stats before socket
- closure
+	s=k20260515; t=1796425604;
+	bh=tJ1hvXtDylsvGbPuoEEY2Seq73FNWGyDYPWXTngMcXs=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=XbUnNV0Ujchq8jqE34ZkEavZcmxcethUevXRF4iB2yKo+nYmPIKeAWYMZ5VSQOp88
+	 KME2apv3Y68napbC6WJpaxMfhpoBoYe/ms6KGTvpSDaQcXmE6DJpj5XdkGHJj6LmnV
+	 s1+FMNjGMaJNeWd+nTlwRrT+cJ1Ble8eNFcA4o1C1XmPJu7X3ZBMCd9ERrfh9iitVB
+	 JWUY9z3JOvosHtiyE0hC9pc//+ze0cGQxvgSRo+iJsVGN5PE9ZmLUgIp1g0uRLAGRE
+	 29VSSeM4o5x3tebauZ6qdAF9cLk8Zoqh5iCyngRrpX368XRV2OfXIey8sQkXNCsCLg
+	 dlgNNG4X4z9tQ==
+Message-ID: <546e379705e93844278290439f245b94e3190470.camel@kernel.org>
+Subject: Re: [PATCH mptcp-next mptcp-net v7 6/6] mptcp: count the DATA_FIN
+ in mptcp_inq_hint
+From: Geliang Tang <geliang@kernel.org>
+To: Matthieu Baerts <matttbe@kernel.org>
+Cc: sashiko-reviews@lists.linux.dev, MPTCP Linux <mptcp@lists.linux.dev>
+Date: Sat, 05 Dec 2026 07:06:42 +0800
+In-Reply-To: <b178238f-f013-4f9a-83e1-d38c42eb1c98@kernel.org>
+References: <20261203-mptcp-fixes-for-siocinq-v7-0-e6d589de9cf8@kernel.org>
+	 <20261203-mptcp-fixes-for-siocinq-v7-6-e6d589de9cf8@kernel.org>
+	 <sashiko-outbox-248428@kernel.org>
+	 <0ac04e420bb265f1f57e8ecf0961a309ace105ff.camel@kernel.org>
+	 <b178238f-f013-4f9a-83e1-d38c42eb1c98@kernel.org>
+Content-Type: text/plain; charset="UTF-8"
+User-Agent: Evolution 3.56.2-10build1 
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -53,91 +64,98 @@ List-Unsubscribe: <mailto:mptcp+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261204-net-next-mptcp-misc-feat-7-5-v1-10-1449de51adae@kernel.org>
-References: <20261204-net-next-mptcp-misc-feat-7-5-v1-0-1449de51adae@kernel.org>
-In-Reply-To: <20261204-net-next-mptcp-misc-feat-7-5-v1-0-1449de51adae@kernel.org>
-To: Mat Martineau <martineau@kernel.org>, Geliang Tang <geliang@kernel.org>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, 
- Yonglong Li <liyonglong@chinatelecom.cn>, Shuah Khan <shuah@kernel.org>, 
- Florian Westphal <fw@strlen.de>
-Cc: netdev@vger.kernel.org, mptcp@lists.linux.dev, 
- linux-kselftest@vger.kernel.org, 
- "Matthieu Baerts (NGI0)" <matttbe@kernel.org>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2072; i=matttbe@kernel.org;
- h=from:subject:message-id; bh=3Sc+hVHW2Pdvr/ndTfI+CVYdrTtj/OtdTvBWLtsTb4k=;
- b=owGbwMvMwCVWo/Th0Gd3rumMp9WSGLKFTcLKOnfOD29/nMVRtS5xwabyJANnLqYfHSUb3zZ8U
- txkcD2ro5SFQYyLQVZMkUW6LTJ/5vMq3hIvPwuYOaxMIEMYuDgFYCJeFxkZ2lY5/M2IP/PEWH1e
- n4tQeBDTHeegU5sk5j7ScvRNnxE7lZFhs8CJ4Fkbil+w/5yYv/KFe7nK12KvVM+v0/ReyLL94v7
- OBQA=
-X-Developer-Key: i=matttbe@kernel.org; a=openpgp;
- fpr=E8CB85F76877057A6E27F77AF6B7824F4269A073
 
-In case of poll timeout, it might be too late to print the stats after
-the socket closure.
+Hi Matt,
 
-Now, in case of poll timeout, 'ss' and 'nstat' are invoked from
-mptcp_connect to print the stats before exiting. This should help
-debugging poll timeout issues.
+On Fri, 2026-12-04 at 13:12 +0100, Matthieu Baerts wrote:
+> Hi Geliang,
+> 
+> On 04/12/2026 11:55, Geliang Tang wrote:
+> 
+> > Thank you very much for helping me send this v7.
+> 
+> You're welcome!
+> 
+> > On Thu, 2026-12-03 at 18:50 +0000, sashiko-bot@kernel.org wrote:
+> > > Thank you for your contribution! Sashiko AI review found 3 potential
+> > > issues to consider:
+> > > - [Medium] mptcp: mptcp_inq_hint() omits pending FIN byte on fallback
+> > >   sockets
+> > > - [Medium] mptcp: race in mptcp_inq_hint() counts spurious FIN on
+> > >   fallback RST
+> > > - [Low] mptcp: mptcp_inq_hint() omits TCP_CLOSE check for rcv_data_fin
+> > > --
+> > 
+> > I plan to address all three points by replacing the open-coded check in
+> > mptcp_inq_hint() with a new helper:
+> > 
+> >         static bool mptcp_pending_eof(const struct sock *sk, u64 *seq)
+> >         {
+> >                 const struct mptcp_sock *msk = mptcp_sk(sk);
+> > 
+> >                 if (!mptcp_pending_data_fin(sk, seq))
+> >                         return false;
+> > 
+> >                 return !__mptcp_check_fallback(msk) ||
+> >                        (msk->first && sock_flag(msk->first, SOCK_DONE));
+> >         }
+> > 
+> > and calling it from mptcp_inq_hint():
+> > 
+> >         if (sock_flag(sk, SOCK_DONE) || mptcp_pending_eof(sk, NULL))
+> >                 hint_val += 1;
+> > 
+> > Also, the mptcp_rcv_data_fin_in_seq helper can be deleted.
+> 
+> Good idea, thank you: the DATA_FIN is then counted in the conditions
+> where mptcp_check_data_fin() will set SOCK_DONE. That fixes the three
+> points, and the series gets shorter!
+> 
+> Some small details:
+> 
+> - mptcp_pending_data_fin() takes a non-const 'sk': it needs to be
+>   constified, with its 'msk', otherwise the compiler will complain.
+> 
+> - The 'seq' parameter can be dropped: it is always NULL, no?
 
-Note: for this "workaround", system() is used for debugging purposes
-only. The returned result can then be safely ignored, hence the (void)!
-to avoid unused-result warnings.
+I'll keep this 'seq' parameter since it will be used in subsequent patches.
 
-Also, 'nstat *Tcp*' will print '#kernel' at the top, but that's OK, and
-it seems better to avoid using a pipe here.
+> 
+> - (Optional) The fallback condition duplicates the one from
+>   mptcp_check_data_fin(): a small helper used by both would keep them in
+>   sync? (I didn't check in details)
+> 
+> Also, it might be good to add a short note in the commit (under '---')
+> for the 3 notes from Clashiko (or improving the commit message?)
+> 
+> > If you think this is okay, I'll send a v8.
+> 
+> Yes please, but I think it is always best to wait for Clashiko review
+> before sending a new version:
+> 
+> https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261203-mptcp-fixes-for-siocinq-v7-0-e6d589de9cf8@kernel.org
+> 
+> Also, if there are no complain about the 2 first patches, I could
+> already apply them. (But if you are ready before I applied then, feel
 
-Reviewed-by: Geliang Tang <geliang@kernel.org>
-Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
----
- tools/testing/selftests/net/mptcp/mptcp_connect.c | 15 +++++++++++++++
- 1 file changed, 15 insertions(+)
+There have been no complaints about the first 5 patches for Clashiko. So patches
+1, 2, 4, and 5 can all be applied if you want.
 
-diff --git a/tools/testing/selftests/net/mptcp/mptcp_connect.c b/tools/testing/selftests/net/mptcp/mptcp_connect.c
-index 178d98d91fea..8c788977e594 100644
---- a/tools/testing/selftests/net/mptcp/mptcp_connect.c
-+++ b/tools/testing/selftests/net/mptcp/mptcp_connect.c
-@@ -210,6 +210,19 @@ static void xgetaddrinfo(const char *node, const char *service,
- 	}
- }
- 
-+static void print_err_stats(void)
-+{
-+	char cmd[128];
-+
-+	snprintf(cmd, sizeof(cmd), "ss -Menitam -o '%cport = :%s' >&2",
-+		 listen_mode ? 's' : 'd', cfg_port);
-+
-+	fprintf(stderr, "socket stats before socket closure:\n");
-+	(void)!system(cmd);
-+	(void)!system("NSTAT_HISTORY=\"/tmp/$(ip netns identify).nstat\" "
-+		      "nstat -s '*Tcp*' >&2");
-+}
-+
- static void set_rcvbuf(int fd, unsigned int size)
- {
- 	int err;
-@@ -658,6 +671,7 @@ static int copyfd_io_poll(int infd, int peerfd, int outfd,
- 			fprintf(stderr, "%s: poll timed out (events: "
- 				"POLLIN %u, POLLOUT %u)\n", __func__,
- 				fds.events & POLLIN, fds.events & POLLOUT);
-+			print_err_stats();
- 			return 2;
- 		}
- 
-@@ -1196,6 +1210,7 @@ int main_loop_s(int listensock)
- 		return 1;
- 	case 0:
- 		fprintf(stderr, "%s: timed out\n", __func__);
-+		print_err_stats();
- 		close(listensock);
- 		return 2;
- 	}
+> free to send them in a v8)
 
--- 
-2.55.0
+I'll wait until they are applied before sending a v8.
 
+Thanks,
+-Geliang
+
+> 
+> One last point, if you want to easily take over, you can launch these
+> commands:
+> 
+>   $ git switch t/upstream && git pull     # or export or for-review
+>   $ b4 prep -n mptcp-fixes-for-SIOCINQ \
+>        -F 20261203-mptcp-fixes-for-siocinq-v7-0-e6d589de9cf8@kernel.org
+> 
+> Cheers,
+> Matt
