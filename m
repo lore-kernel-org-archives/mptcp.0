@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796385870;
-	b=j5d8b4NJTGFD+bz9bP1NPwZo9AD5ITr43QXk7QkSLp6yPIn+lisw51wp0QFgKv5AWn0h
-	 dzw5FcafqU43qHeSsm/UZcDgI20xEtVOpCFHmavBI25nVetulHbnB5l/ZfPH8UEftdarK
-	 xHQUsem6Har72RQ6y5AGnR8sQQ19+Ssfb85Hnxyw+M8AW30KiPg3vCZVOQSheVLD+h3PV
-	 yCiprUqsaa3ZDXOXLVMgLU18B2NRCdIkYFSbirza7a2VkLZ6L7mpoBY/EVIRPi4cqPs/4
-	 NV57ttkiHZnv5XPWGf2WhllVxmskdUPzKrOEN9l5VgNWVdjxBZJfS5kfIsUTbrpFnvg==
+	t=1796385888;
+	b=UK9DqRrnYrIvwxNrGP0C2UDnWi3oUA2SeP8Ivo5NqJpOgT+osWyZmxcFO2mNIYaK+LEc
+	 jXAikhn62VRIgNqrLNUl/uDi52f9rSY8n3ZZjAtKRIMTJphkxtAL4gSYpzKhYThhc0YCy
+	 +47/eF4c2JWpmQklP0nrbQrbk4RZ/nKlUJOPVaB7JTJx6IIRyRdB9l5NrQjF0RMXYHwuD
+	 PH4Hw1dlpeXVZMtXw7uhwu4hUO0+utkQKhe45Cl/biexoJzHiotRAzDZnsBCn6XnRme84
+	 c0Ly7iDWnGGYrBumC3UVTuQeC15YVigsLeFQFLgVOxlhgRZtyH1acpkh32uMlqqiZTw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796385870;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796385888;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:Content-Language:To:Cc:References:From:Autocrypt:Organization:
 	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=Vyeopx/wMdx3hzouoHe8gR6DXh4KpMLHGyT5SIdIg80=;
-	b=46+bUWRq4iraL7i0Ltme0azGVi6bzi1DJ+4L5co24VYvDyDEMYb/nSXq4LrgPSBm/LXV
-	 BzWjQZ2zN52BCWvBKGUl1DHRcv9Pv3RTXH6erpzKahoEPZE3AZDSBovHi4fRZgH3WTvfZ
-	 T1IeVgfeCCFZEPHxlD9cvYqlecVRBtM3CcL2+aJ+p8bgukUSYed1RSqObJzE44OpwVC93
-	 UBL2Pcfk7WdGGIflb/e57Qqn45F3YxQpSEBXDRpr6IxI5i9Qtx//kieUxBtwhUVQJossv
-	 W4eOVF9K0Xk2TqC3+V+XWYDM61ltOhSJERX0JmYVi9wjD+9gNDcJ4/aFXEkYcvVFMpw==
+	bh=caw81JV5z2JvW/lBfeKWryD0aaHxryMLQDUExBO0U1U=;
+	b=B1O3kjyN0dAL0SkOEZC98JDjqOFQ4lmxhgQl2Z8DLwqqgZ0FXI16wAO4YWxfzMjYxPFp
+	 UdFtFkNuZUcA9xHyOIgcYlaurXWiEyHaDkRVBfIBXePHWjUALqsWeULxZ3Xu+5wIh/Bx2
+	 kgrAN2H/RYzvHuOtOCetxI4V32pIZoHqsS7mURq+tqOLUGHlzY4mha0OA8vylCUqbqmy/
+	 ixQJUeJZyGVWxjqo2nZ7nc4Z+HWDv7m8ltvPFtapO2L7ahhhTvcZws38xOBxF7wEkJpGS
+	 hYiMjBKXW6jZyIerXJ/9rk+m0SFbTIyYB+BNvDzdWu3MuWA3DaxJkpse+ZMnOM+TgGw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XNwZfmQ1;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bOxQsXS0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4116E606A32C;
-	Fri,  4 Dec 2026 12:04:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1EFF0606A322;
+	Fri,  4 Dec 2026 12:04:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XNwZfmQ1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 465E61F000CE;
-	Fri,  4 Dec 2026 12:04:27 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bOxQsXS0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A9AB31F000CE;
+	Fri,  4 Dec 2026 12:04:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796385870;
-	bh=Vyeopx/wMdx3hzouoHe8gR6DXh4KpMLHGyT5SIdIg80=;
+	s=k20260515; t=1796385888;
+	bh=caw81JV5z2JvW/lBfeKWryD0aaHxryMLQDUExBO0U1U=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=XNwZfmQ1ygSRMpteTgPNwz3G8wmA8Er9cFsdRTyCLUgvcg0Msjcl7wYMF/ncFi4mo
-	 BdjOxTiQevkT/Zpt4Dh9ZAk8lgGccygEGY22irrC+54QroI1YYilm49DySJDZ+4FW5
-	 OX4wLJJqIFuy0Y3v8ic69KaBhKF5fjgFCo7jkYxrio1d328LYUa1yR7LSJSSquZwNt
-	 wx15zrPcsg1bMeJbkHlOmNzkJ2rA94+Kv0lnkcuqKtJuG1VJXqWs/sZTgy1wGsZ1I2
-	 E5Ak4CPCy51COHnWks2CmBS46DMVVZaIWypyZWS1reX3wLssK0Ro1ojD56QpCeLDhu
-	 Nb6nULRGDutfw==
-Message-ID: <45598bd4-f7b7-46ff-a937-6996cb6ae8b9@kernel.org>
-Date: Fri, 4 Dec 2026 13:04:24 +0100
+	b=bOxQsXS0AcplR2CKEDbyTU0/FXdrfQH3/p6EiMuqKiAqIZZWx7OLwPBFX9u9ONRQk
+	 c3Lzcg/GE1wdeDckzEhnY2cOzgRGjk8f+pCrYKmM2eV++F0L2wPEQ77F7XzZYLDon7
+	 I6yFkOOY+TONClcleotu6qEj8DQdwG/SU+d4+v0LkGqF5tc0+/zt+E44S8GSFN8D7j
+	 snNUMFiCEZne6RBxgRMD55cv2C5d4tU8HbwbgXqcHlZZPKf2yYg4P24IzeC6iPWAKB
+	 jvNRUpOLQWdGH5LnaJKK53PlmjaWNm2MugA3DH1NxGu7mp9TFC5nmvOzr2BEyYLm2d
+	 fvcZNVfMk+XaA==
+Message-ID: <58146e18-d462-4fa1-a22d-180c4aa3cbd1@kernel.org>
+Date: Fri, 4 Dec 2026 13:04:38 +0100
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -52,15 +52,15 @@ List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird Beta
-Subject: Re: [PATCH net 2/9] mptcp: keep an orphan while it can send its data
+Subject: Re: [PATCH net 3/9] mptcp: limit an orphan probing a zero window
 Content-Language: fr
 To: netdev-bot+sashiko@kernel.org
 Cc: martineau@kernel.org, geliang@kernel.org, davem@davemloft.net,
  edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
  horms@kernel.org, dcaratti@redhat.com, netdev@vger.kernel.org,
  mptcp@lists.linux.dev, mason@kernel.org, stable@vger.kernel.org
-References: <20261202-net-mptcp-misc-fixes-7-4-rc7-v1-2-9f03efcb1a17@kernel.org>
- <179633470902.3146.5343522154219240904@kernel.org>
+References: <20261202-net-mptcp-misc-fixes-7-4-rc7-v1-3-9f03efcb1a17@kernel.org>
+ <179633471049.3146.15947480918525815086@kernel.org>
 From: Matthieu Baerts <matttbe@kernel.org>
 Autocrypt: addr=matttbe@kernel.org; keydata=
  xsFNBFXj+ekBEADxVr99p2guPcqHFeI/JcFxls6KibzyZD5TQTyfuYlzEp7C7A9swoK5iCvf
@@ -106,7 +106,7 @@ Autocrypt: addr=matttbe@kernel.org; keydata=
  JY6dglzGKnCi/zsmp2+1w559frz4+IC7j/igvJGX4KDDKUs0mlld8J2u2sBXv7CGxdzQoHaz
  lzVbFe7fduHbABmYz9cefQpO7wDE/Q==
 Organization: NGI0 Core
-In-Reply-To: <179633470902.3146.5343522154219240904@kernel.org>
+In-Reply-To: <179633471049.3146.15947480918525815086@kernel.org>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
@@ -116,68 +116,40 @@ On 03/12/2026 22:51, netdev-bot+sashiko@kernel.org wrote:
 
 (...)
 
+> [Severity: Medium]
+> Can icsk_rto ever reach tcp_rto_max() here when
+> net.ipv4.tcp_thin_linear_timeouts=1?
+
+No, but this needs this non-default sysctl, and a peer shrinking its
+window to zero with data in flight. Such orphans are then still limited
+by tcp_max_orphans and the TCP memory limits, since patch 4. This can be
+improved in net-next.
+
+(...)
+
 > [Severity: High]
-> Does this cover connections that fell back to plain TCP? 
+> For an idle subflow with packets_out == 0 and no send head, this always
+> returns false. With default settings, could a remote peer use a second,
+> idle backup subflow to keep the orphan forever?
+
+Yes, a misbehaving peer could do that, by sending pure ACKs on this idle
+backup subflow. As with a peer acking the data at the TCP level only,
+the case mentioned in patch 4, such orphans are then limited by
+tcp_max_orphans and the TCP memory limits. That's not a regression, so I
+suggest looking at not counting such idle subflows in a follow-up.
 
 (...)
-
-> Should the keep check also account for data queued in the subflows on
-> fallback, or should fallback orphans be left to TCP's orphan handling?
-
-The latter. This is a separate issue, since v6.1, so a different patch:
-after a fallback, these orphans were already reset before this patch. It
-is fixed by a patch already in the MPTCP tree, but with the "please send
-smaller series" request, I couldn't add it here:
-
-
-https://lore.kernel.org/20261124-mptcp-cmason-fixes-v3-5-416c0920c73f@kernel.org
-
->> +
->> +	mptcp_for_each_subflow(msk, subflow) {
->> +		struct sock *ssk = mptcp_subflow_tcp_sock(subflow);
->> +
->> +		/* a live peer acks at least the probes, every TCP_RTO_MAX */
->> +		if (__mptcp_subflow_active(subflow) &&
->> +		    tcp_jiffies32 - READ_ONCE(tcp_sk(ssk)->rcv_tstamp) <
->> +		    2 * TCP_RTO_MAX)
->> +			return true;
-> 
-> [Severity: Low]
-> Can this unsigned subtraction underflow?
-
-(...)
-
-> Would taking a single tcp_jiffies32 snapshot and using a signed
-> comparison avoid this? mptcp_close_tout_expired() just above already
-> uses time_after32().
-
-Yes, as in tcp_rtx_probe0_timed_out(). In this rare case, the orphan is
-reset, as before this patch: this can be improved in net-next.
 
 > [Severity: Medium]
-> With only this patch applied, what limits how long an orphan can be
-> kept?
+> Should this also check MPTCP-level progress?
 
 (...)
 
-> Since this patch has Cc: stable, could it be backported without those
-> follow-ups?
+> This needs a misbehaving peer that withholds DATA_ACK while still
+> sending TCP ACKs.
 
-No: the next two patches have the same Fixes tag, and the next one has a
-note for the backports about that.
-
-> [Severity: Low]
-> Can this restart overwrite a close timeout that was backdated on
-> purpose? 
-
-(...)
-
-> Would the orphan then stay around for another TCP_TIMEWAIT_LEN with no
-> usable subflow, instead of being destroyed in this worker run as it
-> was before?
-
-Yes, in this rare case, the orphan is freed one close timeout later.
-This can be improved in net-next too.
+Yep, again, this is the case mentioned in patch 4: these orphans are now
+limited as the TCP ones, by tcp_max_orphans and the TCP memory limits.
 
 Cheers,
 Matt
