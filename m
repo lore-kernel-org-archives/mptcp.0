@@ -1,77 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796365383;
-	b=mGCpS/imf2699FVpk+0mmmkk2/Evuyw7bMj3XdLjbhH/4LU3NhTniHoQ5JCCV48nNBNL
-	 /W6Bv+ZaHr7us3d1dDPzYm3nh08gO9P2MF0yRLujqrHhCwIWOHWuqL7IYLw7qDjnHeq6S
-	 /hgpMJDQzBtiy6r2NYLfywuTnwHIu2EUK9fUAunpDPRql9H4HxbdT4JrVuTWwZ4SsEWgZ
-	 Ijp145TgByQ3czlGNL6krTJ0wAQA4hV+3/Ep9DYVEjjMYpq++kiWixrSfMoQvihGTmXxC
-	 HSWiBDtTJaumQM0pCpXBT8tjIiVGINLaS/Y3LLr6s3Fo/qCqbkfhF8Ml9gQNILzRJpQ==
+	t=1796366337;
+	b=3/F9iUyd6SYF1DwR4LXpGHQnshic8NQDx4bPWmT50aflenQgzrSBKJ7uEiPJ67KaVsQf
+	 BunYGMGMFYyfo/kyNDKGnCYoJCwt/2GTU/Qf1kvOIj5BnhetEHgx0wL2wmHu4lvwup8DE
+	 d1gF9xrF5eMgdaPIYf+ceJ495Ch3rjkXT0Yrr4xynZ/A7UjI6pk8rRuNRCwsz4sc7z4kB
+	 OrDFIwFjG3+y0yT99vNkp6NCLt4teuv36PB5Vww0sc8CJAwbisYx3W7ochr9VGKf90JSW
+	 NCcvQMFlP2JvSVtW3/cT5ko77niqxqvRmBLBgvQQlpvcB2fSUvObo1PD62ciQqT15ng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796365383;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent;
-	bh=/6wVr7d8PAe3vr07ALmosJw8M4bEV2FG8Cl0n7zDbs8=;
-	b=NMC8K87TaUEZ1nZM1mdWVXAwkaJNBSDlomDawlCFJuTCPGBro6HEg0X9iZYthHErPif3
-	 YRf9Vig9FxyhTSifc6XvnSw+fRysUSq7jgCZJtrz+lC61lgiYBYKKA+YT+kU/jzd0Z3O7
-	 MgUF+TtT81wMkcqzi8fhERG4VxEirhjFnMtcY1KBWVOpLlKYibSB80ACEMooaZ95g3K8y
-	 ETD74kb9eWUx+lzK3HtZTgz6DEy0T03bqJyuqk8AxVO4nzqvPvhreZdh984HgWWFhkspx
-	 uiSkQKtD7Xv5VQFYT3PJZ+F5sJ9sOp6ipGQhvaceHIn8bH/Pd/8R9dWMD6Wq0x+/D+g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796366337;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Reply-To:
+	 In-Reply-To:References:Subject:Message-ID:Content-Transfer-Encoding:
+	 Date:MIME-Version:Content-Type;
+	bh=N3hZOOFde3IkVpen62NqZD03jQFTFBnmU1noPdE4Ylg=;
+	b=zYmO0m8mG5d5gJ23hDH7vNf0Hv982u1dke0vT4NBzCjbrRk+XOagTC/yrl03H6MOZAdE
+	 otFQzZhOBHtvAzL1De7/jRmg0249++QXjtw7qA/3UmuVTW1hhZWKYOpC1JHIpWS1JD4/E
+	 6g31kKicsNY1hdQv48mmLhu0zTjtP5Tw7qu2t64glHYw3Nk9B5FUfxFP8wFPkjo0btg6e
+	 17PQgU6FvB+J/PTkJVlmbFxDD+XC0/cxEa8vK0UpyJn6tHR0RKqYaGChuIsuv2IwWz3/G
+	 6l1ccUL87yQKNAWwsFzZOqWIVRjKA+KHWtmqom5MIzkDg2UCGyClVA5ez3Lbs3OR4Ew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=M+IhEM1p;
-	arc=none smtp.remote-ip=192.198.163.14
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nGUqgex6;
+	arc=none smtp.remote-ip=209.85.219.42
+Received: from mail-qv1-f42.google.com (mail-qv1-f42.google.com [209.85.219.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A875D606A322;
-	Fri,  4 Dec 2026 06:23:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A875D606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A83DC606A322
+	for <mptcp@lists.linux.dev>; Fri,  4 Dec 2026 06:38:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A83DC606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=M+IhEM1p
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nGUqgex6
+Received: by mail-qv1-f42.google.com with SMTP id 6a1803df08f44-921365696d9so4811916d6.1
+        for <mptcp@lists.linux.dev>; Thu, 03 Dec 2026 22:38:56 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796365383; x=1827901383;
-  h=date:from:to:cc:subject:message-id;
-  bh=/6wVr7d8PAe3vr07ALmosJw8M4bEV2FG8Cl0n7zDbs8=;
-  b=M+IhEM1pqpAxz6O2XcYtKs5GrdgNJe8wjy2j7wXlo8bmKAcSGTamVquj
-   8J4QQIA4eBep4+1pEamKZUzJpg4IJYL9m9i6/KoDMSKalt8mHtJLBKbRI
-   u9oa4zwe+ZZrnWoF857wHLX5PCt+WH19CURPURXtQRUMwLH8bDQqOA8SS
-   4Vtxr4lKDM2+yy+jPhaLig9ttZ59H4OQj9uY3HCkC4XZc//KObXZL2t1c
-   EydU+r6C9gjnU5TdE+8J5wQYWnCtlN7TS9a0UjyfdidxjoPjOQ6V2tcIa
-   vyKawOa3CmjA4xGZGW/w3Dw+X8ueo7/WD+iw61xJaWV+ILv+3mzohLx9e
-   A==;
-X-CSE-ConnectionGUID: 5YTLkUb4QtWwfhZ+GNkJ2g==
-X-CSE-MsgGUID: r92WZRtqRwitCt59jkGrTw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5319698"
-X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
-   d="scan'208";a="5319698"
-Received: from orviesa006.jf.intel.com ([10.64.159.146])
-  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 22:23:02 -0800
-X-CSE-ConnectionGUID: fNTpnk5bSTuBtcDPmgWhjw==
-X-CSE-MsgGUID: btXkVRtHR6OYbOf91WxITA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
-   d="scan'208";a="13912801"
-Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
-  by orviesa006.jf.intel.com with ESMTP; 03 Dec 2026 22:23:00 -0800
-Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xZMh7-00000001jQc-47Vi;
-	Fri, 04 Dec 2026 06:22:57 +0000
-Date: Fri, 04 Dec 2026 14:22:18 +0800
-From: kernel test robot <lkp@intel.com>
-To: Matthieu Baerts <matttbe@kernel.org>
-Cc: oe-kbuild-all@lists.linux.dev, mptcp@lists.linux.dev,
- matthieu.baerts@tessares.net
-Subject: [mptcp:export 48/81] .github/FUNDING.yml: warning: ignored
- by one of the .gitignore files
-Message-ID: <20261204141332.dWN8BFwl-lkp@intel.com>
-User-Agent: s-nail v14.9.25
+        d=gmail.com; s=20260707; t=1796366336; x=1796971136; darn=lists.linux.dev;
+        h=content-type:mime-version:date:content-transfer-encoding:message-id
+         :subject:references:in-reply-to:reply-to:cc:to:from:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=N3hZOOFde3IkVpen62NqZD03jQFTFBnmU1noPdE4Ylg=;
+        b=nGUqgex6sRFA8BBKgRGCApINYdsyieZU6vdCeNLr8sQbVSy9mQDIT61gkUAhsyMcix
+         4kUJpAEr8JFa/uyBEQ3Zh6nA93DUoYxJDpfD1iiFm0cQEcxEhP1MnGUEAV1KyOPsMa1O
+         4Z1vXkFVF3TrVf4yl2L1IvMJNdAOKPMblddwfTRtvcdMgYgXKa9JYbhybdDWDqPM+Dur
+         glr4amE4QIosmFtnDi0o0i3Z6T722L9yjcb4AoSnxEvBZ1aUf2ZYbYfQnGRKrrZEnuB5
+         3S8P6bS+zfJ0JePTwX86mIKutM2teZeshbZo5w8hUS8sReyhNsrSQ3fuwDhCrI/fSdQC
+         XbAg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796366336; x=1796971136;
+        h=content-type:mime-version:date:content-transfer-encoding:message-id
+         :subject:references:in-reply-to:reply-to:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=N3hZOOFde3IkVpen62NqZD03jQFTFBnmU1noPdE4Ylg=;
+        b=UGWG00iA2pblTuJxUBc4IHH3Xpby3OwYJCSxj/04uwBlT/qq1YA3OkfOEE35xx52on
+         wzMdYhnrjtmiHeQ+3FB4BmlmT5qHmcJU8uGNPpvBWjPaa+OpyVb1m2iZM45x0VDsU1MW
+         96zD9lnM/AMKpDcbTTKSZl3wQqknIhRDi7z5JNeyWqavY0f9/AEsmd03E9r2I6N3UgJK
+         t84xUCPx7RSEQqdtbWm2JHRBcXLnyUUdx6F4arqC5C5+Rsqtj8bX3mKukkd7tiNBi+m7
+         AgQVfUkIhyEMjxIui3YDVsjdpPcz01wY9FgLPZBK+eHMqdaEJ2ao6vwtFe9UEMEG9bfT
+         4h4w==
+X-Gm-Message-State: APuU4Z+rR00fBeEqqponP7bvVdbZ4rLOcru6QIoAYYHIOgKDbUXyrdS3
+	RKTcJ8GlWfo3AJNkDVIMnDIhEjaqx1MyfycBFoHyZQ8xHHsavxCY0h4=
+X-Gm-Gg: AZFdTZcFWcc7wAICJfKZVHb67ZutMv9wf0D3T0P8qWho1iYSmMUjUOe0A1S7bas+5rm
+	1vKfnxb8Z1G5hoKnsqWWLufkQ7VPQdnpIwGj11NoBRrPkAJ50MEmHVPoWxc1E/RgDvr3vPaVlcN
+	Yz4nbFMHMqLaBQCCbMb4dyKK7tm3lIrnx5hLfK6jvwK22R3zsf035LalvwVvP92VrQRxi1LZBUZ
+	VkSfMs7JStwGhb9qafl6W+nBaBOt8vi/yJWD8bFSS8o/f2i+z8sU4St77SeOi7ROnfSdjNzq9qL
+	vwRmUq1ODmT0lX4x6qvc8DOIgChrWOh/l7qQY1ei4DkQbxlDPosmgSFQbOpH87v56yRg774kNnb
+	iqnHfQmac1YSgCjIEFcqEbX692asKNIDUcQoCwMfgIdhCnxkL7NgY6qdc38+NpXuZMs3gMzuYtP
+	20HthmCy1T6phyZ6OBjzEwKqn2qUb+Gcz4VUOEsHeAVOHuDoa580aDXrZP2KkIDiNFFx5cYktlM
+	MqLJQKbG4WsmgMvidf3KdFgTjBPJur2NrjAKymn9DaEWkNm/FGpWwPiR0Y+MED3iRYFqk1rnu6K
+	k2L0u/kbwcKwCRoKD3dIYczTNWtPdb570tovBfco0Swo
+X-Received: by 2002:a05:6214:5190:b0:921:ddf8:c2dc with SMTP id 6a1803df08f44-921e2686897mr16304046d6.51.1796366335419;
+        Thu, 03 Dec 2026 22:38:55 -0800 (PST)
+Received: from github.com ([172.214.109.193])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-921e04150b5sm16383006d6.0.2026.12.03.22.38.54
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 22:38:54 -0800 (PST)
+From: MPTCP CI <wpasupplicant.patchew@gmail.com>
+To: Kyuwon Cho <kyuwon.cho@skku.edu>
+Cc: mptcp@lists.linux.dev
+Reply-To: mptcp@lists.linux.dev
+In-Reply-To: <179633974213.577499.3953204420789445318@skku.edu>
+References: <179633974213.577499.3953204420789445318@skku.edu>
+Subject: Re: [PATCH net] mptcp: pm: preserve the port when removing ID 0
+Message-ID: <dc524705-e485-0f27-138b-b170591c974b@gmail.com>
+Content-Transfer-Encoding: quoted-printable
+Date: Fri, 04 Dec 2026 06:38:54 +0000
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -80,36 +96,60 @@ List-Subscribe: <mailto:mptcp+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:mptcp+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
 
-tree:   https://github.com/multipath-tcp/mptcp_net-next.git export
-head:   033ea9dd8c2a762003e9d2141b22b06553cc137a
-commit: 521ab8b72d59e9e7dffec30d89157d5a72ef6f83 [48/81] DO-NOT-MERGE: mptcp: add CI support
-config: i386-allmodconfig (https://download.01.org/0day-ci/archive/20261204/20261204141332.dWN8BFwl-lkp@intel.com/config)
-compiler: gcc-14 (Debian 14.2.0-19) 14.2.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261204/20261204141332.dWN8BFwl-lkp@intel.com/reproduce)
+Hi Kyuwon,
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261204141332.dWN8BFwl-lkp@intel.com/
+Thank you for your modifications, that's great!
 
-All warnings (new ones prefixed by >>):
+Our CI did some validations and here is its report:
 
-   .b4-config: warning: ignored by one of the .gitignore files
-   .git_markup: warning: ignored by one of the .gitignore files
->> .github/FUNDING.yml: warning: ignored by one of the .gitignore files
-   .github/ISSUE_TEMPLATE/01-bug.yml: warning: ignored by one of the .gitignore files
-   .github/ISSUE_TEMPLATE/02-feature.yml: warning: ignored by one of the .gitignore files
-   .github/ISSUE_TEMPLATE/03-question.yml: warning: ignored by one of the .gitignore files
-   .github/dependabot.yml: warning: ignored by one of the .gitignore files
-   .github/workflows/build-validation.yml: warning: ignored by one of the .gitignore files
-   .github/workflows/checkpatch.yml: warning: ignored by one of the .gitignore files
-   .github/workflows/notif.yml: warning: ignored by one of the .gitignore files
-   .github/workflows/stable.yml: warning: ignored by one of the .gitignore files
-   .github/workflows/tests.yml: warning: ignored by one of the .gitignore files
-   .github/workflows/update-tg-tree.yml: warning: ignored by one of the .gitignore files
-   Documentation/.renames.txt: warning: ignored by one of the .gitignore files
+- KVM Validation: normal (except selftest_mptcp_join): Success! =E2=9C=85
+- KVM Validation: normal (only selftest_mptcp_join): Success! =E2=9C=85
+- KVM Validation: debug (except selftest_mptcp_join): Success! =E2=9C=85
+- KVM Validation: debug (only selftest_mptcp_join): Success! =E2=9C=85
+- KVM Validation: btf-normal (only bpftest_all): Success! =E2=9C=85
+- KVM Validation: btf-debug (only bpftest_all): Success! =E2=9C=85
+- Perf: Unstable: regression:sched-serverlim(2) validation:sched-loss =
+=E2=9A=A0=EF=B8=8F  (1 improvements, 69 new outliers to review)
+- Task: https://github.com/multipath-tcp/mptcp_net-next/actions/runs/472760=
+39899
 
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+Initiator: Patchew Applier
+Commits: https://github.=
+com/multipath-tcp/mptcp_net-next/commits/22ce2f2f24fa
+Patchwork: https://patchwork.kernel.org/project/mptcp/list/?=
+series=3D1231487
+
+
+If there are some issues, you can reproduce them using =
+the same environment as
+the one used by the CI thanks to a docker image, e.=
+g.:
+
+    $ cd [kernel source code]
+    $ docker run -v "${PWD}:${PWD}:rw" =
+-w "${PWD}" --privileged --rm -it \
+        --pull always =
+mptcp/mptcp-upstream-virtme-docker:latest \
+        auto-normal
+
+For more details:
+
+    https://github.com/multipath-tcp/mptcp-upstream-virt=
+me-docker
+
+
+Please note that despite all the efforts that have been already=
+ done to have a
+stable tests suite when executed on a public CI like here, =
+it is possible some
+reported issues are not due to your modifications. =
+Still, do not hesitate to
+help us improve that ;-)
+
+Cheers,
+MPTCP GH Action bot
+Bot operated by Matthieu Baerts (NGI0 =
+Core)
