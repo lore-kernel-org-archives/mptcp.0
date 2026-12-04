@@ -1,58 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796381756;
-	b=4o33ANxdj20ON4b2bka96lpRhG8jG2rr9A+SPitRKCO2Pz02/9MCIpKM1OaUbsql0ILH
-	 5JTbEBtzV1s7aHHQ+npkVfoUQ0SjIlFQeLohzutHyt9Z6pCHeJ2bpkvHMjxKAY8u9k1Z1
-	 qhw1bReodDcS2h9lDpZ5HE99P1CiOw19ispOt82tI9nc0IO2U7cfWr4ftDQ7ws4f8wfZ0
-	 mmJgdMZSS6I8EwS2ON7oJnK8ZXo4bnvtIcAiKF7ai9jf/ITcMvOF7GTsjK49JmofI+JHu
-	 oROi60kwvLxo9Kal+yVu+3Xq6ZqGpa+GH53Qqx/pocmUyledkIONBhNP+rwFmCSpE5A==
+	t=1796382316;
+	b=yn/H2CTIEeKmGu9uo3tQ2398IkY3G0cSSoCvbc10GoKnOkfgDkSUXQQplxd9jUW9+oGc
+	 PhrhPlCdcrLA7iK404wvSr/cwRxib1/r+BVmYfxCrPA34G/qGwBU7WVSzZFZJcHS1ib4h
+	 YOpcNbMDlsALSt1+dB0LAXOP6ijcbfHSxxNM1dOX3ZcebtEQpkAaKcevUftQAgaHsHhCf
+	 WIoS0DEjhqMHu60R7KvLUE28xNgAuWMv+etLi1TrbXUJgi8QPP9jqgDuA+g06x+/SpsCu
+	 jrOOuHPYREI3OJPeduioMMVEjufOTWRhJI2ZBTzBYxmRWjpZAon9fjXU+jsZDYR7NWA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796381756;
-	h=Received:DKIM-Signature:Message-ID:Subject:From:To:Date:In-Reply-To:
-	 References:Content-Type:User-Agent:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=oqNHsvJ4jdbP+GYzMi6pKMqBelT0VkDP94S1EC1xIRo=;
-	b=Xpg2iR006o+E3RY7b/ZzrE8AAuQdRXTJMGz/19KdM9kj9dsMwvMG8wEvmDNY+b9YLzUq
-	 QLtm7hsArBLTSWD/1j6lTb3oqlchaRWLuuOMPiGI8gU/zUfNfB0N2I+ItHByGLiFvTr+o
-	 4NoBpIs906xiNSTtKBWiGbtfKyFDYuOE7hplHFYrSzP9txwc+kv/gAHkgg1VN66weyL2l
-	 ky/tdFjdtqvh/ZFmW2ghX40eJjodI9j9cTePeuKAzKV0mp/ULdrfe7MI2t+SB1SbVau94
-	 woJUVOSgYpJxwSGiD5qqVFvHuzo8llwOCVI8S0n3iOfG11/tsts5xeOdeWnQvPhyq7g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382316;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:Content-Language:To:Cc:References:From:Autocrypt:Organization:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=S8qwLx7mxLMxpnl+QeHH6RxIja/ntT+uIRgZ9opjQx0=;
+	b=bhfh4c2GidXn0hL32DngI7uWXLdsvdKBR4pJsWtcIFrVtJCwTq8qqTcu74q6nmtPwapq
+	 xnWNe13hyGlJ4YeC7zDVS8L3jYs7kxK8FmTsxDawUaAoYHTR2tRAtPFCzBnNIUVEOu36+
+	 JBkxCsjC9/F+R7AlOGygMguj0hqEWGBkQGnXEMXuPkAGUPh/As+DAQ3jJ/YkjdMOCv3LU
+	 eaDHbpNhpC2hjNADP6taVjsluNgWLvlWlOygVEk4SKYgQZnahdAQCtT0yXP7F7L3r4UXI
+	 FVhuOagDevm1NL2tyrq3UEcMuZeuQJ8y8jq3SrawFOz+Ys4rP11ZsVCUZz7yT2Bq32A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P0tZNcmV;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FjlPKf5F;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A93C5606A33F;
-	Fri,  4 Dec 2026 10:55:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1EA72606A333;
+	Fri,  4 Dec 2026 11:05:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P0tZNcmV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 678DF1F00897;
-	Fri,  4 Dec 2026 10:55:55 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FjlPKf5F
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5A6551F0092C;
+	Fri,  4 Dec 2026 11:05:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796381756;
-	bh=oqNHsvJ4jdbP+GYzMi6pKMqBelT0VkDP94S1EC1xIRo=;
-	h=Subject:From:To:Date:In-Reply-To:References;
-	b=P0tZNcmVFxjwdlW7IDEJwbdmkvMPHnBmTmucJi3WEQ8I9fDqZ3/cxZh49JfmZ2pKb
-	 R5WM/Temo49fZ5R8IAoH//GvwqMXnhTfHysyXegHXzTEmfH/Ug/ilxNF2qbiMIDzP3
-	 9MXPbk5YMV5aHAV4t4uU5KxnDkQhz+Y56Zj0Z4qXuGmeFx+rf5Z+PcUwn7KoD2VuY+
-	 W04Q9NreLxJ92B1duf1eDNFyOqbxQ+VJt8ejcBDGZsAWe68xWEF3O2a7/bMCR+Glgu
-	 qfFp8f56FRuu6SvZ/6J8XqhTkr/iTDTgcYT4fsCYM+o2pI/Dd5h1Q7wzGZ1ScVv8U5
-	 s+M/MDGm1a2SA==
-Message-ID: <0ac04e420bb265f1f57e8ecf0961a309ace105ff.camel@kernel.org>
-Subject: Re: [PATCH mptcp-next mptcp-net v7 6/6] mptcp: count the DATA_FIN
- in mptcp_inq_hint
-From: Geliang Tang <geliang@kernel.org>
-To: sashiko-reviews@lists.linux.dev, "Matthieu Baerts (NGI0)"
-	 <matttbe@kernel.org>, MPTCP Linux <mptcp@lists.linux.dev>
-Date: Fri, 04 Dec 2026 18:55:52 +0800
-In-Reply-To: <sashiko-outbox-248428@kernel.org>
-References: <20261203-mptcp-fixes-for-siocinq-v7-0-e6d589de9cf8@kernel.org>
-	 <20261203-mptcp-fixes-for-siocinq-v7-6-e6d589de9cf8@kernel.org>
-	 <sashiko-outbox-248428@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
-User-Agent: Evolution 3.56.2-10build1 
+	s=k20260515; t=1796382315;
+	bh=S8qwLx7mxLMxpnl+QeHH6RxIja/ntT+uIRgZ9opjQx0=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=FjlPKf5FJcs3+h7wG71DhGvbLJk4LPfoyay68FoMa50w4954hMBXhgEYmGgaAB7ex
+	 lOwAu86cVqHWVtjzla83Gm4Y53GT1fJ+jNXmJox9vbnwQAw2DTGRUMWrzJLADvECvi
+	 2Rc3l+UlgmPeearuWVWpnxs1wwxMaxF9GgVPH753148UbG8me4JY2BcbOyHngVT3QR
+	 7OIWqf1UkkcbjoFe1VJ1h6ZtZFSdKFwyu9H2RDD/iRn+CoPS4/fIrmha2rkM78lWz7
+	 fN+dR91sg1JqBDmnyAWkiPdoprspzuoSM7dmh/jwbo8Ws222K8q7INs1flMSIqun1e
+	 vSxuDzreZ4NFA==
+Message-ID: <d021e6e0-1c96-40f0-8aca-e6096761eb85@kernel.org>
+Date: Fri, 4 Dec 2026 12:05:09 +0100
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -62,191 +51,148 @@ List-Unsubscribe: <mailto:mptcp+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird Beta
+Subject: Re: [PATCH net] mptcp: pm: preserve the port when removing ID 0
+Content-Language: fr
+To: Kyuwon Cho <kyuwon.cho@skku.edu>
+Cc: Mat Martineau <martineau@kernel.org>, Geliang Tang <geliang@kernel.org>,
+ "David S . Miller" <davem@davemloft.net>, Eric Dumazet
+ <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>,
+ Simon Horman <horms@kernel.org>, Kalpan Jani
+ <kalpan.jani@mpiricsoftware.com>, netdev@vger.kernel.org,
+ mptcp@lists.linux.dev
+References: <179633974213.577499.3953204420789445318@skku.edu>
+From: Matthieu Baerts <matttbe@kernel.org>
+Autocrypt: addr=matttbe@kernel.org; keydata=
+ xsFNBFXj+ekBEADxVr99p2guPcqHFeI/JcFxls6KibzyZD5TQTyfuYlzEp7C7A9swoK5iCvf
+ YBNdx5Xl74NLSgx6y/1NiMQGuKeu+2BmtnkiGxBNanfXcnl4L4Lzz+iXBvvbtCbynnnqDDqU
+ c7SPFMpMesgpcu1xFt0F6bcxE+0ojRtSCZ5HDElKlHJNYtD1uwY4UYVGWUGCF/+cY1YLmtfb
+ WdNb/SFo+Mp0HItfBC12qtDIXYvbfNUGVnA5jXeWMEyYhSNktLnpDL2gBUCsdbkov5VjiOX7
+ CRTkX0UgNWRjyFZwThaZADEvAOo12M5uSBk7h07yJ97gqvBtcx45IsJwfUJE4hy8qZqsA62A
+ nTRflBvp647IXAiCcwWsEgE5AXKwA3aL6dcpVR17JXJ6nwHHnslVi8WesiqzUI9sbO/hXeXw
+ TDSB+YhErbNOxvHqCzZEnGAAFf6ges26fRVyuU119AzO40sjdLV0l6LE7GshddyazWZf0iac
+ nEhX9NKxGnuhMu5SXmo2poIQttJuYAvTVUNwQVEx/0yY5xmiuyqvXa+XT7NKJkOZSiAPlNt6
+ VffjgOP62S7M9wDShUghN3F7CPOrrRsOHWO/l6I/qJdUMW+MHSFYPfYiFXoLUZyPvNVCYSgs
+ 3oQaFhHapq1f345XBtfG3fOYp1K2wTXd4ThFraTLl8PHxCn4ywARAQABzSRNYXR0aGlldSBC
+ YWVydHMgPG1hdHR0YmVAa2VybmVsLm9yZz7CwZEEEwEIADsCGwMFCwkIBwIGFQoJCAsCBBYC
+ AwECHgECF4AWIQToy4X3aHcFem4n93r2t4JPQmmgcwUCZUDpDAIZAQAKCRD2t4JPQmmgcz33
+ EACjROM3nj9FGclR5AlyPUbAq/txEX7E0EFQCDtdLPrjBcLAoaYJIQUV8IDCcPjZMJy2ADp7
+ /zSwYba2rE2C9vRgjXZJNt21mySvKnnkPbNQGkNRl3TZAinO1Ddq3fp2c/GmYaW1NWFSfOmw
+ MvB5CJaN0UK5l0/drnaA6Hxsu62V5UnpvxWgexqDuo0wfpEeP1PEqMNzyiVPvJ8bJxgM8qoC
+ cpXLp1Rq/jq7pbUycY8GeYw2j+FVZJHlhL0w0Zm9CFHThHxRAm1tsIPc+oTorx7haXP+nN0J
+ iqBXVAxLK2KxrHtMygim50xk2QpUotWYfZpRRv8dMygEPIB3f1Vi5JMwP4M47NZNdpqVkHrm
+ jvcNuLfDgf/vqUvuXs2eA2/BkIHcOuAAbsvreX1WX1rTHmx5ud3OhsWQQRVL2rt+0p1DpROI
+ 3Ob8F78W5rKr4HYvjX2Inpy3WahAm7FzUY184OyfPO/2zadKCqg8n01mWA9PXxs84bFEV2mP
+ VzC5j6K8U3RNA6cb9bpE5bzXut6T2gxj6j+7TsgMQFhbyH/tZgpDjWvAiPZHb3sV29t8XaOF
+ BwzqiI2AEkiWMySiHwCCMsIH9WUH7r7vpwROko89Tk+InpEbiphPjd7qAkyJ+tNIEWd1+MlX
+ ZPtOaFLVHhLQ3PLFLkrU3+Yi3tXqpvLE3gO3LM7BTQRV4/npARAA5+u/Sx1n9anIqcgHpA7l
+ 5SUCP1e/qF7n5DK8LiM10gYglgY0XHOBi0S7vHppH8hrtpizx+7t5DBdPJgVtR6SilyK0/mp
+ 9nWHDhc9rwU3KmHYgFFsnX58eEmZxz2qsIY8juFor5r7kpcM5dRR9aB+HjlOOJJgyDxcJTwM
+ 1ey4L/79P72wuXRhMibN14SX6TZzf+/XIOrM6TsULVJEIv1+NdczQbs6pBTpEK/G2apME7vf
+ mjTsZU26Ezn+LDMX16lHTmIJi7Hlh7eifCGGM+g/AlDV6aWKFS+sBbwy+YoS0Zc3Yz8zrdbi
+ Kzn3kbKd+99//mysSVsHaekQYyVvO0KD2KPKBs1S/ImrBb6XecqxGy/y/3HWHdngGEY2v2IP
+ Qox7mAPznyKyXEfG+0rrVseZSEssKmY01IsgwwbmN9ZcqUKYNhjv67WMX7tNwiVbSrGLZoqf
+ Xlgw4aAdnIMQyTW8nE6hH/Iwqay4S2str4HZtWwyWLitk7N+e+vxuK5qto4AxtB7VdimvKUs
+ x6kQO5F3YWcC3vCXCgPwyV8133+fIR2L81R1L1q3swaEuh95vWj6iskxeNWSTyFAVKYYVskG
+ V+OTtB71P1XCnb6AJCW9cKpC25+zxQqD2Zy0dK3u2RuKErajKBa/YWzuSaKAOkneFxG3LJIv
+ Hl7iqPF+JDCjB5sAEQEAAcLBXwQYAQIACQUCVeP56QIbDAAKCRD2t4JPQmmgc5VnD/9YgbCr
+ HR1FbMbm7td54UrYvZV/i7m3dIQNXK2e+Cbv5PXf19ce3XluaE+wA8D+vnIW5mbAAiojt3Mb
+ 6p0WJS3QzbObzHNgAp3zy/L4lXwc6WW5vnpWAzqXFHP8D9PTpqvBALbXqL06smP47JqbyQxj
+ Xf7D2rrPeIqbYmVY9da1KzMOVf3gReazYa89zZSdVkMojfWsbq05zwYU+SCWS3NiyF6QghbW
+ voxbFwX1i/0xRwJiX9NNbRj1huVKQuS4W7rbWA87TrVQPXUAdkyd7FRYICNW+0gddysIwPoa
+ KrLfx3Ba6Rpx0JznbrVOtXlihjl4KV8mtOPjYDY9u+8x412xXnlGl6AC4HLu2F3ECkamY4G6
+ UxejX+E6vW6Xe4n7H+rEX5UFgPRdYkS1TA/X3nMen9bouxNsvIJv7C6adZmMHqu/2azX7S7I
+ vrxxySzOw9GxjoVTuzWMKWpDGP8n71IFeOot8JuPZtJ8omz+DZel+WCNZMVdVNLPOd5frqOv
+ mpz0VhFAlNTjU1Vy0CnuxX3AM51J8dpdNyG0S8rADh6C8AKCDOfUstpq28/6oTaQv7QZdge0
+ JY6dglzGKnCi/zsmp2+1w559frz4+IC7j/igvJGX4KDDKUs0mlld8J2u2sBXv7CGxdzQoHaz
+ lzVbFe7fduHbABmYz9cefQpO7wDE/Q==
+Organization: NGI0 Core
+In-Reply-To: <179633974213.577499.3953204420789445318@skku.edu>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-Hi Matt,
+Hi Kyuwon,
 
-Thank you very much for helping me send this v7.
+Thank you for sharing this patch.
 
-On Thu, 2026-12-03 at 18:50 +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 3 potential
-> issues to consider:
-> - [Medium] mptcp: mptcp_inq_hint() omits pending FIN byte on fallback
->   sockets
-> - [Medium] mptcp: race in mptcp_inq_hint() counts spurious FIN on
->   fallback RST
-> - [Low] mptcp: mptcp_inq_hint() omits TCP_CLOSE check for rcv_data_fin
-> --
+On 04/12/2026 06:11, Kyuwon Cho wrote:
+> The ID 0 removal path copies the MPTCP socket's local address, then clears
+> its port before looking for a pending ADD_ADDR.  An ID 0 ADD_ADDR that was
+> announced with a port is stored with that port
 
-I plan to address all three points by replacing the open-coded check in
-mptcp_inq_hint() with a new helper:
+I think the root cause of your issue is there: an ID 0 ADD_ADDR
+shouldn't be announced with a port: the ID0 is a bit special: it is
+linked to the initial subflow IP address and port. It should then use
+the "default" port (set to 0 then), the one linked to the msk, so the
+initial one.
 
-        static bool mptcp_pending_eof(const struct sock *sk, u64 *seq)
-        {
-                const struct mptcp_sock *msk = mptcp_sk(sk);
+> so removal misses the
+> entry.  A later announcement of the same address finds the stale entry and
+> warns:
+> 
+>   WARNING: net/mptcp/pm.c:451 at mptcp_pm_announced_alloc
+>   RIP: 0010:mptcp_pm_announced_alloc (net/mptcp/pm.c:451)
+>   Call Trace:
+>    mptcp_pm_create_subflow_or_signal_addr (net/mptcp/pm_kernel.c:377)
+>    mptcp_pm_nl_add_addr_doit
+>      (net/mptcp/pm_kernel.c:983 net/mptcp/pm_kernel.c:1049)
+>    genl_family_rcv_msg_doit (net/netlink/genetlink.c:1114)
+> 
+> Use the port supplied with the removal request.  Portless removals continue
+> to use zero, while port-specific entries can now be found and removed.
+> 
+> Fixes: 2ac7d6e62076 ("mptcp: pm: kernel: drop pending ADD_ADDR when removing ID0")
+I started working on a fix when this patch was sent upstream. I was
+doing that:
 
-                if (!mptcp_pending_data_fin(sk, seq))
-                        return false;
+================================= 8< =================================
+diff --git a/net/mptcp/pm_kernel.c b/net/mptcp/pm_kernel.c
+index d3014bf57bf3..cd9df9f56d96 100644
+--- a/net/mptcp/pm_kernel.c
++++ b/net/mptcp/pm_kernel.c
+@@ -314,6 +314,7 @@ static void mptcp_mpc_endpoint_setup(struct mptcp_sock *msk)
+ 	pernet = pm_nl_get_pernet_from_msk(msk);
+ 
+ 	mptcp_local_address((struct sock_common *)msk->first, &mpc_addr);
++	mpc_addr.port = 0; /* entries for ID0 don't have a specific port */
+ 	rcu_read_lock();
+ 	entry = __lookup_addr(pernet, &mpc_addr);
+ 	if (entry) {
+@@ -368,7 +369,7 @@ static void mptcp_pm_create_subflow_or_signal_addr(struct mptcp_sock *msk)
+ 
+ 		/* Special case for ID0: set the correct ID */
+ 		endp_id = local.addr.id;
+-		if (endp_id == msk->mpc_endpoint_id)
++		if (endp_id == msk->mpc_endpoint_id && local.addr.port == 0)
+ 			local.addr.id = 0;
+ 
+ 		/* If the alloc fails, we are on memory pressure, not worth
+@@ -409,7 +410,7 @@ static void mptcp_pm_create_subflow_or_signal_addr(struct mptcp_sock *msk)
+ 		__clear_bit(local.addr.id, msk->pm.id_avail_bitmap);
+ 
+ 		/* Special case for ID0: set the correct ID */
+-		if (local.addr.id == msk->mpc_endpoint_id)
++		if (local.addr.id == msk->mpc_endpoint_id && !local.addr.port)
+ 			local.addr.id = 0;
+ 		else /* local_addr_used is not decr for ID 0 */
+ 			msk->pm.local_addr_used++;
+@@ -975,6 +976,7 @@ static int mptcp_nl_add_subflow_or_signal_addr(struct net *net,
+ 
+ 		/* if the endp linked to the init sf is re-added with a != ID */
+ 		mptcp_local_address((struct sock_common *)msk, &mpc_addr);
++		mpc_addr.port = 0; /* entries for ID0 don't have a port */
+ 
+ 		lock_sock(sk);
+ 		spin_lock_bh(&msk->pm.lock);
+================================= 8< =================================
 
-                return !__mptcp_check_fallback(msk) ||
-                       (msk->first && sock_flag(msk->first, SOCK_DONE));
-        }
+Could that help for your case? (Note: not tested, it might break
+selftests / packetdrill tests: you might want to validate the whole
+test suite with: https://github.com/multipath-tcp/mptcp-upstream-virtme-docker)
 
-and calling it from mptcp_inq_hint():
+Cheers,
+Matt
+-- 
+Sponsored by the NGI0 Core fund.
 
-        if (sock_flag(sk, SOCK_DONE) || mptcp_pending_eof(sk, NULL))
-                hint_val += 1;
-
-Also, the mptcp_rcv_data_fin_in_seq helper can be deleted.
-
-> 
-> commit 3d490bb2690ae1fefdf4a528196f8efa6be2b028
-> Author: Geliang Tang <geliang@kernel.org>
-> 
-> mptcp: count the DATA_FIN in mptcp_inq_hint
-> 
-> This commit updates mptcp_inq_hint() to add the FIN byte to the available
-> data count when SOCK_DONE is set or when a non-fallback connection has an
-> in-sequence DATA_FIN pending.
-> 
-> > diff --git a/net/mptcp/protocol.c b/net/mptcp/protocol.c
-> > index 1d330c5d09f42..e0e6266e11c85 100644
-> > --- a/net/mptcp/protocol.c
-> > +++ b/net/mptcp/protocol.c
-> > @@ -2487,22 +2487,17 @@ static bool mptcp_move_skbs(struct sock *sk)
-> >  static unsigned int mptcp_inq_hint(const struct sock *sk)
-> >  {
-> >  	const struct mptcp_sock *msk = mptcp_sk(sk);
-> > -	const struct sk_buff *skb;
-> > +	u64 hint_val = mptcp_data_avail(msk);
-> >  
-> > -	skb = skb_peek(&sk->sk_receive_queue);
-> > -	if (skb) {
-> > -		u64 hint_val = mptcp_data_avail(msk);
-> > -
-> > -		if (hint_val >= INT_MAX)
-> > -			return INT_MAX;
-> > -
-> > -		return (unsigned int)hint_val;
-> > -	}
-> > +	if (hint_val >= INT_MAX)
-> > +		return INT_MAX;
-> >  
-> > -	if (sock_flag(sk, SOCK_DONE))
-> > -		return 1;
-> > +	if (sock_flag(sk, SOCK_DONE) ||
-> > +	    (!__mptcp_check_fallback(msk) &&
-> > +	     mptcp_rcv_data_fin_in_seq(sk, NULL)))
-> > +		hint_val += 1;
-> 
-> [Severity: Medium]
-> Can excluding __mptcp_check_fallback(msk) here omit the pending FIN byte
-> on fallback sockets before mptcp_worker() sets SOCK_DONE on sk?
-> 
-> When a fallen-back socket receives data and a TCP FIN in softirq,
-> tcp_fin() sets SOCK_DONE on msk->first, move_skbs_to_msk() queues the
-> data directly on sk->sk_receive_queue, and mptcp_data_ready() wakes
-> userspace while SOCK_DONE propagation waits on mptcp_worker():
-> 
-> CPU0 (softirq / kworker)          CPU1 (userspace)
-> tcp_fin()
->   sock_set_flag(ssk, SOCK_DONE)
-> mptcp_data_ready()
->   move_skbs_to_msk()
->   sk->sk_data_ready(sk)
-> subflow_sched_work_if_closed()
->   mptcp_update_rcv_data_fin()
->   mptcp_schedule_work(sk)
->                                   mptcp_recvmsg()
->                                     lock_sock(sk)
->                                     ... (backlog_list empty)
-> mptcp_worker()
->   lock_sock(sk)  (blocks)
->                                     mptcp_inq_hint()  <-- omits +1
-> 
-> With msk->backlog_list empty, mptcp_recvmsg() skips mptcp_move_skbs()
-> and mptcp_check_data_fin(), so TCP_CM_INQ under-reports by 1 byte (or
-> returns 0 instead of 1 after draining the last data bytes).
-> 
-> Since callers of mptcp_inq_hint() hold lock_sock(sk), this could mirror
-> mptcp_check_data_fin() and check (!__mptcp_check_fallback(msk) ||
-> (msk->first && sock_flag(msk->first, SOCK_DONE))) to count fallback FINs
-> while still excluding fallback RSTs.
-
-The helper counts the fallback FIN once msk->first has SOCK_DONE set,
-as in mptcp_check_data_fin(), without waiting for mptcp_worker().
-
-> 
-> [Severity: Medium]
-> Does testing !__mptcp_check_fallback(msk) before
-> mptcp_rcv_data_fin_in_seq(sk, NULL) race with a concurrent fallback and
-> TCP RST and count a spurious FIN byte?
-> 
-> mptcp_inq_hint() runs under lock_sock(sk) without msk->fallback_lock or
-> the subflow lock.  Concurrently in softirq, a non-MP_CAPABLE RST before
-> fully_established (or a fallback followed by RST) sets
-> MPTCP_FALLBACK_DONE before smp_wmb() and msk->rcv_data_fin = 1:
-> 
-> CPU0 (userspace)                  CPU1 (softirq)
-> mptcp_inq_hint()
->   !__mptcp_check_fallback(msk)
->     (true)
->                                   tcp_reset()
->                                     __mptcp_try_fallback()
->                                       set_bit(MPTCP_FALLBACK_DONE, ...)
->                                     subflow_sched_work_if_closed()
->                                       mptcp_update_rcv_data_fin()
->                                         smp_wmb()
->                                         msk->rcv_data_fin = 1
->   mptcp_rcv_data_fin_in_seq()
->     (true -> hint_val += 1)  <-- spurious FIN
-> 
-> Because the reader checks MPTCP_FALLBACK_DONE before msk->rcv_data_fin
-> with no barrier in between, it can observe the emulated DATA_FIN from
-> the RST and report an unread FIN byte on a reset connection.
-> 
-> Calling mptcp_rcv_data_fin_in_seq(sk, NULL) first, which executes the
-> pairing smp_rmb() after reading msk->rcv_data_fin, and checking
-> __mptcp_check_fallback(msk) afterward closes both the race window and
-> load reordering.
-
-The pending DATA_FIN is observed before the fallback flag; the
-smp_rmb() in mptcp_pending_data_fin() pairs with the smp_wmb() in
-mptcp_update_rcv_data_fin(), so a RST-induced DATA_FIN is excluded.
-
-> 
-> [Severity: Low]
-> Should this check the socket state (like mptcp_pending_data_fin() does)
-> so a stale rcv_data_fin on a TCP_CLOSE socket is not counted?
-> 
-> In mptcp_check_fastclose(), mptcp_check_data_fin(sk) runs before locking
-> and closing the subflows.  A zero-length in-sequence DATA_FIN arriving on
-> an open subflow in that window sets msk->rcv_data_fin = 1 just before sk
-> transitions to TCP_CLOSE with ECONNRESET and SOCK_DONE unset:
-> 
-> CPU0 (kworker)                    CPU1 (softirq)
-> mptcp_check_fastclose()
->   mptcp_check_data_fin(sk)
->                                   mptcp_incoming_options()
->                                     mptcp_update_rcv_data_fin()
->                                       msk->rcv_data_fin = 1
->   sk->sk_err = ECONNRESET
->   mptcp_set_state(sk, TCP_CLOSE)  <-- rcv_data_fin left stale
-> 
-> Once sk is in TCP_CLOSE, mptcp_pending_data_fin() returns false and
-> mptcp_worker() exits early, leaving msk->rcv_data_fin permanently set
-> without SOCK_DONE.  When userspace drains queued data, mptcp_inq_hint()
-> still adds +1 to TCP_CM_INQ even though the next recvmsg() will return
-> -ECONNRESET rather than EOF.
-> 
-> Using mptcp_pending_data_fin() (or excluding TCP_CLOSE) avoids counting
-> an unprocessable DATA_FIN.
-
-The ESTABLISHED/FIN_WAIT1/FIN_WAIT2 state check in
-mptcp_pending_data_fin() keeps a stale rcv_data_fin on TCP_CLOSE from
-being counted.
-
-If you think this is okay, I'll send a v8.
-
-Thanks,
--Geliang
