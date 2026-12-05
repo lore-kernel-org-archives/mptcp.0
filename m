@@ -1,63 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.3
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796449396;
-	b=sRxBhDMPG4nZxNBaEW8SB5qIzS0pT3r3NTRUN2kp0AVSjiSEBMmPCsX8ccod68Qw/Nr9
-	 UQNqasduB6z/R7y0PFJKXH77I7IQVRJkkRcIuhh5bO4ojjm1LrqJ5dLZnI+QurMioriwr
-	 6rEnAB104klVcCx5aaO157EtTJAHuqFfQRJoW0JztThtzgXlJyPY5uduQxyjpRqV8KFgO
-	 u+cNJES8TOIOsPXqu8cJi7aksMzoRunlVYKNE7qpC1VePCLll4DzaWFTI3dTO8OrV8c3w
-	 a5+AxPYAK5varAsGstyt4d4N0jd1zaIgFBtrjGS80D0qpvbWf5zTeGyeXzoG+ek0XuQ==
+	t=1796449703;
+	b=NcssAXIoyqfvgOpQ0yjr3EGBM7yomGGUCgWcTKd478wLhlkakXcwAx7HHmE3JZCh53Dz
+	 xDY0pcaFc2aCS87f8DH2DhvaKwLjMJKFbQTaC2jXBEJ61SKYNI7p2dEEBBOMo4f5Ontx1
+	 8RETJ5xVGWdN4TSXHBAM81c9ILfw/DVVJP5x7Q2G4yuUYdYpKOKga2GJ66QWL9seP8mkA
+	 gHzRq8ixYP39E8z5tXQ0RQlsnrQqVn2x3CON8Tw06+Koy12WxYUtW1lXPBnjYzs2gye9d
+	 aAviuTOBm8s4mCKbLx7ovu0adG7l5VKobi7zEOVmaca7iDVN1uETJ1GEVmCEifeF0yQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796449396;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=+YfsBlJoZk4HERUgHXFvIlR6GwepBXLjGTYshBk9uds=;
-	b=begzK474I0nFHHtBv1GdVvqdWJ0Tqmky61VD39bXw3HRR/6JxhVB6XQvZgkKUH+4GebJ
-	 xgEhPE+7VSFlpahk9oIzrYpzzIKwcHBtrkK5rf+k7Q+t2NMw0m+lBVX23N6nv4GnZY2wb
-	 8brmmf7cvZ+T0dGFbw4pqQnoblVGFSYOdeFL4J3Vs7tYr7SfQnT/lHLFSYi0qwkiYaeLq
-	 o57uYK1o6a18f8ylFKENQQHA/wkkjKwIpLKGJngjI6v8ZabJ68NWoSRTSOs0yt7CmV/xv
-	 QjjZYZ4MBGeAmseligi9y/xQ9wtzRm4uFumHXYs8AE4kqOiF0b570nNec442Efto9fA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796449703;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 In-Reply-To:References:Auto-Submitted:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=sS9FIrfW22SIhehTvpH3rdvmtslwIeEYozBr0OvaZe8=;
+	b=wvmgemXk6UTrBoSr8YSI1s9LlN5NkzM2ME0MRi85pfwgJogdsox9CQKeVN/dVTJOANXq
+	 xpYYGVD2pWIE/lIUGZTYET4WtjvCRLHY2XkgnzVUYGM5oWW0pAOzgz8DqzBAl8Xj/23kT
+	 K3SE/SVWNo3s/VDUxwqroD9egMctGifcFUlhEV2++5RQT6Sc9LqmeLwwPNB8GL8zQ60Ht
+	 XBkmLpai4paU+bcJoxftujxodLyI2uhcr7aIxLUm4psYw760YBHpVRUpjOzldjA2MSe26
+	 GJwQxA0cklI633gbK70bAkk3pzbilrtFHB7Cy+C02PisWE/VPXByZUoj7DQFMadA0Nw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=NGmLPKzq;
-	arc=none smtp.remote-ip=220.197.31.3
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iULpFQ9E;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49B3B606A322
-	for <mptcp@lists.linux.dev>; Sat,  5 Dec 2026 05:43:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 49B3B606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F072606A32D;
+	Sat,  5 Dec 2026 05:48:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=NGmLPKzq
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=+Y
-	fsBlJoZk4HERUgHXFvIlR6GwepBXLjGTYshBk9uds=; b=NGmLPKzqGRLAWaVxZc
-	yWhrbbB/yR9/EieEEnjtj5OlsKhclhiH6zfs7r4xgI6nzvgjEny+Q37vbFc4L6h/
-	uUn02Jv+uIrKAlzTu0Vh8IwC1gaWqP8YMacXRvOaikJH5ADpLg3LADSiFJb4LXaN
-	XTwuNf6XqVds4/0QM3izswizc=
-Received: from localhost.localdomain (unknown [])
-	by gzga-smtp-mtada-g0-4 (Coremail) with SMTP id _____wD3fzdRpBNrXQTdNQ--.56264S2;
-	Sat, 05 Dec 2026 13:42:42 +0800 (CST)
-From: Shawn Shao <shawnq1@163.com>
-To: matttbe@kernel.org,
-	martineau@kernel.org
-Cc: geliang@kernel.org,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	willemb@google.com,
-	horms@kernel.org,
-	netdev@vger.kernel.org,
-	mptcp@lists.linux.dev
-Subject: [PATCH] mptcp: reject negative MPTCP_INFO lengths
-Date: Sat,  5 Dec 2026 05:42:41 +0000
-Message-Id: <20261205054241.2964578-1-shawnq1@163.com>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iULpFQ9E
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4C4DB1F00A11;
+	Sat,  5 Dec 2026 05:48:22 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796449703;
+	bh=sS9FIrfW22SIhehTvpH3rdvmtslwIeEYozBr0OvaZe8=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=iULpFQ9EE4woQF2TY1gTOFIflMOMXNICUT6tlJeXzQ0Dav4tEJIcexmEV9gGQkEC4
+	 ELkIyXBgZTJAXmHmQeL3MQLNaHKjtcAxerra9kttxcSh81H73AdgpDrH2FS+Uik0fs
+	 5kaDAIlcVRTAUSqEpn5HldjSaBCTOgVYWyFkAGEzXZpNJm15QfDdpgruV2bQJyj/hB
+	 4u7UqElxyyueUEkrwT+FFWNa8hLIU9h5jTgb2GVq3d+lB2nK++gx4l/IFQzn6dtG4b
+	 gok0lD7KFhlxp3bVRpoScTiWwk+4BsyjBa09n/ViqhQzhYfBucqQrEqgIyh3W+/Jlg
+	 VpuZ2/ifrZH1g==
+From: netdev-bot+sinfo@kernel.org
+To: Shawn Shao <shawnq1@163.com>
+Cc: matttbe@kernel.org, martineau@kernel.org, geliang@kernel.org,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ willemb@google.com, horms@kernel.org, netdev@vger.kernel.org,
+ mptcp@lists.linux.dev
+Subject: Re: [PATCH] mptcp: reject negative MPTCP_INFO lengths
+Date: Sat, 05 Dec 2026 05:48:21 +0000
+Message-ID: <179644970183.3305.2395948293114271592@kernel.org>
+In-Reply-To: <20261205054241.2964578-1-shawnq1@163.com>
+References: <20261205054241.2964578-1-shawnq1@163.com>
+Auto-Submitted: auto-generated
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -67,45 +63,22 @@ List-Unsubscribe: <mailto:mptcp+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3fzdRpBNrXQTdNQ--.56264S2
-X-Coremail-Antispam: 1Uf129KBjvdXoWruw18XF13AFW8uFWfCr4DJwb_yoWkXrg_Cr
-	ZYyr9xGr4kW3Z8Ja1kC3yFqrWfGas8C34vg397X3y7CF18Cr4FvryxJ3s5CF1xGF17Gr97
-	Wr9aqrW3uw1Y9jkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
-	9fnUUvcSsGvfC2KfnxnUUI43ZEXa7IU1jYLJUUUUU==
-X-CM-SenderInfo: pvkd40jtr6il2tof0z/xtbC8RPc6msTpFNSBgAA3P
 
+Hi!
 
-mptcp_getsockopt_info() reads optlen as a signed int but converts it to
-unsigned int in min_t(). A negative value therefore selects the full
-MPTCP_INFO structure instead of being rejected.
+This is an automated message. This series looks like a fix, but its
+commit messages seem to be missing some information:
 
-Reject negative lengths before the zero-length check and unsigned
-conversion.
+ - How the issue was discovered, e.g. hit in production, hit during
+   development, syzbot report, manual code inspection, LLM or static
+   analysis tool scan.
 
-Tested on x86_64 with QEMU TCG. Negative lengths return -EINVAL without
-changing optlen or the output buffer; nonnegative length controls pass.
+Please do not repost the series just to address the above. Instead,
+reply to this email with the missing information, so that reviewers
+can take it into account.
 
-Link: https://gist.github.com/shaos26/a719048f273e0e3bd14b1fb9feee1e4a
-Fixes: 55c42fa7fa33 ("mptcp: add MPTCP_INFO getsockopt")
-Signed-off-by: Shawn Shao <shawnq1@163.com>
----
- net/mptcp/sockopt.c | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/net/mptcp/sockopt.c b/net/mptcp/sockopt.c
-index fcf6feb2a9eb5..84d9ce2a9ba81 100644
---- a/net/mptcp/sockopt.c
-+++ b/net/mptcp/sockopt.c
-@@ -1038,6 +1038,8 @@ static int mptcp_getsockopt_info(struct mptcp_sock *msk, char __user *optval, in
- 
- 	if (get_user(len, optlen))
- 		return -EFAULT;
-+	if (len < 0)
-+		return -EINVAL;
- 
- 	/* When used only to check if a fallback to TCP happened. */
- 	if (len == 0)
+*IMPORTANT*: If you do repost (for other reasons) - please include
+the relevant info in the cover letter or commit messages.
 -- 
-2.34.1
-
+The evaluation is done by an LLM so it may be wrong, if you think
+that is the case please reply and explain.
