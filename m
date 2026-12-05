@@ -1,55 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796447496;
-	b=NYM2asUwK5+GrUUhyNqwcUvso7IbQZLO1scBzWVEj2sWy34KQd2T5DUolkgxkMrgTv3w
-	 gdLwEVIC1QBsPSk+S/2mKByVAqMzJKj1u6KnwN21Dy0kiLH+TtZjaw/pNH7mGQEWdbARg
-	 0LSzLPmLoZBPtSwIsFVn1FLlZP3JbnJVOcFnvkvDi93tSySO6aHE6I2C3OpbitTlzIzII
-	 w6uRnFZLDqllPDTs5BGDfXG5AWq2ed23z/P8+Z2B4hxmBCi6uqUxjezESWPre5m3iAqN1
-	 TnVrPx2VMRMiXbfsL50DtOLqBIucMwmdk5n9p8TbPXmjX0bfn4wrVWGi6cBFy5Pdwjg==
+	t=1796449396;
+	b=sRxBhDMPG4nZxNBaEW8SB5qIzS0pT3r3NTRUN2kp0AVSjiSEBMmPCsX8ccod68Qw/Nr9
+	 UQNqasduB6z/R7y0PFJKXH77I7IQVRJkkRcIuhh5bO4ojjm1LrqJ5dLZnI+QurMioriwr
+	 6rEnAB104klVcCx5aaO157EtTJAHuqFfQRJoW0JztThtzgXlJyPY5uduQxyjpRqV8KFgO
+	 u+cNJES8TOIOsPXqu8cJi7aksMzoRunlVYKNE7qpC1VePCLll4DzaWFTI3dTO8OrV8c3w
+	 a5+AxPYAK5varAsGstyt4d4N0jd1zaIgFBtrjGS80D0qpvbWf5zTeGyeXzoG+ek0XuQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796447496;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=Wxrwjeqwd+xuPT6JqOnXylP7dr86+5U4Xz+/CKwJhkU=;
-	b=bxeqLNfVYX5bwiVSd1qG/qHmfkoWEv6q9BbHP/LPlF5vX37CCFGr4nFcGUMDeRTkt4kf
-	 lJNihY7zaYNZC8HtDex6/AfA40VWlcMTViTzitncuKmcDiqWL4C9yaL+PPS8gvuY9NpnA
-	 ulzn63twt6wbJ9vdCJdSaz+goRs8hw1cLsGu4gLkMqmV+qWZlmFityofhPvKTI9mfp+UK
-	 VAR/14Lyvydr/F040b+vfmhHrbhfkxq5mDS/UsN56C0+LrsiHNn3Y5WPu7buOumEiyih5
-	 7baYYh5/DVcC3BjLlJNWDlNANKbIYkk1KWMRoduugnZwdZzNIFJyGszrWpfD8FUxkEQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796449396;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=+YfsBlJoZk4HERUgHXFvIlR6GwepBXLjGTYshBk9uds=;
+	b=begzK474I0nFHHtBv1GdVvqdWJ0Tqmky61VD39bXw3HRR/6JxhVB6XQvZgkKUH+4GebJ
+	 xgEhPE+7VSFlpahk9oIzrYpzzIKwcHBtrkK5rf+k7Q+t2NMw0m+lBVX23N6nv4GnZY2wb
+	 8brmmf7cvZ+T0dGFbw4pqQnoblVGFSYOdeFL4J3Vs7tYr7SfQnT/lHLFSYi0qwkiYaeLq
+	 o57uYK1o6a18f8ylFKENQQHA/wkkjKwIpLKGJngjI6v8ZabJ68NWoSRTSOs0yt7CmV/xv
+	 QjjZYZ4MBGeAmseligi9y/xQ9wtzRm4uFumHXYs8AE4kqOiF0b570nNec442Efto9fA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l6oVN1a8;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=NGmLPKzq;
+	arc=none smtp.remote-ip=220.197.31.3
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D1E7606A322
-	for <mptcp@lists.linux.dev>; Sat,  5 Dec 2026 05:11:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49B3B606A322
+	for <mptcp@lists.linux.dev>; Sat,  5 Dec 2026 05:43:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 49B3B606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l6oVN1a8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AB0751F00936;
-	Sat,  5 Dec 2026 05:11:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796447495;
-	bh=Wxrwjeqwd+xuPT6JqOnXylP7dr86+5U4Xz+/CKwJhkU=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=l6oVN1a8IQEjVFxrZKaSH9Krkf1OeuC4jrZteW0OnAMsOZU+jGq3uLssN4rNPBFPS
-	 jX1xJtYBDifqBfkjx4p4C0SlJeestq3hHCgvq3yKYN/RIUQ2Y8N4i2e93gNfGQWSS2
-	 fpP8/oFqITUoQ9DFLCWJKQ9Mqyz8u/+iarYKgu27zqouFG3yp+jOemyjPWABolZAx4
-	 s8TT20O7KzvzN2ibj+eD3SQDe6gFQtpWmeGKZPv5KN8KO03Nw+kpgnVXBqyTs7dGdx
-	 lMVFjecKBJtJDRBONs+FwbkQ4sWiUz0PnQLblOpHEfTQ4EUIwBXyCQBRo9Tnw3Snlc
-	 aqK+TaiwsWB3g==
-Message-ID: <sashiko-outbox-251109@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net] mptcp: pm: preserve the port when removing ID 0
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Kyuwon Cho" <kyuwon.cho@skku.edu>
-Cc: mptcp@lists.linux.dev
-In-Reply-To: <179633974213.577499.3953204420789445318@skku.edu>
-References: <179633974213.577499.3953204420789445318@skku.edu>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Sat, 05 Dec 2026 05:11:35 +0000
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=NGmLPKzq
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=+Y
+	fsBlJoZk4HERUgHXFvIlR6GwepBXLjGTYshBk9uds=; b=NGmLPKzqGRLAWaVxZc
+	yWhrbbB/yR9/EieEEnjtj5OlsKhclhiH6zfs7r4xgI6nzvgjEny+Q37vbFc4L6h/
+	uUn02Jv+uIrKAlzTu0Vh8IwC1gaWqP8YMacXRvOaikJH5ADpLg3LADSiFJb4LXaN
+	XTwuNf6XqVds4/0QM3izswizc=
+Received: from localhost.localdomain (unknown [])
+	by gzga-smtp-mtada-g0-4 (Coremail) with SMTP id _____wD3fzdRpBNrXQTdNQ--.56264S2;
+	Sat, 05 Dec 2026 13:42:42 +0800 (CST)
+From: Shawn Shao <shawnq1@163.com>
+To: matttbe@kernel.org,
+	martineau@kernel.org
+Cc: geliang@kernel.org,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	willemb@google.com,
+	horms@kernel.org,
+	netdev@vger.kernel.org,
+	mptcp@lists.linux.dev
+Subject: [PATCH] mptcp: reject negative MPTCP_INFO lengths
+Date: Sat,  5 Dec 2026 05:42:41 +0000
+Message-Id: <20261205054241.2964578-1-shawnq1@163.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -58,64 +66,46 @@ List-Subscribe: <mailto:mptcp+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:mptcp+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wD3fzdRpBNrXQTdNQ--.56264S2
+X-Coremail-Antispam: 1Uf129KBjvdXoWruw18XF13AFW8uFWfCr4DJwb_yoWkXrg_Cr
+	ZYyr9xGr4kW3Z8Ja1kC3yFqrWfGas8C34vg397X3y7CF18Cr4FvryxJ3s5CF1xGF17Gr97
+	Wr9aqrW3uw1Y9jkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
+	9fnUUvcSsGvfC2KfnxnUUI43ZEXa7IU1jYLJUUUUU==
+X-CM-SenderInfo: pvkd40jtr6il2tof0z/xtbC8RPc6msTpFNSBgAA3P
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] mptcp: port mismatch in mptcp_nl_remove_id_zero_address()
-  anno_list lookup
---
 
-commit ad23222f28ecec43f6d6673d450540a7b1eb5a74
-Author: Kyuwon Cho <kyuwon.cho@skku.edu>
+mptcp_getsockopt_info() reads optlen as a signed int but converts it to
+unsigned int in min_t(). A negative value therefore selects the full
+MPTCP_INFO structure instead of being rejected.
 
-mptcp: pm: preserve the port when removing ID 0
+Reject negative lengths before the zero-length check and unsigned
+conversion.
 
-This commit changes mptcp_nl_remove_id_zero_address() to copy addr->port
-instead of clearing anno_addr.port before calling
-mptcp_pm_announced_remove().
+Tested on x86_64 with QEMU TCG. Negative lengths return -EINVAL without
+changing optlen or the output buffer; nonnegative length controls pass.
 
-> diff --git a/net/mptcp/pm_kernel.c b/net/mptcp/pm_kernel.c
-> index 47c6ccb0a29e4..ec49e9f2a730d 100644
-> --- a/net/mptcp/pm_kernel.c
-> +++ b/net/mptcp/pm_kernel.c
-> @@ -1163,7 +1163,7 @@ static int mptcp_nl_remove_id_zero_address(struct n=
-et *net,
->  		lock_sock(sk);
->  		/* Drop a possibly pending ADD_ADDR for this address. */
->  		anno_addr =3D msk_local;
-> -		anno_addr.port =3D 0;
-> +		anno_addr.port =3D addr->port;
->  		announced =3D mptcp_pm_announced_remove(msk, &anno_addr);
->  		spin_lock_bh(&msk->pm.lock);
->  		if (announced)
+Link: https://gist.github.com/shaos26/a719048f273e0e3bd14b1fb9feee1e4a
+Fixes: 55c42fa7fa33 ("mptcp: add MPTCP_INFO getsockopt")
+Signed-off-by: Shawn Shao <shawnq1@163.com>
+---
+ net/mptcp/sockopt.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-[Severity: Medium]
-Can copying addr->port here still miss pending ID 0 entries in
-msk->pm.anno_list when the removal request's port differs from the
-announced endpoint's port?
+diff --git a/net/mptcp/sockopt.c b/net/mptcp/sockopt.c
+index fcf6feb2a9eb5..84d9ce2a9ba81 100644
+--- a/net/mptcp/sockopt.c
++++ b/net/mptcp/sockopt.c
+@@ -1038,6 +1038,8 @@ static int mptcp_getsockopt_info(struct mptcp_sock *msk, char __user *optval, in
+ 
+ 	if (get_user(len, optlen))
+ 		return -EFAULT;
++	if (len < 0)
++		return -EINVAL;
+ 
+ 	/* When used only to check if a fallback to TCP happened. */
+ 	if (len == 0)
+-- 
+2.34.1
 
-mptcp_pm_announced_lookup() always compares ports strictly, while
-mptcp_nl_remove_id_zero_address() matches msk for both addr->port =3D=3D 0
-and addr->port =3D=3D msk_local.port.
-
-If a portless signal endpoint was announced with port 0 and userspace
-deletes ID 0 with msk_local.port, this introduces a regression where
-mptcp_pm_announced_remove() misses the port-0 entry that it previously
-removed.
-
-Conversely, a portless deletion (addr->port =3D=3D 0) still misses an ID 0
-entry announced with msk_local.port.  Both portless and port-specific
-signal endpoints for the same IP can also coexist as ID 0 entries in
-anno_list, so a single lookup can remove at most one of them.
-
-When an entry is missed, msk->pm.add_addr_signaled is leaked, the stale
-timer keeps retransmitting, and __mark_subflow_endp_available(msk, 0)
-re-enables the endpoint so re-announcing it hits
-WARN_ON_ONCE(mptcp_pm_is_kernel(msk)) in mptcp_pm_announced_alloc().
-
-Removing pending anno_list entries by ID 0 (or checking both port 0 and
-msk_local.port) would handle all three cases.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/179633974213.577499=
-.3953204420789445318@skku.edu?part=3D1
