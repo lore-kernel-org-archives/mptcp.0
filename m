@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796443773;
-	b=cOXKWtH0U8Aa747+//+zvqItngekmPlvybb0BihSgUq3hh2iupBvcsSW9mCJQD7wm6h8
-	 mhQn/NhY/SWlBMpHPabFlBTGr5nG08TqW3kMXEjvd4jV3FAM6JC9VymPC/g08/j3cWSJ/
-	 E4WFsRKTlShsDQg38SoEDpxA+pYzbPV5Wx+NKX60/U2fukR8e1YhnHVaV57a8BcB9uvy6
-	 S3B50IICGEBsCO3bQpAVyxwgh4VbdOQ1XPK2NgXbFB/ZABLgA6QrW2f3qsRUNNqDqWYft
-	 yHq+Wotll9CMNyNbw0c6D8+vESssFoDhXhLTYEv6y4w6w8UzvQps9J6yKSj+ejBaTqQ==
+	t=1796447203;
+	b=dUcMXEkk5W/LWKI9gDRVFUF5pDAb+wAPDaoBTupiucWHtR6zGjzYiYzQ0Lz1SOoqd11v
+	 e1oiu2TXmm7wqqux8+F2ryz/Y3WS0VJNk2YokvM6fyROHN9GVXWvwbZV/yX1FdRv4RYkb
+	 CxjWdT3BijQyFI3IhWY9kTzkPhma8ChiiR/0tXMsFjGiCFH0660nFZuvnMo4JJQDQzzhi
+	 fAVxbjORSX7XwOIFTOxFOvY7VToLjMw9eqCLTcTwJmOTpf643m9vc7D+5EhIY0jlFn67N
+	 3c0d05na77H+NugaO1mmgBkDfF5JDogdd/TGZk/6MXh3wTqHSHiT9ROM2UQzatInUeQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796443773;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796447203;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=fp/MPztIuq2FrFg026/hRJmrjXDChiNgNs84LdeZF9E=;
-	b=4SRy1Lj64OF5SDe1R2h8BtmMOoGU7Jd+8UmlDa6J7hR8CfO32SFsWSf6Hf8Z9nHvmD4K
-	 Wva/LSw3TvCxN9GeAgHl07wr5Rygrqx3qkBSDvszOxzi7e1Z1FSObdLIwLfBxLEwS6xwC
-	 7t49r3za0Mf5ObnxgucDrh8i+VaZYEoa1ftMGy+SGTikWarXSql6vQfKxjabYdOwBNEz3
-	 do4mA5HvgHTBWzUipm9WbAJ1lLpob7a9oGfz/Y8nnar9uT3AijXxDgJ4hKp6CkBsOC0Sl
-	 wU1eMz4WaT/X8MWQ2VZlT4Sqvl9Zc9j3Cop6MS5jHHiAohANSNyXk3zvPw6faVzMY3A==
+	bh=Oo4PgH7bQ1W8KCt2rJbPjBartOoEDCojPT+kImP/A90=;
+	b=hP+vw0iwzPYeST4EnaQRx9rIUqaNraBi7jTbWZvuhZUMIekkGaw/N4q/3SE5W7sD8Ixw
+	 MVp7krdjhDZPrDIYDhISC8Jumkyw2bN97sfdYNIw9zXp6/OYrVDqGiUJFnoBprMLASr/f
+	 6eQI/T7df6mg/kif4tarDSllxbnvJ3cQn9mz3KyJc6Hc5Xz6mZwVM5/DaWPv6ofUk7ML7
+	 Ph+db4g0FtaMgxj/5ry3xzZXrX6TuXJk8xv9NYkSDBgpzcwMGWqDYspD9+WPW4SJ0PrNR
+	 VQivPb46Md2tkc7aQbXM8q8koWvwykHvgy32nZsHJL3c8m11+wUusXiDNsBvLNKjsHg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eMtPyuvs;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m3UjIIRT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F18C1606A322
-	for <mptcp@lists.linux.dev>; Sat,  5 Dec 2026 04:09:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 426C7606A322
+	for <mptcp@lists.linux.dev>; Sat,  5 Dec 2026 05:06:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eMtPyuvs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9E0571F0092B;
-	Sat,  5 Dec 2026 04:09:32 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m3UjIIRT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 924D61F00936;
+	Sat,  5 Dec 2026 05:06:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796443772;
-	bh=fp/MPztIuq2FrFg026/hRJmrjXDChiNgNs84LdeZF9E=;
+	s=k20260515; t=1796447202;
+	bh=Oo4PgH7bQ1W8KCt2rJbPjBartOoEDCojPT+kImP/A90=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=eMtPyuvslumBr5a8JwOp1gIUYfdmcQvjLdTYMIgkpDBT1tqSLM/9r+0TjX8904MHW
-	 rSu8tIZjOcmFnhJOjKzWrdeK7fjxoLz8zqpi0VJaKN7vNdU3Gz81VKqWwwfXnFK8o3
-	 HGTUCcJKa4rPCwCl4BSLg3ktB3V4qkF3yeVBRpFsern80a7WJSzKK7ub6htrS+dsAi
-	 FpNQHSjcf49UuG3nUD4d9TlFDBL4Yrevart4jkfaB9Q4YUm3aOfT3G8FoNN7H3wv5b
-	 k0fX4Up4gcMllS4lTpOGhQVFzowwq3T0nO622UT0FClSJsEqP3C1UZhd5ozHScioHl
-	 HJwXxcbqvvIqg==
-Subject: Re: [PATCH mptcp-next 2/2] selftests: mptcp: exercise socket option
- propagation and behavior
+	b=m3UjIIRTXgxg/BwbBZM2RkyUQa+b4LAxyYY1iB7t8s/5ClV7GBiLTuCFsBwmlbQc8
+	 MhZpIrOwC55Y0Ck7Fh9EovbVw87OBMMrDVk47+R3gOqNLa8K9Q6cJJDJ2qAQzVa3TV
+	 7wlpIdnkt2y/Tq8pfrFVwRlyXdU0cuZI+jUn/Re7sRVT1KWOZMmChETsHkklBZ92Nn
+	 x6Fn1ax4UT2YSb58cslVImjuEDtrDADBHlwldfg0rMhjxYYvZO6U0RPHktrdXhfzkV
+	 9pI7qKed28V0vI6uEccM8eqS4W/MvDH5hWY1hlpolONVNfsqjK4xk2bOtnF9Hojzva
+	 RTNHKjSON+smQ==
+Subject: Re: [PATCH mptcp-next 1/2] mptcp: support a connection-wide
+ SO_MAX_PACING_RATE
 From: netdev-bot+sashiko@kernel.org
 To: zibuyu423@gmail.com
 Cc: mptcp@lists.linux.dev, kuba@kernel.org
-Date: Sat, 05 Dec 2026 04:09:32 +0000
-Message-ID: <179644377218.3143.17955908305598888026@kernel.org>
-In-Reply-To: <179630953225.20.15369199654780650380.mptcp-525-0002@gmail.com>
-References: <179630953225.20.15369199654780650380.mptcp-525-0002@gmail.com>
+Date: Sat, 05 Dec 2026 05:06:42 +0000
+Message-ID: <179644720207.3143.14344487727599069528@kernel.org>
+In-Reply-To: <179630953225.20.6842896706912408920.mptcp-578-0001@gmail.com>
+References: <179630953225.20.6842896706912408920.mptcp-578-0001@gmail.com>
 X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -62,10 +62,10 @@ List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 5 potential
+Thank you for your contribution! Sashiko AI review found 7 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 4
+Critical: 0 · High: 0 · Medium: 3 · Low: 4
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -73,609 +73,338 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] TEST_F(sockopt, rx_timestamp) in
-  tools/testing/selftests/net/mptcp/mptcp_sockopt_test.c is racy and can…
-- [Low] TEST_F(sockopt, priority_and_incoming_cpu) in
-  tools/testing/selftests/net/mptcp/mptcp_sockopt_test.c (lines 315-328)…
-- [Low] selftests: mptcp: missing netns isolation and EADDRNOTAVAIL skip
-- [Low] selftests/mptcp: uninitialized buffer read in
-  check_bound_device()
-- [Low] selftests/mptcp: buffer_sizes SO_SNDBUF 8192 doubles to default
-  tcp_wmem[1]
+- [Medium] The connection-wide cap only gates when the next skb may start
+  (tcp_pacing_check()).
+- [Medium] Some subflows keep using the shared msk clock after the
+  patch's synchronization stops covering them.
+- [Medium] mptcp: tcp_pacing_delay() ignores mptcp_pacing_deadline()
+  causing early probe0
+- [Low] The patch handles SO_MAX_PACING_RATE == 0 differently depending
+  on whether the connection stays MPTCP or falls back to plain TCP.
+- [Low] The patch adds `bool mptcp_pacing` to struct tcp_sock
+  (include/linux/tcp.h, next to is_mptcp) but does not update…
+- [Low] The comment on msk->pacing_lock (net/mptcp/protocol.h:314),
+  'serializes charging and rate changes', does not match how the lock is…
+- [Low] The shared departure clock msk->pacing_next_ns has no upper
+  bound.
 
 --
 
-selftests: mptcp: exercise socket option propagation and behavior
+mptcp: support a connection-wide SO_MAX_PACING_RATE
 
-This adds a new kselftest harness program, mptcp_sockopt_test. It checks
-that options set on an MPTCP listener reach the TCP socket underneath by
-inspecting fallback children. It also covers SO_LINGER, TCP_DEFER_ACCEPT,
-IPV6_V6ONLY, integer socket options and RX software timestamps via
-SO_TIMESTAMPING_NEW on negotiated MPTCP connections.
+This patch lets an application cap the aggregate transmit rate of an MPTCP
+connection. It charges every subflow transmission to a departure clock
+stored in the msk, and tcp_pacing_check() waits on that shared deadline.
+A passive child that falls back to plain TCP gets the listener's limit as
+a native TCP limit.
 
-Link: https://github.com/multipath-tcp/mptcp_net-next/issues/525
+Link: https://github.com/multipath-tcp/mptcp_net-next/issues/578
 
-> diff --git a/tools/testing/selftests/net/mptcp/mptcp_sockopt_test.c b/tools/testing/selftests/net/mptcp/mptcp_sockopt_test.c
-> new file mode 100644
-> index 0000000000000..48ca5522ed0b7
-> --- /dev/null
-> +++ b/tools/testing/selftests/net/mptcp/mptcp_sockopt_test.c
-> @@ -0,0 +1,348 @@
+> diff --git a/include/linux/tcp.h b/include/linux/tcp.h
+> index 3d6eb6c8681dc..296cca1313c91 100644
+> --- a/include/linux/tcp.h
+> +++ b/include/linux/tcp.h
+> @@ -516,6 +516,7 @@ struct tcp_sock {
+>  	u32     plb_rehash;     /* PLB-triggered rehash attempts */
+>  #if IS_ENABLED(CONFIG_MPTCP)
+>  	bool	is_mptcp;
+> +	bool	mptcp_pacing;
+>  #endif
+
+[Severity: Low]
+The comment at the top of struct tcp_sock asks for
+Documentation/networking/net_cachelines/tcp_sock.rst to be updated when
+fields are added. That document lists is_mptcp but has no entry for
+mptcp_pacing.
+
+Should an entry be added? The field is now read on the TX path of every
+TCP socket, in tcp_update_skb_after_send() and in tcp_pacing_check().
 
 [ ... ]
 
-> +TEST_F(sockopt, rx_timestamp)
-> +{
-> +	const struct so_timestamping opt = {
-> +		.flags = SOF_TIMESTAMPING_SOFTWARE | SOF_TIMESTAMPING_RX_SOFTWARE,
-> +	};
-
-[ ... ]
-
-> +		connect_pair(_metadata, &self->server, IPPROTO_MPTCP, &client, &child);
-> +		ASSERT_EQ(setsockopt(child, SOL_SOCKET, SO_TIMESTAMPING_NEW, &opt, optlen), 0);
-> +		ASSERT_EQ(write(client, &byte, 1), 1);
-> +		ASSERT_EQ(recvmsg(child, &msg, 0), 1);
-> +		ASSERT_EQ(msg.msg_flags & MSG_CTRUNC, 0);
-> +		cmsg = CMSG_FIRSTHDR(&msg);
-> +		ASSERT_NE(cmsg, NULL);
+> diff --git a/net/ipv4/tcp_output.c b/net/ipv4/tcp_output.c
+> index e9313f39c7b81..57c7aeaec3af5 100644
+> --- a/net/ipv4/tcp_output.c
+> +++ b/net/ipv4/tcp_output.c
+> @@ -1520,6 +1520,8 @@ static void tcp_update_skb_after_send(struct sock *sk, struct sk_buff *skb,
+>  			tp->tcp_wstamp_ns += len_ns;
+>  		}
+>  	}
+> +	if (mptcp_needs_pacing(sk))
+> +		mptcp_pacing_account(sk, skb->len);
+>  	list_move_tail(&skb->tcp_tsorted_anchor, &tp->tsorted_sent_queue);
+>  }
 
 [Severity: Medium]
-Can this assertion fail now and then even when the kernel is working
-correctly?
+tcp_pacing_check() now holds back the write queue until the shared
+MPTCP deadline. The timers armed with pace_delay = true still only
+add tcp_pacing_delay(), which looks at the subflow's own clock
+(tcp_wstamp_ns - tcp_clock_cache) and never at pacing_next_ns. The
+subflows keep sk_max_pacing_rate at ~0UL, so tcp_wstamp_ns does not
+reflect the MPTCP cap, and tcp_pacing_delay() returns 0 even when the
+shared deadline is far in the future.
 
-Take a kernel built with CONFIG_JUMP_LABEL=y where no other socket on the
-system uses timestamps. In that case the setsockopt() above does not turn
-on netstamp_needed_key right away. net_enable_timestamp() only schedules
-the enable for later:
+Consider a subflow whose in-flight data is all ACKed before the shared
+deadline. The next tcp_write_xmit() call, for instance from
+tcp_data_snd_check() -> __tcp_push_pending_frames(), stops in
+tcp_pacing_check(). It returns true with packets_out == 0 and a
+non-empty write queue. tcp_check_probe_timer() then arms
+ICSK_TIME_PROBE0 for tcp_probe0_base(), about 200ms, with no pacing
+delay added.
 
-net/core/dev.c:net_enable_timestamp() {
+If the MPTCP gap is longer than that, the probe fires first.
+tcp_send_probe0() -> tcp_write_wakeup() sends up to one MSS straight
+through tcp_transmit_skb() without consulting tcp_pacing_check().
+That segment is still charged by tcp_update_skb_after_send() ->
+mptcp_pacing_account(), which pushes pacing_next_ns further out. Once
+it is ACKed, packets_out drops back to 0 and the probe timer is
+re-armed, so the cycle repeats.
+
+Take a cap below roughly one MSS per 200ms per subflow, or a burst
+that leaves pacing_next_ns more than 200ms ahead. Doesn't each subflow
+then send an unpaced MSS every probe interval? With several subflows
+the aggregate can exceed SO_MAX_PACING_RATE, while the shared clock
+drifts ever further into the future.
+
+The other tcp_reset_xmit_timer(..., true) callers, such as
+tcp_schedule_loss_probe(), tcp_rearm_rto() and tcp_ack_probe(), have
+the same underestimate. TLP and RTO timers on a paced subflow can
+therefore also fire before the shared deadline.
+
+Should tcp_pacing_delay() also consider mptcp_pacing_deadline() when
+mptcp_needs_pacing() is set? Or is there a better way to keep these
+timers behind the shared clock?
+
+[Severity: Medium]
+The shared clock is charged only after the whole skb has gone out.
+tcp_pacing_check() only decides when the next skb may start.
+
+The subflows keep sk_max_pacing_rate at ~0UL.
+mptcp_setsockopt_pacing_rate() only writes the msk value, and
+sync_socket_options() does not copy it. So the subflow sk_pacing_rate is
+never capped, and tcp_tso_autosize() still sizes skbs from it:
+
+net/ipv4/tcp_output.c:tcp_tso_autosize() {
     ...
-	atomic_inc(&netstamp_needed_deferred);
-	schedule_work(&netstamp_work);
+	bytes = READ_ONCE(sk->sk_pacing_rate) >> READ_ONCE(sk->sk_pacing_shift);
     ...
 }
 
-The key is turned on later by netstamp_clear(), which runs on a kworker.
+On paths with min_rtt above about 512us, plain TCP with the same cap
+would build skbs of roughly cap >> sk_pacing_shift bytes. Can an MPTCP
+subflow instead build skbs up to sk_gso_max_size and send each one at
+line rate before the shared clock makes it wait?
 
-On loopback, the receive side runs inside the write() call itself. Both
-places that set the RX software timestamp check the key first:
+For example, a 100 KB/s cap on a fast WAN path would give 64KB line-rate
+bursts followed by about 0.6s of silence. Plain TCP would send ~3KB skbs
+at an even pace. fq does not smooth this out, because the skb EDT comes
+from the subflow's own tcp_wstamp_ns.
 
-loopback_xmit()->__netif_rx()->netif_rx_internal()->net_timestamp_check()
-ip_local_deliver_finish()->skb_clear_delivery_time()
-
-include/linux/skbuff.h:skb_clear_delivery_time() {
-    ...
-		if (static_branch_unlikely(&netstamp_needed_key))
-			skb->tstamp = ktime_get_real();
-		else
-			skb->tstamp = 0;
-    ...
-}
-
-If the kworker has not finished static_branch_enable() yet, skb->tstamp
-is 0. tcp_v4_fill_cb() then leaves has_rxtstamp false, and
-__mptcp_recvmsg_mskq() never sets MPTCP_CMSG_TS:
-
-net/mptcp/protocol.c:__mptcp_recvmsg_mskq() {
-    ...
-		if (MPTCP_SKB_CB(skb)->has_rxtstamp &&
-		    tcp_want_rx_tstamp_cmsg(sk)) {
-			tcp_update_recv_tstamps(skb, tss);
-			*cmsg_flags |= MPTCP_CMSG_TS;
-    ...
-}
-
-In that case no cmsg is sent, CMSG_FIRSTHDR() returns NULL and the test
-fails.
-
-The second iteration seems to have the same problem. Closing the first
-child calls net_disable_timestamp(), which schedules a decrement for
-later. That decrement can turn the key off again before the next enable.
-
-Could the test avoid depending on when the scheduled key enable finishes,
-for example by retrying until a timestamped segment arrives?
+The long-run average stays capped, but the bursts differ from
+SO_MAX_PACING_RATE on plain TCP. Should the commit message mention this,
+or should the cap also apply to the subflow sk_pacing_rate?
 
 [ ... ]
 
-> +TEST_F(sockopt, priority_and_incoming_cpu)
-> +{
-> +	static const int opts[] = { SO_PRIORITY, SO_INCOMING_CPU };
-> +	unsigned int i;
-> +
-> +	start_listener(_metadata, &self->server);
-> +	for (i = 0; i < ARRAY_SIZE(opts); i++) {
-> +		int value = 2;
-> +
-> +		ASSERT_EQ(setsockopt(self->server.fd, SOL_SOCKET, opts[i],
-> +				     &value, sizeof(value)), 0);
-> +		ASSERT_EQ(read_int_opt(_metadata, self->server.fd, SOL_SOCKET, opts[i]), value);
-
-[Severity: Low]
-Does this check exercise any of the MPTCP propagation?
-
-The value is read back from self->server.fd, which is the msk itself.
-The generic sk_getsockopt() handles SOL_SOCKET getsockopt on it. The msk
-field is written before any subflow loop runs, either by
-sock_setsockopt() in mptcp_sol_socket_intval() or by
-WRITE_ONCE(sk->sk_incoming_cpu) in mptcp_so_incoming_cpu().
-
-The MPTCP-specific copies are the per-subflow ones in
-mptcp_sol_socket_sync_intval():
-
-net/mptcp/sockopt.c:mptcp_sol_socket_sync_intval() {
-    ...
-		case SO_PRIORITY:
-			WRITE_ONCE(ssk->sk_priority, val);
-			break;
-    ...
-		case SO_INCOMING_CPU:
-			WRITE_ONCE(ssk->sk_incoming_cpu, val);
-			break;
-    ...
-}
-
-and the copy made at subflow creation in sync_socket_options():
-
-net/mptcp/sockopt.c:sync_socket_options() {
-    ...
-	ssk->sk_priority = sk->sk_priority;
-	ssk->sk_bound_dev_if = sk->sk_bound_dev_if;
-	ssk->sk_incoming_cpu = sk->sk_incoming_cpu;
-    ...
-}
-
-This test would still pass if either of these were removed. The commit
-message gives the goal as checking "whether listener options reach the
-TCP socket underneath".
-
-The other tests in this file check a fallback child. Could SO_PRIORITY be
-checked the same way through connect_pair(), since sk_priority is copied
-to the child when it is cloned?
+> diff --git a/net/mptcp/protocol.c b/net/mptcp/protocol.c
+> index b9c6e5a615c8b..1ffab3ece0002 100644
+> --- a/net/mptcp/protocol.c
+> +++ b/net/mptcp/protocol.c
+> @@ -1684,6 +1684,42 @@ bool mptcp_subflow_active(struct mptcp_subflow_context *subflow)
 
 [ ... ]
 
-> diff --git a/tools/testing/selftests/net/mptcp/Makefile b/tools/testing/selftests/net/mptcp/Makefile
-> --- a/tools/testing/selftests/net/mptcp/Makefile
-> +++ b/tools/testing/selftests/net/mptcp/Makefile
-> @@ -19,6 +19,8 @@ TEST_PROGS := \
->  	userspace_pm.sh \
->  # end of TEST_PROGS
->  
-> +TEST_GEN_PROGS := mptcp_sockopt_test
+> +void mptcp_pacing_account(const struct sock *ssk, unsigned int len)
+> +{
+> +	struct sock *sk = mptcp_subflow_ctx(ssk)->conn;
+> +	s64 now, next, interval, credit;
+> +	struct mptcp_sock *msk;
+> +	unsigned long rate;
 > +
->  TEST_GEN_FILES := \
->  	mptcp_connect \
->  	mptcp_diag \
+> +	if (!sk || !len)
+> +		return;
+> +
+> +	msk = mptcp_sk(sk);
+> +	spin_lock_bh(&msk->pacing_lock);
+> +	rate = READ_ONCE(sk->sk_max_pacing_rate);
+> +	if (rate && rate != ~0UL) {
+> +		/* Keep enough credit for one timer tick. Without GSO a tick can
+> +		 * cover several packets, all of which should be sent on wakeup.
+> +		 * Limit idle credit to one MPTCP burst on fast connections.
+> +		 */
+> +		now = tcp_sk(ssk)->tcp_clock_cache;
+> +		interval = div64_ul((u64)len * NSEC_PER_SEC, rate);
+> +		credit = min_t(s64, hrtimer_resolution,
+> +			       div64_ul((u64)MPTCP_SEND_BURST_SIZE * NSEC_PER_SEC, rate));
+> +		credit = max(credit, interval / 2);
+> +		next = max_t(s64, atomic64_read(&msk->pacing_next_ns), now - credit);
+> +		atomic64_set(&msk->pacing_next_ns, next + interval);
 
 [Severity: Low]
-Is it intended that this binary runs directly in the caller's network
-namespace?
+pacing_next_ns has no upper bound. interval is
+len * NSEC_PER_SEC / rate, where the rate only has to be non-zero and not
+~0UL. next + interval is stored without any clamp.
 
-Every other test in this directory runs inside namespaces created by
-mptcp_lib_ns_init(), including the C helpers driven by
-mptcp_sockopt.sh. Listing mptcp_sockopt_test in TEST_GEN_PROGS means
-the runner executes it in the host netns, so host sysctls leak into
-the results.
+Some transmissions charge this clock without going through
+tcp_pacing_check():
 
-Two cases look like they turn into failures rather than skips:
+  - RTO retransmits from tcp_retransmit_timer() via
+    __tcp_retransmit_skb()
+  - TLP retransmits
+  - MTU probes, because tcp_mtu_probe() runs in tcp_write_xmit() before
+    the pacing check
 
-With net.ipv6.conf.lo.disable_ipv6=1, or ipv6.disable_ipv6=1 on the
-command line, inet6_create() still succeeds, so FIXTURE_SETUP() does
-not skip the ipv6 variant. But ::1 is not configured on lo, so the
-bind() in start_listener() fails with EADDRNOTAVAIL from
-__inet6_bind() and the assertion fires. Since ipv6.disable_ipv6=1 is
-also inherited by new namespaces through addrconf_init_net(), this
-looks like it needs an explicit skip on EADDRNOTAVAIL even with netns
-isolation, similar to what udp_splice_checksum.c does.
+At a rate of 1 B/s, a single 64KB charge adds about 6.5e13 ns. If the
+debt ever passes 2^63 ns, can next + interval wrap negative?
 
-With net.ipv4.tcp_syncookies=2 on the host, tcp_conn_request() always
-answers with a cookie and no request sock is hashed. The bare ACK from
-the client then goes through cookie_v4_check() or cookie_v6_check()
-and tcp_get_cookie_sock(), and never reaches the rskq_defer_accept
-check in tcp_check_req(). The child is queued right away, the listener
-becomes readable, and the first poll() in the defer_accept test
-returns 1 instead of 0. A fresh namespace starts with
-sysctl_tcp_syncookies set to 1 by tcp_sk_init(), which avoids this.
+If it does, mptcp_pacing_deadline() returns a huge u64. tcp_pacing_check()
+then arms the pacing hrtimer with an absolute time that has already
+expired. The path tcp_pace_kick() -> tcp_tsq_handler() ->
+tcp_write_xmit() -> tcp_pacing_check() can re-arm that timer from its own
+callback. Could the soft hrtimer loop spin?
 
-Would it make sense to run this from a small wrapper script that uses
-mptcp_lib_ns_init(), or to unshare(CLONE_NEWNET) when permitted? If
-so, please keep unprivileged runs working, since the debug test
-already expects to be run without CAP_NET_ADMIN.
+Getting there takes a very large number of unchecked charges at a
+degenerate rate, and plain TCP's tcp_wstamp_ns grows in a similar
+unbounded way, so this is mostly a hardening question. sch_fq clamps
+the per-packet delay to NSEC_PER_SEC. Would a similar bound on interval
+or on the total debt make sense here?
+
+> +	}
+> +	spin_unlock_bh(&msk->pacing_lock);
+> +}
 
 [ ... ]
 
-> @@ -0,0 +1,348 @@
-> +// SPDX-License-Identifier: GPL-2.0
-> +
-> +#include <arpa/inet.h>
-> +#include <linux/net_tstamp.h>
-> +#include <linux/errqueue.h>
-> +#include <net/if.h>
-> +#include <netinet/tcp.h>
-> +#include <poll.h>
-> +
-> +#include "../../kselftest_harness.h"
-> +
-> +#ifndef IPPROTO_MPTCP
-> +#define IPPROTO_MPTCP 262
-> +#endif
-> +
-> +struct listener {
-> +	int fd;
-> +	union {
-> +		struct sockaddr sa;
-> +		struct sockaddr_in v4;
-> +		struct sockaddr_in6 v6;
-> +	} addr;
-> +	socklen_t addrlen;
-> +};
-> +
-> +FIXTURE(sockopt) {
-> +	struct listener server;
-> +};
-> +
-> +FIXTURE_VARIANT(sockopt) {
-> +	int family;
-> +};
-> +
-> +FIXTURE_VARIANT_ADD(sockopt, ipv4) {
-> +	.family = AF_INET,
-> +};
-> +
-> +FIXTURE_VARIANT_ADD(sockopt, ipv6) {
-> +	.family = AF_INET6,
-> +};
-> +
-> +FIXTURE_SETUP(sockopt)
-> +{
-> +	self->server.fd = socket(variant->family, SOCK_STREAM, IPPROTO_MPTCP);
-> +	if (self->server.fd < 0 && (errno == EPROTONOSUPPORT ||
-> +				   errno == ENOPROTOOPT || errno == EAFNOSUPPORT))
-> +		SKIP(return, "MPTCP unavailable for address family %d", variant->family);
-> +	ASSERT_GE(self->server.fd, 0);
-> +
-> +	if (variant->family == AF_INET) {
-> +		self->server.addr.v4.sin_family = AF_INET;
-> +		self->server.addr.v4.sin_addr.s_addr = htonl(INADDR_LOOPBACK);
-> +		self->server.addrlen = sizeof(self->server.addr.v4);
-> +	} else {
-> +		self->server.addr.v6.sin6_family = AF_INET6;
-> +		self->server.addr.v6.sin6_addr = in6addr_loopback;
-> +		self->server.addrlen = sizeof(self->server.addr.v6);
-> +	}
-> +}
-> +
-> +FIXTURE_TEARDOWN(sockopt)
-> +{
-> +	if (self->server.fd >= 0)
-> +		close(self->server.fd);
-> +}
-> +
-> +static void start_listener(struct __test_metadata *_metadata,
-> +			   struct listener *server)
-> +{
-> +	ASSERT_EQ(bind(server->fd, &server->addr.sa, server->addrlen), 0);
-> +	ASSERT_EQ(listen(server->fd, 1), 0);
-> +	ASSERT_EQ(getsockname(server->fd, &server->addr.sa, &server->addrlen), 0);
-> +}
-> +
-> +static void connect_pair(struct __test_metadata *_metadata,
-> +			 struct listener *server, int protocol,
-> +			 int *client, int *child)
-> +{
-> +	int accepted_proto;
-> +	socklen_t len = sizeof(accepted_proto);
-> +
-> +	*client = socket(server->addr.sa.sa_family, SOCK_STREAM, protocol);
-> +	ASSERT_GE(*client, 0);
-> +	ASSERT_EQ(connect(*client, &server->addr.sa, server->addrlen), 0);
-> +	*child = accept(server->fd, NULL, NULL);
-> +	ASSERT_GE(*child, 0);
-> +	ASSERT_EQ(getsockopt(*child, SOL_SOCKET, SO_PROTOCOL, &accepted_proto, &len), 0);
-> +	ASSERT_EQ(accepted_proto, protocol);
-> +}
-> +
-> +TEST_F(sockopt, linger)
-> +{
-> +	static const struct linger cases[] = {
-> +		{ .l_onoff = 1, .l_linger = 7 },
-> +		{ .l_onoff = 1, .l_linger = 0 },
-> +		{ .l_onoff = 0 },
-> +	};
-> +	int child, client;
-> +	unsigned int i;
-> +
-> +	for (i = 0; i < ARRAY_SIZE(cases); i++) {
-> +		struct linger got;
-> +		socklen_t len = sizeof(got);
-> +		char buf;
-> +
-> +		ASSERT_EQ(setsockopt(self->server.fd, SOL_SOCKET, SO_LINGER,
-> +				     &cases[i], sizeof(cases[i])), 0);
-> +		if (!i)
-> +			start_listener(_metadata, &self->server);
-> +
-> +		/* A fallback child inherits its options from the TCP listener. */
-> +		connect_pair(_metadata, &self->server, IPPROTO_TCP, &client, &child);
-> +		ASSERT_EQ(getsockopt(child, SOL_SOCKET, SO_LINGER, &got, &len), 0);
-> +		ASSERT_EQ(len, sizeof(got));
-> +		ASSERT_EQ(got.l_onoff, cases[i].l_onoff);
-> +		if (got.l_onoff)
-> +			ASSERT_EQ(got.l_linger, cases[i].l_linger);
-> +		close(child);
-> +
-> +		if (cases[i].l_onoff && !cases[i].l_linger) {
-> +			ASSERT_EQ(read(client, &buf, 1), -1);
-> +			ASSERT_EQ(errno, ECONNRESET);
-> +		} else {
-> +			ASSERT_EQ(read(client, &buf, 1), 0);
-> +		}
-> +		close(client);
-> +	}
-> +}
-> +
-> +TEST_F(sockopt, congestion)
-> +{
-> +	static const char reno[] = "reno";
-> +	static const char invalid[] = "no-such-tcp-cc";
-> +	int child, client;
-> +	char name[32];
-> +	socklen_t len;
-> +
-> +	/* Exercise an existing TCP subflow and verify its fallback child. */
-> +	start_listener(_metadata, &self->server);
-> +	ASSERT_EQ(setsockopt(self->server.fd, IPPROTO_TCP, TCP_CONGESTION,
-> +			     reno, sizeof(reno)), 0);
-> +	ASSERT_EQ(setsockopt(self->server.fd, IPPROTO_TCP, TCP_CONGESTION,
-> +			     invalid, sizeof(invalid)), -1);
-> +	ASSERT_EQ(errno, ENOENT);
-> +
-> +	connect_pair(_metadata, &self->server, IPPROTO_TCP, &client, &child);
-> +	len = sizeof(name);
-> +	ASSERT_EQ(getsockopt(child, IPPROTO_TCP, TCP_CONGESTION, name, &len), 0);
-> +	ASSERT_STREQ(name, reno);
-> +	close(child);
-> +	close(client);
-> +}
-> +
-> +TEST_F(sockopt, rx_timestamp)
-> +{
-> +	const struct so_timestamping opt = {
-> +		.flags = SOF_TIMESTAMPING_SOFTWARE | SOF_TIMESTAMPING_RX_SOFTWARE,
-> +	};
-> +	int child, client;
-> +	char byte = 't';
-> +	unsigned int i;
-> +
-> +	start_listener(_metadata, &self->server);
-> +	for (i = 0; i < 2; i++) {
-> +		union {
-> +			struct cmsghdr align;
-> +			char buf[CMSG_SPACE(sizeof(struct scm_timestamping64))];
-> +		} control;
-> +		struct iovec iov = { .iov_base = &byte, .iov_len = 1 };
-> +		struct msghdr msg = {
-> +			.msg_iov = &iov,
-> +			.msg_iovlen = 1,
-> +			.msg_control = control.buf,
-> +			.msg_controllen = sizeof(control.buf),
-> +		};
-> +		struct scm_timestamping64 ts;
-> +		struct cmsghdr *cmsg;
-> +		socklen_t optlen = i ? sizeof(opt) : sizeof(opt.flags);
-> +
-> +		connect_pair(_metadata, &self->server, IPPROTO_MPTCP, &client, &child);
-> +		ASSERT_EQ(setsockopt(child, SOL_SOCKET, SO_TIMESTAMPING_NEW, &opt, optlen), 0);
-> +		ASSERT_EQ(write(client, &byte, 1), 1);
-> +		ASSERT_EQ(recvmsg(child, &msg, 0), 1);
-> +		ASSERT_EQ(msg.msg_flags & MSG_CTRUNC, 0);
-> +		cmsg = CMSG_FIRSTHDR(&msg);
-> +		ASSERT_NE(cmsg, NULL);
-> +		ASSERT_EQ(cmsg->cmsg_level, SOL_SOCKET);
-> +		ASSERT_EQ(cmsg->cmsg_type, SO_TIMESTAMPING_NEW);
-> +		ASSERT_EQ(cmsg->cmsg_len, CMSG_LEN(sizeof(ts)));
-> +		memcpy(&ts, CMSG_DATA(cmsg), sizeof(ts));
-> +		ASSERT_GT(ts.ts[0].tv_sec, 0);
-> +		ASSERT_GE(ts.ts[0].tv_nsec, 0);
-> +		ASSERT_LT(ts.ts[0].tv_nsec, 1000000000);
-> +		close(child);
-> +		close(client);
-> +	}
-> +}
-> +
-> +TEST_F(sockopt, defer_accept)
-> +{
-> +	struct pollfd pfd = { .fd = self->server.fd, .events = POLLIN };
-> +	int client, child, timeout = 10;
-> +	char byte = 'x';
-> +
-> +	ASSERT_EQ(setsockopt(self->server.fd, IPPROTO_TCP, TCP_DEFER_ACCEPT,
-> +			     &timeout, sizeof(timeout)), 0);
-> +	start_listener(_metadata, &self->server);
-> +	client = socket(variant->family, SOCK_STREAM, IPPROTO_TCP);
-> +	ASSERT_GE(client, 0);
-> +	ASSERT_EQ(connect(client, &self->server.addr.sa, self->server.addrlen), 0);
-> +
-> +	/* The TCP handshake alone should not wake the MPTCP listener. */
-> +	ASSERT_EQ(poll(&pfd, 1, 100), 0);
-> +	ASSERT_EQ(write(client, &byte, 1), 1);
-> +	ASSERT_EQ(poll(&pfd, 1, 5000), 1);
-> +	ASSERT_EQ(pfd.revents, POLLIN);
-> +	child = accept(self->server.fd, NULL, NULL);
-> +	ASSERT_GE(child, 0);
-> +	ASSERT_EQ(read(child, &byte, 1), 1);
-> +	ASSERT_EQ(byte, 'x');
-> +	close(child);
-> +	close(client);
-> +}
-> +
-> +static int read_int_opt(struct __test_metadata *_metadata, int fd, int level, int opt)
-> +{
-> +	int val;
-> +	socklen_t len = sizeof(val);
-> +
-> +	ASSERT_EQ(getsockopt(fd, level, opt, &val, &len), 0);
-> +	ASSERT_EQ(len, sizeof(val));
-> +	return val;
-> +}
-> +
-> +TEST_F(sockopt, freebind)
-> +{
-> +	int level = variant->family == AF_INET ? IPPROTO_IP : IPPROTO_IPV6;
-> +	int opt = variant->family == AF_INET ? IP_FREEBIND : IPV6_FREEBIND;
-> +	int child, client, on = 1;
-> +
-> +	ASSERT_EQ(setsockopt(self->server.fd, level, opt, &on, sizeof(on)), 0);
-> +	start_listener(_metadata, &self->server);
-> +	connect_pair(_metadata, &self->server, IPPROTO_TCP, &client, &child);
-> +	ASSERT_EQ(read_int_opt(_metadata, child, level, opt), 1);
-> +	close(child);
-> +	close(client);
-> +}
-> +
-> +TEST_F(sockopt, v6only)
-> +{
-> +	struct sockaddr_in6 mapped = { .sin6_family = AF_INET6 };
-> +	int on = 1;
-> +
-> +	if (variant->family != AF_INET6)
-> +		SKIP(return, "IPv6 only");
-> +
-> +	ASSERT_EQ(inet_pton(AF_INET6, "::ffff:127.0.0.1", &mapped.sin6_addr), 1);
-> +	ASSERT_EQ(setsockopt(self->server.fd, IPPROTO_IPV6, IPV6_V6ONLY,
-> +			     &on, sizeof(on)), 0);
-> +	ASSERT_EQ(read_int_opt(_metadata, self->server.fd, IPPROTO_IPV6, IPV6_V6ONLY), 1);
-> +	ASSERT_EQ(bind(self->server.fd, (struct sockaddr *)&mapped, sizeof(mapped)), -1);
-> +	ASSERT_EQ(errno, EINVAL);
-> +}
-> +
-> +static void check_bound_device(struct __test_metadata *_metadata,
-> +			       struct listener *server)
-> +{
-> +	int client, child;
-> +	socklen_t len;
-> +	char name[IFNAMSIZ];
-> +
-> +	start_listener(_metadata, server);
-> +	connect_pair(_metadata, server, IPPROTO_TCP, &client, &child);
-> +	len = sizeof(name);
-> +	ASSERT_EQ(getsockopt(child, SOL_SOCKET, SO_BINDTODEVICE, name, &len), 0);
-> +	ASSERT_STREQ(name, "lo");
-> +	ASSERT_EQ(read_int_opt(_metadata, child, SOL_SOCKET, SO_BINDTOIFINDEX),
-> +		  if_nametoindex("lo"));
-> +	close(child);
-> +	close(client);
-> +}
-> +
-> +TEST_F(sockopt, bind_to_ifindex)
-> +{
-> +	int ifindex = if_nametoindex("lo");
-> +
-> +	ASSERT_GT(ifindex, 0);
-> +	ASSERT_EQ(setsockopt(self->server.fd, SOL_SOCKET, SO_BINDTOIFINDEX,
-> +			     &ifindex, sizeof(ifindex)), 0);
-> +	check_bound_device(_metadata, &self->server);
-> +}
-> +
-> +TEST_F(sockopt, bind_to_device)
-> +{
-> +	ASSERT_EQ(setsockopt(self->server.fd, SOL_SOCKET, SO_BINDTODEVICE,
-> +			     "lo", sizeof("lo")), 0);
-> +	check_bound_device(_metadata, &self->server);
-> +}
-> +
-> +TEST_F(sockopt, debug)
-> +{
-> +	int on = 1, client, child;
-> +
-> +	start_listener(_metadata, &self->server);
-> +	if (setsockopt(self->server.fd, SOL_SOCKET, SO_DEBUG, &on, sizeof(on))) {
-> +		ASSERT_EQ(errno, EACCES);
-> +		SKIP(return, "SO_DEBUG needs CAP_NET_ADMIN in the initial user namespace");
-> +	}
-> +	connect_pair(_metadata, &self->server, IPPROTO_TCP, &client, &child);
-> +	ASSERT_EQ(read_int_opt(_metadata, child, SOL_SOCKET, SO_DEBUG), 1);
-> +	close(child);
-> +	close(client);
-> +}
-> +
-> +TEST_F(sockopt, priority_and_incoming_cpu)
-> +{
-> +	static const int opts[] = { SO_PRIORITY, SO_INCOMING_CPU };
-> +	unsigned int i;
-> +
-> +	start_listener(_metadata, &self->server);
-> +	for (i = 0; i < ARRAY_SIZE(opts); i++) {
-> +		int value = 2;
-> +
-> +		ASSERT_EQ(setsockopt(self->server.fd, SOL_SOCKET, opts[i],
-> +				     &value, sizeof(value)), 0);
-> +		ASSERT_EQ(read_int_opt(_metadata, self->server.fd, SOL_SOCKET, opts[i]), value);
-> +	}
-> +}
-> +
-> +TEST_F(sockopt, buffer_sizes)
-> +{
-> +	static const int opts[] = { SO_SNDBUF, SO_RCVBUF };
-> +	int child, client, size = 8192;
-> +	unsigned int i;
-> +
-> +	for (i = 0; i < ARRAY_SIZE(opts); i++)
-> +		ASSERT_EQ(setsockopt(self->server.fd, SOL_SOCKET, opts[i],
-> +				     &size, sizeof(size)), 0);
-> +	start_listener(_metadata, &self->server);
-> +	connect_pair(_metadata, &self->server, IPPROTO_TCP, &client, &child);
-> +	for (i = 0; i < ARRAY_SIZE(opts); i++)
-> +		ASSERT_EQ(read_int_opt(_metadata, child, SOL_SOCKET, opts[i]),
-> +			  read_int_opt(_metadata, self->server.fd, SOL_SOCKET, opts[i]));
-> +	close(child);
-> +	close(client);
-> +}
-> +
-> +TEST_HARNESS_MAIN
->
+> @@ -3920,6 +3958,7 @@ static int mptcp_disconnect(struct sock *sk, int flags)
+>  	WRITE_ONCE(msk->csum_enabled, mptcp_is_checksum_enabled(sock_net(sk)));
+>  	mptcp_pm_data_reset(msk);
+>  	mptcp_ca_reset(sk);
+> +	atomic64_set(&msk->pacing_next_ns, 0);
+
+[Severity: Medium]
+What happens to subflows that have left conn_list but are still sending?
+
+__mptcp_close_ssk() unlinks a disposable subflow and closes it while
+icsk_ulp_ops is still set:
+
+net/mptcp/protocol.c:__mptcp_close_ssk() {
+    ...
+	if (dispose_it)
+		list_del(&subflow->node);
+    ...
+		__tcp_close(ssk, 0);
+    ...
+}
+
+Nothing clears tcp_sk(ssk)->mptcp_pacing, and ctx->conn points at the msk
+until subflow_ulp_release(). An orphaned subflow in FIN_WAIT1 with
+unacked data keeps retransmitting from softirq timers. Each retransmission
+goes through tcp_update_skb_after_send() -> mptcp_pacing_account() and
+charges msk->pacing_next_ns.
+
+This reset is a plain atomic64_set() without pacing_lock. By contrast,
+mptcp_pacing_account() does a read-modify-write under that lock:
+
+	next = max_t(s64, atomic64_read(&msk->pacing_next_ns), now - credit);
+	atomic64_set(&msk->pacing_next_ns, next + interval);
+
+Can a concurrent charge from a lingering subflow read the old value and
+overwrite this reset?
+
+Even without that race, would charges from the old connection's subflows
+keep throttling the new connection after connect(AF_UNSPEC) and a
+reconnect?
+
+There is a related gap in mptcp_setsockopt_pacing_rate(). It walks only
+conn_list through mptcp_for_each_subflow(), so detached subflows never
+get mptcp_pacing updated or their queued pacing timer re-armed when the
+limit changes.
+
+>  	msk->bytes_consumed = 0;
+>  	msk->bytes_acked = 0;
+>  	msk->bytes_received = 0;
+
+[ ... ]
+
+> diff --git a/net/mptcp/protocol.h b/net/mptcp/protocol.h
+> index 7cdd0a7e8296b..1a98e5bd47bcb 100644
+> --- a/net/mptcp/protocol.h
+> +++ b/net/mptcp/protocol.h
+> @@ -310,6 +310,8 @@ struct mptcp_sock {
+>  	u64		bytes_received;
+>  	u64		ack_seq;
+>  	atomic64_t	rcv_wnd_sent;
+> +	atomic64_t	pacing_next_ns;
+> +	spinlock_t	pacing_lock;	/* serializes charging and rate changes */
 
 [Severity: Low]
-Does the SO_SNDBUF half of this test move the value away from its
-default?
+Is this comment accurate? It does not seem to match how the lock is used:
 
-sk_setsockopt() stores max_t(int, val * 2, SOCK_MIN_SNDBUF) for
-SO_SNDBUF, so 8192 becomes 16384. That is the same as the default
-sysctl_tcp_wmem[1] set in tcp_init(), which is what a new TCP socket
-and a new msk both start with in sk_sndbuf. So the listener and the
-child would both report 16384 even if the msk value were never copied
-to the subflow.
+  - In mptcp_setsockopt_pacing_rate(), sk_setsockopt() writes
+    sk->sk_max_pacing_rate under lock_sock(msk) only, before pacing_lock
+    is taken.
+  - pacing_lock is taken only in the relaxed branch, around the debt
+    reset. Tightening the rate never takes it.
+  - mptcp_disconnect() resets pacing_next_ns without it.
 
-SOCK_SNDBUF_LOCK propagation is still covered indirectly, since an
-unlocked child would have its sndbuf grown by tcp_sndbuf_expand() from
-tcp_init_buffer_space(), and SO_RCVBUF is fine because 16384 differs
-from the default tcp_rmem[1] of 131072. But a regression that copies
-the lock flag without the sk_sndbuf value would go unnoticed.
+For the same reason, the comment "Account sends using the previous rate
+before clearing its debt" in mptcp_setsockopt_pacing_rate() is not
+guaranteed. mptcp_pacing_account() can take pacing_lock between the
+WRITE_ONCE() in sk_setsockopt() and the spin_lock_bh() in the relaxed
+branch, and charge at the new rate.
 
-Could a size be used whose doubled value differs from both defaults,
-such as 12288, or could the test check that the listener value
-changed from what it read before the setsockopt()?
+In practice the lock only serializes charging against the setsockopt
+debt reset. Could the comment say that?
+
+[ ... ]
+
+> diff --git a/net/mptcp/subflow.c b/net/mptcp/subflow.c
+> index 85695fe00cc38..5ae6be0cdb459 100644
+> --- a/net/mptcp/subflow.c
+> +++ b/net/mptcp/subflow.c
+
+[ ... ]
+
+> @@ -1056,6 +1057,14 @@ static struct sock *subflow_syn_recv_sock(const struct sock *sk,
+>  fallback:
+>  	if (fallback)
+>  		SUBFLOW_REQ_INC_STATS(req, MPTCP_MIB_MPCAPABLEPASSIVEFALLBACK);
+> +	/* This child is handed to plain TCP and will have no parent clock. */
+> +	if (listener->conn) {
+> +		unsigned long rate = READ_ONCE(listener->conn->sk_max_pacing_rate);
+> +
+> +		if (rate != ~0UL)
+> +			sk_setsockopt(child, SOL_SOCKET, SO_MAX_PACING_RATE,
+> +				      KERNEL_SOCKPTR(&rate), sizeof(rate));
 
 [Severity: Low]
-What happens here if the device binding does not reach the child?
+Should a rate of 0 be skipped here as well?
 
-name is not initialised and len is not checked after the
-SO_BINDTODEVICE getsockopt(). For an unbound socket,
-sock_getbindtodevice() takes the bound_dev_if == 0 branch, reports a
-length of 0 and returns success without writing anything to optval.
-ASSERT_STREQ() then runs strcmp() on uninitialised stack bytes, and
-the failure message prints them with %s, which can read past the end
-of name[IFNAMSIZ].
+On the MPTCP side, 0 means no limit:
 
-This only matters on the failure path, and the SO_BINDTOIFINDEX check
-that follows would still catch an unbound child. But the diagnostic
-for exactly the regression this test is meant to catch would be
-garbage, and with unlucky stack contents the string check could even
-pass.
+  - mptcp_pacing_enabled() and mptcp_pacing_account() both check
+    rate && rate != ~0UL.
+  - mptcp_setsockopt_pacing_rate() treats a change to 0 as relaxing the
+    limit.
 
-Could name be zero-initialised, and len checked against sizeof("lo")
-before the string comparison?
+This check filters only ~0UL. If the listener has SO_MAX_PACING_RATE set
+to 0, the fallback child ends up with sk_pacing_status set to
+SK_PACING_NEEDED, and with sk_max_pacing_rate and sk_pacing_rate both 0.
+tcp_small_queue_check() then limits the child to 2 * skb->truesize, and
+tcp_tso_autosize() loses its pacing-rate term.
+
+MPTCP children from the same listener get mptcp_pacing = false in
+mptcp_sk_clone_init() and keep the normal TSQ/TSO sizing. So one listener
+setting gives different transmit behaviour depending on whether the
+connection fell back.
+
+Would checking mptcp_pacing_enabled(listener->conn) here keep the two
+cases consistent?
+
+> +	}
+>  	mptcp_subflow_drop_ctx(child);
+>  	return child;
+>  }
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/179630953224.20.3586549954582163150.mptcp-525-0000%40gmail.com
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/179630953225.20.4977913523988952504.mptcp-578-0000%40gmail.com
