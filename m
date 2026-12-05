@@ -1,57 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796449714;
-	b=oaV3Sa7IM0PlyB/0h6HbbyS/zAWPzHzZ2ncmuzN3wxmU5mZ0lu32Gh6hGTaGo7dFqgps
-	 7pYcDmmxJuuOA9vI+LMcu9V1wpi2DUY4av3H0Z4vaw8jQ6V5TWLVLe9SeX94a+eFYBPNf
-	 DEiUiIXOsgiWyJ1TPMeDcYxuzSi121GyL5STsDc0wi3JpfcZfjS1vBwZl9jkmh+fn3NOQ
-	 64Dq5m/FZrsAru3Lkm0hvFG8+nwMN6auXq2pxzrTBvgm7BWiPwiwi7DSYwPEn54ch75X1
-	 jczbOJAJ+mxzAikIgbRMlVNQS3/6NoRYPThVLuEke51M9DOq+QqzwvBx3F7PGSXRmXA==
+	t=1796451712;
+	b=0feciC89Bm9YW38GI/6Exn1uIo/gU45tsTw56V3Dt66o5o5zF6FOdngdQFiwWwl4J9do
+	 MJwTtjWyoG1n6wvfuBioEyoN/x4rBvcCC24fIoCncobr5R7dsIhDcn7wKovReEQXdVn6l
+	 IGhv1BhnXcJk0khw/a3NKcUBI1EulrDD/Y/fJIfH5bn4K9DMvrH/75Uyg5udaAvUClKSM
+	 lyhLAIKjCsOcdgnZJHOjT9yXJBc2DOgFIG986PnKJskP6CjL7R/86k/h9cwzBvF3JmfzM
+	 TB9mHzySxSHR0DBY90MXhnggUkdDnPD/vdpdjal2ruLuV5Mr5/qM+Dj26mGK5oGfg5Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796449714;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796451712;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=0j8Lx6K9D8qA9GVFuXipadoQBVf6u9fHy/jLjFG53Tw=;
-	b=Bdj9E0zfTf+x404N6hmsGG6qDdDpnai0iTA+qZN2wjfnYUM1zT1FCxIZ9dGuXSB7XRAD
-	 iRGuVDxqh39Fb/NJ58vnV54JwNtOBKEq0zcyqOVp0zxi0rqg/JEOahCON+zRcmSzlZdD7
-	 dWVPVo8MR5T+/ahJMZ24WGGZUKdnleIgA45G5e3fQxOGw9Du2BtfwLhQfHymWT3utXXnj
-	 ywVo6VNHA/4DXJrhESrdMJKgYp27nyIO6LEaW22zntfKGDtjGSqjNeShWn0UaLCPwRgbH
-	 SWmWyFIC3FOwOCCACck7Klyu8ydHeHjvm/JnocvuMLtkacECae3611SKzrB3drgx2Ow==
+	bh=+E/+jo/d2Iiac1iiIPfPeWYQ/If2vMEDaXPGBA9PL98=;
+	b=0U4C2IEs+hpJptiBNV03USxXoHgh7JR9ZeUbx2f213AFj2KREhW+bMgyIQ85EZM8cTOi
+	 ujl1+RionNn4qMbSdYOkmzXAP5tsw2XSVJcnjzLgaZOWuVEHIJextwyKUO0eujeqDwaYx
+	 ZAOdclqK+4nkcStoiXxF+IZf9SqLiGHcZ0eMbtoZ7mHD9faRutgsm3IbRQNa+I+VEjai9
+	 cUUdUaNI6Ls6lZdQ8vzxLYG9KR0HP9Q2fjLlpg819FW3TpKqUdRaPU4DsXvMsbDJQg0Sn
+	 A4UIh7x5C5wmSSJUsV+X8yuPg/YYCCkt9jJ5kv1Qnuh/QPkUTn0dxs5WNttrRj8/RjQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SbqBZY2A;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NBooEsJh;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2081A606A32D;
-	Sat,  5 Dec 2026 05:48:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFF43606A322
+	for <mptcp@lists.linux.dev>; Sat,  5 Dec 2026 06:21:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SbqBZY2A
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 20F4B1F0092B;
-	Sat,  5 Dec 2026 05:48:33 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NBooEsJh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 333B91F0092B;
+	Sat,  5 Dec 2026 06:21:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796449713;
-	bh=0j8Lx6K9D8qA9GVFuXipadoQBVf6u9fHy/jLjFG53Tw=;
+	s=k20260515; t=1796451712;
+	bh=+E/+jo/d2Iiac1iiIPfPeWYQ/If2vMEDaXPGBA9PL98=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=SbqBZY2AxDXJaOLOE22duDHHWM41SYX9bybegj7urjHD5qtR0yXh546abPJRDaO7x
-	 uy9+xcn6eyvjkwAJAdB9zNqjBqNBJlNdw+oKBDWK3XevCDF6lPziiOcgz+bcLS5hlG
-	 Q926RGQlzVnWtqZcetq78sMPPcTEEsc3m68XJ91hNIpIoTlfnI+0mSfCUJW+94oeee
-	 FuEIF9kSsM0pPVXusSP/NawurDJ6D5rIaH1jl5hwvYyAVTgbtf1wYPvPpKXesgoT1u
-	 yHb41QaSiOFsxqwLoVz1EsGBxP/HVN3aK6BmhXvokvy0iuGUjivkfYDcdYPjFTYVNP
-	 MRmPJbUmCla8A==
-Subject: Re: [PATCH net] mptcp: pm: preserve the port when removing ID 0
+	b=NBooEsJhkJH57FHoyIcTPvdtzcAOPo7ycbrIUd0mq76elo57rTtTWf4SsNk+LKbKm
+	 kq7jsUBXHIFw1FNmAuOFt/xwd4DV8cSyOpiXBNkLbQ8jRjtdehavW2EElmBPmgzDOc
+	 kWGDYyip5fKniD2jvwcJ56oFWbFZSUJ3kIkkqsAEd0j58135XQ/+7upJJ4ERZDpmgk
+	 u6d8mNo/mdJw6KzBDwILj8g5wbuXZZuENPGstkXZpF7yFyfCxhzmPcjOIGdAdJ6C9F
+	 djc9HuV08dCyPZMxz298K9CwwJwkVskcoBtGsw1Qh7jmREqjWNYDx0kjUJahexuKDv
+	 OEx4RFV8TJGTA==
+Subject: Re: [PATCH mptcp-next mptcp-net v7 6/6] mptcp: count the DATA_FIN in
+ mptcp_inq_hint
 From: netdev-bot+sashiko@kernel.org
-To: kyuwon.cho@skku.edu
-Cc: matttbe@kernel.org, martineau@kernel.org, geliang@kernel.org,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- willemb@google.com, horms@kernel.org, kalpan.jani@mpiricsoftware.com,
- netdev@vger.kernel.org, mptcp@lists.linux.dev
-Date: Sat, 05 Dec 2026 05:48:32 +0000
-Message-ID: <179644971271.3146.14330962742578426620@kernel.org>
-In-Reply-To: <179633974213.577499.3953204420789445318@skku.edu>
-References: <179633974213.577499.3953204420789445318@skku.edu>
-X-sashiko-severity: High
+To: matttbe@kernel.org
+Cc:
+ mptcp@lists.linux.dev, pabeni@redhat.com, geliang@kernel.org, kuba@kernel.org
+Date: Sat, 05 Dec 2026 06:21:51 +0000
+Message-ID: <179645171175.3143.10537289200338346238@kernel.org>
+In-Reply-To: <20261203-mptcp-fixes-for-siocinq-v7-6-e6d589de9cf8@kernel.org>
+References: <20261203-mptcp-fixes-for-siocinq-v7-6-e6d589de9cf8@kernel.org>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: mptcp@lists.linux.dev
@@ -64,10 +63,10 @@ List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 1 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issue(s) to consider.
 
-Critical: 0 · High: 1 · Medium: 0 · Low: 0
+Critical: 0 · High: 0 · Medium: 1 · Low: 1
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -75,99 +74,147 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [High] The patch does not reliably fix the stale ID 0 ADD_ADDR entry
-  and its WARN, and it breaks a removal form that used to work.
+- [Medium] In fallback mode, mptcp_inq_hint() counts the FIN only through
+  the msk SOCK_DONE flag.
+- [Low] mptcp_inq_hint() reads the MPTCP_FALLBACK_DONE bit
+  (__mptcp_check_fallback()) before it reads msk->rcv_data_fin,…
 
 --
 
-mptcp: pm: preserve the port when removing ID 0
+mptcp: count the DATA_FIN in mptcp_inq_hint
 
-This patch changes mptcp_nl_remove_id_zero_address() so the pending
-ADD_ADDR lookup key uses the port from the removal request. Before, the
-port was always forced to zero. The goal is to find and drop ID 0
-announcements that were made with a port, which avoids a WARN in
-mptcp_pm_announced_alloc() when the address is announced again.
+This commit changes mptcp_inq_hint() to always start from
+mptcp_data_avail(). It then adds one byte for the DATA_FIN when SOCK_DONE
+is set, or when not in fallback and mptcp_rcv_data_fin_in_seq() reports
+the DATA_FIN in sequence. The aim is to match TCP, where the FIN is
+counted in TCP_CM_INQ until it is read.
 
-> diff --git a/net/mptcp/pm_kernel.c b/net/mptcp/pm_kernel.c
-> index f7396628490e3..99bc851408a45 100644
-> --- a/net/mptcp/pm_kernel.c
-> +++ b/net/mptcp/pm_kernel.c
-> @@ -1151,7 +1151,7 @@ static int mptcp_nl_remove_id_zero_address(struct net *net,
->  		lock_sock(sk);
->  		/* Drop a possibly pending ADD_ADDR for this address. */
->  		anno_addr = msk_local;
-> -		anno_addr.port = 0;
-> +		anno_addr.port = addr->port;
->  		announced = mptcp_pm_announced_remove(msk, &anno_addr);
+> diff --git a/net/mptcp/protocol.c b/net/mptcp/protocol.c
+> index 1d330c5d09f42..e0e6266e11c85 100644
+> --- a/net/mptcp/protocol.c
+> +++ b/net/mptcp/protocol.c
+> @@ -2487,22 +2487,17 @@ static bool mptcp_move_skbs(struct sock *sk)
+>  static unsigned int mptcp_inq_hint(const struct sock *sk)
+>  {
+>  	const struct mptcp_sock *msk = mptcp_sk(sk);
+> -	const struct sk_buff *skb;
+> +	u64 hint_val = mptcp_data_avail(msk);
 
-[Severity: High]
-Doesn't this key still depend on how the removal request is written,
-rather than on how the ID 0 entry was stored?
+[ ... ]
 
-The ID 0 anno_list entry takes its port from the pernet endpoint behind
-msk->mpc_endpoint_id. select_signal_address() copies entry->addr. Then
-mptcp_pm_create_subflow_or_signal_addr() only rewrites the id to 0
-before it calls mptcp_pm_announced_alloc().
+> -	if (sock_flag(sk, SOCK_DONE))
+> -		return 1;
+> +	if (sock_flag(sk, SOCK_DONE) ||
+> +	    (!__mptcp_check_fallback(msk) &&
+> +	     mptcp_rcv_data_fin_in_seq(sk, NULL)))
+> +		hint_val += 1;
 
-mptcp_pm_announced_lookup() always compares ports:
+[Severity: Medium]
+In fallback mode, can this still miss the FIN in the case the
+fallback_fin.pkt reproducer covers?
 
-	if (mptcp_addresses_equal(&entry->addr, addr, true))
-		return entry;
+With fallback, the FIN is counted only through the msk SOCK_DONE flag.
+For a fallback FIN, that flag is set only by mptcp_check_data_fin(),
+which runs from the worker:
 
-The msk filter earlier in this function ignores the port when the
-request has none:
+net/mptcp/subflow.c:subflow_sched_work_if_closed() {
+    ...
+	if (__mptcp_check_fallback(msk) && subflow_is_done(ssk) &&
+	    msk->first == ssk &&
+	    mptcp_update_rcv_data_fin(msk, subflow->map_seq +
+				      subflow->map_data_len, true))
+		mptcp_schedule_work(sk);
+}
 
-	if (!mptcp_addresses_equal(&msk_local, addr, addr->port))
-		goto next;
+If the reader is blocked in sk_wait_data(), the msk is not owned, so
+__mptcp_data_ready() moves the data straight into the msk queue:
 
-So the lookup only finds the entry if userspace repeats the endpoint's
-exact port in the delete request.
+net/mptcp/protocol.c:__mptcp_data_ready() {
+    ...
+	if (!sock_owned_by_user(sk)) {
+		/* Wake-up the reader only for in-sequence data */
+		if (move_skbs_to_msk(msk, ssk) && mptcp_epollin_ready(sk))
+			sk->sk_data_ready(sk);
+    ...
+}
 
-Case 1: the ID 0 endpoint is "A port P signal". P has to equal
-msk_local.port, as mptcp_nl_add_subflow_or_signal_addr() requires.
+The woken reader then takes the msk lock and copies the data. The
+backlog is empty, so mptcp_move_skbs() and mptcp_check_data_fin() never
+run in the recvmsg path. The worker can't run in time either, because
+the reader holds the msk lock.
 
-A portless "del id 0 A" passes the filter, builds the key {A, 0}, and
-misses the {A, P} entry. The function still goes on to run:
+At that point mptcp_inq_hint() sees SOCK_DONE clear. The second term is
+skipped because __mptcp_check_fallback(msk) is true.
 
-	mptcp_pm_remove_addr(msk, &list);
-	mptcp_pm_rm_subflow(msk, &list);
-	__mark_subflow_endp_available(msk, 0);
+Wouldn't TCP_CM_INQ then report N (or 0 once everything is read), where
+TCP would report N+1 (or 1)? It looks like the reproducer passes only
+when the worker runs before recvmsg().
 
-The entry stays on anno_list and add_addr_signaled is not decremented.
-When the next signal endpoint is added, select_signal_address() can pick
-A:P again, and mptcp_pm_announced_alloc() hits:
+mptcp_check_data_fin() already tells a FIN apart from an RST in
+fallback:
 
-	if (WARN_ON_ONCE(mptcp_pm_is_kernel(msk)))
-		return false;
+net/mptcp/protocol.c:mptcp_check_data_fin() {
+    ...
+		if (!__mptcp_check_fallback(msk) ||
+		    (msk->first && sock_flag(msk->first, SOCK_DONE)))
+			sock_set_flag(sk, SOCK_DONE);
+    ...
+}
 
-Isn't that the same splat quoted in the commit message? The commit
-message says "Portless removals continue to use zero", but that looks
-like the case that still fails.
+Could the hint combine that msk->first SOCK_DONE test with
+mptcp_rcv_data_fin_in_seq(), instead of excluding every fallback case?
+mptcp_inq_hint() always runs under the msk socket lock, so msk->first
+can be read there.
 
-Case 2: the ID 0 endpoint is a portless "A signal". It is matched to
-the msk's local address A:Q by address only. After it is announced
-again, the entry is stored as {A, 0}.
+[Severity: Low]
+Is there an ordering issue between the fallback check and the loads in
+mptcp_rcv_data_fin_in_seq()?
 
-A "del id 0 A port Q" request passes the filter, because Q equals
-msk_local.port. It now builds the key {A, Q}, which misses {A, 0}.
+The MPTCP_FALLBACK_DONE bit is tested before rcv_data_fin,
+rcv_data_fin_seq and ack_seq are read. No lock or barrier ties the two
+checks together, and the reader holds only the msk socket lock.
 
-Before this patch the port was forced to 0 and the entry was found.
-Commit 2ac7d6e62076 relied on that behaviour. Is this a regression for
-that form of the request? The commit message doesn't mention the change.
+Both values are written from softirq:
 
-There may also be a side effect when a separate, non-ID 0 endpoint A:Q
-and a portless ID 0 endpoint A exist on the same msk. Could the
-port-qualified request remove the anno entry of endpoint A:Q instead?
-That would decrement add_addr_signaled without a matching RM_ADDR for
-that id. It isn't clear whether this state can be reached.
+- __mptcp_try_fallback() sets the fallback bit under msk->fallback_lock,
+  for example from check_fully_established() or
+  subflow_check_data_avail().
+- subflow_sched_work_if_closed()->mptcp_update_rcv_data_fin() publishes
+  the dummy DATA_FIN.
 
-The non-zero ID path, mptcp_nl_remove_subflow_and_signal_addr(), uses
-the stored endpoint's address and port for its lookup. Would it be more
-robust to do the same here? Some options:
+A possible interleaving:
 
-- match the anno_list entry on entry->addr.id == 0
-- use the port of the pernet endpoint for msk->mpc_endpoint_id
-- match on the address only, with use_port=false
+CPU0 (msk lock owner)         CPU1 (softirq)
+mptcp_inq_hint()
+  __mptcp_check_fallback()
+    returns false
+                              __mptcp_try_fallback()
+                                set MPTCP_FALLBACK_DONE
+                              subflow RST
+                              subflow_sched_work_if_closed()
+                                mptcp_update_rcv_data_fin()
+                                  rcv_data_fin_seq = map_seq + map_data_len
+                                  rcv_data_fin = 1
+  mptcp_rcv_data_fin_in_seq()
+    rcv_data_fin == 1
+    ack_seq == rcv_data_fin_seq
+  hint_val += 1
+
+Take an active-side msk that has received no data since the fallback.
+There, map_seq + map_data_len equals ack_seq, because
+mptcp_finish_connect() initialises subflow->map_seq to ack_seq.
+
+Wouldn't this count the spurious FIN byte on RST that the commit message
+says excluding fallback avoids? On weakly ordered CPUs the two loads
+could also be reordered.
+
+Would reading rcv_data_fin first (with smp_rmb()) and checking the
+fallback bit afterwards close most of this window?
+
+>  
+> -	return 0;
+> +	return (unsigned int)hint_val;
+>  }
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/179633974213.577499.3953204420789445318%40skku.edu
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261203-mptcp-fixes-for-siocinq-v7-0-e6d589de9cf8%40kernel.org
