@@ -1,47 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796480937;
-	b=I7qAWAK6Udh/5vxUmfvJHlqKWTPv6wxwFdXw5n3Sm3i2xRf1pxWYXNUskTrpuA7gBVLP
-	 DafOYoIraNEg7vbzTZITtQ2ZmpjTNunY1MIpP+MGdG4QpfwzPYdvy4bgaRDAp5TRMLz6D
-	 MARNFedH+IZB21AY2I7e970qBMY6mOOTifk53Jln64NGVY3bUpQX9o0IWkCGFYMEsHkde
-	 TwN7VdKmj//DObmGffsOMqunvjNBCumUqJ7cmpx4dAmJAuvZTa7GHLXB+og1klA/SBaUe
-	 hvYrq4joAKmMixoI8FXtKYT442zUIodL+wIOky/ltkFGkTxBw7QwKC49EcehanNkKvw==
+	t=1796491273;
+	b=hnBMIpuohGjo2Eq+ts7eBEO1YONwH9mWAcfKq1/+NGoOsx1cj+AQh/xEwTaDvQGau+nW
+	 xesj91DsQSUC1K4NqUtlbT/RLD23J9a6djHFKSlu17icFuGE951uCCq9X6G/kE3pnw6ze
+	 bkbTj+iALd6rG0T9sL1datkf/m7mDDDDeTICsYG3olcCTEmeOtncOQ5TAE+oF9tLYg/nf
+	 SpZV+L1vOAYfHU6VZ62VEjQngyuxdQwb7z3ISJljlifl7KzE62FUUaF6B7P/Nf9WRLKX0
+	 uS+LkWCKYlaTSdwk20eULzIWUfiOsba8/qSr/rKLw+vePDZWdrCtM52qrK68qcyOs/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796480937;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:Content-Language:To:Cc:References:From:Autocrypt:Organization:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=/n9S6QHVvkkeOJpc4o6rITl2iNZzBfCgkoJhrMhRRrY=;
-	b=FoJBe1/4Sfn4VEJjFAsenX1O3cgp23u99l58mPwVElcYuAjEYT0ysATWDf/qGshAnO0Z
-	 ga+jpoDyiQP+loIjxO9PVVgDkeiqnw4ZetJaj3FQ51jP1ot05ye5gecUF5r+75oxTgth6
-	 rPBA4NnyNykuq/sPwmpAd41zOnMsQQ0GlMhCa5xQGIFfF7RGnb38vDXQB38dg9G7Hxwwg
-	 SXdITUNYe/iolqVyB1mPvT3Oqq3EyB3edU2qrIFPf0PnFZb2jwFDEGA7Lxr1z8CsaHJoW
-	 3pcdepx3PP7HoUhVcROnmaz+H4uuSnRIAY9XhpynfCS7ePXAZYCz2NM/GwDfXgRixNg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796491273;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=Qahst9PiwbeXI1nHthgJvOnVqcpfpW9pOw3dIWZZsFM=;
+	b=aNI7yzAKk4l0wfsqlwu67EntSKRqlGtVPtmYf9L/kGuOhLFG8NbI6MsAX7S0nu6HHStl
+	 Tb1yOVsFoxf7BI4Jtv9UurI+qNV/JocbFEHZPi/F8z0IIpcu5NQesfbQEjErA/YS0sHBT
+	 SclmIYho8URjQxWpg2cqjbjK20hqQwK0CCbnOKMngEW1aHVdOXSSwR4oUPnR3A2IHuYTB
+	 5hjFOE18uejBA8kNa1snnJd5Ibu3RKtCxGGTXYaHbWJzJgg9L8HPD5OaukZyBiJu7I1Oq
+	 uCDf0LiSvntCxMRKKKuM1pfjzPZijkzLhiLAH5FRD8QoHgv+Z/+Nnr6gX/no93YZxuQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jYAoBnXq;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ReWIg1Eg;
+	arc=none smtp.remote-ip=74.125.82.50
+Received: from mail-dl1-f50.google.com (mail-dl1-f50.google.com [74.125.82.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02C44606A322;
-	Sat,  5 Dec 2026 14:28:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7B23606A32F
+	for <mptcp@lists.linux.dev>; Sat,  5 Dec 2026 17:21:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B7B23606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jYAoBnXq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A522F1F0092B;
-	Sat,  5 Dec 2026 14:28:55 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796480936;
-	bh=/n9S6QHVvkkeOJpc4o6rITl2iNZzBfCgkoJhrMhRRrY=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=jYAoBnXqSKae7NsN+MQRynczT7i7gMfM1mjG3MmmrXTsf79OmzMDIDqVduY55Mvgs
-	 rxLvc0TpMSqLdWUIRJ/zcu6LeCQ3ZIkbuJfSIkstG+W393kCzFaGuBzchwAFwG1X3x
-	 CC93JZ6yWIo/wMxpoO6mSKyY3y9KfUYf/apba5sqSNsquOZGGogxl4L2wmKL1N1r1j
-	 CxOFoIHTVh7gk3iWDItq/+/6sKsIj/tT5JzTEwG9c/WguUJEVQGj4K/+QRRBMlT6ys
-	 yotH7GEBQTVLOPBlBqHTj7n+Gfe/FFaNdedSRo+1p2TrGQEr3E//dSZ3/jhTWg68W4
-	 ahz24Dv3BmEyA==
-Message-ID: <e72a147c-3480-45e0-89e4-3abe23c81d2d@kernel.org>
-Date: Sat, 5 Dec 2026 15:28:53 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ReWIg1Eg
+Received: by mail-dl1-f50.google.com with SMTP id a92af1059eb24-1b546061d58so4554166c88.1
+        for <mptcp@lists.linux.dev>; Sat, 05 Dec 2026 09:21:11 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796491271; x=1797096071; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Qahst9PiwbeXI1nHthgJvOnVqcpfpW9pOw3dIWZZsFM=;
+        b=ReWIg1EguTmkWe+y730BiaCjuWXr54OSAmeMg/l5CJxpapEeyIgZ72jMNFbo79YGt7
+         DMIixMACNN7/VnLyUBdCXxhCBcy3tAdTkzvKVUDcTz4XxqEZol0RYx5q/3WaIvgDdL5A
+         Ibyt7OKnw0xLV35CQlm+p1JEKM9/67cTBGzKQvGf4W2m/44FrDS9MCjMOIkwbQxJuPKZ
+         2gYv1rZdkG+oI/YTr1eMAPE6iXgcnApY0WvOzY7MPl708QGoFfkcUKajC29IPoxzI2tG
+         n2ZxggAINmFABXzKvuOsxzf5p4NRszR4XZWxU7iwrZWls4ZW08Sqi+P1AHWEFfCMIEHU
+         KuHQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796491271; x=1797096071;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Qahst9PiwbeXI1nHthgJvOnVqcpfpW9pOw3dIWZZsFM=;
+        b=mJplnScfgWGSAE0laz1AKvrdeX7KLmV5+k7d1DwFOHZruXyg2C5mvPt0xwkd8FdKsn
+         5+nSAkkpzBiC01dhO+0RNCTNrz7oL4GMDAxi3q/D+PrGfbbW/94tr8gV8GHg0titC9/k
+         29kuI43HiD/yLiUCBzyfep7vhDTh4kKnxEwdTiIrHyVDk7Bt9WDESh0Poe0xxrFbyd/I
+         FQtlqrMAa8yCnr5cnhYsiPJHF//oDUc0jbmyVY/jUHClKCLCk6eZ1bjice2s+LB/LRWK
+         t9srpSen0X89P91UOx7/jee5bxV/96/EXnfCAaWahbad6flF1I/ewZMfDcH9Be6KzbL7
+         3jsA==
+X-Forwarded-Encrypted: i=1; AL+hErFDpqXmGiWYwZRyCk6FXYODDi4fOX6TyrwOEYPmHMLaT6ZzAWjVnWCWeVD/GitgMRvIl6V1VA==@lists.linux.dev
+X-Gm-Message-State: APuU4Z+HAzpbge7rphcSxfe9hFRU7H7ntLGejdMuOfgWqzEHho+JRQLV
+	cpmmC/JS3o6AJxaHkFqZOozFFnVGV/b1ExACKOITjykdLZlUDnApRxzQ
+X-Gm-Gg: AZFdTZfpONIHwX+hAX74IHRtb0x81PXPsZFL3DAwfJt3q+i3agZcMud2wXp0vhq2NCB
+	9xM3XcpqGYvWCOP8GjyNCI+1IYAKA2EtNNtqODMRsZb44SImcXG5CnvELoyCKPWdiDujNKKXF/4
+	FDCxUpw/Z1k6rOTQw+IitwNlwZQvuXKe4w/asGQ5eNVq4Ro0mSvMYZk1N17J0vZX0Idkrme8p5t
+	6tQs7au2BIBPboYYdUZxX7+sYx+ct6b9Q8XXTXiqRH0OXxqX1NVGiWSaDq2G7Z70JQyK2gVSTeB
+	gSOJAh9WQ7qSFM9fD00CYiFFqzMr5UaFcEkOFfFBDsO2obN1Y+dfk/FnvGUWB2zY6jcqLImmp5U
+	/wQw6ug6vGqE/D0+uShYXe7WYMkPkdog41MP/Fsvpj74EccHqGnGXx0+setY65n4InhVvUg806s
+	6j7dZYvqqvZB2+stO5drhsuBe4elUT3L1oIymx9CceH7hDeGt65NTts3aiFfNiF6bW64H4+uQEA
+	MYl2wMCP6561j5Goam3koHVStQM3Fv2Dvj5uBqmIxqmw4jYAMdy/xDbAmljMvBKqOluxjnLWQpe
+	bsS7xBY7xAgLk25axk+E9vxm92U9KHcsGalz3pVCOlQdEka90WwjvKrQOCXDvUZvfocDtfaxiiC
+	alUYH7ZadUUVg+yYivvH0vbI=
+X-Received: by 2002:a05:7022:7f0e:b0:1b3:b3de:9232 with SMTP id a92af1059eb24-1b5d70ccbdcmr5215680c88.9.1796491270536;
+        Sat, 05 Dec 2026 09:21:10 -0800 (PST)
+Received: from Terra.tail0ac356.ts.net ([198.176.50.208])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d6455949sm18562166c88.9.2026.12.05.09.21.03
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 05 Dec 2026 09:21:09 -0800 (PST)
+From: Weiming Shi <bestswngs@gmail.com>
+To: "David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Simon Horman <horms@kernel.org>,
+	Kuniyuki Iwashima <kuniyu@google.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Neal Cardwell <ncardwell@google.com>,
+	Matthieu Baerts <matttbe@kernel.org>,
+	Mat Martineau <martineau@kernel.org>,
+	Geliang Tang <geliang@kernel.org>,
+	Marcelo Ricardo Leitner <marcelo.leitner@gmail.com>,
+	Xin Long <lucien.xin@gmail.com>
+Cc: netdev@vger.kernel.org,
+	mptcp@lists.linux.dev,
+	linux-sctp@vger.kernel.org,
+	bpf@vger.kernel.org,
+	co+c4bff1ab7d214997@bugs.sh,
+	Xiang Mei <xmei5@asu.edu>,
+	Weiming Shi <bestswngs@gmail.com>
+Subject: [PATCH net v2] net: init sk_refcnt, sk_state, sk_bpf_storage on clone
+Date: Sat,  5 Dec 2026 09:20:58 -0800
+Message-ID: <20261205172057.53933-2-bestswngs@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -51,173 +112,190 @@ List-Unsubscribe: <mailto:mptcp+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird Beta
-Subject: Re: [PATCH mptcp-next mptcp-net v7 6/6] mptcp: count the DATA_FIN in
- mptcp_inq_hint
-Content-Language: fr
-To: Geliang Tang <geliang@kernel.org>
-Cc: sashiko-reviews@lists.linux.dev, MPTCP Linux <mptcp@lists.linux.dev>
-References: <20261203-mptcp-fixes-for-siocinq-v7-0-e6d589de9cf8@kernel.org>
- <20261203-mptcp-fixes-for-siocinq-v7-6-e6d589de9cf8@kernel.org>
- <sashiko-outbox-248428@kernel.org>
- <0ac04e420bb265f1f57e8ecf0961a309ace105ff.camel@kernel.org>
- <b178238f-f013-4f9a-83e1-d38c42eb1c98@kernel.org>
- <546e379705e93844278290439f245b94e3190470.camel@kernel.org>
-From: Matthieu Baerts <matttbe@kernel.org>
-Autocrypt: addr=matttbe@kernel.org; keydata=
- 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
- lzVbFe7fduHbABmYz9cefQpO7wDE/Q==
-Organization: NGI0 Core
-In-Reply-To: <546e379705e93844278290439f245b94e3190470.camel@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-Hi Geliang,
+sk_clone() allocates newsk via sk_prot_alloc() without __GFP_ZERO. With
+init_on_alloc off, sk_refcnt, sk_state, and sk_bpf_storage are
+uninitialized in security_sk_alloc(). sock_copy() skips sk_refcnt and
+calls security_sk_clone() while newsk is still half-initialized and
+newsk->sk_bpf_storage still points to the parent's storage. Early BPF
+hooks can call bpf_sk_storage_get() on newsk. It shifts by sk_state in
+sk_fullsock(), dereferences sk_bpf_storage, and calls
+refcount_inc_not_zero(&newsk->sk_refcnt). Uninitialized sk_refcnt can
+cause early free after sk_clone() sets it to 2, or refcount saturation
+and underflow in sock_put():
 
-On 05/12/2026 00:06, Geliang Tang wrote:
-> Hi Matt,
-> 
-> On Fri, 2026-12-04 at 13:12 +0100, Matthieu Baerts wrote:
->> Hi Geliang,
->>
->> On 04/12/2026 11:55, Geliang Tang wrote:
->>
->>> Thank you very much for helping me send this v7.
->>
->> You're welcome!
->>
->>> On Thu, 2026-12-03 at 18:50 +0000, sashiko-bot@kernel.org wrote:
->>>> Thank you for your contribution! Sashiko AI review found 3 potential
->>>> issues to consider:
->>>> - [Medium] mptcp: mptcp_inq_hint() omits pending FIN byte on fallback
->>>>   sockets
->>>> - [Medium] mptcp: race in mptcp_inq_hint() counts spurious FIN on
->>>>   fallback RST
->>>> - [Low] mptcp: mptcp_inq_hint() omits TCP_CLOSE check for rcv_data_fin
->>>> --
->>>
->>> I plan to address all three points by replacing the open-coded check in
->>> mptcp_inq_hint() with a new helper:
->>>
->>>         static bool mptcp_pending_eof(const struct sock *sk, u64 *seq)
->>>         {
->>>                 const struct mptcp_sock *msk = mptcp_sk(sk);
->>>
->>>                 if (!mptcp_pending_data_fin(sk, seq))
->>>                         return false;
->>>
->>>                 return !__mptcp_check_fallback(msk) ||
->>>                        (msk->first && sock_flag(msk->first, SOCK_DONE));
->>>         }
->>>
->>> and calling it from mptcp_inq_hint():
->>>
->>>         if (sock_flag(sk, SOCK_DONE) || mptcp_pending_eof(sk, NULL))
->>>                 hint_val += 1;
->>>
->>> Also, the mptcp_rcv_data_fin_in_seq helper can be deleted.
->>
->> Good idea, thank you: the DATA_FIN is then counted in the conditions
->> where mptcp_check_data_fin() will set SOCK_DONE. That fixes the three
->> points, and the series gets shorter!
->>
->> Some small details:
->>
->> - mptcp_pending_data_fin() takes a non-const 'sk': it needs to be
->>   constified, with its 'msk', otherwise the compiler will complain.
->>
->> - The 'seq' parameter can be dropped: it is always NULL, no?
-> 
-> I'll keep this 'seq' parameter since it will be used in subsequent patches.
+  refcount_t: underflow; use-after-free.
+  kernel BUG at lib/refcount.c:37!
+  Oops: invalid opcode: 0000 [#1] SMP KASAN NOPTI
+  RIP: 0010:refcount_warn_saturate (lib/refcount.c:37)
+  Call Trace:
+   <IRQ>
+   bpf_sk_storage_get_tracing (net/core/bpf_sk_storage.c:261)
+   bpf_prog_f686ef25e9cfe862_skst_fe+0x83/0xd3
+   bpf_trampoline_6442635922+0x4c/0xb4
+   sk_filter_charge (net/core/filter.c:1255)
+   sk_clone (net/core/sock.c:2594)
+   inet_csk_clone_lock (net/ipv4/inet_connection_sock.c:1217)
+   tcp_create_openreq_child (net/ipv4/tcp_minisocks.c:550)
+   tcp_v4_syn_recv_sock (net/ipv4/tcp_ipv4.c:1700)
+   tcp_check_req (net/ipv4/tcp_minisocks.c:934)
+   tcp_v4_rcv (net/ipv4/tcp_ipv4.c:2173)
+  Kernel panic - not syncing: Fatal exception
 
-OK.
+Initialize sk_refcnt, sk_state, and sk_bpf_storage in sk_prot_alloc()
+when __GFP_ZERO is not set. Remove the conditional refcount_set() in
+bpf_sk_storage_clone(). Move security_sk_clone() out of sock_copy() to
+after the clone is initialized and before it is exposed: before
+security_inet_csk_clone() in inet_csk_clone_lock() and
+mptcp_sk_clone_init(), and before sctp_sock_migrate() in
+sctp_clone_sock().
 
->> - (Optional) The fallback condition duplicates the one from
->>   mptcp_check_data_fin(): a small helper used by both would keep them in
->>   sync? (I didn't check in details)
->>
->> Also, it might be good to add a short note in the commit (under '---')
->> for the 3 notes from Clashiko (or improving the commit message?)
->>
->>> If you think this is okay, I'll send a v8.
->>
->> Yes please, but I think it is always best to wait for Clashiko review
->> before sending a new version:
->>
->> https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261203-mptcp-fixes-for-siocinq-v7-0-e6d589de9cf8@kernel.org
->>
->> Also, if there are no complain about the 2 first patches, I could
->> already apply them. (But if you are ready before I applied then, feel
-> 
-> There have been no complaints about the first 5 patches for Clashiko. So patches
-> 1, 2, 4, and 5 can all be applied if you want.
+Fixes: 30897832d8b9 ("bpf: Allow local storage to be used from LSM programs")
+Reported-by: <co+c4bff1ab7d214997@bugs.sh>
+Assisted-by: LLM
+Signed-off-by: Weiming Shi <bestswngs@gmail.com>
+---
+v2:
+  - Move security_sk_clone() out of sock_copy() into inet_csk_clone_lock(),
+    mptcp_sk_clone_init(), and sctp_clone_sock() (Kuniyuki Iwashima). Place
+    it before sctp_sock_migrate() in sctp_clone_sock(), since migration
+    already exposes and unlocks newsk via assoc->base.sk.
+  - Document the caller requirement in sk_clone().
+v1: https://lore.kernel.org/netdev/20261202185641.4035600-2-bestswngs@gmail.com/
 
-OK, just did:
+ include/net/bpf_sk_storage.h    |  7 +++++++
+ net/core/bpf_sk_storage.c       |  7 -------
+ net/core/sock.c                 | 12 ++++++++----
+ net/ipv4/inet_connection_sock.c |  1 +
+ net/mptcp/protocol.c            |  1 +
+ net/sctp/socket.c               |  2 ++
+ 6 files changed, 19 insertions(+), 11 deletions(-)
 
-New patches for t/upstream-net and t/upstream:
-- ab71be681642: mptcp: fix TFO SIOCINQ overflow in mptcp_inq_hint
-- Results: 903a6acff8e8..1f6385e4dff8 (export-net)
-- Results: e6c75140c403..a621efb40408 (export)
-
-Tests are now in progress:
-
-- export-net:
-https://github.com/multipath-tcp/mptcp_net-next/commit/1cc2e638db9260152dda2ce873c12ea355d6ed9d/checks
-- export:
-https://github.com/multipath-tcp/mptcp_net-next/commit/120a97fb4e42106b4cee8abd799e1950d6ce3d7a/checks
-
-New patches for t/upstream:
-- 658f503e4251: mptcp: add missing memory barriers for rcv_data_fin_seq
-- 0e7ab0b26630: mptcp: add mptcp_inq() for SIOCINQ
-- 522bc659cdd1: mptcp: use SOCK_DONE in mptcp_inq_hint
-- Results: a621efb40408..c74d97230c59 (export)
-
-Tests are now in progress:
-
-- export:
-https://github.com/multipath-tcp/mptcp_net-next/commit/4cf6479e48d41dc7dbffc5984e0ae2b63960a856/checks
-Cheers,
-Matt
+diff --git a/include/net/bpf_sk_storage.h b/include/net/bpf_sk_storage.h
+index 2926f1f00d65..6435c319ef11 100644
+--- a/include/net/bpf_sk_storage.h
++++ b/include/net/bpf_sk_storage.h
+@@ -29,6 +29,10 @@ struct sk_buff;
+ struct nlattr;
+ 
+ #ifdef CONFIG_BPF_SYSCALL
++static inline void bpf_sk_storage_init(struct sock *sk)
++{
++	RCU_INIT_POINTER(sk->sk_bpf_storage, NULL);
++}
+ int bpf_sk_storage_clone(const struct sock *sk, struct sock *newsk);
+ struct bpf_sk_storage_diag *
+ bpf_sk_storage_diag_alloc(const struct nlattr *nla_stgs);
+@@ -38,6 +42,9 @@ int bpf_sk_storage_diag_put(struct bpf_sk_storage_diag *diag,
+ 			    int stg_array_type,
+ 			    unsigned int *res_diag_size);
+ #else
++static inline void bpf_sk_storage_init(struct sock *sk)
++{
++}
+ static inline int bpf_sk_storage_clone(const struct sock *sk,
+ 				       struct sock *newsk)
+ {
+diff --git a/net/core/bpf_sk_storage.c b/net/core/bpf_sk_storage.c
+index 1c59300af05c..02203b89e16e 100644
+--- a/net/core/bpf_sk_storage.c
++++ b/net/core/bpf_sk_storage.c
+@@ -164,13 +164,6 @@ int bpf_sk_storage_clone(const struct sock *sk, struct sock *newsk)
+ 	if (!sk_storage || hlist_empty(&sk_storage->list))
+ 		goto out;
+ 
+-	/*
+-	 * The maps lead to newsk as soon as an element is linked, but
+-	 * sk_clone() sets sk_refcnt only later.  Until then it holds whatever
+-	 * the slab object held before: no reference can be had yet.
+-	 */
+-	refcount_set(&newsk->sk_refcnt, 0);
+-
+ 	hlist_for_each_entry_rcu(selem, &sk_storage->list, snode) {
+ 		struct bpf_local_storage_elem *copy_selem;
+ 		struct bpf_local_storage_map *smap;
+diff --git a/net/core/sock.c b/net/core/sock.c
+index 5675053625e6..a4c0075aa4c4 100644
+--- a/net/core/sock.c
++++ b/net/core/sock.c
+@@ -2262,7 +2262,6 @@ static void sock_copy(struct sock *nsk, const struct sock *osk)
+ 
+ #ifdef CONFIG_SECURITY_NETWORK
+ 	nsk->sk_security = sptr;
+-	security_sk_clone(osk, nsk);
+ #endif
+ }
+ 
+@@ -2283,6 +2282,11 @@ static struct sock *sk_prot_alloc(struct proto *prot, gfp_t priority,
+ 		sk = kmalloc(prot->obj_size, priority);
+ 
+ 	if (sk != NULL) {
++		if (!(priority & __GFP_ZERO)) {
++			refcount_set(&sk->sk_refcnt, 0);
++			WRITE_ONCE(sk->sk_state, 0);
++			bpf_sk_storage_init(sk);
++		}
+ 		if (security_sk_alloc(sk, family, priority))
+ 			goto out_free;
+ 
+@@ -2507,6 +2511,8 @@ static void sk_init_common(struct sock *sk)
+  *
+  * If @lock is true, the clone is locked by bh_lock_sock(), and
+  * caller must unlock socket even in error path by bh_unlock_sock().
++ * Caller must call security_sk_clone() once the clone is initialized
++ * and before exposing it to concurrent readers.
+  */
+ struct sock *sk_clone(const struct sock *sk, const gfp_t priority,
+ 		      bool lock)
+@@ -2523,9 +2529,7 @@ struct sock *sk_clone(const struct sock *sk, const gfp_t priority,
+ 	sock_copy(newsk, sk);
+ 
+ 	newsk->sk_prot_creator = prot;
+-#ifdef CONFIG_BPF_SYSCALL
+-	RCU_INIT_POINTER(newsk->sk_bpf_storage, NULL);
+-#endif
++	bpf_sk_storage_init(newsk);
+ #if IS_ENABLED(CONFIG_INET_PSP)
+ 	DEBUG_NET_WARN_ON_ONCE(rcu_access_pointer(sk->psp_assoc));
+ #endif
+diff --git a/net/ipv4/inet_connection_sock.c b/net/ipv4/inet_connection_sock.c
+index aa0678a1823d..68ad8e198110 100644
+--- a/net/ipv4/inet_connection_sock.c
++++ b/net/ipv4/inet_connection_sock.c
+@@ -1277,6 +1277,7 @@ struct sock *inet_csk_clone_lock(const struct sock *sk,
+ 
+ 	inet_clone_ulp(req, newsk, priority);
+ 
++	security_sk_clone(sk, newsk);
+ 	security_inet_csk_clone(newsk, req);
+ 
+ 	return newsk;
+diff --git a/net/mptcp/protocol.c b/net/mptcp/protocol.c
+index bba84018cb67..990133baa18b 100644
+--- a/net/mptcp/protocol.c
++++ b/net/mptcp/protocol.c
+@@ -3767,6 +3767,7 @@ struct sock *mptcp_sk_clone_init(const struct sock *sk,
+ 	msk->subflow_id = 2;
+ 
+ 	sock_reset_flag(nsk, SOCK_RCU_FREE);
++	security_sk_clone(sk, nsk);
+ 	security_inet_csk_clone(nsk, req);
+ 
+ 	/* this can't race with mptcp_close(), as the msk is
+diff --git a/net/sctp/socket.c b/net/sctp/socket.c
+index 85ac4952e9cb..9e8c3bdc2083 100644
+--- a/net/sctp/socket.c
++++ b/net/sctp/socket.c
+@@ -4963,6 +4963,8 @@ static struct sock *sctp_clone_sock(struct sock *sk,
+ 	sk_sockets_allocated_inc(newsk);
+ 	sock_prot_inuse_add(sock_net(sk), newsk->sk_prot, 1);
+ 
++	security_sk_clone(sk, newsk);
++
+ 	err = sctp_sock_migrate(sk, newsk, asoc, type);
+ 	if (err)
+ 		goto out_release;
 -- 
-Sponsored by the NGI0 Core fund.
+2.56.1
 
