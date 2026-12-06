@@ -1,58 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796520924;
-	b=U8SmKrlhiX/cuXohtTdYdrGVL/pqcH6PlNBxXMn5LPXVEg5hKOH8xr7jeo6NVqeQFG17
-	 C9Tc3CNxVC7UK0QyiwFumFa8YTbvyMqg/hgmRApkx/wVPtrPIdu8NuG4W329SvNocB8kg
-	 Yl3dUOhNHR+INQgcmdTeutNmMNnXbib2EcAA6I/FsmWqTvm1veECMCamOozKphrVUvXns
-	 AgzAQFAYliJu7EXvpWV/dS9wG9MOU6/4d83BewHuKIsSGOJl3H8HZcdw7HU5SHaZVUx9o
-	 HcX3kB4t9eedIscU+nfo9hzTE/iQNNk9dfurpZ4EWrC7gGBojZjfXS6tCY0xHRI+KNQ==
+	t=1796523913;
+	b=dtzcv1QfzQ5Kj6kqSP81G6h7+8UbRNkg2/Y2pX3JMinlMvf07+NogLFjQisG1Fy8jCl5
+	 3hGFeOxjImbQLIvpx7EdxAh1c17uAwtV0X140Q2cn8kmf3CV9SvHcQGwybo6IKg4nPXD0
+	 spgcRRL4J7mci25y6xa7FiNgCkQV0h9Nt38h2QNoBIz5KYmVYQhbaU0D14zIk8QYJv/Ma
+	 oUKModl6Ukou9stC6+tytogQTTfM23xc//eFlVAX970XjbFKugrAnH4gbtq3CNf8fofns
+	 tLYOFlOM7snDYYqqG18CMqt78l6A0SJ6uZ4knElEaJy55iujRaiLigqt4PgI6GToKWg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796520924;
-	h=Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:Date:
-	 In-Reply-To:References:Content-Type:User-Agent:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=oEMn3tu/04qgLd8EnSnd/X+5RTWnYvWj7wov1mKHbAw=;
-	b=DXS1eFOePdfY4kxQGKh/I6OEeEF5M1uH/mJuxZKzqn1ddCZZznsgxceA3npqifuIaPOE
-	 ZLrbX176AS+WZQ+yE1qp0p876LDrGmsCIaeQ9rTTExIXtAaQPuASvOMw2eq8lDLBsxcdB
-	 0B99gQ6sBWSfxf+SgRSpREcyc3tgRITjO9em4FWZsEWmtn4rUOO/Vpqyk+/pP2nLBOZ3L
-	 qPMdclUPmk7EEYjot7Q/EBjeQ3oienmOBfIlNgxzbsJV72hwXWCRpokH+bs9GN3Z/dvDl
-	 ovZXj+o3Q6eEGZ3g23V+O+uvu1pUgSK3JIxZO91zU9vUywvYdvY/RvRPv2bAwOjpDjw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796523913;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Reply-To:
+	 In-Reply-To:References:Subject:Message-ID:Content-Transfer-Encoding:
+	 Date:MIME-Version:Content-Type;
+	bh=1TEqH1RrsClUogsE9fCpD7dJ8zfq624E8T497UFOLjI=;
+	b=aMDWhLfpI+/SDF7ki9wzdLqy1l5CZo/86qANuPqKE2AOF0bYt7qeAHNGsHcuOA3bGGmw
+	 tMdNXbhsZN+e6NFrFfm+IJaF+6x9F8m2TrYUWa5q0Udqr69xVA2fB2aPY/Srky9iJ1cv9
+	 9VX2GFRCSxat5+ymtT6//wsjutIxfaQknoohzwPVPVEDVa+Jl4WIio4UUoIyRoszlrDzU
+	 YWRzgH4QORI6Uv4qz8wGx5CVjCDWGxL9hLQzIwAy1iOoFC8ZicQUJtPsBmXBwxjgsf4QP
+	 Nj2ajX79NhTI5iyQBDNTJN1gfQUEv1UKsN/xLEwVBdWmqpTvHEz7af0nhqFDeeSs66g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jPmyJRnx;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PXEwrBUe;
+	arc=none smtp.remote-ip=209.85.161.54
+Received: from mail-oo1-f54.google.com (mail-oo1-f54.google.com [209.85.161.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78ED2606A31F
-	for <mptcp@lists.linux.dev>; Sun,  6 Dec 2026 01:35:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E66F606A31F
+	for <mptcp@lists.linux.dev>; Sun,  6 Dec 2026 02:25:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9E66F606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jPmyJRnx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1B30D1F0092B;
-	Sun,  6 Dec 2026 01:35:22 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796520924;
-	bh=oEMn3tu/04qgLd8EnSnd/X+5RTWnYvWj7wov1mKHbAw=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=jPmyJRnxHccSxEwnb8GLz8spwvEeuF4yL2Hokus6G21qzio0k5icgqw0W8VdfazM7
-	 5PdgUUaF0biOM9DxvbhiLBakUmC9cKVvRN2E4mJLri1KzviypkeE9wgUb5YsPaAULa
-	 lXTxrsIWTfMwwvP3LkhQ2CcnXu4n7LtrVEms6EYg8PyeQDHWFOpv6XYDzY63gjLonO
-	 kXMEUtfEJLuQ0V/VyOPBgEw22a7Wi3+PfkrYf/7zX5lhXKgK00j6HCxxUdBcMefWKl
-	 Y530lLm/FfsXdXHeZwuRnH4oi6N/HRL/xgqc8AUccS0LSIkdOOCjhIytuIKu6iksdm
-	 Ar85q+xyF/hXw==
-Message-ID: <b0bb739b3167c1fc280e9469feefdaf5abb83acf.camel@kernel.org>
-Subject: Re: [PATCH mptcp-next v12 1/4] mptcp: track app-limited state in
- mptcp_sendmsg
-From: Geliang Tang <geliang@kernel.org>
-To: Matthieu Baerts <matttbe@kernel.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PXEwrBUe
+Received: by mail-oo1-f54.google.com with SMTP id 006d021491bc7-703be215729so919326eaf.1
+        for <mptcp@lists.linux.dev>; Sat, 05 Dec 2026 18:25:12 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796523911; x=1797128711; darn=lists.linux.dev;
+        h=content-type:mime-version:date:content-transfer-encoding:message-id
+         :subject:references:in-reply-to:reply-to:cc:to:from:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=1TEqH1RrsClUogsE9fCpD7dJ8zfq624E8T497UFOLjI=;
+        b=PXEwrBUesWxz7FbWuZNjrwcYGTlXr29cnTQao3uAaqPvwRm5wub1OuC82SNHth0AED
+         XVCDRjFwkNR/lP7hV1On3Ewwcs4Ig2NihrLLKS2fwfwidQqwxq1PJyF8iUJzrL/6tAkI
+         G2N62RN6tpbh0OAc5KM4DXoFAofvob3v8M/C4HxpQJ1wMoid4HDzWQRkF0NdUj8rmMYc
+         qdbH4nXTpMaLMF9iFdLHUS0khLTiPBxEpejduNr0B/xqyX8F2Zb/FpacRfAqWJNWBKn9
+         iPSkmeuaY9sWqJ9p3iTypC3dZcH2cJ/c80FRqLck0YlR1VO44/yOK09hQAIirKMp1l+o
+         dgDA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796523911; x=1797128711;
+        h=content-type:mime-version:date:content-transfer-encoding:message-id
+         :subject:references:in-reply-to:reply-to:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=1TEqH1RrsClUogsE9fCpD7dJ8zfq624E8T497UFOLjI=;
+        b=rUIAdsFKXJM0/8Z0OLtlZHfC/oXS2ueHMGEVTLgOQnpDIRvnegwa8GEQEn5cqlsrIs
+         qTa+LSOARJ5GsQFPBX86Sq9r9m16yhTy+iOR4Au3bu+dPbQymSNk0U4TYLTh/PjiEh1M
+         5qokH9nPQHamAZpspl2VCgfUifVhWP01anFG8svUtgRGpm/2ULxNWKQ11R8kqZsPpbsn
+         TGjSlxcy1Ir0qplw4O1wviPBWnuWmH53Oa8xKlQDOdL+fLErVDakV71Hn7n+o+VYhQX8
+         99RMszFHIwwggr5z4c4BjqPbkz/RBX3kwKWex0Ex4wShnnqw9vBqcjB6BScL1vtao+Ms
+         YGRw==
+X-Gm-Message-State: APuU4Z8e5aXb0hVuLMKHQJQtMm4furfpOdvmj2TM32WGWJ6yxGg6w/zr
+	5QOMjVbCHxT3KZACVAIr6NgPr5DeVcq86mFhQCMsdgf3zFDttgBUnPEduz5E958=
+X-Gm-Gg: AZFdTZdwJIeYL5ErRd71Mtpq4tyhtkl8vhwjKsPa1ifuy/d8tRBiElnrtiyAU3dXmUi
+	1XbvJfpSIsGkxFNNFVVHLzmWhbX3FQLBV8az/B4GvjcqjFXY114Qf8IOICHjIDo2jDuIy7yGMuz
+	iZYfUCk8BkxzMBDGIF/uhbUEv7wdsrOZXVVPYoaPjZ7TeY2oNFPlKBcWRWQye6+jVXFRAtVP0GK
+	C0JpKyuVQGqhw8wbIuHxkahWiHW8eczJDzCgnSejwpRnh/DwWPyisdWcocuEkIxH4N9vkGmReAd
+	azCE9nFHwC7GgRltUe3fSRvrrJ5Ig+Q6nejSHy+TlxkMKoGHhFQZU9vQE4mY8kI4RrpmWD2ZqH6
+	HCt3qG9PVTt4dJx2Go+PThRie6FLd4Zg/cESM/3Msc0fh6Wgq115AhK20sEIKCj3KlthdtpZ82Y
+	dwDYMHSzC1xoaQLh8G82u55Vb/y6b7S19zzakat7BwObduAEa/X4HUWGrttBdGk+4j4D8XpGmlT
+	qzeFRsIqxR9apdMDR+zkqRX3l9TMD4NMWRAU/vfxO//Nq8sVZ1UUqaaAtMs0IzkC0rEVrusFRzI
+	XCK+NN1Jj8L3VdOx9j/WVqLKPRNAbFF6B+6+Qo5Ekw==
+X-Received: by 2002:a05:6820:55d5:10b0:6c0:7620:fccf with SMTP id 006d021491bc7-71bf2073683mr4190316eaf.57.1796523911342;
+        Sat, 05 Dec 2026 18:25:11 -0800 (PST)
+Received: from github.com ([20.84.157.244])
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-863f8331ff6sm6659446a34.22.2026.12.05.18.25.10
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 05 Dec 2026 18:25:10 -0800 (PST)
+From: MPTCP CI <wpasupplicant.patchew@gmail.com>
+To: Geliang Tang <tanggeliang@kylinos.cn>
 Cc: mptcp@lists.linux.dev
-Date: Sun, 06 Dec 2026 09:35:20 +0800
-In-Reply-To: <6effbd75-e6c8-413b-92aa-a9f773225889@kernel.org>
-References: <cover.1796455402.git.tanggeliang@kylinos.cn>
-	 <605d991d94090eda7a72b085b85cacfd76ec7c26.1796455402.git.tanggeliang@kylinos.cn>
-	 <6effbd75-e6c8-413b-92aa-a9f773225889@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
-User-Agent: Evolution 3.56.2-10build1 
+Reply-To: mptcp@lists.linux.dev
+In-Reply-To:
+ <30e3f1d6eabedf2cc62dbb742d48983187c90ffd.1796518897.git.tanggeliang@kylinos.cn>
+References:
+ <30e3f1d6eabedf2cc62dbb742d48983187c90ffd.1796518897.git.tanggeliang@kylinos.cn>
+Subject: Re: [PATCH mptcp-next v9] mptcp: count the DATA_FIN in
+ mptcp_inq_hint
+Message-ID: <f6ce1389-f44d-b232-1ab0-ef27b13433a8@gmail.com>
+Content-Transfer-Encoding: quoted-printable
+Date: Sun, 06 Dec 2026 02:25:09 +0000
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -62,44 +100,61 @@ List-Unsubscribe: <mailto:mptcp+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
 
-Hi Matt,
+Hi Geliang,
 
-On Sat, 2026-12-05 at 15:16 +0100, Matthieu Baerts wrote:
-> Hi Geliang,
-> 
-> On 05/12/2026 08:25, Geliang Tang wrote:
-> > From: Geliang Tang <tanggeliang@kylinos.cn>
-> > 
-> > MPTCP sends bypass tcp_sendmsg(), so subflows never get the
-> > application-limited marking that rate estimators like BBR rely on.
-> > 
-> > Add mptcp_rate_check_app_limited() to check the MPTCP-level conditions
-> > (write_seq == snd_nxt, no pending dfrags, no pending retransmission or
-> > recovery) at sendmsg entry. The decision is carried by a stack-local
-> > one-shot bool through struct mptcp_sendmsg_info, and each subflow's
-> > new check_app_limited flag records whether its transmit queue is
-> > drained. mptcp_sendmsg_frag() consumes both on the locked subflow,
-> > calls tcp_rate_check_app_limited() and clears the per-subflow flag.
-> > 
-> > The local bool is reset before waiting for memory, and every
-> > asynchronous push and retransmission path passes app_limited=false,
-> > so only a synchronous push in the same sendmsg can act on the decision.
-> > The per-subflow flags are fully refreshed by each successful
-> > mptcp_rate_check_app_limited() run, so any flag left behind by an
-> > unconsumed sendmsg is inert.
-> 
-> This looks quite complex. I'm thinking about another alternative, way
-> smaller. If it works, I can send it in my huge pile of fixes when I can
-> if that's OK for you.
+Thank you for your modifications, that's great!
 
-Of course, no problem at all. Thank you very much for investing your time in my
-patch. Looking forward to your fix.
+Our CI did some validations and here is its report:
 
-Thanks,
--Geliang
+- KVM Validation: normal (except selftest_mptcp_join): Success! =E2=9C=85
+- KVM Validation: normal (only selftest_mptcp_join): Success! =E2=9C=85
+- KVM Validation: debug (except selftest_mptcp_join): Success! =E2=9C=85
+- KVM Validation: debug (only selftest_mptcp_join): Success! =E2=9C=85
+- KVM Validation: btf-normal (only bpftest_all): Success! =E2=9C=85
+- KVM Validation: btf-debug (only bpftest_all): Success! =E2=9C=85
+- Perf: Unstable: regression:sched-mem-pressure regression:sched-rr =
+regression:sched-serverlim regression:sched-weak-secondary =
+validation:sched-loss(2) =E2=9A=A0=EF=B8=8F  (1 improvements, 63 new =
+outliers to review)
+- Task: https://github.com/multipath-tcp/mptcp_net-next=
+/actions/runs/47594175794
 
-> 
-> Cheers,
-> Matt
+Initiator: Patchew Applier
+Commits: https://github.com/multipath-tcp/mptcp_net-next/commits/0c8e0c9a60=
+25
+Patchwork: https://patchwork.kernel.org/project/mptcp/list/?=
+series=3D1233137
+
+
+If there are some issues, you can reproduce them using =
+the same environment as
+the one used by the CI thanks to a docker image, e.=
+g.:
+
+    $ cd [kernel source code]
+    $ docker run -v "${PWD}:${PWD}:rw" =
+-w "${PWD}" --privileged --rm -it \
+        --pull always =
+mptcp/mptcp-upstream-virtme-docker:latest \
+        auto-normal
+
+For more details:
+
+    https://github.com/multipath-tcp/mptcp-upstream-virt=
+me-docker
+
+
+Please note that despite all the efforts that have been already=
+ done to have a
+stable tests suite when executed on a public CI like here, =
+it is possible some
+reported issues are not due to your modifications. =
+Still, do not hesitate to
+help us improve that ;-)
+
+Cheers,
+MPTCP GH Action bot
+Bot operated by Matthieu Baerts (NGI0 =
+Core)
