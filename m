@@ -1,55 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796520530;
-	b=qDPM6SXS0/ZbRCNijbYdfzi9TmE8W1bogK/yOp3eM+wiBTW+Me65gJz8w280h489nIyK
-	 YNQtDmv0sLI6qf9ixw3p70zEr/GyTmlBtc5hHoxrDmDqdSLsvzRBDXLH1PsrYOTYSoFlE
-	 aMHz0uoxkWxJkP0wLTQ9Dt+96pPAkrcL2SpEZkOAVCkFBFQMtwUHEkYX/VzOARW7Inrou
-	 xRLUH4WjPnVCantFyvwblrrK13wrXQ3GVEk0I33UuB6SgM10RkEihC9MlMyyYm0vRtIog
-	 DGXFHD+u5QFCjFXsctw5hJGJG/juJMOnsiupdsuzu5oD/z2PPym7ybtDLxVMW3o2FGA==
+	t=1796520924;
+	b=U8SmKrlhiX/cuXohtTdYdrGVL/pqcH6PlNBxXMn5LPXVEg5hKOH8xr7jeo6NVqeQFG17
+	 C9Tc3CNxVC7UK0QyiwFumFa8YTbvyMqg/hgmRApkx/wVPtrPIdu8NuG4W329SvNocB8kg
+	 Yl3dUOhNHR+INQgcmdTeutNmMNnXbib2EcAA6I/FsmWqTvm1veECMCamOozKphrVUvXns
+	 AgzAQFAYliJu7EXvpWV/dS9wG9MOU6/4d83BewHuKIsSGOJl3H8HZcdw7HU5SHaZVUx9o
+	 HcX3kB4t9eedIscU+nfo9hzTE/iQNNk9dfurpZ4EWrC7gGBojZjfXS6tCY0xHRI+KNQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796520530;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=GUeSYw7NjC3bRLgeucu/ImjhHiU6pdJkDMuDZ8ydi+o=;
-	b=m3WcVHzWoppwcEp6o6ZIMDawsH6Afdkh+08grviXABlmS+58qgpE5c3/NBdVDQnl966N
-	 dy+NBhWxJ5EcYubQPNcCjhbmMuarS8RiJZCpSN3M7r8dEe9WGNMJWgpKs10raCFBzFau8
-	 uJ1MdReL50svZz3mX2rWHuhbG7Es2LF7kCtl8reu9/h4/eV6pK9FGdz1oJUkcDoxgO4Ve
-	 wp82q2tpkQETnR33IL88R86qgkVqB64RhWyOBzEJqvBWpNF706RP+Ox1LjELvsvTrFVZC
-	 +y1SsUdv6UmIjHRblydMug/CR8b99449Q7BLmruNLFELZSGQdbWZ0soqkvykjxb2jLQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796520924;
+	h=Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:Date:
+	 In-Reply-To:References:Content-Type:User-Agent:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=oEMn3tu/04qgLd8EnSnd/X+5RTWnYvWj7wov1mKHbAw=;
+	b=DXS1eFOePdfY4kxQGKh/I6OEeEF5M1uH/mJuxZKzqn1ddCZZznsgxceA3npqifuIaPOE
+	 ZLrbX176AS+WZQ+yE1qp0p876LDrGmsCIaeQ9rTTExIXtAaQPuASvOMw2eq8lDLBsxcdB
+	 0B99gQ6sBWSfxf+SgRSpREcyc3tgRITjO9em4FWZsEWmtn4rUOO/Vpqyk+/pP2nLBOZ3L
+	 qPMdclUPmk7EEYjot7Q/EBjeQ3oienmOBfIlNgxzbsJV72hwXWCRpokH+bs9GN3Z/dvDl
+	 ovZXj+o3Q6eEGZ3g23V+O+uvu1pUgSK3JIxZO91zU9vUywvYdvY/RvRPv2bAwOjpDjw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fCjRNqcx;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jPmyJRnx;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B76C606A31F
-	for <mptcp@lists.linux.dev>; Sun,  6 Dec 2026 01:28:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78ED2606A31F
+	for <mptcp@lists.linux.dev>; Sun,  6 Dec 2026 01:35:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fCjRNqcx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E5EED1F0092B;
-	Sun,  6 Dec 2026 01:28:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jPmyJRnx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1B30D1F0092B;
+	Sun,  6 Dec 2026 01:35:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796520530;
-	bh=GUeSYw7NjC3bRLgeucu/ImjhHiU6pdJkDMuDZ8ydi+o=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=fCjRNqcxljeIpKL8VwkmA2K3jCWkSc0dsZrGI5pmzGkeERNXTyVFB0/rZ30rXpreL
-	 zULxZyoSpXmQWOdNxoJG3yLA6c/JDcuLetGI7gIc7wzT87AFTG+8cfNPBZ16Rn/JCI
-	 doZmob4WvDb7G7dHPqBkKs7wSrUtCOMR3ap5w1gTWw78upMmj7rA9wq687tVrFgP/B
-	 ZfU4y+Jo6Ve6FvvulJRwt9BX9mry8Phxljju6tHVG7D7Bb5xPKZnlEj1POmzwnjq6A
-	 LF6O0ViFAsGAOwbwnBylNqdK9FZIwBb0BhDRESJYCpwq0XBBmcofswGocekoTu6D1q
-	 CiaDqGBIYLCUw==
-Message-ID: <sashiko-outbox-252039@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH mptcp-next v9] mptcp: count the DATA_FIN in
- mptcp_inq_hint
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Geliang Tang" <geliang@kernel.org>, mptcp@lists.linux.dev
-In-Reply-To: <30e3f1d6eabedf2cc62dbb742d48983187c90ffd.1796518897.git.tanggeliang@kylinos.cn>
-References: <30e3f1d6eabedf2cc62dbb742d48983187c90ffd.1796518897.git.tanggeliang@kylinos.cn>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Sun, 06 Dec 2026 01:28:49 +0000
+	s=k20260515; t=1796520924;
+	bh=oEMn3tu/04qgLd8EnSnd/X+5RTWnYvWj7wov1mKHbAw=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=jPmyJRnxHccSxEwnb8GLz8spwvEeuF4yL2Hokus6G21qzio0k5icgqw0W8VdfazM7
+	 5PdgUUaF0biOM9DxvbhiLBakUmC9cKVvRN2E4mJLri1KzviypkeE9wgUb5YsPaAULa
+	 lXTxrsIWTfMwwvP3LkhQ2CcnXu4n7LtrVEms6EYg8PyeQDHWFOpv6XYDzY63gjLonO
+	 kXMEUtfEJLuQ0V/VyOPBgEw22a7Wi3+PfkrYf/7zX5lhXKgK00j6HCxxUdBcMefWKl
+	 Y530lLm/FfsXdXHeZwuRnH4oi6N/HRL/xgqc8AUccS0LSIkdOOCjhIytuIKu6iksdm
+	 Ar85q+xyF/hXw==
+Message-ID: <b0bb739b3167c1fc280e9469feefdaf5abb83acf.camel@kernel.org>
+Subject: Re: [PATCH mptcp-next v12 1/4] mptcp: track app-limited state in
+ mptcp_sendmsg
+From: Geliang Tang <geliang@kernel.org>
+To: Matthieu Baerts <matttbe@kernel.org>
+Cc: mptcp@lists.linux.dev
+Date: Sun, 06 Dec 2026 09:35:20 +0800
+In-Reply-To: <6effbd75-e6c8-413b-92aa-a9f773225889@kernel.org>
+References: <cover.1796455402.git.tanggeliang@kylinos.cn>
+	 <605d991d94090eda7a72b085b85cacfd76ec7c26.1796455402.git.tanggeliang@kylinos.cn>
+	 <6effbd75-e6c8-413b-92aa-a9f773225889@kernel.org>
+Content-Type: text/plain; charset="UTF-8"
+User-Agent: Evolution 3.56.2-10build1 
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -58,122 +61,45 @@ List-Subscribe: <mailto:mptcp+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:mptcp+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] mptcp: mptcp_recvmsg() can return EOF instead of ECONNRESET
-  on fallback RST
-- [Low] mptcp: mptcp_splice_read() skips pending DATA_FIN processing
---
+Hi Matt,
 
-commit 2c5b77605c15fa6fb81035b488f9f109e3948643
-Author: Geliang Tang <geliang@kernel.org>
+On Sat, 2026-12-05 at 15:16 +0100, Matthieu Baerts wrote:
+> Hi Geliang,
+> 
+> On 05/12/2026 08:25, Geliang Tang wrote:
+> > From: Geliang Tang <tanggeliang@kylinos.cn>
+> > 
+> > MPTCP sends bypass tcp_sendmsg(), so subflows never get the
+> > application-limited marking that rate estimators like BBR rely on.
+> > 
+> > Add mptcp_rate_check_app_limited() to check the MPTCP-level conditions
+> > (write_seq == snd_nxt, no pending dfrags, no pending retransmission or
+> > recovery) at sendmsg entry. The decision is carried by a stack-local
+> > one-shot bool through struct mptcp_sendmsg_info, and each subflow's
+> > new check_app_limited flag records whether its transmit queue is
+> > drained. mptcp_sendmsg_frag() consumes both on the locked subflow,
+> > calls tcp_rate_check_app_limited() and clears the per-subflow flag.
+> > 
+> > The local bool is reset before waiting for memory, and every
+> > asynchronous push and retransmission path passes app_limited=false,
+> > so only a synchronous push in the same sendmsg can act on the decision.
+> > The per-subflow flags are fully refreshed by each successful
+> > mptcp_rate_check_app_limited() run, so any flag left behind by an
+> > unconsumed sendmsg is inert.
+> 
+> This looks quite complex. I'm thinking about another alternative, way
+> smaller. If it works, I can send it in my huge pile of fixes when I can
+> if that's OK for you.
 
-mptcp: count the DATA_FIN in mptcp_inq_hint
+Of course, no problem at all. Thank you very much for investing your time in my
+patch. Looking forward to your fix.
 
-This commit adds the DATA_FIN byte to mptcp_inq_hint() when SOCK_DONE is
-set or a pending EOF is detected, and processes pending DATA_FINs
-synchronously in mptcp_recvmsg().
+Thanks,
+-Geliang
 
-> diff --git a/net/mptcp/protocol.c b/net/mptcp/protocol.c
-> index 14fca55d46199..7ae33bfd2d448 100644
-> --- a/net/mptcp/protocol.c
-> +++ b/net/mptcp/protocol.c
-
-[ ... ]
-
-> @@ -2480,22 +2495,15 @@ static bool mptcp_move_skbs(struct sock *sk)
->  static unsigned int mptcp_inq_hint(const struct sock *sk)
->  {
->  	const struct mptcp_sock *msk =3D mptcp_sk(sk);
-> -	const struct sk_buff *skb;
-> -
-> -	skb =3D skb_peek(&sk->sk_receive_queue);
-> -	if (skb) {
-> -		u64 hint_val =3D mptcp_data_avail(msk);
-> +	u64 hint_val =3D mptcp_data_avail(msk);
-> =20
-> -		if (hint_val >=3D INT_MAX)
-> -			return INT_MAX;
-> -
-> -		return (unsigned int)hint_val;
-> -	}
-> +	if (hint_val >=3D INT_MAX)
-> +		return INT_MAX;
-> =20
-> -	if (sock_flag(sk, SOCK_DONE))
-> -		return 1;
-> +	if (sock_flag(sk, SOCK_DONE) || mptcp_pending_eof(sk, NULL))
-> +		hint_val +=3D 1;
-> =20
-> -	return 0;
-> +	return (unsigned int)hint_val;
->  }
-
-[Severity: Low]
-Does mptcp_splice_read() also need to process a pending DATA_FIN
-synchronously?
-
-A zero-length recvmsg() with TCP_INQ skips the receive loop in
-mptcp_recvmsg() without calling mptcp_check_data_fin(), yet
-mptcp_inq_hint() still advertises the pending EOF byte via
-mptcp_pending_eof().
-
-If userspace then calls non-blocking splice() before mptcp_worker() runs
-while msk->backlog_list is empty, mptcp_recv_skb() skips
-mptcp_move_skbs(), so SOCK_DONE and RCV_SHUTDOWN remain unset and
-mptcp_splice_read() returns -EAGAIN instead of 0.  Processing a pending
-DATA_FIN synchronously in mptcp_splice_read() would close this window.
-
-> @@ -2544,6 +2552,12 @@ static int mptcp_recvmsg(struct sock *sk, struct m=
-sghdr *msg, size_t len,
->  		if (!list_empty(&msk->backlog_list) && mptcp_move_skbs(sk))
->  			continue;
-> =20
-> +		/* The RX path may have queued the data directly and left
-> +		 * the DATA_FIN for the worker to process.
-> +		 */
-> +		if (unlikely(READ_ONCE(msk->rcv_data_fin)))
-> +			mptcp_check_data_fin(sk);
-> +
->  		/* only the MPTCP socket status is relevant here. The exit
->  		 * conditions mirror closely tcp_recvmsg()
->  		 */
-
-[Severity: Medium]
-Can calling mptcp_check_data_fin() unconditionally here cause
-mptcp_recvmsg() to return 0 instead of -ECONNRESET on a fallback socket
-reset?
-
-CPU0                               CPU1 (<softirq>)
-mptcp_recvmsg()
-  lock_sock(sk)
-                                   tcp_reset(ssk)
-                                     tcp_done_with_error(ssk, ECONNRESET)
-                                       subflow_state_change(ssk)
-                                         subflow_sched_work_if_closed()
-                                           msk->rcv_data_fin =3D 1
-                                         subflow_error_report(ssk)
-                                           set MPTCP_ERROR_REPORT in cb_fla=
-gs
-  mptcp_check_data_fin(sk)
-    sk->sk_shutdown |=3D RCV_SHUTDOWN
-  sock_error(sk) =3D=3D 0
-  if (sk->sk_shutdown & RCV_SHUTDOWN)
-    break;  <-- returns 0 (EOF)
-  release_sock(sk)
-    __mptcp_error_report(sk)
-
-On a fallback connection with an empty receive queue, a concurrent RST
-sets msk->rcv_data_fin via subflow_sched_work_if_closed() without setting
-SOCK_DONE on msk->first.  Because lock_sock(sk) is held,
-subflow_error_report() defers sk->sk_err until release_sock(sk).
-
-mptcp_check_data_fin() still sets RCV_SHUTDOWN when mptcp_check_fin_eof()
-is false, so mptcp_recvmsg() sees sock_error(sk) =3D=3D 0 and returns 0
-instead of -ECONNRESET.  Gating this call on mptcp_pending_eof(sk, NULL)
-would avoid consuming a RST-emulated DATA_FIN before error propagation.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/30e3f1d6eabedf2cc62=
-dbb742d48983187c90ffd.1796518897.git.tanggeliang@kylinos.cn?part=3D1
+> 
+> Cheers,
+> Matt
