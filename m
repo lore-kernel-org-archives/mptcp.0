@@ -1,93 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=125.209.209.17
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796544192;
-	b=atfDl+q5ZzYGSs7qIHq+6KofZGpOBp07CLvPwBH7QbU2hMJ6rtrO1zVmRZXwRAtqwxPE
-	 6DOlwcCKC7OFTdi1g269iyGcE5oyIc6KqFRlVDGswflR/VgXmJGFuuowurPd2SOGFY+1q
-	 /6LIZOX+2bDGFBRsl0ZAUDfGmBAGSJutQ/kyMXeJUEc+lKcdOdcB3TUwG35N30FdEdDDY
-	 IOxlvZbwuUYw07x58rl28vsQiqSx0oENCROQa0G3sWSykwgy5NwLemI45UNggv0mP/j+X
-	 ix6G//JlyBqFVsYvF0FmTltKGeoTu+6blamhE2AX+1mfjiMDdk3msPcqrSw7P8yUNmg==
+	t=1796548118;
+	b=MzxfnpXIyXSwzlCmFcwLrfiC2j0XkZH7MJkaXWkJ/NMs5EnFB3dOkgLvnUUahxJuVEqr
+	 hDTrEMVfVbVhSwCXnOlvuLt1Lui6zuvAFBWb2NSvmGKJnbGcFGJebB8IU7XV/e0molx0I
+	 gX2Yv9iUSo0OZjRr9P6CT6bXfzNTRYY2S4MFm4KZGscS9RgKJ1O2Io3AG+B6msChv+jW2
+	 HOAw+mkY8Pxpc/zqfX6eowLvKbDRF26/VBsdb/8QsaGR7deZzDW2b2QWHo+NRf3PD2ESN
+	 djO0SyYFR7p+0gbU/335I8+EErliRKUZPY3Nk6Z9E4UvMRma/V93XBuJQwb0bZZSDOg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796544192;
-	h=DMARC-Filter:DKIM-Signature:X-Originating-IP:Received:DKIM-Signature:
-	 X-Session-ID:X-Originating-IP:X-Works-Send-Opt:X-Works-Smtp-Source:
-	 Received:From:To:Cc:Subject:Date:Message-ID:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=BHmS7wERVx1hUA9wRD2/wD5y4lqMif5gMd3pK8Hzf+0=;
-	b=MbPm4/tCEEGTh80tillwfmCELEM6EeLHGHYaPGZ4Rf7g6FNmNX1zEA27okK2kkyhsjWn
-	 aKnSPRN6O3OfSXnbcs4tEo9xkCKUuz0AMgtFVdSkPtGThrPBhzcX5S2W7gV4BQgRXakPc
-	 jBoA5iMMu/2a8plsnASEMYGq5ZJ+RVTa1K3UhFB5w09EUE/PYPOPrhfaa9yVjc5mjjRFW
-	 Gfe9oWYby2oFMz2OFWz/etuXKcr91BHVJLqbWCdt8liTvilcMLbdw1LM16gZMrx6pvBk8
-	 CNTta04xZZat7eP5jZlogn9C1aMxddcJUckjvJJaZ5vsUOzoMoxSIpwh1ZcUD4vh9cg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796548118;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Reply-To:
+	 In-Reply-To:References:Subject:Message-ID:Content-Transfer-Encoding:
+	 Date:MIME-Version:Content-Type;
+	bh=qqJ3sFxEU6aXtC4yz/8jHbBinFMLBk9vCus/99NlUDQ=;
+	b=Kz+4vpEdZyRwmm3Yi8PCnqbAG+9HZQJdQlb0qBhv30+KcUzufxkhMxFs5hS3HgnJynD3
+	 48cf3xMAO6etY98yesLeBtNAqOARGvXJ97sfAftIRgZ9OR+YQyGR9IP+GOu0ZrYFebpXa
+	 mtVau1LfZh+scaprj7/AmhBIR6oDc3qwHgXhEe7yW+ZJ+EVr0am08XwQ0aZDbbm5EPGS+
+	 Pbwtaj0eviQbeU/I9WXBsYhbXbmjMkusSa4JMkg428TizxH1ba7WjLSmQCJoRTmZwSBfo
+	 cVsVCjGb/LSw/xwHB1rJ0n+zJKwDoky5qcUBnisCeuk3rcZLx1yhLMDdii6sr5Tjo7g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=skku.edu;
-	spf=pass smtp.mailfrom=skku.edu;
-	dkim=pass header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b="cx/iJ6Mq";
-	dkim=pass header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=bSUhUMOI;
-	arc=none smtp.remote-ip=125.209.209.17
-Received: from cvsmtppost104.wmail.worksmobile.com (cvsmtppost104.wmail.worksmobile.com [125.209.209.17])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nBMMnPUz;
+	arc=none smtp.remote-ip=74.125.82.182
+Received: from mail-dy1-f182.google.com (mail-dy1-f182.google.com [74.125.82.182])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E118606A31F
-	for <mptcp@lists.linux.dev>; Sun,  6 Dec 2026 08:03:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6E118606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=skku.edu
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=skku.edu
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96D7E606A31F
+	for <mptcp@lists.linux.dev>; Sun,  6 Dec 2026 09:08:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 96D7E606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=cx/iJ6Mq;
-	dkim=pass (2048-bit key) header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=bSUhUMOI
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=worksmobile.com;
-	s=s20171120; t=1796544184;
-	bh=k5TKKpus8W9n93yr0IwkHMQElV74PS6EH5JVa+K2e5I=;
-	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
-	 X-Works-Security;
-	b=cx/iJ6Mq7LVZ6SpvX/rqBtlwYKvdEq7+8OejwAeIpwMudGigs2KDl45qIZeKh+pf8
-	 Q4xtLOZoDKn9VbKVYwmPGej0QjfULxFTekgZPPIHalrV20nyDzGd12Dc/HVRUd7ocg
-	 rZm98FIuhtgAygGzzPmoHCea4KJvThrSU1GpGLMfK7iO758bCY9s6VeDYLqJLW+Mh3
-	 +BDiQHOrDEunqeD5lHrwxt/nMfxTYHlh0/mkPDiu0DtCGClBMm/M4sYBWeljYH9NpP
-	 lrSBG6fSQ9w1CCSPd88dEHhDtp3F8gZ34pvFKuI/lRMxiWaBV5wvua0o0EdkLBNaAg
-	 +l5lsyA/8sVoQ==
-Received: from kr1-hmac-real-3 ([10.174.201.129])
-  by cvsmtppost104.wmail.worksmobile.com with ESMTP id 32oLXOwRT2moDC1z9BeNLA
-  for <mptcp@lists.linux.dev>;
-  Sun, 06 Dec 2026 08:03:04 -0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=skku.edu; s=naverworks;
-	t=1796544184; bh=k5TKKpus8W9n93yr0IwkHMQElV74PS6EH5JVa+K2e5I=;
-	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
-	 X-Works-Security;
-	b=bSUhUMOIo0aVaj36CzDEIvkoM9GbCdhA8tCopDcOJ8Y+4jVp/7M3lx0bHlFWxiSQE
-	 9cFpgml0x5Cy2yeOfLHG0HHOpsQ66cyTm7c6opbpp8iFb9WtH46y8hO93UT4hrIjfz
-	 onTw6sBKpgsWtwB6i+acUwON0lKcjlrzPcYI3mFEhD5lpDAbDkfDIChR/D4HRIBlON
-	 6VC1VqS661NNMIgHvh2e00SgryT4NVRs+eby4nAO3nDXsKtCUvTC8PBWZs5GU/K0DH
-	 BSijasBKz0LJAyxU0ekSfhTW4zCfP9brjId2w2JDPoMPzJU/3MpX6XXk1mcJGcrjzb
-	 xdu/3dcoqixQw==
-X-Session-ID: GU1qSQ+ER1O5wOEfQJ694w
-X-Works-Send-Opt: wdYXFqgmKAKmKAFYKqMqKA2mFAurjAumKAgmKxEmKqK/aAtwaBmmjAu9jAuraAvqKAU/FokYjHmm
-X-Works-Smtp-Source: eqYwFxMlFqJZ+HmqaAbw+6E=
-Received: from d4082dd914b5.tail196be.ts.net ([115.145.173.180])
-  by cvnsmtp101.wmail.worksmobile.com with ESMTP id GU1qSQ+ER1O5wOEfQJ694w
-  for <multiple recipients>
-  (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
-  Sun, 06 Dec 2026 08:03:03 -0000
-From: Kyuwon Cho <kyuwon.cho@skku.edu>
-To: Matthieu Baerts <matttbe@kernel.org>,
-	Mat Martineau <martineau@kernel.org>,
-	Geliang Tang <geliang@kernel.org>
-Cc: "David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	Kalpan Jani <kalpan.jani@mpiricsoftware.com>,
-	MPTCP CI <wpasupplicant.patchew@gmail.com>,
-	sashiko-bot@kernel.org,
-	netdev-bot+sashiko@kernel.org,
-	netdev@vger.kernel.org,
-	mptcp@lists.linux.dev
-Subject: [PATCH net v2] mptcp: pm: keep port-specific endpoints from becoming ID 0
-Date: Sun,  6 Dec 2026 17:03:02 +0900
-Message-ID: <179654229702.483753.14916978481562491065@skku.edu>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nBMMnPUz
+Received: by mail-dy1-f182.google.com with SMTP id 5a478bee46e88-33fb4680717so1532881eec.1
+        for <mptcp@lists.linux.dev>; Sun, 06 Dec 2026 01:08:37 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796548117; x=1797152917; darn=lists.linux.dev;
+        h=content-type:mime-version:date:content-transfer-encoding:message-id
+         :subject:references:in-reply-to:reply-to:cc:to:from:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=qqJ3sFxEU6aXtC4yz/8jHbBinFMLBk9vCus/99NlUDQ=;
+        b=nBMMnPUzWd5aIvb7Fm4Sx/iy+j+fJDddQtYrp2Nv7aATKr4NNuuIbJyIT0NJbznUlX
+         AkaM48SxM/trfhpf0Bp0Ky4cx3+FhvvHIYQLm8s+3CsChDeTRCOvRpk/WF8wsgDPlPZO
+         cP9OABkgOvvpvuRE5pfTjRy4ENhzdvKlb1U1MO8Y29i0yDEuHP+AuwjjwCy3HOx4ck5i
+         I/y4bcpvPCxNAC7gVJC/zx4sBLHLus9qWB8/n9Ve9zsYtqc1tbEAfz+TWHtpGfqwVG43
+         +xP4R0kshu3+VqxE5f4dpOLpLkFeDuMOTfB0R0uyRS2pu84eTSF1KWevSBmPFjDudfLx
+         2WTA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796548117; x=1797152917;
+        h=content-type:mime-version:date:content-transfer-encoding:message-id
+         :subject:references:in-reply-to:reply-to:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=qqJ3sFxEU6aXtC4yz/8jHbBinFMLBk9vCus/99NlUDQ=;
+        b=lXh809mZZhSvttDrkI+HpbRRTyHiwGZnGV6BJiW8bNERi4kA2KPnBKX1DFcynsYw96
+         UxAiH+JJeSXsUaBusR4YiDgosqTqEq4Dm1YfbHdWlFAs4T5IkqLNbBUd6FS7mwnDi92t
+         3oW9h/NYslJgDekWuTBOSDl9gQeRN9tJrU3FKxutbXVejOKQt4C0OGZYdDrt4bjb4o/9
+         Gb5QnNJVyWgd0A1Te+VhjNkRw3yPF3glLq0Wy3SRSPV5GcQA7sNTx5/JCTYIIQO66fTt
+         t3+cD7J+SwlHD6PNpJXuStZ4Esdwlp0ut+Lh5xsJXEoBYK5nBYxSTnsRfZCcpC9ow3gy
+         iqZQ==
+X-Gm-Message-State: AB4q+uF5jm9/GKpbsIhLSLhSnx2lrlxLwLVBfpi/ubU7MmuJ4pCdc13y
+	tFiKi14M+SRa3HZqfxaZNHNV15Jk6ZcD3YF5qW2HOu9GRG2Da7joaJs=
+X-Gm-Gg: AZFdTZfQhcHMtHgT2skVYgmx9AMOum2vvIXP4LAODDUf2EBCdKK8k8YynPQOiES2PwG
+	kRM5E1OhkvfgjqLhnMtNg+NVdYPc3PtC1PJSZ6jfP7XPENHj3wke4Kn9od7GgGa9S/h/Ss9TKwT
+	bCN9Nxlxgr0YsgfELmUIhDZXtZL0NDNt0X/qzAaahPTr0NQDxjnOOybMsy3G8qaE246opXmos/w
+	+o+kB6iCK9i4ezpuD4JfeUNX/a7npzDzJstfOUnaNAchbJmWgHWjIFOtInwt4iAP+MzGA1eDOwl
+	vHXcUqlOQcS7kragmhQgiidl8XrzEsncOLd289FNouFYvVuFIuLlld48T0MJiPI9QxlVm0Wznf2
+	4rfKNaZEiigIcx5ZV3NzWszttgmFCtNUkmCP2SLT/TEdVzflzAvTEMNDwhyXoJAyfEnQKYfT8az
+	59EzCo2UGjXN75dQ9VC2QZYhfBBaqvPNPIn9a2USUT5jd0i/CBD1Rfh3o+4iq2ROWPB0PF3tQqW
+	juvFlwN2rPIu5mycKiMSYUkPgPbJGlV03BsnlpVnoF8Bs7b2wtS3kOF0GkVbk82qh8fQt/WGIkj
+	lr1G2sJ2GW4KKGfR4VFOa5rty+CF1LSJgj4n6VpL7A==
+X-Received: by 2002:a05:693c:41d6:10b0:387:4fda:8134 with SMTP id 5a478bee46e88-387521b1308mr7191426eec.39.1796548116536;
+        Sun, 06 Dec 2026 01:08:36 -0800 (PST)
+Received: from github.com ([20.171.123.131])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521bdedbsm28477426eec.12.2026.12.06.01.08.35
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 06 Dec 2026 01:08:36 -0800 (PST)
+From: MPTCP CI <wpasupplicant.patchew@gmail.com>
+To: Kyuwon Cho <kyuwon.cho@skku.edu>
+Cc: mptcp@lists.linux.dev
+Reply-To: mptcp@lists.linux.dev
+In-Reply-To: <179654229702.483753.14916978481562491065@skku.edu>
+References: <179654229702.483753.14916978481562491065@skku.edu>
+Subject: Re: [PATCH net v2] mptcp: pm: keep port-specific endpoints from
+ becoming ID 0
+Message-ID: <707307e7-6f74-ef90-5de8-5cb129b807c9@gmail.com>
+Content-Transfer-Encoding: quoted-printable
+Date: Sun, 06 Dec 2026 09:08:35 +0000
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -97,77 +98,59 @@ List-Unsubscribe: <mailto:mptcp+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
 
-The in-kernel path manager can classify the endpoint linked to the initial
-subflow as ID 0 even when that endpoint has a nonzero port. The resulting
-port-bearing ID 0 ADD_ADDR is stored with that port, but ID 0 removal looks
-for the required portless form. The stale announcement then makes a later
-announcement hit the warning in mptcp_pm_announced_alloc().
+Hi Kyuwon,
 
-Normalize MPC endpoint lookups to port zero, and only rewrite an endpoint's
-ID to 0 when its port is zero. This prevents the invalid port-bearing ID 0
-entry instead of making removal accept it.
+Thank you for your modifications, that's great!
 
-Fixes: 2ac7d6e62076 ("mptcp: pm: kernel: drop pending ADD_ADDR when removing ID0")
-Suggested-by: Matthieu Baerts <matttbe@kernel.org>
-Signed-off-by: Kyuwon Cho <kyuwon.cho@skku.edu>
----
-Changes in v2:
-- Redesign the fix as suggested by Matthieu Baerts: a port-bearing endpoint
-  cannot become ID 0, and MPC endpoint lookups use the portless form.
-- This also avoids accepting a port-specific ID 0 removal and leaves ID
-  allocation to existing endpoint registration, covering both Sashiko v1
-  findings.
-- Rebase onto the current net tip.
+Our CI did some validations and here is its report:
 
-v1: https://lore.kernel.org/all/179633974213.577499.3953204420789445318@skku.edu/
-review reply: https://lore.kernel.org/all/179643157808.1720724.7878838225779958071@skku.edu/
+- KVM Validation: normal (except selftest_mptcp_join): Success! =E2=9C=85
+- KVM Validation: normal (only selftest_mptcp_join): Success! =E2=9C=85
+- KVM Validation: debug (except selftest_mptcp_join): Success! =E2=9C=85
+- KVM Validation: debug (only selftest_mptcp_join): Success! =E2=9C=85
+- KVM Validation: btf-normal (only bpftest_all): Success! =E2=9C=85
+- KVM Validation: btf-debug (only bpftest_all): Success! =E2=9C=85
+- Perf: Unstable: regression:sched-baseline regression:sched-bbr(3) =
+regression:sched-loss(5) regression:sched-mem-pressure =
+regression:sched-rmem regression:sched-serverlim(4) =
+regression:sched-weak-secondary(5) validation:sched-loss =E2=9A=A0=EF=B8=8F=
+  (3 improvements, 63 new outliers to review)
+- Task: https://github.=
+com/multipath-tcp/mptcp_net-next/actions/runs/47627703800
 
-This issue was found by an LLM-guided test generator used in our research prototype.
-A reproducer is available on request.
+Initiator: Patchew Applier
+Commits: https://github.com/multipath-tcp/mptcp_=
+net-next/commits/2bb365bbe400
+Patchwork: https://patchwork.kernel.=
+org/project/mptcp/list/?series=3D1233268
 
- net/mptcp/pm_kernel.c | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/net/mptcp/pm_kernel.c b/net/mptcp/pm_kernel.c
-index f7396628490e..0c16812c4d36 100644
---- a/net/mptcp/pm_kernel.c
-+++ b/net/mptcp/pm_kernel.c
-@@ -314,6 +314,7 @@ static void mptcp_mpc_endpoint_setup(struct mptcp_sock *msk)
- 	pernet = pm_nl_get_pernet_from_msk(msk);
- 
- 	mptcp_local_address((struct sock_common *)msk->first, &mpc_addr);
-+	mpc_addr.port = 0; /* entries for ID0 don't have a specific port */
- 	rcu_read_lock();
- 	entry = __lookup_addr(pernet, &mpc_addr);
- 	if (entry) {
-@@ -368,7 +369,7 @@ static void mptcp_pm_create_subflow_or_signal_addr(struct mptcp_sock *msk)
- 
- 		/* Special case for ID0: set the correct ID */
- 		endp_id = local.addr.id;
--		if (endp_id == msk->mpc_endpoint_id)
-+		if (endp_id == msk->mpc_endpoint_id && local.addr.port == 0)
- 			local.addr.id = 0;
- 
- 		/* If the alloc fails, we are on memory pressure, not worth
-@@ -409,7 +410,7 @@ subflow:
- 		__clear_bit(local.addr.id, msk->pm.id_avail_bitmap);
- 
- 		/* Special case for ID0: set the correct ID */
--		if (local.addr.id == msk->mpc_endpoint_id)
-+		if (local.addr.id == msk->mpc_endpoint_id && !local.addr.port)
- 			local.addr.id = 0;
- 		else /* local_addr_used is not decr for ID 0 */
- 			msk->pm.local_addr_used++;
-@@ -975,6 +976,7 @@ static int mptcp_nl_add_subflow_or_signal_addr(struct net *net,
- 
- 		/* if the endp linked to the init sf is re-added with a != ID */
- 		mptcp_local_address((struct sock_common *)msk, &mpc_addr);
-+		mpc_addr.port = 0; /* entries for ID0 don't have a port */
- 
- 		lock_sock(sk);
- 		spin_lock_bh(&msk->pm.lock);
--- 
-2.43.0
+If there are some issues, you =
+can reproduce them using the same environment as
+the one used by the CI =
+thanks to a docker image, e.g.:
 
+    $ cd [kernel source code]
+    $ docker run -v "${PWD}:${PWD}:rw" -w "${PWD}" --privileged --rm -it \
+        --pull always mptcp/mptcp-upstream-virtme-docker:latest \
+        auto-normal
+
+For more details:
+
+    https://github.=
+com/multipath-tcp/mptcp-upstream-virtme-docker
+
+
+Please note that despite =
+all the efforts that have been already done to have a
+stable tests suite when executed on a public CI like here, it is possible =
+some
+reported issues are not due to your modifications. Still, do not =
+hesitate to
+help us improve that ;-)
+
+Cheers,
+MPTCP GH Action bot
+Bot operated by Matthieu Baerts (NGI0 Core)
