@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796591325;
-	b=XGsbql/d18nYZEqd27jrX9t/7D4Jc0pNmX6UtJ+s8N9CmikEO1MC8VIq1xD6ndJic1b4
-	 V//JBeoHZmwOueZJ2HTfJqpxoAl8GLnVV9qg+jnJZhHFqparKkyKyVpBC/DqiVOrrZ2f8
-	 +37y0n326PiezwHNQkIdv+ZidPmOOxA3HWk5cR8t/3pngx3izIJu6XNW+2vDuB0ChSMpm
-	 kpXXxL7+6uL4WVQut9nhPgTtJRizimmBgV5KK2jjqdIeQdT7f1MTI3OAnur9R9bSXqxYD
-	 vKz2dlbbRN7hzE7jvpwr64Gzqh1Z1u049jRcnGibz6Fmt0Vp0o4kvtFfCx8YTcgF/OA==
+	b=RQs0G3vXFHlt4q+/714DMRQyfr+WV7D26Ln8djs+SEBv7YdfNrJbatJot5o6nIa2uDWs
+	 9E5Ctz1mdQbxh4FcMkxP8lXuT9Bmeohhuwe082tfn+MRrVEcktyEYAoOgjD9t6G68HZFF
+	 voOpsFUykVWrInioumnYYm6sfBsHccriGahJZ4iISb78W6745Wf5stTR8rbjnUX+xmq0F
+	 8HrnWtsp+O8mpBpHf1uRNKUgXlotnY+htuLWr7GPQSJKCefu+S3gBQMYB4wDBeV+DKIez
+	 PE5pKbqRQ6/wF2ogw21MmaV1ovGggebsg3sYVcs4xIkXAG8sc+lpzTIMEwNE386cTVw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796591325;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=MzaRreSDSfZ776wjJkYjdbC2H/A5xBxhMgYyaad5IpE=;
-	b=akkXSyw51h0SJmm8o+qFaG0ems42q+UG9QB9QoUdz+xY2crAerzeIG0h+7PTXyqUf2sr
-	 HSs8JRj+67xOFlC6cRHSulvK8mEeLdGxkYa7Q2VxS1PRGfCy+OigYcUyAtX+a7GZpDriQ
-	 X3mHaw3UCypgTeDWqkL7WgSET8UQMFxEBRvJBoeSLTgNxPpFxztZajWM1iG/Qrz7jzjyB
-	 mU3D0LIrFFgIPlhbJKxx1yPpnMlCidEQmWr+CnBaHoJf6s2nbTdaQ2R3JZB05tWR0J8xr
-	 uMlZHiDtM6iEsEy8WmOKiPTxgiUAx7527zmxkHaGQpKNGSoGgIB7VvL55FnYXJhL4bg==
+	bh=BqcSxTxcGYmWzPO74ZxE6y8yDArfX8Sr2oiwod4WibA=;
+	b=MfRIizyrq1YHwa+ZxFys+4oIn5q3R6gieJU37S3gz5+gdtSfLsj5V2vLmJay+h0ucDAt
+	 YzVC1SntdnG5V3M0jVPBF7d6fRBLkVfrDJMK3RhyRLR4WV4hI+2B0yw/u7Gr3DSAs05v2
+	 bNGmuUIJAlZIYWk/rgR6kjX/TCzCscJT2cqYp6ecttpOo57Su+vnNTsb3vDOLlqXFssXL
+	 95SKvhRP0lD7ESGpQ6WM02d3ArWEL11urGiIcsW7FhyVyBg4NQhsSDFdq90gsrFj/RdDd
+	 tzp28eZhtXU9L8qPDxCag/8dYXCnRjTfqKpsOKB0NMZ7WK82ksFbC+sqbGUdvQe67+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PmG3l9G0;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zyr2BQBk;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E961B606A31F
-	for <mptcp@lists.linux.dev>; Sun,  6 Dec 2026 21:08:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EDCE606A31F
+	for <mptcp@lists.linux.dev>; Sun,  6 Dec 2026 21:08:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PmG3l9G0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3E9CC1F0093B;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zyr2BQBk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0BD5F1F0092B;
 	Sun,  6 Dec 2026 21:08:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796591324;
-	bh=MzaRreSDSfZ776wjJkYjdbC2H/A5xBxhMgYyaad5IpE=;
+	s=k20260515; t=1796591325;
+	bh=BqcSxTxcGYmWzPO74ZxE6y8yDArfX8Sr2oiwod4WibA=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=PmG3l9G0HYv1oAPYfJGhbtlswn/vdTMK3rWUxayKh3mxuhNcn/l9xEeVpgdWGEWMK
-	 A2aTkj9pLpK8l8oHzH7yNO0F55B57OKbm3U5qbMETu3y+urQJk4NUYPKqbyalIbywC
-	 2ETIOHdIwmzEIJ1Jzivl8wWlLX+/AGcWYjDmMhAIodZtN6gPqzD8DqFYnFp27PH3wS
-	 Qe6mQHOtyPq2mNHvufL+kuNwhb7G8hS3xaq9eonuh4mx5sfUW9NZbPmYF7sn1IRub7
-	 GEVuFEgRCrO6c2/B+zUeuHqHKFXYDplAVuTAKWq4K/xhK0zwIxjc7wlC1+OioWdY3H
-	 zVR+OEwF3IfcQ==
-Subject: Re: [PATCH mptcp-next v12 1/4] mptcp: track app-limited state in
- mptcp_sendmsg
+	b=Zyr2BQBkV2RXVHcv5wf1H6AwLa58c3cy8+8SP7rmR87a8KEy/j8QKwdBiCdFEgamB
+	 fiOSITnpel75x8u2Bw0gBH5w+j9lr6H8UZL4ZIKTHGhaVLX8n8C4czjxQ3hrdVNrMg
+	 NNyj0ufPE07w8unIhsL3q8OfljXG35uF3rc3O8Hgy0XBuhfisqUYxpJxXUg9an34jS
+	 sTc9ERpi9OnWzn1RiR2bdXRjgFD+bYRLRzs4dIJJoGFMiJDgpnXfOUkDGasdRgf+Ff
+	 7IgHjmbtYh+LRa/IjBRErrXlWjayWMz84IzoyzR40W97/Pcmbij+qjOy/3LthxJLq0
+	 7GdBwQj99F/hQ==
+Subject:
+ Re: [PATCH mptcp-next v12 2/4] selftests: mptcp: sockopt: check app_limited
 From: netdev-bot+sashiko@kernel.org
 To: geliang@kernel.org
 Cc: mptcp@lists.linux.dev, kuba@kernel.org
-Date: Sun, 06 Dec 2026 21:08:43 +0000
-Message-ID: <179659132376.3145.16403483281708613541@kernel.org>
-In-Reply-To: <605d991d94090eda7a72b085b85cacfd76ec7c26.1796455402.git.tanggeliang@kylinos.cn>
-References: <605d991d94090eda7a72b085b85cacfd76ec7c26.1796455402.git.tanggeliang@kylinos.cn>
-X-sashiko-severity: Medium
+Date: Sun, 06 Dec 2026 21:08:44 +0000
+Message-ID: <179659132459.3145.3133706729500972307@kernel.org>
+In-Reply-To: <39dc13872c6eafe41d7919d32ff1ba9d6fe36046.1796455402.git.tanggeliang@kylinos.cn>
+References: <39dc13872c6eafe41d7919d32ff1ba9d6fe36046.1796455402.git.tanggeliang@kylinos.cn>
+X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: mptcp@lists.linux.dev
@@ -62,119 +62,74 @@ List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 1
+Low priority / nit picks for your consideration:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] mptcp: wait_for_memory in mptcp_sendmsg() drops app_limited
-  before copy
-- [Low] The commit message lists the MPTCP-level app-limited conditions
-  as "(write_seq == snd_nxt, no pending dfrags, no pending…
+- [Low] The commit message of "selftests: mptcp: sockopt: check
+  app_limited" describes a kernel mechanism that the preceding commit…
 
 --
 
-mptcp: track app-limited state in mptcp_sendmsg
+selftests: mptcp: sockopt: check app_limited
 
-MPTCP sends bypass tcp_sendmsg(), so subflows never get the
-application-limited marking that rate estimators such as BBR use. This
-patch adds mptcp_rate_check_app_limited(), which makes the app-limited
-decision at sendmsg entry. The decision is passed through struct
-mptcp_sendmsg_info to mptcp_sendmsg_frag(), which then calls
-tcp_rate_check_app_limited() on subflows whose transmit queue is drained.
+This adds an assertion to connect_one_server() in mptcp_sockopt.c. After
+a small data exchange, it checks that tcpi_delivery_rate_app_limited is 1.
+The check only runs when expect_all_features() is enabled and
+tcpi_delivery_rate is non-zero.
 
-> Add mptcp_rate_check_app_limited() to check the MPTCP-level conditions
-> (write_seq == snd_nxt, no pending dfrags, no pending retransmission or
-> recovery) at sendmsg entry.
+> rate_app_limited starts at 1 (tcp_init_sock) and is cleared only by
+> non-app-limited rate samples. The preceding commit evaluates MPTCP-level
+> conditions in mptcp_rate_check_app_limited(), stores the result in
+> msk->app_limited, and calls tcp_rate_check_app_limited() on each
+> scheduled subflow during push. This marks outgoing skbs as app-limited
+> so rate samples don't clear rate_app_limited.
 
 [Severity: Low]
-Is this list of conditions complete? mptcp_rate_check_app_limited() in
-net/mptcp/protocol.c also gates on the MPTCP send window:
+Is this description of the preceding commit accurate?
 
-net/mptcp/protocol.c:mptcp_rate_check_app_limited() {
-    ...
-	app_limited = !test_bit(MPTCP_RETRANSMIT, &msk->cb_flags) &&
-		      !(msk->recovery &&
-			before64(msk->snd_una, msk->recovery_snd_nxt)) &&
-		      (__mptcp_check_fallback(msk) ||
-		       after64(mptcp_wnd_end(msk), msk->snd_nxt));
-    ...
+struct mptcp_sock has no app_limited member, either at this commit or
+later in the series. The result of mptcp_rate_check_app_limited() goes
+into a stack-local bool in mptcp_sendmsg(). That bool is then passed
+through __mptcp_push_pending() into struct mptcp_sendmsg_info:
+
+net/mptcp/protocol.c:mptcp_sendmsg() {
+	bool app_limited = false;
+	...
+	if (msg_data_left(msg))
+		app_limited = mptcp_rate_check_app_limited(sk);
+	...
 }
 
-On a non-fallback msk with wnd_end <= snd_nxt, the helper returns false.
-No subflow then gets tcp_rate_check_app_limited(), even when the
-application is idle.
+mptcp_sendmsg_frag() is the only caller of tcp_rate_check_app_limited().
+The call is gated by a per-subflow flag that is cleared after one use:
 
-The fallback exemption is also undocumented. After fallback, msk->wnd_end
-is no longer kept up to date.
-
-mptcp_sendmsg_frag() also skips the marking for zero window probes, and the
-message does not mention this either:
-
+net/mptcp/protocol.c:mptcp_sendmsg_frag() {
+	...
 	if (info->app_limited && subflow->check_app_limited &&
 	    !zero_window_probe) {
+		tcp_rate_check_app_limited(ssk);
+		subflow->check_app_limited = false;
+	}
+	...
+}
 
-The code looks reasonable. Could the commit message list the send window
-condition, the fallback special case and the zero window probe exclusion?
-That would make it clear that window-limited connections are excluded on
-purpose.
+mptcp_rate_check_app_limited() sets subflow->check_app_limited only when
+the subflow's transmit queue is drained, that is, when
+sk_wmem_alloc_get(ssk) < SKB_TRUESIZE(1). The asynchronous push and
+retransmit paths, __mptcp_subflow_push_pending() and
+__mptcp_push_retrans(), zero-initialise info, so app_limited is false
+there.
 
-[ ... ]
+So this is a one-shot decision per sendmsg() call. Only the synchronous
+push applies it, and only on subflows with an empty transmit queue. It is
+not a persistent msk-level flag applied to each scheduled subflow.
 
-> diff --git a/net/mptcp/protocol.c b/net/mptcp/protocol.c
-> --- a/net/mptcp/protocol.c
-> +++ b/net/mptcp/protocol.c
-> @@ -2223,7 +2266,8 @@ static int mptcp_sendmsg(struct sock *sk, struct msghdr *msg, size_t len)
->  
->  wait_for_memory:
->  		sk_set_nospace(sk);
-> -		__mptcp_push_pending(sk, msg->msg_flags);
-> +		__mptcp_push_pending(sk, msg->msg_flags, app_limited);
-> +		app_limited = false;
->  		ret = sk_stream_wait_memory(sk, &timeo);
->  		if (ret)
->  			goto do_error;
-
-[Severity: Medium]
-Can the entry-time decision be lost here before anything is pushed?
-
-Consider a blocking sender whose SO_SNDBUF is smaller than the path
-BDP. Each sendmsg() enters with msk->write_seq == msk->snd_nxt and
-mptcp_send_head(sk) == NULL, but the unacked dfrags are still charged
-to sk->sk_wmem_queued. mptcp_rate_check_app_limited() returns true and
-sets subflow->check_app_limited. On the first loop iteration
-mptcp_send_limit() returns 0, so we jump to wait_for_memory with
-copied == 0. The same happens if mptcp_page_frag_refill() or
-sk_wmem_schedule() fails on the first chunk.
-
-At that point __mptcp_push_pending() has nothing to send: its loop
-exits immediately because mptcp_send_head(sk) is NULL, so no subflow
-is locked and mptcp_sendmsg_frag() never runs. app_limited is then
-cleared, and every push after sk_stream_wait_memory() returns passes
-false, so tcp_rate_check_app_limited() is never called for this
-sendmsg(). In the steady state described above this repeats on every
-call, so the subflows are never marked app-limited for the rest of the
-connection.
-
-Plain TCP does not behave this way. tcp_sendmsg_locked() calls
-tcp_rate_check_app_limited() before it can reach wait_for_space, so
-tp->app_limited is already set when the sender sleeps. The packets
-sent after wakeup are then sampled as app-limited. With this patch,
-tcpi_delivery_rate_app_limited stays 0, and BBR treats the rate
-samples from these send-buffer-limited flights as if the network were
-the bottleneck. That can cause an early STARTUP exit or a bandwidth
-underestimate.
-
-Should app_limited only be cleared once a push has actually reached a
-subflow? Or should mptcp_rate_check_app_limited() be evaluated again
-after sk_stream_wait_memory() returns, since the msk lock was released
-while sleeping and the retransmission state may have changed?
+Could the commit message be reworded to match the design described in
+the preceding commit, "mptcp: track app-limited state in mptcp_sendmsg"?
+The current text may be left over from an earlier revision of the series.
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/cover.1796455402.git.tanggeliang%40kylinos.cn
