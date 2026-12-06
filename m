@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796591325;
-	b=RQs0G3vXFHlt4q+/714DMRQyfr+WV7D26Ln8djs+SEBv7YdfNrJbatJot5o6nIa2uDWs
-	 9E5Ctz1mdQbxh4FcMkxP8lXuT9Bmeohhuwe082tfn+MRrVEcktyEYAoOgjD9t6G68HZFF
-	 voOpsFUykVWrInioumnYYm6sfBsHccriGahJZ4iISb78W6745Wf5stTR8rbjnUX+xmq0F
-	 8HrnWtsp+O8mpBpHf1uRNKUgXlotnY+htuLWr7GPQSJKCefu+S3gBQMYB4wDBeV+DKIez
-	 PE5pKbqRQ6/wF2ogw21MmaV1ovGggebsg3sYVcs4xIkXAG8sc+lpzTIMEwNE386cTVw==
+	t=1796591326;
+	b=NHADCSimfR6gAcFu/jbSatg7s0YqTC1QvRj+UEsYw3rGjTO6KXzNFSx8sVExZJzdq8Wh
+	 DSyFSNQ9kTqLaPn+FMGzUa5gV9MtezyxlakSBcJgxAiZZk8xu4p/HpgRQaE/dbHCbx8D6
+	 mGMZnINSVqxr0RHX9YZODToIINDFv71BoYBseIkaO5iUn0cy2ay3UrzJwZhurykCBVzPy
+	 rbV+HJBoId/IkSdKXW/7jT9XRJ2+Tlfp/cX3oL3tBxsT2+eXEEnGR/jEqoU+EVOlzaOkH
+	 vRNNlqL2tA7gzFSJajPOfKjiV9Q/F0YtZaZ6P1ZwMRjZ15xt9CAjwOzMFvqRmG3sI2w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796591325;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796591326;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=BqcSxTxcGYmWzPO74ZxE6y8yDArfX8Sr2oiwod4WibA=;
-	b=MfRIizyrq1YHwa+ZxFys+4oIn5q3R6gieJU37S3gz5+gdtSfLsj5V2vLmJay+h0ucDAt
-	 YzVC1SntdnG5V3M0jVPBF7d6fRBLkVfrDJMK3RhyRLR4WV4hI+2B0yw/u7Gr3DSAs05v2
-	 bNGmuUIJAlZIYWk/rgR6kjX/TCzCscJT2cqYp6ecttpOo57Su+vnNTsb3vDOLlqXFssXL
-	 95SKvhRP0lD7ESGpQ6WM02d3ArWEL11urGiIcsW7FhyVyBg4NQhsSDFdq90gsrFj/RdDd
-	 tzp28eZhtXU9L8qPDxCag/8dYXCnRjTfqKpsOKB0NMZ7WK82ksFbC+sqbGUdvQe67+Q==
+	bh=gb9xkqIG+W9zKW1CbDz7oofGRGNR4pZZ0fGURxts9HQ=;
+	b=27P1V7n57udxfwC2Tb/y4oYQBI5YI/P5gnQ8fHHPg8Ohaoi5M2fjQFlO9C/2znZEzAsu
+	 eH3R70f15tiJ8IDhv4Z44o2uw3rfymhN7TJyXNAYK9GXFTYyfBOC1LAE9/1bOCRNvEEHr
+	 tSNT70pW9GcY6wS/qaDDnXEeJJ9Ix7GUapgoOYyY4Sch2ev2NLTCFjmzSRR5WKEUJRNN/
+	 3SatRrORHK4CbZR6Te4ZVRKcr31hF+99cd/gQxTdRGfvpuF6p6m9JSQl2KIYNlVR2gLpx
+	 e9Qz0p2JShz7A6qn2vzREijjaBNDT++ERwlt7kRsjm7jYe3FQfgxP4Y6xVf7nfOwoIg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zyr2BQBk;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NVvn0H7N;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EDCE606A31F
-	for <mptcp@lists.linux.dev>; Sun,  6 Dec 2026 21:08:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2230A606A31F
+	for <mptcp@lists.linux.dev>; Sun,  6 Dec 2026 21:08:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zyr2BQBk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0BD5F1F0092B;
-	Sun,  6 Dec 2026 21:08:44 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NVvn0H7N
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CB9031F00A07;
+	Sun,  6 Dec 2026 21:08:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796591325;
-	bh=BqcSxTxcGYmWzPO74ZxE6y8yDArfX8Sr2oiwod4WibA=;
+	s=k20260515; t=1796591326;
+	bh=gb9xkqIG+W9zKW1CbDz7oofGRGNR4pZZ0fGURxts9HQ=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=Zyr2BQBkV2RXVHcv5wf1H6AwLa58c3cy8+8SP7rmR87a8KEy/j8QKwdBiCdFEgamB
-	 fiOSITnpel75x8u2Bw0gBH5w+j9lr6H8UZL4ZIKTHGhaVLX8n8C4czjxQ3hrdVNrMg
-	 NNyj0ufPE07w8unIhsL3q8OfljXG35uF3rc3O8Hgy0XBuhfisqUYxpJxXUg9an34jS
-	 sTc9ERpi9OnWzn1RiR2bdXRjgFD+bYRLRzs4dIJJoGFMiJDgpnXfOUkDGasdRgf+Ff
-	 7IgHjmbtYh+LRa/IjBRErrXlWjayWMz84IzoyzR40W97/Pcmbij+qjOy/3LthxJLq0
-	 7GdBwQj99F/hQ==
-Subject:
- Re: [PATCH mptcp-next v12 2/4] selftests: mptcp: sockopt: check app_limited
+	b=NVvn0H7NXDpPhOvxbhNCShPuDlogl4GJeDWh1qAor5+JHPT1qCfLRNCP7tAx8yEn3
+	 lUDWK2b7LKUuuejrADY4UUlmoNtpw0+RUXLxUi6WFw58slInde+WBcGynQ0sU0CSj0
+	 eB2Pzu8Puyhu+L7gXf92zV5g1BvtejKIORXUSogf7DX49ieo4I9B6H3+w+fvngmehO
+	 givmvEvL2xr+lB+56vBWU4RpRc/nGeoNw3TnKcDq9Ct1ZBcpFDwlxwgf2hgCqQ+aPU
+	 DRAUskGMh8bUzLntQhmOTCVnqg7q/3J8a2LbqUVQejfRx+Qp2Ku5HxWYYtlUCiHgE9
+	 Zijs/Saw8yWCg==
+Subject: Re: [PATCH mptcp-next v12 3/4] mptcp: add sendmsg_locked to proto_ops
 From: netdev-bot+sashiko@kernel.org
 To: geliang@kernel.org
 Cc: mptcp@lists.linux.dev, kuba@kernel.org
-Date: Sun, 06 Dec 2026 21:08:44 +0000
-Message-ID: <179659132459.3145.3133706729500972307@kernel.org>
-In-Reply-To: <39dc13872c6eafe41d7919d32ff1ba9d6fe36046.1796455402.git.tanggeliang@kylinos.cn>
-References: <39dc13872c6eafe41d7919d32ff1ba9d6fe36046.1796455402.git.tanggeliang@kylinos.cn>
+Date: Sun, 06 Dec 2026 21:08:45 +0000
+Message-ID: <179659132538.3145.12702720556273385175@kernel.org>
+In-Reply-To: <3c4ef2cd49279325087b1dd4716e3ff7b10860fd.1796455402.git.tanggeliang@kylinos.cn>
+References: <3c4ef2cd49279325087b1dd4716e3ff7b10860fd.1796455402.git.tanggeliang@kylinos.cn>
 X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -68,68 +67,104 @@ you want to address the nit picks below when you respin.
 
 Low priority / nit picks for your consideration:
 
-- [Low] The commit message of "selftests: mptcp: sockopt: check
-  app_limited" describes a kernel mechanism that the preceding commit…
+- [Low] The patch adds `.sendmsg_locked = mptcp_sendmsg_locked` to both
+  `mptcp_stream_ops` and `mptcp_v6_stream_ops`, but no in-tree code can…
+- [Low] The commit author is `Geliang Tang <geliang@kernel.org>`, but the
+  only Signed-off-by trailer is `Signed-off-by: Geliang Tang…
 
 --
 
-selftests: mptcp: sockopt: check app_limited
+mptcp: add sendmsg_locked to proto_ops
 
-This adds an assertion to connect_one_server() in mptcp_sockopt.c. After
-a small data exchange, it checks that tcpi_delivery_rate_app_limited is 1.
-The check only runs when expect_all_features() is enabled and
-tcpi_delivery_rate is non-zero.
+This splits mptcp_sendmsg() into mptcp_sendmsg_locked(), which expects
+the caller to hold the msk socket lock, and a small wrapper that takes
+and releases the lock around it. It also adds .sendmsg_locked to
+mptcp_stream_ops and mptcp_v6_stream_ops.
 
-> rate_app_limited starts at 1 (tcp_init_sock) and is cleared only by
-> non-app-limited rate samples. The preceding commit evaluates MPTCP-level
-> conditions in mptcp_rate_check_app_limited(), stores the result in
-> msk->app_limited, and calls tcp_rate_check_app_limited() on each
-> scheduled subflow during push. This marks outgoing skbs as app-limited
-> so rate samples don't clear rate_app_limited.
+> mptcp: add sendmsg_locked to proto_ops
+>
+> MPTCP currently provides a standard sendmsg() implementation which
+> acquires and releases the socket lock internally. However, certain
+> upper layers need to call the sendmsg method while the socket lock
+> is already held.
+
+[ ... ]
+
+> Signed-off-by: Geliang Tang <tanggeliang@kylinos.cn>
 
 [Severity: Low]
-Is this description of the preceding commit accurate?
+This isn't a bug, but the Author address is geliang@kernel.org and the only
+Signed-off-by uses tanggeliang@kylinos.cn. There is no in-body From: line
+to match them up, so checkpatch will report FROM_SIGN_OFF_MISMATCH.
 
-struct mptcp_sock has no app_limited member, either at this commit or
-later in the series. The result of mptcp_rate_check_app_limited() goes
-into a stack-local bool in mptcp_sendmsg(). That bool is then passed
-through __mptcp_push_pending() into struct mptcp_sendmsg_info:
+Another patch in the same series, "mptcp: update mptcp_check_readable",
+signs off as geliang@kernel.org. Could the trailers be made consistent?
 
-net/mptcp/protocol.c:mptcp_sendmsg() {
-	bool app_limited = false;
-	...
-	if (msg_data_left(msg))
-		app_limited = mptcp_rate_check_app_limited(sk);
-	...
+> diff --git a/net/mptcp/protocol.c b/net/mptcp/protocol.c
+> index e4cd089ffc3b2..46666dc1a2f58 100644
+> --- a/net/mptcp/protocol.c
+> +++ b/net/mptcp/protocol.c
+
+[ ... ]
+
+> @@ -5133,6 +5143,7 @@ static const struct proto_ops mptcp_stream_ops = {
+>  	.set_rcvlowat	   = mptcp_set_rcvlowat,
+>  	.read_sock	   = mptcp_read_sock,
+>  	.splice_read	   = mptcp_splice_read,
+> +	.sendmsg_locked	   = mptcp_sendmsg_locked,
+>  };
+
+[Severity: Low]
+Can any in-tree caller reach this op on an MPTCP socket? The same question
+applies to the matching entry in mptcp_v6_stream_ops.
+
+The only code that dispatches through sock->ops->sendmsg_locked is
+sendmsg_locked() in net/core/skbuff.c:
+
+net/core/skbuff.c:sendmsg_locked() {
+    ...
+	if (!sock->ops->sendmsg_locked)
+		return sock_no_sendmsg_locked(sk, msg, size);
+
+	return sock->ops->sendmsg_locked(sk, msg, size);
 }
 
-mptcp_sendmsg_frag() is the only caller of tcp_rate_check_app_limited().
-The call is gated by a per-subflow flag that is cleared after one use:
+It is used by skb_send_sock_locked(), which is only called from
+net/xfrm/espintcp.c. It is also used by
+skb_send_sock_locked_with_flags(), which is only called from
+drivers/net/ovpn/tcp.c.
 
-net/mptcp/protocol.c:mptcp_sendmsg_frag() {
-	...
-	if (info->app_limited && subflow->check_app_limited &&
-	    !zero_window_probe) {
-		tcp_rate_check_app_limited(ssk);
-		subflow->check_app_limited = false;
-	}
-	...
+espintcp is a TCP ULP, and an msk rejects TCP_ULP:
+
+net/mptcp/sockopt.c:mptcp_setsockopt_sol_tcp() {
+    ...
+	case TCP_ULP:
+		return -EOPNOTSUPP;
+    ...
 }
 
-mptcp_rate_check_app_limited() sets subflow->check_app_limited only when
-the subflow's transmit queue is drained, that is, when
-sk_wmem_alloc_get(ssk) < SKB_TRUESIZE(1). The asynchronous push and
-retransmit paths, __mptcp_subflow_push_pending() and
-__mptcp_push_retrans(), zero-initialise info, so app_limited is false
-there.
+ovpn_socket_attach() only handles IPPROTO_UDP and IPPROTO_TCP sockets, and
+an msk is IPPROTO_MPTCP.
 
-So this is a one-shot decision per sendmsg() call. Only the synchronous
-push applies it, and only on subflows with an empty transmit queue. It is
-not a persistent msk-level flag applied to each scheduled subflow.
+The commit message names kTLS and sockmap as the intended users. Both still
+call tcp_sendmsg_locked() directly, for example:
 
-Could the commit message be reworded to match the design described in
-the preceding commit, "mptcp: track app-limited state in mptcp_sendmsg"?
-The current text may be left over from an earlier revision of the series.
+net/tls/tls_main.c:tls_push_sg() {
+    ...
+		ret = tcp_sendmsg_locked(sk, &msg, size);
+    ...
+}
+
+net/ipv4/tcp_bpf.c does the same. Nothing later in the series seems to add
+a caller.
+
+If so, mptcp_sendmsg_locked() is only reached through the new
+mptcp_sendmsg() wrapper, and both .sendmsg_locked entries are unused for
+now.
+
+Would it be better to add this hook together with its first user? That way
+the op's contract, such as which flags are honoured and how
+MSG_SENDPAGE_DECRYPTED is handled, can be reviewed against a real caller.
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/cover.1796455402.git.tanggeliang%40kylinos.cn
