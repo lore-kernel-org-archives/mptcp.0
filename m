@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796638175;
-	b=ErcwQ4QSGL9jKfaPAQrmtc32EaeaKn3q79MkSIz2PWuvrJi9iW1CnAt8IFAw7qt4cGhH
-	 XTqlK5yl7Ymj5JbwwdIz/9OnS59fvPGSJnAZQ7DAV++fUXb9/w9dY1vOM7EOZJob6Mhul
-	 uFXo8CUFj03xWokQewYcWp9sLuSXa4hKbw1sSTKcydFO1BKeKLvk/v1n7T1WmsjccbRC3
-	 C9G5BowRs90aYPnE/FS/zkwTWj38THKk/ZLtLmN/HRLLR/AxVwQbMevb3dKFKDRvEfPTP
-	 6jBKi92/SlUqwW73VluMqOOJOA6xeMg5lZaCZ+GTbCGsQ3AzppQPh9jHTMhKo/2CUFw==
+	t=1796638196;
+	b=0g69OnAXNYAp3Sv7ejFaAaNslvpfZ0BA+DIsQBPRzzR82O1RPK/FUGP1ejw7go/DY7Zf
+	 qbievwv4tySZ4xaYydNsBr8J1lLzZmI+qaS4kZxfz8R/r6s0S6LZySDsA3PTh6VQ0xjLl
+	 WoYNUCa/sPvrsYtFlqMq+6odXU0560V/pRz7fiSn+fhNFkXFB1gCyMl8SVPw1CJvJXicT
+	 tZjjJwlJdR+5olfQh33gvPvVOgk5kjjEryp/WHpbNVbWYztNZrZNb2aDpXHxzFpsSFWvI
+	 xtQxWMdgHRpvQcwfplmOCwk7NyHvz0PAvhe6si0rR7q8pM6ws/3MfuFL9ByHlSUnyog==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796638175;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796638196;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:Organization:
+	 Subject:Content-Language:To:Cc:References:From:Autocrypt:Organization:
 	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=9dDAHZMgoJT1ySqlKlsmAzvJF53cL5rHGiF4po/DuBo=;
-	b=ff6z+VLb0aZI1INtsNaS7F4jvXF/uwz02T42cFZFBYT7DJWFEtpW8EOjGpjurw/58RJJ
-	 NRDEypKWyS5rY8U4WRiMnsxZlQgFmzv5JECcpweSq+RGnBEzwdm4IwGpXlYTlpECvD98/
-	 rGNd6Nf8vPfJfY/ICZpT4VZvdhlvDUfsYpCpDARsOBGdGxy4hvqbOKbKsr58x2cUeq0y1
-	 kJJT6SNtWn6ZvyTYkH720eLP5WoUVgoWlXX59marY/2AczgXeTtIIptmFNTosj7ltxo+p
-	 0yR67sOCfUHzPqVgrzqOMe3RA0/7SwJXzpDBfxfQIulZIAxVOPzYEER8uuuVYHU/CiQ==
+	bh=AUvG69yOFlmRjDoCeHNNz2b6NiC7BiWtD/gl2mljxZQ=;
+	b=2fG6Sf3ws+ALipXSnTDpDSJh1YP2/GDkYRyH/MwBkSpP0znpd06f601pwpCteWjAYJaf
+	 X9AlgLH3q7Xy+8yS7OeMUx6GV2aDkcLFPNBrKwQSJto/Ykfz19UmXuBjjQrR7hIIfXKss
+	 RKyKqFPOzo9Vqvs4FkRR76k4CmAIqEHybueEatslAx7HJDDPH8Oi3DiHs6o9XNVInEaKn
+	 yiLqOky+Svouucg/+BtD8cTFfpl4OvwTFIs8bA9zPb58ZcG24DM9LJWI92J3Jlk+s1VAC
+	 nmA8TOfeCxqnmFqiecRT+SGMbWf40j4cj3FHQ49zNMJN7uXZioDAJrRvYlkg9uKQQ5A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YkDUMnTV;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V93r3YLN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09198606A31D;
-	Mon,  7 Dec 2026 10:09:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9A73606A338;
+	Mon,  7 Dec 2026 10:09:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YkDUMnTV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 903151F0093B;
-	Mon,  7 Dec 2026 10:09:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V93r3YLN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1804F1F00936;
+	Mon,  7 Dec 2026 10:09:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796638174;
-	bh=9dDAHZMgoJT1ySqlKlsmAzvJF53cL5rHGiF4po/DuBo=;
+	s=k20260515; t=1796638196;
+	bh=AUvG69yOFlmRjDoCeHNNz2b6NiC7BiWtD/gl2mljxZQ=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=YkDUMnTVBMFshAYo418kPSEACb+EfjXr6Dk+dzsPhqixwAofBrtO1YQQ7Ek5YRkSn
-	 POo+7HwM4YueRptDAEj6T9Qy8pxJP+TE/iWMwTcORuGlD1IZHKq/P1boQrhi7sZ2Qj
-	 sc/Yqn/xSqsedWjEbsS5TDWnsq7QqpfNd2gJqJD0D0dHJ3TMFOYJUXv2cVa02Bflb3
-	 mbdeDlRbMIczlm8/eIMTA0HRjujY8phg6bUJbW4Dww5heHzH6F0Y9cGJ8yirQsG+eP
-	 W5mY8RUca8mwKCinErccUFYJ4NroTFvPrex2W6AIV2fmUoIFTI5ML17fUOSxLHTrNl
-	 TMq2G1lxdgxbA==
-Message-ID: <bf98dd3b-0ab0-4e27-96ac-dc38ace541f0@kernel.org>
-Date: Mon, 7 Dec 2026 11:09:30 +0100
+	b=V93r3YLNSrCd7HmtMCoHW5nc8vY3nHSARMZKEw7Cj7Ky7RaiVKvNOoCyk5Zp2lyXB
+	 eHIfP9yXjpls5Tzbbl1EiqQlQvd9PqqmFjz4YNtzm7JpLS7MXnYu0b+fwOUFulkrDu
+	 YlKgr+aEKBJybTXLJOzMRZy+tp9w5+/FOXts5Y9gZJLunSGCt/VQixavj1dQyIHmoO
+	 iaKkwb7rlpW0AAAdVJKXAmWvFXeqjesev9uoZoGxJZbmlnR8dxC27dzz3RXxB3BiBe
+	 Ym8vKfdim+mFI3TzASppv6IwilGZTzEry8T5HSviyvua1ui4AAttqbYSSgpyIXgUqY
+	 Qa0GJD0kiWJdQ==
+Message-ID: <9644deac-30dd-4781-a4ba-e9fb72151e6d@kernel.org>
+Date: Mon, 7 Dec 2026 11:09:43 +0100
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -52,18 +52,18 @@ List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird Beta
-Subject: Re: [PATCH net-next 03/10] mptcp: pm: don't drop an RM_ADDR because
- of an ADD_ADDR
+Subject: Re: [PATCH net-next 05/10] mptcp: annotate lockless access to
+ msk->scaling_ratio
+Content-Language: fr
 To: netdev-bot+sashiko@kernel.org
 Cc: martineau@kernel.org, geliang@kernel.org, davem@davemloft.net,
  edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
  horms@kernel.org, liyonglong@chinatelecom.cn, shuah@kernel.org,
  fw@strlen.de, netdev@vger.kernel.org, mptcp@lists.linux.dev,
  linux-kselftest@vger.kernel.org
-References: <20261204-net-next-mptcp-misc-feat-7-5-v1-3-1449de51adae@kernel.org>
- <179650824960.3148.3618583985726885557@kernel.org>
+References: <20261204-net-next-mptcp-misc-feat-7-5-v1-5-1449de51adae@kernel.org>
+ <179650825092.3148.6699175124212588959@kernel.org>
 From: Matthieu Baerts <matttbe@kernel.org>
-Content-Language: fr
 Autocrypt: addr=matttbe@kernel.org; keydata=
  xsFNBFXj+ekBEADxVr99p2guPcqHFeI/JcFxls6KibzyZD5TQTyfuYlzEp7C7A9swoK5iCvf
  YBNdx5Xl74NLSgx6y/1NiMQGuKeu+2BmtnkiGxBNanfXcnl4L4Lzz+iXBvvbtCbynnnqDDqU
@@ -108,7 +108,7 @@ Autocrypt: addr=matttbe@kernel.org; keydata=
  JY6dglzGKnCi/zsmp2+1w559frz4+IC7j/igvJGX4KDDKUs0mlld8J2u2sBXv7CGxdzQoHaz
  lzVbFe7fduHbABmYz9cefQpO7wDE/Q==
 Organization: NGI0 Core
-In-Reply-To: <179650824960.3148.3618583985726885557@kernel.org>
+In-Reply-To: <179650825092.3148.6699175124212588959@kernel.org>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
@@ -118,30 +118,14 @@ On 05/12/2026 23:04, netdev-bot+sashiko@kernel.org wrote:
 
 (...)
 
-> [Severity: Medium]
-> 
-> The commit message says "the RM_ADDR goes with a later packet". Is a
-> later packet always scheduled for it?
+> [Severity: Low]
+> Should this tag point to b8dc6d6ce931 ("mptcp: fix rcv buffer auto-tuning")
+> instead, or in addition?
 
-(...)
-
-> What happens if the ADD_ADDR is pending and no worker ACK is queued? The
-> ACK sent at announce time by mptcp_pm_create_subflow_or_signal_addr()
-> might not have carried it.
-
-(...)
-
-> On an idle connection, could the RM_ADDR then stay pending indefinitely?
-
-Yes, in this rare case: an ADD_ADDR not sent at announce time, then an
-endpoint removed, then nothing else sent. But before this patch, this
-RM_ADDR was dropped, and so were the next ones, while the ADD_ADDR was
-pending.
-
-As discussed on a previous version, it is fine to delay an RM_ADDR, or
-even to miss one in such rare cases, not worth extra ACKs:
-
- https://lore.kernel.org/c0c5cd54-4ca2-4be1-9874-c454f560ec6c@kernel.org
+No: the race reported by KCSAN, between mptcp_cleanup_rbuf() and the
+writer in BH, has been introduced by d2000361e4dd. The older one is
+benign as well, and older versions would need a different patch: not
+worth it.
 
 Cheers,
 Matt
