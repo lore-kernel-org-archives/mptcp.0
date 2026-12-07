@@ -1,56 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796591326;
-	b=NHADCSimfR6gAcFu/jbSatg7s0YqTC1QvRj+UEsYw3rGjTO6KXzNFSx8sVExZJzdq8Wh
-	 DSyFSNQ9kTqLaPn+FMGzUa5gV9MtezyxlakSBcJgxAiZZk8xu4p/HpgRQaE/dbHCbx8D6
-	 mGMZnINSVqxr0RHX9YZODToIINDFv71BoYBseIkaO5iUn0cy2ay3UrzJwZhurykCBVzPy
-	 rbV+HJBoId/IkSdKXW/7jT9XRJ2+Tlfp/cX3oL3tBxsT2+eXEEnGR/jEqoU+EVOlzaOkH
-	 vRNNlqL2tA7gzFSJajPOfKjiV9Q/F0YtZaZ6P1ZwMRjZ15xt9CAjwOzMFvqRmG3sI2w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796591326;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=gb9xkqIG+W9zKW1CbDz7oofGRGNR4pZZ0fGURxts9HQ=;
-	b=27P1V7n57udxfwC2Tb/y4oYQBI5YI/P5gnQ8fHHPg8Ohaoi5M2fjQFlO9C/2znZEzAsu
-	 eH3R70f15tiJ8IDhv4Z44o2uw3rfymhN7TJyXNAYK9GXFTYyfBOC1LAE9/1bOCRNvEEHr
-	 tSNT70pW9GcY6wS/qaDDnXEeJJ9Ix7GUapgoOYyY4Sch2ev2NLTCFjmzSRR5WKEUJRNN/
-	 3SatRrORHK4CbZR6Te4ZVRKcr31hF+99cd/gQxTdRGfvpuF6p6m9JSQl2KIYNlVR2gLpx
-	 e9Qz0p2JShz7A6qn2vzREijjaBNDT++ERwlt7kRsjm7jYe3FQfgxP4Y6xVf7nfOwoIg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NVvn0H7N;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.43
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796617538;
+	b=x40lpfWsu02WFZj9ra6BzOcezoDDHkF2cGvz5Cn132grgQLuMWush7zdSoqwn7Okx3U7
+	 XCJYU0EaGQRP2d28WTHroC3Dcd5kz9E0Q9ejVP7uNHAyhO5u+Z+DrgptUzYgILRFOCBFZ
+	 uEdr1HFtdSsA+tXXCr2/+kM9E2XX3MQRwHnHSzTYIpstftqMDVirg0XuAkL8QO6qk7kfi
+	 MWVUfl94fcvwRFN4d0PBVYIpbjXpjWl9AdrCiuNQ/GAi4iEAUBO6iWxokmcV3/JClpFCH
+	 5Ku/yiTxNQ+k6XUG4HcMn37UAAkhLfNDKpxM4h1Z1fa8dH33X8OUMTU5YAriNgySV3w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796617538;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=/jz1pu8gdf/7Ec8BLhBwk7HUGg5lCOnRuxNwkHU1wiw=;
+	b=SUlMvwAEDSiinKag+cX86TKikvWCX8fh3B50TIPFKGdMZrwuf4BpScOlYWFPPYedGzif
+	 FvPHyXasAJvYsf9PdQvCXYhEzbZCd9RMPbT57S0wMwdOxqkcIt5M+uR1qa6OFjEMudXJV
+	 OPzHWivBOS7XwGFhYlX89pcje9z+kPyMoFJXWn8RKXMRwUQ3yagAP+4opGVhH/Ne+YpP+
+	 JVb0hZJpVZXG/y/aa/VmF/xatyJLE0sb7BnfOfJ9i4+rEB9jnQ9XP4psvQLsEbqC4f+HR
+	 1NuGkq9aZGzZyZ6sJtqQ92UEGi//SMPCSmZJhVLRG54soBsgq5l0v35HXLpuexkW+6w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=mSmsdWIk;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.43
+Received: from mail-dl1-f43.google.com (mail-dl1-f43.google.com [74.125.82.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2230A606A31F
-	for <mptcp@lists.linux.dev>; Sun,  6 Dec 2026 21:08:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 740F6606A69B
+	for <mptcp@lists.linux.dev>; Mon,  7 Dec 2026 04:25:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 740F6606A69B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NVvn0H7N
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CB9031F00A07;
-	Sun,  6 Dec 2026 21:08:45 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796591326;
-	bh=gb9xkqIG+W9zKW1CbDz7oofGRGNR4pZZ0fGURxts9HQ=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=NVvn0H7NXDpPhOvxbhNCShPuDlogl4GJeDWh1qAor5+JHPT1qCfLRNCP7tAx8yEn3
-	 lUDWK2b7LKUuuejrADY4UUlmoNtpw0+RUXLxUi6WFw58slInde+WBcGynQ0sU0CSj0
-	 eB2Pzu8Puyhu+L7gXf92zV5g1BvtejKIORXUSogf7DX49ieo4I9B6H3+w+fvngmehO
-	 givmvEvL2xr+lB+56vBWU4RpRc/nGeoNw3TnKcDq9Ct1ZBcpFDwlxwgf2hgCqQ+aPU
-	 DRAUskGMh8bUzLntQhmOTCVnqg7q/3J8a2LbqUVQejfRx+Qp2Ku5HxWYYtlUCiHgE9
-	 Zijs/Saw8yWCg==
-Subject: Re: [PATCH mptcp-next v12 3/4] mptcp: add sendmsg_locked to proto_ops
-From: netdev-bot+sashiko@kernel.org
-To: geliang@kernel.org
-Cc: mptcp@lists.linux.dev, kuba@kernel.org
-Date: Sun, 06 Dec 2026 21:08:45 +0000
-Message-ID: <179659132538.3145.12702720556273385175@kernel.org>
-In-Reply-To: <3c4ef2cd49279325087b1dd4716e3ff7b10860fd.1796455402.git.tanggeliang@kylinos.cn>
-References: <3c4ef2cd49279325087b1dd4716e3ff7b10860fd.1796455402.git.tanggeliang@kylinos.cn>
-X-sashiko-severity: Low
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=mSmsdWIk
+Received: by mail-dl1-f43.google.com with SMTP id a92af1059eb24-1b5d60183f9so3443004c88.1
+        for <mptcp@lists.linux.dev>; Sun, 06 Dec 2026 20:25:37 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796617537; cv=none;
+        d=google.com; s=arc-20260327;
+        b=YiZ79LIe1XO+XMwJnvjJVeR4NssjZvHXe9/xzgaf2YrC8Tv/aJEipHoBQxGbv4O3Qr
+         3IhxJmlx1UM+ez3IK6KHJRcqpGXuis6WnfGATwGkjR7ACtFxK4+SvArTy8wEKYdZTXyj
+         QU7xZQfoqFnT97r8HDttDiv5dMPZAiEeVa20vRZdvl1YyPE7F6a4CYcA7wxUTGlkcrqB
+         CwlTb3Q9Mse/pF2quoG4RojMaks5EXqrRByWNY9Zth9Z6kYQ6x2Gn8M0PhnIs2z1niSt
+         BuQkMLat5PU1vQs8U4KmqlgbbRSqNlU/Jc0s/LF5Ce0o2s1RajVk4D2SVzUR9FSjAi4d
+         rVhQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=/jz1pu8gdf/7Ec8BLhBwk7HUGg5lCOnRuxNwkHU1wiw=;
+        fh=2LFF7tqwnh3QLlw56QkYFTBrS7ekMSQ8POoKZ2jLbgE=;
+        b=Rq0lzKbEfAsKNFmmqTS45WV6kjPc5fwqnu8nsWKmAoXT+djJ9Nr6QUha4TYzvP5NG2
+         0pgrzhZqWphDVw+x9wn5PCUJQkXUteu/uaY/Qf3O10Y1bOwCQZYh3zLyLthioVW6lw5E
+         SX05hKVgjA8QgrnEgepiqrAzYFIgM59bcxRlp/IV4rNMRJXFOF/xTf3oXO/f0cRKPCvB
+         NBaiSjBvAzIrTHzwa6AtTNc2eqSWFvaVTgqDyyHkIULTpoqblqXjPxhUtrcXuF1GLHgs
+         7AmzmlmYfLVUIZYvhZ46q9srjxajMd7NL3OyOEaYyblzNJJ+nNdGtOUQhcj8qpqgZTfF
+         8tuQ==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796617537; x=1797222337; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=/jz1pu8gdf/7Ec8BLhBwk7HUGg5lCOnRuxNwkHU1wiw=;
+        b=mSmsdWIkfHm5FuBVP+TZnbmhWOVJWzfO4q5Gf3P7h4Sax7iydJopPoIPm6SgQK6CZl
+         IwCscX1lmBrr6Pp2j6yNovw54bIDUv60CIgJx/hp+dQzwuZHLEdSgZAINsSbRFndvQMW
+         jSLlwtZDZ4E0375YeGvNisSS15ySATz+qOpAWW/t/iOb6mUacb5p/+KoF1PdC3P7DA5v
+         JSGaExENOUWZKphbYr7w6pLA1r7XIIs9hZ3gSuRCb9lvBnSrPNr98QLnbDE+AjILI5Kw
+         P64C22zN4lwvOhdF3tSGFE7afCvZJriG25Xo3ulr/+8rGfGltxEcwxpw2iBAetYcgubr
+         zPtg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796617537; x=1797222337;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=/jz1pu8gdf/7Ec8BLhBwk7HUGg5lCOnRuxNwkHU1wiw=;
+        b=MFaca9o5gvty+ROOocp1KkZUkv/WCxAh83UzZD+s0MCgyN8sxAHQzvPsjmtgxPpuc3
+         0nPROMRP1D+sb4nGCJ7E0y9mBiHZkQXf9my+IlEiXrfI9Acv3/jK1CGJdKXirC2puOqZ
+         8iPNgTysGNWFLXhQGoUuho++ikVPXzurknJLeanU7b4oOcfMf09jqNZ/XSJ6HF9hRYJV
+         IYvidY7zcTLSiJksbw1D+aJTS8vnTtKQqjs8n7b94R9VAJYkROOTmRbkOjAb/Vi0WS7L
+         rz0uqShoXb47rsgMkJQEgOo/uC22o6HRb9aUREIQcQIwSH8fCSpiNvBkDYsThVvth2Jq
+         xX0g==
+X-Forwarded-Encrypted: i=1; AL+hErF3LFNYjneRQCbB4oG1lPOhHdWJsgZO2NCfoHTIpYl9wtxIpwZfjQDwaSkTGjOziQHvTb6JDA==@lists.linux.dev
+X-Gm-Message-State: APuU4Z+ouA68BIPDL98ksiSCGpQDssTyXEfXj56V2NJFKPSSbeGMjC2v
+	GaenQr/KrTXB2p4FtQ5JFGfd0XRzgxKW49+QgdYlByumpFsse336szH5pkH31/Skn4AVP1RA5+o
+	6x1Ao/L+y79M5unc5m8JBp6kh88aY+J/4E/6SyR1i
+X-Gm-Gg: AZFdTZdxUVAgOOsBAVdOoaYRB+6CyMbah80khpxs7qNyliV26+elGwPHF6pY0Nbma/l
+	vBKV99/W5BabtyPcEsrPpqJWaadJEe8n9I012KeUE+vhuHHgz+1XY8tRT805kiws1GM2/1U0yD7
+	N0Sx1kG6qisuIZy/C1OmQtAiA+iPLEyp0ULWvbDK28FSelcbwOvD4U49PvP6a7MNw8kRKziJ+LA
+	mSP6prp0X6vMF9WYDijE3lmQhCntdX++LNe4hj1DhRDZgFIkG0NRtO2NXrhGKTpZruyKngkGgm2
+	9Pk+dgGbqzR4MGn10SaakipBqcOLA+4vLHg4GyUsGwToetwdedE4lt/bYeMsLy81Au5yuCg16Dp
+	D7rABxqZIfe7tkNQl8GZ2ZcpiBgAqcF8M12+8vL6ZeJA2dxsQQ/rPcSPaQ4OWhpaO666cS0qUyR
+	a3UV7TalSzj5nISb8cOwlDZPUjgDqsRCURsvFZXNQqwdlu6KyM
+X-Received: by 2002:a05:7023:e4b:10b0:1b5:25e:958d with SMTP id
+ a92af1059eb24-1b5d705e2d9mr9337064c88.5.1796617535851; Sun, 06 Dec 2026
+ 20:25:35 -0800 (PST)
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -60,111 +105,183 @@ List-Unsubscribe: <mailto:mptcp+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+References: <20261205172057.53933-2-bestswngs@gmail.com>
+In-Reply-To: <20261205172057.53933-2-bestswngs@gmail.com>
+From: Kuniyuki Iwashima <kuniyu@google.com>
+Date: Sun, 6 Dec 2026 20:25:23 -0800
+X-Gm-Features: Aa3M54olAiuvu5Kn4DQQ57avolOIU92zW0RlAhHlijRv2hG1ZW6E9JtPlnPdLY0
+Message-ID: <CAAVpQUDV5kNyQbcQk2RsOeR5h8xJiQMo0yEdU-2cvXpoaKxcsQ@mail.gmail.com>
+Subject: Re: [PATCH net v2] net: init sk_refcnt, sk_state, sk_bpf_storage on clone
+To: Weiming Shi <bestswngs@gmail.com>
+Cc: "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>, 
+	Willem de Bruijn <willemb@google.com>, Neal Cardwell <ncardwell@google.com>, 
+	Matthieu Baerts <matttbe@kernel.org>, Mat Martineau <martineau@kernel.org>, 
+	Geliang Tang <geliang@kernel.org>, Marcelo Ricardo Leitner <marcelo.leitner@gmail.com>, 
+	Xin Long <lucien.xin@gmail.com>, netdev@vger.kernel.org, mptcp@lists.linux.dev, 
+	linux-sctp@vger.kernel.org, bpf@vger.kernel.org, co+c4bff1ab7d214997@bugs.sh, 
+	Xiang Mei <xmei5@asu.edu>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
-
-Low priority / nit picks for your consideration:
-
-- [Low] The patch adds `.sendmsg_locked = mptcp_sendmsg_locked` to both
-  `mptcp_stream_ops` and `mptcp_v6_stream_ops`, but no in-tree code can…
-- [Low] The commit author is `Geliang Tang <geliang@kernel.org>`, but the
-  only Signed-off-by trailer is `Signed-off-by: Geliang Tang…
-
---
-
-mptcp: add sendmsg_locked to proto_ops
-
-This splits mptcp_sendmsg() into mptcp_sendmsg_locked(), which expects
-the caller to hold the msk socket lock, and a small wrapper that takes
-and releases the lock around it. It also adds .sendmsg_locked to
-mptcp_stream_ops and mptcp_v6_stream_ops.
-
-> mptcp: add sendmsg_locked to proto_ops
+On Sat, Dec 5, 2026 at 9:21=E2=80=AFAM Weiming Shi <bestswngs@gmail.com> wr=
+ote:
 >
-> MPTCP currently provides a standard sendmsg() implementation which
-> acquires and releases the socket lock internally. However, certain
-> upper layers need to call the sendmsg method while the socket lock
-> is already held.
+> sk_clone() allocates newsk via sk_prot_alloc() without __GFP_ZERO. With
+> init_on_alloc off, sk_refcnt, sk_state, and sk_bpf_storage are
+> uninitialized in security_sk_alloc(). sock_copy() skips sk_refcnt and
+> calls security_sk_clone() while newsk is still half-initialized and
+> newsk->sk_bpf_storage still points to the parent's storage. Early BPF
+> hooks can call bpf_sk_storage_get() on newsk. It shifts by sk_state in
+> sk_fullsock(), dereferences sk_bpf_storage, and calls
+> refcount_inc_not_zero(&newsk->sk_refcnt). Uninitialized sk_refcnt can
+> cause early free after sk_clone() sets it to 2, or refcount saturation
+> and underflow in sock_put():
+>
+>   refcount_t: underflow; use-after-free.
+>   kernel BUG at lib/refcount.c:37!
+>   Oops: invalid opcode: 0000 [#1] SMP KASAN NOPTI
+>   RIP: 0010:refcount_warn_saturate (lib/refcount.c:37)
+>   Call Trace:
+>    <IRQ>
+>    bpf_sk_storage_get_tracing (net/core/bpf_sk_storage.c:261)
+>    bpf_prog_f686ef25e9cfe862_skst_fe+0x83/0xd3
+>    bpf_trampoline_6442635922+0x4c/0xb4
+>    sk_filter_charge (net/core/filter.c:1255)
+>    sk_clone (net/core/sock.c:2594)
+>    inet_csk_clone_lock (net/ipv4/inet_connection_sock.c:1217)
+>    tcp_create_openreq_child (net/ipv4/tcp_minisocks.c:550)
+>    tcp_v4_syn_recv_sock (net/ipv4/tcp_ipv4.c:1700)
+>    tcp_check_req (net/ipv4/tcp_minisocks.c:934)
+>    tcp_v4_rcv (net/ipv4/tcp_ipv4.c:2173)
+>   Kernel panic - not syncing: Fatal exception
+>
+> Initialize sk_refcnt, sk_state, and sk_bpf_storage in sk_prot_alloc()
+> when __GFP_ZERO is not set. Remove the conditional refcount_set() in
+> bpf_sk_storage_clone().  Move security_sk_clone() out of sock_copy() to
+> after the clone is initialized and before it is exposed: before
+> security_inet_csk_clone() in inet_csk_clone_lock() and
+> mptcp_sk_clone_init(), and before sctp_sock_migrate() in
+> sctp_clone_sock().
+>
+> Fixes: 30897832d8b9 ("bpf: Allow local storage to be used from LSM progra=
+ms")
+> Reported-by: <co+c4bff1ab7d214997@bugs.sh>
+> Assisted-by: LLM
 
-[ ... ]
+This tag is obsolete.
 
-> Signed-off-by: Geliang Tang <tanggeliang@kylinos.cn>
 
-[Severity: Low]
-This isn't a bug, but the Author address is geliang@kernel.org and the only
-Signed-off-by uses tanggeliang@kylinos.cn. There is no in-body From: line
-to match them up, so checkpatch will report FROM_SIGN_OFF_MISMATCH.
+> Signed-off-by: Weiming Shi <bestswngs@gmail.com>
+> ---
+> v2:
+>   - Move security_sk_clone() out of sock_copy() into inet_csk_clone_lock(=
+),
+>     mptcp_sk_clone_init(), and sctp_clone_sock() (Kuniyuki Iwashima). Pla=
+ce
+>     it before sctp_sock_migrate() in sctp_clone_sock(), since migration
+>     already exposes and unlocks newsk via assoc->base.sk.
+>   - Document the caller requirement in sk_clone().
+> v1: https://lore.kernel.org/netdev/20261202185641.4035600-2-bestswngs@gma=
+il.com/
+>
+>  include/net/bpf_sk_storage.h    |  7 +++++++
+>  net/core/bpf_sk_storage.c       |  7 -------
+>  net/core/sock.c                 | 12 ++++++++----
+>  net/ipv4/inet_connection_sock.c |  1 +
+>  net/mptcp/protocol.c            |  1 +
+>  net/sctp/socket.c               |  2 ++
+>  6 files changed, 19 insertions(+), 11 deletions(-)
+>
+> diff --git a/include/net/bpf_sk_storage.h b/include/net/bpf_sk_storage.h
+> index 2926f1f00d65..6435c319ef11 100644
+> --- a/include/net/bpf_sk_storage.h
+> +++ b/include/net/bpf_sk_storage.h
+> @@ -29,6 +29,10 @@ struct sk_buff;
+>  struct nlattr;
+>
+>  #ifdef CONFIG_BPF_SYSCALL
+> +static inline void bpf_sk_storage_init(struct sock *sk)
+> +{
+> +       RCU_INIT_POINTER(sk->sk_bpf_storage, NULL);
+> +}
+>  int bpf_sk_storage_clone(const struct sock *sk, struct sock *newsk);
+>  struct bpf_sk_storage_diag *
+>  bpf_sk_storage_diag_alloc(const struct nlattr *nla_stgs);
+> @@ -38,6 +42,9 @@ int bpf_sk_storage_diag_put(struct bpf_sk_storage_diag =
+*diag,
+>                             int stg_array_type,
+>                             unsigned int *res_diag_size);
+>  #else
+> +static inline void bpf_sk_storage_init(struct sock *sk)
+> +{
+> +}
+>  static inline int bpf_sk_storage_clone(const struct sock *sk,
+>                                        struct sock *newsk)
+>  {
+> diff --git a/net/core/bpf_sk_storage.c b/net/core/bpf_sk_storage.c
+> index 1c59300af05c..02203b89e16e 100644
+> --- a/net/core/bpf_sk_storage.c
+> +++ b/net/core/bpf_sk_storage.c
+> @@ -164,13 +164,6 @@ int bpf_sk_storage_clone(const struct sock *sk, stru=
+ct sock *newsk)
+>         if (!sk_storage || hlist_empty(&sk_storage->list))
+>                 goto out;
+>
+> -       /*
+> -        * The maps lead to newsk as soon as an element is linked, but
+> -        * sk_clone() sets sk_refcnt only later.  Until then it holds wha=
+tever
+> -        * the slab object held before: no reference can be had yet.
+> -        */
+> -       refcount_set(&newsk->sk_refcnt, 0);
+> -
+>         hlist_for_each_entry_rcu(selem, &sk_storage->list, snode) {
+>                 struct bpf_local_storage_elem *copy_selem;
+>                 struct bpf_local_storage_map *smap;
 
-Another patch in the same series, "mptcp: update mptcp_check_readable",
-signs off as geliang@kernel.org. Could the trailers be made consistent?
+Why are these churn still needed ?
 
-> diff --git a/net/mptcp/protocol.c b/net/mptcp/protocol.c
-> index e4cd089ffc3b2..46666dc1a2f58 100644
-> --- a/net/mptcp/protocol.c
-> +++ b/net/mptcp/protocol.c
 
-[ ... ]
+> diff --git a/net/core/sock.c b/net/core/sock.c
+> index 5675053625e6..a4c0075aa4c4 100644
+> --- a/net/core/sock.c
+> +++ b/net/core/sock.c
+> @@ -2262,7 +2262,6 @@ static void sock_copy(struct sock *nsk, const struc=
+t sock *osk)
+>
+>  #ifdef CONFIG_SECURITY_NETWORK
+>         nsk->sk_security =3D sptr;
+> -       security_sk_clone(osk, nsk);
+>  #endif
+>  }
+>
+> @@ -2283,6 +2282,11 @@ static struct sock *sk_prot_alloc(struct proto *pr=
+ot, gfp_t priority,
+>                 sk =3D kmalloc(prot->obj_size, priority);
+>
+>         if (sk !=3D NULL) {
+> +               if (!(priority & __GFP_ZERO)) {
+> +                       refcount_set(&sk->sk_refcnt, 0);
+> +                       WRITE_ONCE(sk->sk_state, 0);
+> +                       bpf_sk_storage_init(sk);
+> +               }
 
-> @@ -5133,6 +5143,7 @@ static const struct proto_ops mptcp_stream_ops = {
->  	.set_rcvlowat	   = mptcp_set_rcvlowat,
->  	.read_sock	   = mptcp_read_sock,
->  	.splice_read	   = mptcp_splice_read,
-> +	.sendmsg_locked	   = mptcp_sendmsg_locked,
->  };
+Same.
 
-[Severity: Low]
-Can any in-tree caller reach this op on an MPTCP socket? The same question
-applies to the matching entry in mptcp_v6_stream_ops.
 
-The only code that dispatches through sock->ops->sendmsg_locked is
-sendmsg_locked() in net/core/skbuff.c:
+>                 if (security_sk_alloc(sk, family, priority))
+>                         goto out_free;
+>
+> @@ -2507,6 +2511,8 @@ static void sk_init_common(struct sock *sk)
+>   *
+>   * If @lock is true, the clone is locked by bh_lock_sock(), and
+>   * caller must unlock socket even in error path by bh_unlock_sock().
+> + * Caller must call security_sk_clone() once the clone is initialized
+> + * and before exposing it to concurrent readers.
+>   */
 
-net/core/skbuff.c:sendmsg_locked() {
-    ...
-	if (!sock->ops->sendmsg_locked)
-		return sock_no_sendmsg_locked(sk, msg, size);
+No need to add doc.
 
-	return sock->ops->sendmsg_locked(sk, msg, size);
-}
-
-It is used by skb_send_sock_locked(), which is only called from
-net/xfrm/espintcp.c. It is also used by
-skb_send_sock_locked_with_flags(), which is only called from
-drivers/net/ovpn/tcp.c.
-
-espintcp is a TCP ULP, and an msk rejects TCP_ULP:
-
-net/mptcp/sockopt.c:mptcp_setsockopt_sol_tcp() {
-    ...
-	case TCP_ULP:
-		return -EOPNOTSUPP;
-    ...
-}
-
-ovpn_socket_attach() only handles IPPROTO_UDP and IPPROTO_TCP sockets, and
-an msk is IPPROTO_MPTCP.
-
-The commit message names kTLS and sockmap as the intended users. Both still
-call tcp_sendmsg_locked() directly, for example:
-
-net/tls/tls_main.c:tls_push_sg() {
-    ...
-		ret = tcp_sendmsg_locked(sk, &msg, size);
-    ...
-}
-
-net/ipv4/tcp_bpf.c does the same. Nothing later in the series seems to add
-a caller.
-
-If so, mptcp_sendmsg_locked() is only reached through the new
-mptcp_sendmsg() wrapper, and both .sendmsg_locked entries are unused for
-now.
-
-Would it be better to add this hook together with its first user? That way
-the op's contract, such as which flags are honoured and how
-MSG_SENDPAGE_DECRYPTED is handled, can be reviewed against a real caller.
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/cover.1796455402.git.tanggeliang%40kylinos.cn
+---
+pw-bot: cr
