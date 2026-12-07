@@ -1,83 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=125.209.209.22
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796677216;
-	b=vWDjPBbgiXd+vG/oDoSlKYyY6EIOabXvfYAkZgiEEUC2nWf01gqvv5ymzSWGMgAYSio3
-	 gv61MsBNjUH8LLIBxMNwKf6spaiwTqMWzwnB19+XHanpUVe1KniX6OM3DAin1XPA0yrWI
-	 yDXfA4izMfEgEocOM/Y8saBkSCgAiXRJrkAOpOvxJRBnPRLlbUrJQFzHCWPqTKtzvIn7K
-	 nZPbNxZyRGae5txKhheSz1JypgzdgZbt5kFc5tRhRV72ySmTxrVMOb4DkJfk1yhvOIq5B
-	 x3qzXQVKqSD6nHNDtMX+ZbZtiuAS01oqc+IxF4WIiYhvS4bO1Ltbep0LajUUoWTObSQ==
+	t=1796680731;
+	b=DycvoZ+AVNuPUvpbxI8S98m3IoR6mAEyGngAqLvNX0N59ArW1NX+pBXOHtZtCnRz6ubN
+	 kTei9Vdqshn6IUVprNboMV3b9iUaqs3prDQ5Y9tRHJa/7XTXmMS0uaf66mAZxX8J0m/WK
+	 JjlxsnX9Dg3r09k1NtSLNBYTEZy37qNFLR8l1xTvQbybq91sCBPakSAaUsZR6A/2w+RjZ
+	 AApA/tWmjALG6XBWY0OV25VVWeHSHKBuTvTrZZT0UxNHL+hkBG5GdRwVZKtpuWgrlXeGI
+	 L7vthotBaXNvx0eexfPVwLjtuP54Ueu4Ri5PYgGRDW4Wa9zQ+gIUsAO7EBamnr6O4yQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796677216;
-	h=DMARC-Filter:DKIM-Signature:X-Originating-IP:Received:DKIM-Signature:
-	 X-Session-ID:X-Originating-IP:X-Works-Send-Opt:X-Works-Smtp-Source:
-	 Received:From:Date:Subject:Message-ID:In-Reply-To:References:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version:To:Cc;
-	bh=22X2d/8uI2uAYtRZIPgK+WQAZTR0FBvZSd7o4Q62i0k=;
-	b=0tnnQkrsgkQyilxjTvkR1RBQrxGX9T5w5UP5MLKnTrgRLWa6UDLlWuVnOixhKYz9XKOn
-	 pFqcHZ/EoX89MUoNAhOOiewLaZlG94bdfs3EAauq3pAW/UwqNqQPfzX2h5ghiObDvPYzZ
-	 tMGS2RnpBfmsph8g97ND+B9hjAtp9c3xouoF5AXUtz07XaeswwvDG1I3RXEMGuel/wDPB
-	 bDIRoQd/Iuyfo6nyfnup7zXv7BUv1KccSLY8CEQLqWELOcv3gnvsesHtHd1w3f2ggfqdU
-	 y0eAtbCHMR9njM/RlvxuwfcmcFaogrs83wDp0YVxJFoeSQyhaIzKmy87OBKtuWoO/wg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796680731;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Reply-To:
+	 In-Reply-To:References:Subject:Message-ID:Content-Transfer-Encoding:
+	 Date:MIME-Version:Content-Type;
+	bh=vPJwu+KhdGy3cbCFT7lHxyJSXXsGpAhTIBVCRdgm4rU=;
+	b=KBE8kAFT+BX4PfyKDEm44QXpvlLbCXWfpYZCjvSCNH4bG4SjXOmih5Iab1unit6CpR62
+	 N3ANNmRruHbj6FRQUESSSEspDdcoYx0wzea92htXtYBTa5ejZ2+Bgtd3IAklg9mgKS1nL
+	 /FSO9YfoOS/WRxOveLvoqzjRbAMhOqKp7K1OvvSXYgoAMWCFs4V9JPGNRxUpZIK3C5AOB
+	 SmzOlRp9gjQecwnhtXXszBTpbU+Nog1uA3l29zBhvAZdzy+Og865qQAGSsd3xoPGi9NIv
+	 NoNnTBsM2pkF0Qn7hVYjwR+postNm00ZTbG9oSzyZhhXawDOUAKkK3B8e6md5vBKJFQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=skku.edu;
-	spf=pass smtp.mailfrom=skku.edu;
-	dkim=pass header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b="eaGFjQt/";
-	dkim=pass header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=T02ZZviv;
-	arc=none smtp.remote-ip=125.209.209.22
-Received: from cvsmtppost104.wmail.worksmobile.com (cvsmtppost104.wmail.worksmobile.com [125.209.209.22])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="B+3BU/UZ";
+	arc=none smtp.remote-ip=209.85.160.175
+Received: from mail-qt1-f175.google.com (mail-qt1-f175.google.com [209.85.160.175])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D642606A692
-	for <mptcp@lists.linux.dev>; Mon,  7 Dec 2026 21:00:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5D642606A692
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=skku.edu
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=skku.edu
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3B2E606A31C
+	for <mptcp@lists.linux.dev>; Mon,  7 Dec 2026 21:58:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3B2E606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=eaGFjQt/;
-	dkim=pass (2048-bit key) header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=T02ZZviv
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=worksmobile.com;
-	s=s20171120; t=1796677208;
-	bh=QujHAzn7cBKuSG8zgDrvn0zmn3JojL33YpvKEDjR4wA=;
-	h=From:Date:Subject:Message-ID:To:From:Subject:Feedback-ID:
-	 X-Works-Security;
-	b=eaGFjQt/BwZc21iMlleMH2GLL81OL++9iyH7dApVhT54z/vEl1l1qKZC2r0FlqpFO
-	 dsDbeYl7Pfq+4ldEjea/Yj3zMwV52UYHn9unjXp/3Iei6ThCvaXSKncdn4LSjJux/5
-	 4669RwIyaPfG080HBNLBrdz2jq/SjhaIiL7ZMHI+cP5i5cUKv+kwks81WC/v7AqLEG
-	 Hiv9ZNaRNXFDOdBXImrKbMjZ7W9cGs0UVFLPwEbgMcvNmdV8SLO6MZnEOFaKyAsKPY
-	 gI/TQA1rqe8WC4w2cAJgUwQg83eBr2CY78DLPKOjKgwRckAZWjfDgpG6uvDy5gWw+4
-	 WnA5ryc0n4I8A==
-Received: from kr1-hmac-real-8 ([10.174.201.129])
-  by cvsmtppost104.wmail.worksmobile.com with ESMTP id PMNYBuYHTqaAJxq3JJnjyw
-  for <mptcp@lists.linux.dev>;
-  Mon, 07 Dec 2026 21:00:08 -0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=skku.edu; s=naverworks;
-	t=1796677208; bh=QujHAzn7cBKuSG8zgDrvn0zmn3JojL33YpvKEDjR4wA=;
-	h=From:Date:Subject:Message-ID:To:From:Subject:Feedback-ID:
-	 X-Works-Security;
-	b=T02ZZvivAc0QV0w8r2sNCDT1zvNyTjaFfZfUfRcg0YH68V1ZZNnBsTAFkVrb8nh2V
-	 +/N5T8AGSfU1XP2KTsDwpLRFohLY5LqncWK9mdrxpmY+Pzjqe3UQEaMJ0cu0PIbJCU
-	 N8RRQ8iZcJZcMXa63AgD8lrH6wTvsUVPjJQlr/sJrL3FgG15bB2S9btGIRYVmP4luc
-	 DfYMpl3IfZo+lsVW3gsIqTMcLlfugW7tiO24NpCZ851DG/lNQOTumhoXmCrJHd1ntd
-	 Qj+t0gov3a5UiUiM6Sd7Z7nweRK8Pp2GTwbEWbBs1gosFB8OeKarCcPT1gAgiqil4T
-	 d+RJkpwInL52Q==
-X-Session-ID: DF9oVyBhSWuyRiOQZx-3iA
-X-Works-Send-Opt: wdbXFqgmKAKmKAFYKqMqKA2mFAurjAumKAgmKxEmKqK/aAtwaBmmjAuqjAuraAvqKAU/FokYjHmm
-X-Works-Smtp-Source: IqYdFoMlFqJZ+HmXKA2d+6E=
-Received: from [172.21.0.2] ([115.145.173.180])
-  by cvnsmtp104.wmail.worksmobile.com with ESMTP id DF9oVyBhSWuyRiOQZx-3iA
-  for <multiple recipients>
-  (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
-  Mon, 07 Dec 2026 21:00:07 -0000
-From: Kyuwon Cho <kyuwon.cho@skku.edu>
-Date: Tue, 08 Dec 2026 05:55:52 +0900
-Subject: Re: [PATCH net] mptcp: pm: reset MPC endpoint ID after flush
-Message-ID: <179667695213.1221703.7693795763640185354@skku.edu>
-In-Reply-To: <179667677763.3307.15280781782176431140@kernel.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=B+3BU/UZ
+Received: by mail-qt1-f175.google.com with SMTP id d75a77b69052e-5364042eecfso947501cf.2
+        for <mptcp@lists.linux.dev>; Mon, 07 Dec 2026 13:58:50 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796680730; x=1797285530; darn=lists.linux.dev;
+        h=content-type:mime-version:date:content-transfer-encoding:message-id
+         :subject:references:in-reply-to:reply-to:cc:to:from:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=vPJwu+KhdGy3cbCFT7lHxyJSXXsGpAhTIBVCRdgm4rU=;
+        b=B+3BU/UZmNjBc51zht+n3aQtAeqGQg5PV4/Ps9WkAvIQNZ2bS+YiNZQwzX7tspUpSN
+         nCgmEENoSoUw9ABZnHFcfXQ7Kis0HFh3G/pzzY7DeiNNdi/A8y9HynEynP9WSHYK8qpg
+         VW9nFlImm6oTqwI7askNGX1w9s6HuVvB4mtQngrQRG43hpA4BUkCTxzSlToaqr1fQSiJ
+         TrejHnkbycm8TER44bY4vabBr8JrtBkJSdrmlzbdXuXUl/7/T3tSncpTHMqCmx+fYjMc
+         3xZ+qJZwRKKaYaDpZWaATywZDpl8gYjY5DbMCvdb7uXpY8Q4rRI60xKUSxmdmoDSBOLB
+         NGOQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796680730; x=1797285530;
+        h=content-type:mime-version:date:content-transfer-encoding:message-id
+         :subject:references:in-reply-to:reply-to:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=vPJwu+KhdGy3cbCFT7lHxyJSXXsGpAhTIBVCRdgm4rU=;
+        b=EnuWFZQAvzfEsDlJmR7uYcpDlFS9UcTeNFaiMuRpBBaECrlA5yJrqFhYTA7AATtJXI
+         DUmLgBHPOYsMfBg53JjWN498IlvHE5CyzQBAhKgp7ykTlyejMeo+mK4cWLEyEKe4r3yY
+         nFLrFG386RxOHDCEveqfkXdOxs4J67uwJ5MSK0148oYj+ngyecpJE2Vi9BzDwQpjaAPA
+         u0JTHh0coZsMtetDLK1zg7fCILtwi0g3aP3axU/quqbdwSa31NblnEUKRh3rcQrhPl4n
+         jPZ5xcwACFb6ZghtbnEUW83ZYEG5I7JomzZmxkvY/rybkuAaAtnOZ7cfNTAkxITGKACD
+         tCUQ==
+X-Gm-Message-State: APuU4Z/drZwvJWAccamMnVFgHUmYgAXxhKDx3ytFrmdHiq6m8bnHSYgJ
+	J7LSIPn1QBGAOhIAabxdMiHZflPQ2BHd7MgnTtg0xX1DZYuUrnhRBZ8=
+X-Gm-Gg: AZFdTZerq/c8qddcwUOiUY43UUKWX4Z1EI+0AYhY/TzvfXxwHW1w66mSvvx/Y1JWS7B
+	wmw7H1rDSpOZtgNhTq7aGz/sIqzuKUAEWskUr2mqwqdA8wHUZedUnSk/1a95kOVtRZRCZJPIWbU
+	0hV7KYBNPUr6W+S5LlQA8fWuWRRzCySGtfNs0BoiEbgjqTgJexbDo8Tq8Ycv9XCq7q1EcaMhQLG
+	S4h5GivXxCxXa6FHm2Ze2tVWrCEPrKIyB6vd/PkSIASXXesA0RVxyxGNc70mVqAfNj6qZKrDN5Z
+	q+d5TJ9uvVqGpHnnclR1Nv7OSR5MlyLG8DzKsLCgZ3flvcVtZf46gcEweecNY/6UyQfQ9npEb3+
+	ZH3bhoB2mRbg98WOVO4mqxcbKUT3v3fwnhUsnJpJiIMq/n3YfDIAEMEJuN6lj6WHANgzOifjPYj
+	w+Q674yndHyX77e4P8b48PRzoO0eJ1YMWPgN0xMF1JAjMSOABvSe8P9Ju6p9giw0hhNHo6KS1rY
+	KqJTzVomnH5dliTV6AfayRCyl9Ei5UGMS/cqV6fP2LxfAVIVxyAd9Ky68japH7aqOv5KIbERRaL
+	CcU7ipYs6uqzIMq17MCMee9nGvEMEV5YrH63i+4=
+X-Received: by 2002:a05:622a:347:b0:536:72b4:b835 with SMTP id d75a77b69052e-55e38d62e36mr170715311cf.46.1796680729724;
+        Mon, 07 Dec 2026 13:58:49 -0800 (PST)
+Received: from github.com ([20.42.9.232])
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-55e36563debsm101243731cf.3.2026.12.07.13.58.48
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 13:58:49 -0800 (PST)
+From: MPTCP CI <wpasupplicant.patchew@gmail.com>
+To: Kyuwon Cho <kyuwon.cho@skku.edu>
+Cc: mptcp@lists.linux.dev
+Reply-To: mptcp@lists.linux.dev
+In-Reply-To: <179667007695.285824.12551496470670154530@skku.edu>
 References: <179667007695.285824.12551496470670154530@skku.edu>
- <179667677763.3307.15280781782176431140@kernel.org>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH net] mptcp: pm: reset MPC endpoint ID after flush
+Message-ID: <c9eb0530-f800-a550-b6b5-98c6167ad9f2@gmail.com>
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 07 Dec 2026 21:58:48 +0000
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -87,29 +97,62 @@ List-Unsubscribe: <mailto:mptcp+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-To: netdev-bot+sinfo@kernel.org
-Cc: Matthieu Baerts <matttbe@kernel.org>, Mat Martineau <martineau@kernel.org>,
- Geliang Tang <geliang@kernel.org>, "David S. Miller" <davem@davemloft.net>,
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>,
- Simon Horman <horms@kernel.org>, Kalpan Jani <kalpan.jani@mpiricsoftware.com>,
- netdev@vger.kernel.org, mptcp@lists.linux.dev
+Content-Type: text/plain; charset=utf-8
 
-> - Whether the issue was actually triggered, or is only theoretical
->   (e.g. found by LLM and not proven at runtime). If it was triggered
->   please include the symptoms, like the stack trace or kernel messages.
+Hi Kyuwon,
 
-It was triggered at runtime, in a mptcp_join.sh-style test on net with
-the port-endpoint fix [1] applied: on the server, add a signal endpoint
-with ID 2 on the address of the initial subflow, establish a connection,
-flush the endpoints, add a port-bearing signal endpoint that reuses ID 2,
-then delete it.
+Thank you for your modifications, that's great!
 
-There is no stack trace or kernel message; the symptom is the wrong
-RM_ADDR ID. A kprobe on mptcp_pm_remove_addr() shows that after the
-flush msk->mpc_endpoint_id is still 2, so deleting the new endpoint
-queues RM_ADDR for ID 0 instead of ID 2. With this patch the flush
-resets it to 0 and the RM_ADDR carries ID 2. mptcp_join.sh passes with
-the patch.
+Our CI did some validations and here is its report:
 
-[1] https://lore.kernel.org/all/179654229702.483753.14916978481562491065@skku.edu/
+- KVM Validation: normal (except selftest_mptcp_join): Success! =E2=9C=85
+- KVM Validation: normal (only selftest_mptcp_join): Success! =E2=9C=85
+- KVM Validation: debug (except selftest_mptcp_join): Success! =E2=9C=85
+- KVM Validation: debug (only selftest_mptcp_join): Success! =E2=9C=85
+- KVM Validation: btf-normal (only bpftest_all): Success! =E2=9C=85
+- KVM Validation: btf-debug (only bpftest_all): Success! =E2=9C=85
+- Perf: Unstable: regression:sched-bbr(5) regression:sched-bidir(2) =
+regression:sched-clientlim regression:sched-loss(5) regression:sched-rr =
+regression:sched-weak-secondary(3) validation:sched-serverlim =
+validation:sched-weak-secondary =E2=9A=A0=EF=B8=8F  (1 improvements, 78 new=
+ outliers to review)
+- Task: https://github.com/multipath-tcp/mptcp_net-nex=
+t/actions/runs/47919827311
+
+Initiator: Patchew Applier
+Commits: https://github.com/multipath-tcp/mptcp_net-next/commits/5f773bb40c=
+95
+Patchwork: https://patchwork.kernel.org/project/mptcp/list/?=
+series=3D1234932
+
+
+If there are some issues, you can reproduce them using =
+the same environment as
+the one used by the CI thanks to a docker image, e.=
+g.:
+
+    $ cd [kernel source code]
+    $ docker run -v "${PWD}:${PWD}:rw" =
+-w "${PWD}" --privileged --rm -it \
+        --pull always =
+mptcp/mptcp-upstream-virtme-docker:latest \
+        auto-normal
+
+For more details:
+
+    https://github.com/multipath-tcp/mptcp-upstream-virt=
+me-docker
+
+
+Please note that despite all the efforts that have been already=
+ done to have a
+stable tests suite when executed on a public CI like here, =
+it is possible some
+reported issues are not due to your modifications. =
+Still, do not hesitate to
+help us improve that ;-)
+
+Cheers,
+MPTCP GH Action bot
+Bot operated by Matthieu Baerts (NGI0 =
+Core)
