@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796638196;
-	b=0g69OnAXNYAp3Sv7ejFaAaNslvpfZ0BA+DIsQBPRzzR82O1RPK/FUGP1ejw7go/DY7Zf
-	 qbievwv4tySZ4xaYydNsBr8J1lLzZmI+qaS4kZxfz8R/r6s0S6LZySDsA3PTh6VQ0xjLl
-	 WoYNUCa/sPvrsYtFlqMq+6odXU0560V/pRz7fiSn+fhNFkXFB1gCyMl8SVPw1CJvJXicT
-	 tZjjJwlJdR+5olfQh33gvPvVOgk5kjjEryp/WHpbNVbWYztNZrZNb2aDpXHxzFpsSFWvI
-	 xtQxWMdgHRpvQcwfplmOCwk7NyHvz0PAvhe6si0rR7q8pM6ws/3MfuFL9ByHlSUnyog==
+	t=1796638200;
+	b=wpdZCud2P1LZPuljbLiRN/oX3HGtiVSQXaJI9cKqjmO0avaghcOD9Q1Vq8qi/FZbTOho
+	 t+ewGUKDRUp93aLw0P1IQFPtacZQ8vEHXjkMcmx5ybymYrlD3JuLetDx3W2nQnyKv50Nt
+	 otWtsKodtEKG4nYNMROXu0V3cOG78oE+PIJ0k5MvEoOLQanikzDOHo1tjduP+bap3SyP7
+	 GSGzIY2Ulj6wizqOugcobPIO9l57/S0nEJQHo062iZijTtpWFjjHNZ8efvCGT/bhM+dFw
+	 saV1xpY+gI8zi5b7abhLTh6xxFfwT2Mk6PZ+4tXIh17OvxBTKeEdfIZw+2MOeYQq00A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796638196;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796638200;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:Content-Language:To:Cc:References:From:Autocrypt:Organization:
 	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=AUvG69yOFlmRjDoCeHNNz2b6NiC7BiWtD/gl2mljxZQ=;
-	b=2fG6Sf3ws+ALipXSnTDpDSJh1YP2/GDkYRyH/MwBkSpP0znpd06f601pwpCteWjAYJaf
-	 X9AlgLH3q7Xy+8yS7OeMUx6GV2aDkcLFPNBrKwQSJto/Ykfz19UmXuBjjQrR7hIIfXKss
-	 RKyKqFPOzo9Vqvs4FkRR76k4CmAIqEHybueEatslAx7HJDDPH8Oi3DiHs6o9XNVInEaKn
-	 yiLqOky+Svouucg/+BtD8cTFfpl4OvwTFIs8bA9zPb58ZcG24DM9LJWI92J3Jlk+s1VAC
-	 nmA8TOfeCxqnmFqiecRT+SGMbWf40j4cj3FHQ49zNMJN7uXZioDAJrRvYlkg9uKQQ5A==
+	bh=Lt/nAzczAAeFSZh1iFdY4Pn02BT4ap0SEfJWZRhyZMs=;
+	b=HDshi6I5U5y1VlLZaJxlS7l6twxQQ3bTfA/OnIsK/5BL1FjjBtN11ldU3hOF1yzvTwLg
+	 LwGSGmmjJx/yTn0MNOl+kVBEGgJ4g7T/1ZckeA//dhY2cLvYnXXOcCjWOfIPwg667yxsJ
+	 EFpTljSFBMYYiJ927tUc4wUw0ktXL6AOt07JaGrPFxc+Bj0UcTWJcWCGLesday+ke0mcL
+	 B36yA6C3vN0Fjc6Fhcg5/Zp7Q/3DUSDJ3HpYm5VLVbyVt4Jp+W89+V2JXlYJAfEKEw2rd
+	 7tbkFTLWS4vz8fPiQXUNNEJCH+QuXxYrupr0cRjlW8A+PTa8eT5brB3Ia2Hor28onPg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V93r3YLN;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O+Za1uaq;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9A73606A338;
-	Mon,  7 Dec 2026 10:09:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8D49606A31D;
+	Mon,  7 Dec 2026 10:10:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V93r3YLN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1804F1F00936;
-	Mon,  7 Dec 2026 10:09:45 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O+Za1uaq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DB5A61F00A10;
+	Mon,  7 Dec 2026 10:09:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796638196;
-	bh=AUvG69yOFlmRjDoCeHNNz2b6NiC7BiWtD/gl2mljxZQ=;
+	s=k20260515; t=1796638200;
+	bh=Lt/nAzczAAeFSZh1iFdY4Pn02BT4ap0SEfJWZRhyZMs=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=V93r3YLNSrCd7HmtMCoHW5nc8vY3nHSARMZKEw7Cj7Ky7RaiVKvNOoCyk5Zp2lyXB
-	 eHIfP9yXjpls5Tzbbl1EiqQlQvd9PqqmFjz4YNtzm7JpLS7MXnYu0b+fwOUFulkrDu
-	 YlKgr+aEKBJybTXLJOzMRZy+tp9w5+/FOXts5Y9gZJLunSGCt/VQixavj1dQyIHmoO
-	 iaKkwb7rlpW0AAAdVJKXAmWvFXeqjesev9uoZoGxJZbmlnR8dxC27dzz3RXxB3BiBe
-	 Ym8vKfdim+mFI3TzASppv6IwilGZTzEry8T5HSviyvua1ui4AAttqbYSSgpyIXgUqY
-	 Qa0GJD0kiWJdQ==
-Message-ID: <9644deac-30dd-4781-a4ba-e9fb72151e6d@kernel.org>
-Date: Mon, 7 Dec 2026 11:09:43 +0100
+	b=O+Za1uaqmGuVCABg8ftvQ/XqCgrFuI0UKe8Y9d1EkaW13a6U9VDvitdtp+B0ppu59
+	 8I0tPdgRnybtGjl3c8i3G3Xvx5TqctOgG0q6MDUBByu8nH3W0shd7JA0HbKwUsLrlQ
+	 bGExkveQJtdBnB1S5p+kcGubelFm45BHmzICRfEBknujNBsUcpKTOw0RMM5K3nJXgU
+	 5sLmzSD18L9ppWJnfjCmYSSl2gHc+VSU8IomuaiBZ2VUoDS5ego6KrEZlBGD/H25M6
+	 L4OrgYCwTQRpDseLez9XjQkRQWuKcfb4FYaJRHXbsN512VMgl18IuC5MoM8vgki6LB
+	 IwJFMsTM4J0rA==
+Message-ID: <cf549672-1c71-4c3d-9952-439a4761500f@kernel.org>
+Date: Mon, 7 Dec 2026 11:09:48 +0100
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -52,8 +52,8 @@ List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird Beta
-Subject: Re: [PATCH net-next 05/10] mptcp: annotate lockless access to
- msk->scaling_ratio
+Subject: Re: [PATCH net-next 07/10] selftests: mptcp: sockopt: pass total
+ bytes to do_getsockopts
 Content-Language: fr
 To: netdev-bot+sashiko@kernel.org
 Cc: martineau@kernel.org, geliang@kernel.org, davem@davemloft.net,
@@ -61,8 +61,8 @@ Cc: martineau@kernel.org, geliang@kernel.org, davem@davemloft.net,
  horms@kernel.org, liyonglong@chinatelecom.cn, shuah@kernel.org,
  fw@strlen.de, netdev@vger.kernel.org, mptcp@lists.linux.dev,
  linux-kselftest@vger.kernel.org
-References: <20261204-net-next-mptcp-misc-feat-7-5-v1-5-1449de51adae@kernel.org>
- <179650825092.3148.6699175124212588959@kernel.org>
+References: <20261204-net-next-mptcp-misc-feat-7-5-v1-7-1449de51adae@kernel.org>
+ <179650825234.3148.5484969470030148952@kernel.org>
 From: Matthieu Baerts <matttbe@kernel.org>
 Autocrypt: addr=matttbe@kernel.org; keydata=
  xsFNBFXj+ekBEADxVr99p2guPcqHFeI/JcFxls6KibzyZD5TQTyfuYlzEp7C7A9swoK5iCvf
@@ -108,7 +108,7 @@ Autocrypt: addr=matttbe@kernel.org; keydata=
  JY6dglzGKnCi/zsmp2+1w559frz4+IC7j/igvJGX4KDDKUs0mlld8J2u2sBXv7CGxdzQoHaz
  lzVbFe7fduHbABmYz9cefQpO7wDE/Q==
 Organization: NGI0 Core
-In-Reply-To: <179650825092.3148.6699175124212588959@kernel.org>
+In-Reply-To: <179650825234.3148.5484969470030148952@kernel.org>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
@@ -118,14 +118,22 @@ On 05/12/2026 23:04, netdev-bot+sashiko@kernel.org wrote:
 
 (...)
 
-> [Severity: Low]
-> Should this tag point to b8dc6d6ce931 ("mptcp: fix rcv buffer auto-tuning")
-> instead, or in addition?
+> [Severity: Medium]
+> The client side looks right now. Does the server side of the same echo
+> test have the same partial read problem?
 
-No: the race reported by KCSAN, between mptcp_cleanup_rbuf() and the
-writer in BH, has been introduced by d2000361e4dd. The older one is
-benign as well, and older versions would need a different patch: not
-worth it.
+(...)
+
+> Since the client fix only holds when the server's single read() got the
+> whole payload, should process_one_client() also loop until it has read
+> the full payload, as connect_one_server() does?
+
+Yes, this is a separate issue, tracked in [1]. A fix has been proposed
+on the MPTCP ML [2].
+
+[1] https://github.com/multipath-tcp/mptcp_net-next/issues/639
+[2]
+https://lore.kernel.org/20261026-fix-mptcp-issue-639-v3-1-165485982827@proton.me
 
 Cheers,
 Matt
