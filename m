@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796638200;
-	b=wpdZCud2P1LZPuljbLiRN/oX3HGtiVSQXaJI9cKqjmO0avaghcOD9Q1Vq8qi/FZbTOho
-	 t+ewGUKDRUp93aLw0P1IQFPtacZQ8vEHXjkMcmx5ybymYrlD3JuLetDx3W2nQnyKv50Nt
-	 otWtsKodtEKG4nYNMROXu0V3cOG78oE+PIJ0k5MvEoOLQanikzDOHo1tjduP+bap3SyP7
-	 GSGzIY2Ulj6wizqOugcobPIO9l57/S0nEJQHo062iZijTtpWFjjHNZ8efvCGT/bhM+dFw
-	 saV1xpY+gI8zi5b7abhLTh6xxFfwT2Mk6PZ+4tXIh17OvxBTKeEdfIZw+2MOeYQq00A==
+	t=1796638205;
+	b=e3LDdtF6StQjUTS9Nf4u/4esfOsmU3J1MelaH/sLEcq2H7LzWWrkSViZgk4ePar3Y1s3
+	 Bze4FlwTdYhvV27286z4pi9ytyKh8vfuu/xvdxwnEv93HN4QY90TJqeEOE5XRa8d1A7V9
+	 5J/MI2bkhD3CZ/DjFJta23l/9mggAqA6Ii96skZuKREFZUCk7H9o8VdkD0RrL9/0SoDLs
+	 w9aKsBs2k7K1xlJ6sn7I3timDq0zfkGqoK0jtSo0HgORWMVK7BbUOVDheYpfBa+hg/cbS
+	 rsbcAbza53uyzhfBzXYsEcChTnJrHaJ7tsyxUPlWj93TnIOslkobz+jq9DGFLRmvLVQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796638200;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796638205;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:Content-Language:To:Cc:References:From:Autocrypt:Organization:
 	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=Lt/nAzczAAeFSZh1iFdY4Pn02BT4ap0SEfJWZRhyZMs=;
-	b=HDshi6I5U5y1VlLZaJxlS7l6twxQQ3bTfA/OnIsK/5BL1FjjBtN11ldU3hOF1yzvTwLg
-	 LwGSGmmjJx/yTn0MNOl+kVBEGgJ4g7T/1ZckeA//dhY2cLvYnXXOcCjWOfIPwg667yxsJ
-	 EFpTljSFBMYYiJ927tUc4wUw0ktXL6AOt07JaGrPFxc+Bj0UcTWJcWCGLesday+ke0mcL
-	 B36yA6C3vN0Fjc6Fhcg5/Zp7Q/3DUSDJ3HpYm5VLVbyVt4Jp+W89+V2JXlYJAfEKEw2rd
-	 7tbkFTLWS4vz8fPiQXUNNEJCH+QuXxYrupr0cRjlW8A+PTa8eT5brB3Ia2Hor28onPg==
+	bh=yuTYBFupgsmBRBJi9MBGh+DkrsY71Au0gM7PT6WDwJc=;
+	b=AyKAVG5JIM+gCcTWkF46dIGctm99daZzhU0cyHsf0frtQRzERaT9faWG4Br7RMYrrKlb
+	 xTS4xq2Df6AX2GEcaAUEmeVwBhU+Ym254MTMNAYo6EGJCCQKgQsVKgxDOMrRgwgxqi/8B
+	 SRi/blebf6cLF8hM9p1UYtYJoxtvaT8jiSXKH1NJyldTdDEelVyFUakae7T81mlj+rNSJ
+	 WkQDKkwodYEkH60RDHZiXPZodLg+Ae2CTm/yHHx/shzIhMt4FMNNLN90tAM2mWYaRRQUi
+	 40z9ZhulUYINQE459Pf7j2iE4FkF7EM5cjKZe8Th9k9FVOxUpu6CKRIpeDqeXqPzkOQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O+Za1uaq;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PN5YK0Fp;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8D49606A31D;
-	Mon,  7 Dec 2026 10:10:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E338606A31D;
+	Mon,  7 Dec 2026 10:10:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O+Za1uaq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DB5A61F00A10;
-	Mon,  7 Dec 2026 10:09:56 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PN5YK0Fp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1250D1F00A10;
+	Mon,  7 Dec 2026 10:10:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796638200;
-	bh=Lt/nAzczAAeFSZh1iFdY4Pn02BT4ap0SEfJWZRhyZMs=;
+	s=k20260515; t=1796638204;
+	bh=yuTYBFupgsmBRBJi9MBGh+DkrsY71Au0gM7PT6WDwJc=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=O+Za1uaqmGuVCABg8ftvQ/XqCgrFuI0UKe8Y9d1EkaW13a6U9VDvitdtp+B0ppu59
-	 8I0tPdgRnybtGjl3c8i3G3Xvx5TqctOgG0q6MDUBByu8nH3W0shd7JA0HbKwUsLrlQ
-	 bGExkveQJtdBnB1S5p+kcGubelFm45BHmzICRfEBknujNBsUcpKTOw0RMM5K3nJXgU
-	 5sLmzSD18L9ppWJnfjCmYSSl2gHc+VSU8IomuaiBZ2VUoDS5ego6KrEZlBGD/H25M6
-	 L4OrgYCwTQRpDseLez9XjQkRQWuKcfb4FYaJRHXbsN512VMgl18IuC5MoM8vgki6LB
-	 IwJFMsTM4J0rA==
-Message-ID: <cf549672-1c71-4c3d-9952-439a4761500f@kernel.org>
-Date: Mon, 7 Dec 2026 11:09:48 +0100
+	b=PN5YK0FppSiJKmB+ZEY2uhrrZqvlm5+6zNST8JFbJqtKrw29gb1976IMCfejUh/+t
+	 jWG7jTAaBKAlQt2NFJpVB64rBYswVBE8jaHiyadqbPf6REwU5fg0cY9mHIFRMCD1PK
+	 ZMu0b/NSxqQpJTFJeyQ4yx/O8yrD8puy//9s4jZVEzE4ZD6CDxIIUzMWmN4S3ifJB4
+	 4M+4np2hwK8YTrcefQzymDCZoaG5E1C2auA9ofBWmC5FQzUJkSWrPssuUdt4gE7XgT
+	 h3Opr6aimCkCrXq4oWBOv2Vjqg6Cn2tjXC8zxBqgl4wdvpL0rLYPVzZmOQdnXaZEev
+	 czWE5R68EoUFg==
+Message-ID: <77750b1f-02dd-4abc-8c5a-ad40fc32eb17@kernel.org>
+Date: Mon, 7 Dec 2026 11:09:54 +0100
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -52,8 +52,8 @@ List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird Beta
-Subject: Re: [PATCH net-next 07/10] selftests: mptcp: sockopt: pass total
- bytes to do_getsockopts
+Subject: Re: [PATCH net-next 08/10] selftests: mptcp: sockopt: drop
+ unreachable FIN accounting
 Content-Language: fr
 To: netdev-bot+sashiko@kernel.org
 Cc: martineau@kernel.org, geliang@kernel.org, davem@davemloft.net,
@@ -61,8 +61,8 @@ Cc: martineau@kernel.org, geliang@kernel.org, davem@davemloft.net,
  horms@kernel.org, liyonglong@chinatelecom.cn, shuah@kernel.org,
  fw@strlen.de, netdev@vger.kernel.org, mptcp@lists.linux.dev,
  linux-kselftest@vger.kernel.org
-References: <20261204-net-next-mptcp-misc-feat-7-5-v1-7-1449de51adae@kernel.org>
- <179650825234.3148.5484969470030148952@kernel.org>
+References: <20261204-net-next-mptcp-misc-feat-7-5-v1-8-1449de51adae@kernel.org>
+ <179650825388.3148.5503592824533064994@kernel.org>
 From: Matthieu Baerts <matttbe@kernel.org>
 Autocrypt: addr=matttbe@kernel.org; keydata=
  xsFNBFXj+ekBEADxVr99p2guPcqHFeI/JcFxls6KibzyZD5TQTyfuYlzEp7C7A9swoK5iCvf
@@ -108,7 +108,7 @@ Autocrypt: addr=matttbe@kernel.org; keydata=
  JY6dglzGKnCi/zsmp2+1w559frz4+IC7j/igvJGX4KDDKUs0mlld8J2u2sBXv7CGxdzQoHaz
  lzVbFe7fduHbABmYz9cefQpO7wDE/Q==
 Organization: NGI0 Core
-In-Reply-To: <179650825234.3148.5484969470030148952@kernel.org>
+In-Reply-To: <179650825388.3148.5503592824533064994@kernel.org>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
@@ -118,22 +118,42 @@ On 05/12/2026 23:04, netdev-bot+sashiko@kernel.org wrote:
 
 (...)
 
-> [Severity: Medium]
-> The client side looks right now. Does the server side of the same echo
-> test have the same partial read problem?
+> [Severity: Low]
+> This issue has been reported by Sashiko and not seen in CI environments.
+> Yet, it could be visible, especially when the test is launched manually.
 
 (...)
 
-> Since the client fix only holds when the server's single read() got the
-> whole payload, should process_one_client() also loop until it has read
-> the full payload, as connect_one_server() does?
+> Could this be described as a cleanup with no functional change instead?
+> The "could be visible" sentence, and possibly the Fixes tag, could then be
+> dropped so stable tooling doesn't treat this as a flake fix.
 
-Yes, this is a separate issue, tracked in [1]. A fix has been proposed
-on the MPTCP ML [2].
+Indeed, this paragraph, added when applying this patch, is not accurate
+here: it only removes dead code. Yet, I don't think a v2 is needed just
+for that.
 
-[1] https://github.com/multipath-tcp/mptcp_net-next/issues/639
-[2]
-https://lore.kernel.org/20261026-fix-mptcp-issue-639-v3-1-165485982827@proton.me
+(...)
+
+> [Severity: Low]
+> This isn't a bug, but total and len are size_t in connect_one_server().
+> Should these two messages use %zu, like the existing xerror() call in
+> do_getsockopt_tcp_info()?
+> 
+>     xerror("tcpi_bytes_sent %" PRIu64 ", want %zu. tcpi_bytes_received %" PRIu64 ", want %zu",
+> 
+> xerror() has no printf format attribute, so the compiler won't flag the
+> mismatch.
+> 
+> Also, xerror() already appends its own newline:
+> 
+>     vfprintf(stderr, fmt, ap);
+>     ...
+>     fputc('\n', stderr);
+> 
+> so the trailing "\n" in both formats prints an extra blank line. Could the
+> "\n" be dropped from the new message and the rewritten one?
+
+Yes but these error messages follow the previous one: not worth a v2 alone.
 
 Cheers,
 Matt
