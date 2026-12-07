@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796638151;
-	b=rarTTUu/MVShsDkDte8A/lY/pyOVv+C1ASrUDRiqt+vfVPp1YzoE9VFDlz7eGqaBNPpj
-	 y30PhtWwJswcJDxXqYnW0PazQuDJCvXhL6LhXINYsYDSrQHU8cF4vB+0s75sDBGUB0Jbi
-	 JCYvi8W9LUAE1BV8e+/OXL2Jq6uZ8ckjh7E3ujCDg2b1pU4MA1vKdYMUPNVQMv7y4/F4D
-	 +6AzZRYiRLHhuJSnAiigI2NtZQX2w7GJuQgADpUVZ09czLUrh08GaOehlJWjrGfN24btK
-	 USvIAzAahZpp71FTSS2mj1PGWohclNb7FfsBov2g/+Vkehkk07311SJ1xyfniS3cPxg==
+	t=1796638165;
+	b=m2fPrTAHAlGHdDvDhio1/DZZI67S2+cv5KwMsiXnU3JSRjopgr7Y2xDfDjrcz83qU66R
+	 cZ0NqiXo0nuObkyf2c82Mm4EhY5vRIi9f7T+hH0AFJI3DjcwTfYsIHyBR0J6tigiiOqNO
+	 wp7oFL8oyF5cjbLAI2t1R1GQS8m8XeaYGBr+xjhjQqFxLmaFV36i+ApcpcYzKsdb+wOIx
+	 70qDZPkp+8qDRrUG0rvp77fyBnw3qW/kTwJLhzmcWSnsU9oZ9fDhbz5COuafG8IoLqUVB
+	 HFwUqXwVgqkqZJqf4jTzMZcUd98n+JVBT/z5Bw/9Yw9OtkseG+Ye/LPf/7Tr/sBCP8A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796638151;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796638165;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:Content-Language:To:Cc:References:From:Autocrypt:Organization:
 	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=W+0l8jjy73Kt9i5PDuZGQSkBcI557SEl9wRxO7pOfYk=;
-	b=nu/3W7C3p2ix/rAptULkomXaqxq8NmyBrvs+tOWyuryUe+xKzTI1q7ipy9ar3dNIWHxa
-	 fNWTlJSlOzdUFIsw2ft6VYLyFL0q+qvFTIuByCH7m6Bo4o2TJ4jKj+RlgWWK2uH2p7kS2
-	 Y1KcY2mJ5aJoCcoKIRqlDGNZO1fKZVznh0jTPUVYGw10mno1Ngs6FTbgTyB6UlyIwN8T4
-	 hV+pVz+cc9aEF2dvSnAk1yruOMN85adzHR02n9gkwMOmfgWxgHHDNV4J/kRlW0niZ1QNz
-	 NN2+EvBGLFPQKzYP1U8qObulxMeXbdjejr0Pl+s7mPKDK72lfRm8+oEALaxhAtdcGsw==
+	bh=nzA9HLohCP/0vCppoxz3HQYxuSufvlire3F0wNQhGXU=;
+	b=J1Q6mhN4eOPqldihEJVJ7wkKBPs4Q7x9wZqu9hQjAP4iao10iz/37cUwFervA45Xh9Ja
+	 QCtPKvF7jKcCywFT8FmtsjD/wACIhHdlMrB1POHV9zHUrWpYPKGdfI1X/p70BYxM80YdD
+	 dtsaPllIb+kEZ4T403nswA6pRrauQY5gzztez2kp2vk966u27rELWIJh+jQNWyCE2E5H5
+	 YIYCdi2SKZW5hG6lXAhYPBe8mt4G4ra8juBVXvNHIWrjjW1uKLyX9GsJ34jrBu/lH3O/v
+	 mkI7Lww2QJqFdzVES2FLNC57AiTxVQUZ2F52Xr9GxrReM8HK/K9tbl8mPOCrGjNwZxg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FzNRu0jK;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="GZ6az/aS";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A60F606A31D;
-	Mon,  7 Dec 2026 10:09:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68EAE606A31D;
+	Mon,  7 Dec 2026 10:09:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FzNRu0jK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D18711F0093B;
-	Mon,  7 Dec 2026 10:09:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GZ6az/aS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E6B6A1F00936;
+	Mon,  7 Dec 2026 10:09:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796638150;
-	bh=W+0l8jjy73Kt9i5PDuZGQSkBcI557SEl9wRxO7pOfYk=;
+	s=k20260515; t=1796638165;
+	bh=nzA9HLohCP/0vCppoxz3HQYxuSufvlire3F0wNQhGXU=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=FzNRu0jKeI2qCIJ0mlLrdytMfDxpZxdXqtewehCLDrHRpmfmQCDEs15WTZobggMRT
-	 SJBhTm0IyjmScYqKKaKrT96Ex10BeyDAKWBC6NKJuG6Tktai/Ob9+jvE51d4m+K/L7
-	 rdjSlftPu+YHJkZzESvRgg+PnTc2FoEnT4vOxNyhmqeblrm2I20ecjcAK0/n8g9uw5
-	 ifSpFjNLeXopwYQ7FFzBD0HqR8UfaCF9/Cd3hbXRYBFNecHzVNFJDTV8jNkfTDKfqP
-	 bLq8O7q+Cfoidu1Ex5Z+aKt4WeqWnvuDa1KVPjDb/oJxf/uLK0BsHawU9SYXdpF8jy
-	 jx/FFMw+uzItA==
-Message-ID: <fa1a894d-ab6b-4dc4-96d9-8fda212f0f3c@kernel.org>
-Date: Mon, 7 Dec 2026 11:09:03 +0100
+	b=GZ6az/aSqiM49oz2C6l9xfOvZCAX8r6C0TMen6TyBGgHQfk1/tJVUlG2ozi4Nu/91
+	 cZS1MQ4Gl6Lw/Ny9SF4sdByuiznpqaiIpNAeuMtN5do0+tplXUuIBy9gXTUdw9bS2Q
+	 Sh5Ziv3oYKO2RwHTClJ8i0fWnKQPt++AxvTJisR7JFtvxeEYUEz3akcVFNCJZwX9c0
+	 bW9x639CF5bEbgFuxUDVZfjaT6XTinsnZZB+zOycq+pp9RbLoOS/goJBRvdij+fw/F
+	 rd7xCswDoll08WwMzsfpH6oeiCnmmZpVOt6swAY8tnhbqbQBdodgzLCRd+Us0pUE7s
+	 vj1l2hLmUet2g==
+Message-ID: <d3ead083-f520-44c4-bc4b-5a9c7131389e@kernel.org>
+Date: Mon, 7 Dec 2026 11:09:19 +0100
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -52,22 +52,17 @@ List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird Beta
-Subject: Re: [PATCH net-next 00/10] mptcp: misc improvements for v7.5
+Subject: Re: [PATCH net-next 02/10] mptcp: pm: don't drop an RM_ADDR behind a
+ pending one
 Content-Language: fr
-To: netdev@vger.kernel.org
-Cc: Geliang Tang <geliang@kernel.org>, "David S. Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>,
- Yonglong Li <liyonglong@chinatelecom.cn>, Shuah Khan <shuah@kernel.org>,
- Florian Westphal <fw@strlen.de>, mptcp@lists.linux.dev,
- linux-kselftest@vger.kernel.org, Josef Bacik <josef@toxicpanda.com>,
- Quanye Yang <quanyeyang@proton.me>, Steven Rostedt <rostedt@goodmis.org>,
- Masami Hiramatsu <mhiramat@kernel.org>,
- Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
- linux-trace-kernel@vger.kernel.org, =?UTF-8?Q?G=C3=BCnther_Noack?=
- <gnoack3000@gmail.com>, Mat Martineau <martineau@kernel.org>
-References: <20261204-net-next-mptcp-misc-feat-7-5-v1-0-1449de51adae@kernel.org>
+To: netdev-bot+sashiko@kernel.org
+Cc: martineau@kernel.org, geliang@kernel.org, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
+ horms@kernel.org, liyonglong@chinatelecom.cn, shuah@kernel.org,
+ fw@strlen.de, netdev@vger.kernel.org, mptcp@lists.linux.dev,
+ linux-kselftest@vger.kernel.org
+References: <20261204-net-next-mptcp-misc-feat-7-5-v1-2-1449de51adae@kernel.org>
+ <179650824815.3148.6653715043111591603@kernel.org>
 From: Matthieu Baerts <matttbe@kernel.org>
 Autocrypt: addr=matttbe@kernel.org; keydata=
  xsFNBFXj+ekBEADxVr99p2guPcqHFeI/JcFxls6KibzyZD5TQTyfuYlzEp7C7A9swoK5iCvf
@@ -113,41 +108,44 @@ Autocrypt: addr=matttbe@kernel.org; keydata=
  JY6dglzGKnCi/zsmp2+1w559frz4+IC7j/igvJGX4KDDKUs0mlld8J2u2sBXv7CGxdzQoHaz
  lzVbFe7fduHbABmYz9cefQpO7wDE/Q==
 Organization: NGI0 Core
-In-Reply-To: <20261204-net-next-mptcp-misc-feat-7-5-v1-0-1449de51adae@kernel.org>
+In-Reply-To: <179650824815.3148.6653715043111591603@kernel.org>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
 Hello,
 
-On 04/12/2026 22:44, Matthieu Baerts (NGI0) wrote:
-> Here are some unrelated improvements for MPTCP and its selftests:
-> 
-> - Patches 1-4: make sure RM_ADDR are not lost when receiving or sending
->   them, e.g. when they are close to each other or to an ADD_ADDR. These
->   are non-urgent fixes for issues found by code inspection or during a
->   review, that can be backported if needed.
-> 
-> - Patch 5: annotate lockless access to msk->scaling_ratio, reported by
->   KCSAN.
-> 
-> - Patch 6: print the right netns name when dumping stats in the
->   selftests.
-> 
-> - Patches 7-8: fix unlikely issues in the sockopt selftests, when read()
->   returns partial chunks, or the connection is closed early, but that
->   silence quite a few Sashiko reports when modifying this file.
-> 
-> - Patch 9: add a new msk_is_mptcp() helper, that will be used to add
->   MPTCP support to BPF sockmap and Landlock. Sending it now to avoid
->   conflicts in a future merge window.
-> 
-> - Patch 10: print stats before closing the socket in case of poll
->   timeout in the selftests, to help debugging such issues.
+On 05/12/2026 23:04, netdev-bot+sashiko@kernel.org wrote:
 
-TL;DR regarding the AI reviews: not worth a v2 to me.
+(...)
 
-(I will look at two follow-up patches for 2 different improvements for
- -next, but shouldn't be categorised as "fixes", even non-urgent ones.)
+> [Severity: Medium]
+> Can ids still be lost for good here? rm_list_rx is a struct mptcp_rm_list,
+> which only has room for MPTCP_RM_IDS_MAX (8) ids:
+
+(...)
+
+> Would a pending bitmap of MPTCP_PM_MAX_ADDR_ID + 1 bits work here, like
+> the existing id_avail_bitmap in struct mptcp_pm_data? It is 32 bytes and
+> covers the full id space. It also removes duplicates by design and would
+> never need to drop an id.
+
+It would, good idea, but this is not a regression: we had the same
+situation before this patch, plus all the IDs of the second RM_ADDR were
+dropped. Removing more than 8 IDs at once, is not common, and a known
+limitation, see commit 607f16ab462b ("mptcp: pm: kernel: allow flushing
+more than 8 endpoints"). This can be improved later if needed.
+
+> [Severity: Low]
+
+(...)
+
+> The commit message notes "The netlink events are not sent for the dropped
+> ids". Should the event still be sent for the dropped ids? If not, should
+> the uAPI documentation describe this new condition?
+
+No, this is on purpose, as suggested by this bot on a previous version
+[1]: userspace is not told about a removal that the kernel ignores. It
+is not a regression and can be improved later with the idea suggested above.
 
 Cheers,
 Matt
