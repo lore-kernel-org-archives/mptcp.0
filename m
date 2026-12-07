@@ -1,94 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796633545;
-	b=aCY3wSXxz+Xketbep3asjp/t/tleV5pmDbwj3fJUiamx3tqNvj6Jl1PvD6AqJ/C28qfy
-	 gHgN1ansVctKBubty77khIp0ZnvYj57L0+Q0ed4g1gKnbCaq8zwydQIky6J6VJsvdwfsf
-	 GPbGwHG0oTFXWgk9B/2R1h8IwjeCGW6vpn7688zdcBFXRwdd5IskOEHuyuZjNC+2zeBvF
-	 CPrUZUkkEFyVTgBsgf5GOmPJv576yI75s8fAjnToiPn6D0O4InkrKPRJyPAmGvL+/36Do
-	 /ZfskcsRshELc5+jQFegXED8oeacexSQOX/BCAkMEdeyYgQXneUBC/O5CrFIq35cHZg==
+	t=1796633677;
+	b=U8n2D2S14xtY/+ry/+cGr++/yBX8s+fZtgxzVKuRQGncR8mQn/nfG9yPcX0IkCVbjGCl
+	 cIrXTYUq2WbFjQwAlSyF2Ev2IGQHwjtX/FwQ4HQcgeEA/AFgv1MAwrpdG5djNJt2FsCVi
+	 2TSyKC2aYmaoLapfj81Yi+qMy5c7TeF2AzWAwB/SeG8Bxa7rAXNiWq8+0zDBZEpYFLbLT
+	 ES7HBVUuqYXhnucfJmYS4zTviu/mhERS0ARoqaJup39MuUABXvX2ErV9L7sx/u3PM+hZW
+	 E0A8JDPDsN6S7hLqY08zJV53oui+DMZvV7Q8RTMrUrkuGmd/5E8rt6Ij6k5Vy5dM0wA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796633545;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Reply-To:
-	 In-Reply-To:References:Subject:Message-ID:Content-Transfer-Encoding:
-	 Date:MIME-Version:Content-Type;
-	bh=phSFvl2gd4jp11GZ6K3KGwbBAeCb/bchsk8bxnsFOgo=;
-	b=ottUYma36S70R1V/dfgIqhC/WjQnLV0Q89a9v8p46E+Me4Bw4d+6y7kQSeGSrRUPeQqR
-	 lkwwWIQAgZm2THsH9p8BJ5GGWkr24jgU6MTZx1coAQ9ujtQUr8ERKT2XEPBGOi+IMQqE4
-	 7xxa7f1lFiUeSrjAD+DFZxWJXY3CibJ4s6PpNxvEApOwEovv3SJm52Y/4D7LruIDub54W
-	 E0lcVJEHn2VtyLM+qBHFqX9XeTQ62y65cErS4ehree6E/1HTsIwqxOA+OrxnbHyRyK4Cv
-	 X3OIxxxZwQO4WmYBpvLu2Kftb5z1phizRkNI6q5LUb1N/ygPWLmyFxZldlpFBlKGPCw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796633677;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=K3vyJBHIC/7fI0gggGpzw+vzwHD6MGqeGUHOOeGbNiU=;
+	b=fISx4Rr14aIg/GMG0fzu9xdnqJxercJuwBbnRVJBDw0IlDd1bLaiCAOP7Oso7UzPGbIV
+	 3Me/ze13Ap/nhRJXO4HTGb6SeW44ttHQEp7rvM0uMKFkKleKVMTfyR5oBIfN9VdI/CAxK
+	 A1xxjg8gs0rw5XyoEO3gP5TDe9OedhJJNAwFjetgtPupqoc25/pVubLCYVv+5VSrH5fCZ
+	 FVFTS+NyVFmu2fS3OPFb1Eomrxb+/8q5FkXuVj58SLOqZM3QtXqPJ8nu8mlzunwYtm0WF
+	 2+OLHVDcUCDWg/+EqYkmH1eygETjr+rqwaL+NasiaiLwf4GkqaFY3AEwwsW70BKaTtw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TXvHF32p;
-	arc=none smtp.remote-ip=209.85.222.170
-Received: from mail-qk1-f170.google.com (mail-qk1-f170.google.com [209.85.222.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JckQCFHD;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFCE6606A31D
-	for <mptcp@lists.linux.dev>; Mon,  7 Dec 2026 08:52:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BFCE6606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DCC98606A31D
+	for <mptcp@lists.linux.dev>; Mon,  7 Dec 2026 08:54:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TXvHF32p
-Received: by mail-qk1-f170.google.com with SMTP id af79cd13be357-949b0d32315so235285085a.1
-        for <mptcp@lists.linux.dev>; Mon, 07 Dec 2026 00:52:24 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796633544; x=1797238344; darn=lists.linux.dev;
-        h=content-type:mime-version:date:content-transfer-encoding:message-id
-         :subject:references:in-reply-to:reply-to:cc:to:from:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=phSFvl2gd4jp11GZ6K3KGwbBAeCb/bchsk8bxnsFOgo=;
-        b=TXvHF32pzDI0AbGYVzXflDkLJTTIc4MJY4MGO+UQ1r1BmSSRbibWR6yMqmZJ1+1bGa
-         WIgIVpfRl3YWgJ0UqgET8lGZg5Qo6lcb9uhsiJj79z2OuA5zsd9tarPPZ4F69+xy41aY
-         Fnmlf5G/MhDciSSe4l8cqPSscR1rEIy3SJTKA/OvcKE4cRd6GGeZ1svepyuhTeS56x9H
-         hrp875yx4XTC+z4xKlcuuYYSYo+9QqhJChrcmEqaZlA3fxkEt6J7Rzdz17YoQC+OqUx9
-         JHEGUQ3VH0Bf/S/orqyI7d+hCT+looJmi+JF4w194SKRDo9i8I6gbbK47qvu142k5/wI
-         bzzA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796633544; x=1797238344;
-        h=content-type:mime-version:date:content-transfer-encoding:message-id
-         :subject:references:in-reply-to:reply-to:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=phSFvl2gd4jp11GZ6K3KGwbBAeCb/bchsk8bxnsFOgo=;
-        b=jXSiSf7db59ZYpPx6eTEhOzjeDbXs8okxFcT6Gawiwy4q1w03BtcLbGtbf1biWH/1o
-         giiZosGwcD3YKSVI+t0vXD5HcxV+2E9/5USlEUIeC4Ju1QAaqyXzJ5qzOdZUu5psdk7K
-         34g8bPropKKXlY/vxxOVg7nRNZ60t64DYe0i/Z1w1VmGWY5bLCYHNMDy2KcWWfvjUbnj
-         ERepYfBa9Q78lhMoWCbFjvrk8OA5TvaLn8vvuNg4zyTABZlKRjx9hF6MLY9iT2q0qBN1
-         XLT9M5vHhfkifOBPLwIryerygSQykBPDL74t4tqxYN4dJDAmTxlTiC9hBTj0TGDl1bpB
-         RTuw==
-X-Gm-Message-State: APuU4Z8cvDbjuqwX0u8tFk2qZZLXo04VwNNe3lZZw0Q71vw8MRCeJyTG
-	0S6GjaD7axiWyFNouvSCQAWpfwSdw1Keof9KBGNbcBDaVjuxom+AH9U=
-X-Gm-Gg: AZFdTZfSb5sJ/9Zl4Qq/BAfPoNRQDNSUE4OmOg/wYorWXHyW/DMhyorsPSicYM284nM
-	CtT7Ew7ywex0Ex0KzbS6a66KaqRsDTOkLdb+UfAssGII6nMzKOhVpnTeDktHxHUOA8g+XWb9XLP
-	e3MZjsQx/hejqoRoOqR2kGwOawPb62BzY/g48WN7MP/hTHjWS4QvTMNGw2Mf0obOVKil4tynCA5
-	5LGjZRJhz0achqHVk5Km7abCrfV/xYVP5SwuEYosl9+CYgUs2j/WDvSbDBxWE3MAhO99Pi9VXrz
-	8igvUa/0Rsj83xenVlrLwon+WT0ANre63LyjEjpDiKYfWFFBOWiz9+Yt1jI6IwSkT6TjFpbl/RN
-	UC1FMQcJKWNf//+iAm9sEV6Q+N9bgAiCByTuCDQitt856d3gSJJe2WAX/0QOo1+HJaWIo1WJwRe
-	8/n+gs2DyyhUzc87ZMWRmbnedbrVavA981bWz2eNGhNU3Eaao58rsxrorNC8LDmyfQORTGXCATx
-	y4YWur+fq7uFWWdmf8AflZcibRI8QoU0IAvK8oalEMcFIhLYa5LZ93sisau35l/8fR3ZYXa2suB
-	bfuTuRn62bDOwN8WZlIamj3K646viOK7cW4NUyvSpLV1sR4cnsazQG0jsdfOIy67YA==
-X-Received: by 2002:a05:620a:1720:b0:93f:1936:b229 with SMTP id af79cd13be357-94a82e1520cmr1600863485a.77.1796633543743;
-        Mon, 07 Dec 2026 00:52:23 -0800 (PST)
-Received: from github.com ([48.217.251.140])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-94a7f4ec81asm880748985a.29.2026.12.07.00.52.23
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 00:52:23 -0800 (PST)
-From: MPTCP CI <wpasupplicant.patchew@gmail.com>
-To: Paolo Abeni <pabeni@redhat.com>
-Cc: mptcp@lists.linux.dev
-Reply-To: mptcp@lists.linux.dev
-In-Reply-To: <cover.1796629227.git.geliang@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JckQCFHD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5F8F71F00A11;
+	Mon,  7 Dec 2026 08:54:37 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796633677;
+	bh=K3vyJBHIC/7fI0gggGpzw+vzwHD6MGqeGUHOOeGbNiU=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=JckQCFHDx8mjEuVuD4FOg1Z1Qb2x6kjc0e2VDw+pm4L3A4iBTS5YHxTMqkaloG5nZ
+	 spIivq9EM+PIFfevcwWktdia9+twnBK2qE+gtnk7a2C9PTmCxXzXsrBTgjEFWd9kfq
+	 rHfVKUMPDTOyBs5HC6XpozedYZuCKj41IpnchFAo2pWj7yrxglhYHQTbeiCxGaxgfJ
+	 97wHCtKWAMP/4Kt8RdTdUmVbPQo/Hu7E+0Kn/KezuRkcOk/f1VPEIQK6fRERH2XsAV
+	 2mMZ1OqO01ZAkylm2Ur73Y0AsN+s/SvXa8CYwWxMDsgz/7bvaoIJfBCCnORAYOWfC7
+	 JtwTS7oK9ZLaw==
+Message-ID: <sashiko-outbox-253632@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH mptcp-next v31 5/6] mptcp: remove CB offset field
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Geliang Tang" <geliang@kernel.org>, mptcp@lists.linux.dev
+In-Reply-To: <810ef999db31a8d6bc817b120268f3ad964cbc79.1796629227.git.geliang@kernel.org>
 References: <cover.1796629227.git.geliang@kernel.org>
-Subject: Re: [PATCH mptcp-next v31 0/6] Reduce the differences between TCP
- and MPTCP for TLS usage
-Message-ID: <74f52003-ed1a-2037-d4e6-aa1e27115803@gmail.com>
+ <810ef999db31a8d6bc817b120268f3ad964cbc79.1796629227.git.geliang@kernel.org>
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 08:52:22 +0000
+Date: Mon, 07 Dec 2026 08:54:36 +0000
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -97,60 +58,75 @@ List-Subscribe: <mailto:mptcp+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:mptcp+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
 
-Hi Paolo,
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] mptcp: inaccurate and incomplete commit message for CB offset
+  removal
+--
 
-Thank you for your modifications, that's great!
+commit cb853c3d43a117519b2ca1556432d9c3770823f7
+Author: Paolo Abeni <pabeni@redhat.com>
 
-Our CI did some validations and here is its report:
+> mptcp: remove CB offset field
+>
+> Instead, use a new msk-level field to track the bytes already consumed
+> inside each skb, carrying the amount of bytes already copied to
+> user-space, alike what TCP is already doing.
+>
+> The newly introduced 'copied_seq' field is accessed under the msk socket
+> ownership in process context, and under the msk data spinlock in BH
+> context only while the socket is not owned by user-space; updates
+> happening while the socket is owned are deferred to the msk release CB
+> via MPTCP_SYNC_SEQ. This covers the synchronization with IASN at remote
+> key reception time and preserves any partial progress (copy) made on the
+> TFO packet.
+>
+> Note that the explicit synchronization in __mptcp_move_skb() is needed to
+> ensure that the TFO skb in the receive queue got its map_seq synched
+> before the next skb lands into the receive queue when spooling the backlog
+> at mptcp_release_cb() time, as the release CB synchronization will happen
+> later.
+>
+> Prior to this patch, the TFO skb dummy mapping was always ignored, now it
+> affects the 'copied_seq' initial update: be sure to extend the sign
+> correctly of such mapping initialization time.
+>
+> The end_seq field changes meaning: it now stores map_seq + copy_len
+> (where copy_len =3D skb->len - offset) rather than the end DSN. Helper
+> functions mptcp_dsn() and mptcp_end_dsn() are updated to compute the
+> actual DSN and end DSN from map_seq, end_seq and skb length.
+>
+> The out-of-window check in mptcp_data_queue_ofo() is extended with the
+> unsigned distance comparison 'end_seq - ack_seq > max_seq - ack_seq',
+> which also catches DSNs ahead of the window edge by more than 2^63 that
+> the signed after64() comparison alone would miss. after64() is kept as
+> well, since it still covers the transient case where ack_seq overtakes
+> rcv_wnd_sent and the unsigned comparison becomes vacuous. The
+> MPTCP_MIB_NODSSWINDOW accounting is preserved.
+>
+> Overall this simplifies a bit the __mptcp_recvmsg_mskq() and the
+> __mptcp_move_skb() code and will also make possible the next patch.
+>
+> Co-developed-by: Geliang Tang <geliang@kernel.org>
+> Signed-off-by: Geliang Tang <geliang@kernel.org>
+> Signed-off-by: Paolo Abeni <pabeni@redhat.com>
 
-- KVM Validation: normal (except selftest_mptcp_join): Success! =E2=9C=85
-- KVM Validation: normal (only selftest_mptcp_join): Success! =E2=9C=85
-- KVM Validation: debug (except selftest_mptcp_join): Success! =E2=9C=85
-- KVM Validation: debug (only selftest_mptcp_join): Success! =E2=9C=85
-- KVM Validation: btf-normal (only bpftest_all): Success! =E2=9C=85
-- KVM Validation: btf-debug (only bpftest_all): Success! =E2=9C=85
-- Perf: Unstable: regression:sched-baseline(4) validation:sched-loss =
-=E2=9A=A0=EF=B8=8F  (1 improvements, 63 new outliers to review)
-- Task: https://github.com/multipath-tcp/mptcp_net-next/actions/runs/477774=
-70254
+[Severity: Low]
+A few details in the commit message do not match the diff.  The updated
+helpers in net/mptcp/protocol.h are named mptcp_map_seq() and
+mptcp_end_seq(), rather than mptcp_dsn() and mptcp_end_dsn().
 
-Initiator: Patchew Applier
-Commits: https://github.=
-com/multipath-tcp/mptcp_net-next/commits/456493d2a133
-Patchwork: https://patchwork.kernel.org/project/mptcp/list/?=
-series=3D1234007
+Also, both mptcp_release_cb() and mptcp_move_skbs() already test and clear
+MPTCP_SYNC_SEQ and call __mptcp_sync_rcv_sequence() before calling
+mptcp_can_spool_backlog(), so release CB synchronization does not happen
+after backlog spooling.
 
+Finally, should the changelog mention the new mptcp_post_data_fin() drops
+in __mptcp_move_skb() and __mptcp_ofo_queue(), replacing u32 offset with
+u16 flags (MPTCP_SKB_CB_F_OFFSET), and the new before(*seq, map_seq)
+branches in __mptcp_recvmsg_mskq() and mptcp_recv_skb()?
 
-If there are some issues, you can reproduce them using =
-the same environment as
-the one used by the CI thanks to a docker image, e.=
-g.:
-
-    $ cd [kernel source code]
-    $ docker run -v "${PWD}:${PWD}:rw" =
--w "${PWD}" --privileged --rm -it \
-        --pull always =
-mptcp/mptcp-upstream-virtme-docker:latest \
-        auto-normal
-
-For more details:
-
-    https://github.com/multipath-tcp/mptcp-upstream-virt=
-me-docker
-
-
-Please note that despite all the efforts that have been already=
- done to have a
-stable tests suite when executed on a public CI like here, =
-it is possible some
-reported issues are not due to your modifications. =
-Still, do not hesitate to
-help us improve that ;-)
-
-Cheers,
-MPTCP GH Action bot
-Bot operated by Matthieu Baerts (NGI0 =
-Core)
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796629227.gi=
+t.geliang@kernel.org?part=3D5
