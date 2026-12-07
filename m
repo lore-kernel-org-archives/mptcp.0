@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796638682;
-	b=N9CouWt+lwEWl1bJ0yYGTbKgihK1iUiES5u+IMYLKRXOz8yMfkerAU+N1mxl7qBosj4a
-	 tEInqd/W09qjZ8MClaQRrGqD8A2zRk09tz1K83f8CJpIzPJveyMGPLZCvn5ospgy2PjDK
-	 OXT6Oe0U8rp7uXBkpNjKNuFyusn07XEhsL8uxQCB4hntjj06LgHGjyZAlvc6PKJIgvkuj
-	 VDzZsNvNhQ27NHhN8K+kThkpatr5oYcY4NJov1NugIhkmFA+T7Jae7zlTY98lj72pXkKt
-	 fFlINn8SYH+9KPjSHiiI2OY4eMrhJKqB9UNHKGj1WfTkEimE7i6wtzzKqK9hNbU8SyQ==
+	t=1796638913;
+	b=s/QaHM+7x7CO0jz0qhbhjqtXcf5+44QFu5uzsNVyg2Xbwk7Fb0jSmoDmi72ar4eeSKUN
+	 VySRzAgtqrHe8q9ne+IhhNA/kNUhUYOLhPogIZchhAZfrsD2Naid9UKZVT5e21MB4IAm6
+	 PGToABemG6KXd8u14KRzttMCF0tdUIAzTHW7Iia/CZ9ndwAyIoIO/dtLcBDSseGHScdN6
+	 nCq30JO4POceE5i5DIpjdK9tTX9aZHmbNqCEdB1E4M32MF55xToLF+rrbPLbmeL00oUvJ
+	 s3ouSlV0zR21XVcJOFInz4Qz0g/SaVNZ0vuxo98pcbv3awUbFSeiTLCdn+uPCTz1W0A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796638682;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796638913;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:Content-Language:To:Cc:References:From:Autocrypt:Organization:
 	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=P9Ju/z/SOAtBA4YgDAjsqsJNHMnqU3ysdlSDEHhU8fc=;
-	b=TNWkFH8C/YWZbZPcKvGI5WfA52znTMNJtYxS5j/I+H9HaQ0qC/E8TFNIYo82F9ecxnEx
-	 mNuVT71dZ4gMLg87zqekJReCP7N/6Z78Cag5UEVhn0SJ8yBkbKWhP0l3Xt7mRBacPN0NJ
-	 irLqSGy112Vtitb7uSrys/iyhGEAtTvZtS54uA6VGBLDiggaSoGAzmo39Z9YB97JDwEpd
-	 aH3SsaTRuhWNtcnzJ+EBr/odtLpvm85F+RZxsYOwp2NH5GdzjPisZgMm3XkFd0AEfIOzz
-	 ZG8iDQU1I46wbXJXFrwj4bA//S7UYiF+zbt4pTBjsUENmJ+Hmrpb36YJ23V/w4pAqQA==
+	bh=FRKGQU9y5gy02U6yUhSRZ+lIswe/uRongFOySUbezfQ=;
+	b=eUKtNA/kDqM5jqmEAbEZhENAJI0R8sFvijtl5MkXmABSfGjgW7rZfbduU9YO5QwIunQQ
+	 ypjLtdOhQ5XKuzn4I+E3LAW+HxAtpM25GKFlozKMWIVrXTgIDMv9PEFnL8m+M2DCulbJS
+	 TVq7ONlrKknRFYE4+WKIMQuiB7hQ0/FZhqWatbxBP6x1NjmeiIFtuPTbI1dIet5ok8usK
+	 9fCxZ9SeGiXU7DnLW0kM1lkCgIp3VfIsuO/T/GLJV3zCympSDMevFR1TpWNZ4bFgY84Qv
+	 EgTr+FtlJONWWic+3W9zoLI9UQvTdp629BtgfIiCQWxWZg5CDbREfb9Akdnm9QKhG7g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ompkmWbz;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IfgvUTeG;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DFED606A31D;
-	Mon,  7 Dec 2026 10:18:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C62B606A322;
+	Mon,  7 Dec 2026 10:21:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ompkmWbz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 753541F00936;
-	Mon,  7 Dec 2026 10:18:01 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IfgvUTeG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 16C441F00A10;
+	Mon,  7 Dec 2026 10:21:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796638682;
-	bh=P9Ju/z/SOAtBA4YgDAjsqsJNHMnqU3ysdlSDEHhU8fc=;
+	s=k20260515; t=1796638912;
+	bh=FRKGQU9y5gy02U6yUhSRZ+lIswe/uRongFOySUbezfQ=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=ompkmWbzHfqX5vF9d32nOO0BanXYOv3N+dZTfEbv0GvqnxA0XUQDaTJEKdOMrfjDx
-	 q/XEMYOMIbeFsVGzBcJYPYIfLSZGOJlghW7viOJ4YeSu89SsqoJKI5N6rYuatkjteN
-	 jrdv1dTLn9J/LUn+WEVzK8NnTD3N4bsy/Pfamd7qbu2iTTRIReGYYpJRv/dcgCSIaP
-	 HlOFIquiLxQ4bbfoI5X+9uKUhcEqVkIGmpDds0ZRsKWwQ8cs4FH8GLkV5V8FevFqEx
-	 MTYID/zXuRCNb5X1SrzQ6KAoOybXauFXuZIb/HHUb2wYZ3s/H4eQWadl4TVn/NrIlm
-	 62huvKRJhR06Q==
-Message-ID: <24d01131-a16b-496d-99f9-69e05704ef72@kernel.org>
-Date: Mon, 7 Dec 2026 11:17:59 +0100
+	b=IfgvUTeG242bAypbuCfev/UV28fSe3s7B9J7G1BB9C/JfV3K8wB4IkINpymG/7Wz+
+	 tNBVzFi9QdnIrnR/0PRyntuzf0VGitVVcjOTWqbfhcNkv8kU9uVJWkIijYAGLpmNxh
+	 M2l+mIG3eHZlpY76vOQtgLCZJ0nIf+I60iqsGggGhMxrhYWrswN58Uz+UiuWZRr+tx
+	 vs/0jHAQmeDjW6LjIn+lAhaijA1upPI/srr3NVLjemK8DlRqAtmeHBoK7CyTrLVPAr
+	 +mQVH3s0uT3I8nl11pBa41rPRmPrS6ues+cjYWXxYQY7MrHtJCs28vI30RWynBcBGf
+	 T3EH6sX20EW0w==
+Message-ID: <5446c7d5-dcd3-44e6-9c5e-afba4d7c7c8c@kernel.org>
+Date: Mon, 7 Dec 2026 11:21:47 +0100
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -56,9 +56,13 @@ Subject: Re: [PATCH net v2] mptcp: pm: keep port-specific endpoints from
  becoming ID 0
 Content-Language: fr
 To: Kyuwon Cho <kyuwon.cho@skku.edu>
-Cc: mptcp@lists.linux.dev, sashiko-reviews@lists.linux.dev
+Cc: Mat Martineau <martineau@kernel.org>, Geliang Tang <geliang@kernel.org>,
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>,
+ Kalpan Jani <kalpan.jani@mpiricsoftware.com>, netdev@vger.kernel.org,
+ mptcp@lists.linux.dev
 References: <179654229702.483753.14916978481562491065@skku.edu>
- <sashiko-outbox-253531@kernel.org>
 From: Matthieu Baerts <matttbe@kernel.org>
 Autocrypt: addr=matttbe@kernel.org; keydata=
  xsFNBFXj+ekBEADxVr99p2guPcqHFeI/JcFxls6KibzyZD5TQTyfuYlzEp7C7A9swoK5iCvf
@@ -104,65 +108,30 @@ Autocrypt: addr=matttbe@kernel.org; keydata=
  JY6dglzGKnCi/zsmp2+1w559frz4+IC7j/igvJGX4KDDKUs0mlld8J2u2sBXv7CGxdzQoHaz
  lzVbFe7fduHbABmYz9cefQpO7wDE/Q==
 Organization: NGI0 Core
-In-Reply-To: <sashiko-outbox-253531@kernel.org>
+In-Reply-To: <179654229702.483753.14916978481562491065@skku.edu>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
 Hi Kyuwon,
 
-On 07/12/2026 09:03, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Medium] mptcp: pm: mptcp_endp_get_local_id() lacks port zero check
->   for ID 0
-> --
-> 
-> commit 874702fe9f14dee160548b2ad10549c4fae48965
-> Author: Kyuwon Cho <kyuwon.cho@skku.edu>
-> 
-> mptcp: pm: keep port-specific endpoints from becoming ID 0
-> 
-> This commit zeroes the port during MPC endpoint lookups and restricts
-> rewriting an endpoint's ID to 0 in mptcp_pm_create_subflow_or_signal_addr()
-> to endpoints with port 0.
-> 
->> diff --git a/net/mptcp/pm_kernel.c b/net/mptcp/pm_kernel.c
->> index f7396628490e3..0c16812c4d366 100644
->> --- a/net/mptcp/pm_kernel.c
->> +++ b/net/mptcp/pm_kernel.c
-> 
-> [ ... ]
-> 
->> @@ -368,7 +369,7 @@ static void mptcp_pm_create_subflow_or_signal_addr(struct mptcp_sock *msk)
->>  
->>  		/* Special case for ID0: set the correct ID */
->>  		endp_id = local.addr.id;
->> -		if (endp_id == msk->mpc_endpoint_id)
->> +		if (endp_id == msk->mpc_endpoint_id && local.addr.port == 0)
->>  			local.addr.id = 0;
->>  
->>  		/* If the alloc fails, we are on memory pressure, not worth
-> 
-> [Severity: Medium]
-> Should mptcp_endp_get_local_id() also check !addr->port?
-> 
-> mptcp_endp_get_local_id() still returns 0 whenever msk->mpc_endpoint_id ==
-> addr->id.  If msk->mpc_endpoint_id is stale (for example after a flush) and
-> collides with a newly added port-bearing signal endpoint's ID, this path now
-> announces that endpoint with its non-zero ID.
+(Please don't cc CIs/Bots next time.)
 
-It feels like it is a different (pre-existing) issue, and should be
-addressed by resetting msk->mpc_endpoint_id in:
-
-  mptcp_pm_flush_addrs_and_subflows()
-
-Do you want to address that in another patch?
-
-> When that endpoint is later deleted, mptcp_nl_remove_subflow_and_signal_addr()
-> calls mptcp_endp_get_local_id() and gets ID 0 instead, sending RM_ADDR for
-> ID 0 and tearing down ID 0 subflows rather than removing the announced
-> non-zero ID.
+On 06/12/2026 09:03, Kyuwon Cho wrote:
+> The in-kernel path manager can classify the endpoint linked to the initial
+> subflow as ID 0 even when that endpoint has a nonzero port. The resulting
+> port-bearing ID 0 ADD_ADDR is stored with that port, but ID 0 removal looks
+> for the required portless form. The stale announcement then makes a later
+> announcement hit the warning in mptcp_pm_announced_alloc().
 > 
+> Normalize MPC endpoint lookups to port zero, and only rewrite an endpoint's
+> ID to 0 when its port is zero. This prevents the invalid port-bearing ID 0
+> entry instead of making removal accept it.
+
+Or said differently: a port-bearing endpoint cannot become ID 0.
+
+(no need to send a v3)
+
+Reviewed-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
 
 Cheers,
 Matt
