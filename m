@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796637064;
-	b=bTfn2byHsXPnC/WKirnu7poPGqJN7qrDjtdAiXrSW/gciHph38CD4/LkqBf+w+HXjdo0
-	 1btHti2tNUEJuYJnsSNv3cdkR/tjKjDYYrS+897uKO+7ldToIcw7GTGVdLVm+EKDixPuN
-	 EMa6Za/ramRiOrxdQrVzsoLp97OS3/pdU0h3xrSCCGONGy85rjvaeK+SDyRIWCF61GgIT
-	 yD6ehd5DtVHJ8LiKzxXqBAFxPEE+kqaQ2fzYBxPOldqbFtlWqLvVucTpDJG3V7d4VaCPH
-	 r2wBswPQe78r9QHBFBbC64Xe4/NO+nLeIeqKcMi3zNXambmOepicZGYzMC8ejTIZ4fQ==
+	t=1796638151;
+	b=rarTTUu/MVShsDkDte8A/lY/pyOVv+C1ASrUDRiqt+vfVPp1YzoE9VFDlz7eGqaBNPpj
+	 y30PhtWwJswcJDxXqYnW0PazQuDJCvXhL6LhXINYsYDSrQHU8cF4vB+0s75sDBGUB0Jbi
+	 JCYvi8W9LUAE1BV8e+/OXL2Jq6uZ8ckjh7E3ujCDg2b1pU4MA1vKdYMUPNVQMv7y4/F4D
+	 +6AzZRYiRLHhuJSnAiigI2NtZQX2w7GJuQgADpUVZ09czLUrh08GaOehlJWjrGfN24btK
+	 USvIAzAahZpp71FTSS2mj1PGWohclNb7FfsBov2g/+Vkehkk07311SJ1xyfniS3cPxg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796637064;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796638151;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:Content-Language:To:Cc:References:From:Autocrypt:Organization:
 	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=40W0AcCBMoOBRFjp0KVKJtcV5xesXui0fnaEIpqyHX0=;
-	b=iSupH02O3oRDs5rwouhP84j3QSy90FB/eGBPznRt9slpSPByLdKcSYDsKcZSHUZZF3yj
-	 mlLYM82hHJn50J4wxwqdOPE9iwvTBmrOxBRW8J6h5yc3RDW4IXEdF6Bxss5gRgEx6V5uh
-	 XqLd5h8XQDhVNEmCXYCP1ea52osIeMV9bKkEulOxes2e2jO0jriqXYOCDSiw/EkMba2e9
-	 GMxVdHQO/9+pHNiwckpxmHA3YKnFOVF0vxbfyau2hBEZggCzezuB3XskU/su7QrFO+7rC
-	 RYhway7HEnX2yRny8Vwn3govNmuYsankC0iKC4be21t3eTLMBzVqfz/Ix0lciVYcfOg==
+	bh=W+0l8jjy73Kt9i5PDuZGQSkBcI557SEl9wRxO7pOfYk=;
+	b=nu/3W7C3p2ix/rAptULkomXaqxq8NmyBrvs+tOWyuryUe+xKzTI1q7ipy9ar3dNIWHxa
+	 fNWTlJSlOzdUFIsw2ft6VYLyFL0q+qvFTIuByCH7m6Bo4o2TJ4jKj+RlgWWK2uH2p7kS2
+	 Y1KcY2mJ5aJoCcoKIRqlDGNZO1fKZVznh0jTPUVYGw10mno1Ngs6FTbgTyB6UlyIwN8T4
+	 hV+pVz+cc9aEF2dvSnAk1yruOMN85adzHR02n9gkwMOmfgWxgHHDNV4J/kRlW0niZ1QNz
+	 NN2+EvBGLFPQKzYP1U8qObulxMeXbdjejr0Pl+s7mPKDK72lfRm8+oEALaxhAtdcGsw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=khiZfguk;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FzNRu0jK;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9200606A31D
-	for <mptcp@lists.linux.dev>; Mon,  7 Dec 2026 09:51:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A60F606A31D;
+	Mon,  7 Dec 2026 10:09:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=khiZfguk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CA3341F0093B;
-	Mon,  7 Dec 2026 09:51:03 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FzNRu0jK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D18711F0093B;
+	Mon,  7 Dec 2026 10:09:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796637064;
-	bh=40W0AcCBMoOBRFjp0KVKJtcV5xesXui0fnaEIpqyHX0=;
+	s=k20260515; t=1796638150;
+	bh=W+0l8jjy73Kt9i5PDuZGQSkBcI557SEl9wRxO7pOfYk=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=khiZfgukIo+a7N7AD1PL+Et0KrZhg7wDTNYp0IZpayIgcKXksJWI/dtNVUYLEzFdw
-	 hM73Jcvc2rt3iqkjdNOnYh2uOJe1rSFtbX83ooiRW94o1IJJll8U2Nfhw0NXb265uF
-	 wkWij7DbRWHkJoU6SzlHcgcMhJxhzlH+nqWK5bpp6pRsRjJph2CZyGXtTEaesWzIyc
-	 tDXxFRGqzeetZsUzWJrtu20hngLnq8iq6Uanx99LsI715IFDF8n/WysbLtcYQiTTn7
-	 F1wggC98H7xjNSCgqOWx2+IUJnqr6fupdZ2zCiB0pk7jEzgr2PzIb7v2IO5O6scPvC
-	 EfQUZCMOKVRZg==
-Message-ID: <097d0ef7-64a5-4aa6-a64f-80ddaa092079@kernel.org>
-Date: Mon, 7 Dec 2026 10:51:01 +0100
+	b=FzNRu0jKeI2qCIJ0mlLrdytMfDxpZxdXqtewehCLDrHRpmfmQCDEs15WTZobggMRT
+	 SJBhTm0IyjmScYqKKaKrT96Ex10BeyDAKWBC6NKJuG6Tktai/Ob9+jvE51d4m+K/L7
+	 rdjSlftPu+YHJkZzESvRgg+PnTc2FoEnT4vOxNyhmqeblrm2I20ecjcAK0/n8g9uw5
+	 ifSpFjNLeXopwYQ7FFzBD0HqR8UfaCF9/Cd3hbXRYBFNecHzVNFJDTV8jNkfTDKfqP
+	 bLq8O7q+Cfoidu1Ex5Z+aKt4WeqWnvuDa1KVPjDb/oJxf/uLK0BsHawU9SYXdpF8jy
+	 jx/FFMw+uzItA==
+Message-ID: <fa1a894d-ab6b-4dc4-96d9-8fda212f0f3c@kernel.org>
+Date: Mon, 7 Dec 2026 11:09:03 +0100
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -52,13 +52,22 @@ List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird Beta
-Subject: Re: [PATCH mptcp-next v3] selftests: mptcp: sockopt: echo until EOF
- on partial reads
+Subject: Re: [PATCH net-next 00/10] mptcp: misc improvements for v7.5
 Content-Language: fr
-To: Quanye Yang <quanyeyang@proton.me>
-Cc: mptcp@lists.linux.dev
-References: <20261026-fix-mptcp-issue-639-v3-1-165485982827@proton.me>
- <179314515592.3132.10881107486581218854@kernel.org>
+To: netdev@vger.kernel.org
+Cc: Geliang Tang <geliang@kernel.org>, "David S. Miller"
+ <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>,
+ Yonglong Li <liyonglong@chinatelecom.cn>, Shuah Khan <shuah@kernel.org>,
+ Florian Westphal <fw@strlen.de>, mptcp@lists.linux.dev,
+ linux-kselftest@vger.kernel.org, Josef Bacik <josef@toxicpanda.com>,
+ Quanye Yang <quanyeyang@proton.me>, Steven Rostedt <rostedt@goodmis.org>,
+ Masami Hiramatsu <mhiramat@kernel.org>,
+ Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+ linux-trace-kernel@vger.kernel.org, =?UTF-8?Q?G=C3=BCnther_Noack?=
+ <gnoack3000@gmail.com>, Mat Martineau <martineau@kernel.org>
+References: <20261204-net-next-mptcp-misc-feat-7-5-v1-0-1449de51adae@kernel.org>
 From: Matthieu Baerts <matttbe@kernel.org>
 Autocrypt: addr=matttbe@kernel.org; keydata=
  xsFNBFXj+ekBEADxVr99p2guPcqHFeI/JcFxls6KibzyZD5TQTyfuYlzEp7C7A9swoK5iCvf
@@ -104,20 +113,41 @@ Autocrypt: addr=matttbe@kernel.org; keydata=
  JY6dglzGKnCi/zsmp2+1w559frz4+IC7j/igvJGX4KDDKUs0mlld8J2u2sBXv7CGxdzQoHaz
  lzVbFe7fduHbABmYz9cefQpO7wDE/Q==
 Organization: NGI0 Core
-In-Reply-To: <179314515592.3132.10881107486581218854@kernel.org>
+In-Reply-To: <20261204-net-next-mptcp-misc-feat-7-5-v1-0-1449de51adae@kernel.org>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-Hi Quanye,
+Hello,
 
-Thank you for the v3.
+On 04/12/2026 22:44, Matthieu Baerts (NGI0) wrote:
+> Here are some unrelated improvements for MPTCP and its selftests:
+> 
+> - Patches 1-4: make sure RM_ADDR are not lost when receiving or sending
+>   them, e.g. when they are close to each other or to an ADD_ADDR. These
+>   are non-urgent fixes for issues found by code inspection or during a
+>   review, that can be backported if needed.
+> 
+> - Patch 5: annotate lockless access to msk->scaling_ratio, reported by
+>   KCSAN.
+> 
+> - Patch 6: print the right netns name when dumping stats in the
+>   selftests.
+> 
+> - Patches 7-8: fix unlikely issues in the sockopt selftests, when read()
+>   returns partial chunks, or the connection is closed early, but that
+>   silence quite a few Sashiko reports when modifying this file.
+> 
+> - Patch 9: add a new msk_is_mptcp() helper, that will be used to add
+>   MPTCP support to BPF sockmap and Landlock. Sending it now to avoid
+>   conflicts in a future merge window.
+> 
+> - Patch 10: print stats before closing the socket in case of poll
+>   timeout in the selftests, to help debugging such issues.
 
-On 28/10/2026 00:52, netdev-bot+sashiko@kernel.org wrote:
+TL;DR regarding the AI reviews: not worth a v2 to me.
 
-> - [Medium] The commit message gives the wrong cause for the failure it
->   fixes.
-Just to avoid a deadlock here: do you plan to send a v4, or is the
-commit message correct and no modifications are needed?
+(I will look at two follow-up patches for 2 different improvements for
+ -next, but shouldn't be categorised as "fixes", even non-urgent ones.)
 
 Cheers,
 Matt
