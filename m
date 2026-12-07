@@ -1,90 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=125.209.209.39
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796676442;
-	b=je1RFLTskdtdonoayGL4228IFHwisG0a/SQewSH+w8Fci+sW7Dm5qMOWk1OXIDgxLTOR
-	 loti+jyvMLEicIiB//ivVjb5WSLFLvvrHvmFEWsbuZ5rsTFRtoBOwIX+3y7FkGcy/PgJ7
-	 dtx5VFhHlciZf1MhuUB3f0ECqVs6OZZhNBmEJ63Bw3A/VsYECKbWrUAqLaqbGALsZbMl8
-	 HlFgN9nTd9aL20hcFzCrgeKJmBsEkRtWgvQ8kGRV8wEnr+2n5kA41IjzmmAYRGRFHWZBj
-	 mX8QjvkLPifhSpnGBhyKmmy4epZkvwgtclhy60tZg99W6nEIgr2VAlgRn6AZzkc51bA==
+	t=1796676779;
+	b=GVHwcDj1C6zRYvOfhgooL4PFmZ6r5oMjiucpSi/SSIJOGZvfKELQxMilz5zNoE9555FG
+	 cZ4cRaUquI7N8SnmctIhwE1yhY/R4jwku5LmuXX7uh7edCTevvHMaOyOWi4y5Opu0cE1z
+	 +FPeOa/J6YQCWnu9TmrzF/NuvsWtr8cCBMGb1tS8lxW2wzd6fwQVNNuJm94OTtE5fiILK
+	 rQS9XAzg76T76StzCvMqDOcC6ot6JMMVjOy/sTfoFoOVGvrkEfapC7fx5hkexOsluamMv
+	 RR837olcK7LIdfoaxhVd3FkQz8vx8PvAM4IOUkEXrvfeKGKN58KedjfQIdWmE9oFFng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796676442;
-	h=DMARC-Filter:DKIM-Signature:X-Originating-IP:Received:DKIM-Signature:
-	 X-Session-ID:X-Originating-IP:X-Works-Send-Opt:X-Works-Smtp-Source:
-	 Received:From:To:Cc:Subject:Date:Message-ID:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=/gXpTbvfHrLIjQAlq9G2RLH/U7Ms4kleuEi8KSP+gVU=;
-	b=Rn3lgahAgX25zpYcY0JIJDkyZuuwvtb/Ga5xhi4waYJN2idMQHbv++C+p09ePaSSthFQ
-	 cdiW/u5BTrjfNK3ABgCk6yQCaAxzmMrNIO2NGv7e4p8XO6qHRyqaihiwKARaagxBYhMsT
-	 8Fz2LoabGqGM2Hh6byd7eXMChdc0Y6cIvqzXvzdjz/wycy+O6+ARxd/UN9ec96tS83wgp
-	 7GV7w+HV5z3AkmQl7FSaI1tS/5MXfJaAKg7yJjFTnXJQXs8hy7PXRiAxlkjRo1dH1IBi6
-	 hGmCgQ4BoUIyyh/CnPkoDEDRHnd22psD2c0bFwLkpG3NIT3jq7MF8VQ1r8ric8b2MkQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796676779;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 In-Reply-To:References:Auto-Submitted:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=Ps3dmenyy5Kz+Ld8FFyPnRbKN1BblcpmGxOsdgzLlkg=;
+	b=GWKjw6AwObkEClhSTxB6berYNE4FAsMKK2VjcyebtDe/NvGxvtZYGrPRxEIv5lBMZpxW
+	 m4X144lbEg5oR/49ImdRyGncMSipKD38sayVFsKippXiI8JjqJOFQp8TBy2B9DKpOoMkh
+	 cCDet370vEaDDr9ozyEmkVF1MdEZrjJN5Y4e+j7+zmGMAK+s+No2rtjLa4izd/bIhQB8t
+	 WYsn7x0uSpOMWQRKbnpBo0h5YjylGqrTGlFY0q/t2Hh7MSlSiaUybx2obYDMvofgXCS/r
+	 Bfh/dffMv0hSuu26vXhqHuu8W8+SUk9ZNSz9pjfsV7dHuPZdO40CcbNORy9D8CgQDaQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=skku.edu;
-	spf=pass smtp.mailfrom=skku.edu;
-	dkim=pass header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=WcbNL9oj;
-	dkim=pass header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=NWQXE1k5;
-	arc=none smtp.remote-ip=125.209.209.39
-Received: from cvsmtppost101.wmail.worksmobile.com (cvsmtppost101.wmail.worksmobile.com [125.209.209.39])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OPfWF5q9;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 202F3606A31C
-	for <mptcp@lists.linux.dev>; Mon,  7 Dec 2026 20:47:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 202F3606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=skku.edu
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=skku.edu
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EA53606A31C;
+	Mon,  7 Dec 2026 20:52:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=WcbNL9oj;
-	dkim=pass (2048-bit key, unprotected) header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=NWQXE1k5
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=worksmobile.com;
-	s=s20171120; t=1796676432;
-	bh=+rDs/eAD4v4prb//Pf/xLc2OKIVa6yLBlequUItd3aw=;
-	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
-	 X-Works-Security;
-	b=WcbNL9ojp47XW6KqKzqwecpZEVtqIAyB2kiATYipGqDNmGp5N5naUQsnP8FTwrZRo
-	 /fu+knFpFweq1K58xxxdrN7E7wqoxQN1jwcqan6R3LwJXWAYQuZKxjAfutUi1Tqk5k
-	 i7sj0LAYVaFZG73aizmMNMDnCqofywykvcEFYyZRzLm6okUhQs4rCxjBHRSBpzWkZN
-	 1lE/ccdB4WFcsmmuG7rT30N/En05LjcReZa803LIc6NKQFkRHKGvnYrjlovzireXME
-	 eudZ2ckLVVHo3/hU1Ffpsa9wgjOj0eTe5y6HFYbV+8ZQfFngh6A3/vuIrTMNSomy1q
-	 OKZjaKmrj7VRg==
-Received: from kr1-hmac-real-0 ([10.174.201.129])
-  by cvsmtppost101.wmail.worksmobile.com with ESMTP id +zD6YDfxQ3aY92Gh47qoCw
-  for <mptcp@lists.linux.dev>;
-  Mon, 07 Dec 2026 20:47:12 -0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=skku.edu; s=naverworks;
-	t=1796676432; bh=+rDs/eAD4v4prb//Pf/xLc2OKIVa6yLBlequUItd3aw=;
-	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
-	 X-Works-Security;
-	b=NWQXE1k5Hppi4oeBzFKZ8wpnCHuUYHjU6NzHa+bVAPjbDLGuGnU2KHJSnWoHeKlde
-	 XThW9Xvmqr5eGYeXiVYoIua2pD4vS+8YEDK6Sg4QwU4i1JeOHwzFklMrIaySoUhqs0
-	 AYRQsCS8S9Rv6fZ39dmMMpPYPf/55sC0QpiuM2AZYixRoB+fzZIJvwlrizE/UVix1K
-	 zZHKlJDfX4lKNJefsRSBZTGEYl7HZbx3YZHA1/o0RaudNg44hnjmbxeWFw2DNT15kN
-	 URQlMNQd7eCl+7LxELQnmTf1FBLwXITm3kBXHU0y7METkLYLyXN0bWh39o/BZDw/Md
-	 PotKuit2YRQkQ==
-X-Session-ID: 1W3HQLgQSki3PjOHJgOxTw
-X-Works-Send-Opt: wdKXFqgmKAKmKAFYKqMqKA2mFAurjAumKAgmKxEmKqK/aAtwaBmmjAuZjAuraAvqKAU/FokYjHmm
-X-Works-Smtp-Source: IwKdFoMlFqJZ+HmwKqgd+6E=
-Received: from d4082dd914b5.tail196be.ts.net ([115.145.173.180])
-  by cvnsmtp102.wmail.worksmobile.com with ESMTP id 1W3HQLgQSki3PjOHJgOxTw
-  for <multiple recipients>
-  (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
-  Mon, 07 Dec 2026 20:47:11 -0000
-From: Kyuwon Cho <kyuwon.cho@skku.edu>
-To: Matthieu Baerts <matttbe@kernel.org>,
-	Mat Martineau <martineau@kernel.org>,
-	Geliang Tang <geliang@kernel.org>
-Cc: "David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	Kalpan Jani <kalpan.jani@mpiricsoftware.com>,
-	netdev@vger.kernel.org,
-	mptcp@lists.linux.dev
-Subject: [PATCH net] mptcp: pm: reset MPC endpoint ID after flush
-Date: Tue,  8 Dec 2026 05:47:11 +0900
-Message-ID: <179667007695.285824.12551496470670154530@skku.edu>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OPfWF5q9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2A3481F00936;
+	Mon,  7 Dec 2026 20:52:58 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796676778;
+	bh=Ps3dmenyy5Kz+Ld8FFyPnRbKN1BblcpmGxOsdgzLlkg=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=OPfWF5q9SbbRBCVd6yJlYv84NhMs2BaLzOQPlaYh5WimPCB9wrcWUWhpULxBLd51V
+	 Mb33zeFCgVzPE3sYiu5T2T8fqbDLfMViFwRxRLdNRWr/hbvKv99wpnbM+MJY8k6TU8
+	 L7eRkFD0nrBjHRJoKASJ/x52PN6E2yCVpK4CozTEg4aSH818VhaRpNzyirTAVKbyWD
+	 aZDM3nyW+20Irp9hUf8uzUZ1/BWMKeJCX3MARQTAbUS4l8Xlh3fsNnj6qAgr7rXYjs
+	 7VGxQXDCUBHEQE4kof/kk22Mr0Pw1oxG529w7gkqAG4F7evLCLoapT4d1M+dEgSrWe
+	 +JWuekFX+X0Vw==
+From: netdev-bot+sinfo@kernel.org
+To: Kyuwon Cho <kyuwon.cho@skku.edu>
+Cc: Matthieu Baerts <matttbe@kernel.org>, Mat Martineau <martineau@kernel.org>,
+ Geliang Tang <geliang@kernel.org>, "David S. Miller" <davem@davemloft.net>,
+ Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>,
+ Simon Horman <horms@kernel.org>, Kalpan Jani <kalpan.jani@mpiricsoftware.com>,
+ netdev@vger.kernel.org, mptcp@lists.linux.dev
+Subject: Re: [PATCH net] mptcp: pm: reset MPC endpoint ID after flush
+Date: Mon, 07 Dec 2026 20:52:57 +0000
+Message-ID: <179667677763.3307.15280781782176431140@kernel.org>
+In-Reply-To: <179667007695.285824.12551496470670154530@skku.edu>
+References: <179667007695.285824.12551496470670154530@skku.edu>
+Auto-Submitted: auto-generated
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -94,40 +65,22 @@ List-Unsubscribe: <mailto:mptcp+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-The in-kernel path manager keeps mpc_endpoint_id after flushing its
-endpoints. A newly added endpoint can reuse that ID even though it is
-unrelated to the initial subflow. Deleting the new endpoint then translates
-its ID to 0 and sends RM_ADDR for ID 0.
+Hi!
 
-Reset mpc_endpoint_id after all addresses and subflows have been flushed,
-together with the other per-connection endpoint state.
+This is an automated message. This series looks like a fix, but its
+commit messages seem to be missing some information:
 
-Fixes: 3ad14f54bd74 ("mptcp: more accurate MPC endpoint tracking")
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://lore.kernel.org/all/sashiko-outbox-253531@kernel.org/
-Suggested-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
-Signed-off-by: Kyuwon Cho <kyuwon.cho@skku.edu>
----
-Related v2 thread: https://lore.kernel.org/all/179654229702.483753.14916978481562491065@skku.edu/
-Matthieu's review: https://lore.kernel.org/all/24d01131-a16b-496d-99f9-69e05704ef72@kernel.org/
+ - Whether the issue was actually triggered, or is only theoretical
+   (e.g. found by LLM and not proven at runtime). If it was triggered
+   please include the symptoms, like the stack trace or kernel messages.
 
- net/mptcp/pm_kernel.c | 1 +
- 1 file changed, 1 insertion(+)
+Please do not repost the series just to address the above. Instead,
+reply to this email with the missing information, so that reviewers
+can take it into account.
 
-diff --git a/net/mptcp/pm_kernel.c b/net/mptcp/pm_kernel.c
-index 0c16812c4d36..b5a44988e863 100644
---- a/net/mptcp/pm_kernel.c
-+++ b/net/mptcp/pm_kernel.c
-@@ -1271,6 +1271,7 @@ static void mptcp_pm_flush_addrs_and_subflows(struct mptcp_sock *msk,
- 	if (!more) {
- 		bitmap_fill(msk->pm.id_avail_bitmap, MPTCP_PM_MAX_ADDR_ID + 1);
- 		msk->pm.local_addr_used = 0;
-+		msk->mpc_endpoint_id = 0;
- 	}
- 	spin_unlock_bh(&msk->pm.lock);
- 
+*IMPORTANT*: If you do repost (for other reasons) - please include
+the relevant info in the cover letter or commit messages.
 -- 
-2.43.0
-
+The evaluation is done by an LLM so it may be wrong, if you think
+that is the case please reply and explain.
