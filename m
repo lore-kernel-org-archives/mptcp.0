@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796638205;
-	b=e3LDdtF6StQjUTS9Nf4u/4esfOsmU3J1MelaH/sLEcq2H7LzWWrkSViZgk4ePar3Y1s3
-	 Bze4FlwTdYhvV27286z4pi9ytyKh8vfuu/xvdxwnEv93HN4QY90TJqeEOE5XRa8d1A7V9
-	 5J/MI2bkhD3CZ/DjFJta23l/9mggAqA6Ii96skZuKREFZUCk7H9o8VdkD0RrL9/0SoDLs
-	 w9aKsBs2k7K1xlJ6sn7I3timDq0zfkGqoK0jtSo0HgORWMVK7BbUOVDheYpfBa+hg/cbS
-	 rsbcAbza53uyzhfBzXYsEcChTnJrHaJ7tsyxUPlWj93TnIOslkobz+jq9DGFLRmvLVQ==
+	t=1796638682;
+	b=N9CouWt+lwEWl1bJ0yYGTbKgihK1iUiES5u+IMYLKRXOz8yMfkerAU+N1mxl7qBosj4a
+	 tEInqd/W09qjZ8MClaQRrGqD8A2zRk09tz1K83f8CJpIzPJveyMGPLZCvn5ospgy2PjDK
+	 OXT6Oe0U8rp7uXBkpNjKNuFyusn07XEhsL8uxQCB4hntjj06LgHGjyZAlvc6PKJIgvkuj
+	 VDzZsNvNhQ27NHhN8K+kThkpatr5oYcY4NJov1NugIhkmFA+T7Jae7zlTY98lj72pXkKt
+	 fFlINn8SYH+9KPjSHiiI2OY4eMrhJKqB9UNHKGj1WfTkEimE7i6wtzzKqK9hNbU8SyQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796638205;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796638682;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:Content-Language:To:Cc:References:From:Autocrypt:Organization:
 	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=yuTYBFupgsmBRBJi9MBGh+DkrsY71Au0gM7PT6WDwJc=;
-	b=AyKAVG5JIM+gCcTWkF46dIGctm99daZzhU0cyHsf0frtQRzERaT9faWG4Br7RMYrrKlb
-	 xTS4xq2Df6AX2GEcaAUEmeVwBhU+Ym254MTMNAYo6EGJCCQKgQsVKgxDOMrRgwgxqi/8B
-	 SRi/blebf6cLF8hM9p1UYtYJoxtvaT8jiSXKH1NJyldTdDEelVyFUakae7T81mlj+rNSJ
-	 WkQDKkwodYEkH60RDHZiXPZodLg+Ae2CTm/yHHx/shzIhMt4FMNNLN90tAM2mWYaRRQUi
-	 40z9ZhulUYINQE459Pf7j2iE4FkF7EM5cjKZe8Th9k9FVOxUpu6CKRIpeDqeXqPzkOQ==
+	bh=P9Ju/z/SOAtBA4YgDAjsqsJNHMnqU3ysdlSDEHhU8fc=;
+	b=TNWkFH8C/YWZbZPcKvGI5WfA52znTMNJtYxS5j/I+H9HaQ0qC/E8TFNIYo82F9ecxnEx
+	 mNuVT71dZ4gMLg87zqekJReCP7N/6Z78Cag5UEVhn0SJ8yBkbKWhP0l3Xt7mRBacPN0NJ
+	 irLqSGy112Vtitb7uSrys/iyhGEAtTvZtS54uA6VGBLDiggaSoGAzmo39Z9YB97JDwEpd
+	 aH3SsaTRuhWNtcnzJ+EBr/odtLpvm85F+RZxsYOwp2NH5GdzjPisZgMm3XkFd0AEfIOzz
+	 ZG8iDQU1I46wbXJXFrwj4bA//S7UYiF+zbt4pTBjsUENmJ+Hmrpb36YJ23V/w4pAqQA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PN5YK0Fp;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ompkmWbz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E338606A31D;
-	Mon,  7 Dec 2026 10:10:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DFED606A31D;
+	Mon,  7 Dec 2026 10:18:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PN5YK0Fp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1250D1F00A10;
-	Mon,  7 Dec 2026 10:10:00 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ompkmWbz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 753541F00936;
+	Mon,  7 Dec 2026 10:18:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796638204;
-	bh=yuTYBFupgsmBRBJi9MBGh+DkrsY71Au0gM7PT6WDwJc=;
+	s=k20260515; t=1796638682;
+	bh=P9Ju/z/SOAtBA4YgDAjsqsJNHMnqU3ysdlSDEHhU8fc=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=PN5YK0FppSiJKmB+ZEY2uhrrZqvlm5+6zNST8JFbJqtKrw29gb1976IMCfejUh/+t
-	 jWG7jTAaBKAlQt2NFJpVB64rBYswVBE8jaHiyadqbPf6REwU5fg0cY9mHIFRMCD1PK
-	 ZMu0b/NSxqQpJTFJeyQ4yx/O8yrD8puy//9s4jZVEzE4ZD6CDxIIUzMWmN4S3ifJB4
-	 4M+4np2hwK8YTrcefQzymDCZoaG5E1C2auA9ofBWmC5FQzUJkSWrPssuUdt4gE7XgT
-	 h3Opr6aimCkCrXq4oWBOv2Vjqg6Cn2tjXC8zxBqgl4wdvpL0rLYPVzZmOQdnXaZEev
-	 czWE5R68EoUFg==
-Message-ID: <77750b1f-02dd-4abc-8c5a-ad40fc32eb17@kernel.org>
-Date: Mon, 7 Dec 2026 11:09:54 +0100
+	b=ompkmWbzHfqX5vF9d32nOO0BanXYOv3N+dZTfEbv0GvqnxA0XUQDaTJEKdOMrfjDx
+	 q/XEMYOMIbeFsVGzBcJYPYIfLSZGOJlghW7viOJ4YeSu89SsqoJKI5N6rYuatkjteN
+	 jrdv1dTLn9J/LUn+WEVzK8NnTD3N4bsy/Pfamd7qbu2iTTRIReGYYpJRv/dcgCSIaP
+	 HlOFIquiLxQ4bbfoI5X+9uKUhcEqVkIGmpDds0ZRsKWwQ8cs4FH8GLkV5V8FevFqEx
+	 MTYID/zXuRCNb5X1SrzQ6KAoOybXauFXuZIb/HHUb2wYZ3s/H4eQWadl4TVn/NrIlm
+	 62huvKRJhR06Q==
+Message-ID: <24d01131-a16b-496d-99f9-69e05704ef72@kernel.org>
+Date: Mon, 7 Dec 2026 11:17:59 +0100
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -52,17 +52,13 @@ List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird Beta
-Subject: Re: [PATCH net-next 08/10] selftests: mptcp: sockopt: drop
- unreachable FIN accounting
+Subject: Re: [PATCH net v2] mptcp: pm: keep port-specific endpoints from
+ becoming ID 0
 Content-Language: fr
-To: netdev-bot+sashiko@kernel.org
-Cc: martineau@kernel.org, geliang@kernel.org, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
- horms@kernel.org, liyonglong@chinatelecom.cn, shuah@kernel.org,
- fw@strlen.de, netdev@vger.kernel.org, mptcp@lists.linux.dev,
- linux-kselftest@vger.kernel.org
-References: <20261204-net-next-mptcp-misc-feat-7-5-v1-8-1449de51adae@kernel.org>
- <179650825388.3148.5503592824533064994@kernel.org>
+To: Kyuwon Cho <kyuwon.cho@skku.edu>
+Cc: mptcp@lists.linux.dev, sashiko-reviews@lists.linux.dev
+References: <179654229702.483753.14916978481562491065@skku.edu>
+ <sashiko-outbox-253531@kernel.org>
 From: Matthieu Baerts <matttbe@kernel.org>
 Autocrypt: addr=matttbe@kernel.org; keydata=
  xsFNBFXj+ekBEADxVr99p2guPcqHFeI/JcFxls6KibzyZD5TQTyfuYlzEp7C7A9swoK5iCvf
@@ -108,52 +104,65 @@ Autocrypt: addr=matttbe@kernel.org; keydata=
  JY6dglzGKnCi/zsmp2+1w559frz4+IC7j/igvJGX4KDDKUs0mlld8J2u2sBXv7CGxdzQoHaz
  lzVbFe7fduHbABmYz9cefQpO7wDE/Q==
 Organization: NGI0 Core
-In-Reply-To: <179650825388.3148.5503592824533064994@kernel.org>
+In-Reply-To: <sashiko-outbox-253531@kernel.org>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-Hello,
+Hi Kyuwon,
 
-On 05/12/2026 23:04, netdev-bot+sashiko@kernel.org wrote:
-
-(...)
-
-> [Severity: Low]
-> This issue has been reported by Sashiko and not seen in CI environments.
-> Yet, it could be visible, especially when the test is launched manually.
-
-(...)
-
-> Could this be described as a cleanup with no functional change instead?
-> The "could be visible" sentence, and possibly the Fixes tag, could then be
-> dropped so stable tooling doesn't treat this as a flake fix.
-
-Indeed, this paragraph, added when applying this patch, is not accurate
-here: it only removes dead code. Yet, I don't think a v2 is needed just
-for that.
-
-(...)
-
-> [Severity: Low]
-> This isn't a bug, but total and len are size_t in connect_one_server().
-> Should these two messages use %zu, like the existing xerror() call in
-> do_getsockopt_tcp_info()?
+On 07/12/2026 09:03, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Medium] mptcp: pm: mptcp_endp_get_local_id() lacks port zero check
+>   for ID 0
+> --
 > 
->     xerror("tcpi_bytes_sent %" PRIu64 ", want %zu. tcpi_bytes_received %" PRIu64 ", want %zu",
+> commit 874702fe9f14dee160548b2ad10549c4fae48965
+> Author: Kyuwon Cho <kyuwon.cho@skku.edu>
 > 
-> xerror() has no printf format attribute, so the compiler won't flag the
-> mismatch.
+> mptcp: pm: keep port-specific endpoints from becoming ID 0
 > 
-> Also, xerror() already appends its own newline:
+> This commit zeroes the port during MPC endpoint lookups and restricts
+> rewriting an endpoint's ID to 0 in mptcp_pm_create_subflow_or_signal_addr()
+> to endpoints with port 0.
 > 
->     vfprintf(stderr, fmt, ap);
->     ...
->     fputc('\n', stderr);
+>> diff --git a/net/mptcp/pm_kernel.c b/net/mptcp/pm_kernel.c
+>> index f7396628490e3..0c16812c4d366 100644
+>> --- a/net/mptcp/pm_kernel.c
+>> +++ b/net/mptcp/pm_kernel.c
 > 
-> so the trailing "\n" in both formats prints an extra blank line. Could the
-> "\n" be dropped from the new message and the rewritten one?
+> [ ... ]
+> 
+>> @@ -368,7 +369,7 @@ static void mptcp_pm_create_subflow_or_signal_addr(struct mptcp_sock *msk)
+>>  
+>>  		/* Special case for ID0: set the correct ID */
+>>  		endp_id = local.addr.id;
+>> -		if (endp_id == msk->mpc_endpoint_id)
+>> +		if (endp_id == msk->mpc_endpoint_id && local.addr.port == 0)
+>>  			local.addr.id = 0;
+>>  
+>>  		/* If the alloc fails, we are on memory pressure, not worth
+> 
+> [Severity: Medium]
+> Should mptcp_endp_get_local_id() also check !addr->port?
+> 
+> mptcp_endp_get_local_id() still returns 0 whenever msk->mpc_endpoint_id ==
+> addr->id.  If msk->mpc_endpoint_id is stale (for example after a flush) and
+> collides with a newly added port-bearing signal endpoint's ID, this path now
+> announces that endpoint with its non-zero ID.
 
-Yes but these error messages follow the previous one: not worth a v2 alone.
+It feels like it is a different (pre-existing) issue, and should be
+addressed by resetting msk->mpc_endpoint_id in:
+
+  mptcp_pm_flush_addrs_and_subflows()
+
+Do you want to address that in another patch?
+
+> When that endpoint is later deleted, mptcp_nl_remove_subflow_and_signal_addr()
+> calls mptcp_endp_get_local_id() and gets ID 0 instead, sending RM_ADDR for
+> ID 0 and tearing down ID 0 subflows rather than removing the announced
+> non-zero ID.
+> 
 
 Cheers,
 Matt
