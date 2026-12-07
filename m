@@ -1,56 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796632184;
-	b=5PfwPaGfNhGpbmzFcVFCRm5inm4XnlhjntayO8Sfkwidh42cxkjAmyGsYcLeuk6urSBm
-	 qaEFAU4miTYhhkf+ACKxamU9xqyaYIRxcJYXT81QWPH7/3k/SpPEHldURo97BpKJx2rty
-	 PQ9sFrPiLFTNmQcCi0Ga3+63qttkqtujI8dePNcTmcAPOhNU/SV3OmlciDYmq3nlyrtyS
-	 Qpg3PTGMyYm0glCgFgtvLwbj2t7vE/k6NHH9Z12HDGaD1o5Bv7QB44Sxyg3Hjg6I2t2kW
-	 CF142CpV8je8/DUXYsJzptqxce6ZWemXBJe1An2zjdOCkpHngXe6Gwnqo/b9aGdiR3A==
+	t=1796633545;
+	b=aCY3wSXxz+Xketbep3asjp/t/tleV5pmDbwj3fJUiamx3tqNvj6Jl1PvD6AqJ/C28qfy
+	 gHgN1ansVctKBubty77khIp0ZnvYj57L0+Q0ed4g1gKnbCaq8zwydQIky6J6VJsvdwfsf
+	 GPbGwHG0oTFXWgk9B/2R1h8IwjeCGW6vpn7688zdcBFXRwdd5IskOEHuyuZjNC+2zeBvF
+	 CPrUZUkkEFyVTgBsgf5GOmPJv576yI75s8fAjnToiPn6D0O4InkrKPRJyPAmGvL+/36Do
+	 /ZfskcsRshELc5+jQFegXED8oeacexSQOX/BCAkMEdeyYgQXneUBC/O5CrFIq35cHZg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796632184;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=ftKAnBCXbbM0FmDZ/qT933AnaHUA2j5kh9apzAVXU10=;
-	b=bzF6mSNgZbhj3OZ/yMtHk/kR0QRYduUfRpwjcitBmS5FuZcp+YTYByvILi6E5hRBx+zK
-	 FtCDL9y3GpLTsWUqeqTYQyFhfVAhir0B6V+dkyAszDKS3RmuUgt+BQ24n73cQA8mZ8UF6
-	 Iivg3C6CRJBwT/tznHOSfEw+8Txw+PZhRUpXnLrlh1V9VxuYsUdypIzrZ6hcZvFMznvZe
-	 gob24lG/fO3PT2nZA32v1XyFHUvzEVMhBnqXpe3Sn7e9JvFR9pl/mF6Lt5ExMa2X4SREZ
-	 +H/FnNN6lGGzaUCPidX7DMjFfWBD32UpXO/eBmJDYMxqlBnSJFRiA+/IpMk34X7aihw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796633545;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Reply-To:
+	 In-Reply-To:References:Subject:Message-ID:Content-Transfer-Encoding:
+	 Date:MIME-Version:Content-Type;
+	bh=phSFvl2gd4jp11GZ6K3KGwbBAeCb/bchsk8bxnsFOgo=;
+	b=ottUYma36S70R1V/dfgIqhC/WjQnLV0Q89a9v8p46E+Me4Bw4d+6y7kQSeGSrRUPeQqR
+	 lkwwWIQAgZm2THsH9p8BJ5GGWkr24jgU6MTZx1coAQ9ujtQUr8ERKT2XEPBGOi+IMQqE4
+	 7xxa7f1lFiUeSrjAD+DFZxWJXY3CibJ4s6PpNxvEApOwEovv3SJm52Y/4D7LruIDub54W
+	 E0lcVJEHn2VtyLM+qBHFqX9XeTQ62y65cErS4ehree6E/1HTsIwqxOA+OrxnbHyRyK4Cv
+	 X3OIxxxZwQO4WmYBpvLu2Kftb5z1phizRkNI6q5LUb1N/ygPWLmyFxZldlpFBlKGPCw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aXfJWND7;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TXvHF32p;
+	arc=none smtp.remote-ip=209.85.222.170
+Received: from mail-qk1-f170.google.com (mail-qk1-f170.google.com [209.85.222.170])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FF91606A31F
-	for <mptcp@lists.linux.dev>; Mon,  7 Dec 2026 08:29:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFCE6606A31D
+	for <mptcp@lists.linux.dev>; Mon,  7 Dec 2026 08:52:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BFCE6606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aXfJWND7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9B8AB1F00936;
-	Mon,  7 Dec 2026 08:29:43 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796632183;
-	bh=ftKAnBCXbbM0FmDZ/qT933AnaHUA2j5kh9apzAVXU10=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=aXfJWND7Ap4MotKs1pjXyN/2Ee3VJa+Zza2+259gSxb4GavWIuNz9X/3F5BgsV8Bp
-	 uRhfvspxXLHQe6NBFeTiSr3YNrxbPN2JQz3S4LJ5QCsdPOZtR1THga7tfb1cENRsGu
-	 amsjp+rcfWmg+gzpGgScUocK/BiOlqbCkoUdnfzfmiKTiARITpXOJlt0zAxh44pyky
-	 R2tkjESb3n0CGXR3XifgFJjUClo01LbjPrzebNDe3A7GHiIRq0CZZa6XhcTrYcOkH2
-	 f753mbCMqWZMfFjeAYqxQ1k60Aq+Xiod6Pc448qXhQjfyNbW00jju1C2iec+dBBbMJ
-	 dKq73zu7ST0UA==
-Message-ID: <sashiko-outbox-253567@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH mptcp-next v31 6/6] mptcp: sync mptcp skb cb layout with
- tcp one
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Geliang Tang" <geliang@kernel.org>, mptcp@lists.linux.dev
-In-Reply-To: <bb1734d213e2a59ddaf5f80127c4ecd11905181e.1796629227.git.geliang@kernel.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TXvHF32p
+Received: by mail-qk1-f170.google.com with SMTP id af79cd13be357-949b0d32315so235285085a.1
+        for <mptcp@lists.linux.dev>; Mon, 07 Dec 2026 00:52:24 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796633544; x=1797238344; darn=lists.linux.dev;
+        h=content-type:mime-version:date:content-transfer-encoding:message-id
+         :subject:references:in-reply-to:reply-to:cc:to:from:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=phSFvl2gd4jp11GZ6K3KGwbBAeCb/bchsk8bxnsFOgo=;
+        b=TXvHF32pzDI0AbGYVzXflDkLJTTIc4MJY4MGO+UQ1r1BmSSRbibWR6yMqmZJ1+1bGa
+         WIgIVpfRl3YWgJ0UqgET8lGZg5Qo6lcb9uhsiJj79z2OuA5zsd9tarPPZ4F69+xy41aY
+         Fnmlf5G/MhDciSSe4l8cqPSscR1rEIy3SJTKA/OvcKE4cRd6GGeZ1svepyuhTeS56x9H
+         hrp875yx4XTC+z4xKlcuuYYSYo+9QqhJChrcmEqaZlA3fxkEt6J7Rzdz17YoQC+OqUx9
+         JHEGUQ3VH0Bf/S/orqyI7d+hCT+looJmi+JF4w194SKRDo9i8I6gbbK47qvu142k5/wI
+         bzzA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796633544; x=1797238344;
+        h=content-type:mime-version:date:content-transfer-encoding:message-id
+         :subject:references:in-reply-to:reply-to:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=phSFvl2gd4jp11GZ6K3KGwbBAeCb/bchsk8bxnsFOgo=;
+        b=jXSiSf7db59ZYpPx6eTEhOzjeDbXs8okxFcT6Gawiwy4q1w03BtcLbGtbf1biWH/1o
+         giiZosGwcD3YKSVI+t0vXD5HcxV+2E9/5USlEUIeC4Ju1QAaqyXzJ5qzOdZUu5psdk7K
+         34g8bPropKKXlY/vxxOVg7nRNZ60t64DYe0i/Z1w1VmGWY5bLCYHNMDy2KcWWfvjUbnj
+         ERepYfBa9Q78lhMoWCbFjvrk8OA5TvaLn8vvuNg4zyTABZlKRjx9hF6MLY9iT2q0qBN1
+         XLT9M5vHhfkifOBPLwIryerygSQykBPDL74t4tqxYN4dJDAmTxlTiC9hBTj0TGDl1bpB
+         RTuw==
+X-Gm-Message-State: APuU4Z8cvDbjuqwX0u8tFk2qZZLXo04VwNNe3lZZw0Q71vw8MRCeJyTG
+	0S6GjaD7axiWyFNouvSCQAWpfwSdw1Keof9KBGNbcBDaVjuxom+AH9U=
+X-Gm-Gg: AZFdTZfSb5sJ/9Zl4Qq/BAfPoNRQDNSUE4OmOg/wYorWXHyW/DMhyorsPSicYM284nM
+	CtT7Ew7ywex0Ex0KzbS6a66KaqRsDTOkLdb+UfAssGII6nMzKOhVpnTeDktHxHUOA8g+XWb9XLP
+	e3MZjsQx/hejqoRoOqR2kGwOawPb62BzY/g48WN7MP/hTHjWS4QvTMNGw2Mf0obOVKil4tynCA5
+	5LGjZRJhz0achqHVk5Km7abCrfV/xYVP5SwuEYosl9+CYgUs2j/WDvSbDBxWE3MAhO99Pi9VXrz
+	8igvUa/0Rsj83xenVlrLwon+WT0ANre63LyjEjpDiKYfWFFBOWiz9+Yt1jI6IwSkT6TjFpbl/RN
+	UC1FMQcJKWNf//+iAm9sEV6Q+N9bgAiCByTuCDQitt856d3gSJJe2WAX/0QOo1+HJaWIo1WJwRe
+	8/n+gs2DyyhUzc87ZMWRmbnedbrVavA981bWz2eNGhNU3Eaao58rsxrorNC8LDmyfQORTGXCATx
+	y4YWur+fq7uFWWdmf8AflZcibRI8QoU0IAvK8oalEMcFIhLYa5LZ93sisau35l/8fR3ZYXa2suB
+	bfuTuRn62bDOwN8WZlIamj3K646viOK7cW4NUyvSpLV1sR4cnsazQG0jsdfOIy67YA==
+X-Received: by 2002:a05:620a:1720:b0:93f:1936:b229 with SMTP id af79cd13be357-94a82e1520cmr1600863485a.77.1796633543743;
+        Mon, 07 Dec 2026 00:52:23 -0800 (PST)
+Received: from github.com ([48.217.251.140])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-94a7f4ec81asm880748985a.29.2026.12.07.00.52.23
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 00:52:23 -0800 (PST)
+From: MPTCP CI <wpasupplicant.patchew@gmail.com>
+To: Paolo Abeni <pabeni@redhat.com>
+Cc: mptcp@lists.linux.dev
+Reply-To: mptcp@lists.linux.dev
+In-Reply-To: <cover.1796629227.git.geliang@kernel.org>
 References: <cover.1796629227.git.geliang@kernel.org>
- <bb1734d213e2a59ddaf5f80127c4ecd11905181e.1796629227.git.geliang@kernel.org>
-Content-Type: text/plain; charset=utf-8
+Subject: Re: [PATCH mptcp-next v31 0/6] Reduce the differences between TCP
+ and MPTCP for TLS usage
+Message-ID: <74f52003-ed1a-2037-d4e6-aa1e27115803@gmail.com>
 Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 08:29:43 +0000
+Date: Mon, 07 Dec 2026 08:52:22 +0000
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -59,97 +97,60 @@ List-Subscribe: <mailto:mptcp+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:mptcp+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] mptcp: inaccurate commit message and mptcp_init_skb() comment
---
+Hi Paolo,
 
-commit f471bfc071e9b8dd9b1ede8eb86c1d0f88285e6f
-Author: Paolo Abeni <pabeni@redhat.com>
+Thank you for your modifications, that's great!
 
-> mptcp: sync mptcp skb cb layout with tcp one
->
-> The MPTCP protocol uses a significantly different CB layout WRT TCP, as it
-> includes different information and uses 64 bits for the sequence numbers.
->
-> The CB layout changes map_seq and end_seq from u64 to u32, adds a new
-> map_seq64 field to track the full 64-bit DSN, and aligns the existing fla=
-gs
-> field with TCP's tcp_flags offset. Add a build time check to ensure the CB
-> layout matches TCP's layout for the three shared fields: map_seq, end_seq,
-> and flags.
->
-> The 32-bit sequence numbers are safe because the relative distances remain
-> small. For OFO queue skbs, sequence numbers are validated against
-> rcv_wnd_sent in mptcp_data_queue_ofo(), bounded by the TCP-scaled receive
-> window. For receive queue skbs, no window check is performed, but the
-> unsigned offset calculations in __mptcp_recvmsg_mskq() and mptcp_recv_skb=
-()
-> are safe because copied_seq always falls inside or at the edge of the head
-> skb. This ensures that 32-bit arithmetic (comparisons and subtractions)
-> produces correct results even when 64-bit values cross the 2^32 boundary.
->
-> map_seq64 is computed as mptcp_subflow_get_mapped_dsn() in mptcp_init_skb=
-()
-> minus offset, and map_seq is the lower 32 bits.
->
-> The receive path now uses 32-bit before()/after() helpers for most sequen=
-ce
-> comparisons, while map_seq64 is used for window validation and coalescing
-> checks. __mptcp_try_coalesce() gains a map_seq64 contiguity check to ensu=
-re
-> skbs are truly adjacent in the 64-bit DSN space.
->
-> Co-developed-by: Geliang Tang <geliang@kernel.org>
-> Signed-off-by: Geliang Tang <geliang@kernel.org>
-> Signed-off-by: Paolo Abeni <pabeni@redhat.com>
+Our CI did some validations and here is its report:
 
-[Severity: Low]
-Does the last paragraph of the commit message match the actual diff?
+- KVM Validation: normal (except selftest_mptcp_join): Success! =E2=9C=85
+- KVM Validation: normal (only selftest_mptcp_join): Success! =E2=9C=85
+- KVM Validation: debug (except selftest_mptcp_join): Success! =E2=9C=85
+- KVM Validation: debug (only selftest_mptcp_join): Success! =E2=9C=85
+- KVM Validation: btf-normal (only bpftest_all): Success! =E2=9C=85
+- KVM Validation: btf-debug (only bpftest_all): Success! =E2=9C=85
+- Perf: Unstable: regression:sched-baseline(4) validation:sched-loss =
+=E2=9A=A0=EF=B8=8F  (1 improvements, 63 new outliers to review)
+- Task: https://github.com/multipath-tcp/mptcp_net-next/actions/runs/477774=
+70254
 
-No sequence comparisons are converted to 32-bit here: __mptcp_move_skb(),
-__mptcp_ofo_queue(), and mptcp_post_data_fin() still use before64() and
-after64(), while __mptcp_recvmsg_mskq() and mptcp_recv_skb() already used
-32-bit before().
+Initiator: Patchew Applier
+Commits: https://github.=
+com/multipath-tcp/mptcp_net-next/commits/456493d2a133
+Patchwork: https://patchwork.kernel.org/project/mptcp/list/?=
+series=3D1234007
 
-Likewise, __mptcp_try_coalesce() already checked 64-bit contiguity when
-map_seq was a u64, and only switches the field name to map_seq64.  The
-changelog also omits why struct mptcp_skb_cb needs to match
-struct tcp_skb_cb.
 
-[ ... ]
+If there are some issues, you can reproduce them using =
+the same environment as
+the one used by the CI thanks to a docker image, e.=
+g.:
 
-> diff --git a/net/mptcp/protocol.c b/net/mptcp/protocol.c
-> index 3df7f22231119..7d7418c852c79 100644
-> --- a/net/mptcp/protocol.c
-> +++ b/net/mptcp/protocol.c
+    $ cd [kernel source code]
+    $ docker run -v "${PWD}:${PWD}:rw" =
+-w "${PWD}" --privileged --rm -it \
+        --pull always =
+mptcp/mptcp-upstream-virtme-docker:latest \
+        auto-normal
 
-[ ... ]
+For more details:
 
-> @@ -431,10 +431,11 @@ static void mptcp_init_skb(struct sock *ssk, struct=
- sk_buff *skb, int offset,
-> =20
->  	/* the skb map_seq accounts for the skb offset:
->  	 * mptcp_subflow_get_mapped_dsn() is based on the current tp->copied_seq
-> -	 * value
-> +	 * value; note that end seq number is only available in 32bits format.
->  	 */
-> -	MPTCP_SKB_CB(skb)->map_seq =3D mptcp_subflow_get_mapped_dsn(subflow) -
-> -				     offset;
-> +	MPTCP_SKB_CB(skb)->map_seq64 =3D mptcp_subflow_get_mapped_dsn(subflow) -
-> +				       offset;
-> +	MPTCP_SKB_CB(skb)->map_seq =3D (u32)MPTCP_SKB_CB(skb)->map_seq64;
->  	MPTCP_SKB_CB(skb)->end_seq =3D MPTCP_SKB_CB(skb)->map_seq + copy_len;
->  	MPTCP_SKB_CB(skb)->flags =3D offset ? MPTCP_SKB_CB_F_OFFSET : 0;
->  	MPTCP_SKB_CB(skb)->has_rxtstamp =3D has_rxtstamp;
+    https://github.com/multipath-tcp/mptcp-upstream-virt=
+me-docker
 
-[Severity: Low]
-Is this comment in mptcp_init_skb() accurate?  mptcp_end_seq() still
-provides the full 64-bit end DSN via map_seq64 + skb->len, and
-MPTCP_SKB_CB(skb)->end_seq holds map_seq + copy_len rather than the true
-end sequence number when offset is non-zero.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796629227.gi=
-t.geliang@kernel.org?part=3D6
+Please note that despite all the efforts that have been already=
+ done to have a
+stable tests suite when executed on a public CI like here, =
+it is possible some
+reported issues are not due to your modifications. =
+Still, do not hesitate to
+help us improve that ;-)
+
+Cheers,
+MPTCP GH Action bot
+Bot operated by Matthieu Baerts (NGI0 =
+Core)
