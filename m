@@ -1,52 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796721322;
-	b=T9NsPMLA4iAYUM+j4KbPcIol6beQMApcGs9mIqaTORgg0TYiVWC0VLYBal0yUNkKuZJ4
-	 lF2fLY2QJSJpS5S3PQEixBbMVVMelUsy6rkH+ehMj4l0eWWzwpItbP1mUn7LZjbO2IRzk
-	 F2qMUjMT/gLiDZf7jjHUDY3Ftkq9gVho8N68OcvCd0NNsXGf6pkOj9wrppGIbpMNOYuql
-	 uR1UJoBe1yOtRPLUulWtsINFMTNSTxJVezCZatrJ5AXDsFN8ImrMGEUG6C4HCq4CxWiJH
-	 1raYHmQUyTul3MvQyYMN1vQqwNUPr3HdcuRKn093JaN8mfF/r9h62Yarao9VYZkBasQ==
+	t=1796722414;
+	b=Spa62w0s/XHQ/sNCZ/HhdxEDviBkOocQamVbc+PBKOQi05cMGVI2vwHhwnwCkDRtrv+m
+	 LNHyuXlunsnqAIQxdZYSlHmGzflDC9OghAZk8AwYi4cvxR/qv1QzxwmwUotdDmpOmiZhW
+	 GK9FPy9Q5I54XpkejftnCzdiuX3VgZ/Vb4DimAxBhvMvcHWfiy8zLFSUsc5tBkZ2sIApp
+	 jKisA/8EfJiZhmCTgE5ABh0bN0Fs+VuzT6BpLlIMirvxhjlwJw2n7e2dx8E3R3bRBcnpe
+	 JhsV/5IkwgP+jtBpzqwyh9cv15H5pzYdYx5IpDEalmQwyaGe5GgqSxgortDvXH3LVNg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796721322;
-	h=Received:DKIM-Signature:From:To:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=GyaSg9tQl4cutp/lYT9WQeIr96CciCL06Cf1Sp+HVtA=;
-	b=N6WjHWloqPzA8LsLUlRdsPZou93K8tb71R5N7V3Cdrh/wr26I6E7/G55PV/tAWFac8dn
-	 +AtSIbd8WHFf2CxZAqX7/tawlxdvMKmgc79H2CVAqYftKHjXN3+owyWN/ER3UMfs1+18/
-	 G2WOeebT40G1ENbpmVO7lmFO3w474fivrRUer3hBQzRPbPcx0yrxUb+p/xBuaiEHL0LzS
-	 IHZ0mrHRdn88yHbSEk+cLezvIbi/UWoCErtdiAKy3uFO+6OnajD6I1g/yMsQ+vlHNum2a
-	 92ysG1I2DkSAyXIXNhRfihU1dboTVKvT/69UHg45nPQ/WmxdkFr4fClpVJnu8W+huVw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796722414;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=3UqmbLM4F5p44YLEjmBQE/MFC49PfKRIIxP6huc3M1g=;
+	b=Zn15cPLwRTTfoMWX7iWNOWJGSslJHDJjEYUskCVJe+KbgasSk8wO34JRDlcp9fgqtiGj
+	 3rS5gfVIFRQHaBwqlUkMlC7D3mHZ1pMv/QmZM3xmuehdnQYWvw+CQQFLtvb9M6qaYV9sY
+	 meFvkTwzdHGDfixW2m+iij8lFXYWKUynQWjrECxkhLyQiyHclpiSPdHAAnx7txnCxjxGt
+	 o/uCCsygJOYdGECcHP4xyfiEcvJGaeSsvoRBN15Mz9gkoilAgaeNg6y85rayixhtSNN8e
+	 f6xcVZDJ+8ARei59GTeMsPQEOVVMMIEw7mxEuWtqL5Qt4FnnXqFibindfgao4VI9G+A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="YBA0pIr/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nfcCXYSF;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46003606A31D
-	for <mptcp@lists.linux.dev>; Tue,  8 Dec 2026 09:15:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02AB7606A32D
+	for <mptcp@lists.linux.dev>; Tue,  8 Dec 2026 09:33:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YBA0pIr/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 40F9C1F00936
-	for <mptcp@lists.linux.dev>; Tue,  8 Dec 2026 09:15:20 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nfcCXYSF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7679E1F00A06;
+	Tue,  8 Dec 2026 09:33:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796721322;
-	bh=GyaSg9tQl4cutp/lYT9WQeIr96CciCL06Cf1Sp+HVtA=;
-	h=From:To:Subject:Date:In-Reply-To:References;
-	b=YBA0pIr/Ly2HnU8fpsQrluKhSylrZLeEVHidCe/hkzjfjOheqL2JtJ7aKCZtd1JkO
-	 3HvX72iU+p9iFdwvmJPty7NGc9zDeyNNkgupIutIq5Y0A6fieJddoHiDkyUAZ5iW4s
-	 An1ErK60JObp+zPfBkNpWCw7KiOzAMlzVervkyAoadFwZtqML+sRDM4eJAZrDpBu8h
-	 EcSEofF11h574E6bob+o8ylBwDMZ2MVDWa30cVQHlpnxJDDStXv4CJfIv6YppcQv81
-	 BjA140m6nVL9l+7iw3CATiVKaC8/MTa/mb4Di5lMKOu9rLEZIoJx224qbI6NXIHsaX
-	 ycPGLd7xI2duQ==
-From: Geliang Tang <geliang@kernel.org>
-To: mptcp@lists.linux.dev
-Subject: [PATCH mptcp-next 4/4] mptcp: fix out-of-window DSN check
-Date: Tue,  8 Dec 2026 17:15:12 +0800
-Message-ID: <ac9adea7f5a446f9779f2eb517c6af9b431a9452.1796720923.git.tanggeliang@kylinos.cn>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <cover.1796720923.git.tanggeliang@kylinos.cn>
+	s=k20260515; t=1796722413;
+	bh=3UqmbLM4F5p44YLEjmBQE/MFC49PfKRIIxP6huc3M1g=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=nfcCXYSF03GKtXFe4O1zV6S/1rwVN3NQuwmgdbQv+72DeNut10PYtLf0XPM/xoIHP
+	 mVG641g2xCOEZIVMxJ4g9LB5zrU7Vh99a/NuGR23lvrw7hJ+8aVgEzQ/XrzxkcRnoR
+	 XsDsfOrM215Jt+OaJ/RVe5jt+6HUAU6Vdg+SJlvAdQzIVJGhfNzxCqP+9HmpOquhvZ
+	 zLDNhYwkPxSzfCn+zl6VpL1GqRnNVGefG0hCI/Byht3w2PXKsJRbrnl1yyA0XZ0VN7
+	 5pElBbQJYX+YuAQ5MReeupqFjdZE1dW861ZtwYXBI51d0m7l0nYooWsbtrYq+BwLDP
+	 I15RWOPzYGZhg==
+Message-ID: <sashiko-outbox-256093@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH mptcp-next 2/4] mptcp: count the DATA_FIN in
+ mptcp_inq_hint
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Geliang Tang" <geliang@kernel.org>, mptcp@lists.linux.dev
+In-Reply-To: <ac86030198523fb42bf05ce1983593dcd881e382.1796720923.git.tanggeliang@kylinos.cn>
 References: <cover.1796720923.git.tanggeliang@kylinos.cn>
+ <ac86030198523fb42bf05ce1983593dcd881e382.1796720923.git.tanggeliang@kylinos.cn>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -56,54 +60,73 @@ List-Unsubscribe: <mailto:mptcp+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Tue, 08 Dec 2026 09:33:33 +0000
 
-From: Geliang Tang <tanggeliang@kylinos.cn>
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] mptcp: race between mptcp_poll() and mptcp_check_data_fin()
+  on EOF handoff
+--
 
-mptcp_data_queue_ofo() rejects out-of-window skbs with the signed
-comparison after64(end_seq, max_seq). A DSN ahead of the window edge by
-more than 2^63 wraps the signed comparison and is wrongly accepted into
-the out-of-order queue. The check also misses the transient case where
-ack_seq overtakes rcv_wnd_sent, leaving max_seq at or behind ack_seq.
+commit 68102fda04522e52365ced61af9e8e1905544369
+Author: Geliang Tang <geliang@kernel.org>
 
-Replace it with an unsigned distance comparison against ack_seq:
+mptcp: count the DATA_FIN in mptcp_inq_hint
 
-    !after64(max_seq, ack_seq) || end_seq - ack_seq > max_seq - ack_seq
+This commit counts a received DATA_FIN in mptcp_inq_hint() via SOCK_DONE or
+a new mptcp_pending_eof() helper.  It also treats a pending EOF as readable
+in mptcp_stream_is_readable() and as an exit condition in mptcp_recvmsg()
+and mptcp_splice_read().
 
-The distance test catches DSNs arbitrarily far ahead of the window edge,
-and !after64(max_seq, ack_seq) covers the case where the window edge sits
-at or behind ack_seq, where the unsigned distance would be vacuous. The
-MPTCP_MIB_NODSSWINDOW accounting is preserved.
+> diff --git a/net/mptcp/protocol.c b/net/mptcp/protocol.c
+> index f41944dfd8d57..83920fbcf69c9 100644
+> --- a/net/mptcp/protocol.c
+> +++ b/net/mptcp/protocol.c
 
-Fixes: fa3fe2b15031 ("mptcp: track window announced to peer")
-Signed-off-by: Geliang Tang <tanggeliang@kylinos.cn>
----
- net/mptcp/protocol.c | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+[ ... ]
 
-diff --git a/net/mptcp/protocol.c b/net/mptcp/protocol.c
-index 135dacf23325..1e0fceaf7d32 100644
---- a/net/mptcp/protocol.c
-+++ b/net/mptcp/protocol.c
-@@ -316,14 +316,17 @@ static void mptcp_data_queue_ofo(struct mptcp_sock *msk, struct sk_buff *skb)
- 	struct rb_node **p, *parent;
- 	u64 seq, end_seq, max_seq;
- 	struct sk_buff *skb1;
-+	u64 ack_seq;
- 
- 	seq = MPTCP_SKB_CB(skb)->map_seq;
- 	end_seq = MPTCP_SKB_CB(skb)->end_seq;
- 	max_seq = atomic64_read(&msk->rcv_wnd_sent);
-+	ack_seq = READ_ONCE(msk->ack_seq);
- 
- 	pr_debug("msk=%p seq=%llx limit=%llx empty=%d\n", msk, seq, max_seq,
- 		 RB_EMPTY_ROOT(&msk->out_of_order_queue));
--	if (after64(end_seq, max_seq)) {
-+	if (!after64(max_seq, ack_seq) ||
-+	    end_seq - ack_seq > max_seq - ack_seq) {
- 		/* out of window */
- 		mptcp_drop(sk, skb);
- 		pr_debug("oow by %lld, rcv_wnd_sent %llu\n",
--- 
-2.55.0
+> @@ -3712,6 +3721,8 @@ static bool mptcp_stream_is_readable(struct sock *s=
+k)
+>  {
+>  	if (mptcp_epollin_ready(sk))
+>  		return true;
+> +	if (mptcp_pending_eof(sk, NULL))
+> +		return true;
+>  	return sk_is_readable(sk);
+>  }
 
+[Severity: Medium]
+Can lockless mptcp_poll() race with mptcp_check_data_fin() and miss both
+RCV_SHUTDOWN and mptcp_pending_eof()?
+
+CPU0                              CPU1
+mptcp_poll()
+  READ_ONCE(sk->sk_shutdown) /* 0 */
+                                  mptcp_check_data_fin()
+                                    WRITE_ONCE(msk->ack_seq, ...)
+                                    WRITE_ONCE(msk->rcv_data_fin, 0)
+                                    sk->sk_shutdown |=3D RCV_SHUTDOWN
+                                    sock_set_flag(sk, SOCK_DONE)
+  mptcp_stream_is_readable()
+    mptcp_pending_eof()  <-- returns false
+
+With an empty receive queue, a non-blocking poll() right after recvmsg()
+reported TCP_CM_INQ =3D=3D 1 can return 0 instead of EPOLLIN | EPOLLRDNORM.
+
+Even if mptcp_poll() checked mptcp_pending_eof() first,
+mptcp_check_data_fin() advances msk->ack_seq and clears msk->rcv_data_fin
+before setting RCV_SHUTDOWN and SOCK_DONE, with no separating write barrier.
+
+On fallback, mptcp_close_ssk() also runs __mptcp_subflow_disconnect() ->
+tcp_disconnect(msk->first, 0) after mptcp_check_data_fin(), clearing
+SOCK_DONE on msk->first so mptcp_check_fin_eof() can return false while
+mptcp_poll() still uses the stale sk_shutdown =3D=3D 0.
+
+Setting RCV_SHUTDOWN and SOCK_DONE followed by smp_wmb() before clearing
+msk->rcv_data_fin and advancing msk->ack_seq in mptcp_check_data_fin(),
+paired with checking mptcp_pending_eof() before reading sk->sk_shutdown (or
+re-checking RCV_SHUTDOWN after smp_rmb()), would close this window.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796720923.gi=
+t.tanggeliang@kylinos.cn?part=3D2
