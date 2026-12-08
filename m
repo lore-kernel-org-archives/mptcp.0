@@ -1,49 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796733008;
-	b=YVUpWnJOr1d25ILM/jsNXfYMnJz+QNsWOifnhONMOtv6CNPVsPZqGSDzO02itGnOjB9n
-	 PI8NmrPW4M58oTJfjNli2bntC/YM9ddYfU5qsQClfFXTvImTOvMqTpUsdDRuWqnr+qRd5
-	 +gX9Bg7h52sp+Ch7fGFYn1pDZi3rZxm8cG1z6FCVtvse9DUGKy7C2RLpEINIivsnIvyxC
-	 PxFQYvqQhKVfIhEEDZ5x1zTYHnyGu5lLup+cHKwzK7HiqDt0b2LqtFIZgYa5wWEWs+TJ5
-	 acOEjKZc9PKcQ5V7uGNiVxm+26Dq4xx0yd2n24QxSCsizxAWOefzrdkS0KSjs+qbLVg==
+	t=1796765430;
+	b=Hr+TkMizZmqvS5LJSTepeyZT5xJrPQaNo5te2kO59ciGax9B/qpJ0XWB2oNkalt/kuho
+	 zpHHtGXvT9670mTkH93QlSK62ajXBGzoqVrVvr5aKWdJRqfuB+x75XOjwVW4/AUrLe26I
+	 /WJZPwxVjN4BQGNfztSEh5gRIYCiRvGsHm/LT2wo3+EflMMGSd5X84JpbFnqH0Ry0s6QX
+	 0ddqJuesdgDzSORUw78KB5HrnIqT5ZCDOL2u3IoRWESfP89qKtWau5ll9VuSYM9hBkX0G
+	 YSStZ/pBmcrlYjNObNF5+zld/8eMMfuvhFFEq3j/HX3Pa+I9jQXq4MIjZno7qNoHA8g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796733008;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=ZNdzXg28kpfBjYePxFAst0RpN1eeQeV7TU/ov7+VN2g=;
-	b=YmQN13dlUMsekDb2P8M31RJ1brXJuDfmXHOVKWpI9iXaZSiLMH5IscmAOD+LlNxumP+X
-	 JswAJc1TeSnH6rpiN+iIgI9cG74YoUib+Li3MwsaMUmeTfbcEuWuV9o1MEHEMyXvH9lo/
-	 z621Z9A62cN7JzqIxVmVxCNceEu3rweUghh4iVNLEqUYeYKsutqlIsMm2U6FsuLC0Yusm
-	 DrEPgNWYxxUTDWb8CgrdVsQuzrjK6VtghxHQu9OEQRQlkvdH2gCOwfAcQ/7MdITE4oPWm
-	 cpQIA87UpuLro2ZeP9lT8rkI01shMeqxTyESRZaBulbkXlQlJ0xcqOtk3nPQI/S9Pxw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796765430;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=yirtttjiGaakOW+eCKHWAhA19s+SYXT4SRL1cvqIYoE=;
+	b=Z+rkMou/x6/83Q9ioXnnPXX+28yr/9XjPAb0215yIqoSTTxck+SqATJNpc3lXXytMXeT
+	 wRsK9rZakehk6hytE27kI3sI0H5Lt0cwDSZLKQju7NAO2NvOBbK0+zAVibABnBZ6fH2xY
+	 hPGQVtdB5pNyWMpkStGCE9mTsZVhBM3vI9pQamA9cNeSW5m0KpuWjp7GXfhYR7pBpuRzx
+	 1hDYGUaESCtmH8MKwfD0WCkNZN6HaAUPcd4A8kMLzBfW111B3AHsx7FALBSooojrN1fyl
+	 3KzPSPDwC5D0Bp9uy91LFSpBjSWIP/eJwip6x+pQIXBTHK1vlLgpZdxZ11mWgpxY53A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NANqzZJy;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JTNXeYGK;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 620BF606A334;
-	Tue,  8 Dec 2026 12:30:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 803F0606A32D
+	for <mptcp@lists.linux.dev>; Tue,  8 Dec 2026 21:30:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NANqzZJy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E20A81F0092B;
-	Tue,  8 Dec 2026 12:30:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JTNXeYGK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ED47D1F00936;
+	Tue,  8 Dec 2026 21:30:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796733008;
-	bh=ZNdzXg28kpfBjYePxFAst0RpN1eeQeV7TU/ov7+VN2g=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=NANqzZJyd8uKUelq3SjvVblOW7uCZURWMogaZrO1CUv4/qKiPOF8GnQvFe9SJPCSQ
-	 f9HxthNJczwCI+ImlBy5lFgysZllv/fzQPxCL81w9UlsEekdk14Ad9AldnrqOpVJt5
-	 MXQVweVs/1fwoaU0PsF/HZl9ERFlyyznMpp/0lM8HeHh73d0GikM2K284CHwKrtddZ
-	 FmnbAY5lsws/cSCFhOnCLF9FRGCOQbIp+hLHhYcwhN1TUG3QoZoZO/D8Cnj9dlLjbO
-	 WkE0O2mJ4I5eseTyOe1Aq+HIVLbYkVqiNwSlR7wzJVqf224Q7IhHReOpzYbnGUXrM5
-	 XeNWk+Mx3deZw==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id D3C813808236;
-	Tue,  8 Dec 2026 12:30:07 +0000 (UTC)
+	s=k20260515; t=1796765430;
+	bh=yirtttjiGaakOW+eCKHWAhA19s+SYXT4SRL1cvqIYoE=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=JTNXeYGKEKcMXPPvvYT/rESRPJDH96nFTdD9KG53iJzV/cHfIiI3BbsfBc2ULfT7O
+	 ddUxjeIdvnFgHRGeZuOwGzhTH2DohpFXZkEH3pgPFu87M2WYNzBE4paT5/5nphuWzb
+	 3YyHK1PbMHd89JAS0+lfqICqf+WlK7svDK3aW9ZtTUYqxiNP6P8STp0ae6kaTOjcYO
+	 RSLItvErrfQKxVrEETKQMtCfVu3li5MlpDU8Ph+7mYkmal1LXsC2nKPOeslnM1pHZb
+	 R2a0I1IIR7y5AJVfF6tyB579HOO8W7mKgnjYUuqQZJ6jwzy3BEcXCXEuo7ifW1kO0m
+	 a2aJB1iF+GRrA==
+Subject:
+ Re: [PATCH mptcp-next v31 1/6] mptcp: count the DATA_FIN in mptcp_inq_hint
+From: netdev-bot+sashiko@kernel.org
+To: geliang@kernel.org
+Cc: mptcp@lists.linux.dev, kuba@kernel.org
+Date: Tue, 08 Dec 2026 21:30:29 +0000
+Message-ID: <179676542947.3145.11880939115893993262@kernel.org>
+In-Reply-To: <95e997da6e0a914ce9c0d008bd1939fd8e66009d.1796629227.git.geliang@kernel.org>
+References: <95e997da6e0a914ce9c0d008bd1939fd8e66009d.1796629227.git.geliang@kernel.org>
+X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -53,64 +61,132 @@ List-Unsubscribe: <mailto:mptcp+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net 0/9] mptcp: misc fixes for v7.4-rc7
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179673300665.679787.13089612821020779073.git-patchwork-notify@kernel.org>
-Date: Tue, 08 Dec 2026 12:30:06 +0000
-References: 
- <20261202-net-mptcp-misc-fixes-7-4-rc7-v1-0-9f03efcb1a17@kernel.org>
-In-Reply-To: 
- <20261202-net-mptcp-misc-fixes-7-4-rc7-v1-0-9f03efcb1a17@kernel.org>
-To: Matthieu Baerts <matttbe@kernel.org>
-Cc: martineau@kernel.org, geliang@kernel.org, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
- horms@kernel.org, dcaratti@redhat.com, netdev@vger.kernel.org,
- mptcp@lists.linux.dev, stable@vger.kernel.org, yimingqian591@gmail.com,
- mason@kernel.org
 
-Hello:
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-This series was applied to netdev/net.git (main)
-by Paolo Abeni <pabeni@redhat.com>:
+Low priority / nit picks for your consideration:
 
-On Wed, 02 Dec 2026 22:29:30 +0100 you wrote:
-> Here are some unrelated fixes:
-> 
-> - Patch 1: avoid a warning when removing MPTCP endpoints in a specific
->   case. A fix for a fix introduced in v6.18 and backported to v5.15.
-> 
-> - Patches 2-5: do not reset an orphan while it can still send its data,
->   also after a fallback, but limit it with a closed window, and count it
->   as TCP does, so that tcp_max_orphans limits it too. Also return EOF
->   after a DATA_FIN followed by a reset, as TCP does. Fixes for v5.11.
-> 
-> [...]
+- [Low] This patch adds a new "readable EOF" state: a DATA_FIN that is
+  pending but not yet processed (mptcp_pending_eof() is true,…
+- [Low] In mptcp_inq_hint() (net/mptcp/protocol.c), the new comment "Like
+  TCP, keep the hint non-zero when only EOF is left." copies the wording…
 
-Here is the summary with links:
-  - [net,1/9] mptcp: pm: kernel: c-flag: keep local_addr_used in sync
-    https://git.kernel.org/netdev/net/c/0311dc00b4c1
-  - [net,2/9] mptcp: keep an orphan while it can send its data
-    https://git.kernel.org/netdev/net/c/f5b764f45072
-  - [net,3/9] mptcp: limit an orphan probing a zero window
-    https://git.kernel.org/netdev/net/c/0d3e282cfc35
-  - [net,4/9] mptcp: count orphans as TCP does
-    https://git.kernel.org/netdev/net/c/8d0127f2d6f4
-  - [net,5/9] mptcp: return EOF after a DATA_FIN, as TCP does
-    https://git.kernel.org/netdev/net/c/de40645ec9a2
-  - [net,6/9] mptcp: wake up blocked senders when no sf left
-    https://git.kernel.org/netdev/net/c/9b69b178aa4a
-  - [net,7/9] mptcp: reclaim forward memory after coalescing skbs
-    https://git.kernel.org/netdev/net/c/b59b9d8d190a
-  - [net,8/9] mptcp: don't charge a shared page twice at accept()
-    https://git.kernel.org/netdev/net/c/224b44824737
-  - [net,9/9] mptcp: don't charge the backlog twice at accept()
-    https://git.kernel.org/netdev/net/c/29062f1e5fc6
+--
 
-You are awesome, thank you!
+mptcp: count the DATA_FIN in mptcp_inq_hint
+
+This patch makes mptcp_inq_hint() count the DATA_FIN byte (+1) when
+SOCK_DONE is set or when the new mptcp_pending_eof() helper reports a
+pending EOF. It also makes mptcp_recvmsg() and mptcp_splice_read() treat
+a pending EOF as an exit condition, so they don't wait for mptcp_worker().
+
+> diff --git a/net/mptcp/protocol.c b/net/mptcp/protocol.c
+> index 14fca55d46199..fd714a5a56778 100644
+> --- a/net/mptcp/protocol.c
+> +++ b/net/mptcp/protocol.c
+
+[ ... ]
+
+> @@ -2480,22 +2491,16 @@ static bool mptcp_move_skbs(struct sock *sk)
+>  static unsigned int mptcp_inq_hint(const struct sock *sk)
+>  {
+>  	const struct mptcp_sock *msk = mptcp_sk(sk);
+> -	const struct sk_buff *skb;
+> +	u64 hint_val = mptcp_data_avail(msk);
+>  
+> -	skb = skb_peek(&sk->sk_receive_queue);
+> -	if (skb) {
+> -		u64 hint_val = mptcp_data_avail(msk);
+> -
+> -		if (hint_val >= INT_MAX)
+> -			return INT_MAX;
+> -
+> -		return (unsigned int)hint_val;
+> -	}
+> +	if (hint_val >= INT_MAX)
+> +		return INT_MAX;
+>  
+> -	if (sock_flag(sk, SOCK_DONE))
+> -		return 1;
+> +	/* Like TCP, keep the hint non-zero when only EOF is left. */
+> +	if (sock_flag(sk, SOCK_DONE) || mptcp_pending_eof(sk, NULL))
+> +		hint_val += 1;
+
+[Severity: Low]
+This isn't a bug, but the comment only covers the empty-queue case.
+
+The code adds the FIN byte whenever SOCK_DONE is set or an EOF is pending,
+including while data is still queued, so the hint becomes data_avail + 1.
+That is the case the "expected=51 actual=50" reproducer in the commit
+message is about.
+
+Could the comment say that the FIN byte is counted on top of any queued
+data, as TCP does?
+
+>  
+> -	return 0;
+> +	return (unsigned int)hint_val;
+>  }
+>  
+>  static int mptcp_recvmsg(struct sock *sk, struct msghdr *msg, size_t len,
+> @@ -2544,6 +2549,10 @@ static int mptcp_recvmsg(struct sock *sk, struct msghdr *msg, size_t len,
+>  		if (!list_empty(&msk->backlog_list) && mptcp_move_skbs(sk))
+>  			continue;
+>  
+> +		/* A pending EOF acts like a FIN at the queue tail. */
+> +		if (mptcp_pending_eof(sk, NULL))
+> +			break;
+> +
+
+[Severity: Low]
+Should mptcp_poll() also report this pending-EOF state as readable?
+
+With this change, mptcp_recvmsg() and mptcp_splice_read() return EOF and
+mptcp_inq_hint() reports 1 while a DATA_FIN is pending but not yet
+processed. At that point RCV_SHUTDOWN and SOCK_DONE are still clear.
+
+This window comes from move_skbs_to_msk(), which leaves the DATA_FIN to
+the worker:
+
+net/mptcp/protocol.c:move_skbs_to_msk() {
+    ...
+	if (mptcp_pending_data_fin(sk, NULL))
+		mptcp_schedule_work(sk);
+	return moved;
+}
+
+The reader can drain the receive queue before mptcp_worker() runs
+mptcp_check_data_fin(). In that case mptcp_poll() only checks:
+
+	if (shutdown & RCV_SHUTDOWN)
+		mask |= EPOLLIN | EPOLLRDNORM | EPOLLRDHUP;
+
+	if (state != TCP_SYN_SENT && state != TCP_SYN_RECV) {
+		mask |= mptcp_check_readable(sk);
+
+Here mptcp_check_readable()->mptcp_epollin_ready() returns false because
+mptcp_data_avail() is 0.
+
+So poll() says the socket is not readable. Meanwhile recv() or splice()
+would return 0 without blocking, and the last TCP_CM_INQ cmsg said 1.
+
+With TCP, tcp_fin() sets RCV_SHUTDOWN when it processes the FIN, so
+tcp_poll() and tcp_recvmsg() agree.
+
+A level-triggered application that polls before each read would wait
+until the worker sets RCV_SHUTDOWN and wakes it via mptcp_close_wake_up().
+
+Before this patch, recvmsg() returned -EAGAIN, poll() reported not
+readable and the hint was 0, so all three agreed. The later patches in
+the series don't seem to change mptcp_poll() or mptcp_epollin_ready().
+
+>  		/* only the MPTCP socket status is relevant here. The exit
+>  		 * conditions mirror closely tcp_recvmsg()
+>  		 */
+
+[ ... ]
+
 -- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
-
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/cover.1796629227.git.geliang%40kernel.org
