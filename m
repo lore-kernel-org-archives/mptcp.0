@@ -1,55 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796722575;
-	b=GVcYvujERF/jtQOYcbrLGmbTTt4MSsUd3j7Z5Tm0TvO4O9grfdUsKUUJWcAw2Qe//MdX
-	 Kep/49tzhx8Vu8/BGRxBU4+7aadbIM4NJfprUe3PKWc/J4+8YcpLAYrxbr+aoOmlRwBC4
-	 T3faxicIbG8w7alSgoGIGrnDQaugdd9qGNcijN/rnWQMgefRHsiLtNhW0Irrk/eteuhP8
-	 HosnQdj8zcUAWJzcn7Z+H8yoxFp6jjFKM6FKkOjZfys7kGBYi8V6soIB3eF67KJt72oof
-	 kUsrMAgcURqWo6lMpb4kfgZYfSLQbshdJs8XruKBlEMm4umcGS2te89uVT1KlOIg6Fg==
+	t=1796725293;
+	b=zwgQH7UyeKZmnSmQ/ILkxP6n48Afa9YDYLqHdLtfQ/1xHYcLA5MVS+lyrwvAnPf/7cGD
+	 NfDQJNkk41FlAv8gK1XI820yYrLuRh/9QZBVAnpN7WTjqjAvA2rqN9oug3gVdJKzJiNom
+	 sFnnUQhGx2D6wKZAev/AFUW5twRHe55Y0CE1yLXSX6e3Fmnzu7+MMs+zDNA04om9DVqmh
+	 Xq6V51ycj4+alPOwGN3Y/IEMTc6W22gjsxp6sZ9JyRAjolgWtAFcLfXXWfDCjjAoPvTmu
+	 DUb30iJHN38SGb2zSKiWj5+Oy1Xp9TJYWC+W7Aen0gIOsoPvD32de4W00QoiJI1ZdSw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796722575;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=IjBzQdKvVE6wVNhUw6Yb9FUcmZ4KwPF278b9IzwPcbo=;
-	b=DSgvUYpZsfqrRvT/S+k9YpE1XKj/MH8HZ8aiwx6Qw07FRmWGRqeo/OW5aFTQP0RAMD/g
-	 GTqUtyOJIPhWXjw4QiZ+AcYZnbbc8kob13m2yLFgpbWLqkujSl9F+u9D2mfSAOA2/FbJf
-	 TLkMGK0qiRhUZXjjhxMUXMeSV0zJNTUAOmh8ahdt/tpalSOAiP5C8sFyUarrc0efqFPmO
-	 d1xyApBSuEht+TzrkXF4rYRRkq75b55LrSimHvqB0q7dkhhfd4F3nXCzIvX0Mz54p5KZs
-	 ywQeRdXuOBCNsCNnun3JeI6OvI7DxHdDrMlTVsVHO2fFQUeTV66Y8zdNeymrX5rLuHw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796725293;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Reply-To:
+	 In-Reply-To:References:Subject:Message-ID:Content-Transfer-Encoding:
+	 Date:MIME-Version:Content-Type;
+	bh=iZnxk1sfkvmHW0VNmKHstr6jhG2AYe4X7vZhxfdqsN8=;
+	b=gc6IlsWiUg7StFrwPhiTkwBePNMAzcAbzmHn/b8e+xTLrfMP5eDGI1xPrVd78eyitTiq
+	 SsZLhF7spdLSBlPUc0uk/RcLn9/N3C4x6b5YcS/FrnlmdEjB824iNTa5E/jYfGXKXHdos
+	 lewnA2+SOX7JmMGYssuoE9LlkM9RQxnyp6BSl/cIuhoTJpRwY6b9NFYGd3egLygqSbUvu
+	 2szRbwKmdUpCxewfRxZUXfM4OFfGxdo7c2GCe/ME5sAVBiVvZrCaOSJZW35NQ2n9nNi8V
+	 GmVIHolmYVgYifEHN5bxqJ1T8tFVmdE1MVOWpSAXER8He5oZUXZdSlNDUdQM200Rdpg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e3GR0sKU;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QtNi0M6n;
+	arc=none smtp.remote-ip=209.85.215.170
+Received: from mail-pg1-f170.google.com (mail-pg1-f170.google.com [209.85.215.170])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13EFB606A68E
-	for <mptcp@lists.linux.dev>; Tue,  8 Dec 2026 09:36:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDC6D606A31D
+	for <mptcp@lists.linux.dev>; Tue,  8 Dec 2026 10:21:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EDC6D606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e3GR0sKU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 887C01F00A13;
-	Tue,  8 Dec 2026 09:36:14 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796722574;
-	bh=IjBzQdKvVE6wVNhUw6Yb9FUcmZ4KwPF278b9IzwPcbo=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=e3GR0sKUpEKHRjQMIRXG7yHsOF0lvAQVx8otk60a4/8TAOPikuvAIZvtpI4QqZb41
-	 WHPhF27Rig+0MLyjl+N4h9rr0wswmQyr0b9+WrNYCRho/EG8gwuRz0xzqUdSXSITLL
-	 AVLX8W1+d26pO/ChLiTFSRk2Bad7Zq6ee9rIK/NWFz70rz3M/St0Z4Im/7m76lHexP
-	 yaHhjBXq9n2SY9BjdnwrSzQ2TQdgbdlO6ZphB2GnAn8huFpPZOT9FxU8iX2OeU7McC
-	 bBf9sSPC/TppZ0HnIS77FrqtXcZn+Ef4VQfNC/51ScTt9j2mwkr/S8hbS0utBsEoQw
-	 Fknhj0eqSX7pg==
-Message-ID: <sashiko-outbox-256113@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH mptcp-next 3/4] mptcp: drop skbs beyond the DATA_FIN
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Geliang Tang" <geliang@kernel.org>, mptcp@lists.linux.dev
-In-Reply-To: <0739070b53ea011fd0a38fdcce4b9e4d408247ef.1796720923.git.tanggeliang@kylinos.cn>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QtNi0M6n
+Received: by mail-pg1-f170.google.com with SMTP id 41be03b00d2f7-cded697ba49so259419a12.1
+        for <mptcp@lists.linux.dev>; Tue, 08 Dec 2026 02:21:32 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796725292; x=1797330092; darn=lists.linux.dev;
+        h=content-type:mime-version:date:content-transfer-encoding:message-id
+         :subject:references:in-reply-to:reply-to:cc:to:from:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=iZnxk1sfkvmHW0VNmKHstr6jhG2AYe4X7vZhxfdqsN8=;
+        b=QtNi0M6nTLVmhaEds/pYc4Tpl2clk+NOG+vY5ykpIKKe4vL33CgOyDAlAzwlH/PwZe
+         MtPPkXIPq6oQfgiKRBJH9Z0KeZqX0cDjmvmTHbNPTDIL0MLTBMIOPDMgeBpX9Xq+9GuT
+         MOPmii6Sp77PDk2ieZT2f+wmQ0k7ApK3QEwDnxQZJCGDwrEtgOKsM6rNncMaGm3OZtre
+         rxKQ9AiPkRhq4/xqW91oP63x5meLEAV8EQQ1Y8dTaqDya4Gl8bM+d5CLLQ3/3YQKnm8o
+         A0XP8Ty3+5vCKxSx3iymimh/HsnJWpQ8+I0AKA/OrSDtkTcDe50PJlkeb7qkiUd8o/mZ
+         LKKg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796725292; x=1797330092;
+        h=content-type:mime-version:date:content-transfer-encoding:message-id
+         :subject:references:in-reply-to:reply-to:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=iZnxk1sfkvmHW0VNmKHstr6jhG2AYe4X7vZhxfdqsN8=;
+        b=OgGEWTmiDTk9s8hgaH3CYxSkCbvwyfk1bGkvqEBUtEzW6lR+y2LFxSO5FlyxpTQyaI
+         p6ibHQ6jZKPQZksp6AOdvxd1n+SqN3+G/QGWtoMxeVlggENs3zymmoMKlJoH9R5cDmVJ
+         kI4uE0/FGvaczF6DOt1HCgFlKeV29YVplBVdiA97Fh+dgBx4FWRzFYtWcyA+dYdZ0uOz
+         9bvhHMRFqgN9xIx9SLeEyAL8ewuKKa5td2skpWEuNowfpPG2gTxUQCWfzYJ+cvnCo2Se
+         hW46EXEthCtdBEY4wi4ldy45cNWWsqDFBL9bnoGel4b8cT8BySinXQV6Wamr9uZmBg2C
+         o6GA==
+X-Gm-Message-State: APuU4Z8sGgiGn5sr5nVUKcwNUIwK64kGokZwDfjQsNxwy5PuHrGNgTZi
+	OrJVNmnYr7YaoZKqyqzi8Y8bF5mtdTSwl4n2vecXCRhEP2zhuc4y1tB23k+y
+X-Gm-Gg: AZFdTZeI1IxCo+9LUV/r4b7qbE7GE/YENbUlK7rpdDORrp2RfbL+BdoA6RcsAXBDzTv
+	R0hRnJ0FwTuX40TSln0rw6FhpfFp267ubXwaiTrerMmgP2G2govM5xdJXIoQGYh1TyYqawZEO/b
+	yFLEPAdiszRymGhsNOgaUBiDPLKg7EzIEBQA74kkqJ8JpXCmgGIU3/y8ZD+iltaSU7K5jigg1bi
+	SUltfiBp2Xmq/CpRY+JHdnzeVBnyJbPfwe2WL4rKXmiJTlU/S7Uydo+G1gcGyvBs7Z1yUJz2w7N
+	po7kGMhu3EAknEF/0JkoXsWlyGyEwl1dik3/G/IjCEOUGVa7GGvkcCZ2gZQWFPH3Yk3lHAc7251
+	AtdGxvpXn0RfLB0LB0vGzZ4RaEGeDQYAEhnWXwXhjI1JyA78n3w+MS6CQIWTqwLPXMo2Otfgmoe
+	AbH8vnFUmIz3JZCSo3TQnPy0OioAE4XHSLyX7HJXJ+47Hl3cR8JT7aXPwWEQki8G+OoCy8l0UqW
+	J0w5ZKvCgZCCtpCac+sDSCVowAZTI6Fpgql9e9hPyjiFelv4GSa4/UQTluHm6C32SXNNx9BI2Lx
+	fS1kBMPYpofOc7yIxXyUvwn4OZ5+WLx2WgV40NDa0XcLBY90cz6oYDKT+0oHRZU7
+X-Received: by 2002:a05:6a20:431b:b0:3eb:4b16:1afb with SMTP id adf61e73a8af0-4156241af35mr14120482637.56.1796725291916;
+        Tue, 08 Dec 2026 02:21:31 -0800 (PST)
+Received: from github.com ([172.215.231.152])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce1625bf431sm1426577a12.17.2026.12.08.02.21.31
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 02:21:31 -0800 (PST)
+From: MPTCP CI <wpasupplicant.patchew@gmail.com>
+To: Geliang Tang <tanggeliang@kylinos.cn>
+Cc: mptcp@lists.linux.dev
+Reply-To: mptcp@lists.linux.dev
+In-Reply-To: <cover.1796720923.git.tanggeliang@kylinos.cn>
 References: <cover.1796720923.git.tanggeliang@kylinos.cn>
- <0739070b53ea011fd0a38fdcce4b9e4d408247ef.1796720923.git.tanggeliang@kylinos.cn>
-Content-Type: text/plain; charset=utf-8
+Subject: Re: [PATCH mptcp-next 0/4] Fixes for DATA_FIN
+Message-ID: <120f2d68-eb56-5414-a7ba-791c3b51e735@gmail.com>
 Content-Transfer-Encoding: quoted-printable
+Date: Tue, 08 Dec 2026 10:21:30 +0000
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -59,129 +97,61 @@ List-Unsubscribe: <mailto:mptcp+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 09:36:14 +0000
+Content-Type: text/plain; charset=utf-8
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [High] mptcp: coalescing across DATA_FIN causes mptcp_post_data_fin()
-  to drop data
-- [Medium] mptcp: post-DATA_FIN OoO skbs stay stranded in
-  out_of_order_queue
-- [Medium] mptcp: pre-DATA_FIN duplicates miscounted as DataFinDrop
-  after DATA_FIN
-- [Low] mptcp: commit message cites nonexistent /proc/net/mptcp for
-  DataFinDrop
---
+Hi Geliang,
 
-commit a6e70cb1d1f1633c4588a8e03863267792a82fca
-Author: Geliang Tang <geliang@kernel.org>
+Thank you for your modifications, that's great!
 
-mptcp: drop skbs beyond the DATA_FIN
+Our CI did some validations and here is its report:
 
-This commit adds mptcp_post_data_fin() and calls it from
-__mptcp_move_skb() and __mptcp_ofo_queue() to drop skbs that arrive
-after a consumed DATA_FIN or extend past a pending rcv_data_fin_seq,
-recording those drops in a new DataFinDrop MIB counter.
+- KVM Validation: normal (except selftest_mptcp_join): Success! =E2=9C=85
+- KVM Validation: normal (only selftest_mptcp_join): Success! =E2=9C=85
+- KVM Validation: debug (except selftest_mptcp_join): Success! =E2=9C=85
+- KVM Validation: debug (only selftest_mptcp_join): Success! =E2=9C=85
+- KVM Validation: btf-normal (only bpftest_all): Success! =E2=9C=85
+- KVM Validation: btf-debug (only bpftest_all): Success! =E2=9C=85
+- Perf: Unstable: error:sched-mem-pressure regression:sched-bidir =
+regression:sched-loss(2) regression:sched-mem-pressure =
+regression:sched-serverlim =E2=9A=A0=EF=B8=8F  (1 improvements, 80 new =
+outliers to review)
+- Task: https://github.com/multipath-tcp/mptcp_net-next=
+/actions/runs/48030403291
 
-> Add a DataFinDrop MIB counter and increment it at both drop sites, so
-> these drops are visible in /proc/net/mptcp instead of only sk_drops.
+Initiator: Patchew Applier
+Commits: https://github.com/multipath-tcp/mptcp_net-next/commits/6d42890fd7=
+9a
+Patchwork: https://patchwork.kernel.org/project/mptcp/list/?=
+series=3D1235434
 
-[Severity: Low]
-Should this refer to /proc/net/netstat instead of /proc/net/mptcp?
-mptcp_snmp_list is exported under MPTcpExt via mptcp_seq_show() in
-netstat_seq_show(), and there is no /proc/net/mptcp entry.
 
-[ ... ]
+If there are some issues, you can reproduce them using =
+the same environment as
+the one used by the CI thanks to a docker image, e.=
+g.:
 
-> diff --git a/net/mptcp/protocol.c b/net/mptcp/protocol.c
-> index 83920fbcf69c9..135dacf23325d 100644
-> --- a/net/mptcp/protocol.c
-> +++ b/net/mptcp/protocol.c
-> @@ -452,6 +452,23 @@ static void mptcp_init_skb(struct sock *ssk, struct =
-sk_buff *skb, int offset,
->  	skb_dst_drop(skb);
->  }
-> =20
-> +static bool mptcp_post_data_fin(struct sock *sk, const struct sk_buff *s=
-kb)
-> +{
-> +	const struct mptcp_sock *msk =3D mptcp_sk(sk);
-> +
-> +	/* A consumed DATA_FIN ends the byte stream. */
-> +	if ((READ_ONCE(sk->sk_shutdown) & RCV_SHUTDOWN) &&
-> +	    ((1 << inet_sk_state_load(sk)) &
-> +	     (TCPF_CLOSE_WAIT | TCPF_LAST_ACK | TCPF_CLOSING | TCPF_CLOSE)))
-> +		return true;
+    $ cd [kernel source code]
+    $ docker run -v "${PWD}:${PWD}:rw" =
+-w "${PWD}" --privileged --rm -it \
+        --pull always =
+mptcp/mptcp-upstream-virtme-docker:latest \
+        auto-normal
 
-[Severity: Medium]
-Can this branch miscount legitimate pre-DATA_FIN duplicates as
-DataFinDrop?
+For more details:
 
-Both __mptcp_move_skb() and __mptcp_ofo_queue() call
-mptcp_post_data_fin() before their MPTCP_MIB_DUPDATA checks.  Because
-this branch returns true unconditionally once DATA_FIN is consumed,
-any racing duplicate is counted as DataFinDrop instead of DuplicateData.
+    https://github.com/multipath-tcp/mptcp-upstream-virt=
+me-docker
 
-This can happen on a multi-subflow connection when a reinjected final
-segment passes subflow_data_ready() before mptcp_data_lock is taken and
-reaches __mptcp_move_skb() after mptcp_check_data_fin() has consumed the
-DATA_FIN.  Running the duplicate check first would avoid the miscount.
 
-> +	if (!READ_ONCE(msk->rcv_data_fin))
-> +		return false;
-> +
-> +	smp_rmb(); /* pair with smp_wmb in mptcp_update_rcv_data_fin */
-> +	/* Keep ack_seq from advancing past a pending DATA_FIN. */
-> +	return after64(MPTCP_SKB_CB(skb)->end_seq, READ_ONCE(msk->rcv_data_fin_=
-seq));
-> +}
+Please note that despite all the efforts that have been already=
+ done to have a
+stable tests suite when executed on a public CI like here, =
+it is possible some
+reported issues are not due to your modifications. =
+Still, do not hesitate to
+help us improve that ;-)
 
-[Severity: High]
-Will dropping a whole skb that straddles rcv_data_fin_seq lose valid
-pre-DATA_FIN data when coalescing merged it with a post-DATA_FIN skb?
-
-While sock_owned_by_user(sk) is true, __mptcp_add_backlog() coalesces
-adjacent skbs from the same subflow without checking
-mptcp_post_data_fin().  A valid final segment [100, 150) with DATA_FIN
-at 150 followed by [150, 200) merges into [100, 200) on backlog_list.
-
-When the backlog drains into __mptcp_move_skb(), mptcp_post_data_fin()
-drops the entire merged skb.  The valid bytes [100, 150) are lost and
-msk->ack_seq stays stuck at 100, so mptcp_pending_data_fin() never fires
-and the connection stalls.
-
-The same occurs when mptcp_data_queue_ofo() coalesces pre- and
-post-DATA_FIN skbs before DATA_FIN arrives.  Also, __mptcp_add_backlog()
-only short-circuits TCP_CLOSE, so it keeps queueing post-DATA_FIN skbs
-in TCP_CLOSE_WAIT, TCP_LAST_ACK, and TCP_CLOSING.
-
-[ ... ]
-
-> @@ -904,6 +927,13 @@ static bool __mptcp_ofo_queue(struct mptcp_sock *msk)
->  		p =3D rb_next(p);
->  		rb_erase(&skb->rbnode, &msk->out_of_order_queue);
-> =20
-> +		/* The DATA_FIN may have arrived after this skb was queued. */
-> +		if (unlikely(mptcp_post_data_fin(sk, skb))) {
-> +			MPTCP_INC_STATS(sock_net(sk), MPTCP_MIB_DATAFINDROP);
-> +			mptcp_drop(sk, skb);
-> +			continue;
-> +		}
-
-[Severity: Medium]
-Does dropping a post-DATA_FIN skb here leave remaining post-DATA_FIN
-skbs stranded in msk->out_of_order_queue?
-
-Just above this check, __mptcp_ofo_queue() breaks out of the loop once
-map_seq is after msk->ack_seq.  Because dropping a post-DATA_FIN skb
-leaves msk->ack_seq unchanged, any subsequent uncoalesced skb or skb
-past a sequence gap stops the walk immediately.
-
-mptcp_check_data_fin() does not purge msk->out_of_order_queue when
-consuming the DATA_FIN, so those skbs stay charged to sk_rmem_alloc
-until mptcp_destroy_common() runs, and DataFinDrop is not incremented
-for them.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796720923.gi=
-t.tanggeliang@kylinos.cn?part=3D3
+Cheers,
+MPTCP GH Action bot
+Bot operated by Matthieu Baerts (NGI0 =
+Core)
