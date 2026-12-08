@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796721319;
-	b=a9+g2e1qGcBSwefedPcR7YyaBGQ6cwWxXfJ95Z982kePZ4rMI/YarpNxgwYKNH475NPe
-	 iyZz7h4mCywZH1juQpo1XPWxYFKNO5XmuQ3Stwd0I0Lu7UQ84aNiARBvVSBgvEIl1Lz1P
-	 rCvV1USXXRNfcmsAK64gX2EtQsiZHASiKh49ZUH1PYHI4G+R08vdxOTiBk3SNnkafdeie
-	 TWCyeOyHk3zpAvPxiZT+1TNmHOZCS/gAxfVxE680TEIqafEdr6f18/gnhM8itY9YPbPa1
-	 qsJKhQ0ARh+ra2NT6/HrIbwy3sfDITmNcg35GkN9vcTiDZZZD8tVjlGnmaJf6V+5uZQ==
+	t=1796721321;
+	b=yFVpJ8N7yJtqOlRHlKpnW5E6jb/Xmie1XUpWxKRzpCnEEkSIMKESKwBcZrfMuWkIA4DT
+	 9QDyQ7vcuWY3J9wVsEg5fjermqaCZj5042PVNUNZ1ZfE742sRQ64HC3ZERtra9QBQuXLA
+	 Cbn9TnfdTjIRgjJh5rxW04CXqsXaghVM2pl3v2218OqSXBATI6f8vMpKwmn4elqteFszX
+	 5NfzfD3Ss49UmS6QY6W2tr8RK08Rca7f+qOrJbTD3+jaBhi8NbnIFXQBOx7WPv6hEL9k2
+	 mIEp/WYmMhvGQ8dHLMxtGwgBki5HmggO+BplV1KWvUk3ZwAY5dGjyaUZasRuku6W7Bg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796721319;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796721321;
 	h=Received:DKIM-Signature:From:To:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=0BvjjYqs5cFngO+kQ+zoG70ASldnA/FKlXleVfvDRAI=;
-	b=NBUQlLJUCMgztvGnfbAxmVpeGaLFCNE0I7uXavjWEgJOr0RPEG7+TxpC+RxPvZRxTtsy
-	 T5OABxPkMF9ijMgLQjcTrmDqlZgqU1Vat1kIfiaZmvVIANA7Wqe4xpDCTSKC9Ez1TLYAF
-	 UMHvbUbbDF6WFy60Qbz0kTQVRyg9P/3xT/ltQ+n9yFqAQTp4iZMlzS2JNs8ImFbQq9s24
-	 lytfIC/jMLbzlLuh5pyqPfvzAwUPs2R7y0fSdMetwYSpawxjpr27/9+rd3gyKEv6yJZqY
-	 4bXbeaPgosIW4ZiBJHF+QGyStJbC4Gb57Vpf6os3pFfRqVDv+LDGVBmrpY8JlYnYLeg==
+	bh=dai2nXKNxptTsyEX94ND775esWp3Pzrq2tPg7A1fGxE=;
+	b=DmTx91zf70vix7sD7rlVRWB1VU+Z8MHGfT+B7C/7IG8XcRjACJQgTXJLUsObd0W78Ttu
+	 5qlSn2JQEjPwa+lMBQPP7yoZ0C3IywoDYfXxVDRKdhpQHW8f/dygxI8+LtIubz6HEuxo+
+	 gI6c6j7ZqlTK4Nexpnjt1/qJe14bYaHKSg+XhVtNkihwlvKybYRNsHuIxHwxjxyX7NmLT
+	 cJ9PMuAyqsW2SqYhCwMvM8/dST6XJA42982MwFzgg3+7hS5083jYNgU+cQbO8E8LznEk1
+	 YW7xXlE/sC2E/y+lWHE6bGK9AQZmolrhShKHt7wBwvi1jC1z6uLzhhoJXN5+EvGfvWQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=byOZXS7a;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KawiSMHd;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 797D4606A32F
-	for <mptcp@lists.linux.dev>; Tue,  8 Dec 2026 09:15:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D1AF606A31D
+	for <mptcp@lists.linux.dev>; Tue,  8 Dec 2026 09:15:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=byOZXS7a
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2F2121F00A12
-	for <mptcp@lists.linux.dev>; Tue,  8 Dec 2026 09:15:17 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KawiSMHd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B25111F00A07
+	for <mptcp@lists.linux.dev>; Tue,  8 Dec 2026 09:15:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796721319;
-	bh=0BvjjYqs5cFngO+kQ+zoG70ASldnA/FKlXleVfvDRAI=;
+	s=k20260515; t=1796721320;
+	bh=dai2nXKNxptTsyEX94ND775esWp3Pzrq2tPg7A1fGxE=;
 	h=From:To:Subject:Date:In-Reply-To:References;
-	b=byOZXS7aTXeFtK2wWWWGIdh5JbPdvNHy44dEI+Bb/6djAP4BhlgXGbGAqY8SA1yMo
-	 hLn3NNbT6Hek+0/alFi0Nhs7faP7U5xDBNH2IPlg3vRfv8H6qNqNvDZ13RialQ7haE
-	 lBvd/mBdlC/79xthNMy0Pk6Re6Ilm5mS2436ypBmvpz2oAuMvxFA1RLGdMLFXnQFSW
-	 Pwxe1IKQZQ8tqikhTy6qx9Tgp41ZmsNp9XISkibldAkH0P2K7hrJtBayv/L+lJ29Yf
-	 jL73GGXiVFVs0zaRWURoIqPXJqTYR2y4kEKI4zT18z0Lwz5hqO+YiK1TcrDHzgVaYQ
-	 BZxlT8E7Wy8fA==
+	b=KawiSMHdlr7jL4+dV7FQv0gRBbJBV70id7TCifaT+w36AgpYZJuGjUYnPxEeazUOr
+	 5htZL+rRu5ku7I73eO3aSGiqT2dpk8XcS4F8nKaqW+JlHw1U7PXiGgUerLkdiKwrQJ
+	 LTjC1B7fObWoxBY1rFgzHFMXdHOEKOYt+hCdHoxC1/OURWAL54U3xtRCj6fjts5NES
+	 M6WqaIlzHnzxBD4rtmIwiYIVzW8v8olmy4VmuwcuFrZKrRCSpUu7cNgWJBmT4pXlGR
+	 m+DuOgdhUZ9mSkvTcEVUhNKvAs0y9bXwd+qhDz6b7vCPZkIgk/UF2Mb0uyF9WO+rCW
+	 PNzWsN/OpImCA==
 From: Geliang Tang <geliang@kernel.org>
 To: mptcp@lists.linux.dev
-Subject: [PATCH mptcp-next 2/4] mptcp: count the DATA_FIN in mptcp_inq_hint
-Date: Tue,  8 Dec 2026 17:15:10 +0800
-Message-ID: <ac86030198523fb42bf05ce1983593dcd881e382.1796720923.git.tanggeliang@kylinos.cn>
+Subject: [PATCH mptcp-next 3/4] mptcp: drop skbs beyond the DATA_FIN
+Date: Tue,  8 Dec 2026 17:15:11 +0800
+Message-ID: <0739070b53ea011fd0a38fdcce4b9e4d408247ef.1796720923.git.tanggeliang@kylinos.cn>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <cover.1796720923.git.tanggeliang@kylinos.cn>
 References: <cover.1796720923.git.tanggeliang@kylinos.cn>
@@ -60,143 +60,113 @@ Content-Transfer-Encoding: 8bit
 
 From: Geliang Tang <tanggeliang@kylinos.cn>
 
-mptcp_inq_hint() uses mptcp_data_avail(), which does not count the
-DATA_FIN. With TCP, the FIN is counted in the TCP_CM_INQ hint until it
-is read.
+A misbehaving peer can send data past the DATA_FIN sequence number.
+Such data is accepted by the receive path: __mptcp_move_skb() queues it
+when in sequence, and __mptcp_ofo_queue() splices it in from the
+out-of-order queue. Either way ack_seq advances past rcv_data_fin_seq.
 
-Add the FIN byte (+1) when SOCK_DONE is set or the new mptcp_pending_eof()
-helper reports a pending EOF. It uses mptcp_check_fin_eof(), shared with
-mptcp_check_data_fin(), so on fallback the FIN is counted only after
-tcp_fin() set SOCK_DONE on the first subflow, not on a RST-induced
-emulated DATA_FIN.
+mptcp_pending_data_fin() only fires when ack_seq equals rcv_data_fin_seq
+exactly, so once ack_seq overshoots it the DATA_FIN is never processed
+and the connection stalls. Data arriving after the DATA_FIN has been
+consumed could likewise be queued and read past the end of the stream.
 
-The RX path may leave the DATA_FIN to the worker. Treat a pending EOF as
-an exit condition in mptcp_recvmsg() and mptcp_splice_read(), and let
-mptcp_stream_is_readable() return true on it, so the read paths and
-mptcp_poll() report the data or EOF consistently with the hint, without
-waiting for mptcp_worker() to set RCV_SHUTDOWN.
+Add mptcp_post_data_fin() and call it in __mptcp_move_skb() and
+__mptcp_ofo_queue() to drop such skbs: it returns true once the DATA_FIN
+has been consumed (RCV_SHUTDOWN in a closing state), or while a DATA_FIN
+is pending and the skb ends after rcv_data_fin_seq. This keeps ack_seq
+from advancing past a pending DATA_FIN. A skb straddling the DATA_FIN is
+a protocol violation, so it is dropped as a whole.
 
-Keep the 'seq' parameter of mptcp_pending_eof() for subsequent patches.
+Add a DataFinDrop MIB counter and increment it at both drop sites, so
+these drops are visible in /proc/net/mptcp instead of only sk_drops.
 
-Reproduced with new Packetdrill tests checking TCP_CM_INQ with a DATA_FIN,
-or a FIN after fallback to TCP:
-
-  mptcp_inq_hint.pkt:37: runtime error in recvmsg call: Bad data in cmsg 0: expected=51 actual=50
-  fallback_fin.pkt:19: runtime error in recvmsg call: Bad data in cmsg 0: expected=51 actual=50
-
-Co-developed-by: Paolo Abeni <pabeni@redhat.com>
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
+Fixes: 3721b9b64676 ("mptcp: Track received DATA_FIN sequence number and add related helpers")
 Signed-off-by: Geliang Tang <tanggeliang@kylinos.cn>
-Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
 ---
- net/mptcp/protocol.c | 48 +++++++++++++++++++++++++++-----------------
- 1 file changed, 30 insertions(+), 18 deletions(-)
+ net/mptcp/mib.c      |  1 +
+ net/mptcp/mib.h      |  1 +
+ net/mptcp/protocol.c | 30 ++++++++++++++++++++++++++++++
+ 3 files changed, 32 insertions(+)
 
+diff --git a/net/mptcp/mib.c b/net/mptcp/mib.c
+index 608cb568897c..9532b93a0e00 100644
+--- a/net/mptcp/mib.c
++++ b/net/mptcp/mib.c
+@@ -95,6 +95,7 @@ static const struct snmp_mib mptcp_snmp_list[] = {
+ 	SNMP_MIB_ITEM("BacklogDrop", MPTCP_MIB_BACKLOGDROP),
+ 	SNMP_MIB_ITEM("RcvPruned", MPTCP_MIB_RCVPRUNED),
+ 	SNMP_MIB_ITEM("OFOPruned", MPTCP_MIB_OFOPRUNED),
++	SNMP_MIB_ITEM("DataFinDrop", MPTCP_MIB_DATAFINDROP),
+ };
+ 
+ /* mptcp_mib_alloc - allocate percpu mib counters
+diff --git a/net/mptcp/mib.h b/net/mptcp/mib.h
+index 34a065b9e8dd..beefb4095342 100644
+--- a/net/mptcp/mib.h
++++ b/net/mptcp/mib.h
+@@ -98,6 +98,7 @@ enum linux_mptcp_mib_field {
+ 	MPTCP_MIB_BACKLOGDROP,		/* Backlog over memory limit */
+ 	MPTCP_MIB_RCVPRUNED,		/* Dropped due to memory constraints */
+ 	MPTCP_MIB_OFOPRUNED,		/* MPTCP-level OoO queue pruned */
++	MPTCP_MIB_DATAFINDROP,		/* Skbs dropped at DATA_FIN */
+ 	__MPTCP_MIB_MAX
+ };
+ 
 diff --git a/net/mptcp/protocol.c b/net/mptcp/protocol.c
-index f41944dfd8d5..83920fbcf69c 100644
+index 83920fbcf69c..135dacf23325 100644
 --- a/net/mptcp/protocol.c
 +++ b/net/mptcp/protocol.c
-@@ -566,9 +566,9 @@ static void mptcp_check_data_fin_ack(struct sock *sk)
+@@ -452,6 +452,23 @@ static void mptcp_init_skb(struct sock *ssk, struct sk_buff *skb, int offset,
+ 	skb_dst_drop(skb);
  }
  
- /* can be called with no lock acquired */
--static bool mptcp_pending_data_fin(struct sock *sk, u64 *seq)
-+static bool mptcp_pending_data_fin(const struct sock *sk, u64 *seq)
- {
--	struct mptcp_sock *msk = mptcp_sk(sk);
++static bool mptcp_post_data_fin(struct sock *sk, const struct sk_buff *skb)
++{
 +	const struct mptcp_sock *msk = mptcp_sk(sk);
- 
- 	if (READ_ONCE(msk->rcv_data_fin) &&
- 	    ((1 << inet_sk_state_load(sk)) &
-@@ -588,6 +588,18 @@ static bool mptcp_pending_data_fin(struct sock *sk, u64 *seq)
- 	return false;
- }
- 
-+static bool mptcp_check_fin_eof(const struct mptcp_sock *msk)
-+{
-+	return !__mptcp_check_fallback(msk) ||
-+	       (msk->first && sock_flag(msk->first, SOCK_DONE));
-+}
 +
-+static bool mptcp_pending_eof(const struct sock *sk, u64 *seq)
-+{
-+	return mptcp_pending_data_fin(sk, seq) &&
-+	       mptcp_check_fin_eof(mptcp_sk(sk));
-+}
-+
- static void mptcp_set_datafin_timeout(struct sock *sk)
- {
- 	struct inet_connection_sock *icsk = inet_csk(sk);
-@@ -717,8 +729,7 @@ static void mptcp_check_data_fin(struct sock *sk)
- 
- 		WRITE_ONCE(sk->sk_shutdown, sk->sk_shutdown | RCV_SHUTDOWN);
- 		/* on fallback, also emulated after a reset: check for a FIN */
--		if (!__mptcp_check_fallback(msk) ||
--		    (msk->first && sock_flag(msk->first, SOCK_DONE)))
-+		if (mptcp_check_fin_eof(msk))
- 			sock_set_flag(sk, SOCK_DONE);
- 		smp_mb__before_atomic(); /* SHUTDOWN must be visible first */
- 
-@@ -2480,22 +2491,16 @@ static bool mptcp_move_skbs(struct sock *sk)
- static unsigned int mptcp_inq_hint(const struct sock *sk)
- {
- 	const struct mptcp_sock *msk = mptcp_sk(sk);
--	const struct sk_buff *skb;
--
--	skb = skb_peek(&sk->sk_receive_queue);
--	if (skb) {
--		u64 hint_val = mptcp_data_avail(msk);
-+	u64 hint_val = mptcp_data_avail(msk);
- 
--		if (hint_val >= INT_MAX)
--			return INT_MAX;
--
--		return (unsigned int)hint_val;
--	}
-+	if (hint_val >= INT_MAX)
-+		return INT_MAX;
- 
--	if (sock_flag(sk, SOCK_DONE))
--		return 1;
-+	/* Like TCP, count the FIN byte on top of any queued data. */
-+	if (sock_flag(sk, SOCK_DONE) || mptcp_pending_eof(sk, NULL))
-+		hint_val += 1;
- 
--	return 0;
-+	return (unsigned int)hint_val;
- }
- 
- static int mptcp_recvmsg(struct sock *sk, struct msghdr *msg, size_t len,
-@@ -2544,6 +2549,10 @@ static int mptcp_recvmsg(struct sock *sk, struct msghdr *msg, size_t len,
- 		if (!list_empty(&msk->backlog_list) && mptcp_move_skbs(sk))
- 			continue;
- 
-+		/* A pending EOF acts like a FIN at the queue tail. */
-+		if (mptcp_pending_eof(sk, NULL))
-+			break;
-+
- 		/* only the MPTCP socket status is relevant here. The exit
- 		 * conditions mirror closely tcp_recvmsg()
- 		 */
-@@ -3712,6 +3721,8 @@ static bool mptcp_stream_is_readable(struct sock *sk)
- {
- 	if (mptcp_epollin_ready(sk))
- 		return true;
-+	if (mptcp_pending_eof(sk, NULL))
++	/* A consumed DATA_FIN ends the byte stream. */
++	if ((READ_ONCE(sk->sk_shutdown) & RCV_SHUTDOWN) &&
++	    ((1 << inet_sk_state_load(sk)) &
++	     (TCPF_CLOSE_WAIT | TCPF_LAST_ACK | TCPF_CLOSING | TCPF_CLOSE)))
 +		return true;
- 	return sk_is_readable(sk);
- }
++	if (!READ_ONCE(msk->rcv_data_fin))
++		return false;
++
++	smp_rmb(); /* pair with smp_wmb in mptcp_update_rcv_data_fin */
++	/* Keep ack_seq from advancing past a pending DATA_FIN. */
++	return after64(MPTCP_SKB_CB(skb)->end_seq, READ_ONCE(msk->rcv_data_fin_seq));
++}
++
+ static bool __mptcp_move_skb(struct sock *sk, struct sk_buff *skb)
+ {
+ 	u64 copy_len = MPTCP_SKB_CB(skb)->end_seq - MPTCP_SKB_CB(skb)->map_seq;
+@@ -460,6 +477,12 @@ static bool __mptcp_move_skb(struct sock *sk, struct sk_buff *skb)
  
-@@ -5016,7 +5027,8 @@ static ssize_t mptcp_splice_read(struct socket *sock, loff_t *ppos,
- 		} else if (!ret) {
- 			if (spliced)
- 				break;
--			if (sock_flag(sk, SOCK_DONE))
-+			if (sock_flag(sk, SOCK_DONE) ||
-+			    mptcp_pending_eof(sk, NULL))
- 				break;
- 			ret = sock_error(sk);
- 			if (ret)
+ 	mptcp_borrow_fwdmem(sk, skb);
+ 
++	if (unlikely(mptcp_post_data_fin(sk, skb))) {
++		MPTCP_INC_STATS(sock_net(sk), MPTCP_MIB_DATAFINDROP);
++		mptcp_drop(sk, skb);
++		return false;
++	}
++
+ 	if (MPTCP_SKB_CB(skb)->map_seq == msk->ack_seq) {
+ 		/* in sequence */
+ insert:
+@@ -904,6 +927,13 @@ static bool __mptcp_ofo_queue(struct mptcp_sock *msk)
+ 		p = rb_next(p);
+ 		rb_erase(&skb->rbnode, &msk->out_of_order_queue);
+ 
++		/* The DATA_FIN may have arrived after this skb was queued. */
++		if (unlikely(mptcp_post_data_fin(sk, skb))) {
++			MPTCP_INC_STATS(sock_net(sk), MPTCP_MIB_DATAFINDROP);
++			mptcp_drop(sk, skb);
++			continue;
++		}
++
+ 		if (unlikely(!after64(MPTCP_SKB_CB(skb)->end_seq,
+ 				      msk->ack_seq))) {
+ 			mptcp_drop(sk, skb);
 -- 
 2.55.0
 
