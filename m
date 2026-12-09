@@ -1,52 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796799449;
-	b=VIW/YCBzC5M3xfRBFofJVv3i+VO6FH4qG+yLcxV0PnoXkKKcvJEjWkrm03+JVHFQLBT0
-	 vaNRAgFBEC5cZdpgQhR9EgFTF3E3nwrSQnISlsFrl83Gv80A2wAolIl4d1dNTI6I4rqsY
-	 P94DbgmQldg/jdkDNnoHDKwoKHy1sS+aoFlCt7HF2ktyoW89+uCN7Yty1iXxp0g0EMLL3
-	 /uhTu0joSvXih+Zoq2QnGFQhuRx/XRIcXSp80w1BYNUFFgeIoK0BizzZcFnuSkrylDXRd
-	 ucFClZbZjB/46TfC/Y7TkKZctov8we9IDZkpvc4Q7FmqY78bbZ7WrImlAXJAxyM81VA==
+	t=1796799872;
+	b=xuHOQd0xfr2Dr51jC+j1GlidrIMGtHkViPZdk/TbP+NNrd98Gdfgiy/Moj6WXLOnINex
+	 9DbOewJMX++rkFJi/rjrHftocp/1IZ+mEKWjhX/zsgpZ1sKbnk2QSdHpPCiiU1lEvWK/x
+	 vVlATs+WqjiDUTQmKWB8qGbaTO13IfXFelr+PHc8/ifxnxu3wWD9mF/UrL+8IajXPhRIH
+	 lQVcMhLGqdHR8TwunRHYnM+usPjAvgyn7F27QF2V3UfKOODDeecV9IvCoLScN+qaP9bgc
+	 VuubRasigOLL/8ALuEySCBiGpS3fnYjVcNEGSjlTfF9P1aXZuAF3PoEW0c3k7boUmFQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796799449;
-	h=Received:DKIM-Signature:From:To:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=0ZyATnmVPVWXy0qPB5ed2fe5bO4SuYgmpsmK1gjwIUQ=;
-	b=rEVqulct6LAXeYrimjEyhYHi8IZqARwVmBMwnaxX/QA8bRxuCrJ79cMH8BFoRaZOifgz
-	 cP2SStpJCaK9Ir28XIq8APUg4VM2KqK0QPI0QJB0jmKB9P3bTz9WBEliFnTry05mGI5N9
-	 6rF6JHVPSu5AyfFJ9eUVq30YRQDgvQbAIsUsbAd9qJ0EOtlKVDDPCVdIptmE+Ipv+14ac
-	 WrIyM7L5jMeC26izqYoYkjjIm+Hw4LJ43xgE/Rj/Yh/jGUdhVsi0WAYgemMu6QzI6fxmp
-	 kVQnxg88BXzhPna5IIOSGoyG88Dnzr5IBXi8DRed0NbSk+nVgoceu8QDDYL9ZbGWO9A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796799872;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=TJygWPDAbbMpYxgK8Vx/lVKstjzrF8Fve8NhZyPmJKk=;
+	b=AWt4mTYh2izpYAOcQ65n6bfZ5go+X7FukaNm2FhHFhu0b/Kt/0JYJZmBu6lZ7IdWIUt/
+	 EvMrDcZ3r6Kx7RogTIARaR+cNyGDHgO4gY6+2UyBEs0RxRjQLN+k8H4U+kA1A7pJGNwn1
+	 JO7ng73PtbQtY0ekK+eqBKWOc6AkZbxfglgJCt/Rh9olmjFlLgvRSG+baE+IDmZogoy8S
+	 m5xIZfeGuIeboAAvUHsmvnNyG/j/ZGOPHbpZsqGQ5wMUdB8sS4rcQpByfeoa4WCVpT0eD
+	 l25bFkA6Rrwa1gkfj0eqpkU1wzHMY5FbIiujPPejHjaW1nDl65vvWUDGoBQytpofaVg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kSFGXEGr;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZGBXLMKB;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2CD0606A31D
-	for <mptcp@lists.linux.dev>; Wed,  9 Dec 2026 06:57:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87023606A31D
+	for <mptcp@lists.linux.dev>; Wed,  9 Dec 2026 07:04:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kSFGXEGr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B2E721F0092B
-	for <mptcp@lists.linux.dev>; Wed,  9 Dec 2026 06:57:27 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZGBXLMKB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EC2221F0092B;
+	Wed,  9 Dec 2026 07:04:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796799448;
-	bh=0ZyATnmVPVWXy0qPB5ed2fe5bO4SuYgmpsmK1gjwIUQ=;
-	h=From:To:Subject:Date:In-Reply-To:References;
-	b=kSFGXEGrK61i9u7ILMJG2C64edZv6m5f1AjQY1lDEWd/83K5Rt+e36Ul+r45Dut5t
-	 DBlhkTWMArSrAAp8cAv7i6HB2hUZK02EhOGIs3Z6nGc15OIUQIp0JH/LMdS4hZv5R9
-	 UG00rQWPDDzU6FgSnuNUZGP82jjE6O4nuK2lhfpgbbo8LWLtJ/+SSbBMNG2GFfUnm7
-	 wOsos20C5rA6TgNJRSG3QZ0iVlzNMzHG2VCgeze0/oj2b+YND7/1AVrXbG8s+Ssxar
-	 66fWvunjv76wMV2Ru7sB5CzxcTo3mKMAxFiGFxkgZy7688u6qkFgyM55Ya5XR6yhJV
-	 cKkzd33o4kWvw==
-From: Geliang Tang <geliang@kernel.org>
-To: mptcp@lists.linux.dev
-Subject: [PATCH mptcp-next v13 10/10] mptcp: forward ICMP errors to the msk error queue
-Date: Wed,  9 Dec 2026 14:57:08 +0800
-Message-ID: <decf23dcf7a339cc94492dd72bb4d4956625d713.1796798997.git.tanggeliang@kylinos.cn>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <cover.1796798997.git.tanggeliang@kylinos.cn>
+	s=k20260515; t=1796799872;
+	bh=TJygWPDAbbMpYxgK8Vx/lVKstjzrF8Fve8NhZyPmJKk=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=ZGBXLMKB4BuaVN39b5U86ifVq9X8Qsh2EL1J1yI2Z2oOoAMT6dBtQu+FRH0wOhIfq
+	 /yqOOSRcyAqX8YWl154eJh2dIWXl+lEmQR/dCJXH3ShnU32u2vDjGTkYwGdJ5ZUXWr
+	 18k/AZG3Rx3smwXTClRwvLw6K5pNgtWn5WZ9F3KXOXR6muqkaqhXN7yGsHhp3x3avK
+	 hiQrlwlJpIte22B1kUYDCocBc169CbKr4JIFerC91sTpHZVUhL1r3m5sgmFJ+yoX9Z
+	 YexZtg0cSjYJbBNZg/Ff1NMpJwoNB0x6cSuaNUIGHoMQMyjyfcGmEw9iyIgDlSBhht
+	 WPMuXecJySw1g==
+Message-ID: <sashiko-outbox-258198@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH mptcp-next v13 04/10] skbuff: factor out
+ __skb_can_coalesce_netmem()
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Geliang Tang" <geliang@kernel.org>, mptcp@lists.linux.dev
+In-Reply-To: <3c74ea249ee2d8ec34a9c0748f47ff9e2e6b2686.1796798997.git.tanggeliang@kylinos.cn>
 References: <cover.1796798997.git.tanggeliang@kylinos.cn>
+ <3c74ea249ee2d8ec34a9c0748f47ff9e2e6b2686.1796798997.git.tanggeliang@kylinos.cn>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -56,90 +60,91 @@ List-Unsubscribe: <mailto:mptcp+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Wed, 09 Dec 2026 07:04:31 +0000
 
-Now only TX timestamps are forwarded from the subflow error queues to
-the msk, ICMP errors are dropped. If the application enables IP_RECVERR
-or IPV6_RECVERR before connect(), it can not get any error notification
-when the initial subflow handshake fails. This is different from TCP:
-poll() does not report POLLERR, and recvmsg(MSG_ERRQUEUE) returns EAGAIN.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] skbuff: inaccurate rationale and undocumented
+  __skb_can_coalesce_netmem()
+--
 
-Only the initial subflow sends SYN to the peer that connect() specified,
-so forward its SO_EE_ORIGIN_ICMP/ICMP6 records when the RECVERR option is
-set on the msk. The MP_JOIN handshake errors are kept in the subflow,
-because the legacy RECVERR ABI can not carry the per-subflow peer
-identity. Also document this behavior.
+commit f424e71dc5b2f202bbac9214146a54d6b8009de7
+Author: Geliang Tang <geliang@kernel.org>
 
-Signed-off-by: Geliang Tang <geliang@kernel.org>
----
- Documentation/networking/mptcp.rst |  6 ++++++
- net/mptcp/protocol.c               | 27 ++++++++++++++++++++++-----
- 2 files changed, 28 insertions(+), 5 deletions(-)
+skbuff: factor out __skb_can_coalesce_netmem()
 
-diff --git a/Documentation/networking/mptcp.rst b/Documentation/networking/mptcp.rst
-index b6753ffb9c9a..8f91bb4f41c6 100644
---- a/Documentation/networking/mptcp.rst
-+++ b/Documentation/networking/mptcp.rst
-@@ -126,6 +126,12 @@ Generally, the same value is propagated to all subflows, including the ones
- created after the calls to ``setsockopt()``. eBPF can be used to set different
- values per subflow.
- 
-+Applications can enable ``IP_RECVERR`` or ``IPV6_RECVERR`` before
-+``connect()`` to receive ICMP errors for the initial subflow's handshake.
-+A queued error sets ``POLLERR`` and can be read with ``recvmsg(MSG_ERRQUEUE)``
-+on the MPTCP socket. Errors from MP_JOIN handshakes stay private to the
-+affected subflow.
-+
- There are some MPTCP specific socket options at the ``SOL_MPTCP`` (284) level to
- retrieve info. They fill the ``optval`` buffer of the ``getsockopt()`` system
- call:
-diff --git a/net/mptcp/protocol.c b/net/mptcp/protocol.c
-index 586e03485d77..a63dc316616c 100644
---- a/net/mptcp/protocol.c
-+++ b/net/mptcp/protocol.c
-@@ -920,12 +920,29 @@ static bool __mptcp_ofo_queue(struct mptcp_sock *msk)
- 	return moved;
- }
- 
--static bool mptcp_errqueue_skb_forwardable(const struct sk_buff *skb)
-+static bool mptcp_errqueue_skb_forwardable(const struct sock *sk,
-+					   const struct sock *ssk,
-+					   const struct sk_buff *skb)
- {
--	/* Subflow-level ICMP errors are dropped: the legacy RECVERR ABI
--	 * cannot convey their per-subflow peer identity.
-+	u8 origin = SKB_EXT_ERR(skb)->ee.ee_origin;
-+
-+	if (origin == SO_EE_ORIGIN_TIMESTAMPING)
-+		return true;
-+
-+	/* TCP queues ICMP errors for failed handshakes. Only the initial
-+	 * subflow's SYN was sent to the peer specified by connect().
- 	 */
--	return SKB_EXT_ERR(skb)->ee.ee_origin == SO_EE_ORIGIN_TIMESTAMPING;
-+	if (ssk != mptcp_sk(sk)->first)
-+		return false;
-+
-+	switch (origin) {
-+	case SO_EE_ORIGIN_ICMP:
-+		return inet_test_bit(RECVERR, sk);
-+	case SO_EE_ORIGIN_ICMP6:
-+		return inet6_test_bit(RECVERR6, sk);
-+	default:
-+		return false;
-+	}
- }
- 
- static void __mptcp_subflow_splice_errqueue(struct sock *sk, struct sock *ssk)
-@@ -936,7 +953,7 @@ static void __mptcp_subflow_splice_errqueue(struct sock *sk, struct sock *ssk)
- 		/* sock_queue_err_skb() re-homes skb->sk onto the parent and
- 		 * charges sk_rmem_alloc, bounding the queue by sk_rcvbuf.
- 		 */
--		if (!mptcp_errqueue_skb_forwardable(skb) ||
-+		if (!mptcp_errqueue_skb_forwardable(sk, ssk, skb) ||
- 		    sock_queue_err_skb(sk, skb))
- 			kfree_skb(skb);
- 	}
--- 
-2.55.0
+This commit moves the page and offset contiguity check from
+skb_can_coalesce_netmem() into a new __skb_can_coalesce_netmem() helper
+that omits the skb_zcopy() check.
 
+> skb_can_coalesce_netmem() refuses to coalesce a new fragment into an
+> skb that already carries a zerocopy ubuf. This check protects the
+> existing callers, e.g. TCP, which charge a full PAGE_SIZE of truesize
+> for each zerocopy fragment and never coalesce them.
+
+[ ... ]
+
+> diff --git a/include/linux/skbuff.h b/include/linux/skbuff.h
+> index c609cafc7a14e..e1484290548ee 100644
+> --- a/include/linux/skbuff.h
+> +++ b/include/linux/skbuff.h
+> @@ -4011,11 +4011,9 @@ static inline int __must_check skb_put_padto(struc=
+t sk_buff *skb, unsigned int l
+>  bool csum_and_copy_from_iter_full(void *addr, size_t bytes, __wsum *csum=
+, struct iov_iter *i)
+>  	__must_check;
+> =20
+> -static inline bool skb_can_coalesce_netmem(struct sk_buff *skb, int i,
+> -					   netmem_ref netmem, int off)
+> +static inline bool __skb_can_coalesce_netmem(struct sk_buff *skb, int i,
+> +					     netmem_ref netmem, int off)
+>  {
+> -	if (skb_zcopy(skb))
+> -		return false;
+>  	if (i) {
+>  		const skb_frag_t *frag =3D &skb_shinfo(skb)->frags[i - 1];
+> =20
+> @@ -4025,6 +4023,14 @@ static inline bool skb_can_coalesce_netmem(struct =
+sk_buff *skb, int i,
+>  	return false;
+>  }
+> =20
+> +static inline bool skb_can_coalesce_netmem(struct sk_buff *skb, int i,
+> +					   netmem_ref netmem, int off)
+> +{
+> +	if (skb_zcopy(skb))
+> +		return false;
+> +	return __skb_can_coalesce_netmem(skb, i, netmem, off);
+> +}
+> +
+>  static inline bool skb_can_coalesce(struct sk_buff *skb, int i,
+>  				    const struct page *page, int off)
+>  {
+
+[Severity: Low]
+Is the commit message accurate about what the skb_zcopy() check protects
+against, and should __skb_can_coalesce_netmem() document the preconditions
+callers must uphold?
+
+TCP's MSG_ZEROCOPY path (tcp_sendmsg_locked() -> skb_zerocopy_iter_stream()
+-> zerocopy_fill_skb_from_iter()) does not call skb_can_coalesce*().  It
+already coalesces contiguous slices of the same page and charges size bytes
+rather than PAGE_SIZE when offset_in_page(start) is non-zero.
+
+TCP only calls skb_can_coalesce() on the non-zerocopy (zc =3D=3D 0) path in
+tcp_sendmsg_locked().  The skb_zcopy() guard from 1f8b977ab32d ("sock:
+enable MSG_ZEROCOPY") protects zerocopy ownership and refcount invariants.
+
+An skb can only hold one ubuf_info (enforced in skb_zerocopy_iter_stream()),
+and callers like skb_append_pagefrags() rely on skb_can_coalesce() returning
+false so they call skb_zcopy_downgrade_managed() instead of merging
+non-zerocopy data into a zerocopy fragment.
+
+Adding a short comment on __skb_can_coalesce_netmem() noting that it skips
+skb_zcopy() and requires callers to uphold ubuf_info ownership,
+SKBFL_MANAGED_FRAG_REFS/SKBFL_PURE_ZEROCOPY state, and truesize accounting
+would help prevent future callers from misusing it.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796798997.gi=
+t.tanggeliang@kylinos.cn?part=3D4
