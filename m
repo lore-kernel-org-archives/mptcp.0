@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796810598;
-	b=0tserJPVI0wZjO9kSij6FXaoDc+I45NfIwMFn7Pc5ASErzDKQleCUpkya3dN305fO0P7
-	 bZtPwL1tHuPtMZicG+nVWKZqavcJufl8yMWai8KnXTyEd8Xik6WIOz18hATgj9i/I30MS
-	 iOQdv3AOmRFCMfe13qBz4xYyRUjypZOb5up6GY77aoUFpysMjsa6SGYMVjQHEUGq0oIYm
-	 mHvBL451XErgsKOXgPl8Ulo4YEQ5m5uTUrl1RibfZtbTSJLGVKSRpAaF30BPgDpW0yy5W
-	 hmnZfj78eV/uxElXSMIoqGUngcr8IHW6Z2m4Tfv+G3G3LFjuc5eOylYcdLUzY1sU82g==
+	t=1796810961;
+	b=BdHCxsjB2hpWpOjHf4ldquLHglQuWyPFYJzgtXqtiGDOCto/P2reRqrR6pJAmuh10UVd
+	 /7+PCP118c4mhJwbCx5XIRp3zvEF7TS0YG5fiBA9k+67a5/+rwXviJ7jezmG6nKw3Y7EA
+	 pvHRYtSMqdbNl9DeGCVTssNFgFAzI4+enI4aPXnKk9twFaHY3hcCmldABuM7hYGVZwulr
+	 nWThSMZ6+PjWm7LzNvWKyZNo5SBysM5VX8kyoAhOyYf4ROU33VHoVHF5Mg7UHlCTojaRF
+	 v2lw/wa6k5pIVDH/kT78U6AuZUdKQqr+SOg0ItjFVC9c3I01hOXajz5ihe2l8QUWicA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796810598;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796810961;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=SXvkrnoiW9QX2bMdOd8hW5yKNtS+M1O/KzGcFK7nMLw=;
-	b=y2g61kBJP5PbIoY0xBkRllbhfJ3HxUmGya7NHEKmESZJuZAGhzk6pMfAZYMIiJsFbwz6
-	 4uDb19GRWbECF/2pko0evlJk9E9vVRwDD5+mAAr0Re4xJ3OJjXG/6jFwl4Eb2uV5vg/kB
-	 /ypVGQMvfrQ5KGN/YZouSmTRPyv2ufeo3rM8GzsBypb2CmDq+qa8IfC1Wu4RqxglYghRK
-	 fvvxhrEAayr6kMo478VTa8HIHputsEIhq0DITJFDx8G4InYcB5x91Drb/G1n0zcw8VmIr
-	 LI8+1WakQjj7sZDS4e96zKzdlKIEHLbFRVVU9pyUuKpbfmGFZICsx3WSxVBjP2TqB1w==
+	bh=MnkwNbmocftv0sCuN8WKL2cf/8mR/SK2SUZlqMiDpf0=;
+	b=cuapZ6sg+n42dLaWJNKaWJmDqZbZerf7BAP2qXkHlvAwJ7D+Loa+5BSwEvcmk0O3pAut
+	 cgrtdIefdKnyoQNS+wYFx9BqU4uXgzexvagPr5TBWglwNhAUt/hLZpwKdPGXOgxGlERjs
+	 1Ea87XwrVRVeAVE3Oa+h17kkR7VE2/HDRAmbTqFkbyD8VrA1zdT3vwjFngBW6hYxfesnn
+	 jd+FxUGCShtCM3q38h3iw06FwU113qvuDonVhGafPhyx2KoRp5FP4LeNUPbqP79ilF5Rr
+	 Eg1wcQSSctlqfzVfGuJ7843jL4zPUCXBbCPiVsQfukvBH9TCF5lkp9SAKdrPMh+bl/A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lO3e+03W;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iINxkeee;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3952F606A33E
-	for <mptcp@lists.linux.dev>; Wed,  9 Dec 2026 10:03:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 281E9606A31D
+	for <mptcp@lists.linux.dev>; Wed,  9 Dec 2026 10:09:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lO3e+03W
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0227F1F00936;
-	Wed,  9 Dec 2026 10:03:17 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iINxkeee
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E4A041F00936;
+	Wed,  9 Dec 2026 10:09:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796810598;
-	bh=SXvkrnoiW9QX2bMdOd8hW5yKNtS+M1O/KzGcFK7nMLw=;
+	s=k20260515; t=1796810961;
+	bh=MnkwNbmocftv0sCuN8WKL2cf/8mR/SK2SUZlqMiDpf0=;
 	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=lO3e+03W9HoerV4Gh1CDS1e1K9Ec4/EJ7CLqt6kYI89vwC5BM5Y+eNRryhPPERZlN
-	 BZ1BIpVTVfoKzIYkYeAZIKWA2qqxHnXFi4C5dKNthbHeuO3HtjAgvvxcluX0F2duS9
-	 DRkUgHLjtSrjd3Pm+EVZrTPyH5GI37E9YuM/lrLYctdxYv3S7cRvsoA2QAqtg9O8q3
-	 ygHTBdPqjaU8oofUC9o6hkXT3yz5ZeO+VmMshvcUi/VhtcOXp41/Mwj+qemzQgPQpz
-	 JSCrTPrre+4VWsQNn2wXC/YwUQBRgkFh257kC/TWCwSc08hA+ziFlfZyj84TaQE3Ap
-	 8iste6EwkyrWQ==
-Message-ID: <sashiko-outbox-258460@kernel.org>
+	b=iINxkeeeSxleFVnyKcu6RAOQK/BKIgNVSl8Bf9LRpcUwoD8w9pkTpiWczGS91GwCm
+	 RIuula/5vntAkNUDb58HdpN1zopXDzFEUZWA92JttBNCFAiWKLSf7wvzfRmNpATJCe
+	 qBZQwrUrzsHwr0fnRynJagn5M5ZXReMQuUXnlIJvviKpqSJA/5RqY4cGUP/cztal+o
+	 PJTQ8xF76jpKuoN1nngaRBfMmcM5cNBruuVbzpCx/kt1ypi9C1COrgjNxaKYjLugcb
+	 K7veQ9f5yZcU4LiFFRrUdrC+mjp5uZroB2BAoOzGQzw3eSD1i58QpMqC6upRb02jvz
+	 BiRmprUFpAvkw==
+Message-ID: <sashiko-outbox-258472@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH mptcp-next v14 07/11] mptcp: handle SO_ZEROCOPY in
- setsockopt
+Subject: Re: [PATCH mptcp-next v14 06/11] mptcp: add MSG_ZEROCOPY support
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Geliang Tang" <geliang@kernel.org>, mptcp@lists.linux.dev
-In-Reply-To: <02147b3c03a54149fff5c25ae377b56446fdd06a.1796808587.git.tanggeliang@kylinos.cn>
+In-Reply-To: <e60cea1705960ce608d465ec60340e3e367876a3.1796808587.git.tanggeliang@kylinos.cn>
 References: <cover.1796808587.git.tanggeliang@kylinos.cn>
- <02147b3c03a54149fff5c25ae377b56446fdd06a.1796808587.git.tanggeliang@kylinos.cn>
+ <e60cea1705960ce608d465ec60340e3e367876a3.1796808587.git.tanggeliang@kylinos.cn>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: mptcp@lists.linux.dev
@@ -60,136 +59,216 @@ List-Unsubscribe: <mailto:mptcp+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 10:03:17 +0000
+Date: Wed, 09 Dec 2026 10:09:20 +0000
 
-Thank you for your contribution! Sashiko AI review found 4 potential
+Thank you for your contribution! Sashiko AI review found 5 potential
 issues to consider:
-- [High] mptcp: pure-zerocopy truesize undercount for multi-page folios
-- [Medium] mptcp: failed sendmsg() corrupts zerocopy flag on reused ubuf
-- [Medium] mptcp: data race on uarg->zerocopy in mptcp_sendmsg()
-- [Medium] mptcp: mptcp_pending_tail() defeats zerocopy ubuf reuse and
-  skb coalescing
+- [Critical] mptcp: mptcp_sendmsg_frag() undercharges truesize for
+  multi-page zc frags
+- [Medium] mptcp: failed sendmsg() clears zerocopy flag on reused tail
+  ubuf
+- [Medium] mptcp: raw GUP errors bypass copy fallback in
+  mptcp_sendmsg_zerocopy_iter()
+- [Medium] mptcp: mptcp_pending_tail() defeats ubuf reuse and skb
+  coalescing in mptcp_sendmsg()
+- [Medium] mptcp: data race on uarg_zc->zerocopy in mptcp_sendmsg()
 --
 
-commit 4223d3fcb6b77b51f3866d0ca891b11aa58f4301
+commit bc2fe5abc0c6ca014dbc85736a741e3a0db671b2
 Author: Geliang Tang <geliang@kernel.org>
 
-mptcp: handle SO_ZEROCOPY in setsockopt
+mptcp: add MSG_ZEROCOPY support
 
-This commit enables SO_ZEROCOPY in the MPTCP SOL_SOCKET setsockopt path
-and propagates SOCK_ZEROCOPY to existing and newly synced subflows.
+This commit adds MSG_ZEROCOPY support for MPTCP sockets by pinning user
+pages into mptcp_data_frag entries with a ubuf_info reference and
+propagating zerocopy state to subflow skbs.  It also adds zerocopy memory
+accounting, ubuf reuse across sends, and copy fallback for fastopen and
+page-pinning failures.
 
-> diff --git a/net/mptcp/sockopt.c b/net/mptcp/sockopt.c
-> index 922f6ae5c80cb..3391f7a9d9834 100644
-> --- a/net/mptcp/sockopt.c
-> +++ b/net/mptcp/sockopt.c
-> @@ -184,6 +184,31 @@ static int mptcp_setsockopt_sol_socket_tstamp(struct=
- mptcp_sock *msk, int optnam
->  	return 0;
+> diff --git a/net/mptcp/protocol.c b/net/mptcp/protocol.c
+> index 5ad14dee5c8ec..3f0566d1eb0f8 100644
+> --- a/net/mptcp/protocol.c
+> +++ b/net/mptcp/protocol.c
+
+[ ... ]
+
+> @@ -1573,26 +1597,38 @@ static int mptcp_sendmsg_frag(struct sock *sk, st=
+ruct sock *ssk,
+
+[ ... ]
+
+> +	zc =3D skb_zcopy_pure(skb);
+> +	truesize =3D (!can_coalesce && zc) ? PAGE_SIZE : copy;
+> +
+>  	skb->len +=3D copy;
+>  	skb->data_len +=3D copy;
+> -	skb->truesize +=3D copy;
+> -	sk_wmem_queued_add(ssk, copy);
+> -	sk_mem_charge(ssk, copy);
+> +	skb->truesize +=3D truesize;
+> +	sk_wmem_queued_add(ssk, truesize);
+
+[Severity: Critical]
+Can this undercharge skb->truesize and ssk->sk_wmem_queued when a dfrag
+spans multiple pages?
+
+mptcp_sendmsg_zerocopy_iter() merges contiguous subpages of a multi-page
+folio into a single dfrag with data_len up to MAX_SKB_FRAGS * PAGE_SIZE.
+On a TSO-capable subflow with NETIF_F_SG, copy can be up to
+MPTCP_MAX_GSO_SIZE while truesize only adds PAGE_SIZE, leaving
+skb->truesize smaller than skb->len.
+
+When TCP splits the skb in tso_fragment() or trims it on a partial ACK in
+tcp_trim_head(), subtracting the split or trimmed byte count underflows
+unsigned skb->truesize to ~4 GiB.  __tcp_transmit_skb() then passes that
+wrapped value to refcount_add(skb->truesize, &sk->sk_wmem_alloc), firing
+refcount_warn_saturate(REFCOUNT_ADD_OVF) and leaking the subflow sock;
+driving ssk->sk_wmem_queued negative can also wrap burst + wmem to zero in
+mptcp_subflow_get_send().
+
+Should truesize account for all spanned pages, such as
+PAGE_ALIGN(offset_in_page(offset) + copy), so it is never less than copy?
+
+[ ... ]
+
+> @@ -2115,26 +2151,133 @@ static void mptcp_rps_record_subflows(const stru=
+ct mptcp_sock *msk)
+>  	}
 >  }
 > =20
-> +static int mptcp_setsockopt_sol_socket_zerocopy(struct mptcp_sock *msk, =
-int val)
+> +static ssize_t mptcp_sendmsg_zerocopy_iter(struct sock *sk, struct msghd=
+r *msg,
+> +					   struct ubuf_info *ubuf,
+> +					   u32 copy_limit)
 > +{
-> +	struct mptcp_subflow_context *subflow;
-> +	struct sock *sk =3D (struct sock *)msk;
+
+[ ... ]
+
+> +	pg_len =3D iov_iter_get_pages2(&msg->msg_iter, pages,
+> +				     copy_limit, MAX_SKB_FRAGS, &pg_off);
+> +	if (pg_len <=3D 0) {
+> +		if (pages[0])
+> +			put_page(pages[0]);
+> +		return pg_len ?: -EFAULT;
+> +	}
+
+[Severity: Medium]
+Should negative returns from iov_iter_get_pages2() be normalized to
+-EFAULT here?
+
+iov_iter_get_pages2() propagates raw get_user_pages_fast() errors such as
+-EEXIST from follow_pfn_pte() for readable VM_MIXEDMAP mappings without a
+backing struct page.  Because mptcp_sendmsg() only falls back to copying
+when ret =3D=3D -EFAULT, those calls fail and return -EEXIST to userspace
+instead of falling back to copy, unlike TCP's zerocopy_fill_skb_from_iter().
+
+[ ... ]
+
+> +	if ((msg->msg_flags & MSG_ZEROCOPY) && len) {
+> +		tail =3D mptcp_pending_tail(sk);
+> +		ubuf =3D msg_zerocopy_realloc(sk, len, tail ? tail->ubuf : NULL,
+> +					    false);
+> +		if (!ubuf) {
+> +			ret =3D -ENOBUFS;
+> +			goto do_error;
+> +		}
+> +		zc =3D true;
+> +	}
+
+[Severity: Medium]
+Does mptcp_pending_tail() prevent consecutive sendmsg() calls from reusing
+the tail ubuf and coalescing into the tail subflow skb?
+
+At the end of mptcp_sendmsg(), __mptcp_push_pending() ->
+__subflow_push_pending() clears msk->first_pending to NULL as soon as
+queued dfrags are appended to the subflow write queue, even if the tail
+subflow skb is still unsent (for example under MSG_MORE or TCP_CORK).
+Because mptcp_pending_tail() returns NULL whenever !msk->first_pending,
+the next sendmsg() allocates a new ubuf_info and mptcp_sendmsg_frag() then
+forces tcp_mark_push() and a new skb allocation instead of coalescing.
+
+Inspecting list_last_entry_or_null(&msk->rtx_queue, struct mptcp_data_frag,
+list) under lock_sock(sk) would match TCP's tcp_write_queue_tail() lookup.
+
+>  	if (unlikely(inet_test_bit(DEFER_CONNECT, sk) ||
+>  		     msg->msg_flags & MSG_FASTOPEN)) {
+>  		int copied_syn =3D 0;
+> =20
+> +		if (zc) {
+> +			uarg_to_msgzc(ubuf)->zerocopy =3D 0;
+> +			zc =3D false;
+> +		}
 > +
-> +	if (val !=3D 0 && val !=3D 1)
-> +		return -EINVAL;
-> +
-> +	lock_sock(sk);
-> +	sock_valbool_flag(sk, SOCK_ZEROCOPY, val);
-
-[Severity: High]
-Now that SO_ZEROCOPY makes the MSG_ZEROCOPY transmit path from commit
-"mptcp: add MSG_ZEROCOPY support" reachable, can mptcp_sendmsg_frag()
-underflow skb->truesize on multi-page folios?
-
-When userspace sends a buffer larger than PAGE_SIZE backed by a compound
-folio (such as a 2 MiB transparent huge page),
-mptcp_sendmsg_zerocopy_iter() coalesces contiguous pages of that folio
-into one mptcp_data_frag.  mptcp_sendmsg_frag() then charges only a
-single PAGE_SIZE for the whole multi-page slice:
-
-net/mptcp/protocol.c:mptcp_sendmsg_frag() {
-    ...
-	zc =3D skb_zcopy_pure(skb);
-	truesize =3D (!can_coalesce && zc) ? PAGE_SIZE : copy;
-
-	skb->len +=3D copy;
-	skb->data_len +=3D copy;
-	skb->truesize +=3D truesize;
-	sk_wmem_queued_add(ssk, truesize);
-    ...
-}
-
-That leaves skb->truesize smaller than skb->len.  When tso_fragment() or
-tcp_trim_head() later subtracts the split or trimmed length, unsigned
-skb->truesize underflows to ~4 GiB, which saturates ssk->sk_wmem_alloc
-in __tcp_transmit_skb(), stalls TSQ, and permanently leaks the subflow
-sock.
-
-Charging truesize for all pages spanned by the slice (for example
-PAGE_ALIGN(offset_in_page(offset) + copy)) would preserve
-skb->truesize >=3D skb->len.
+>  		ret =3D mptcp_sendmsg_fastopen(sk, msg, len, &copied_syn);
 
 [Severity: Medium]
-Can a failed MSG_ZEROCOPY sendmsg() clear uarg->zerocopy on a ubuf
-shared with an earlier successful send?
+Can a failed sendmsg() taint a reused tail ubuf with
+SO_EE_CODE_ZEROCOPY_COPIED?
 
-When a previous MSG_ZEROCOPY send leaves a pending dfrag in
-msk->rtx_queue, the next mptcp_sendmsg() can reuse tail->ubuf via
-msg_zerocopy_realloc().  If that second call passes an unmapped buffer,
-mptcp_sendmsg_zerocopy_iter() returns -EFAULT, mptcp_sendmsg() sets
-uarg_to_msgzc(ubuf)->zerocopy =3D 0, and the copy fallback also faults.
-The same happens if MSG_FASTOPEN is passed on an established socket.
+If ubuf was reused from an earlier pending dfrag and
+mptcp_sendmsg_fastopen() fails with copied =3D=3D 0 (for example MSG_FASTOP=
+EN
+on an established socket returning -EINVAL), do_error calls
+net_zcopy_put_abort(), which decrements sk_zckey and uarg_zc->len without
+restoring uarg_zc->zerocopy.  The earlier pure-zerocopy send then
+spuriously receives SO_EE_CODE_ZEROCOPY_COPIED.
 
-do_error then calls net_zcopy_put_abort(ubuf, true), which rolls back
-sk_zckey and uarg->len but leaves zerocopy cleared, so the earlier
-successful send spuriously reports SO_EE_CODE_ZEROCOPY_COPIED.
+The -EFAULT fallback path below has the same issue if
+do_copy_data_nocache() also fails with copied =3D=3D 0.  Deferring clearing
+zerocopy until a fallback copy succeeds, or not reusing tail->ubuf on
+fallback paths, would avoid tainting the earlier send.
+
+[ ... ]
+
+> @@ -2169,6 +2312,24 @@ static int mptcp_sendmsg(struct sock *sk, struct m=
+sghdr *msg, size_t len)
+>  		if (!copy_limit)
+>  			goto wait_for_memory;
+> =20
+> +		if (zc) {
+> +			ret =3D mptcp_sendmsg_zerocopy_iter(sk, msg, ubuf,
+> +							  copy_limit);
+> +			if (ret =3D=3D -EAGAIN || ret =3D=3D -ENOMEM)
+> +				goto wait_for_memory;
+> +			if (ret =3D=3D -EFAULT) {
+> +				if (copied)
+> +					goto do_error;
+> +				uarg_to_msgzc(ubuf)->zerocopy =3D 0;
+> +				zc =3D false;
+> +			} else if (ret < 0) {
+> +				goto do_error;
+> +			} else {
+> +				copied +=3D ret;
+> +				continue;
+> +			}
+> +		}
 
 [Severity: Medium]
-Is there a data race on uarg_zc->zerocopy between mptcp_sendmsg() and
-msg_zerocopy_complete()?
+Can clearing uarg_to_msgzc(ubuf)->zerocopy here race with
+msg_zerocopy_complete() on an in-flight subflow skb?
 
-If an earlier MSG_ZEROCOPY send pushed some fragments onto a subflow
-while leaving later fragments pending in msk->rtx_queue, a subsequent
-mptcp_sendmsg() can reuse tail->ubuf and clear
-uarg_to_msgzc(ubuf)->zerocopy on -EFAULT copy fallback without
-synchronization against softirq completions of the in-flight skbs:
+When ubuf is reused from a pending dfrag, an earlier subflow skb
+referencing the same ubuf may already be in flight and complete on another
+CPU without holding msk's socket lock.  If the current send hits this
+-EFAULT fallback (for example with a readable VM_PFNMAP mapping) or the
+MSG_FASTOPEN path above, the write races with msg_zerocopy_complete():
 
-CPU0 (process, lock_sock(sk))         CPU1 (<softirq>)
-mptcp_sendmsg()
-  ubuf =3D msg_zerocopy_realloc(...)
-  /* reuses tail->ubuf */
-                                      msg_zerocopy_complete(skb, ubuf, true)
-                                        load uarg_zc->zerocopy (1)
-  uarg_to_msgzc(ubuf)->zerocopy =3D 0
-                                        store uarg_zc->zerocopy =3D 1 & true
-                                          <-- lost clear / data race
+CPU0 (mptcp_sendmsg, msk lock)    CPU1 (subflow ACK / TX completion)
+ubuf =3D msg_zerocopy_realloc(...)
+  (reuses tail->ubuf, zerocopy=3D1)
+                                  msg_zerocopy_complete(..., true)
+                                    tmp =3D uarg_zc->zerocopy  // reads 1
+uarg_to_msgzc(ubuf)->zerocopy =3D 0
+                                    uarg_zc->zerocopy =3D tmp & 1
+                                      <-- overwrites 0 back to 1
 
-Because zerocopy is a non-atomic bitfield in struct ubuf_info_msgzc,
-this triggers a KCSAN data race and can lose the 0 write, omitting
-SO_EE_CODE_ZEROCOPY_COPIED even though the second send fell back to
-copying.
-
-[Severity: Medium]
-Does passing mptcp_pending_tail(sk) to msg_zerocopy_realloc() defeat
-ubuf reuse and subflow skb coalescing on consecutive MSG_ZEROCOPY
-writes?
-
-At the end of mptcp_sendmsg(), __subflow_push_pending() pushes the new
-dfrag to the subflow write queue and sets msk->first_pending to NULL
-even when the resulting skb remains unsent at tcp_write_queue_tail(ssk)
-(for example under MSG_MORE or TCP_CORK).  On the next sendmsg(),
-mptcp_pending_tail(sk) returns NULL whenever !msk->first_pending, so
-msg_zerocopy_realloc() allocates a distinct ubuf per syscall.
-
-In mptcp_sendmsg_frag(), skb_zcopy(skb) !=3D dfrag->ubuf then mismatches
-the tail skb and forces tcp_mark_push() and a new skb allocation,
-defeating both ubuf batching and skb coalescing across consecutive
-writes.
+Because msg_zerocopy_complete() performs a non-atomic read-modify-write
+(uarg_zc->zerocopy =3D uarg_zc->zerocopy & success), the store of 0 can be
+lost and __msg_zerocopy_callback() will omit SO_EE_CODE_ZEROCOPY_COPIED
+even though data was copied.  Avoiding tail->ubuf reuse on fallback paths,
+or only clearing zerocopy in msg_zerocopy_complete() when !success on a
+non-bitfield field, would prevent the lost update.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796808587.gi=
-t.tanggeliang@kylinos.cn?part=3D7
+t.tanggeliang@kylinos.cn?part=3D6
