@@ -1,48 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.25
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796819389;
-	b=Vtl1r4bTRNp3kKoeYwaLVN6+Edqs0cY43pdtncIme/lwG9bJ+zZWVXBFbPkV66d/1Vlp
-	 3BtNovkd5SuB55cTJxbi4uUEOADTKp55qHs+YF5o/kaIWJq+zOKt12ML201EEwIggJj0O
-	 jEe0+2QnAm/SfRVf3IDQ0UHENMsYn+KYu9noVfChkviywqD3nfliTx2q3nso6H0CLBw26
-	 BrgaVVoCW5eZ27/+mlqbqEEDKFwdmlR8zbkGlCjcuEXv9dC5E4bOe3R86Tn0XbG4TRHUc
-	 K0E+97xIq7cLmw5Y0MbTXE3tfSd9vx/NCLT1u4vfCtDlOb0W94slXNvYAl1FGU+rUtQ==
+	t=1796831525;
+	b=KHb7+4re3KfF35IV825LLkPB6x029WrhBlurA5bdDFJlx3XNcksIkXEanlPv65e5r/3z
+	 rxwfLG/6AJbqt/pxlBjrY7xHf/WnSGoXytVTW+sDoIjoecvqRcjmNrsJpAl5PkkEiM95c
+	 RFuVNMWt9knJjl3nTVLqGS4TDCEXMwSU0NKrL+DZgjJq4uuAeDt3/wluoBIqhZ0nuCj9D
+	 2QgSlCbGBBRixB60xHPTUDEByYEfHIJDvOZwoH0cD6m/LF4t7CZS44u9DhYhAPE74tnFC
+	 Jzy0mRxgw+HyPbNtlw42eK3QQrPdqG4IX3SYZOta3TkyEM5SA21Alfv29ac9Woqk31g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796819389;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=Aae21XInhogdQ29Eh3H80LapkgcwGOmclI3mO9Mk2sM=;
-	b=cVMC3Uz/QQ6qyazEH6lGwWD+U+Nv0YkaAdYViSiG9Sx3YgA9avqxvHzEgCPbbNVIy5cM
-	 w8eN5ab+s4YWM169AB83YfEMfmWCRXUWap+Jg+MVWE1yw6iVWmzKBL0QuJqZzXDlBr5iA
-	 mZC81hI+lMKYyXw6AUX0jCn71xY+WIRVmAJkF/LEeyodtq2D7HinDHm5XfZog6mLW3v83
-	 /7eZwa8KBOpjglytnko+F25BPSLNfK8O2MzLPy7mNwNLI7q59nmzu4AvKzgv4L/RMHUfj
-	 0tvTWk3rnTyMk6dqYd4Op2lvaTRA+LcLUXnNVigP9gHI3F5Kq6rKy3Ll6IRWNYmMstQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796831525;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=ZSvgIxyAnJ+dmZLNNH3jh1m9b9M/3fOfj33ex7cc0oQ=;
+	b=vCiksuFQ/HAzu6GiE5j0eF8D5fcPTinMcN3vVbxGhEykCjs+cBJTZqj+L814agXAYJvq
+	 IQ30mJkDvznTO1hsGegzIJIs6IoR1Fv4P+JEV+0aBhw7RL+/Ctb4HRUrHOkeOxlSatv4v
+	 WF1TRXtm/ME69vMQHF9WJq6OYzmNi8jHQBdSikN0AEHpuQYwkU+Zwe2Z/J0pFt6B6sm7u
+	 mbiRDxEvK/cWuXcOD/ajNBLJr0rGlsG13mbaIqAG2u8ZC0IQXC1r+LUKa/3GHoLNa/ucg
+	 N4XYaGHYN+GintFYgKwkRahpFTXfGMfCSRe6IEtuJ0TZaNVeQCv+fDpPF02EnG1PBLw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hns1fsW2;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=protonmail.com;
+	spf=pass smtp.mailfrom=protonmail.com;
+	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=y8NXadlp;
+	arc=none smtp.remote-ip=185.70.43.25
+Received: from mail-4325.protonmail.ch (mail-4325.protonmail.ch [185.70.43.25])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 738B5606A68B;
-	Wed,  9 Dec 2026 12:29:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53CBB606A31D
+	for <mptcp@lists.linux.dev>; Wed,  9 Dec 2026 15:52:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 53CBB606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hns1fsW2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1ADF41F0092B;
-	Wed,  9 Dec 2026 12:29:46 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796819389;
-	bh=Aae21XInhogdQ29Eh3H80LapkgcwGOmclI3mO9Mk2sM=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=hns1fsW2o32NonXx0vRL0jSBISnK6X3if6jusdgxVoML9PcRpFFrk+SyRS7kiVOIm
-	 EImV6JOh+r8R75O0ZjZZyna7J8aYpPavTmvgw/FnfXFhG1fZnv0SbLB8OUzhvI1rVb
-	 84+Wmow3nm3iSWRKmxGFpQylpHzMM53yg3q9Awvkcmf5PYOkyqbV4bG0mG/XysgcDE
-	 kgVl2m/aRjL+0gM07ErsLwshBO02+zti3Epqp1NZZ5XaGrgN8waFMsFkbXCs0Q84iv
-	 T5qtYGKO1qZR1IxlwZ6R8l3zRfJOnwUfzMRP1M3sj4No3cgnEDwxWtd6HBH3MQMVtg
-	 ufvFdw043Lk6w==
-From: "Matthieu Baerts (NGI0)" <matttbe@kernel.org>
-Date: Wed, 09 Dec 2026 13:28:55 +0100
-Subject: [PATCH net 9/9] mptcp: don't resend data acked without MPTCP opts
+	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=y8NXadlp
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
+	s=protonmail3; t=1796831520; x=1797090720;
+	bh=ZSvgIxyAnJ+dmZLNNH3jh1m9b9M/3fOfj33ex7cc0oQ=;
+	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
+	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=y8NXadlpXtjeKnXgx7UQgD9sw48n7hkW2dSbJZetX9yjvrZWLHnjZbS832IN/+Gsl
+	 xW45VncwM7V1iwK0Pih2YnKXshimxNE5USafHcZYMnR9iPsGPKwaSmjHp9UqAXwqMu
+	 CcWKqu2EE4mF831oGE6tpvTfubdboLvEqR/v3tuBA5TAivzmyhj5BTAWjBszKC1mG4
+	 0HIf5led10Jk56N4Pt9gEhKBvEDjuQlQa7lWrMEcgKTxRj5uavTYYNyvZca5p8S9o8
+	 C7kaGiNznT1voMqjuHO4nkdGROljxUFX2V0dSerRCHvq59n8mFkx5oKT8Ek0rIeR8C
+	 rBrKo0w26Y5Hg==
+Date: Wed, 09 Dec 2026 15:51:58 +0000
+To: "mptcp@lists.linux.dev" <mptcp@lists.linux.dev>
+From: Turritopsis Dohrnii Teo En Ming <teo.en.ming@protonmail.com>
+Cc: "ceo@teo-en-ming-corp.com" <ceo@teo-en-ming-corp.com>
+Subject: Deploying OpenMPTCProuter with Debian 13 VPS
+Message-ID: <Ia3dsN8OADaYXpnlxw-l9aEzoDPSg9wXkchMPZ0MqtgRkBTul0vcnPn1jrxut-eHUTsr8Hk7359vCRkNh3HpM4dxnEvueRUxF1o6glSBYcE=@protonmail.com>
+Feedback-ID: 39510961:user:proton
+X-Pm-Message-ID: 83f1a318dbe7cce800894963fc89415fe2c32926
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -52,171 +61,2578 @@ List-Unsubscribe: <mailto:mptcp+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261209-net-mptcp-misc-fixes-7-4-rc8-v1-9-60e7d20d3bb6@kernel.org>
-References: <20261209-net-mptcp-misc-fixes-7-4-rc8-v1-0-60e7d20d3bb6@kernel.org>
-In-Reply-To: <20261209-net-mptcp-misc-fixes-7-4-rc8-v1-0-60e7d20d3bb6@kernel.org>
-To: Mat Martineau <martineau@kernel.org>, Geliang Tang <geliang@kernel.org>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, 
- Florian Westphal <fw@strlen.de>
-Cc: netdev@vger.kernel.org, mptcp@lists.linux.dev, 
- "Matthieu Baerts (NGI0)" <matttbe@kernel.org>, stable@vger.kernel.org
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=6306; i=matttbe@kernel.org;
- h=from:subject:message-id; bh=My7K+w2PeZD5cGhxH/DVUtv/s6h7ZUdj39Fo19TEW5A=;
- b=owGbwMvMwCVWo/Th0Gd3rumMp9WSGLIlPRc1Tzxttfxixkzfa5MZHeX7NRQd1qeamZx+01X9c
- o/kudunO0pZGMS4GGTFFFmk2yLzZz6v4i3x8rOAmcPKBDKEgYtTACbySoHhf2b9nrNPN7WzdzmI
- K25/oyTrf9/5bktNMuvpabeu+rTEnWRk+KxcviDuj+qtom+r7Nuqp4iGL8yzvK7V7OZueTf4r3U
- gIwA=
-X-Developer-Key: i=matttbe@kernel.org; a=openpgp;
- fpr=E8CB85F76877057A6E27F77AF6B7824F4269A073
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-The previous commit resets the subflow, instead of resending data that
-has been acked without MPTCP options, but only if this data had already
-been resent. Data acked without these options the first time was still
-resent once: a peer that had fallen back to TCP alone, e.g. because a
-middlebox removed the DSS of new data after a zero window probe,
-delivered it a second time to the application, without error.
+Subject: Deploying OpenMPTCProuter with Debian 13 VPS
 
-Track the TCP sequence number acked with MPTCP options, to also catch
-data acked without them the first time. Only before any MP_JOIN subflow
-has been established, also for the data already resent: after that, the
-peer can no longer fall back to TCP, and the Data ACK can be omitted
-when its value does not advance, see RFC 8684, sections 3.7 and 3.3.2.
-On a single subflow, a peer omitting the Data ACK like this can then see
-its subflow reset if this Data ACK is lost, as before at the next
-resend, or if it drops data after having acked it at the TCP level.
+Good day from Singapore,
 
-This issue has been reported by Clashiko, and reproduced with a new
-Packetdrill test: data acked without MPTCP options was resent at the
-MPTCP level, instead of a reset:
+Author: Mr. Turritopsis Dohrnii Teo En Ming
+Date: 8 December 2026 Tuesday
+Country: Republic of Singapore
 
-  dss_resend_after_bare_ack_reset_server.pkt:28: error handling packet: live packet payload: expected 0 bytes vs actual 1000 bytes
+I have ***successfully*** deployed openmptcprouter solution for one of my c=
+ustomers today 8 Dec 2026 Tuesday, using the following guide.
 
-Two other new tests check that this data is still resent after a join,
-but not after a join rejected by the peer.
+The following guide was generated by ChatGPT artificial intelligence AI on =
+25 Nov 2026.
 
-Fixes: 119d51e225fe ("mptcp: fallback when MPTCP opts are dropped after 1st data")
-Cc: stable@vger.kernel.org
-Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
----
- net/mptcp/options.c  | 19 ++++++++++++++-----
- net/mptcp/protocol.c | 11 ++++++++---
- net/mptcp/protocol.h |  2 ++
- net/mptcp/subflow.c  |  2 ++
- 4 files changed, 26 insertions(+), 8 deletions(-)
+I have confirmed and verified that the following guide works.
 
-diff --git a/net/mptcp/options.c b/net/mptcp/options.c
-index 7274ece00bfd..d69f9af2e499 100644
---- a/net/mptcp/options.c
-+++ b/net/mptcp/options.c
-@@ -1046,6 +1046,10 @@ static bool check_fully_established(struct mptcp_sock *msk, struct sock *ssk,
- 		pr_warn_once("bogus mpc option on established client sk");
- 
- set_fully_established:
-+	/* the peer can no longer fall back to TCP */
-+	if (subflow->request_join)
-+		set_bit(MPTCP_JOINED, &msk->flags);
-+
- 	if (mp_opt->deny_join_id0)
- 		WRITE_ONCE(msk->pm.remote_deny_join_id0, true);
- 
-@@ -1278,11 +1282,16 @@ bool mptcp_incoming_options(struct sock *sk, struct sk_buff *skb)
- 	if (!check_fully_established(msk, sk, subflow, skb, &mp_opt))
- 		return sk->sk_state != TCP_CLOSE;
- 
--	/* MPTCP opt acking the old data, not an infinite map: no fallback */
--	if (unlikely(subflow->old_data_pending) && mp_opt.suboptions &&
--	    !(mp_opt.use_map && !mp_opt.data_len) &&
--	    !before(TCP_SKB_CB(skb)->ack_seq, subflow->old_data_end))
--		subflow->old_data_pending = 0;
-+	/* MPTCP opts, not an infinite map: the peer did not fall back */
-+	if (mp_opt.suboptions && !(mp_opt.use_map && !mp_opt.data_len)) {
-+		u32 ack_seq = TCP_SKB_CB(skb)->ack_seq;
-+
-+		if (after(ack_seq, subflow->opt_ack_seq))
-+			subflow->opt_ack_seq = ack_seq;
-+		if (unlikely(subflow->old_data_pending) &&
-+		    !before(ack_seq, subflow->old_data_end))
-+			subflow->old_data_pending = 0;
-+	}
- 
- 	if (unlikely(mp_opt.suboptions != OPTION_MPTCP_DSS)) {
- 		if ((mp_opt.suboptions & OPTION_MPTCP_FASTCLOSE) &&
-diff --git a/net/mptcp/protocol.c b/net/mptcp/protocol.c
-index 24c8c68ee664..bfbf33ec3a4b 100644
---- a/net/mptcp/protocol.c
-+++ b/net/mptcp/protocol.c
-@@ -1038,6 +1038,9 @@ static void mptcp_subflow_joined(struct mptcp_sock *msk, struct sock *ssk)
- {
- 	mptcp_subflow_ctx(ssk)->map_seq = READ_ONCE(msk->ack_seq);
- 	msk->allow_infinite_fallback = false;
-+	/* an active join is added once fully established, see options.c */
-+	if (!mptcp_subflow_ctx(ssk)->request_join)
-+		set_bit(MPTCP_JOINED, &msk->flags);
- 	mptcp_event(MPTCP_EVENT_SUB_ESTABLISHED, msk, ssk, GFP_ATOMIC);
- }
- 
-@@ -1500,10 +1503,12 @@ static int mptcp_sendmsg_frag(struct sock *sk, struct sock *ssk,
- 		copy = 1;
- 	}
- 
--	/* old data acked without MPTCP opts: the peer may have fallen back */
-+	/* data acked without MPTCP opts: the peer may have fallen back, only
-+	 * possible before a join, see RFC 8684
-+	 */
- 	if (unlikely(before64(data_seq, msk->snd_nxt) &&
--		     subflow->old_data_pending &&
--		     !before(tcp_sk(ssk)->snd_una, subflow->old_data_end))) {
-+		     !test_bit(MPTCP_JOINED, &msk->flags) &&
-+		     after(tcp_sk(ssk)->snd_una, subflow->opt_ack_seq))) {
- 		tcp_remove_empty_skb(ssk);
- 		MPTCP_INC_STATS(sock_net(ssk), MPTCP_MIB_FALLBACKFAILED);
- 		subflow->reset_transient = 0;
-diff --git a/net/mptcp/protocol.h b/net/mptcp/protocol.h
-index be756d292776..550aed4f2c59 100644
---- a/net/mptcp/protocol.h
-+++ b/net/mptcp/protocol.h
-@@ -118,6 +118,7 @@
- #define MPTCP_WORK_CLOSE_SUBFLOW 3
- #define MPTCP_RTX_ENABLED	4
- #define MPTCP_ORPHAN_COUNTED	5
-+#define MPTCP_JOINED		6
- 
- /* MPTCP socket release cb flags */
- #define MPTCP_PUSH_PENDING	1
-@@ -644,6 +645,7 @@ struct mptcp_subflow_context {
- 	int     cached_sndbuf;	    /* sndbuf size when last synced with the msk sndbuf,
- 				     * protected by the msk socket lock
- 				     */
-+	u32	opt_ack_seq;	    /* highest TCP ack_seq with MPTCP opts */
- 
- 	struct	sock *tcp_sock;	    /* tcp sk backpointer */
- 	struct	sock *conn;	    /* parent mptcp_sock */
-diff --git a/net/mptcp/subflow.c b/net/mptcp/subflow.c
-index 973024a1ff4d..856bebda076b 100644
---- a/net/mptcp/subflow.c
-+++ b/net/mptcp/subflow.c
-@@ -587,6 +587,7 @@ static void subflow_finish_connect(struct sock *sk, const struct sk_buff *skb)
- 
- 	msk = mptcp_sk(parent);
- 	subflow->rel_write_seq = 1;
-+	subflow->opt_ack_seq = tcp_sk(sk)->snd_una;
- 	subflow->conn_finished = 1;
- 	subflow->ssn_offset = TCP_SKB_CB(skb)->seq;
- 	pr_debug("subflow=%p synack seq=%x\n", subflow, subflow->ssn_offset);
-@@ -2159,6 +2160,7 @@ static void subflow_ulp_clone(const struct request_sock *req,
- 	new_ctx->tcp_state_change = old_ctx->tcp_state_change;
- 	new_ctx->tcp_error_report = old_ctx->tcp_error_report;
- 	new_ctx->rel_write_seq = 1;
-+	new_ctx->opt_ack_seq = tcp_rsk(req)->snt_isn + 1;
- 
- 	if (subflow_req->mp_capable) {
- 		/* see comments in subflow_syn_recv_sock(), MPTCP connection
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D
 
--- 
-2.55.0
+COMPLETE FIVE-WAN OPENMPTCPROUTER DEPLOYMENT GUIDE
+Five TP-Link Archer NX500 routers / Celeron 6305 / Contabo VPS
+25 November 2026
+Proposed configuration; not yet tested on client equipment.
+
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D
+PART 1 - Choosing the Contabo VPS
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D
+
+1.1. Does the VPS have to be located in Singapore?
+--------------------------------------------------
+
+No. Singapore is preferred because bonded traffic normally passes through t=
+he VPS before reaching the Internet. The following latency ranges are illus=
+trative, not measured Contabo results.
+
+Location      | Estimated RTT | Suitability   =20
+--------------+---------------+----------------
+Singapore     | 5-40 ms       | Excellent     =20
+Malaysia      | 10-50 ms      | Very good     =20
+Hong Kong     | 35-75 ms      | Good          =20
+Japan         | 65-110 ms     | Acceptable    =20
+Australia     | 90-160 ms     | Less desirable=20
+Germany       | 160-220 ms    | Not recommended
+United States | 170-260 ms    | Not recommended
+
+1.2. Which Contabo VPS package should you choose?
+-------------------------------------------------
+
+Plan             | vCPU | RAM GB | Mbps | EUR/month
+-----------------+------+--------+------+----------
+Cloud VPS 4      | 4    | 8      | 200  | 4.40    =20
+Cloud VPS 6      | 6    | 12     | 300  | 6.00    =20
+Cloud VPS 8      | 8    | 24     | 600  | 11.20   =20
+Cloud VPS 12     | 12   | 48     | 800  | 20.00   =20
+Cloud VPS 16     | 16   | 64     | 1000 | 29.60   =20
+Cloud VPS 18     | 18   | 96     | 1000 | 39.20   =20
+Cloud VPS Plus 4 | 4    | 8      | 500  | 10.80   =20
+Cloud VPS Plus 8 | 8    | 24     | 1000 | 28.00   =20
+
+Previously quoted specifications and prices, not reverified. Singapore surc=
+harges and fair-use restrictions may apply.
+
+1. Select Cloud VPS Plus 8 as the initial candidate.
+
+2. Choose Singapore as the location.
+
+3. Confirm the advertised 1 Gbps network limit.
+
+4. Confirm custom Linux kernel boot support with Contabo.
+
+5. Confirm sustained tunnelling is permitted.
+
+6. Check traffic limits and final checkout price.
+
+7. Choose a short initial contract.
+
+The previously quoted Plus 8 configuration includes 8 vCPU, 24 GB RAM and 4=
+50 GB NVMe. Debian 13 x86-64 is proposed, subject to OMR release compatibil=
+ity.
+
+1.3. What if you want more than 1 Gbps?
+---------------------------------------
+
+Five links at 400 Mbps each provide a nominal 2,000 Mbps. A 1 Gbps VPS caps=
+ the result below 1 Gbps after overhead. The Celeron 6305 may impose a lowe=
+r limit. For higher speeds investigate OVHcloud or Akamai/Linode with verif=
+ied custom-kernel support and sustained network capacity.
+
+Formula: theoretical limit =3D minimum of combined WAN rates, VPS rate and =
+LAN rate. Actual throughput is lower.
+
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D
+PART 2 - Complete network topology
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D
+
+Physical cabling:
+
+NX500 #1 LAN ---- port 1 WAN1 \
+NX500 #2 LAN ---- port 2 WAN2  \
+NX500 #3 LAN ---- port 3 WAN3   > OMR ---- port 6 LAN ---- switch ---- PCs/=
+APs
+NX500 #4 LAN ---- port 4 WAN4  /
+NX500 #5 LAN ---- port 5 WAN5 /
+
+Logical path: OMR <-> five cellular networks <-> VPS <-> Internet
+
+The VPS does not use a separate physical Ethernet port.
+
+2.1. Complete IP addressing scheme
+----------------------------------
+
+Port | Role | OMR address      | NX500 gateway
+-----+------+------------------+--------------
+1    | WAN1 | 192.168.10.2/24  | 192.168.10.1=20
+2    | WAN2 | 192.168.20.2/24  | 192.168.20.1=20
+3    | WAN3 | 192.168.30.2/24  | 192.168.30.1=20
+4    | WAN4 | 192.168.40.2/24  | 192.168.40.1=20
+5    | WAN5 | 192.168.50.2/24  | 192.168.50.1=20
+6    | LAN  | 192.168.100.1/24 | None        =20
+
+Switch: 192.168.100.2. AP: 192.168.100.3. DHCP pool: 192.168.100.100-199. A=
+ll masks are 255.255.255.0. Check for conflicts with existing client networ=
+ks and VPNs before applying.
+
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D
+PART 3 - Configure the five TP-Link Archer NX500 routers
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D
+
+Configure one router at a time. Menu names vary by firmware and hardware re=
+vision.
+
+3.1. Prepare NX500 Router 1
+---------------------------
+
+1. Unbox the router.
+
+2. Power it off.
+
+3. Insert the activated Nano SIM.
+
+4. Connect the supplied power adapter.
+
+5. Power on the router.
+
+6. Wait for cellular registration.
+
+7. Connect the laptop to a dedicated LAN port.
+
+8. Disable laptop Wi-Fi temporarily.
+
+9. Set laptop Ethernet to obtain an IP automatically.
+
+10. Open Command Prompt.
+
+    ipconfig /all
+
+Identify the Ethernet default gateway. Open http://tplinkmodem.net or the d=
+isplayed gateway address. Some units use 192.168.1.1.
+
+3.2. Configure administrator security
+-------------------------------------
+
+1. Create a strong administrator password.
+
+2. Complete Quick Setup.
+
+3. Select the correct country.
+
+4. Set the time zone to Singapore UTC+8.
+
+5. Disable Internet-facing remote administration.
+
+6. Save the password in a secure password manager.
+
+3.3. Configure 5G operation mode
+--------------------------------
+
+Setting           | Value                     =20
+------------------+----------------------------
+Operation mode    | 5G/4G Router Mode         =20
+Mobile data       | Enabled                   =20
+Network mode      | 5G preferred / Auto       =20
+SIM PIN           | Enter if required         =20
+Roaming           | Disabled unless required  =20
+APN               | Automatic initially       =20
+PDP type          | IPv4 initially if supported
+Network selection | Automatic                 =20
+
+Do not choose Ethernet WAN router mode.
+
+3.4. Configure the APN
+----------------------
+
+1. Open Advanced > Network > Internet, or equivalent.
+
+2. Check the detected APN.
+
+3. Leave it automatic if Internet access works.
+
+4. If access fails, obtain the exact APN from the operator.
+
+5. Verify that the SIM plan permits stationary router use.
+
+3.5. Change Router 1 LAN IP address
+-----------------------------------
+
+1. Open Advanced > Network > LAN Settings.
+
+2. Enter 192.168.10.1 as the LAN IP.
+
+3. Enter 255.255.255.0 as the mask.
+
+4. Enable DHCP.
+
+5. Set the DHCP start to 192.168.10.100.
+
+6. Set the DHCP end to 192.168.10.199.
+
+7. Save the settings.
+
+8. Wait for the router to reboot if required.
+
+9. Open Command Prompt.
+
+    ipconfig /release
+
+    ipconfig /renew
+
+    ipconfig
+
+Open http://192.168.10.1. The OMR address 192.168.10.2 is outside the DHCP =
+pool.
+
+3.6. Disable unnecessary wireless networks
+------------------------------------------
+
+1. Open Wireless settings.
+
+2. Disable 2.4 GHz Wi-Fi.
+
+3. Disable 5 GHz Wi-Fi.
+
+4. Disable Guest Wi-Fi.
+
+5. Disable WPS.
+
+6. Disable EasyMesh if unnecessary.
+
+Use separate access points on the bonded LAN instead.
+
+3.7. Configure security settings
+--------------------------------
+
+Feature               | Value                         =20
+----------------------+--------------------------------
+NAT                   | Enabled                       =20
+SPI firewall          | Enabled                       =20
+UPnP                  | Disabled                      =20
+DMZ                   | Disabled                      =20
+Port forwarding       | None                          =20
+Remote administration | Disabled                      =20
+IPv6                  | Disabled initially if supported
+IP passthrough        | Not required                  =20
+Ethernet LAN          | Enabled                       =20
+
+CGNAT is normally acceptable because tunnels originate outbound.
+
+3.8. Test Router 1
+------------------
+
+    ping 192.168.10.1
+
+    ping 1.1.1.1
+
+    nslookup google.com
+
+    tracert 1.1.1.1
+
+1. Verify websites load.
+
+2. Run a speed test at https://www.speedtest.net/.
+
+3. Record download and upload rates.
+
+4. Record latency, RSRP, RSRQ and SINR where available.
+
+5. Record cellular mode and operator.
+
+6. Label the router NX500-WAN1.
+
+3.9. Repeat for Routers 2-5
+---------------------------
+
+NX500 Router 2:
+
+1. Insert the activated SIM while powered off.
+
+2. Power on the router.
+
+3. Connect the laptop directly to its LAN port.
+
+4. Log in to the router.
+
+5. Create the administrator password.
+
+6. Select 5G/4G router mode.
+
+7. Select automatic APN and 5G preferred.
+
+8. Open LAN settings.
+
+9. Set LAN IP to 192.168.20.1.
+
+10. Set mask to 255.255.255.0.
+
+11. Enable DHCP.
+
+12. Set DHCP start to 192.168.20.100.
+
+13. Set DHCP end to 192.168.20.199.
+
+14. Save settings.
+
+15. Renew the laptop IP address.
+
+16. Log in at http://192.168.20.1.
+
+17. Disable both Wi-Fi bands.
+
+18. Apply the security settings in 3.7.
+
+19. Test Internet access.
+
+20. Record speed and signal measurements.
+
+21. Label the router NX500-WAN2.
+
+NX500 Router 3:
+
+1. Insert the activated SIM while powered off.
+
+2. Power on the router.
+
+3. Connect the laptop directly to its LAN port.
+
+4. Log in to the router.
+
+5. Create the administrator password.
+
+6. Select 5G/4G router mode.
+
+7. Select automatic APN and 5G preferred.
+
+8. Open LAN settings.
+
+9. Set LAN IP to 192.168.30.1.
+
+10. Set mask to 255.255.255.0.
+
+11. Enable DHCP.
+
+12. Set DHCP start to 192.168.30.100.
+
+13. Set DHCP end to 192.168.30.199.
+
+14. Save settings.
+
+15. Renew the laptop IP address.
+
+16. Log in at http://192.168.30.1.
+
+17. Disable both Wi-Fi bands.
+
+18. Apply the security settings in 3.7.
+
+19. Test Internet access.
+
+20. Record speed and signal measurements.
+
+21. Label the router NX500-WAN3.
+
+NX500 Router 4:
+
+1. Insert the activated SIM while powered off.
+
+2. Power on the router.
+
+3. Connect the laptop directly to its LAN port.
+
+4. Log in to the router.
+
+5. Create the administrator password.
+
+6. Select 5G/4G router mode.
+
+7. Select automatic APN and 5G preferred.
+
+8. Open LAN settings.
+
+9. Set LAN IP to 192.168.40.1.
+
+10. Set mask to 255.255.255.0.
+
+11. Enable DHCP.
+
+12. Set DHCP start to 192.168.40.100.
+
+13. Set DHCP end to 192.168.40.199.
+
+14. Save settings.
+
+15. Renew the laptop IP address.
+
+16. Log in at http://192.168.40.1.
+
+17. Disable both Wi-Fi bands.
+
+18. Apply the security settings in 3.7.
+
+19. Test Internet access.
+
+20. Record speed and signal measurements.
+
+21. Label the router NX500-WAN4.
+
+NX500 Router 5:
+
+1. Insert the activated SIM while powered off.
+
+2. Power on the router.
+
+3. Connect the laptop directly to its LAN port.
+
+4. Log in to the router.
+
+5. Create the administrator password.
+
+6. Select 5G/4G router mode.
+
+7. Select automatic APN and 5G preferred.
+
+8. Open LAN settings.
+
+9. Set LAN IP to 192.168.50.1.
+
+10. Set mask to 255.255.255.0.
+
+11. Enable DHCP.
+
+12. Set DHCP start to 192.168.50.100.
+
+13. Set DHCP end to 192.168.50.199.
+
+14. Save settings.
+
+15. Renew the laptop IP address.
+
+16. Log in at http://192.168.50.1.
+
+17. Disable both Wi-Fi bands.
+
+18. Apply the security settings in 3.7.
+
+19. Test Internet access.
+
+20. Record speed and signal measurements.
+
+21. Label the router NX500-WAN5.
+
+3.10. Position the five NX500 routers
+-------------------------------------
+
+1. Avoid stacking routers.
+
+2. Provide ventilation.
+
+3. Test locations near windows.
+
+4. Use multiple mobile networks where possible.
+
+SIMs on the same base station may compete for capacity.
+
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D
+PART 4 - Purchase and configure the Contabo VPS
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D
+
+4.1. Order the VPS
+------------------
+
+https://contabo.com/en-us/locations/asia-singapore/
+
+Option             | Selection           =20
+-------------------+----------------------
+Product            | Cloud VPS Plus 8    =20
+Region             | Singapore           =20
+OS                 | Debian 13 x86-64    =20
+Storage            | Default NVMe        =20
+Network            | 1 Gbps              =20
+Public IPv4        | Required            =20
+Private networking | Not required        =20
+Extra IPs          | Not required        =20
+Control panel      | None                =20
+Managed services   | Not required        =20
+Backup             | Optional, recommended
+Contract           | Shortest available  =20
+
+Dedicate this server to bonding. Do not install unrelated hosting software.
+
+4.2. Test Contabo Singapore network latency
+-------------------------------------------
+
+Connect the laptop to each NX500 individually. The previously quoted Contab=
+o test IP is 103.164.55.91; confirm it is still valid.
+
+    ping -n 30 103.164.55.91
+
+    tracert 103.164.55.91
+
+Record latency and loss for each WAN.
+
+4.3. Obtain VPS login information
+---------------------------------
+
+1. Record the public IPv4 address.
+
+2. Record the root login details.
+
+3. Locate the provider console and rescue options.
+
+203.0.113.10 is a documentation-only example. Replace it in every command w=
+ith the actual VPS address.
+
+4.4. Generate and use an SSH key
+--------------------------------
+
+4.4.1. Generate the key pair on Windows
+
+1. Open Windows PowerShell.
+
+2. Execute:
+
+    ssh-keygen -t ed25519 -C "OMR-VPS-Admin"
+
+3. Press Enter to accept the default filename only if it does not overwrite=
+ an existing key.
+
+4. Otherwise choose a unique filename and use that filename in all subseque=
+nt commands.
+
+5. Enter a strong private key passphrase.
+
+6. Enter the passphrase again.
+
+Default directory: C:\Users\<YourUsername>\.ssh\
+
+File             | Purpose
+-----------------+----------------------------------------
+id_ed25519       | Private key; keep confidential
+id_ed25519.pub   | Public key; upload to VPS
+
+4.4.2. Copy the public key
+
+1. Display the public key:
+
+    Get-Content $env:USERPROFILE\.ssh\id_ed25519.pub
+
+2. Copy it to the Windows clipboard:
+
+    Get-Content $env:USERPROFILE\.ssh\id_ed25519.pub | Set-Clipboard
+
+3. Never upload or share the private key.
+
+4.4.3. Add the public key to Contabo
+
+1. Log in at https://my.contabo.com/.
+
+2. Locate the SSH Keys section or SSH key option during provisioning.
+
+3. Select the option to add a key.
+
+4. Enter OMR-VPS-Admin as the name.
+
+5. Paste the public key.
+
+6. Save the key.
+
+7. Select the key when provisioning Debian, if available.
+
+Menu names may vary. Adding a key in the panel may not install it on an exi=
+sting VPS.
+
+4.4.4. Understand the key pair
+
+    Windows laptop                     Contabo VPS
+    +----------------------+           +----------------------+
+    | Private key          |           | authorized_keys      |
+    | (stays on laptop)    |           | contains public key  |
+    | Public key           |---------->|                      |
+    +----------------------+           +----------------------+
+
+The private key proves possession during SSH authentication; it is not tran=
+smitted to the VPS. The SSH key is separate from the OMR server secret.
+
+4.4.5. Initial SSH login
+
+1. Replace YOUR_VPS_IP with the actual public IPv4 address.
+
+2. Execute in PowerShell:
+
+    ssh -i "$env:USERPROFILE\.ssh\id_ed25519" root@YOUR_VPS_IP
+
+3. Verify the server host fingerprint using the provider console before acc=
+epting it.
+
+4. Enter the private key passphrase if prompted.
+
+5. If using the default key filename, the shorter command normally works:
+
+    ssh root@YOUR_VPS_IP
+
+Use the provider's initial login username if it is not root.
+
+4.4.6. Install the key on an existing VPS
+
+1. Confirm that password-based SSH access works first.
+
+2. Execute in Windows PowerShell (for a VPS allowing root password login):
+
+    Get-Content "$env:USERPROFILE\.ssh\id_ed25519.pub" | ssh root@YOUR_VPS_=
+IP "umask 077; mkdir -p ~/.ssh; cat >> ~/.ssh/authorized_keys; chmod 700 ~/=
+.ssh; chmod 600 ~/.ssh/authorized_keys"
+
+3. Enter the existing VPS root password.
+
+4. Open another PowerShell window.
+
+5. Test key authentication:
+
+    ssh -i "$env:USERPROFILE\.ssh\id_ed25519" -o PreferredAuthentications=
+=3Dpublickey -o PasswordAuthentication=3Dno -o KbdInteractiveAuthentication=
+=3Dno root@YOUR_VPS_IP
+
+6. Do not disable password authentication until the key-only test succeeds.
+
+4.4.7. SSH after installing OpenMPTCProuter
+
+1. Verify the actual SSH port after installation (normally 65222).
+
+2. Execute:
+
+    ssh -p 65222 root@YOUR_VPS_IP
+
+3. Alternatively specify the private key explicitly:
+
+    ssh -p 65222 -i "$env:USERPROFILE\.ssh\id_ed25519" root@YOUR_VPS_IP
+
+Stage                         | Typical SSH port
+------------------------------+-----------------
+Before OMR installation       | 22
+After OMR installation        | 65222
+
+SSH key authentication is optional but strongly recommended for production.=
+ Keep an encrypted backup of the private key.
+
+4.5. SSH into the VPS
+---------------------
+
+    ssh root@203.0.113.10
+
+Verify the host fingerprint using the console where possible. Authenticate =
+with the password or key.
+
+4.6. Verify operating system and VPS specifications
+---------------------------------------------------
+
+    cat /etc/os-release
+
+    uname -a
+
+    lscpu
+
+    free -h
+
+    lsblk
+
+    systemd-detect-virt
+
+    ip -br addr
+
+    ip route
+
+Expected: Debian 13, x86_64, preferably KVM. Confirm the provider allows th=
+e required kernel and tunnel services.
+
+4.7. Update Debian
+------------------
+
+    apt update
+
+    apt full-upgrade -y
+
+    apt install -y wget curl ca-certificates nano htop iperf3 ethtool pciut=
+ils dnsutils mtr-tiny tcpdump vnstat sysstat
+
+    timedatectl set-timezone Asia/Singapore
+
+    timedatectl
+
+    hostnamectl set-hostname omr-vps-sg
+
+    reboot
+
+Wait for reboot. Reconnect using SSH.
+
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D
+PART 5 - Install OpenMPTCProuter on the Contabo VPS
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D
+
+5.1. Verify official installation instructions
+----------------------------------------------
+
+https://github.com/Ysurac/openmptcprouter/wiki/Install-or-update-the-VPS
+
+Confirm Debian 13 support for the selected release and router image.
+
+5.2. Prepare for installation
+-----------------------------
+
+1. Test the Contabo console.
+
+2. Create a snapshot if supported.
+
+3. Use a fresh Debian installation.
+
+4. Verify outbound HTTPS access.
+
+5. Confirm router and VPS release compatibility.
+
+The installer changes networking, kernel and firewall settings.
+
+5.3. Download the installation script
+-------------------------------------
+
+    cd /root
+
+    wget https://www.openmptcprouter.com/server/debian-x86_64.sh
+
+    less debian-x86_64.sh
+
+Inspect the script. Press q to exit.
+
+5.4. Execute the installer
+--------------------------
+
+    sh debian-x86_64.sh
+
+Wait for completion. Do not interrupt package installation. The installer c=
+onfigures the required proxy, VPN and kernel components.
+
+5.5. Record generated server credentials
+----------------------------------------
+
+    cat /root/openmptcprouter_config.txt
+
+    chmod 600 /root/openmptcprouter_config.txt
+
+1. Record the public IP.
+
+2. Record the OMR API username if specified.
+
+3. Record the OMR server key.
+
+4. Store proxy and VPN credentials securely.
+
+5. Store SSH credentials securely.
+
+The OMR server key is not the VPS root password. Never publish the configur=
+ation file.
+
+5.6. Configure VPS firewall
+---------------------------
+
+Port        | Protocol | Service                   =20
+------------+----------+----------------------------
+65222       | TCP      | SSH                       =20
+65500       | TCP      | OMR API                   =20
+65101       | TCP/UDP  | Shadowsocks               =20
+65280       | TCP/UDP  | Shadowsocks-Rust          =20
+65001       | TCP/UDP  | Glorytun                  =20
+65301       | TCP      | OpenVPN                   =20
+65201-65208 | UDP      | MLVPN                     =20
+65400       | TCP/UDP  | iperf3                    =20
+65401       | TCP      | DSVPN                     =20
+65228-65231 | TCP      | V2Ray                     =20
+65248-65252 | TCP      | XRay                      =20
+65311-65312 | UDP      | WireGuard                 =20
+443         | TCP      | Certain XRay configurations
+-           | ICMP     | Diagnostics               =20
+
+Verify the port list against the installed release. Open only required port=
+s in the provider firewall. Do not overwrite installer-generated firewall r=
+ules. Cellular public IPs may change; avoid restrictions that lock out the =
+OMR API.
+
+    systemctl status shorewall
+
+    systemctl status nftables
+
+    nft list ruleset
+
+5.7. Reboot the VPS
+-------------------
+
+    reboot
+
+    ssh -p 65222 root@203.0.113.10
+
+The second command is run from Windows after reboot. If it fails, use the p=
+rovider console. Verify the actual SSH port.
+
+5.8. Verify the MPTCP kernel
+----------------------------
+
+    uname -r
+
+    sysctl net.mptcp.enabled
+
+    ip mptcp endpoint show
+
+    ip mptcp limits show
+
+Expected: net.mptcp.enabled =3D 1. An empty server endpoint list is not nec=
+essarily a failure.
+
+5.9. Verify server services
+---------------------------
+
+    systemctl --failed
+
+    systemctl list-units --type=3Dservice --state=3Drunning
+
+    ss -lntup
+
+    ss -lntup | grep -E '65222|65500|65101|65280|65001|65400'
+
+    sysctl net.ipv4.ip_forward
+
+Expected forwarding value: 1. Only selected services should listen.
+
+5.10. Verify Internet connectivity
+----------------------------------
+
+    ping -c 5 1.1.1.1
+
+    ping -c 5 google.com
+
+    curl -4 https://api.ipify.org
+
+    echo
+
+The last request should return the VPS public IPv4.
+
+5.11. Secure VPS administration (optional, strongly recommended)
+-----------------------------------------------------------------
+
+Perform this after OMR installation and successful key authentication in St=
+ep 4.4. This does not change OMR tunnel authentication or bandwidth bonding=
+. Use the actual SSH port if it differs from 65222.
+
+5.11.1. Understand the changes
+
+Setting                     | Before (example) | After
+----------------------------+------------------+-------------------
+SSH port                    | 65222            | 65222
+Username                    | root             | root
+Password authentication     | Enabled          | Disabled
+Public key authentication   | Enabled          | Enabled
+Root login with password    | Allowed          | Prohibited
+Root login with key         | Allowed          | Allowed
+
+5.11.2. Open the first SSH session
+
+1. Open Windows PowerShell.
+
+2. Execute:
+
+    ssh -p 65222 root@YOUR_VPS_IP
+
+3. Replace YOUR_VPS_IP with the actual VPS public address.
+
+4. Authenticate.
+
+5. Confirm that you are logged in to Debian.
+
+6. Keep this session open throughout the procedure.
+
+7. Verify access to the provider console or rescue facilities before procee=
+ding.
+
+5.11.3. Open a second SSH session
+
+1. Open another PowerShell window.
+
+2. Execute:
+
+    ssh -p 65222 -i "$env:USERPROFILE\.ssh\id_ed25519" -o PreferredAuthenti=
+cations=3Dpublickey -o PasswordAuthentication=3Dno -o KbdInteractiveAuthent=
+ication=3Dno root@YOUR_VPS_IP
+
+3. Enter the private key passphrase if prompted.
+
+4. Confirm login succeeds.
+
+5. Execute on Debian:
+
+    whoami
+
+Expected output: root
+
+6. Stop if the second login fails.
+
+    PowerShell 1 (keep open)      PowerShell 2 (key test)
+                 \                 /
+                  +---------------+
+                  | Debian OMR VPS|
+                  | SSH TCP 65222 |
+                  +---------------+
+
+5.11.4. Back up the SSH configuration
+
+1. Return to the first session.
+
+2. Back up the main file:
+
+    cp -a /etc/ssh/sshd_config /root/sshd_config.before-hardening
+
+3. Back up the drop-in directory if it exists:
+
+    cp -a /etc/ssh/sshd_config.d /root/sshd_config.d.before-hardening
+
+Use a fresh backup destination if these backup names already exist.
+
+5.11.5. Inspect effective SSH settings
+
+1. Execute:
+
+    sshd -T | grep -E '^(port|pubkeyauthentication|passwordauthentication|p=
+ermitrootlogin|kbdinteractiveauthentication) '
+
+Example output:
+
+    port 65222
+    permitrootlogin yes
+    pubkeyauthentication yes
+    passwordauthentication yes
+    kbdinteractiveauthentication no
+
+Actual settings may differ.
+
+5.11.6. Edit SSH configuration
+
+1. Execute:
+
+    nano /etc/ssh/sshd_config
+
+2. Enable public key authentication:
+
+    PubkeyAuthentication yes
+
+3. Disable password authentication:
+
+    PasswordAuthentication no
+
+4. Permit root login using keys only:
+
+    PermitRootLogin prohibit-password
+
+5. Disable keyboard-interactive authentication:
+
+    KbdInteractiveAuthentication no
+
+6. Place these directives in the global section before any Match blocks.
+
+7. Uncomment existing directives if needed.
+
+8. Preserve the actual existing SSH port and unrelated OMR settings.
+
+    Port 65222
+
+5.11.7. Save the file
+
+1. Press Ctrl+O in Nano.
+
+2. Press Enter to confirm the filename.
+
+3. Press Ctrl+X to exit.
+
+5.11.8. Check for conflicting settings
+
+1. List additional configuration files:
+
+    ls -l /etc/ssh/sshd_config.d/
+
+2. Search for relevant directives:
+
+    grep -nEi '^[[:space:]]*(Include|Match|PasswordAuthentication|PubkeyAut=
+hentication|PermitRootLogin|KbdInteractiveAuthentication|Port)[[:space:]]' =
+/etc/ssh/sshd_config /etc/ssh/sshd_config.d/*.conf
+
+3. Inspect any conflicting directives, such as PasswordAuthentication yes.
+
+4. Resolve conflicts according to Include order and Match rules; OpenSSH ge=
+nerally uses the first obtained global value.
+
+5. Do not delete configuration files indiscriminately.
+
+5.11.9. Validate configuration before reload
+
+1. Execute:
+
+    sshd -t
+
+2. Stop if any errors are displayed.
+
+3. Execute:
+
+    sshd -T | grep -E '^(port|pubkeyauthentication|passwordauthentication|p=
+ermitrootlogin|kbdinteractiveauthentication) '
+
+Expected output (order may vary):
+
+    port 65222
+    permitrootlogin without-password
+    pubkeyauthentication yes
+    passwordauthentication no
+    kbdinteractiveauthentication no
+
+without-password and prohibit-password are equivalent here.
+
+4. If Match blocks exist, also check effective settings for the actual root=
+ connection using sshd -T -C with the real client address and host.
+
+5. Stop if effective settings are incorrect.
+
+5.11.10. Reload SSH
+
+1. Execute:
+
+    systemctl reload ssh
+
+2. Check status:
+
+    systemctl status ssh --no-pager
+
+Expected: Active: active (running).
+
+A reload normally preserves existing sessions. No VPS reboot is required.
+
+5.11.11. Test a third session
+
+1. Keep both existing sessions open.
+
+2. Open a third PowerShell window.
+
+3. Execute:
+
+    ssh -p 65222 -i "$env:USERPROFILE\.ssh\id_ed25519" -o PreferredAuthenti=
+cations=3Dpublickey -o PasswordAuthentication=3Dno -o KbdInteractiveAuthent=
+ication=3Dno root@YOUR_VPS_IP
+
+4. Enter the key passphrase if prompted.
+
+5. Confirm login succeeds.
+
+6. Execute:
+
+    whoami
+
+Expected output: root
+
+5.11.12. Verify password authentication is disabled
+
+1. Open another PowerShell window.
+
+2. Execute:
+
+    ssh -p 65222 -o PubkeyAuthentication=3Dno -o PreferredAuthentications=
+=3Dpassword,keyboard-interactive root@YOUR_VPS_IP
+
+Expected: Permission denied (publickey), assuming no other authentication m=
+ethods are enabled.
+
+3. If a password prompt appears, cancel the attempt and investigate the eff=
+ective settings.
+
+4. Close the original sessions only after the key login and negative test s=
+ucceed.
+
+5.11.13. Recover if a new login fails
+
+1. Return to the original session.
+
+2. Restore the main file:
+
+    cp -a /root/sshd_config.before-hardening /etc/ssh/sshd_config
+
+3. Restore the original drop-in files if modified:
+
+    cp -a /root/sshd_config.d.before-hardening/. /etc/ssh/sshd_config.d/
+
+4. Remove only new drop-in files created during this hardening procedure th=
+at were absent from the backup.
+
+5. Validate:
+
+    sshd -t
+
+6. Reload only if validation succeeds:
+
+    systemctl reload ssh
+
+7. Test a new login.
+
+8. If all sessions were lost, use the Contabo console or rescue facilities.
+
+5.11.14. Future SSH login
+
+1. Open Windows PowerShell.
+
+2. Execute:
+
+    ssh -p 65222 root@YOUR_VPS_IP
+
+3. Alternatively specify the key explicitly:
+
+    ssh -p 65222 -i "$env:USERPROFILE\.ssh\id_ed25519" root@YOUR_VPS_IP
+
+4. Keep an encrypted backup of the private key.
+
+This hardening is not compulsory for OMR installation, MPTCP, bonding or WA=
+N failover. It is strongly recommended for secure production VPS administra=
+tion. It may be postponed until bonding has been tested.
+
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D
+PART 6 - Install OpenMPTCProuter on the six-port Celeron 6305 mini PC
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D
+
+6.1. Prepare installation equipment
+-----------------------------------
+
+Prepare a monitor, keyboard, HDMI cable, USB drive, administration laptop a=
+nd internal SSD. Recommended: 8 GB RAM and 128 GB SSD or larger.
+
+6.2. Download OpenMPTCProuter
+-----------------------------
+
+https://www.openmptcprouter.com/
+https://github.com/Ysurac/openmptcprouter/wiki/Router-install
+
+1. Select a stable x86-64 factory disk image.
+
+2. Choose a modern kernel supporting the Intel igc driver.
+
+3. Match the image to the BIOS boot mode.
+
+4. Verify the published checksum if available.
+
+5. Do not use a sysupgrade image for initial disk installation.
+
+6.3. Prepare the BIOS
+---------------------
+
+1. Connect monitor and keyboard.
+
+2. Power on the mini PC.
+
+3. Press Delete or F2 to enter BIOS.
+
+Setting              | Value                      =20
+---------------------+-----------------------------
+Boot mode            | UEFI for UEFI image        =20
+Secure Boot          | Disable if required        =20
+Fast Boot            | Disabled during installation
+Ethernet controllers | All enabled                =20
+Power restoration    | Power On / Last State      =20
+Boot priority        | USB first temporarily      =20
+Virtualisation       | Optional                   =20
+Thermal protection   | Enabled                    =20
+
+1. Save the BIOS settings.
+
+2. Reboot.
+
+6.4. Install OMR onto internal SSD
+----------------------------------
+
+WARNING: disk imaging erases the destination disk. Verify its model, size a=
+nd name.
+
+1. Boot a Linux live USB.
+
+2. Identify the internal disk.
+
+    lsblk -o NAME,SIZE,MODEL,TYPE,MOUNTPOINTS
+
+    ls -lh *.img.gz
+
+The following filenames and disk names are examples. Substitute the actual =
+image and verified target.
+
+    gunzip openmptcprouter-x86-64-factory.img.gz
+
+    sudo dd if=3Dopenmptcprouter-x86-64-factory.img of=3D/dev/nvme0n1 bs=3D=
+4M status=3Dprogress conv=3Dfsync
+
+    sync
+
+    sudo poweroff
+
+1. Remove the live USB.
+
+2. Power on the mini PC.
+
+3. Boot from the internal SSD.
+
+6.5. Verify OMR successfully boots
+----------------------------------
+
+    uname -r
+
+    cat /etc/os-release
+
+    ip -br link
+
+    lspci -nn | grep -i ethernet
+
+    lsmod | grep igc
+
+    dmesg | grep -i igc
+
+Expect six Ethernet interfaces. Some utilities may not be installed; use /s=
+ys/class/net if needed.
+
+6.6. Identify all six physical Ethernet ports
+---------------------------------------------
+
+1. Disconnect all Ethernet cables.
+
+2. Run ip -br link.
+
+3. Connect the laptop to physical port 1.
+
+4. Run ip -br link again.
+
+5. Record the interface with active carrier.
+
+6. Repeat for ports 2 through 6.
+
+    for i in /sys/class/net/eth*; do
+    echo "$i"
+    cat "$i/address"
+    cat "$i/carrier" 2>/dev/null
+done
+
+Physical port | Role | Actual interface
+--------------+------+-----------------
+1             | WAN1 | ____________   =20
+2             | WAN2 | ____________   =20
+3             | WAN3 | ____________   =20
+4             | WAN4 | ____________   =20
+5             | WAN5 | ____________   =20
+6             | LAN  | ____________   =20
+
+Do not assume port 1 is eth0. Carrier 1 means link active.
+
+6.6A. Identify the default LAN interface before Step 6.7
+-------------------------------------------------------
+
+The default LAN interface on a fresh OpenMPTCProuter x86-64 installation
+is normally eth0. However, the actual interface depends on the image and
+hardware configuration. Physical port 1 is not necessarily eth0.
+
+1. Keep the monitor and keyboard connected to the mini PC.
+
+2. Log in at the local console as root.
+
+3. On a fresh installation, leave the password blank if prompted.
+
+4. Display the current LAN configuration:
+
+    uci show network.lan
+
+5. Display the configured network devices and bridge members:
+
+    uci show network | grep -E 'ports|ifname|device'
+
+6. If LAN uses a bridge named br-lan, inspect its member interfaces:
+
+    bridge link
+
+   If the bridge command is unavailable, try:
+
+    ls /sys/class/net/br-lan/brif/
+
+7. Identify the physical Ethernet interface assigned to LAN.
+
+   Do not assume that every interface in a LAN bridge is a WAN port.
+   Use the actual configuration and the port mapping from Step 6.6.
+
+8. Disconnect the Ethernet cables from the mini PC.
+
+9. Connect the laptop to physical Ethernet port 1.
+
+10. On the mini PC console, execute:
+
+    ip -br link
+
+11. Identify the Ethernet interface with an active physical link.
+
+    If necessary, use the following command to see the LOWER_UP flag:
+
+    ip link show
+
+12. Compare that interface with the LAN interface identified earlier.
+
+13. If it does not match, move the laptop cable to the next physical port.
+
+14. Repeat the link check for each port until the LAN port is identified.
+
+15. Record the result:
+
+    Default LAN device:         ____________________
+    Default LAN physical port:  ____________________
+    Default LAN IP address:     ____________________
+
+16. Leave the laptop connected to the identified default LAN port.
+
+6.6B. Prepare the laptop to access the default LAN
+-------------------------------------------------
+
+1. Temporarily disable Wi-Fi on the Windows laptop.
+
+2. Set the Ethernet adapter to obtain an IP address automatically.
+
+3. Open Command Prompt.
+
+4. Execute:
+
+    ipconfig /all
+
+5. Check whether the Ethernet adapter has received a 192.168.100.x address.
+
+6. If DHCP does not work, open the Windows network adapter settings.
+
+7. Press Windows + R.
+
+8. Enter:
+
+    ncpa.cpl
+
+9. Press Enter.
+
+10. Right-click the Ethernet adapter.
+
+11. Select Properties.
+
+12. Select Internet Protocol Version 4 (TCP/IPv4).
+
+13. Click Properties.
+
+14. Select Use the following IP address.
+
+15. Enter the following temporary static IPv4 settings:
+
+    Setting          | Value
+    -----------------+----------------
+    IP address       | 192.168.100.10
+    Subnet mask      | 255.255.255.0
+    Default gateway  | 192.168.100.1
+
+16. Click OK.
+
+17. Close the adapter properties window.
+
+18. Open Command Prompt and execute:
+
+    ping 192.168.100.1
+
+19. Verify that the mini PC responds, if ICMP is permitted.
+
+20. Open a web browser.
+
+21. Enter the default management URL:
+
+    http://192.168.100.1/
+
+    If the page does not load, verify the actual LAN IP using the console:
+
+    uci show network.lan
+
+    ip -br addr
+
+    Check the physical port mapping and Ethernet link again.
+
+6.6C. Default root credentials and initial login
+------------------------------------------------
+
+The normal default root password for a fresh OpenMPTCProuter image is
+blank (no password). A previously configured image may have a different
+password or require initial password setup.
+
+    Setting          | Default value
+    -----------------+-------------------------
+    Management URL   | http://192.168.100.1/
+    Username         | root
+    Password         | Blank (no password)
+    LAN IP address   | 192.168.100.1
+    Subnet mask      | 255.255.255.0
+
+1. Connect the laptop to the identified default LAN port.
+
+2. Open http://192.168.100.1/ in the browser.
+
+3. Enter root in the username field.
+
+4. Leave the password field empty.
+
+5. Click Login.
+
+6. After logging in, navigate to System > Administration.
+
+7. Enter a strong new root password.
+
+8. Confirm the new password.
+
+9. Click Save & Apply.
+
+10. Verify that the new password works before proceeding.
+
+Alternative: Set the root password using the local console.
+
+1. Use the monitor and keyboard connected directly to the mini PC.
+
+2. Log in as root.
+
+3. Execute:
+
+    passwd
+
+4. Enter the new root password.
+
+5. Enter the same password again when prompted.
+
+6. Verify that the password change succeeds.
+
+7. Use the new password for subsequent web management and SSH logins.
+
+SSH access may require a password or SSH key to be configured first.
+Do not leave the router with a blank password in production.
+
+6.6D. Confirm the final intended physical port assignments
+----------------------------------------------------------
+
+The following is the target configuration AFTER completing Step 6.8.
+It is not necessarily the factory-default port configuration.
+
+    Physical port | Intended role | Connected equipment
+    --------------+---------------+-----------------------
+    Port 1        | WAN1          | NX500 router 1 LAN
+    Port 2        | WAN2          | NX500 router 2 LAN
+    Port 3        | WAN3          | NX500 router 3 LAN
+    Port 4        | WAN4          | NX500 router 4 LAN
+    Port 5        | WAN5          | NX500 router 5 LAN
+    Port 6        | LAN           | Client network switch
+
+Keep the monitor and keyboard attached while moving LAN to port 6.
+If the web interface becomes inaccessible, use the local console to
+inspect the LAN configuration and recover access.
+
+Proceed to Step 6.7. If you have already logged in and set the password
+above, use the new password and do not repeat the password change unless
+necessary.
+
+6.7. Access the OMR web interface
+---------------------------------
+
+1. Connect the laptop to the default LAN port.
+
+2. Use DHCP or temporarily assign 192.168.100.10/24.
+
+3. Open http://192.168.100.1/.
+
+4. Log in as root (blank password on fresh image if applicable).
+
+5. Open System > Administration.
+
+6. Set a strong password.
+
+6.8. Move LAN to physical port 6
+--------------------------------
+
+1. Keep the console attached.
+
+2. Open the wizard or LAN device settings.
+
+3. Assign physical port 6 to LAN.
+
+4. Remove ports 1-5 from the LAN bridge.
+
+5. Apply changes.
+
+6. Move the laptop cable to port 6.
+
+7. Verify access to 192.168.100.1.
+
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D
+PART 7 - Configure OpenMPTCProuter for five WAN connections
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D
+
+7.1. Open the settings wizard
+-----------------------------
+
+System > OpenMPTCProuter > Wizard. Menu names depend on release.
+
+7.2. Configure the VPS server
+-----------------------------
+
+Field          | Value                       =20
+---------------+------------------------------
+Server name    | Contabo-Singapore           =20
+Server IP      | Actual public IPv4          =20
+Username       | OMR API username if requested
+Server key     | Generated OMR key           =20
+Master server  | Enabled                     =20
+Disable server | No                          =20
+
+The server key is not the SSH password. Verify that the wizard retrieves se=
+rver settings.
+
+7.3. Configure proxy and VPN settings
+-------------------------------------
+
+Setting                  | Initial value                =20
+-------------------------+-------------------------------
+Proxy                    | Shadowsocks-Rust if compatible
+VPN                      | Glorytun TCP if compatible   =20
+Encryption               | Enabled                      =20
+Scheduler / path manager | Default                      =20
+IPv6                     | Disabled initially           =20
+MPTCP over VPN           | Disabled initially           =20
+VXLAN                    | Disabled                     =20
+Bypass rules             | None                         =20
+SQM                      | Disabled for baseline        =20
+TTL / MTU                | Default                      =20
+Traffic duplication      | Disabled                     =20
+
+Use a compatible MPTCP-capable proxy or tunnel. Shadowsocks handles eligibl=
+e TCP traffic; VPN may carry other traffic. Verify actual aggregation for t=
+he selected protocols.
+
+7.4. Configure the LAN interface
+--------------------------------
+
+Field      | Value                =20
+-----------+-----------------------
+Name       | LAN                  =20
+Device     | Actual physical port 6
+Protocol   | Static IPv4          =20
+IP         | 192.168.100.1        =20
+Mask       | 255.255.255.0        =20
+Gateway    | None                 =20
+DHCP       | Enabled              =20
+DHCP start | 100                  =20
+DHCP limit | 100                  =20
+Lease      | 12 hours             =20
+
+If needed, configure DHCP under Network > Interfaces > LAN > DHCP Server.
+
+7.5. Configure WAN1
+-------------------
+
+1. Connect NX500-WAN1 LAN to physical port 1.
+
+2. Open the WAN section of the wizard.
+
+3. Add a WAN interface.
+
+4. Enter the settings below.
+
+Field          | Value                   =20
+---------------+--------------------------
+Name           | wan1                    =20
+Type           | Normal                  =20
+Device         | Actual physical port 1  =20
+Protocol       | Static address          =20
+IPv4           | 192.168.10.2            =20
+Mask           | 255.255.255.0           =20
+Gateway        | 192.168.10.1            =20
+Multipath TCP  | Master                  =20
+VLAN           | None                    =20
+IPv6           | Disabled                =20
+SQM            | Disabled initially      =20
+MPTCP over VPN | Disabled                =20
+TTL            | Default                 =20
+Speed          | Measured rate if required
+
+7.6. Configure WAN2
+-------------------
+
+1. Connect NX500-WAN2 LAN to physical port 2.
+
+2. Open the WAN section of the wizard.
+
+3. Add a WAN interface.
+
+4. Enter the settings below.
+
+Field          | Value                   =20
+---------------+--------------------------
+Name           | wan2                    =20
+Type           | Normal                  =20
+Device         | Actual physical port 2  =20
+Protocol       | Static address          =20
+IPv4           | 192.168.20.2            =20
+Mask           | 255.255.255.0           =20
+Gateway        | 192.168.20.1            =20
+Multipath TCP  | Enabled                 =20
+VLAN           | None                    =20
+IPv6           | Disabled                =20
+SQM            | Disabled initially      =20
+MPTCP over VPN | Disabled                =20
+TTL            | Default                 =20
+Speed          | Measured rate if required
+
+7.7. Configure WAN3
+-------------------
+
+1. Connect NX500-WAN3 LAN to physical port 3.
+
+2. Open the WAN section of the wizard.
+
+3. Add a WAN interface.
+
+4. Enter the settings below.
+
+Field          | Value                   =20
+---------------+--------------------------
+Name           | wan3                    =20
+Type           | Normal                  =20
+Device         | Actual physical port 3  =20
+Protocol       | Static address          =20
+IPv4           | 192.168.30.2            =20
+Mask           | 255.255.255.0           =20
+Gateway        | 192.168.30.1            =20
+Multipath TCP  | Enabled                 =20
+VLAN           | None                    =20
+IPv6           | Disabled                =20
+SQM            | Disabled initially      =20
+MPTCP over VPN | Disabled                =20
+TTL            | Default                 =20
+Speed          | Measured rate if required
+
+7.8. Configure WAN4
+-------------------
+
+1. Connect NX500-WAN4 LAN to physical port 4.
+
+2. Open the WAN section of the wizard.
+
+3. Add a WAN interface.
+
+4. Enter the settings below.
+
+Field          | Value                   =20
+---------------+--------------------------
+Name           | wan4                    =20
+Type           | Normal                  =20
+Device         | Actual physical port 4  =20
+Protocol       | Static address          =20
+IPv4           | 192.168.40.2            =20
+Mask           | 255.255.255.0           =20
+Gateway        | 192.168.40.1            =20
+Multipath TCP  | Enabled                 =20
+VLAN           | None                    =20
+IPv6           | Disabled                =20
+SQM            | Disabled initially      =20
+MPTCP over VPN | Disabled                =20
+TTL            | Default                 =20
+Speed          | Measured rate if required
+
+7.9. Configure WAN5
+-------------------
+
+1. Connect NX500-WAN5 LAN to physical port 5.
+
+2. Open the WAN section of the wizard.
+
+3. Add a WAN interface.
+
+4. Enter the settings below.
+
+Field          | Value                   =20
+---------------+--------------------------
+Name           | wan5                    =20
+Type           | Normal                  =20
+Device         | Actual physical port 5  =20
+Protocol       | Static address          =20
+IPv4           | 192.168.50.2            =20
+Mask           | 255.255.255.0           =20
+Gateway        | 192.168.50.1            =20
+Multipath TCP  | Enabled                 =20
+VLAN           | None                    =20
+IPv6           | Disabled                =20
+SQM            | Disabled initially      =20
+MPTCP over VPN | Disabled                =20
+TTL            | Default                 =20
+Speed          | Measured rate if required
+
+7.10. Verify Multipath TCP settings
+-----------------------------------
+
+WAN  | Gateway      | MPTCP  =20
+-----+--------------+---------
+WAN1 | 192.168.10.1 | Master =20
+WAN2 | 192.168.20.1 | Enabled=20
+WAN3 | 192.168.30.1 | Enabled=20
+WAN4 | 192.168.40.1 | Enabled=20
+WAN5 | 192.168.50.1 | Enabled=20
+LAN  | None         | Disabled
+
+1. Confirm exactly one WAN is Master.
+
+2. Confirm all four remaining WANs are Enabled, not Backup.
+
+3. Click Save & Apply.
+
+4. Wait for routing and tunnels to initialise.
+
+WAN1 is the proposed master. Choose a more stable low-latency link if testi=
+ng supports it.
+
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D
+PART 8 - Final physical Ethernet wiring
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D
+
+Cable | Source         | Destination  =20
+------+----------------+---------------
+WAN1  | NX500 1 LAN    | Mini PC port 1
+WAN2  | NX500 2 LAN    | Mini PC port 2
+WAN3  | NX500 3 LAN    | Mini PC port 3
+WAN4  | NX500 4 LAN    | Mini PC port 4
+WAN5  | NX500 5 LAN    | Mini PC port 5
+LAN   | Mini PC port 6 | LAN switch   =20
+
+Use six Cat6 cables. All six mini PC ports are occupied. NX500 Ethernet is =
+Gigabit according to the previously consulted Singapore specification; conf=
+irm the hardware revision. The LAN can negotiate 2.5GbE with a compatible s=
+witch.
+
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D
+PART 9 - Verify the complete configuration
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D
+
+9.1. SSH into OpenMPTCProuter
+-----------------------------
+
+    ssh root@192.168.100.1
+
+Enter the administrator password.
+
+9.2. Verify IP addresses
+------------------------
+
+    ip -br addr
+
+Expected addresses: 192.168.10.2/24, 192.168.20.2/24, 192.168.30.2/24, 192.=
+168.40.2/24, 192.168.50.2/24, 192.168.100.1/24. Additional tunnel interface=
+s are normal.
+
+9.3. Ping all five NX500 routers
+--------------------------------
+
+    ping -c 5 192.168.10.1
+
+    ping -c 5 192.168.20.1
+
+    ping -c 5 192.168.30.1
+
+    ping -c 5 192.168.40.1
+
+    ping -c 5 192.168.50.1
+
+    for n in 10 20 30 40 50; do
+    echo "Testing NX500 gateway 192.168.$n.1"
+    ping -c 3 "192.168.$n.1"
+done
+
+All should respond if ICMP is allowed.
+
+9.4. Check routing tables
+-------------------------
+
+    ip -4 route
+
+    ip -4 rule
+
+    ip -4 route show table all
+
+OMR manages policy routing. Do not replace its routes with five manual defa=
+ult routes.
+
+9.5. Verify Ethernet negotiation speed
+--------------------------------------
+
+    ethtool eth0
+
+Substitute each actual interface name. Expected WAN: 1000Mb/s, Full duplex,=
+ link yes. Expected LAN with 2.5GbE switch: 2500Mb/s. If 100 Mbps, inspect =
+cable and connectors.
+
+9.6. Verify multipath configuration
+-----------------------------------
+
+    sysctl net.mptcp.enabled
+
+    ip mptcp endpoint show
+
+    ip mptcp limits show
+
+    ss -M
+
+    ss -M -i
+
+    nstat -az | grep -i mptcp
+
+Availability varies by kernel and installed utilities. Use LuCI diagnostics=
+ if necessary.
+
+9.7. Check web dashboard
+------------------------
+
+Open System > OpenMPTCProuter > Status.
+
+Item           | Expected state
+---------------+---------------
+WAN1           | Connected    =20
+WAN2           | Connected    =20
+WAN3           | Connected    =20
+WAN4           | Connected    =20
+WAN5           | Connected    =20
+VPS            | Reachable    =20
+Bonding tunnel | Established  =20
+Active WANs    | 5 / 5        =20
+
+These are target states, not actual measured results.
+
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D
+PART 10 - Configure the client LAN
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D
+
+10.1. Configure the network switch
+----------------------------------
+
+Unmanaged switch: no IP configuration required. Managed switch: 192.168.100=
+.2/24, gateway 192.168.100.1. Connect to port 6.
+
+10.2. Configure Wi-Fi access points
+-----------------------------------
+
+1. Set the AP to bridge/AP mode.
+
+2. Set management IP to 192.168.100.3/24.
+
+3. Set gateway to 192.168.100.1.
+
+4. Disable AP DHCP.
+
+5. Connect the AP to the LAN switch.
+
+If an existing Windows DHCP server, firewall or AD network is present, adap=
+t the design. Do not enable competing DHCP servers.
+
+10.3. Configure Windows 11 clients
+----------------------------------
+
+1. Set IPv4 to obtain an IP automatically.
+
+2. Set DNS to obtain automatically unless corporate policy requires interna=
+l DNS.
+
+    ipconfig /release
+
+    ipconfig /renew
+
+    ipconfig /all
+
+    ping 192.168.100.1
+
+    ping 1.1.1.1
+
+    nslookup google.com
+
+Expected example: 192.168.100.100/24, gateway and DNS 192.168.100.1. AD cli=
+ents should retain appropriate internal AD DNS.
+
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D
+PART 11 - Test true bandwidth bonding
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D
+
+A multi-stream speed test alone does not prove single-stream bonding.
+
+11.1. Check Internet-facing IP
+------------------------------
+
+    curl.exe -4 https://api.ipify.org
+
+Expected: VPS public IP for bonded traffic. Alternatively visit https://wha=
+tismyipaddress.com/.
+
+11.2. Install or obtain iperf3 for Windows
+------------------------------------------
+
+1. Visit https://software.es.net/iperf/.
+
+2. Obtain a trusted Windows-compatible build.
+
+3. Extract it to C:\iperf3.
+
+4. Open PowerShell.
+
+    cd C:\iperf3
+
+11.2A. Test each NX500 individually
+------------------------------------
+
+1. Connect the Windows laptop to the OMR LAN.
+
+2. Enable only WAN1 in OMR.
+
+3. Ensure the active WAN can establish the VPS tunnel; change master if nec=
+essary.
+
+4. Visit https://www.speedtest.net/.
+
+5. Select a sufficiently fast test location.
+
+6. Record download and upload speeds.
+
+7. Repeat for WAN2, WAN3, WAN4 and WAN5 individually using the same test lo=
+cation.
+
+11.2B. Test all five WANs together
+----------------------------------
+
+1. Enable all five WAN connections.
+
+2. Confirm the tunnel is connected.
+
+3. Repeat Speedtest using the same test location.
+
+4. Compare results against individual WAN baselines.
+
+Speedtest alone does not prove single-stream bonding because it can use mul=
+tiple connections.
+
+11.2C. Monitor all five WANs
+----------------------------
+
+1. Open an SSH session to OMR.
+
+    ssh root@192.168.100.1
+
+2. Execute:
+
+    watch -n 1 cat /proc/net/dev
+
+3. Start a speed test on the Windows laptop.
+
+4. Observe changes in receive and transmit counters for the five mapped WAN=
+ interfaces.
+
+5. Press Ctrl+C to stop monitoring.
+
+11.2D. Verify single-stream bonding without a second VPS
+--------------------------------------------------------
+
+1. Choose an authorised, sufficiently fast HTTPS large-file download URL.
+
+2. Enable one WAN at a time.
+
+3. Open Windows PowerShell.
+
+4. Execute:
+
+    curl.exe -L -o NUL "DOWNLOAD_URL"
+
+5. Replace DOWNLOAD_URL with the actual URL.
+
+6. Record the transfer rate for each WAN.
+
+7. Enable all five WANs.
+
+8. Repeat the same download.
+
+9. Monitor WAN counters simultaneously.
+
+10. Compare against the fastest individual WAN under comparable conditions.
+
+A single transfer exceeding the fastest individual WAN while multiple WANs =
+carry the transfer is evidence of bonding. Server limits and variable 5G co=
+nditions may prevent a conclusive result. Repeat tests as needed. curl repo=
+rts bytes per second; multiply by eight to obtain bits per second.
+
+11.2E. Optional public iperf3 testing
+-------------------------------------
+
+1. Find a public iperf3 server that permits your test.
+
+2. Confirm its address, port, capacity and usage rules.
+
+3. Use its address and port in Steps 11.4 to 11.6.
+
+4. Skip those iperf3 steps if using only Speedtest and curl.
+
+A separate Linux test server or second VPS is not required for deployment. =
+The dedicated test server in Step 11.3 is optional.
+
+11.3. Prepare an iperf3 single-stream test server (OPTIONAL)
+------------------------------------------------------------
+
+Skip this subsection if using the alternatives above. No second VPS is requ=
+ired.
+
+Use a separate authorised test server with sufficient network capacity so t=
+raffic traverses the bonding VPS. Testing directly against the bonding VPS =
+may exercise a different route.
+
+    apt update
+
+    apt install -y iperf3
+
+    iperf3 -s -p 5201
+
+Allow TCP 5201 from the bonding VPS public IP. Prefer a test server with mo=
+re than 1 Gbps capacity.
+
+11.4. Test single-stream download speed
+---------------------------------------
+
+    .\iperf3.exe -c TEST_SERVER_IP -p 5201 -P 1 -R -t 30
+
+Replace TEST_SERVER_IP. -P 1 selects one stream; -R reverses direction for =
+download; -t 30 runs for 30 seconds.
+
+11.5. Test single-stream upload speed
+-------------------------------------
+
+    .\iperf3.exe -c TEST_SERVER_IP -p 5201 -P 1 -t 30
+
+11.6. Test multiple parallel streams
+------------------------------------
+
+    .\iperf3.exe -c TEST_SERVER_IP -p 5201 -P 8 -R -t 30
+
+    .\iperf3.exe -c TEST_SERVER_IP -p 5201 -P 8 -t 30
+
+Compare with single-stream results.
+
+11.7. Test incremental bonding
+------------------------------
+
+Test | Active WANs                      | Down Mbps | Up Mbps
+-----+----------------------------------+-----------+--------
+1    | WAN1 only                        | _____     | _____ =20
+2    | WAN2 only                        | _____     | _____ =20
+3    | WAN3 only                        | _____     | _____ =20
+4    | WAN4 only                        | _____     | _____ =20
+5    | WAN5 only                        | _____     | _____ =20
+6    | WAN1 + WAN2                      | _____     | _____ =20
+7    | WAN1 + WAN2 + WAN3               | _____     | _____ =20
+8    | WAN1 + WAN2 + WAN3 + WAN4        | _____     | _____ =20
+9    | WAN1 + WAN2 + WAN3 + WAN4 + WAN5 | _____     | _____ =20
+
+For individual tests ensure the active WAN can establish the tunnel, changi=
+ng master if necessary. Record latency, loss and CPU utilisation.
+
+11.8. Monitor all five WANs during testing
+------------------------------------------
+
+Open Network > MPTCP diagnostics if available.
+
+    ip -s link
+
+    watch -n 1 cat /proc/net/dev
+
+Evidence of bonding: single-stream speed exceeds the fastest individual WAN=
+ under comparable conditions; multiple WANs carry substantial test traffic;=
+ MPTCP subflows or multipath VPN diagnostics confirm aggregation.
+
+11.9. Illustrative performance result
+-------------------------------------
+
+Connection     | Example Mbps
+---------------+-------------
+WAN1           | 300        =20
+WAN2           | 350        =20
+WAN3           | 250        =20
+WAN4           | 200        =20
+WAN5           | 400        =20
+Sum            | 1500       =20
+Bonded example | 850        =20
+
+Hypothetical only. A 1 Gbps VPS and overhead limit throughput. No guarantee=
+ for the Celeron 6305.
+
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D
+PART 12 - Monitor CPU utilisation and temperature
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D
+
+12.1. Monitor mini PC CPU
+-------------------------
+
+    top
+
+Check proxy, VPN, encryption and network processes. A single saturated core=
+ can limit performance even when total CPU is below 100%.
+
+12.2. Monitor CPU temperature
+-----------------------------
+
+    for t in /sys/class/thermal/thermal_zone*/temp; do
+    echo "$t"
+    cat "$t"
+done
+
+    dmesg | grep -Ei 'thermal|throttl|igc|reset|error'
+
+Values are commonly millidegrees Celsius; 65000 means 65 C.
+
+12.3. Monitor Contabo VPS
+-------------------------
+
+    ssh -p 65222 root@203.0.113.10
+
+    htop
+
+    mpstat -P ALL 1
+
+    sar -n DEV 1
+
+    free -h
+
+    uptime
+
+Watch CPU steal time for shared-host contention.
+
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D
+PART 13 - Test WAN failover and reliability
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D
+
+13.1. Test individual WAN disconnections
+----------------------------------------
+
+    .\iperf3.exe -c TEST_SERVER_IP -P 1 -R -t 120
+
+1. Start the test.
+
+2. Disconnect WAN1 Ethernet.
+
+3. Observe the ongoing connection.
+
+4. Record interruption duration.
+
+5. Reconnect WAN1.
+
+6. Wait for recovery.
+
+7. Repeat for WAN2 through WAN5.
+
+8. Test two simultaneous WAN failures.
+
+Brief stalls are possible.
+
+13.2. Test individual mobile network failures
+---------------------------------------------
+
+1. Power off one NX500.
+
+2. Observe failure detection and redistribution.
+
+3. Restore power.
+
+4. Wait for cellular registration.
+
+5. Verify bonding recovery.
+
+For a cellular-only outage with Ethernet still up, use the router mobile-da=
+ta control if available during an approved test.
+
+13.3. Test complete VPS unavailability
+--------------------------------------
+
+1. Obtain approval for a maintenance window.
+
+2. Temporarily interrupt VPS connectivity.
+
+3. Observe whether traffic stops or bypasses the VPS.
+
+4. Restore VPS connectivity.
+
+5. Verify automatic tunnel recovery.
+
+Explicitly agree on fail-closed versus direct fallback behaviour with the c=
+lient.
+
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D
+PART 14 - Monitor VPS bandwidth consumption
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D
+
+Monthly payload TB =3D Mbps x 3600 x hours/day x 30 / 8 / 1000000. Example:=
+ 500 Mbps for 4 hours/day =3D 27 TB/month payload, approximately 54 TB ingr=
+ess plus egress before overhead. Billing rules vary. Confirm fair-use limit=
+s.
+
+14.1. Enable VPS traffic monitoring
+-----------------------------------
+
+    apt install -y vnstat
+
+    systemctl enable --now vnstat
+
+    ip -br link
+
+    vnstat
+
+    vnstat -d
+
+    vnstat -m
+
+    vnstat -l
+
+Identify the public interface and review daily/monthly usage.
+
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D
+PART 15 - Troubleshooting guide
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D
+
+Problem            | Possible cause       | Action                     =20
+-------------------+----------------------+-----------------------------
+No cellular access | APN/SIM/signal       | Verify profile and reception
+No gateway ping    | IP/port mapping      | Check cable and interface  =20
+One WAN only       | MPTCP settings       | Check Master and Enabled   =20
+VPS unreachable    | Firewall/key         | Verify API and credentials =20
+SSH fails          | Port changed         | Try verified port 65222    =20
+MPTCP unavailable  | Wrong kernel         | Verify kernel and reboot   =20
+No Internet        | Proxy/VPN/routes     | Check services and status  =20
+100 Mbps limit     | Ethernet negotiation | Replace cable              =20
+Near 1 Gbps limit  | VPS network          | Check plan cap             =20
+CPU saturated      | Processor limit      | Tune or upgrade            =20
+High latency/loss  | Cell congestion      | Reposition/diversify       =20
+More WANs slower   | Latency imbalance    | Test WAN combinations      =20
+Sites reject IP    | VPS reputation       | Review bypass policy       =20
+IPv6 bypass        | Routing mismatch     | Disable or tunnel IPv6     =20
+DNS failure        | Resolver             | Check DNS settings         =20
+Drops under load   | Heat/driver          | Check logs and temperature =20
+
+15.1. Useful OpenMPTCProuter diagnostic commands
+------------------------------------------------
+
+    ip -br addr
+
+    ip -br link
+
+    ip route
+
+    ip rule
+
+    ip route show table all
+
+    logread | tail -n 100
+
+    logread -f
+
+    dmesg | tail -n 100
+
+    top
+
+    ss -M
+
+    uci show network
+
+Redact secrets before sharing logs.
+
+15.2. Useful Contabo VPS diagnostic commands
+--------------------------------------------
+
+    uname -r
+
+    sysctl net.mptcp.enabled
+
+    systemctl --failed
+
+    ss -lntup
+
+    journalctl -p err -b --no-pager
+
+    nft list ruleset
+
+    htop
+
+    vnstat -m
+
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D
+PART 16 - Backup and disaster recovery
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D
+
+16.1. Back up OpenMPTCProuter
+-----------------------------
+
+1. Open System > Backup / Flash Firmware.
+
+2. Generate a configuration backup.
+
+3. Save it securely.
+
+Alternatively run on OMR:
+
+    sysupgrade -b /tmp/omr-config-backup.tar.gz
+
+Then run on Windows:
+
+    scp -O root@192.168.100.1:/tmp/omr-config-backup.tar.gz .
+
+The -O option selects legacy SCP if needed. Backups contain secrets.
+
+16.2. Back up the VPS
+---------------------
+
+1. Create a provider snapshot if available.
+
+2. Preserve OMR credentials securely.
+
+    cat /root/openmptcprouter_config.txt
+
+From Windows, if permitted:
+
+    scp -P 65222 root@203.0.113.10:/root/openmptcprouter_config.txt .
+
+Encrypt the backup and restrict access.
+
+16.3. Back up all five NX500 routers
+------------------------------------
+
+1. Open each router system settings.
+
+2. Locate Backup and Restore if supported.
+
+3. Export its configuration.
+
+4. Record firmware, hardware revision, serial, operator and date.
+
+    NX500-WAN1-backup.bin
+
+    NX500-WAN2-backup.bin
+
+    NX500-WAN3-backup.bin
+
+    NX500-WAN4-backup.bin
+
+    NX500-WAN5-backup.bin
+
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D
+PART 17 - Production deployment and acceptance checklist
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D
+
+Conduct at least 48 hours of stability testing before handover.
+
+NX500 routers
+
+[ ] All SIMs activated
+[ ] All cellular connections working
+[ ] Unique LAN subnets
+[ ] DHCP excludes static WAN addresses
+[ ] Unnecessary Wi-Fi, UPnP and remote management disabled
+[ ] Individual speed results recorded
+[ ] Firmware and backups saved
+
+Mini PC
+
+[ ] Stable OMR installed
+[ ] Six NICs recognised
+[ ] Port mapping documented
+[ ] Five WANs configured
+[ ] LAN on port 6
+[ ] One Master and four Enabled
+[ ] Administrator password set
+[ ] 2.5GbE LAN verified
+
+VPS
+
+[ ] Singapore VPS provisioned
+[ ] Custom kernel support confirmed
+[ ] Debian updated
+[ ] Installer completed
+[ ] MPTCP kernel booted
+[ ] SSH and firewall verified
+[ ] OMR credentials configured
+[ ] Traffic monitoring enabled
+
+Acceptance
+
+[ ] Five WANs active
+[ ] Public IP matches VPS
+[ ] Single-stream bonding verified
+[ ] Individual and combined throughput measured
+[ ] WAN failover tested
+[ ] VPS outage recovery tested
+[ ] CPU utilisation checked
+[ ] Temperature and Ethernet stability checked
+[ ] 48-hour test completed
+[ ] Backups secured
+[ ] Client approves measured performance
+
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D
+PART 18 - Final recommendations and official technical references
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D
+
+Recommended starting point: five NX500 routers, six-port Celeron 6305 mini =
+PC, stable OMR x86-64, Contabo Cloud VPS Plus 8 Singapore with Debian 13 if=
+ compatible, 1 Gbps network, 2.5GbE LAN switch and UPS. No proprietary bond=
+ing subscription required.
+
+Limitations: Contabo plan and custom-kernel compatibility are not verified =
+here. The Celeron 6305 has no verified throughput benchmark for this config=
+uration. Cellular links may share capacity. Start with two WANs and add the=
+ remaining three progressively.
+
+https://www.tp-link.com/sg/home-networking/5g-4g-router/archer-nx500/
+https://www.tp-link.com/sg/support/download/archer-nx500/
+https://contabo.com/en-us/locations/asia-singapore/
+https://contabo.com/en-us/pricing/
+https://www.openmptcprouter.com/
+https://github.com/Ysurac/openmptcprouter/wiki/Router-install
+https://github.com/Ysurac/openmptcprouter/wiki/Install-or-update-the-VPS
+https://github.com/Ysurac/openmptcprouter/wiki/OpenMPTCProuter-configuratio=
+n
+https://github.com/Ysurac/openmptcprouter-feeds/blob/develop/luci-app-openm=
+ptcprouter/docs/wizard-guide.md
+https://github.com/Ysurac/openmptcprouter/issues
+
+
+
+
+Regards,
+
+Mr. Turritopsis Dohrnii Teo En Ming
+Republic of Singapore
+8 Dec 2026 Tuesday 11.14 pm Singapore Time
+
+
+
 
