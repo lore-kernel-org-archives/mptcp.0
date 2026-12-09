@@ -1,56 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796812481;
-	b=PyohuWVx9um49RC/r1+up+vaQy82x2jvDvCK3D1jHpn7rdHmlrEX+4xCVbOBhk8NQh1b
-	 +7V1v0BG1jyXgs17siZwOInfQGX6/xh5vSUwxDeN4NUulOl2FpnWr0/gn6Z6JeBj98hmu
-	 eKopwiVKnNCuyYp95f8ce+99CtFxOUSrYugsUGa9qYGiEwXZ20l9mRA50llA8QvrL3lSo
-	 nSmTITyroCrH6tZCy2lSRobIBJj7tEpIvhmY4zntU87snUnnysTkZu3bu6LrbTFsmBbL8
-	 2cuBdFiybcGi2xfy/d2sOqK9iWblzlsBzsnrpZc6/o8BIhKmhoCxpUEwYdsWPZGT0YQ==
+	t=1796813611;
+	b=zGypqXFlfQpzwX7nLyUvvZuhRXz4Dr7Fcf/zEK0F0b3dUX129ASbBEX8FBZBu5VfSPg8
+	 Oo2l8R7s/WIoCJSLFWO+jVW8/J2rHMfHKVGYiz+xuJxupNqUwWl60MOi7n1t49CzbVmV9
+	 E7C/OADKIcFnUxWEfvUxHaHz/5DfyNdFAqKqfrw3WUY80mfLF8L1R3fLYXaDfnYMwdmRv
+	 BHqKHDx8K4yb4TSkEq9yQzztNIXprWGkJKED0uI7Hg79SRpN2zg6wYGfNw9ULWc5C5Nfr
+	 WvxcG9nd5YIezZRWiI1mV0WzePQ34xZN69UjbW8ZMRIXYvDXJDwDN7L1OGkvyJPRkYg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796812481;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=YqF5Bvg0kFH/fzM0mqAWKM0lSqL2OXLmQY0BQfnCtpM=;
-	b=fsYbi4Qk4uJ5J5eRy0Igt4pmQI9fHlzzLJdL4jG8T5l40hxvLiEgsSFFGmyWlkvJpaeA
-	 48WbbsZM7/AeRkTWH7RPrLYi6C8a6UZkw6CUGy3sZavc85GFP2SkjK+M7QZnYmlMenRcS
-	 XZ4zEiScTd22G8f/HAEnUwicG+rbaqUUdD6NlUjkkDPbz9W1wmho5N5usvj8iLq4XSy66
-	 9xemmtldqIowG8eMFZyD3CGCtYri9Ct0SxG/EHbscshtUVJe5g4LLmRhXq8L7nxbmR2ah
-	 sQExYySRG/Av3lf3QzBqo5oSaEaKcHSdLpvA1xAPj+1OaydaL0NO0FHmx72Qm+gfJWA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796813611;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Reply-To:
+	 In-Reply-To:References:Subject:Message-ID:Content-Transfer-Encoding:
+	 Date:MIME-Version:Content-Type;
+	bh=7dpsi8iHnNtaq3l+DTbUe/gTuni/eTJY6y4BQTVQpmw=;
+	b=Rc+1K4rA55lAdfhF1fenNpOOZJBGkmp69/rA/M6p8QgnutfZ5y/Mp21Jhe71kvtf3Ccr
+	 0spXbnaF450amIenlK1YWRaC4SazN5EePlsqRRhk+ATI7SEDkZ1a/Ryhsn67i/Kz/yd3b
+	 SymZLBeaBcwrpq//O8utNb4w7fv4yCuyeReh6XMIVPA/0+skIsVanYDdFdz3O+lnZ3xNy
+	 ZpOC8vtMBxPjJrartOpj27JYPXNPxldHL/rsbIZCTuojcHHk5EkkyvhCShH1+NQnp+EqV
+	 Mk893LLt3rne4gfhEgfIbW88ckrYBqW+zhvQtAi5l9nsMrhkXd2ghDjgDIR35+ynynw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IrWvDJto;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aBHaSxNZ;
+	arc=none smtp.remote-ip=209.85.222.182
+Received: from mail-qk1-f182.google.com (mail-qk1-f182.google.com [209.85.222.182])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBF7F606A31D
-	for <mptcp@lists.linux.dev>; Wed,  9 Dec 2026 10:34:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01D6E606A31D
+	for <mptcp@lists.linux.dev>; Wed,  9 Dec 2026 10:53:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 01D6E606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IrWvDJto
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 666A41F0092B;
-	Wed,  9 Dec 2026 10:34:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796812481;
-	bh=YqF5Bvg0kFH/fzM0mqAWKM0lSqL2OXLmQY0BQfnCtpM=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=IrWvDJto4H0tVn1VIDbSkjzUUN8lFwOqbe03s80OSVfyGJok9g4LIzQ2gkr7Jhj8s
-	 N03dAhUvRLLljUAjTGFZ0FtzCHrCokt2E3Tpe9PIdS58ZHb4P9Y3ZEnLaTkZaCKhZ0
-	 DEcl+EwEfIjeVBSETJPbGj5fCZt9fZZ6Qx+FezsPqgYUDB9d1vNs5A6ZyMaWstis7w
-	 p+etO3vF3CkaC7zYVYvwlBWC1OH8XDhU+wjEA/YHSLrNegsC0QFAyPVSTVELSS4Kb5
-	 xVFZnu/Si/38n89mA3tPr7f5JKNlCwRw7QaSwQ9PLSME42pC48nJbPqPUlSWtTNO+E
-	 AyD6wkB0g1Mpw==
-Message-ID: <sashiko-outbox-258521@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH mptcp-next v14 11/11] mptcp: forward ICMP errors to the
- msk error queue
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Geliang Tang" <geliang@kernel.org>, mptcp@lists.linux.dev
-In-Reply-To: <4dba76b39aec67849747f852c0c6cb708597a12a.1796808587.git.tanggeliang@kylinos.cn>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aBHaSxNZ
+Received: by mail-qk1-f182.google.com with SMTP id af79cd13be357-94965745d92so89517485a.2
+        for <mptcp@lists.linux.dev>; Wed, 09 Dec 2026 02:53:30 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796813610; x=1797418410; darn=lists.linux.dev;
+        h=content-type:mime-version:date:content-transfer-encoding:message-id
+         :subject:references:in-reply-to:reply-to:cc:to:from:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=7dpsi8iHnNtaq3l+DTbUe/gTuni/eTJY6y4BQTVQpmw=;
+        b=aBHaSxNZQ30EDvVeeovk8flFYhslGyMbspbaWK55KrMl0qa+KEJzdo2RU5tVltpb75
+         WcVKSoBJT62IthUVlcJtZ4ednjCXyxSqxKqqtTRTAArsnvAOixoepN7ADnGV9wWFFfTM
+         4GUToCk97PbJHTlw4sGgiTHG9EGOx87cs01LM8QFM4lP5SpkoMAPwXWBO/IUi+6sYoWp
+         uEEL6dDNlC8UMVa+9EFmHyr0WmKz8v0iwsMmmLt1jvCX0YSYM9jYKc6PdNjWOc1sCN0e
+         BdKBKGRsOXySLGlcUeH+5lpaMI2Na43Ssyh03PRQt9lLY+RZk1IA8w4XraAVRZLE1gmZ
+         kW4A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796813610; x=1797418410;
+        h=content-type:mime-version:date:content-transfer-encoding:message-id
+         :subject:references:in-reply-to:reply-to:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=7dpsi8iHnNtaq3l+DTbUe/gTuni/eTJY6y4BQTVQpmw=;
+        b=mjMLeF+dr9h+Ebmb7rTY9dvYiJBoTqJSQ77D8bGgbo4VKk84nXYEIQ8K2tgUisaQ1F
+         2E2IqOmGKVGJdJ/wRcSJONPMafRAir4rMSjkrvmyBYY6mFWTRC2XYC6a9jQmzENKDc0e
+         IemTewWcBfH4Ij9IluZUicnfVGOL4ZEEex1oGwC7uMLoUr19l9nELz0+QUYs/Dtcsw63
+         Dk1Gt1MBcJUlGW6vWIMrRMFtgalYj5/i3l83NRdFr4SVzXp7G1q4bcWOyGrn7ovuoBLW
+         xRkqtpP10aURsGQrwne7iFieCZp24VqaccpEpLury4tVFLcItgxV2B/2/adiyXDI7Iq3
+         HISA==
+X-Gm-Message-State: APuU4Z+60B7x6H5q6Jefzpt/vrSn8SDYE/6kyBPxn/L1pGeWonuIozrN
+	+j1JCsYh9oaRXQCVDO23VY/ToV0G2WFw6nJePXvHyFJ5ofDNVFFADS0Pl79v
+X-Gm-Gg: AZFdTZe3tIuqkI1OHlYlnZu5Ji+C1jj3Y9U7vkzBKgxzaxJUQVo0RzS+bSP0RksizD2
+	SWkRRIE4jtflKqsSX+AE4pNljYsGiNI7j6YheXBw++jWjqSpEy6BxWXC+VV1n53IyPMaCKJKjdJ
+	gwDBL0Ilx99+PacdRc88hchg9E72Gq741yEQCqwIGLF5u69eFkb9RW/5Ac+wWXIAYAT4r90xmqV
+	7rTg8UqwZiJGq9owL3GcHkpB0AuXsyI6c0MQK20l4zbUJjCCftcnTYM8evyEixMIsUIrCZnVqZD
+	JkudwguvVVPddolU+Ji3ZZoOtxJDzoQTFSopBf1dUxzLsvJqAxwnjQ6WXg3aKlxcuHm30JKWa/E
+	YG7F/xy06vq05NLrvTpaRIjSPl0y2KFxNxN3Ut1HM7q8cg/gAQmpR676TIe7nhzpx4IWodcgKBm
+	RkIIcldmneP58h56JyLghj7ji++o2SMDSbhAvKF0XPiHG4Vpjgof4gZau4lmrdVURWt7c+VIR7j
+	Y9gNk+p6T71IjgvS04tqix9bomQKMSaxbJumZ/E3NuXU2OxCVmI4OPZum5BekgyKflXgrfC6KcD
+	coBtQZ6gqet1zuPwxl3CCYRaVZ3DL5qJYa6T7LLYnYHY
+X-Received: by 2002:a05:620a:46a1:b0:949:9aab:9fc1 with SMTP id af79cd13be357-94ac2f589acmr377771485a.20.1796813609805;
+        Wed, 09 Dec 2026 02:53:29 -0800 (PST)
+Received: from github.com ([172.200.165.184])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-94ac441f01bsm150111485a.16.2026.12.09.02.53.29
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 02:53:29 -0800 (PST)
+From: MPTCP CI <wpasupplicant.patchew@gmail.com>
+To: Geliang Tang <geliang@kernel.org>
+Cc: mptcp@lists.linux.dev
+Reply-To: mptcp@lists.linux.dev
+In-Reply-To: <cover.1796808587.git.tanggeliang@kylinos.cn>
 References: <cover.1796808587.git.tanggeliang@kylinos.cn>
- <4dba76b39aec67849747f852c0c6cb708597a12a.1796808587.git.tanggeliang@kylinos.cn>
-Content-Type: text/plain; charset=utf-8
+Subject: Re: [PATCH mptcp-next v14 00/11] mptcp: add MSG_ZEROCOPY support
+Message-ID: <9a1c5dd4-654d-31c7-3e68-4a6c10eded86@gmail.com>
 Content-Transfer-Encoding: quoted-printable
+Date: Wed, 09 Dec 2026 10:53:28 +0000
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -60,112 +97,60 @@ List-Unsubscribe: <mailto:mptcp+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 10:34:41 +0000
+Content-Type: text/plain; charset=utf-8
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] mptcp: fallback setsockopt() fails to purge parent
-  sk_error_queue on RECVERR=3D0
-- [Low] mptcp: race in mptcp_setsockopt_recverr() leaves ICMP skbs on
-  sk_error_queue
---
+Hi Geliang,
 
-commit 8bfdac16d09b7b890e66bfb42483b38e53f36780
-Author: Geliang Tang <geliang@kernel.org>
+Thank you for your modifications, that's great!
 
-mptcp: forward ICMP errors to the msk error queue
+Our CI did some validations and here is its report:
 
-This commit forwards SO_EE_ORIGIN_ICMP and SO_EE_ORIGIN_ICMP6 skbs from
-the initial subflow to the parent msk error queue when RECVERR or
-RECVERR6 is set on the subflow, and documents this behavior.
+- KVM Validation: normal (except selftest_mptcp_join): Unstable: 1 failed =
+test(s): packetdrill_regressions =E2=9A=A0=EF=B8=8F=20
+- KVM Validation: normal (only selftest_mptcp_join): Success! =E2=9C=85
+- KVM Validation: debug (except selftest_mptcp_join): Unstable: 2 failed =
+test(s): packetdrill_regressions selftest_diag =E2=9A=A0=EF=B8=8F=20
+- KVM Validation: debug (only selftest_mptcp_join): Success! =E2=9C=85
+- KVM Validation: btf-normal (only bpftest_all): Success! =E2=9C=85
+- KVM Validation: btf-debug (only bpftest_all): Success! =E2=9C=85
+- Perf: Unstable: regression:sched-bidir(2) regression:sched-loss(5) =
+regression:sched-mem-pressure regression:sched-rr(3) =
+regression:sched-serverlim validation:sched-loss =E2=9A=A0=EF=B8=8F  (2 =
+improvements, 86 new outliers to review)
+- Task: https://github.=
+com/multipath-tcp/mptcp_net-next/actions/runs/48275545061
 
-> diff --git a/net/mptcp/protocol.c b/net/mptcp/protocol.c
-> index 5bb876bc93be9..2d6bc5e7944c6 100644
-> --- a/net/mptcp/protocol.c
-> +++ b/net/mptcp/protocol.c
-> @@ -920,12 +920,29 @@ static bool __mptcp_ofo_queue(struct mptcp_sock *ms=
-k)
->  	return moved;
->  }
-> =20
-> -static bool mptcp_errqueue_skb_forwardable(const struct sk_buff *skb)
-> +static bool mptcp_errqueue_skb_forwardable(const struct sock *sk,
-> +					   const struct sock *ssk,
-> +					   const struct sk_buff *skb)
->  {
-> -	/* Subflow-level ICMP errors are dropped: the legacy RECVERR ABI
-> -	 * cannot convey their per-subflow peer identity.
-> +	u8 origin =3D SKB_EXT_ERR(skb)->ee.ee_origin;
-> +
-> +	if (origin =3D=3D SO_EE_ORIGIN_TIMESTAMPING)
-> +		return true;
-> +
-> +	/* TCP queues ICMP errors for failed handshakes. Only the initial
-> +	 * subflow's SYN was sent to the peer specified by connect().
->  	 */
-> -	return SKB_EXT_ERR(skb)->ee.ee_origin =3D=3D SO_EE_ORIGIN_TIMESTAMPING;
-> +	if (ssk !=3D mptcp_sk(sk)->first)
-> +		return false;
-> +
-> +	switch (origin) {
-> +	case SO_EE_ORIGIN_ICMP:
-> +		return inet_test_bit(RECVERR, ssk);
-> +	case SO_EE_ORIGIN_ICMP6:
-> +		return inet6_test_bit(RECVERR6, ssk);
-> +	default:
-> +		return false;
-> +	}
->  }
+Initiator: Patchew Applier
+Commits: https://github.com/multipath-tcp/mptcp_=
+net-next/commits/f3d8dfabd0b0
+Patchwork: https://patchwork.kernel.=
+org/project/mptcp/list/?series=3D1236768
 
-[Severity: Medium]
-After early fallback, does disabling IP_RECVERR or IPV6_RECVERR leave
-already-spliced ICMP errors stranded on the parent sk->sk_error_queue?
 
-When __mptcp_tcp_fallback() returns ssk, mptcp_setsockopt() delegates
-directly to tcp_setsockopt(ssk, ...), bypassing mptcp_setsockopt_recverr().
-do_ip_setsockopt() and do_ipv6_setsockopt() then call
-skb_errqueue_purge(&ssk->sk_error_queue) without purging
-sk->sk_error_queue, so EPOLLERR stays asserted and recvmsg(MSG_ERRQUEUE)
-keeps returning stale ICMP errors.
+If there are some issues, you =
+can reproduce them using the same environment as
+the one used by the CI =
+thanks to a docker image, e.g.:
 
-In addition, because sk->inet_flags is not updated during fallback,
-mptcp_disconnect() can leave getsockopt(IP_RECVERR/IPV6_RECVERR) reading
-the stale bit on sk while mptcp_errqueue_skb_forwardable() checks the
-opposite bit on ssk on a subsequent connect().
+    $ cd [kernel source code]
+    $ docker run -v "${PWD}:${PWD}:rw" -w "${PWD}" --privileged --rm -it \
+        --pull always mptcp/mptcp-upstream-virtme-docker:latest \
+        auto-normal
 
-[Severity: Low]
-Can disabling IP_RECVERR or IPV6_RECVERR race with an arriving ICMP error
-and leave an error skb on sk->sk_error_queue?
+For more details:
 
-mptcp_setsockopt_recverr() calls ip_setsockopt(sk, ...) or
-ipv6_setsockopt(sk, ...) before taking lock_sock(sk) and propagating the
-option to subflows, so RECVERR/RECVERR6 stays set on ssk after
-sk->sk_error_queue is purged:
+    https://github.=
+com/multipath-tcp/mptcp-upstream-virtme-docker
 
-CPU0 (setsockopt)                  CPU1 (<softirq>)
-mptcp_setsockopt_recverr()
-  ip_setsockopt(sk, ...)
-    clear RECVERR on sk
-    skb_errqueue_purge(&sk->...)
-                                   subflow_error_report()
-                                     __mptcp_error_report(sk)
-                                       __mptcp_subflow_splice_errqueue()
-                                         inet_test_bit(RECVERR, ssk) =3D=3D=
- 1
-                                         sock_queue_err_skb(sk, skb)
-                                           <-- queued after sk purge
-  lock_sock(sk)
-  mptcp_setsockopt_all_sf()
-    clear RECVERR on ssk
-    skb_errqueue_purge(&ssk->...)
-  release_sock(sk)
 
-After setsockopt(..., 0) returns, the ICMP error remains on
-sk->sk_error_queue, keeping EPOLLERR set and returning a stale error to
-recvmsg(MSG_ERRQUEUE).  Purging sk->sk_error_queue again under
-lock_sock(sk) after mptcp_setsockopt_all_sf() when val is 0 would close
-this window.
+Please note that despite =
+all the efforts that have been already done to have a
+stable tests suite when executed on a public CI like here, it is possible =
+some
+reported issues are not due to your modifications. Still, do not =
+hesitate to
+help us improve that ;-)
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796808587.gi=
-t.tanggeliang@kylinos.cn?part=3D11
+Cheers,
+MPTCP GH Action bot
+Bot operated by Matthieu Baerts (NGI0 Core)
