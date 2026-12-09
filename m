@@ -1,49 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796819376;
-	b=4FEtWHBl5bdu/jubJLdZx+3+HiTmN1/4Q1o5mpyLa1z4nxtz6lQ0hntbhggUckkXZ55Y
-	 OR6OOiRVhSyez+zBbixJutybG6UrPAuZEaYQ/NWmYJYG6ta0uoqRMQexCT3ryQ2RPXHgh
-	 qGTVXQ+2dEzk8QyduTVyWr34UGgDU+lqnSHBZ/JcoPnWtCGeRe7USXbQakKvqO1dJiIML
-	 dbp7K+eHi11HOv4r9hJEsdpNFdJ5uSGzg+WWDHd9CWwkEYtnejzExE/ibfiEMD/swjFLC
-	 lI1RPPdiufDwDnDCPtOYL3jw21wIYSWSI+3NQf4mmix2UYiUKeRs/gfFzsZZ9HDRakw==
+	t=1796819379;
+	b=1RjLJNbu55kIqgD8arOLifu6lCEYIoSb4R2LfeMRM1haUojUK4TSWFgp6I3h24EZoeT7
+	 yZZFTo1sgeWTY9qEucroBSH3HJhcA0fq0uteVHZtCo3Lgg6/zSmB6hfBWhOJDVu9wr1pn
+	 Pv8FD05EhnrZ1cdX5F+UNbV9HzdFnyAYqVuQSd+TBz7SKUUYjVcw/MOg5zq6CcGgIcOs9
+	 PdOwrv630jsUlmlToaHr+yx5oKpH0D+qLq3j51jeIVgp+GjatFxgGccEuI5tPcG2yq8Em
+	 8y6YRufI+afpry9w5csTXKX3xRwc8sbS50EokfnReplTSaO7orx830LX5k+FrBIH5ew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796819376;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796819379;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=zZT2ExQO4oihO0ENiszhpGJSVgrCkxFEBISe2K2f4Jo=;
-	b=sHt22UGyW0R7rSILRqXK8zoH5sUcUnn+q4B/dU4r/E+knuzFH501XZ763V530g6mmpAL
-	 MAZtzgG3/A/ofkdIYGouLRoGkerJtGELeD61OKGJw/y0HR7cCJNKdePF4wyL/fW678/9I
-	 7Oebqekbo9bY1Fk7UWnuxQMQptyDIid6KMWc4+7rXKm+TbZK9KGSmOH7UCmEOfMKvS3j5
-	 oSFh3L4psWMJYMCUFtQZq2Cxu9rWgKzM+/GsM1FI9vNjH3BFeQPwSOy1swzDL4kVVUoDk
-	 NQqaw4WJmfXLbBWJtNEpeIdWgJi+8sds+s7wHCDQTVk42jfs4E7TnU+LasR7AOnShGw==
+	bh=BwNkMD8huqB6ncjhm/8pwsyQKgYLhRrtCm8a4SHdxtY=;
+	b=vTxmPq42GiykYbyhZh/Rxreowa5R34SiPQBXAhbIBfa+gI2T6eY84kgQqFmI6JnL+zP/
+	 qMx65qo9HrlZry62/qC4mZyj5qrQ+MQnCndvthcd7BLr1IbSKzFo0D5VXgOP8BqgyG4Ox
+	 /+kDkdEbQheXkFbJQ1I/6RKAwIIQQAMWWEKjEsx2yJUsg5Ynk5fxL5EWYzoYdMRivOpsO
+	 jbQ3sqN8CKt7YzQzER3lfWUt8qBbRy0KT0+m3CW8gkKLTLtxS7vMGeaRxGRflgqESo2sp
+	 RT3917K460BeS2UYeGKnyD/fqbIMlvcr7UopjyJ3of6v3JBh08V43/ZhydjB8IuDE1g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FcjBYBqs;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dCSCZRlp;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54531606A32F;
-	Wed,  9 Dec 2026 12:29:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03E7E606A32F;
+	Wed,  9 Dec 2026 12:29:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FcjBYBqs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E06E01F0092B;
-	Wed,  9 Dec 2026 12:29:33 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dCSCZRlp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 93F9B1F00936;
+	Wed,  9 Dec 2026 12:29:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796819376;
-	bh=zZT2ExQO4oihO0ENiszhpGJSVgrCkxFEBISe2K2f4Jo=;
+	s=k20260515; t=1796819378;
+	bh=BwNkMD8huqB6ncjhm/8pwsyQKgYLhRrtCm8a4SHdxtY=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=FcjBYBqsX9kHSEITlKy9x50uyBESWBjqvkecdZ6TNtqqS4twdCDwm5utmRTZzgjIH
-	 0VO886VyJ2MA9Fxss6cO0WWsJFJM2hxVKbS31B1ImZtjjA8Rd+52yKVRZkIGwezNqb
-	 Df9+nE+afPktLI27XmVpleaZP8WReCHlI/9Urr49taFVbc+IMhBsCJaqiuVSCGcqxh
-	 jWl4/RQVLYJ/WDrxU/5FO2QGiWpllVPAOyXMhA3dDqaJhMtFRj4N/fkc+R2w1wS2zQ
-	 9BO8I5UtrwUmQz5/5Ipxw2xrNtqs58dM2l3eexlqf8HD3ui9obu817LBZ6l3q84wqn
-	 2iky7id/A/+4Q==
+	b=dCSCZRlp+FEMzmZhYbWt1qF2+V3GbLMAvw75Y878IEvAP1sBGu3WxPyVlMbnweI14
+	 oLw/KuiSSupmhfco4AdgEryco0VrDJjhHARwYPXaAO1RyTO+azGljfNXK9VPeerUZB
+	 ljxtvQv2bUJOWZ6EztYQrox5BD0nFItrOmFLZ5AHacbfp0Pl5M3FETqm8z7Ahr+LmX
+	 WL3PcY8KTNYQLwtsT2yg0xPGP51Kl3+qOl2tUdrsiAgRMpu2zgvdiLaKkwf7BmDqr4
+	 3Rj9D+VrypqjPTk+8bKmK5/9kbsQcdCb5kGCPrOflhuURtJENtq3WgrsrnzmkbKnLP
+	 07XzS5A5go/EA==
 From: "Matthieu Baerts (NGI0)" <matttbe@kernel.org>
-Date: Wed, 09 Dec 2026 13:28:50 +0100
-Subject: [PATCH net 4/9] mptcp: drop non-MP_JOIN cookie ACKs on PM
- listeners
+Date: Wed, 09 Dec 2026 13:28:51 +0100
+Subject: [PATCH net 5/9] mptcp: close a subflow reset for a bad mapping
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -55,7 +54,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261209-net-mptcp-misc-fixes-7-4-rc8-v1-4-60e7d20d3bb6@kernel.org>
+Message-Id: <20261209-net-mptcp-misc-fixes-7-4-rc8-v1-5-60e7d20d3bb6@kernel.org>
 References: <20261209-net-mptcp-misc-fixes-7-4-rc8-v1-0-60e7d20d3bb6@kernel.org>
 In-Reply-To: <20261209-net-mptcp-misc-fixes-7-4-rc8-v1-0-60e7d20d3bb6@kernel.org>
 To: Mat Martineau <martineau@kernel.org>, Geliang Tang <geliang@kernel.org>, 
@@ -67,90 +66,78 @@ Cc: netdev@vger.kernel.org, mptcp@lists.linux.dev,
  "Matthieu Baerts (NGI0)" <matttbe@kernel.org>, 
  Chris Mason <mason@kernel.org>, stable@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3473; i=matttbe@kernel.org;
- h=from:subject:message-id; bh=e53i61orBFU/24XpcUN0vo/bEJSSDEvirCv6TPaVaLc=;
- b=owGbwMvMwCVWo/Th0Gd3rumMp9WSGLIlPWeG2605+et07UIuidqv31IOXr0TcIBVseLsofSEf
- 5tEFkZ+6ChlYRDjYpAVU2SRbovMn/m8irfEy88CZg4rE8gQBi5OAZjIXldGhhO2Ny+t2hZjvPnj
- 4y+TmH5mRQdyzei9pM6dw328WOF1lxMjw7s50RHb1+9/mSHPmJT04Pw3RakjRtNPCp5U4HZMup6
- +gQcA
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2836; i=matttbe@kernel.org;
+ h=from:subject:message-id; bh=H8m7sLFB3dWFLFuLrhSXHgKfzgEC2/z0wvoQHIErJFc=;
+ b=owGbwMvMwCVWo/Th0Gd3rumMp9WSGLIlPWfLeqbvk/Uzff5/inHN3ccJZSnbClZar/qTGt613
+ qbc2P1pRykLgxgXg6yYIot0W2T+zOdVvCVefhYwc1iZQIYwcHEKwEQ2RDEyPNO+PeUxl2lwxKmN
+ q1n2B72X7lqd8O/csww+e7mzHzf+WcTwT08jrd85fuPZ+MI/XydOa5xmGOFjUtozh2/d14+m0Sw
+ BPAA=
 X-Developer-Key: i=matttbe@kernel.org; a=openpgp;
  fpr=E8CB85F76877057A6E27F77AF6B7824F4269A073
 
 From: Chris Mason <mason@kernel.org>
 
-With SYN cookies enabled, a port-based MPTCP signal endpoint can stop
-accepting new subflows until it is deleted.
+An MPTCP socket can stay in the ESTABLISHED state after MPTCP has reset
+its only subflow because of data with no valid mapping, and recv() and
+send() then block with no error.
 
-Nobody calls accept() on the listener that the in-kernel path manager
-opens for such an endpoint, so it must create only MP_JOIN subflows,
-which never enter the accept queue. The listener is marked pm_listener,
-and since commit 3d041393ea8c ("mptcp: prevent MPC handshake on
-port-based signal endpoints") subflow_check_req() refuses a SYN with no
-MP_JOIN option on it. But a SYN cookie does not record the MPTCP option
-of the SYN, so mptcp_subflow_init_cookie_req() picks the kind of child
-from the options of the ACK, without looking at pm_listener:
+If data arrives with no valid mapping and a fallback to TCP is not
+possible, subflow_check_data_avail() resets the subflow: it moves the
+TCP socket to TCP_CLOSE with tcp_set_state() and sends a RST. The MPTCP
+worker then has to close the subflow in __mptcp_close_subflow(), and
+closing the last subflow starts a timer that moves the MPTCP socket to
+TCP_CLOSE. But the worker only calls that function if the bit
+MPTCP_WORK_CLOSE_SUBFLOW is set, and this reset neither sets the bit nor
+schedules the worker.
 
-    ACK with a valid cookie and no MP_JOIN option
-      creates a plain TCP child, or an MPTCP one if it has MP_CAPABLE
-        which stays on the accept queue until the endpoint is deleted
-          once the queue is full, the listener drops MP_JOIN SYNs too
-
-These children also hold a reference on the netns: since commit
-724ee40d2dda ("mptcp: pm: don't let listeners pin their netns"), they
-are what keeps it alive for ever once its last process is gone, unless
-somebody deletes the endpoint, as noted by Clashiko on that commit.
-
-The fix used here is to refuse an ACK with no MP_JOIN option on such a
-listener in mptcp_subflow_init_cookie_req(), so that the request sock is
-freed and the ACK is dropped.
+The fix used here is to call subflow_sched_work_if_closed() after the
+reset, which sets the bit and schedules the worker. This also covers
+the reset done after a bad checksum, when MP_FAIL cannot be used.
 
 This issue has been found with the help of an LLM, and reproduced in a
-VM, with the reproducer shared with the original version of this patch:
-a client sent 1025 ACKs with valid SYN cookies and no MP_JOIN to the
-listener of such an endpoint. Without this patch, its accept queue
-stayed full, and another client could not create its additional subflow,
-even 130 seconds later:
+VM, with the reproducer shared with the original version of this patch,
+and with a new Packetdrill test: data without DSS while the fallback is
+not possible, here because of out-of-order data at the MPTCP level.
+Without this patch, the subflow was reset, but the MPTCP socket stayed
+established, with no subflow: read() returned EAGAIN and send() timed
+out, for good:
 
-  TCP: request_sock_subflow_v4: Possible SYN flooding on port 10.9.0.2:6666. Sending cookies.
-  [...]
-  C2         4.007  [130 s after C1 has gone] RESULT: subflows established 1, in SYN_SENT 1, the service works
-  --- V, after that try of C2
-      listener 10.9.0.2:6666 Recv-Q 1025 Send-Q 1024
+  dss_drop_ooo_reset_server.pkt:30: runtime error in read call: Expected errno 107 (Transport endpoint is not connected) but got 11 (Resource temporarily unavailable)
 
-With the same reproducer, adapted to delete the namespace of the
-listener after a few of these ACKs, this namespace was not freed:
-
-  srv: listener of the endpoint: Recv-Q 4
-  srv: deleted, then NOT taken down after 60 s
-
-Fixes: 1729cf186d8a ("mptcp: create the listening socket for new port")
+Fixes: 40947e13997a ("mptcp: schedule worker when subflow is closed")
 Cc: stable@vger.kernel.org
 Signed-off-by: Chris Mason <mason@kernel.org>
-[ Shorter comment, the details are in the commit message. Commit
-  message: how the issue was found, its symptoms, and the netns pinned
-  by the queued children. ]
+[ Add a Fixes tag. Commit message: how the issue was found, and its
+  symptoms. ]
 Reviewed-by: Geliang Tang <geliang@kernel.org>
 Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
 ---
- net/mptcp/subflow.c | 5 +++++
- 1 file changed, 5 insertions(+)
+ net/mptcp/subflow.c | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
 diff --git a/net/mptcp/subflow.c b/net/mptcp/subflow.c
-index 3c2aff563575..7e0534d91f0e 100644
+index 7e0534d91f0e..973024a1ff4d 100644
 --- a/net/mptcp/subflow.c
 +++ b/net/mptcp/subflow.c
-@@ -315,6 +315,11 @@ int mptcp_subflow_init_cookie_req(struct request_sock *req,
+@@ -1503,8 +1503,8 @@ static bool subflow_check_data_avail(struct sock *ssk)
+ 		}
  
- 	opt_mp_capable = !!(mp_opt.suboptions & OPTION_MPTCP_MPC_ACK);
- 	opt_mp_join = !!(mp_opt.suboptions & OPTION_MPTCP_MPJ_ACK);
-+
-+	/* PM listeners only take MP_JOIN, like in subflow_check_req() */
-+	if (unlikely(listener->pm_listener) && !opt_mp_join)
-+		return subflow_reset_req_endp(req, skb);
-+
- 	if (opt_mp_capable && listener->request_mptcp) {
- 		if (mp_opt.sndr_key == 0)
- 			return -EINVAL;
+ 		if (!mptcp_try_fallback(ssk, MPTCP_MIB_DSSFALLBACK)) {
+-			/* fatal protocol error, close the socket.
+-			 * subflow_error_report() will introduce the appropriate barriers
++			/* fatal protocol error, reset the subflow and let the
++			 * worker close it
+ 			 */
+ 			subflow->reset_transient = 0;
+ 			MPTCP_INC_STATS(sock_net(ssk), MPTCP_MIB_DSSRESET);
+@@ -1519,6 +1519,7 @@ static bool subflow_check_data_avail(struct sock *ssk)
+ 				sk_eat_skb(ssk, skb);
+ 			mptcp_send_active_reset_reason(ssk);
+ 			WRITE_ONCE(subflow->data_avail, false);
++			subflow_sched_work_if_closed(msk, ssk);
+ 			return false;
+ 		}
+ 	}
 
 -- 
 2.55.0
