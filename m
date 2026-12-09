@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796800258;
-	b=UBYnb0fe150MJLCeOiinN8uqizEtKvVvmuifJcjeMkxYWtbqCUxxCIwYtUekv8jWSTJY
-	 maC0i9USLJ0zrpOw8MFrXlY0Zq2GPCaUPu5ojbX+C0j7YBA4ESwqMaZtnnrhssaaKmrxf
-	 mnq5vlp5uAQVFBfnNM2wz8WqqWHSNWyvaOweL3+bi1DffTy6Vc/e5ID070jWctOXsLv11
-	 mfivXK6MjP5XLvfGINvEbMYL8SugdDp+oupASdI6EQ7DQHfD9vZ3NhJvaO5bqzF2SpXvi
-	 s2BmtkiGAeLWy0/G+LQIMYduRcI7bi2RnA7XnRV3FomI59BNJQa/8i9S7m13EebaR2Q==
+	t=1796800671;
+	b=pzAbqAVLA/iUgrP473Ab54VciAYCl344h74OwDQl+uCC20j1eP+NmfUHNjHXxUvdApP4
+	 33nOnsKXkfb0T9wse3TrkfQcTAb5j8+82TbI4Chw7PH0WPjS8k0GLYuF+sXvxaggVl7Di
+	 e1aU2SUmfmsS1CtWlPc0DFAMxNm574wOA5ACzJsWID+SrQTqVrxtNh48IdAPzPOtJyi6Y
+	 nDd3CAymNzt6IDe2ITBvQJbAcAZjKkFYIDU8vGw6+yKlE91h16GB2lawnvm1ZUpnyvj3H
+	 JfM16TxCNfJVgX6MA8Ip47hxTudD6pT8bocMo+0QfIYzyqROXWwtXZvoV9claT2Uniw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796800258;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796800671;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=akOfPKIOAlsDyQzQiCWMMaz6RnhnxSuZCTXsWPHIJBs=;
-	b=uZpQBMbjzk/RyM0uDDMQphZA+ZX+LChamkXhitu2JLgjLQDXjLW+1Imh/0ji8b1Xjh40
-	 +fH7CNSYl6/Mshvke9JeQ/XQxvQjws1hzVQB+KElwrNXKtnXSNMizYkH/NR60ZLaT9TlW
-	 VC2yxe8jrsH6VXUJRrE2p9AjdoGHzRMUSmTtixM4uTX7HTTI+lkOR0zdOSEa0JEApVgrl
-	 KUOUc0kYqr5BFPXPUfxZiORKipXG7pt0Pk4ksvjOfms2497oaLuWVwOanrxTMyulfAkOc
-	 tc08M44FQcfhN0QghSS3eO4YZXZeOOG/Wrln2X4arOdoGE5zaSbY4Yoonn/YfL3Mukw==
+	bh=npMi/oYapg5Jd3IcRlb7JwDEV91j7aG7T28K4qkICL8=;
+	b=MH0ziTgFJu9yEcAlYczOQDKcm9ILTm7FHbphd00S03U3JGeLLnORlt1gllp22740x7Wj
+	 +UwNiS3ZG3/4tzJhVrO0do2aP76NTiqkWr0s61y/mJiV/dHgEjm49YYlY7RdzeCRsdOnS
+	 eXfFgN/7a59WI4l1GRU54PExFJjE/pacZmov6G/rRGpkYhkT2er6u33oDohrG6pzscH9W
+	 +1Ar9vU28h2GhDu0+wXF3aUvQKslU0w20RtYy7612L9WOuA7HMVwimJtoyu7wOdz7Rk1F
+	 rntHt8TU5cC0dupMwN5ueev3R004Q3ArssKByCDmDXhMRGlVzZHrY6FUbd38NXDSSZA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mVqr6SYK;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MLQJKWac;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B06B606A32F
-	for <mptcp@lists.linux.dev>; Wed,  9 Dec 2026 07:10:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D691606A31D
+	for <mptcp@lists.linux.dev>; Wed,  9 Dec 2026 07:17:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mVqr6SYK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A9B671F00A04;
-	Wed,  9 Dec 2026 07:10:57 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MLQJKWac
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F36601F0092B;
+	Wed,  9 Dec 2026 07:17:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796800257;
-	bh=akOfPKIOAlsDyQzQiCWMMaz6RnhnxSuZCTXsWPHIJBs=;
+	s=k20260515; t=1796800671;
+	bh=npMi/oYapg5Jd3IcRlb7JwDEV91j7aG7T28K4qkICL8=;
 	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=mVqr6SYKButOHIcnTiMtUQGO5rYK/aG5Agxzc7Ms77MPQDdZ4yvNTuHeJ2q2/xqEU
-	 gYn+441xFG6ndgRkz3lie2FHKImHSp0XFPzkbo9xAXv6egnSzoqfXdYoKJGqG1QNs1
-	 dXjE/7sXjMpgMHYnHwfzf027Wzm/tfZpiKC8KpRavZ+8UMZBHinLtUyfA6v0YwETCX
-	 CCujSAsb+zXmshNhmtvVFGAk3s5HNBfO+LWMT3l6R0XtaZczo7ijYm86ATQoV86gkj
-	 rfGxcXkXY70TXIiB+0332l7jcQW1LC2/aTnX33vA9QL/gZsz1dSJUmPGlLZaeV9iKh
-	 DAdEcWkHOS+7Q==
-Message-ID: <sashiko-outbox-258203@kernel.org>
+	b=MLQJKWac/7fsxm002X4P/Ge7d6oLEqZxiFEvJrx4F5k8raNDOM/ULmWfuJRZ81Xg4
+	 ioOzkrBo5tMaTyXwS/TcyJm9kdN908h2Yqb9GpJ/FFZOMzDbRmf4kdpjK5F7nfI3aJ
+	 KK+nwHn+kQhmYM3/sIX9d5LWHpfuKYbnz0IHkc3tSIRXbiBfrqUUb23Cuna39WBbxv
+	 SJLtr3lraqVdKFw7PNLzZhjxkXopNc7cWmYAliLFWgd3snK51YeYbYtyc82dTKUKBj
+	 wsduHeDxL8LZtZFNA+5XwXcopzpQpRmqB1jrpqwas+sm4LL8z0nqYy/itxRZ1Y2Ap2
+	 BRQqsz6Z9h8Hg==
+Message-ID: <sashiko-outbox-258210@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH mptcp-next v13 08/10] selftests: mptcp: cover
- msg_zerocopy test
+Subject: Re: [PATCH mptcp-next v13 06/10] mptcp: handle SO_ZEROCOPY in
+ setsockopt
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Geliang Tang" <geliang@kernel.org>, mptcp@lists.linux.dev
-In-Reply-To: <7581b08e8544322a8954a2e1b9bd619b84bb80c9.1796798997.git.tanggeliang@kylinos.cn>
+In-Reply-To: <7349c3a3b5514e664651435e7424daa786a834fe.1796798997.git.tanggeliang@kylinos.cn>
 References: <cover.1796798997.git.tanggeliang@kylinos.cn>
- <7581b08e8544322a8954a2e1b9bd619b84bb80c9.1796798997.git.tanggeliang@kylinos.cn>
+ <7349c3a3b5514e664651435e7424daa786a834fe.1796798997.git.tanggeliang@kylinos.cn>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: mptcp@lists.linux.dev
@@ -60,159 +60,60 @@ List-Unsubscribe: <mailto:mptcp+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 07:10:57 +0000
+Date: Wed, 09 Dec 2026 07:17:50 +0000
 
-Thank you for your contribution! Sashiko AI review found 6 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Medium] selftests: mptcp: kallsyms check probes inlined static symbol
-- [Medium] selftests: mptcp: SO_ZEROCOPY check bypassed on netns/IPv6
-  skip
-- [Medium] mptcp: unscheduled sk_mem_charge() on SG toggle in
+- [Medium] mptcp: unscheduled sk_mem_charge() on reused zc skb in
   mptcp_sendmsg_frag()
-- [Low] selftests: mptcp: msg_zerocopy.sh skips when run outside its dir
-- [Low] selftests: mptcp: missing mptcp_lib_check_tools ip in
-  msg_zerocopy.sh
-- [Low] selftests: mptcp: msg_zerocopy.sh bypasses mptcp_lib TAP helpers
+- [Medium] mptcp: data race on ubuf zerocopy flag in
+  mptcp_sendmsg_frag()
 --
 
-commit 44c8fb2973634f41a6175fbd25938bf531eb67de
+commit d9d94145eb6c48eaeed901795d3c0b544c48f438
 Author: Geliang Tang <geliang@kernel.org>
 
-selftests: mptcp: cover msg_zerocopy test
+mptcp: handle SO_ZEROCOPY in setsockopt
 
-This commit adds a msg_zerocopy.sh wrapper to the MPTCP selftest suite to
-run the IPv4 and IPv6 MPTCP cases of ../msg_zerocopy.sh, along with the
-corresponding Makefile, config, and .gitignore updates.
+This commit enables SO_ZEROCOPY on MPTCP sockets through SOL_SOCKET
+setsockopt and propagates the SOCK_ZEROCOPY flag to subflows.
 
-> diff --git a/tools/testing/selftests/net/mptcp/msg_zerocopy.sh b/tools/te=
-sting/selftests/net/mptcp/msg_zerocopy.sh
-> new file mode 100755
-> index 0000000000000..26784dcdfd4d2
-> --- /dev/null
-> +++ b/tools/testing/selftests/net/mptcp/msg_zerocopy.sh
-> @@ -0,0 +1,44 @@
-> +#!/bin/bash
-> +# SPDX-License-Identifier: GPL-2.0
+> diff --git a/net/mptcp/sockopt.c b/net/mptcp/sockopt.c
+> index 922f6ae5c80cb..3391f7a9d9834 100644
+> --- a/net/mptcp/sockopt.c
+> +++ b/net/mptcp/sockopt.c
+> @@ -184,6 +184,31 @@ static int mptcp_setsockopt_sol_socket_tstamp(struct=
+ mptcp_sock *msk, int optnam
+>  	return 0;
+>  }
+> =20
+> +static int mptcp_setsockopt_sol_socket_zerocopy(struct mptcp_sock *msk, =
+int val)
+> +{
+> +	struct mptcp_subflow_context *subflow;
+> +	struct sock *sk =3D (struct sock *)msk;
 > +
-> +. "$(dirname "${0}")/mptcp_lib.sh"
+> +	if (val !=3D 0 && val !=3D 1)
+> +		return -EINVAL;
 > +
-> +mptcp_lib_check_mptcp
-
-[Severity: Low]
-Should this also call mptcp_lib_check_tools ip?  Without the ip utility,
-../msg_zerocopy.sh fails under set -e with exit status 127 when creating
-the network namespace, causing this wrapper to exit KSFT_FAIL instead of
-skipping with a reason like the other scripts in this directory.
-
-> +
-> +if ! mptcp_lib_kallsyms_has "mptcp_sendmsg_zerocopy_iter$"; then
-> +	mptcp_lib_pr_skip "MPTCP MSG_ZEROCOPY support is not available"
-> +	exit ${KSFT_SKIP}
-> +fi
+> +	lock_sock(sk);
+> +	sock_valbool_flag(sk, SOCK_ZEROCOPY, val);
 
 [Severity: Medium]
-Can mptcp_sendmsg_zerocopy_iter be missing from /proc/kallsyms even when
-MPTCP MSG_ZEROCOPY is supported?
+Can exposing SO_ZEROCOPY let mptcp_sendmsg_frag() call sk_mem_charge()
+without a matching tcp_wmem_schedule()?
 
-In net/mptcp/protocol.c, mptcp_sendmsg_zerocopy_iter() is static without
-noinline and has only a single caller in mptcp_sendmsg().  Under standard
--O2, -Os, or LTO builds, the compiler can inline it completely or emit it
-with an IPA/LTO suffix (such as .isra.0 or .llvm.<hash>) that fails the
-trailing $ anchor.
-
-When the symbol is not found, mptcp_lib_kallsyms_has() calls
-mptcp_lib_fail_if_expected_feature(), which exits KSFT_FAIL when
-SELFTESTS_MPTCP_LIB_EXPECT_ALL_FEATURES=3D1 (also contradicting the commit
-message claim that a missing symbol exits KSFT_SKIP) and otherwise skips
-the entire test on kernels that support the feature.
-
-> +
-> +if "$(dirname "${0}")/msg_zerocopy" -4 -t 1 check &&
-> +   ! "$(dirname "${0}")/msg_zerocopy" -4 -t 1 -z check; then
-> +	mptcp_lib_fail_if_expected_feature "SO_ZEROCOPY on MPTCP sockets"
-> +	mptcp_lib_pr_skip "SO_ZEROCOPY on MPTCP is not available"
-> +	exit ${KSFT_SKIP}
-> +fi
-
-[Severity: Medium]
-Can this SO_ZEROCOPY regression check be bypassed when net.mptcp.enabled=3D0
-in the caller namespace or when only IPv6 skips?
-
-mptcp_lib_check_mptcp only checks that /proc/sys/net/mptcp/enabled exists.
-If net.mptcp.enabled=3D0 in the caller namespace, msg_zerocopy -4 -t 1 check
-fails with -ENOPROTOOPT and short-circuits the &&, skipping
-mptcp_lib_fail_if_expected_feature().  Later, ../msg_zerocopy.sh runs in a
-fresh namespace where mptcp_enabled defaults to 1 and exits 4 if
-SO_ZEROCOPY fails, which the loop below silently ignores.  Under
-SELFTESTS_MPTCP_LIB_EXPECT_ALL_FEATURES=3D1, this causes the wrapper to exit
-KSFT_SKIP instead of KSFT_FAIL (or KSFT_PASS if IPv4 passes while IPv6
-skips with exit code 4).
-
-> +
-> +passed=3D0
-> +failed=3D0
-> +
-> +for fam in 4 6; do
-> +	rc=3D0
-> +	"$(dirname "${0}")/../msg_zerocopy.sh" "${fam}" mptcp -t 1 || rc=3D$?
-
-[Severity: Low]
-Does invoking ../msg_zerocopy.sh without changing directory to
-$(dirname "${0}") cause false skips when run from outside this directory?
-
-tools/testing/selftests/net/msg_zerocopy.sh hardcodes BIN=3D"./msg_zerocopy=
-",
-which resolves relative to the current working directory.  If this script
-is run from another directory (or before msg_zerocopy is built),
-ip netns exec fails to find ./msg_zerocopy and ../msg_zerocopy.sh converts
-that failure into exit code 4, making this wrapper exit KSFT_SKIP.
-
-> +	case "${rc}" in
-> +	0)
-> +		passed=3D1
-> +		;;
-> +	4)
-> +		;;
-> +	*)
-> +		failed=3D1
-> +		;;
-> +	esac
-> +done
-> +
-> +if [[ "${failed}" =3D=3D "1" ]]; then
-> +	exit ${KSFT_FAIL}
-> +fi
-> +if [[ "${passed}" =3D=3D "0" ]]; then
-> +	exit ${KSFT_SKIP}
-> +fi
-> +exit ${KSFT_PASS}
-
-[Severity: Low]
-Should this record the IPv4 and IPv6 outcomes with mptcp_lib_result_code
-and print TAP output via mptcp_lib_result_print_all_tap instead of
-hand-rolling passed/failed and literal 0/4 checks?  The other standalone
-scripts in tools/testing/selftests/net/mptcp/ use those shared helpers for
-per-subtest TAP reporting, and exiting KSFT_SKIP directly here also omits
-a wrapper skip reason.
-
-[Severity: Medium]
-In earlier commit "mptcp: add MSG_ZEROCOPY support" of this series, can
-mptcp_sendmsg_frag() call sk_mem_charge() without first scheduling memory
-via tcp_wmem_schedule() when NETIF_F_SG becomes enabled on a subflow?
+When mptcp_sendmsg_frag() reuses the write-queue tail skb with the same
+dfrag->ubuf, it gates tcp_wmem_schedule() on current NETIF_F_SG, does not
+update SKBFL_PURE_ZEROCOPY on reuse, and then gates sk_mem_charge() on
+skb_zcopy_pure(skb):
 
 net/mptcp/protocol.c:mptcp_sendmsg_frag() {
-	...
-		if (skb_zcopy(skb) !=3D dfrag->ubuf) {
-			tcp_mark_push(tp, skb);
-			goto alloc_skb;
-		}
 	...
 	zc =3D dfrag->ubuf && (ssk->sk_route_caps & NETIF_F_SG);
 	if (!zc) {
 		...
 		avail =3D tcp_wmem_schedule(ssk, copy);
-		...
-	}
 	...
 	zc =3D skb_zcopy_pure(skb);
 	...
@@ -220,16 +121,40 @@ net/mptcp/protocol.c:mptcp_sendmsg_frag() {
 		sk_mem_charge(ssk, copy);
 }
 
-If a fragment for dfrag->ubuf is queued while NETIF_F_SG is clear in
-ssk->sk_route_caps (for example after inet_sk_rebuild_header() clears
-sk_route_caps on a transient route failure), the tail skb gets dfrag->ubuf
-attached without SKBFL_PURE_ZEROCOPY.  If sk_setup_caps() then restores
-NETIF_F_SG before the next mptcp_sendmsg_frag() appends another slice from
-the same dfrag->ubuf, the tail skb is reused, zc evaluates true so
-tcp_wmem_schedule() is skipped, and zc is then overwritten with
-skb_zcopy_pure(skb) (still false), calling sk_mem_charge(ssk, copy) on
-unscheduled bytes and driving ssk->sk_forward_alloc negative.
+If the tail skb was populated while ssk->sk_route_caps lacked NETIF_F_SG
+(for example after inet_sk_rebuild_header() cleared sk_route_caps on a
+routing failure) and is reused after sk_setup_caps() restores NETIF_F_SG,
+tcp_wmem_schedule() is skipped while sk_mem_charge() still runs.  This
+drives ssk->sk_forward_alloc negative and bypasses tcp_mem and memcg
+write-memory limits.  Conversely, losing NETIF_F_SG while reusing a pure
+zerocopy skb schedules memory without charging it.
+
+Gating tcp_wmem_schedule() on !skb_zcopy_pure(skb) (matching
+tcp_sendmsg_locked()) or avoiding skb reuse when skb_zcopy_pure(skb)
+disagrees with NETIF_F_SG would keep scheduling and charging aligned.
+
+[Severity: Medium]
+Does enabling SO_ZEROCOPY also expose a data race on
+uarg_to_msgzc(dfrag->ubuf)->zerocopy between mptcp_sendmsg_frag() and
+msg_zerocopy_complete()?
+
+mptcp_sendmsg() shares one struct ubuf_info_msgzc across all fragments of
+a MSG_ZEROCOPY send.  If one fragment completes in softirq on a subflow
+with NETIF_F_SG while another fragment is pushed onto a subflow without
+NETIF_F_SG, mptcp_sendmsg_frag() writes zerocopy =3D 0 concurrently with
+msg_zerocopy_complete()'s non-atomic read-modify-write on the u16
+zerocopy:1 bitfield:
+
+CPU0                              CPU1 (<softirq>)
+mptcp_sendmsg_frag() [ssk2]       msg_zerocopy_complete(..., true) [ssk1]
+                                    tmp =3D uarg_zc->zerocopy (1)
+  uarg_zc->zerocopy =3D 0
+                                    uarg_zc->zerocopy =3D tmp & 1  <-- race
+
+When CPU1 loads 1 before CPU0 clears it and stores 1 & true afterward,
+CPU0's clear is lost and userspace receives a completion without
+SO_EE_CODE_ZEROCOPY_COPIED.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796798997.gi=
-t.tanggeliang@kylinos.cn?part=3D8
+t.tanggeliang@kylinos.cn?part=3D6
