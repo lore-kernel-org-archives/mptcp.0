@@ -1,52 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796808888;
-	b=lyb1aoKzBvAAgDUXk+9hAck+vK/04juYk+gfS9OckL7jCsKB6mQxhoOSZq9W9jL3IQN7
-	 Lhe86Nw9XzAeKKk9kGefZw+LNGBsfIdh/vCqaET+6Qwo8ylelC7j6xXvvXy+A/mWfLaHK
-	 b7i33jmZrysWTN2jkawV8phSxASG8atjK69CXHdqxP/zlr68HjYCDoaMALeK0oXIpIdCc
-	 A9yaJpNEqfop1sk3xJc11KtHaOitTJcXP7+eKv9G1We+JwMH6DVqBrCbdMxe2nGVyaDKi
-	 IJlAWuyUcrIqtQAgsGxYTQLaUbeB1GtI/f1qZP9VgSEKXLhmnYynF2DRZF3ay9UQxtA==
+	t=1796809761;
+	b=wtBX78Mm8bW9IlMH/kTtHlGSMqQQPyAZkIy86h+gL3qvq8Uyb66STY2ZQlnPqvPUK/Dk
+	 RJU//kCjVOMhTQ3fS2DWKfh6Sz3vZ5l0XEgl/Vimmp+81TW2K/ZaRYrq0QuW5jmnAYpEq
+	 W86a/pFwvLsPSb2zdSMRtexREpARgqMRGAOXXnb2MYTfd6Mq5Ja0npjwGdefs3nA34Rqe
+	 43vtztxftT9G5guKkGCTaAzBcAE3AiZXR+1KqXkaq9bvIoDYH94ky879tYHMPCGsXpYdP
+	 IGtyME0tKpPT3RXVC5gimoIYbiIakJ8gKN0Nfi2Z8gRiIonwZmusLqpWdNAnemv/D5A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796808888;
-	h=Received:DKIM-Signature:From:To:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=miR6dtcwuYPoy/Us73TbevqrAEhW0tShE7KTEwxHXbQ=;
-	b=aZgLlA+UL+uIcQSDEFS1szjY2rw+WLWvfAb4VnrmnIMIJP12UNnLChfdBYgZ5excAZ4m
-	 I/m/r9CAjVpUc4r67LevLrGJnb7g2K7Tke2kfWYm6E3+ovcI/JYTtZ9GkCJ6RasMFYPiX
-	 NQhL6qyDZmZABLexnZnlkG95h8rwLel+1P4LuT+fBIUJI9i8MJibWFkwVQV+EZ/qLOK6K
-	 6sTACSYIyjRPgXEoMyjlsJvnDSiahf5yrJterfDwY3ZAiyjA+GTlKO6epHLKP4NW6RzkP
-	 gsfw3nfYPM/fh94mIOkIWByyOhXYgLwKnB3G2tdi+re4orWbVXaRUzWVrLLCewHSFFg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796809761;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=MrEXJ1UO70BTI0RwyQH7uZuDnJfCp0iC69XPm6xTmxA=;
+	b=NQ/x/8xf3mhTh3MWQTnmwKjPjr1TmQl3zSoc+fzO4EvotaNf9Hc+9ZbX5RApxTQTD/wx
+	 3ZWxRyUzLfrXwJALQCkZjQSzmB0rMmtf7otiPu5XaCHnMt80THNofCWAhwxkf+wgyDVAe
+	 f+K0xoRwtsy5h+/9sL4sOe37hUouyrhOC0XMKMifCRMzYNbxFi1coUaz8BtReCccwAAsA
+	 QAWDFmbFdRowPn+a8xOkBdpVucpQAZsb60rUWNiG8toq0mRzaSZKewd5XzvDvxQsE5FND
+	 u0nxm0CK5/OyGYR4M1D981TD+Ucl3EQcrSnpF4umSyfL+kRou/mV5sogbcTg3rdW27A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="hlGme0/1";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UAWAIN6M;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 159F6606A31D
-	for <mptcp@lists.linux.dev>; Wed,  9 Dec 2026 09:34:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D8AF606A31D
+	for <mptcp@lists.linux.dev>; Wed,  9 Dec 2026 09:49:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hlGme0/1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DD7CA1F0092B
-	for <mptcp@lists.linux.dev>; Wed,  9 Dec 2026 09:34:46 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UAWAIN6M
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 140EA1F00A04;
+	Wed,  9 Dec 2026 09:49:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796808887;
-	bh=miR6dtcwuYPoy/Us73TbevqrAEhW0tShE7KTEwxHXbQ=;
-	h=From:To:Subject:Date:In-Reply-To:References;
-	b=hlGme0/1dvGF1wwLbb+SvOCaZTiIN8rKKwtQB8ID4YIxOQvlKjNUKrpoaBYrxy64r
-	 5vPOMbkckg87DGr/j/a70LIj1YqkEjyBqMQVL9vUcrYNBdkyZz7Xr/YHjTxq9bPu2r
-	 JAOX0++sPqESpYrSlD03EVoQARp3Kf4K3BJo1YN2gwEmb3aVW6t7B6R+Bq4MsX6tWs
-	 x/q5QFrscW2x8dsWAw5XrWydKdECiPyhA88qnC7dvGFiTwab+ChrAfjn4vdiEpjY/+
-	 QFoGKe33nDwrK1UTTEU+30owIJKulrVD756alX0U9JF43IbAwFu8Q03q+8MWhrlRXZ
-	 bWTW5FALRaDRw==
-From: Geliang Tang <geliang@kernel.org>
-To: mptcp@lists.linux.dev
-Subject: [PATCH mptcp-next v14 11/11] mptcp: forward ICMP errors to the msk error queue
-Date: Wed,  9 Dec 2026 17:34:27 +0800
-Message-ID: <4dba76b39aec67849747f852c0c6cb708597a12a.1796808587.git.tanggeliang@kylinos.cn>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <cover.1796808587.git.tanggeliang@kylinos.cn>
+	s=k20260515; t=1796809761;
+	bh=MrEXJ1UO70BTI0RwyQH7uZuDnJfCp0iC69XPm6xTmxA=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=UAWAIN6MnmyAmGjcJ2xeLyBH56Nq4r1eecP3irzb4xKxGFweFTgQwzLBkifCGSSw+
+	 86WSsXQijaE11cpM8y1ney6pz52OqN/CZhoGz2WU1s4HcBi/tUEsOjYfCCwnsYP3aW
+	 QuZN9HcKx506inecikqhyODW/6YzTcGzXZgR/TpN4p/pWmq0oYNtUeSqDCfl0tDgZB
+	 AaMR/EXSRBmQVAiU+k6ZYPjkAHEfwtFoxdOdhyKxYMvehRpj8+IwBFi0CDLYoXJEk2
+	 dvfHWlRbz+wPZvH7sbbb7BcwtW0KivBoOQAs/icsF/ZV9lJHJmwfzL+3dNvBYb69lM
+	 RJdNH6mjPtf+Q==
+Message-ID: <sashiko-outbox-258439@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH mptcp-next v14 05/11] mptcp: widen data frag fields to
+ u32
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Geliang Tang" <geliang@kernel.org>, mptcp@lists.linux.dev
+In-Reply-To: <bfb8328e0f868551211102211523b76a6d87ad0e.1796808587.git.tanggeliang@kylinos.cn>
 References: <cover.1796808587.git.tanggeliang@kylinos.cn>
+ <bfb8328e0f868551211102211523b76a6d87ad0e.1796808587.git.tanggeliang@kylinos.cn>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -56,90 +60,43 @@ List-Unsubscribe: <mailto:mptcp+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Wed, 09 Dec 2026 09:49:20 +0000
 
-Now only TX timestamps are forwarded from the subflow error queues to
-the msk, ICMP errors are dropped. If the application enables IP_RECVERR
-or IPV6_RECVERR before connect(), it can not get any error notification
-when the initial subflow handshake fails. This is different from TCP:
-poll() does not report POLLERR, and recvmsg(MSG_ERRQUEUE) returns EAGAIN.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] mptcp: commit message misstates data_frag size and 64K-page
+  behavior
+--
 
-Only the initial subflow sends SYN to the peer that connect() specified,
-so forward its SO_EE_ORIGIN_ICMP/ICMP6 records when the RECVERR option is
-set on the subflow. Reading the option from the subflow also keeps this
-correct after early fallback, when setsockopt() is delegated to it.
-The MP_JOIN handshake errors are dropped, because the legacy RECVERR ABI
-can not carry the per-subflow peer identity. Also document this behavior.
+commit 4407bc901b90328fc3efc2f64a67835be2f87500
+Author: Geliang Tang <geliang@kernel.org>
 
-Signed-off-by: Geliang Tang <geliang@kernel.org>
----
- Documentation/networking/mptcp.rst |  5 +++++
- net/mptcp/protocol.c               | 27 ++++++++++++++++++++++-----
- 2 files changed, 27 insertions(+), 5 deletions(-)
+mptcp: widen data frag fields to u32
 
-diff --git a/Documentation/networking/mptcp.rst b/Documentation/networking/mptcp.rst
-index b6753ffb9c9a..bd12eb2aa112 100644
---- a/Documentation/networking/mptcp.rst
-+++ b/Documentation/networking/mptcp.rst
-@@ -126,6 +126,11 @@ Generally, the same value is propagated to all subflows, including the ones
- created after the calls to ``setsockopt()``. eBPF can be used to set different
- values per subflow.
- 
-+Applications can enable ``IP_RECVERR`` or ``IPV6_RECVERR`` before
-+``connect()`` to receive ICMP errors for the initial subflow's handshake.
-+A queued error sets ``POLLERR`` and can be read with ``recvmsg(MSG_ERRQUEUE)``
-+on the MPTCP socket. Errors from MP_JOIN handshakes are dropped.
-+
- There are some MPTCP specific socket options at the ``SOL_MPTCP`` (284) level to
- retrieve info. They fill the ``optval`` buffer of the ``getsockopt()`` system
- call:
-diff --git a/net/mptcp/protocol.c b/net/mptcp/protocol.c
-index 5bb876bc93be..2d6bc5e7944c 100644
---- a/net/mptcp/protocol.c
-+++ b/net/mptcp/protocol.c
-@@ -920,12 +920,29 @@ static bool __mptcp_ofo_queue(struct mptcp_sock *msk)
- 	return moved;
- }
- 
--static bool mptcp_errqueue_skb_forwardable(const struct sk_buff *skb)
-+static bool mptcp_errqueue_skb_forwardable(const struct sock *sk,
-+					   const struct sock *ssk,
-+					   const struct sk_buff *skb)
- {
--	/* Subflow-level ICMP errors are dropped: the legacy RECVERR ABI
--	 * cannot convey their per-subflow peer identity.
-+	u8 origin = SKB_EXT_ERR(skb)->ee.ee_origin;
-+
-+	if (origin == SO_EE_ORIGIN_TIMESTAMPING)
-+		return true;
-+
-+	/* TCP queues ICMP errors for failed handshakes. Only the initial
-+	 * subflow's SYN was sent to the peer specified by connect().
- 	 */
--	return SKB_EXT_ERR(skb)->ee.ee_origin == SO_EE_ORIGIN_TIMESTAMPING;
-+	if (ssk != mptcp_sk(sk)->first)
-+		return false;
-+
-+	switch (origin) {
-+	case SO_EE_ORIGIN_ICMP:
-+		return inet_test_bit(RECVERR, ssk);
-+	case SO_EE_ORIGIN_ICMP6:
-+		return inet6_test_bit(RECVERR6, ssk);
-+	default:
-+		return false;
-+	}
- }
- 
- static void __mptcp_subflow_splice_errqueue(struct sock *sk, struct sock *ssk)
-@@ -936,7 +953,7 @@ static void __mptcp_subflow_splice_errqueue(struct sock *sk, struct sock *ssk)
- 		/* sock_queue_err_skb() re-homes skb->sk onto the parent and
- 		 * charges sk_rmem_alloc, bounding the queue by sk_rcvbuf.
- 		 */
--		if (!mptcp_errqueue_skb_forwardable(skb) ||
-+		if (!mptcp_errqueue_skb_forwardable(sk, ssk, skb) ||
- 		    sock_queue_err_skb(sk, skb))
- 			kfree_skb(skb);
- 	}
--- 
-2.55.0
+This commit widens data_len, offset, and already_sent in struct
+mptcp_data_frag from u16 to u32, along with the related fields in struct
+mptcp_sendmsg_info and locals in the retransmit path.
 
+> The data_len, offset and already_sent fields of struct mptcp_data_frag
+> are u16, so a data frag can not cover more than 64K bytes. On 64K-page
+> kernels a single page already exceeds U16_MAX, and the page_frag offset
+> can grow up to 512K, so these fields can truncate.
+>
+> Widen them to u32. The struct size stays 48 bytes.
+
+[Severity: Low]
+Are these two claims in the commit message accurate?
+
+On 64-bit, struct mptcp_data_frag was 40 bytes before this patch, not 48.
+Widening data_len, offset, and already_sent to u32 adds 6 bytes plus a
+2-byte hole between eor and already_sent, growing the struct to 48 bytes
+and adding 8 bytes of inline overhead in mptcp_carve_data_frag().
+
+On 64K-page kernels, SKB_FRAG_PAGE_ORDER is get_order(32768), which is 0,
+so skb_page_frag_refill() allocates a single 64K page rather than 512K.
+Since mptcp_carve_data_frag() places struct mptcp_data_frag ahead of the
+payload, data_len, offset, and already_sent stay within U16_MAX.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796808587.gi=
+t.tanggeliang@kylinos.cn?part=3D5
