@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796799436;
-	b=XPnuP+Jmh5hQOlTeccvFi00iHvXgErx0ndwNgKhK+t6U3/dmKOkIq5b3hBRyxCK6KOdU
-	 kysMy5QGoW40Rz+pex49G6ebSWKzZpu4uPgtuFDv7UrwhAYblmRs2yV5BUSVZ7jVL2NCu
-	 SuLESNgGzxy/W7xRH4ghztabdxOixWhlJ4QgFbys8u485SNzmI3TL6CZTo0sBweRO0EEr
-	 hOHfVGlhv+RnLv/ftw+9LvJNpMF9Ch/tnzXXy2KEsg4sr7L4SVc5BiN44sK6wXVZzG4hk
-	 fVGfEC59WxTG+SJk7XpIOH6Sjer9O8M3/21JM6M4ILHC1k2sYoh93/JDgzx+SZT37Cw==
+	t=1796799438;
+	b=GjIThF3pa07SKterzMvyKt9LDai02UvRqTXtLbyyADh3cF0mTx+GWFdyYI0CPForBeI3
+	 RPqR58vnv/W+F3E2E7N0Er6PNNVWqnbsBoYbSnWJEa3AqzNkFqoW9hk/P23cih20QpZc0
+	 6K6/aXPvml6/Uva51U7GPRBghzHrxQJCV9vM9XsNW8uwv21bztrUt6NwWojsSATzoY3Up
+	 3yLu4KN8iJYAAm7XmIUWPlJByjDiSROPggXv91bl+c4TvfocGOLyRKa0BtIwLKoXoQaI1
+	 fvi3+ogQTg/xalEMTOjTihjm77rCff9Q/KCJu17dg+yKhur4LtvqNFBWt4EK1bqTV5g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796799436;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796799438;
 	h=Received:DKIM-Signature:From:To:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=30rZ1UaXuvbyFzcw7weKixxzaqRpoTEI5kUgXLphlO0=;
-	b=r9orN/btmVi7umuQmNv+1lBZ+AsZDH6YkLCCSH1zSeQFYpnHOynV5ei5hsszDujVqEuS
-	 kY1Qf2SYcLGcRHlkKtOG1XXjsWegLaKC2d0yOFmGQQvswsjdVWbxHsmi3RDhm6uNjbJOg
-	 ajbvzDM3URRRFjSG8FqR0LmldlA5Wgo/kWM4Z8NxAQqkgeQrFz0QlQHqG1hEI+SAoOqEC
-	 IjdQgqEp4SY33lz9sy8Z1tvZH/SH9ZsKH1KG9Ab51kjD3t1XjFQ87a4y+zA8JPrMkvCMs
-	 QFszb26PNkgR0Kv2CaA2hXbh4Sh58RHzfN0uwmscCniwZHc6e1CFwFNOJfg0uT0lRYw==
+	bh=l1bTzkGDXXqOOVmJrexlyLbuPqY77PvYihiNbbcMbi4=;
+	b=k3PbqLtmagcTD1TiQzfbTxBgk7kfhrSWOGVFg9Git4CsWnhC6e0CR9nQUxX71XEd+K5h
+	 Lt17uvRyysy2tZr4+r+EOCs7vEO0mFmi+5XcdldPUCT1RNUrO6bhyYCVPN/hxCagy5Gkh
+	 90d41Nyk7PK3MZFBmNsJdazB19X4A2r3UZNXPp3/QpQVPPKr8cQouJ6ZjUSjVvCgCk+Ib
+	 sWJUG9gUtmtcrxkYzil2qW0LDdYbni3t1WTkIBVpAmGyiy14syi9AZS0tEkifzHcNtyO2
+	 2KcOIUK59Ljjy9ja8g6bzYgrLzUJmIuZhC9PBucc99IwR6Y4WiP56/RzMnRBqEmqErw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GRB+wDOz;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OAXY+m0r;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3B11606A31D
-	for <mptcp@lists.linux.dev>; Wed,  9 Dec 2026 06:57:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1872F606A31D
+	for <mptcp@lists.linux.dev>; Wed,  9 Dec 2026 06:57:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GRB+wDOz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E38891F0092B
-	for <mptcp@lists.linux.dev>; Wed,  9 Dec 2026 06:57:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OAXY+m0r
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EE4CF1F0092B
+	for <mptcp@lists.linux.dev>; Wed,  9 Dec 2026 06:57:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796799436;
-	bh=30rZ1UaXuvbyFzcw7weKixxzaqRpoTEI5kUgXLphlO0=;
+	s=k20260515; t=1796799438;
+	bh=l1bTzkGDXXqOOVmJrexlyLbuPqY77PvYihiNbbcMbi4=;
 	h=From:To:Subject:Date:In-Reply-To:References;
-	b=GRB+wDOzgOeY7RbERrUnZJtdLSFKtMz9L9L2joUktYAUtiOxYS8YG4KDuxOuJ+zMO
-	 gERHlfp0hPlvjhEWHzciihtDbJLaMupRD3rr2LDZzrjvh5bFrGeJHHutcomogkSIS+
-	 1FhjSQgcaxW40vgzwlOOAqrlE4cWayqQljsGMw9+ipkO7Jjs0ZAnebRs/FJZPOXke8
-	 dGna5wnHjcs3rkFT/U6eUZzIjvt2h0VmBBWStWL8NFRdGZljQyQlrpc+PFU9u76Afs
-	 V+LWRGrUKPyH8v6qDSOWHUBAa0kkwhglp7Xuq9zOLH3CILrx4T4YkWje6DEpjxgzJs
-	 KoyrEIZlssA5g==
+	b=OAXY+m0ryi050fmSLnBGlalhjkYFtx+82vak6V2qXZovNoCQehQZrbYWyF2phrS13
+	 QuHS/w8k9b0NXySk11wuvn9BSqv0dtFV0ED6GUAQaJzTYqaLNn5MRNhfhMF2JR4IBf
+	 NRgvhGShfzTnv1D+0RQIJISn0NRB04JkC1olHEe+nUBrxiMRKcibglQ452WhycblX3
+	 ZESolOee5TMrSTy6oD01fUuu1VUIBziFJR6AwAj4iErpVfzVKbWE92S/1gR4sOXmqe
+	 pvQEeSDDvpZ8h9dqBT+KwjG7TasMHoKWTFcKO3iIc6XLmN3u/L5bLOhCwZl84tCPr+
+	 kbrUbFLgoH5Mg==
 From: Geliang Tang <geliang@kernel.org>
 To: mptcp@lists.linux.dev
-Subject: [PATCH mptcp-next v13 02/10] mptcp: use local variable subflow in sendmsg_frag
-Date: Wed,  9 Dec 2026 14:57:00 +0800
-Message-ID: <e28e34289fa467f2d7bd3468e96611683b7db2e1.1796798997.git.tanggeliang@kylinos.cn>
+Subject: [PATCH mptcp-next v13 03/10] mptcp: remove redundant orig_offset in carve_data_frag
+Date: Wed,  9 Dec 2026 14:57:01 +0800
+Message-ID: <966dee5031d942291991532f5e4d3db2914c8a4c.1796798997.git.tanggeliang@kylinos.cn>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <cover.1796798997.git.tanggeliang@kylinos.cn>
 References: <cover.1796798997.git.tanggeliang@kylinos.cn>
@@ -60,76 +60,43 @@ Content-Transfer-Encoding: 8bit
 
 From: Geliang Tang <tanggeliang@kylinos.cn>
 
-The local variable 'subflow' is already defined in mptcp_sendmsg_frag(),
-but some places still use mptcp_subflow_ctx(ssk) to get the subflow
-context. Use 'subflow' instead to avoid the repeated calls.
+mptcp_carve_data_frag() already receives struct page_frag via its 'pfrag'
+parameter, making the separate 'orig_offset' parameter redundant since it
+merely duplicates pfrag->offset.
 
-No functional change intended.
+Simplify the function signature by removing this unnecessary parameter
+and directly accessing the offset from struct pfrag internally.
 
 Signed-off-by: Geliang Tang <tanggeliang@kylinos.cn>
 ---
- net/mptcp/protocol.c | 18 +++++++++---------
- 1 file changed, 9 insertions(+), 9 deletions(-)
+ net/mptcp/protocol.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/net/mptcp/protocol.c b/net/mptcp/protocol.c
-index 6238acd1e640..8e710d09e3b3 100644
+index 8e710d09e3b3..69b6328b4ac2 100644
 --- a/net/mptcp/protocol.c
 +++ b/net/mptcp/protocol.c
-@@ -1487,8 +1487,8 @@ static int mptcp_sendmsg_frag(struct sock *sk, struct sock *ssk,
- 	/* Once the infinite mapping is sent, the MSS no longer includes its DSS
- 	 * option: send it in a single segment.
- 	 */
--	if (unlikely(mptcp_subflow_ctx(ssk)->send_infinite_map &&
--		     !mptcp_subflow_ctx(ssk)->old_data_pending))
-+	if (unlikely(subflow->send_infinite_map &&
-+		     !subflow->old_data_pending))
- 		copy = info->mss_now;
+@@ -1312,9 +1312,9 @@ static bool mptcp_page_frag_refill(struct sock *sk, struct page_frag *pfrag)
+ }
  
- 	/* after a fallback, the subflow got all data below snd_nxt already */
-@@ -1599,8 +1599,8 @@ static int mptcp_sendmsg_frag(struct sock *sk, struct sock *ssk,
+ static struct mptcp_data_frag *
+-mptcp_carve_data_frag(const struct mptcp_sock *msk, struct page_frag *pfrag,
+-		      int orig_offset)
++mptcp_carve_data_frag(const struct mptcp_sock *msk, struct page_frag *pfrag)
+ {
++	int orig_offset = pfrag->offset;
+ 	int offset = ALIGN(orig_offset, sizeof(long));
+ 	struct mptcp_data_frag *dfrag;
  
- 	/* old data mapped again: no fallback until acked with MPTCP opts */
- 	if (unlikely(before64(data_seq, msk->snd_nxt))) {
--		mptcp_subflow_ctx(ssk)->old_data_end = tp->write_seq;
--		mptcp_subflow_ctx(ssk)->old_data_pending = 1;
-+		subflow->old_data_end = tp->write_seq;
-+		subflow->old_data_pending = 1;
- 	}
+@@ -2178,7 +2178,7 @@ static int mptcp_sendmsg(struct sock *sk, struct msghdr *msg, size_t len)
+ 			if (!mptcp_page_frag_refill(sk, pfrag))
+ 				goto wait_for_memory;
  
- 	/* on skb reuse we just need to update the DSS len */
-@@ -1612,7 +1612,7 @@ static int mptcp_sendmsg_frag(struct sock *sk, struct sock *ssk,
+-			dfrag = mptcp_carve_data_frag(msk, pfrag, pfrag->offset);
++			dfrag = mptcp_carve_data_frag(msk, pfrag);
+ 			frag_truesize = dfrag->overhead;
+ 		}
  
- 	memset(mpext, 0, sizeof(*mpext));
- 	mpext->data_seq = data_seq;
--	mpext->subflow_seq = mptcp_subflow_ctx(ssk)->rel_write_seq;
-+	mpext->subflow_seq = subflow->rel_write_seq;
- 	mpext->data_len = copy;
- 	mpext->use_map = 1;
- 	mpext->dsn64 = 1;
-@@ -1623,7 +1623,7 @@ static int mptcp_sendmsg_frag(struct sock *sk, struct sock *ssk,
- 
- 	if (zero_window_probe) {
- 		MPTCP_INC_STATS(sock_net(ssk), MPTCP_MIB_WINPROBE);
--		mptcp_subflow_ctx(ssk)->rel_write_seq += copy;
-+		subflow->rel_write_seq += copy;
- 		mpext->frozen = 1;
- 		if (READ_ONCE(msk->csum_enabled))
- 			mptcp_update_data_checksum(skb, copy);
-@@ -1635,11 +1635,11 @@ static int mptcp_sendmsg_frag(struct sock *sk, struct sock *ssk,
- 		mptcp_update_data_checksum(skb, copy);
- 
- 	/* the infinite map implies a fallback: wait for old data acks */
--	if (mptcp_subflow_ctx(ssk)->send_infinite_map &&
--	    !mptcp_subflow_ctx(ssk)->old_data_pending)
-+	if (subflow->send_infinite_map &&
-+	    !subflow->old_data_pending)
- 		mptcp_update_infinite_map(msk, ssk, mpext);
- 	trace_mptcp_sendmsg_frag(mpext);
--	mptcp_subflow_ctx(ssk)->rel_write_seq += copy;
-+	subflow->rel_write_seq += copy;
- 
- 	/* if this is the last chunk of a dfrag with MSG_EOR set,
- 	 * mark the skb to prevent coalescing with subsequent data.
 -- 
 2.55.0
 
