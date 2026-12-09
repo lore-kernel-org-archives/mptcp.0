@@ -1,61 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.52
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796810448;
-	b=JJNiZH1FOPJQP7ZOf2/SrwPN4wMUTTG22glafUdOAUgj8scc547jUpJz3KpktH+Y46Rt
-	 cnqz5KMbNpdHORWnkUKYnXFSpeh+vT4WkoDbDvDDOX7MCw/jIxAFFNZICdl1rzEF0b3ew
-	 uoavZE0oliDs5nFbENNe3hJXDCg3x+0TW77Ybq1gth/iEpZnQ5p7HZY823FQB5fULqnoK
-	 vfMWwiz3122gz2nYkyZCAoxJo+YDbe5IUUBKOkK1seUI6L0NzYbq868lpM4e4xcLYNs7N
-	 awAd5EmDuaVh9SiEPakmERNcUMGg2NMycrrI8XOFpi9GJ/SsGHDeTWJwXRxyRAh4YJQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796810448;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-ZohoMailClient;
-	bh=TFQ6KJrLDIUJ5EWwB0CDY9B0ncQAOYVKgCHq8ZpjORU=;
-	b=1qAiq5k94JQFjpjm3zaiMFiq+4gcy2HmGBXyzoofjEJ4Ptq18fMzZu8adXlRSlvq90zx
-	 tGk/Z2zSsBIy/DeSj+O9/qeF9FssMMgkavyr4vbMhSMlilWRcquJYuY87bPXbTmS1T1vX
-	 EM9swCKfnCh0XgKqCUQtMVUAYZrUZ9FbVyjrbHAdJ1SOd6Yyu2AKDQ4Y/OlmTNjtarYkj
-	 qRLJxQbRPF1uizdC0d4/Sa0Y4mfy1jJQL5U575K2BKsz66IeiIRtHoeDjRZ9JhCgJ2m4z
-	 tysRembz1ZKlP5wboNCnFEtcgj385uFOeRSYsF7HBcL0i8Bb3vMCxdSbq1+Q43zK9Pw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mpiricsoftware.com;
-	spf=pass smtp.mailfrom=mpiricsoftware.com;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.52
-Received: from sender6-of-o52.zoho.com (sender6-of-o52.zoho.com [165.173.180.52])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796810598;
+	b=0tserJPVI0wZjO9kSij6FXaoDc+I45NfIwMFn7Pc5ASErzDKQleCUpkya3dN305fO0P7
+	 bZtPwL1tHuPtMZicG+nVWKZqavcJufl8yMWai8KnXTyEd8Xik6WIOz18hATgj9i/I30MS
+	 iOQdv3AOmRFCMfe13qBz4xYyRUjypZOb5up6GY77aoUFpysMjsa6SGYMVjQHEUGq0oIYm
+	 mHvBL451XErgsKOXgPl8Ulo4YEQ5m5uTUrl1RibfZtbTSJLGVKSRpAaF30BPgDpW0yy5W
+	 hmnZfj78eV/uxElXSMIoqGUngcr8IHW6Z2m4Tfv+G3G3LFjuc5eOylYcdLUzY1sU82g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796810598;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=SXvkrnoiW9QX2bMdOd8hW5yKNtS+M1O/KzGcFK7nMLw=;
+	b=y2g61kBJP5PbIoY0xBkRllbhfJ3HxUmGya7NHEKmESZJuZAGhzk6pMfAZYMIiJsFbwz6
+	 4uDb19GRWbECF/2pko0evlJk9E9vVRwDD5+mAAr0Re4xJ3OJjXG/6jFwl4Eb2uV5vg/kB
+	 /ypVGQMvfrQ5KGN/YZouSmTRPyv2ufeo3rM8GzsBypb2CmDq+qa8IfC1Wu4RqxglYghRK
+	 fvvxhrEAayr6kMo478VTa8HIHputsEIhq0DITJFDx8G4InYcB5x91Drb/G1n0zcw8VmIr
+	 LI8+1WakQjj7sZDS4e96zKzdlKIEHLbFRVVU9pyUuKpbfmGFZICsx3WSxVBjP2TqB1w==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lO3e+03W;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CE34606A32D
-	for <mptcp@lists.linux.dev>; Wed,  9 Dec 2026 10:00:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5CE34606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mpiricsoftware.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mpiricsoftware.com
-ARC-Seal: i=1; a=rsa-sha256; t=1796810439; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=i4pOiDeRqqH4/nJNIV5dEeSBhLt6Hqzl8bYr4SLnD6vzglX1EvW3iYcbiRx3L5/q7VNrnmrtftNPos/KeAWhTDPWtyDbVie8ruQOAcoIDAj32+S1HchGBqYEawQdQbfRi2TGIFF2HfCrBkPAYymnjPCHC8nl9W0F3+kWV/MxS2E=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1796810439; h=Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=TFQ6KJrLDIUJ5EWwB0CDY9B0ncQAOYVKgCHq8ZpjORU=; 
-	b=V+SLeeuQ7ebPXMhRMB336nWSM1PnLfHp8aDH3GJ8gv6OYXLBcSrWfwlGfbttj4yUUYlQ1CVaufiB+Nhbt0GnzNDJrw1MY1DE+sBy1pR1vFBsz6mSkLFP9uTmI6oiO11A4gGLX38Fua1VqtLRHJsI0ZnYOxdbjI/uciqCFHfL9rc=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=mpiricsoftware.com;
-	spf=pass  smtp.mailfrom=kalpan.jani@mpiricsoftware.com;
-	dmarc=pass header.from=<kalpan.jani@mpiricsoftware.com>
-DKIM-Signature: a=rsa-sha256; b=bP3KvPC3BoHbhxbSvhBMiDKRHgd9DdjXnet1cchOoNljiwTj1Tqb0lSmNd9Qm162WUSoYNuaW0LEalpPKTFe5JF8lqiTlCnG1lsVbP3IWEZi0NqXmpsPZB59w9By6QefuPPr3Vt5cwLvY69JXQPovp1qx4L25QAAVE7jlqD5vOA=; c=relaxed/relaxed; s=mpiric; d=mpiricsoftware.com; v=1; bh=TFQ6KJrLDIUJ5EWwB0CDY9B0ncQAOYVKgCHq8ZpjORU=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1796810436323779.5570070369113;
-	Wed, 9 Dec 2026 02:00:36 -0800 (PST)
-From: Kalpan Jani <kalpan.jani@mpiricsoftware.com>
-To: mptcp@lists.linux.dev
-Cc: shardul.b@mpiricsoftware.com,
-	janak@mpiric.us,
-	kalpanjani009@gmail.com,
-	Kalpan Jani <kalpan.jani@mpiricsoftware.com>
-Subject: [PATCH mptcp-next v9 2/2] selftests/bpf: add MPTCP subflow test support
-Date: Wed,  9 Dec 2026 15:30:09 +0530
-Message-ID: <20261209100009.1798191-3-kalpan.jani@mpiricsoftware.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261209100009.1798191-1-kalpan.jani@mpiricsoftware.com>
-References: <20261209100009.1798191-1-kalpan.jani@mpiricsoftware.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3952F606A33E
+	for <mptcp@lists.linux.dev>; Wed,  9 Dec 2026 10:03:18 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lO3e+03W
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0227F1F00936;
+	Wed,  9 Dec 2026 10:03:17 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796810598;
+	bh=SXvkrnoiW9QX2bMdOd8hW5yKNtS+M1O/KzGcFK7nMLw=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=lO3e+03W9HoerV4Gh1CDS1e1K9Ec4/EJ7CLqt6kYI89vwC5BM5Y+eNRryhPPERZlN
+	 BZ1BIpVTVfoKzIYkYeAZIKWA2qqxHnXFi4C5dKNthbHeuO3HtjAgvvxcluX0F2duS9
+	 DRkUgHLjtSrjd3Pm+EVZrTPyH5GI37E9YuM/lrLYctdxYv3S7cRvsoA2QAqtg9O8q3
+	 ygHTBdPqjaU8oofUC9o6hkXT3yz5ZeO+VmMshvcUi/VhtcOXp41/Mwj+qemzQgPQpz
+	 JSCrTPrre+4VWsQNn2wXC/YwUQBRgkFh257kC/TWCwSc08hA+ziFlfZyj84TaQE3Ap
+	 8iste6EwkyrWQ==
+Message-ID: <sashiko-outbox-258460@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH mptcp-next v14 07/11] mptcp: handle SO_ZEROCOPY in
+ setsockopt
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Geliang Tang" <geliang@kernel.org>, mptcp@lists.linux.dev
+In-Reply-To: <02147b3c03a54149fff5c25ae377b56446fdd06a.1796808587.git.tanggeliang@kylinos.cn>
+References: <cover.1796808587.git.tanggeliang@kylinos.cn>
+ <02147b3c03a54149fff5c25ae377b56446fdd06a.1796808587.git.tanggeliang@kylinos.cn>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -65,113 +60,136 @@ List-Unsubscribe: <mailto:mptcp+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-ZohoMailClient: External
+Date: Wed, 09 Dec 2026 10:03:17 +0000
 
-Add declarations for the MPTCP subflow iterator kfuncs to the BPF
-selftest header.
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [High] mptcp: pure-zerocopy truesize undercount for multi-page folios
+- [Medium] mptcp: failed sendmsg() corrupts zerocopy flag on reused ubuf
+- [Medium] mptcp: data race on uarg->zerocopy in mptcp_sendmsg()
+- [Medium] mptcp: mptcp_pending_tail() defeats zerocopy ubuf reuse and
+  skb coalescing
+--
 
-Update the burst scheduler test to track the best active and backup
-subflows independently. Prefer an active subflow when available and
-select the best backup subflow only when no active subflow exists.
----
- tools/testing/selftests/bpf/progs/mptcp_bpf.h | 11 ++++++
- .../selftests/bpf/progs/mptcp_bpf_burst.c     | 37 +++++++++----------
- 2 files changed, 28 insertions(+), 20 deletions(-)
+commit 4223d3fcb6b77b51f3866d0ca891b11aa58f4301
+Author: Geliang Tang <geliang@kernel.org>
 
-diff --git a/tools/testing/selftests/bpf/progs/mptcp_bpf.h b/tools/testing/selftests/bpf/progs/mptcp_bpf.h
-index de450b2eaf0f..fae31ecc10fb 100644
---- a/tools/testing/selftests/bpf/progs/mptcp_bpf.h
-+++ b/tools/testing/selftests/bpf/progs/mptcp_bpf.h
-@@ -49,4 +49,15 @@ bpf_mptcp_subflow_tcp_sock(const struct mptcp_subflow_context *subflow) __ksym;
- extern void mptcp_subflow_set_scheduled(struct mptcp_subflow_context *subflow,
- 					bool scheduled) __ksym;
- 
-+/* MPTCP subflow iterator kfuncs */
-+extern int
-+bpf_iter_mptcp_subflow_new(struct bpf_iter_mptcp_subflow *it,
-+			   struct sock *sk) __ksym;
-+
-+extern struct mptcp_subflow_context *
-+bpf_iter_mptcp_subflow_next(struct bpf_iter_mptcp_subflow *it) __ksym;
-+
-+extern void
-+bpf_iter_mptcp_subflow_destroy(struct bpf_iter_mptcp_subflow *it) __ksym;
-+
- #endif
-diff --git a/tools/testing/selftests/bpf/progs/mptcp_bpf_burst.c b/tools/testing/selftests/bpf/progs/mptcp_bpf_burst.c
-index 3d512b0efe6f..3d4ce0b4cce8 100644
---- a/tools/testing/selftests/bpf/progs/mptcp_bpf_burst.c
-+++ b/tools/testing/selftests/bpf/progs/mptcp_bpf_burst.c
-@@ -9,15 +9,6 @@ char _license[] SEC("license") = "GPL";
- 
- #define MPTCP_SEND_BURST_SIZE	65428
- 
--struct bpf_subflow_send_info {
--	struct mptcp_subflow_context *subflow;
--	u64 linger_time;
--};
--
--#define SSK_MODE_ACTIVE	0
--#define SSK_MODE_BACKUP	1
--#define SSK_MODE_MAX	2
--
- #define min(a, b) ((a) < (b) ? (a) : (b))
- #define RB_EMPTY_ROOT(root)  (READ_ONCE((root)->rb_node) == NULL)
- 
-@@ -61,19 +52,18 @@ void BPF_PROG(mptcp_sched_burst_release, struct mptcp_sock *msk)
- SEC("struct_ops")
- int BPF_PROG(bpf_burst_get_send, struct mptcp_sock *msk)
- {
--	struct bpf_subflow_send_info send_info[SSK_MODE_MAX];
- 	struct mptcp_subflow_context *subflow;
-+	struct mptcp_subflow_context *active_subflow = NULL;
-+	struct mptcp_subflow_context *backup_subflow = NULL;
- 	struct sock *sk = (struct sock *)msk;
- 	__u32 pace, burst, wmem;
--	int i, nr_active = 0;
-+	int nr_active = 0;
- 	__u64 linger_time;
-+	__u64 active_linger_time = -1;
-+	__u64 backup_linger_time = -1;
- 	struct sock *ssk;
- 
- 	/* pick the subflow with the lower wmem/wspace ratio */
--	for (i = 0; i < SSK_MODE_MAX; ++i) {
--		send_info[i].subflow = NULL;
--		send_info[i].linger_time = -1;
--	}
- 
- 	bpf_for_each(mptcp_subflow, subflow, sk) {
- 		bool backup = subflow->backup || subflow->request_bkup;
-@@ -93,18 +83,25 @@ int BPF_PROG(bpf_burst_get_send, struct mptcp_sock *msk)
- 		}
- 
- 		linger_time = div_u64((__u64)ssk->sk_wmem_queued << 32, pace);
--		if (linger_time < send_info[backup].linger_time) {
--			send_info[backup].subflow = subflow;
--			send_info[backup].linger_time = linger_time;
-+		if (backup) {
-+			if (linger_time < backup_linger_time) {
-+				backup_subflow = subflow;
-+				backup_linger_time = linger_time;
-+			}
-+		} else {
-+			if (linger_time < active_linger_time) {
-+				active_subflow = subflow;
-+				active_linger_time = linger_time;
-+			}
- 		}
- 	}
- 	mptcp_set_timeout(sk);
- 
- 	/* pick the best backup if no other subflow is active */
- 	if (!nr_active)
--		send_info[SSK_MODE_ACTIVE].subflow = send_info[SSK_MODE_BACKUP].subflow;
-+		active_subflow = backup_subflow;
- 
--	subflow = send_info[SSK_MODE_ACTIVE].subflow;
-+	subflow = active_subflow;
- 	if (!subflow || !bpf_sk_stream_memory_free(subflow))
- 		return -1;
- 
+mptcp: handle SO_ZEROCOPY in setsockopt
+
+This commit enables SO_ZEROCOPY in the MPTCP SOL_SOCKET setsockopt path
+and propagates SOCK_ZEROCOPY to existing and newly synced subflows.
+
+> diff --git a/net/mptcp/sockopt.c b/net/mptcp/sockopt.c
+> index 922f6ae5c80cb..3391f7a9d9834 100644
+> --- a/net/mptcp/sockopt.c
+> +++ b/net/mptcp/sockopt.c
+> @@ -184,6 +184,31 @@ static int mptcp_setsockopt_sol_socket_tstamp(struct=
+ mptcp_sock *msk, int optnam
+>  	return 0;
+>  }
+> =20
+> +static int mptcp_setsockopt_sol_socket_zerocopy(struct mptcp_sock *msk, =
+int val)
+> +{
+> +	struct mptcp_subflow_context *subflow;
+> +	struct sock *sk =3D (struct sock *)msk;
+> +
+> +	if (val !=3D 0 && val !=3D 1)
+> +		return -EINVAL;
+> +
+> +	lock_sock(sk);
+> +	sock_valbool_flag(sk, SOCK_ZEROCOPY, val);
+
+[Severity: High]
+Now that SO_ZEROCOPY makes the MSG_ZEROCOPY transmit path from commit
+"mptcp: add MSG_ZEROCOPY support" reachable, can mptcp_sendmsg_frag()
+underflow skb->truesize on multi-page folios?
+
+When userspace sends a buffer larger than PAGE_SIZE backed by a compound
+folio (such as a 2 MiB transparent huge page),
+mptcp_sendmsg_zerocopy_iter() coalesces contiguous pages of that folio
+into one mptcp_data_frag.  mptcp_sendmsg_frag() then charges only a
+single PAGE_SIZE for the whole multi-page slice:
+
+net/mptcp/protocol.c:mptcp_sendmsg_frag() {
+    ...
+	zc =3D skb_zcopy_pure(skb);
+	truesize =3D (!can_coalesce && zc) ? PAGE_SIZE : copy;
+
+	skb->len +=3D copy;
+	skb->data_len +=3D copy;
+	skb->truesize +=3D truesize;
+	sk_wmem_queued_add(ssk, truesize);
+    ...
+}
+
+That leaves skb->truesize smaller than skb->len.  When tso_fragment() or
+tcp_trim_head() later subtracts the split or trimmed length, unsigned
+skb->truesize underflows to ~4 GiB, which saturates ssk->sk_wmem_alloc
+in __tcp_transmit_skb(), stalls TSQ, and permanently leaks the subflow
+sock.
+
+Charging truesize for all pages spanned by the slice (for example
+PAGE_ALIGN(offset_in_page(offset) + copy)) would preserve
+skb->truesize >=3D skb->len.
+
+[Severity: Medium]
+Can a failed MSG_ZEROCOPY sendmsg() clear uarg->zerocopy on a ubuf
+shared with an earlier successful send?
+
+When a previous MSG_ZEROCOPY send leaves a pending dfrag in
+msk->rtx_queue, the next mptcp_sendmsg() can reuse tail->ubuf via
+msg_zerocopy_realloc().  If that second call passes an unmapped buffer,
+mptcp_sendmsg_zerocopy_iter() returns -EFAULT, mptcp_sendmsg() sets
+uarg_to_msgzc(ubuf)->zerocopy =3D 0, and the copy fallback also faults.
+The same happens if MSG_FASTOPEN is passed on an established socket.
+
+do_error then calls net_zcopy_put_abort(ubuf, true), which rolls back
+sk_zckey and uarg->len but leaves zerocopy cleared, so the earlier
+successful send spuriously reports SO_EE_CODE_ZEROCOPY_COPIED.
+
+[Severity: Medium]
+Is there a data race on uarg_zc->zerocopy between mptcp_sendmsg() and
+msg_zerocopy_complete()?
+
+If an earlier MSG_ZEROCOPY send pushed some fragments onto a subflow
+while leaving later fragments pending in msk->rtx_queue, a subsequent
+mptcp_sendmsg() can reuse tail->ubuf and clear
+uarg_to_msgzc(ubuf)->zerocopy on -EFAULT copy fallback without
+synchronization against softirq completions of the in-flight skbs:
+
+CPU0 (process, lock_sock(sk))         CPU1 (<softirq>)
+mptcp_sendmsg()
+  ubuf =3D msg_zerocopy_realloc(...)
+  /* reuses tail->ubuf */
+                                      msg_zerocopy_complete(skb, ubuf, true)
+                                        load uarg_zc->zerocopy (1)
+  uarg_to_msgzc(ubuf)->zerocopy =3D 0
+                                        store uarg_zc->zerocopy =3D 1 & true
+                                          <-- lost clear / data race
+
+Because zerocopy is a non-atomic bitfield in struct ubuf_info_msgzc,
+this triggers a KCSAN data race and can lose the 0 write, omitting
+SO_EE_CODE_ZEROCOPY_COPIED even though the second send fell back to
+copying.
+
+[Severity: Medium]
+Does passing mptcp_pending_tail(sk) to msg_zerocopy_realloc() defeat
+ubuf reuse and subflow skb coalescing on consecutive MSG_ZEROCOPY
+writes?
+
+At the end of mptcp_sendmsg(), __subflow_push_pending() pushes the new
+dfrag to the subflow write queue and sets msk->first_pending to NULL
+even when the resulting skb remains unsent at tcp_write_queue_tail(ssk)
+(for example under MSG_MORE or TCP_CORK).  On the next sendmsg(),
+mptcp_pending_tail(sk) returns NULL whenever !msk->first_pending, so
+msg_zerocopy_realloc() allocates a distinct ubuf per syscall.
+
+In mptcp_sendmsg_frag(), skb_zcopy(skb) !=3D dfrag->ubuf then mismatches
+the tail skb and forces tcp_mark_push() and a new skb allocation,
+defeating both ubuf batching and skb coalescing across consecutive
+writes.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796808587.gi=
+t.tanggeliang@kylinos.cn?part=3D7
