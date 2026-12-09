@@ -1,68 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.133
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796802701;
-	b=w4CSifg++aThtI6llT2iD1y8ij5BuyC+JEfo+jlZmpBYWTp1LJomCrnqp3CzI1CJZG3l
-	 i9Pbhs76ODmpPYpM7v52Mq+Mi7P0/kYR+s02XU2BaWM4Uz/vlLYHV1Ge8X68NOI4y041y
-	 Xwb+w3Kq09r+/ubI2hPJf2P2hUBiU2EhODkh3Q8L5EaTrlAIQ2FxNl7GF2WrNowL4PtLQ
-	 2VmnGg/jv9Zm/45H1v7trMqijffSLNcdbyeOECVjaEsT2u0ggc/6GNRkPUOU4VJfn+g6Z
-	 oln1zOy6LEpFQPskzZhDAibXViWWORLE1vuLXRtXVN69Kns92bN8I45yhTxomURESZg==
+	t=1796803446;
+	b=J5RAK9b5Zw0sm84H7lgOrZwFvH8x5UTiY2CkShfi+GC1vgA2rQxW2zHBZE23Fc+jLSwN
+	 hSa1jUowgJIoEkGjIdknVMXmWfYdZCwr5oQF6SPVKU1SWfWx8k0wAePGGE80sXtkMmvTQ
+	 55aCzIn+jrL4iYzkXxf5ph/EhwOD7zkmTy/ft7Mx4etLPsFYc2/JKyUwtgv1c1NeUzxJo
+	 hU9AsAklq8CQ0X9YqueBafdYmIR66HQC088m+8u54gn3FEYGNPosC7VFXxMgqPnobhc+S
+	 3IG3P1NFrbmWx9uutsd+qRSGzYaSWOrO/RBS+DmD87lyWzCTO6UcjLrTjOURcmrx7LQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796802701;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=UTPhAL2U3rHE4F4WahZc+u1y2TRb5NtLYJcmycIfw1U=;
-	b=ZwKFvTZ+n/+qRZddancBYpnsHOr864Zd/LqUUAX9QpJzRtxQ8p6QvLQ1juKWEaU02CE8
-	 LtDkuNLg7PeN+0Wrac4VpXDlxb4C1Thq0dgL/6Lp0PMWXFhsKibH5LyRM0DE0eRP5PbPd
-	 /HTMYIJ69a/fkbyvQ0EV+fISMv+X0bBrRypHW+/jFH10Hwj2Lwky6VlGOC5MRzJKf7avl
-	 FYpWFgIrZLsD8pgYPoDlk1rP8uLx7ueVnxhuH3MYvBeZ/pVJhE3/l0TGSWZ1/oruz3dci
-	 A8e6mJ4/sfwW1Lwyqx8Zzwxtxg1AaGpIdleLwnWyd9KYbislr/AZ76xfvvMRsGiM3Dg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796803446;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Reply-To:
+	 In-Reply-To:References:Subject:Message-ID:Content-Transfer-Encoding:
+	 Date:MIME-Version:Content-Type;
+	bh=spWW2WLaVcDVZeQJ2S6K8Bw3dIhLdxCzBKtn0neCLe4=;
+	b=zQwnR/0SrVJ0Vq3+myY9Y9GlVP4RlJVSkuEWFikhT5t90VgYXccOkWME06kIqMlZ/+Fi
+	 Z0xNdq3vxXDRm6Bo++Va6n2+HzheNUFli+K/1zKbGf3QQ9VLae+EwOiIdaNafUp/AKF//
+	 OTO6ETpVew07+QUVD4bPgH4Zbdl0jZUFu6COOG5mb5C9LoSfQQWijVLOlsdbP2WBqxbh3
+	 5jGf+jf8Is/rkFl/bswGwdyoV0ogie5kAX4UAYO+8o/IJp5OqJES+2Q33PyfAFEav2v+T
+	 PHU0RLGuEuWhnVjfle8yaSLaWBaA3+IBLOCGUIHmnfPUYEStagp5sV8UQIY3GTCYzsg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.alibaba.com;
-	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=aqote7+0;
-	arc=none smtp.remote-ip=115.124.30.133
-Received: from out30-133.freemail.mail.aliyun.com (out30-133.freemail.mail.aliyun.com [115.124.30.133])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ViezVXdB;
+	arc=none smtp.remote-ip=209.85.210.42
+Received: from mail-ot1-f42.google.com (mail-ot1-f42.google.com [209.85.210.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC733606A31D
-	for <mptcp@lists.linux.dev>; Wed,  9 Dec 2026 07:51:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CC733606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2983606A31D
+	for <mptcp@lists.linux.dev>; Wed,  9 Dec 2026 08:04:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C2983606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=aqote7+0
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1796802695; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=UTPhAL2U3rHE4F4WahZc+u1y2TRb5NtLYJcmycIfw1U=;
-	b=aqote7+0Ztd8aNi+YeomZ2ZUptUVQmq9XpLngfAus5OC3zbQpdzWuvU0UmRvW1tbUUiDhFThKUQkXl0xC/ej5sfHby1QrVmHG/0IrixjtS8hIbNY88XYckmnsALZU0mMOFOqGMOZRFsFqRFBJz6Qh2gt2Kk1L/OTPkTRc+oIfgA=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R171e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033045144198;MF=xiangzao@linux.alibaba.com;NM=1;PH=DS;RN=16;SR=0;TI=SMTPD_---0XGsDkJ6_1796802685;
-Received: from banye.tbsite.net(mailfrom:xiangzao@linux.alibaba.com fp:SMTPD_---0XGsDkJ6_1796802685 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Wed, 09 Dec 2026 15:51:34 +0800
-From: Yuanhe Shu <xiangzao@linux.alibaba.com>
-To: Matthieu Baerts <matttbe@kernel.org>,
-	Mat Martineau <martineau@kernel.org>,
-	Geliang Tang <geliang@kernel.org>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	Shuah Khan <shuah@kernel.org>,
-	Florian Westphal <fw@strlen.de>
-Cc: netdev@vger.kernel.org,
-	mptcp@lists.linux.dev,
-	linux-kselftest@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	xiangzao@linux.alibaba.com
-Subject: [PATCH mptcp-next] selftests: mptcp: sockopt: mask ECN bits when comparing IP_TOS
-Date: Wed,  9 Dec 2026 15:51:24 +0800
-Message-ID: <20261209075124.1872326-1-xiangzao@linux.alibaba.com>
-X-Mailer: git-send-email 2.43.7
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ViezVXdB
+Received: by mail-ot1-f42.google.com with SMTP id 46e09a7af769-8629ef48703so330838a34.3
+        for <mptcp@lists.linux.dev>; Wed, 09 Dec 2026 00:04:05 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796803444; x=1797408244; darn=lists.linux.dev;
+        h=content-type:mime-version:date:content-transfer-encoding:message-id
+         :subject:references:in-reply-to:reply-to:cc:to:from:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=spWW2WLaVcDVZeQJ2S6K8Bw3dIhLdxCzBKtn0neCLe4=;
+        b=ViezVXdBz9Dhazyf5/9BAC0WhqhTfBh9SsV/OlPMS6DuPfLxToY4uCYEuQxyoohbt/
+         DH9/OiV7jnVx233OnKw6L1LEXKyF2cwzt0ZFrzvJbSLHTWkKXwSHZuLuQvP3GABW60s/
+         QecFkVVyDC2DkesqiZLSSmzkZA9B1MTJIX+1xPkaUs756LOtFi6JiCVfArVKrDL33jVR
+         Cw4talHu4n8/nLDEOxWrUlLZ8uswbFRukvfvDj7QTm8QSRu55Wv50kM2br6nd2yHLjIF
+         U0CGNGDX4zrFfgTumvZQXxbMyqEVqptv20vhD7OEWvrAfVB5vccmrd6L/LRyq9IxeHP0
+         gX0Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796803444; x=1797408244;
+        h=content-type:mime-version:date:content-transfer-encoding:message-id
+         :subject:references:in-reply-to:reply-to:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=spWW2WLaVcDVZeQJ2S6K8Bw3dIhLdxCzBKtn0neCLe4=;
+        b=ct6v7CsshQFFqgoECudBDO4I9O5U6gaNsih6sz36qQe3twrojKPeQYqf05KtAxeFLl
+         NTJOzZZYYhoGgeEUyRdOS02ogBNuWCIegjbPeQEsEASUlQJC41UMias9+blhNcR+ikUM
+         QRTNpE7ZAp47c+QRSDxjCZAaJqtmOzYEbpX+2WgerTdkfmRC164NvVOQ0/iWwtFRqUGM
+         nga7V8w+qnDAPDLS46R4zcUH8NVzre3kTkkZTQRh9XORG68IRzknXdpjWzwkgN1DNvbJ
+         x0fQaP4qeHRTiyiKgDuwXFay1uwydgAd9Axmvot5CSmYi36tIiGy5I4R3EStFaGR+nqm
+         8c2g==
+X-Gm-Message-State: APuU4Z+YG2tqiTO8NY4xZNfMwyqmhUibRm5prAb8z1exTqaG7ek+X5Ek
+	QEW0tGMK3c16JgA4iHaWWVGFXWy6KSaddqOjYto/hbLN7TwoUJWBKQSoDh5b
+X-Gm-Gg: AZFdTZdqmlakroBWqSNFcLPWMjzCQ9v9tEBlwgpfqQyB5W7VL0gTxGqZaWYsI1bDnjg
+	5KNXb+BmuiZ8BOUNcaIBIrjL8EIgsxranEf2hj+6w33RwGuPtc6Y8Y7RdwTUQVbGqsAXpHtjV7S
+	opdx44h5s4Z6cU62eOKFHVqSFL3a/IC/s04ltd0Azt/J7ksqO8l3ouWKPRm1iv+UBe/Uz/CntIL
+	mYjVpscy5ymV6MULoZjU6INXTKubaBb/JoCqrB9h027/5aOhGB7J6PeKaWr4V99IF70Z1ZldGtl
+	wt73eNVJ1xxJAFrX9WcZPcvZvpHwbPdI3Oo2pC5FCrRzZthKU5oVHYw4XhJhFCR3iQPcuxlmX6i
+	e0qy9TeixfvZpN8AhSABT+tXFnjjiydfXIzhWr48zmgMAuLvYUviWOPS8EhxTMO7o3kHP+yZRtg
+	WcP5by8hQY2lW6mCa3t/gQ+hZBY+QgY9tBKlpjwsnk2QiyttE5VEmpaPvs77S3VQtclqDbXvVG7
+	yKk9etxbWY1M/Ye4GB1U0tqAuIqY1j/lKqMSJZpaEABzb/SbuEU18RJYnDs4zT9ofQ7V+JE5nk0
+	hy9ye6th0mUeF/HUVPW20GIuKuhqw8CNbn2hCuWv
+X-Received: by 2002:a05:6830:264b:b0:862:a48e:24d0 with SMTP id 46e09a7af769-8643c46d33amr1148856a34.24.1796803443569;
+        Wed, 09 Dec 2026 00:04:03 -0800 (PST)
+Received: from github.com ([40.74.209.48])
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8643d55e495sm1778047a34.2.2026.12.09.00.04.02
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 00:04:03 -0800 (PST)
+From: MPTCP CI <wpasupplicant.patchew@gmail.com>
+To: Geliang Tang <geliang@kernel.org>
+Cc: mptcp@lists.linux.dev
+Reply-To: mptcp@lists.linux.dev
+In-Reply-To: <cover.1796798997.git.tanggeliang@kylinos.cn>
+References: <cover.1796798997.git.tanggeliang@kylinos.cn>
+Subject: Re: [PATCH mptcp-next v13 00/10] mptcp: add MSG_ZEROCOPY support
+Message-ID: <bd208e96-a677-6a4b-ec40-767af27b7b75@gmail.com>
+Content-Transfer-Encoding: quoted-printable
+Date: Wed, 09 Dec 2026 08:04:02 +0000
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -72,57 +97,62 @@ List-Unsubscribe: <mailto:mptcp+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
 
-test_ip_tos_sockopt() sets a random DSCP value (rand() & 0xfc) with
-setsockopt(IP_TOS) and expects getsockopt(IP_TOS) to return the same
-byte. For SOCK_STREAM sockets __ip_sock_set_tos() preserves the ECN
-bits already held by the socket.
+Hi Geliang,
 
-mptcp_init_sock() marks the meta socket ECT through mptcp_ca_reset()
--> tcp_assign_congestion_control() whenever the default congestion
-control sets TCP_CONG_NEEDS_ECN. That path does not consult
-net.ipv4.tcp_ecn. The returned TOS then carries ECN bits that were not
-part of the input, and the full-byte comparison fails:
+Thank you for your modifications, that's great!
 
-  tos 5c != 5e socklen_t 1
+Our CI did some validations and here is its report:
 
-Compare only the DSCP bits. Mask tos_out with 0xfc, the mask already
-applied to tos_in at generation time.
+- KVM Validation: normal (except selftest_mptcp_join): Unstable: 2 failed =
+test(s): packetdrill_regressions selftest_msg_zerocopy =
+=E2=9A=A0=EF=B8=8F=20
+- KVM Validation: normal (only selftest_mptcp_join): =
+Success! =E2=9C=85
+- KVM Validation: debug (except selftest_mptcp_join): =
+Unstable: 1 failed test(s): packetdrill_regressions =E2=9A=A0=EF=B8=8F=20
+- KVM Validation: debug (only selftest_mptcp_join): Success! =E2=9C=85
+- KVM Validation: btf-normal (only bpftest_all): Success! =E2=9C=85
+- KVM Validation: btf-debug (only bpftest_all): Success! =E2=9C=85
+- Perf: Critical: no results from part(s) 1/4 - Unstable: =
+regression:sched-bbr(5) regression:sched-loss(3) regression:sched-serverlim=
+(2) regression:sched-weak-secondary validation:sched-loss =E2=9D=8C (1 =
+improvements, 64 new outliers to review)
+- Task: https://github.=
+com/multipath-tcp/mptcp_net-next/actions/runs/48250351826
 
-Fixes: edb596e80cee ("selftests: mptcp: check IP_TOS in/out are the same")
-Signed-off-by: Yuanhe Shu <xiangzao@linux.alibaba.com>
----
+Initiator: Patchew Applier
+Commits: https://github.com/multipath-tcp/mptcp_=
+net-next/commits/937174dc164d
+Patchwork: https://patchwork.kernel.=
+org/project/mptcp/list/?series=3D1236613
 
-Reproduced on 7.4.0-rc6 with net.ipv4.tcp_ecn left at its default
-value of 2, by making DCTCP the default congestion control (needs
-CONFIG_MPTCP and CONFIG_TCP_CONG_DCTCP):
 
-  # sysctl -w net.ipv4.tcp_congestion_control=dctcp
-  # ./mptcp_sockopt.sh
-  ...
-  tos 5c != 5e socklen_t 1
+If there are some issues, you =
+can reproduce them using the same environment as
+the one used by the CI =
+thanks to a docker image, e.g.:
 
-  03 SOL_MPTCP sockopt v4                              [FAIL]
-  not ok 3 - mptcp_sockopt: sockopt v4 # time=57ms
+    $ cd [kernel source code]
+    $ docker run -v "${PWD}:${PWD}:rw" -w "${PWD}" --privileged --rm -it \
+        --pull always mptcp/mptcp-upstream-virtme-docker:latest \
+        auto-normal
 
- tools/testing/selftests/net/mptcp/mptcp_sockopt.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+For more details:
 
-diff --git a/tools/testing/selftests/net/mptcp/mptcp_sockopt.c b/tools/testing/selftests/net/mptcp/mptcp_sockopt.c
-index b6e58d936ebe..2de3524a3dca 100644
---- a/tools/testing/selftests/net/mptcp/mptcp_sockopt.c
-+++ b/tools/testing/selftests/net/mptcp/mptcp_sockopt.c
-@@ -748,7 +748,8 @@ static void test_ip_tos_sockopt(int fd)
- 	if (r != 0)
- 		die_perror("getsockopt IP_TOS");
- 
--	if (tos_in != tos_out)
-+	/* Stream sockets preserve ECN bits; compare only the DSCP bits. */
-+	if (tos_in != (tos_out & 0xfc))
- 		xerror("tos %x != %x socklen_t %d\n", tos_in, tos_out, s);
- 
- 	if (s != 1)
--- 
-2.43.7
+    https://github.=
+com/multipath-tcp/mptcp-upstream-virtme-docker
 
+
+Please note that despite =
+all the efforts that have been already done to have a
+stable tests suite when executed on a public CI like here, it is possible =
+some
+reported issues are not due to your modifications. Still, do not =
+hesitate to
+help us improve that ;-)
+
+Cheers,
+MPTCP GH Action bot
+Bot operated by Matthieu Baerts (NGI0 Core)
