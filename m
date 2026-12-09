@@ -1,55 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796765432;
-	b=dE9LS9v8rDvdasU6uBH28Hkm1I62qYR2iy007rVzg4SPI+KoUyTvrMKLJR2uzHdKyULf
-	 +uFHZkOvKK7hDqfutllZqzmKmD2qZDsOOpzTRGBaBHz77KUkwSeR/Gfc+KEIAPVliZo2g
-	 JUXZOKgXRXJDhy3ilXft1NJ4NCEyev7nLh2wcSgeKfSoRi417sUVpuh9NTOXe6PrLFrRY
-	 K8Iqd4Wo+yrTA0fZ/+Gk5wapWFHLIwVBPXjXHOfhRNlt4BC/VN9IZBgqz/UfaYV6CgqoN
-	 QNEmJBjyAvTS5WUS5Y0kHiuJGHoLLWHHYgXcYC3FC6BRDQxXXiIC1uyVqfg+X3rz+CA==
+	t=1796774683;
+	b=orJxQw6RneJwZjCmW877IUjGIoWyNd/8GQcdkw8XQWDKyaXYmOqzp+re2fRMczcY+3EF
+	 jlSsxAtZb7hRy9gCGGW1jWGnoLLs3Beu5FylZrh478hRlBjxUoI4eY0q4WAO3mPE6UdKp
+	 odGk2CHHhzMBI/dvYKqSEmpEKcx4NREI9O4zbvMlcme3GRPKHrkjs0vkzVTIhTumrusQf
+	 zjn3gXdRzPbLdMMejqCkJf6feJsNShjFEr0cAy3dyS+TQS2J2saQOPJWHvB8+I3JgEp+7
+	 4KRgcWWgFooBeRAQs3pxhTt3U2CYrOhBOeIsKyul7+X+kbSnR6egxHhWsTf8dNbIe2w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796765432;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796774683;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=gAV0kCYELBHOfqqncpZ14YPOvaxdJe+b0vZdYEspWEk=;
-	b=ku3eHA4vnnh9Wm6Ew8vYRUeKjjIUxHKHQA3JOD+fIuC2eW+eIowqErRwQ3rsPO9lxkx9
-	 blt2YbSfJ590RUuBxbikukj5B/kbn+Az7APVrOlA7Z3SUzo8+94iawloYn0b5+OJ3QmEk
-	 S1pqCVlFpf3zD/W0WgL3FPIDvYOc357cxhjQYeJocYb7kBbhdayBPEbqy8mvhUIV6AHEP
-	 SpsEw9/A72682OqBWKWr4zSTPaqK/OFODyQgLjSysf/Efzcpz2j+cGmwspM+DvW7BuVHN
-	 UFg1pIUDPcGzVnatXUSUzp+UHUFwSkpu2APuviix73XGw+n9affYTZXc31a3JBgNEAA==
+	bh=WB1k8Hcw3XDK3ADAuN13RjDz14Xp3DwuJG5usn3gDmE=;
+	b=GkY0VPFKZbthChIpszrGmBzVP1LKW/2jJ0eRfksf/C9eTtle/ocsOPLAzKC7bwfxAbUp
+	 ZbglVZ/TCTT7CRzPH6Sus5eCG710PNEsaqUgQxAtN+dec7/+aMDDI+WReQG+7VzCnvs1Q
+	 fBmybMaZhLACeEaJN9LBNOkpQgrtT09W/xcm4THyadoJ/DjT+zAyBigoEzg22FZtQyTE4
+	 zISPxhspdrHNRuHqdbTU5B5ZjYv6sm1MTrM7Sp/57MQOc03Ds071ePTzC3fmuMPfnkZvN
+	 aStVjNcVN/IyQLhY8cfwGrgMdiVy8cIVkAWovKh9UIomhXVc7wmCah+nPEDbcKkPCgA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UN9UQkI9;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j3E9FRAv;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E332606A33E
-	for <mptcp@lists.linux.dev>; Tue,  8 Dec 2026 21:30:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F04E7606A32D;
+	Wed,  9 Dec 2026 00:04:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UN9UQkI9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 44B581F00A1C;
-	Tue,  8 Dec 2026 21:30:32 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j3E9FRAv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F370C1F0092B;
+	Wed,  9 Dec 2026 00:04:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796765432;
-	bh=gAV0kCYELBHOfqqncpZ14YPOvaxdJe+b0vZdYEspWEk=;
+	s=k20260515; t=1796774682;
+	bh=WB1k8Hcw3XDK3ADAuN13RjDz14Xp3DwuJG5usn3gDmE=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=UN9UQkI9SjjpUJtJqbVI6MKrSR/pyQQy3hqNS2rR68kFoRTTEZWYZbmwi8+BDrd5E
-	 hYGcmlM0AahnDC293uvDhRF1RTHK6JDT2RVGHcy4QCiI7dkHavgY2KEe6bOYRbzDDn
-	 zfqqivltmDiekhYERd3Ud5v2GGJJYshkR8Wu5KiaYtCxRyGijysb3nPNN8x0dpJkp7
-	 uyVNN3NoYTUK6UKF0tvSCB3KcyKXtbzmEBuSKNFr9sr0b+UvNSe//DKKIT4hYZ/ue4
-	 C5shm7Ei9zVB05TKfV6vZ92q0Et85ir/VSTUyg+OZ/et3RtzUkbqR7kKg8S6BLJLcV
-	 mzir1O4JVtDdw==
+	b=j3E9FRAvMRk2aLpGhJ8ohVHZHH2xzJ5eI3jgqARUM9yIFD9GcsOi5iZdkKxixr9I2
+	 7nrca+R/VnSU+A8cmoeo7pNPu3KkSPZ/U2D4dnVkYOU0PEUGl4RDl4jIaV4MeJxLtQ
+	 qPvPxcJwf7EfAbP+8/kTwILmK1k5io/r5ELMmk3jVO9/wSLvAFquaPn+V6UI+NIF9U
+	 iWfDJLufvy52o/XY83neiJBi0RU/mZLbeFP7fVJQWYRmuEE9JEAIdpoIxOGygLPV/7
+	 ltygCs/IdqSLV9B5X7ezuG70tXQjpATScM8WkJ4wGSjRqGY1vvS9sY79vRDnB1HWJd
+	 y77t46NfgKEzQ==
 Subject:
- Re: [PATCH mptcp-next v31 6/6] mptcp: sync mptcp skb cb layout with tcp one
+ Re: [PATCH net v2] mptcp: pm: keep port-specific endpoints from becoming ID 0
 From: netdev-bot+sashiko@kernel.org
-To: geliang@kernel.org
-Cc: mptcp@lists.linux.dev, kuba@kernel.org
-Date: Tue, 08 Dec 2026 21:30:31 +0000
-Message-ID: <179676543182.3145.438292557966517315@kernel.org>
-In-Reply-To: <bb1734d213e2a59ddaf5f80127c4ecd11905181e.1796629227.git.geliang@kernel.org>
-References: <bb1734d213e2a59ddaf5f80127c4ecd11905181e.1796629227.git.geliang@kernel.org>
-X-sashiko-severity: Low
+To: kyuwon.cho@skku.edu
+Cc: matttbe@kernel.org, martineau@kernel.org, geliang@kernel.org,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ willemb@google.com, horms@kernel.org, kalpan.jani@mpiricsoftware.com,
+ wpasupplicant.patchew@gmail.com, sashiko-bot@kernel.org,
+ netdev-bot+sashiko@kernel.org, netdev@vger.kernel.org, mptcp@lists.linux.dev
+Date: Wed, 09 Dec 2026 00:04:41 +0000
+Message-ID: <179677468152.3148.12515911186153492205@kernel.org>
+In-Reply-To: <179654229702.483753.14916978481562491065@skku.edu>
+References: <179654229702.483753.14916978481562491065@skku.edu>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: mptcp@lists.linux.dev
@@ -62,128 +66,108 @@ List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-Low priority / nit picks for your consideration:
+Critical: 0 · High: 0 · Medium: 1 · Low: 0
 
-- [Low] Two sentences in the commit message describe behaviour changes
-  that the diff does not make.
-- [Low] The commit message does not say why the MPTCP skb CB must match
-  TCP's layout for seq/end_seq/tcp_flags.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Medium] The patch makes ADD_ADDR and RM_ADDR disagree on the ID of a
+  port-bearing endpoint.
 
 --
 
-mptcp: sync mptcp skb cb layout with tcp one
+mptcp: pm: keep port-specific endpoints from becoming ID 0
 
-This commit shrinks map_seq and end_seq in struct mptcp_skb_cb to u32 so
-they line up with tcp_skb_cb seq and end_seq. It also moves flags to the
-tcp_flags offset and adds a u64 map_seq64 field to hold the full 64-bit
-DSN. Build time checks for the shared fields are added in
-mptcp_proto_init(), and the receive path helpers now use map_seq64 where
-the 64-bit value is needed.
+This patch makes the in-kernel path manager use port zero for MPC endpoint
+lookups. It also rewrites an endpoint's ID to 0 only when its port is zero.
+The aim is to stop the PM from creating a port-bearing ID 0 ADD_ADDR entry
+that the ID 0 removal path cannot match.
 
-> The receive path now uses 32-bit before()/after() helpers for most sequence
-> comparisons, while map_seq64 is used for window validation and coalescing
-> checks. __mptcp_try_coalesce() gains a map_seq64 contiguity check to ensure
-> skbs are truly adjacent in the 64-bit DSN space.
-
-[Severity: Low]
-This isn't a bug, but do these two sentences match what the diff does?
-
-Before this patch, struct mptcp_skb_cb already had a u64 map_seq, and
-__mptcp_try_coalesce() already compared the full 64-bit value:
-
-	if (MPTCP_SKB_CB(from)->map_seq != mptcp_end_seq(to) ||
-
-The patch only renames the field to map_seq64, so it doesn't look like a
-new contiguity check is added.
-
-The only before() calls the patch touches are in __mptcp_recvmsg_mskq()
-and mptcp_recv_skb(). Both already compared against
-(u32)MPTCP_SKB_CB(skb)->map_seq, and the patch just drops the cast.
-
-The other receive path ordering checks still use before64()/after64() on
-64-bit DSNs. Examples are mptcp_data_queue_ofo(), mptcp_post_data_fin(),
-__mptcp_move_skb() and __mptcp_ofo_queue():
-
-	if (after64(mptcp_map_seq(skb), ack_seq))
-
-The message also doesn't mention the __mptcp_ofo_queue() rework. That
-rework copies msk->ack_seq into a local ack_seq at the top of each loop
-iteration and changes the pr_debug(). It looks behaviour-neutral, because
-nothing in the iteration modifies msk->ack_seq before the final
-WRITE_ONCE().
-
-Could the commit message be updated to describe what the diff actually
-changes?
-
-> diff --git a/net/mptcp/protocol.c b/net/mptcp/protocol.c
-> index 3df7f22231119..7d7418c852c79 100644
-> --- a/net/mptcp/protocol.c
-> +++ b/net/mptcp/protocol.c
+> diff --git a/net/mptcp/pm_kernel.c b/net/mptcp/pm_kernel.c
+> index f7396628490e3..0c16812c4d366 100644
+> --- a/net/mptcp/pm_kernel.c
+> +++ b/net/mptcp/pm_kernel.c
 
 [ ... ]
 
-> @@ -5233,11 +5234,23 @@ static int mptcp_napi_poll(struct napi_struct *napi, int budget)
->  	return work_done;
->  }
+> @@ -368,7 +369,7 @@ static void mptcp_pm_create_subflow_or_signal_addr(struct mptcp_sock *msk)
 >  
-> +#define CHK_CB_FIELD(mptcp_field, tcp_field)	\
-> +	({					\
-> +		BUILD_BUG_ON(offsetof(struct mptcp_skb_cb, mptcp_field) !=    \
-> +			     offsetof(struct tcp_skb_cb, tcp_field));	      \
-> +		BUILD_BUG_ON(offsetofend(struct mptcp_skb_cb, mptcp_field) != \
-> +			     offsetofend(struct tcp_skb_cb, tcp_field));      \
-> +	})
-> +
->  void __init mptcp_proto_init(void)
->  {
->  	struct mptcp_delegated_action *delegated;
->  	int cpu;
->  
-> +	CHK_CB_FIELD(map_seq, seq);
-> +	CHK_CB_FIELD(end_seq, end_seq);
-> +	CHK_CB_FIELD(flags, tcp_flags);
-> +
+>  		/* Special case for ID0: set the correct ID */
+>  		endp_id = local.addr.id;
+> -		if (endp_id == msk->mpc_endpoint_id)
+> +		if (endp_id == msk->mpc_endpoint_id && local.addr.port == 0)
+>  			local.addr.id = 0;
 
-[Severity: Low]
-Which code needs the msk level skb cb to match TCP's layout for seq,
-end_seq and tcp_flags?
+[Severity: Medium]
+With this port check, a port-bearing endpoint whose ID equals
+msk->mpc_endpoint_id is now announced with its real ID. Does the reverse
+mapping still agree with that?
 
-After this patch, nothing in the tree seems to read an msk level skb
-through TCP_SKB_CB():
+mptcp_endp_get_local_id() only compares IDs:
 
-- The TCP_SKB_CB() reads in __mptcp_move_skbs_from_subflow() act on
-  subflow skbs, before mptcp_init_skb() rewrites the cb.
-- mptcp_read_sock()->tcp_splice_data_recv() does not read the cb.
+net/mptcp/pm_kernel.c:mptcp_endp_get_local_id() {
+	return msk->mpc_endpoint_id == addr->id ? 0 : addr->id;
+}
 
-The patch also stores the DSN twice (u32 map_seq and u64 map_seq64) and
-adds a u32 unused padding field. That only seems useful if later code
-reads these skbs through TCP_SKB_CB().
+The RM_ADDR and rm_subflow lists are built with this helper in
+mptcp_pm_remove_announced(), mptcp_nl_remove_subflow_and_signal_addr() and
+mptcp_pm_flush_addrs_and_subflows().
 
-The previous patch ("mptcp: remove CB offset field") says it makes the
-next patch possible. This is the last patch of the series, though, so
-the user of the new layout isn't visible here. Could the commit message
-name it?
+The IDs can match because msk->mpc_endpoint_id is not reset on flush:
 
-Knowing the user would show whether these three asserts are enough. With
-the new layout, map_seq takes bytes 0-3, end_seq 4-7, unused 8-11,
-flags 12-13, has_rxtstamp byte 14 and map_seq64 bytes 16-23.
+- mptcp_pm_flush_addrs_and_subflows() refills id_avail_bitmap and clears
+  local_addr_used, but leaves mpc_endpoint_id unchanged.
+- MPTCP_PM_MPC_ENDPOINT_ACCOUNTED stays set, so mptcp_mpc_endpoint_setup()
+  does not run again.
+- mptcp_pm_nl_flush_addrs_doit() resets pernet->next_id to 1.
 
-So MPTCP's has_rxtstamp at byte 14 overlaps tcp_skb_cb::sacked. TCP's
-has_rxtstamp bit is in byte 16, which is the first byte of map_seq64.
-TCP's ack_seq at offset 20 also falls inside map_seq64.
+Consider this sequence:
 
-Would a future TCP helper that reads TCP_SKB_CB(skb)->has_rxtstamp or
-ack_seq on an msk skb end up reading bits of map_seq64?
+1. The portless MPC endpoint IP1 has ID 1, so mpc_endpoint_id = 1.
+2. The endpoints are flushed. mpc_endpoint_id stays 1.
+3. A signal endpoint IP2 port P is added and gets ID 1, either reused or
+   set explicitly. In mptcp_nl_add_subflow_or_signal_addr(), mpc_addr.port
+   is now 0. As a result, mptcp_addresses_equal(addr, &mpc_addr,
+   addr->port) is false and mpc_endpoint_id is not updated.
+4. mptcp_pm_create_subflow_or_signal_addr() sends ADD_ADDR with ID 1,
+   because local.addr.port != 0.
+5. Endpoint 1 is deleted.
 
->  	mptcp_prot.h.hashinfo = tcp_prot.h.hashinfo;
->  
->  	if (percpu_counter_init(&mptcp_sockets_allocated, 0, GFP_KERNEL))
+In step 5, mptcp_pm_remove_announced() does:
+
+	list.ids[list.nr++] = mptcp_endp_get_local_id(msk, addr);
+
+This yields 0. mptcp_pm_announced_remove() matches on address plus port,
+so it still finds the anno entry, and RM_ADDR goes out with ID 0 instead
+of ID 1.
+
+Would the peer then keep remote ID 1 (IP2:P) and its subflow, and close
+subflows with remote_id 0 instead?
+
+Locally, mptcp_nl_remove_subflow_and_signal_addr() passes list.ids[0] = 0
+to mptcp_pm_rm_subflow(). Can that close the initial subflow (local_id 0)
+and leave the JOIN subflow on IP2:P (local_id 1) open?
+
+The flush path builds alist and slist with the same helper, so it looks
+like it behaves the same way.
+
+Before this patch, ADD_ADDR and RM_ADDR both used ID 0 in this sequence.
+
+Should mptcp_endp_get_local_id() apply the same port check? Alternatively,
+mpc_endpoint_id could be reset on flush, as
+mptcp_nl_remove_subflow_and_signal_addr() already does for a single
+delete:
+
+	if (msk->mpc_endpoint_id == entry->addr.id)
+		msk->mpc_endpoint_id = 0;
 
 [ ... ]
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/cover.1796629227.git.geliang%40kernel.org
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/179654229702.483753.14916978481562491065%40skku.edu
