@@ -1,56 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796886787;
-	b=5MJfcuJAXPc2CGRid3Flet16jgxd11CJ9c7jYGtRvZTIYGvJ1il8KQc7Yw3revKJsRea
-	 G6bHODeI2RrHzrCRMRsqlym8Nm2VeVW9DWwQ1FVoFGsmKBa2Q0UFTVCobdAFebJIpPsgG
-	 lSjqPrwrkWD8CFMP72r6P9teRVGSMfz0qPybVcZCyfgCvgF7kJRXwOuOxBBlNfW7HRB1+
-	 2PmW1X9vZWWDZHyZcpd28SL9WnDGX4GCOkr2CWE80d8hihVmCcuMIWfPn/c7HiXWPnoc9
-	 yaPcekKtLQbPFWcFq8vmPeIUe7gnX1F+9nZbBp3clYrokru1u8jtrkKQCjdUDUlqv+g==
+	t=1796890100;
+	b=p4GHdiAJAnaWntR6fuWAbQjyalpY+4HY6hTquGV88O7IKNm7UT9gcrN5ZGjfVd32kigI
+	 xtsqq6bb9AwfbHuxPzyz9CAlNytWvzYfNad1Snrq9il06THEwA4L4OzqnfrrHskkBT2pL
+	 PBaWifDiDWuBB2MPYD5MeEg2qflyPHD6pv6JL/+vBxXCeY2PZATKLkJ8ZeP1AB8UXGwW7
+	 YKJoMJijPc1mLqsmdlBnZWZmuMARvllSZWDcb6tS2nDij0ScWwK3bDksJQQKaDlgTRJWA
+	 gnia1yHrwGZvO4QnWkxgQRQo/nGAr9qRtwDFq7TApKjVwwn2kQ3Mm6S42YGZpEnljYQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796886787;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=3XQ7ympqm5MNuXhJQHnWjAVI0XnCHmxAs4podtT3Sr4=;
-	b=w0oOyJ/dxogOrOpZrLFwqe8UuzJ+WNwEuQiSRPZz0Q5uD6djj2F0HCATwmw+mdTil3XC
-	 mONk7+phnNBcOupbWsI29NJOcciMhe8MQYmExCko1kuUKyqKM812fNczlzOV/Ozsj4p2F
-	 o7Z+VcPjVY7novl2ZFWS4lf48bzu3QHfspvdg2fbMWgkE2F/ltrItxEUR9BzUhNueLuQd
-	 zuzWNnoXufn7g5eFjDuDYQ3+3EkgYnIuLxT3j+hDN0BhUQECWxOJw2MQMmLqcK3VmDStp
-	 VxrOIifwkGXabu5RJKz2AELJegYqEW/BZ+oKWYV2YNaOwrXACQuA2RuDbTP3h8KDKDQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796890100;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Reply-To:
+	 In-Reply-To:References:Subject:Message-ID:Content-Transfer-Encoding:
+	 Date:MIME-Version:Content-Type;
+	bh=xyhBGm0Tf7Ai3KE0IhqK58xnl7bvwtVePbKqzjYEeHc=;
+	b=rDq0oEb3usOe49y+DGdDX1El4IiVU9w+IfUSV5YB4dAshvhfQUAHWNiI11xWkLKJGy0d
+	 S2pUpg4AD/l3tGpnjd0pv7atMJaWhTo5mA3LvL2ncO/1aeVTMDC2S1xPf1VrnmCKMv9WS
+	 lfui9SZ6iJTEzxsV47rUyqj/Cmd/88anksUoXzRo8ImdmOMWANBLf4m9RWNcEAhmvrzRt
+	 uCk9icycFBWr1GACrojxLFBp642nFjZdFy0dUUDnU5Na4vz6SvzQUKfM7O0t1zC5oFdcN
+	 /53fWKJj2bauE2Oz/NbrEJxdYGqP9Via1rdvkD4uMGDpLgLiamjPpzLfq7sl+EvVplw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="hk/1b8OL";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WZLbNhgm;
+	arc=none smtp.remote-ip=209.85.216.45
+Received: from mail-pj1-f45.google.com (mail-pj1-f45.google.com [209.85.216.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33F8B606A31A
-	for <mptcp@lists.linux.dev>; Thu, 10 Dec 2026 07:13:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26DB3606A331
+	for <mptcp@lists.linux.dev>; Thu, 10 Dec 2026 08:08:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 26DB3606A331
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hk/1b8OL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ABE5F1F0092B;
-	Thu, 10 Dec 2026 07:13:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796886786;
-	bh=3XQ7ympqm5MNuXhJQHnWjAVI0XnCHmxAs4podtT3Sr4=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=hk/1b8OLvr14Lp34osHlqIYKf+IZjNAqpCVa+PPQCQOLVQ3rgQEd36EiPckJTMK8z
-	 QfgaoWAx14f8jI6JhNXoa7dwWEvJSDHq8eWo5B5TSOekjBur2fs+VW3EvB+ruy29+M
-	 0vE470eYvNqh1BQ9e1d76Q2vy0cTAnQGE94Gw60b9Cky8sHlTP83noNuLnkdUN8AvZ
-	 RH3T+LRI52qbfaZaZhVlHAuAnG7zoVe2bx1mQVaB675h2Rpz5amVASG7XBTtyIE+ZW
-	 60MXo7PgVcvd0kTgfpq+tD1bhQJV52ekOt/ozQsBbpXVs+weON1J4H81QD1gcP2lw/
-	 NuysSYnIRoghw==
-Message-ID: <sashiko-outbox-260383@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH mptcp-next v16 12/12] selftests: mptcp: sockopt: check
- RECVERR errqueue
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Geliang Tang" <geliang@kernel.org>, mptcp@lists.linux.dev
-In-Reply-To: <b22bf5204e4a7434c6eda905fe6da9550c867a22.1796884991.git.tanggeliang@kylinos.cn>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WZLbNhgm
+Received: by mail-pj1-f45.google.com with SMTP id 98e67ed59e1d1-3b4021b572dso1239412a91.2
+        for <mptcp@lists.linux.dev>; Thu, 10 Dec 2026 00:08:20 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796890099; x=1797494899; darn=lists.linux.dev;
+        h=content-type:mime-version:date:content-transfer-encoding:message-id
+         :subject:references:in-reply-to:reply-to:cc:to:from:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=xyhBGm0Tf7Ai3KE0IhqK58xnl7bvwtVePbKqzjYEeHc=;
+        b=WZLbNhgmUrgoZhfBesL8xVd3MwL60PJNXl9cbYrSAN2dws1g+NIVzgLIgtuucgeopI
+         Xv+rwYRTdYwaHpT5TWJJDWQYHUUwsy8tYn0e6nC7w+IacFthoSaEMOJ+L+eOxgmCBpcX
+         L7Xpfu4pXeMQNze1vt32xXuYKbiP7M/ZGVR1dhoqBtbxVyxR1vauLc/EqSyYnLYMnich
+         mvqsfKoWnIY429c1CbWdXS4DK/CoeGZkW2xntXuAZYu8OICKzOy2TIignPnjEFm4sW7j
+         FuYTnim3EEVu4XbMN907YbsLueQDGKUmXoXsi7iATI3ZfS3BD00NkLPW5Xc5ygXvEDVI
+         g4og==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796890099; x=1797494899;
+        h=content-type:mime-version:date:content-transfer-encoding:message-id
+         :subject:references:in-reply-to:reply-to:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=xyhBGm0Tf7Ai3KE0IhqK58xnl7bvwtVePbKqzjYEeHc=;
+        b=MvP2dFe/HbTsM5m/v+zBbIIrfvdcYo2ZoKPM3hq+bApyllfqvw+ZnQLW4sec+eQcU1
+         PAuQ/uY1tR1cPMovUf7r2U+7rIw3yUc+rOiDxPrJpHsvlD0aahxaZ0LC/gmJ3osUDKd0
+         oX2Gf0hzDMd5yqkwUk5MuaR6jfy9xAMe4VIS0YF+lw3+GAHFU2XWEhUgcn6CaXCZUvgU
+         zjWAFvfbkjBXcu1ekZTBog400tR0gNAuWWqRpL3ArGz8IMCioQliKos7PHWJsmkNdxLq
+         DQH0llHotZJ8eog5rfx2zayp/C+LBftUecBhFGChRlf+rwYkdG+xknbWAebmpAum6SOc
+         M/ng==
+X-Gm-Message-State: AB4q+uHgYLIFzQldG5NKEgtullcK4cueqeOG9BQPeBlg+YXRLw8QcFp0
+	hZqb65YdxEPfoerlR7thJkPY/9OnQa159xpg0hm/xN+veEebaIzLAjcdHjsN
+X-Gm-Gg: AZFdTZdF+YHgdbDicZzEXVnzhsGGCJM0ctks0JncIedNyWQxDgdz/VnifI5CLtqjqPZ
+	/3G3HcfbfYtIZKJJmE1dfxy/T2khDLH5Ma4NhjCQP99SfsVnvD8NM1Sym/PeSpdQk5rI9AXNLF1
+	QA/0mKRREIkdmcU3WubqKdAo/6NzPCrhqXvxlrHrrihYXOELqpgWix6D3i5V7uSsWyWOX5HHhJ1
+	DHdFFjN7BAueTuWgwDm44CidLhwvbhv3ZQAjA7uGasOlB8pCZtbXxjxtv+/l8miD2m1cvCz3kbP
+	ziP2sGkcZ4NWZ/xbM7j7OX+/D7eAHzUUQa1vVkzoPV8P4smI+VaLqsGdo3c3VruNMlR3jPSNDaZ
+	QgVv1g53hR1413ncGU/1oey6C5z05jtAch/LnWvB9Se+wd+b525Ue9dlARpv6LCyfxpfkvDSwPg
+	JYMrM51OPo+D2ytp6qWpj8IPXQYpE8Z4Zm2R8fKc5eV0rTpMNxAK7StrdhqxXw+eEtoAEdpacw2
+	wd4sTFJRwUAdoP62YgDu2KR5EHzI/hDmXU70fRKQdWw7wQcN3gV7cz08AcklFbhjL8y5+HjQmrQ
+	hnM7GEUPVPX5xPrHgJLpsc2py9E22aG5QmNoncs=
+X-Received: by 2002:a17:90b:580c:b0:3b3:c44b:b779 with SMTP id 98e67ed59e1d1-3b86f53054amr5222143a91.46.1796890099428;
+        Thu, 10 Dec 2026 00:08:19 -0800 (PST)
+Received: from github.com ([20.169.75.46])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b89d40a6b7sm2961808a91.12.2026.12.10.00.08.18
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 00:08:18 -0800 (PST)
+From: MPTCP CI <wpasupplicant.patchew@gmail.com>
+To: Geliang Tang <tanggeliang@kylinos.cn>
+Cc: mptcp@lists.linux.dev
+Reply-To: mptcp@lists.linux.dev
+In-Reply-To: <cover.1796884991.git.tanggeliang@kylinos.cn>
 References: <cover.1796884991.git.tanggeliang@kylinos.cn>
- <b22bf5204e4a7434c6eda905fe6da9550c867a22.1796884991.git.tanggeliang@kylinos.cn>
-Content-Type: text/plain; charset=utf-8
+Subject: Re: [PATCH mptcp-next v16 00/12] mptcp: add MSG_ZEROCOPY support
+Message-ID: <5a82fe44-6177-6e18-9567-954d907d649d@gmail.com>
 Content-Transfer-Encoding: quoted-printable
+Date: Thu, 10 Dec 2026 08:08:18 +0000
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -60,100 +97,63 @@ List-Unsubscribe: <mailto:mptcp+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 07:13:06 +0000
+Content-Type: text/plain; charset=utf-8
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] selftests/mptcp: test_recverr_errqueue_one() masks EAGAIN
-  failures as PASS
-- [Low] selftests: mptcp: unchecked nft reject setup in mptcp_sockopt.sh
-  init()
---
+Hi Geliang,
 
-commit e80cadd88d1e749cbf7e6730e146711e4df78fca
-Author: Geliang Tang <geliang@kernel.org>
+Thank you for your modifications, that's great!
 
-selftests: mptcp: sockopt: check RECVERR errqueue
+Our CI did some validations and here is its report:
 
-This commit extends mptcp_sockopt with ICMP error queue checks for IPv4,
-IPv6, and v4-mapped IPv6 sockets using an nft reject rule in the sandbox
-namespace.
+- KVM Validation: normal (except selftest_mptcp_join): Unstable: 1 failed =
+test(s): packetdrill_regressions =E2=9A=A0=EF=B8=8F=20
+- KVM Validation: normal (only selftest_mptcp_join): Success! =E2=9C=85
+- KVM Validation: debug (except selftest_mptcp_join): Unstable: 1 failed =
+test(s): packetdrill_regressions =E2=9A=A0=EF=B8=8F=20
+- KVM Validation: debug (only selftest_mptcp_join): Success! =E2=9C=85
+- KVM Validation: btf-normal (only bpftest_all): Success! =E2=9C=85
+- KVM Validation: btf-debug (only bpftest_all): Success! =E2=9C=85
+- Perf: Unstable: error:sched-mem-pressure regression:sched-loss(7) =
+regression:sched-rmem(8) regression:sched-rr(3) regression:sched-serverlim(=
+2) validation:sched-loss =E2=9A=A0=EF=B8=8F  (5 improvements, 86 new =
+outliers to review)
+- Task: https://github.com/multipath-tcp/mptcp_net-next=
+/actions/runs/48492573993
 
-> diff --git a/tools/testing/selftests/net/mptcp/mptcp_sockopt.c b/tools/te=
-sting/selftests/net/mptcp/mptcp_sockopt.c
-> index b8158a1198eba..0ace088116e20 100644
-> --- a/tools/testing/selftests/net/mptcp/mptcp_sockopt.c
-> +++ b/tools/testing/selftests/net/mptcp/mptcp_sockopt.c
+Initiator: Patchew Applier
+Commits: https://github.com/multipath-tcp/mptcp_net-next/commits/a2f4078d57=
+99
+Patchwork: https://patchwork.kernel.org/project/mptcp/list/?=
+series=3D1237874
 
-[ ... ]
 
-> @@ -833,6 +837,149 @@ static void test_ip_recverr_sockopt(int fd)
+If there are some issues, you can reproduce them using =
+the same environment as
+the one used by the CI thanks to a docker image, e.=
+g.:
 
-[ ... ]
+    $ cd [kernel source code]
+    $ docker run -v "${PWD}:${PWD}:rw" =
+-w "${PWD}" --privileged --rm -it \
+        --pull always =
+mptcp/mptcp-upstream-virtme-docker:latest \
+        auto-normal
 
-> +	if (check_ee_record(fd, origin)) {
-> +		if (!expect_all_features()) {
-> +			fprintf(stderr, "ICMP errqueue not supported, SKIP\n");
-> +			goto out;
-> +		}
-> +		xerror("no ICMP error record after rejected connect");
-> +	}
+For more details:
 
-[ ... ]
+    https://github.com/multipath-tcp/mptcp-upstream-virt=
+me-docker
 
-> +static void test_ip_recverr_errqueue(void)
-> +{
-> +	test_recverr_errqueue_one(pf =3D=3D AF_INET ? "127.0.0.1" : "::1",
-> +				  pf =3D=3D AF_INET ? SO_EE_ORIGIN_ICMP :
-> +						  SO_EE_ORIGIN_ICMP6);
-> +	if (pf =3D=3D AF_INET6)
-> +		test_recverr_errqueue_one("::ffff:127.0.0.1",
-> +					  SO_EE_ORIGIN_ICMP);
-> +}
 
-[Severity: Medium]
-Does skipping on EAGAIN here mask ICMP errqueue regressions as passes?
+Please note that despite all the efforts that have been already=
+ done to have a
+stable tests suite when executed on a public CI like here, =
+it is possible some
+reported issues are not due to your modifications. =
+Still, do not hesitate to
+help us improve that ;-)
 
-When SELFTESTS_MPTCP_LIB_EXPECT_ALL_FEATURES is unset (the default in
-kselftest runs), an empty MSG_ERRQUEUE makes test_recverr_errqueue_one()
-return normally and exit 0.  do_mptcp_sockopt_tests() in
-mptcp_sockopt.sh records exit 0 as a pass for sockopt v4 and sockopt v6.
-
-Even if skipping is intended for older kernels, test_ip_recverr_errqueue()
-does not remember that the ::1 check succeeded.  Since commit "mptcp:
-forward ICMP errors to the msk error queue" added both origins together,
-letting ::ffff:127.0.0.1 still skip on EAGAIN hides v4-mapped regressions.
-
-[ ... ]
-
-> diff --git a/tools/testing/selftests/net/mptcp/mptcp_sockopt.sh b/tools/t=
-esting/selftests/net/mptcp/mptcp_sockopt.sh
-> index ef2738720e249..719ce0894faa9 100755
-> --- a/tools/testing/selftests/net/mptcp/mptcp_sockopt.sh
-> +++ b/tools/testing/selftests/net/mptcp/mptcp_sockopt.sh
-> @@ -70,6 +70,12 @@ init()
->  {
->  	mptcp_lib_ns_init ns1 ns2 ns_sbox
-> =20
-> +	ip netns exec "$ns_sbox" nft -f - <<-EOF
-> +		add table inet recverr
-> +		add chain inet recverr in { type filter hook input priority 0; }
-> +		add rule inet recverr in tcp dport 12345 reject
-> +	EOF
-> +
-
-[Severity: Low]
-Should init() check the exit status of loading this nft reject rule?
-
-This rule needs CONFIG_NF_TABLES_INET, CONFIG_NFT_REJECT, and
-CONFIG_NFT_REJECT_INET, which mptcp_lib_check_tools() does not verify.
-If nft fails, connect() gets a TCP reset with an empty error queue, so
-mptcp_sockopt either silently skips or reports a kernel errqueue failure.
-
-Checking the nft exit status here (for example with
-mptcp_lib_fail_if_expected_feature and gating the errqueue check) would
-keep setup failures distinct from kernel errqueue failures.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796884991.gi=
-t.tanggeliang@kylinos.cn?part=3D12
+Cheers,
+MPTCP GH Action bot
+Bot operated by Matthieu Baerts (NGI0 =
+Core)
