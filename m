@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796941149;
-	b=uSYQFCHP/i3Fg+6LqtZil3zOQIr/u93M1z74k06Z85HzN9SutPE47cYveZwozYK2R477
-	 mdEqF/hKhMts4Nj70begumoVkwMsyOIozTwBF+VGDQ654zhdM3bs1UN0hfK8rnTux/Q7x
-	 v6Qns/djV+sHtTF0BkNcgv5DzUVTwWMLQwAyNf3v0MNBFREPrMaN71zLxfDQw8Hpt6p3T
-	 JjStP2lwLKJ8uyDxb/JKbNPuDLTsEmA15RqL22lZd5ugBXjpQnEluyKqE2KUm/u64/Wgk
-	 6GU5+3EjGVyLYzQVTbNPtcyv5xyqP5sV4wCZFP6ahmeUNoc+xkg/ZSHCWbDwv5Tpi1A==
+	t=1796941162;
+	b=wnEl2x+AneUjMEOO8pZPTK0rh7FDHqfsFxub7Q3pQgcO6JwDVqI27XP6GQLnHbu35oaf
+	 SriV6Ww1YzdpWs06A/4MLtXPXyiG7jSSPuKxkiX1tRO0wR8htRpO18N0JZJz+mIS54lQ2
+	 9QnE+6o/n142wv/FWQUeXW9vM92xVDmwYzWFn0Qt/EgMfSvxSs87q9ryEekSGrOzeTXfN
+	 kx+nviktq4azwYu7oK2jiWzftahZwS138YBow/tmnnKJkIGsUDXtU1NVQgG1pVXruYuad
+	 Ph3Jp9EEZnwTIqGkdvMPiCwJIViqCGr0ut9chGTqYIwd+jntu4JB/Hw6A/iOpsKogDg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796941149;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796941162;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:Content-Language:To:Cc:References:From:Autocrypt:Organization:
 	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=2fEUfgBI08jggHiJg7Mv7/vV3xEO8MH8+aiffiOJ1BI=;
-	b=O1mEtro20osPz4mVvyYccSBDGXXuJccueD66ftT/2PhMTTNlRDHD/IsmLUTLmTRzmnH5
-	 6NB0PJLBDhlCxMG4c5+EWl0bWLZ+U9NhzsigGcXdVL9oDfq3ACiALcOlUwpjzMNa/Qaj0
-	 lvtUihBFq0rTx5dkp+aQUvsfFK1G8u8ReH+iRSairedwQsSk4INgHBJae6fV6y+7l5eBm
-	 Heqfov5EwZmBUxBbwTODQckBYzQXKWrU65L6HjD2oXsBIhJhrLEhyZ3156UauNBllopJI
-	 lc2Y3MovKvCugEVp/OSin66qJTjPJpgi7q3LGyceppV+odwh4ELuAK0rlqlmouXVroA==
+	bh=izbOqab+hpjReOkdpo7vW6cociNLDEuWV7OsbgQSrdk=;
+	b=FfdA7rqBX0pBFp/ALPqJQRNjqtKl7VcJ9NqprUiyRlFK8tcGHmSa75xZEy9o45/2QJgL
+	 KcSZDSyMI+6gZNY5cVhO0rDvvpWZ3+ZHUKmmZPvjQehiPPYdvq/ny6kZdKyrWudgl7a8i
+	 y7uOgHvxXRM8sWiR8LgThKVpNqji+UjDOWrm8jshhoKOl/jIt15E2H7NPnjZID1OeOPuN
+	 7rQSS2xzFw+59wFIFDdiMWAqDC3mY7EIlB8HCsncMcXCAAC+ZhNbnMRHhptNDsxOScsI+
+	 4f2d2GBm1H3RtfLMNPnB2EGGtJzWmgq0kEN19IeXkXI5XY5ixbeMrcsy/JTedptNrrg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g2LAXTlU;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=exs6IcF3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD649606A31D;
-	Thu, 10 Dec 2026 22:19:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7853606A31A;
+	Thu, 10 Dec 2026 22:19:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g2LAXTlU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4E7371F00936;
-	Thu, 10 Dec 2026 22:19:05 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=exs6IcF3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8AC611F0092B;
+	Thu, 10 Dec 2026 22:19:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796941149;
-	bh=2fEUfgBI08jggHiJg7Mv7/vV3xEO8MH8+aiffiOJ1BI=;
+	s=k20260515; t=1796941162;
+	bh=izbOqab+hpjReOkdpo7vW6cociNLDEuWV7OsbgQSrdk=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=g2LAXTlU7IyBmN2P3/I16fYonuVH4GSTSljpCJchMkD6YwZxHj1iBVxUwFt1xp2vZ
-	 SkZUtC21x7zsy6fx+DTTJMoqLB6E2/k9srjdE+mv4xm63Pb8FLyxIn5YqgEjAwWSCb
-	 xiW/+QjzSlEOQv0DUsJtFesCJfuZTdvxPAC1X5EMH/gGGvBpnRaVCmq9OHp5YYBnzq
-	 cTnFn0dFJgUa2Iu6OXs3aaDu+UApcdShhJFHTHPTV+2qbH440hS+fBtGHyWe7iUXZZ
-	 p1KuO8k7VoGBvlpcePm6ibDrhiKOxp0t17C7LRf/k1Yqd7V8qdEgkFypRsJc2/mz9X
-	 I5uxvSM5B1ndA==
-Message-ID: <09b9e9d1-d11f-4056-80fc-3e7536c5d33a@kernel.org>
-Date: Thu, 10 Dec 2026 23:19:01 +0100
+	b=exs6IcF3fB0eC21Jj+4OIKOd+vkYa/cDEq9X7bjos0LdETfaT2d9QloFl3Ub2IcGy
+	 XBcfUzHm1VzdcWO2yihjsiu00YJKflihB/OFJ+Ticr5kOy2U4nrb+yaAucO6jZjcnH
+	 JLqY8TJJigJX3gc9ZVZkoZmbg2nJdYNqVptRXB4so8Z0mgT/tzHYA1YKQ3T2W3zwIk
+	 HjQiVJkW+8XJBqNu1sVnizxNy8cLEOOW/nrcbucI/QeHc7CoJVrdBOJ7/Kv5Yw0AgK
+	 Bq4P2/R8HuXj0U7YJJPmrlmFe+uz5lD2ASnZB/gAISH0grnLXNrlzVQY7mUliDuEZD
+	 z2N/5TzkVUFdA==
+Message-ID: <383886f2-540d-4920-b4f2-c03d74d57ec0@kernel.org>
+Date: Thu, 10 Dec 2026 23:19:13 +0100
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -52,16 +52,15 @@ List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird Beta
-Subject: Re: [PATCH net 4/9] mptcp: drop non-MP_JOIN cookie ACKs on PM
- listeners
+Subject: Re: [PATCH net 6/9] mptcp: send the infinite map in a single segment
 Content-Language: fr
 To: netdev-bot+sashiko@kernel.org
 Cc: martineau@kernel.org, geliang@kernel.org, davem@davemloft.net,
  edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
  horms@kernel.org, fw@strlen.de, netdev@vger.kernel.org,
  mptcp@lists.linux.dev, stable@vger.kernel.org
-References: <20261209-net-mptcp-misc-fixes-7-4-rc8-v1-4-60e7d20d3bb6@kernel.org>
- <179690876577.3148.13099671154248087978@kernel.org>
+References: <20261209-net-mptcp-misc-fixes-7-4-rc8-v1-6-60e7d20d3bb6@kernel.org>
+ <179690876711.3148.7396720927289144879@kernel.org>
 From: Matthieu Baerts <matttbe@kernel.org>
 Autocrypt: addr=matttbe@kernel.org; keydata=
  xsFNBFXj+ekBEADxVr99p2guPcqHFeI/JcFxls6KibzyZD5TQTyfuYlzEp7C7A9swoK5iCvf
@@ -107,24 +106,26 @@ Autocrypt: addr=matttbe@kernel.org; keydata=
  JY6dglzGKnCi/zsmp2+1w559frz4+IC7j/igvJGX4KDDKUs0mlld8J2u2sBXv7CGxdzQoHaz
  lzVbFe7fduHbABmYz9cefQpO7wDE/Q==
 Organization: NGI0 Core
-In-Reply-To: <179690876577.3148.13099671154248087978@kernel.org>
+In-Reply-To: <179690876711.3148.7396720927289144879@kernel.org>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-Hello,
+Hello
 
 On 10/12/2026 14:19, netdev-bot+sashiko@kernel.org wrote:
-> [Severity: Low]
-> This isn't a bug, but is subflow_reset_req_endp() the right helper for the
-> cookie path?
+> [Severity: High]
+> This cap only works if info->mss_now still reserves room for the DSS option,
+> which means the msk must not have fallen back yet. Is that guaranteed when
+> send_infinite_map is set?
 
 (...)
 
-> Would it be simpler to bump MPTCP_MIB_MPCAPABLEENDPATTEMPT and return
-> -EPERM directly here? That would match the silent drop on the cookie path.
+> Before this patch the same state was reachable with a larger GSO skb. Since
+> this is the fix for that symptom, though, it seems worth covering here.
 
-It would, but this extra allocation, freed right away, is only on a rare
-path: not worth a new version.
+OK but... as mentioned, this is a pre-existing issue. It is even fixed
+by "mptcp: keep room for infinite map after fallback", in the MPTCP
+tree, which will be sent later.
 
 Cheers,
 Matt
