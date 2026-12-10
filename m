@@ -1,59 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796908772;
-	b=VD9YYa4SsfYOysyYihVcu7uCg37oxKotSyGlXuZv7iJY9dzj/0zwEV7pGZyEUts5qesB
-	 8ieI2TwAHZtQUafxPNe3Lzyx6V/Pj/OZxSoiggAa4KR6PHBy9zjap6Z1PuVFakVpFiNpL
-	 f3ol6PIMIyXOXQg4OgMadth/FvTkFD8sIAN3hxqu0uPzD+cVk3scaouI/qYS7v0Bu3u5s
-	 WLfvZY2gMX4L40Ds6PFYSvXhPhNlS9D6TcElNbtln8RRjMmhD0B9MrRp6hkHD4Deb0S7X
-	 S/o7p+1Ym4I8IghdjhAheNFiv3eXBeTgTNDxV32hLgU0KHaVqsT0XpUr4WCK00xIqlg==
+	t=1796941136;
+	b=aEQF47CRFDTGqHw3sIxxqzv3jejFzOy6prvX7hOK3r7yJXIsDqO5rPIaQvXItPmLbSoH
+	 SJRc8os95pZ/2dSU3DsmFcjSSLiNuhMiwc48lb+36TLEtQjU6PtziVNmJ+CO6cnLBFItl
+	 /2RV2rE9JDXDOyYyzMLTmB+Jids4dr8I2mASKVhVzkqx9XABqshhKrTxrZFSXUOPIXG8V
+	 W3vhcgdnkjuqPLQ+J4aow0+Dz5DDn0GQ5nzz1G/DwHBgM1riaz1vOoA6evhE6AZAUF1ZV
+	 BPL65GgpCe/hJG5KQ+pc8bxNhNmZmXpB2FPcrEHJCzFNy7dAqPYcFpsaRwosWsCMKjA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796908772;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=/CM8H1ivQH5qsTbOGuHMQd7SlbajnMpS8M/wVa8DdzE=;
-	b=fs9cKcqXpoOIY/hnh2+2P6owD8DXO0NKiDE50Tw3uE4udqv8ZnWPpk6nVTZ794R2A9Dk
-	 ciUC28dmC2N/k2OvAwcZWZXS6KRxCyQJw6/iwaBaLWWi4wwR3633CbtgEeqsXPX1hMv6I
-	 0y1MnRu8Iw6HFjpW06KIlLmIGaK/+zt5ulxZU68W6NEl3mq6yY3EFnECqzkP2uQFUMhN4
-	 FyriXLF2jGo/uI2AMLyu5pdL9zWNkNMMUiz3ATlLGmsRBAZnTmqS5WU9cLXxlNxozkHhP
-	 INZn7HExd2YVXUcuQ8zqikp0LBuWA/6KXZ0EwPJLPQVn3r1QkHHzleEQrr1CnEY5PwQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796941136;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:Content-Language:To:Cc:References:From:Autocrypt:Organization:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=RWDppW47lVQUj7LkrNiTQMTcmDdGDYXxYA8Ofoua8yk=;
+	b=ihMjvxDuVbEgrUI6O8Qx8/su+u/TRB9mIXZCgm+OIYZHc2hSjn9m9WvmMuCglbje65ig
+	 3ROq8T16W004hkk61wlrplRv23e5G+YrDZG4lA+6mz65hTh723XOzOWdoCpTmbJZQ6NDM
+	 jr8rC1erEYA6rUw7w9qNa14bYZv/57hiE+EeQTzLGlq6eLxl1WcVwdhik54y4KWY0XlON
+	 QlJwHOlkKZSYw4k52W9nLonJ7qeHUwqpbBankrzBryaGIep+xfGOWG3U8oe4DdGbvXgxk
+	 0dw4k8LNycf+OfJG309cB4U0lwRYKy+UYeNZh1mt3MvkJgAAPZCr+MkDQAZ11wObpUA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g98TLSQw;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gX68pwAs;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33F70606A687;
-	Thu, 10 Dec 2026 13:19:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1BF9606A31A;
+	Thu, 10 Dec 2026 22:18:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g98TLSQw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 663441F00A24;
-	Thu, 10 Dec 2026 13:19:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gX68pwAs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7E4141F0092B;
+	Thu, 10 Dec 2026 22:18:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796908772;
-	bh=/CM8H1ivQH5qsTbOGuHMQd7SlbajnMpS8M/wVa8DdzE=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=g98TLSQwn6vGauNCs7Y3R5EM5JALO2GpTuzDcLqQqTpTLBtMbQKr84/REpo0H/beh
-	 Y7vQzL1LdSD7oRMSq9i3yH87zsrQrprr+QIAV7IxjMhZ669F/d0MZTl9Vv5cq/SzR+
-	 +/W8aWQ5NLXcTOAJw3EF4cKm0TYtpX48Gi82JSllX+HDUOKEtt1mQmsDGSf7UhdypF
-	 cx7BlLfoCSx13AtnUezaWrIyo+19/QG+Ti8tu71bYek8LOSxp8EmPni47q6NYRDHMD
-	 Oxve/KrTKYuf6PEzJy0Os0nxNmKVjxuFXvCmkVJPwED8pcksN53Ejt2L85OBvifovB
-	 7G7k672x4qIcg==
-Subject: Re: [PATCH net 9/9] mptcp: don't resend data acked without MPTCP opts
-From: netdev-bot+sashiko@kernel.org
-To: matttbe@kernel.org
-Cc: martineau@kernel.org, geliang@kernel.org, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
- horms@kernel.org, fw@strlen.de, netdev@vger.kernel.org, mptcp@lists.linux.dev,
- stable@vger.kernel.org
-Date: Thu, 10 Dec 2026 13:19:30 +0000
-Message-ID: <179690877099.3148.13661439366680602974@kernel.org>
-In-Reply-To: <20261209-net-mptcp-misc-fixes-7-4-rc8-v1-9-60e7d20d3bb6@kernel.org>
-References: <20261209-net-mptcp-misc-fixes-7-4-rc8-v1-9-60e7d20d3bb6@kernel.org>
-X-sashiko-severity: Low
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	s=k20260515; t=1796941136;
+	bh=RWDppW47lVQUj7LkrNiTQMTcmDdGDYXxYA8Ofoua8yk=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=gX68pwAsOQ0ZJX7Sy5QLpAlazdoMsByyTbkdmBIzv0KS1CK/yDcTBVTUXEEoIGPmf
+	 ot4ewvq+c9w0J7QmjwxVJw5Mz1lRbU1aHaPnkxtv0v1ZeYhVXj4ZXomqlMmBc5duhP
+	 QNLVyOzjiHxC8dKhhRRlX9EUY/szFbgiC19HKhubrrRj5btxAxVstOn1RRyI1ptHXt
+	 v3N2qKf6G0OWB5pUK8AVSgt2iYipAyTj5FRlc6eKcwDURetUQQ+rbPTf/Mg1AzQMl/
+	 rWoLImYxBhfHOh9W/HBQCyPHgFaiHIGya1GVQCop+Bf5o83QdKA2exas8Ec4c47NEq
+	 PBOSZwyadTTwg==
+Message-ID: <2543c7b0-c201-4374-ade3-107e12b0816f@kernel.org>
+Date: Thu, 10 Dec 2026 23:18:44 +0100
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -63,144 +51,110 @@ List-Unsubscribe: <mailto:mptcp+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird Beta
+Subject: Re: [PATCH net 2/9] mptcp: reset the subflow on abort after fallback
+Content-Language: fr
+To: netdev-bot+sashiko@kernel.org
+Cc: martineau@kernel.org, geliang@kernel.org, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
+ horms@kernel.org, fw@strlen.de, netdev@vger.kernel.org,
+ mptcp@lists.linux.dev, stable@vger.kernel.org
+References: <20261209-net-mptcp-misc-fixes-7-4-rc8-v1-2-60e7d20d3bb6@kernel.org>
+ <179690876324.3148.4421568496277969742@kernel.org>
+From: Matthieu Baerts <matttbe@kernel.org>
+Autocrypt: addr=matttbe@kernel.org; keydata=
+ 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
+ lzVbFe7fduHbABmYz9cefQpO7wDE/Q==
+Organization: NGI0 Core
+In-Reply-To: <179690876324.3148.4421568496277969742@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+Hello,
 
-Low priority / nit picks for your consideration:
+On 10/12/2026 14:19, netdev-bot+sashiko@kernel.org wrote:
+> [Severity: Low]
+> Without this early return, the loop below skips only subflows in
+> TCPF_LISTEN or TCPF_CLOSE:
+> 
+>     /* Some subflow socket states don't allow/need a reset.*/
+>     if ((1 << ssk->sk_state) & (TCPF_LISTEN | TCPF_CLOSE))
+>         goto unlock;
+>     ...
+>     tcp_send_active_reset(ssk, SK_RST_REASON_TCP_ABORT_ON_CLOSE);
+> 
+> Does this now send a RST on a fallback subflow that is still in
+> TCP_SYN_SENT?
 
-- [Low] The new reset condition in mptcp_sendmsg_frag()
-  (net/mptcp/protocol.c, lines 1509-1511: `before64(data_seq,…
+Yes, as without fallback. This is harmless, and fixed in both cases by
+"mptcp: no fastclose reset from SYN_SENT subflows", in the MPTCP tree.
 
---
+(...)
 
-mptcp: don't resend data acked without MPTCP opts
+> [Severity: Low]
+> Fallback subflows now also get their reset from mptcp_do_fastclose().
+> That function always uses SK_RST_REASON_TCP_ABORT_ON_CLOSE and never
+> increments LINUX_MIB_TCPABORTONCLOSE.
+> 
+> include/net/rstreason.h documents this reason as:
+> 
+>     * @SK_RST_REASON_TCP_ABORT_ON_CLOSE: abort on close
+>     * corresponding to LINUX_MIB_TCPABORTONCLOSE
+> 
+> and __tcp_close() always pairs the two:
+> 
+>     NET_INC_STATS(sock_net(sk), LINUX_MIB_TCPABORTONCLOSE);
+>     tcp_set_state(sk, TCP_CLOSE);
+>     tcp_send_active_reset(sk, SK_RST_REASON_TCP_ABORT_ON_CLOSE);
+> 
+> Is it intended that the tcp_send_reset tracepoint reason and the nstat
+> counters for fallback connections now differ from plain TCP?
 
-The patch tracks the highest TCP ack_seq received with MPTCP options on
-each subflow. Before resending old data, mptcp_sendmsg_frag() now resets
-the subflow if snd_una is past that point, which catches data acked
-without MPTCP options even the first time it was acked. The check only
-applies while a new MPTCP_JOINED msk flag is clear, because after a join
-the peer can no longer fall back to TCP.
+Yes, they are now the same as without fallback. This only affects the
+diag.
 
-> diff --git a/net/mptcp/options.c b/net/mptcp/options.c
-> index 7274ece00bfd1..d69f9af2e499f 100644
-> --- a/net/mptcp/options.c
-> +++ b/net/mptcp/options.c
-> @@ -1046,6 +1046,10 @@ static bool check_fully_established(struct mptcp_sock *msk, struct sock *ssk,
->  		pr_warn_once("bogus mpc option on established client sk");
->  
->  set_fully_established:
-> +	/* the peer can no longer fall back to TCP */
-> +	if (subflow->request_join)
-> +		set_bit(MPTCP_JOINED, &msk->flags);
-> +
->  	if (mp_opt->deny_join_id0)
->  		WRITE_ONCE(msk->pm.remote_deny_join_id0, true);
->  
-> @@ -1278,11 +1282,16 @@ bool mptcp_incoming_options(struct sock *sk, struct sk_buff *skb)
->  	if (!check_fully_established(msk, sk, subflow, skb, &mp_opt))
->  		return sk->sk_state != TCP_CLOSE;
->  
-> -	/* MPTCP opt acking the old data, not an infinite map: no fallback */
-> -	if (unlikely(subflow->old_data_pending) && mp_opt.suboptions &&
-> -	    !(mp_opt.use_map && !mp_opt.data_len) &&
-> -	    !before(TCP_SKB_CB(skb)->ack_seq, subflow->old_data_end))
-> -		subflow->old_data_pending = 0;
-> +	/* MPTCP opts, not an infinite map: the peer did not fall back */
-> +	if (mp_opt.suboptions && !(mp_opt.use_map && !mp_opt.data_len)) {
-> +		u32 ack_seq = TCP_SKB_CB(skb)->ack_seq;
-> +
-> +		if (after(ack_seq, subflow->opt_ack_seq))
-> +			subflow->opt_ack_seq = ack_seq;
-
-[ ... ]
-
-> diff --git a/net/mptcp/protocol.c b/net/mptcp/protocol.c
-> index 24c8c68ee664f..bfbf33ec3a4b7 100644
-> --- a/net/mptcp/protocol.c
-> +++ b/net/mptcp/protocol.c
-> @@ -1038,6 +1038,9 @@ static void mptcp_subflow_joined(struct mptcp_sock *msk, struct sock *ssk)
->  {
->  	mptcp_subflow_ctx(ssk)->map_seq = READ_ONCE(msk->ack_seq);
->  	msk->allow_infinite_fallback = false;
-> +	/* an active join is added once fully established, see options.c */
-> +	if (!mptcp_subflow_ctx(ssk)->request_join)
-> +		set_bit(MPTCP_JOINED, &msk->flags);
->  	mptcp_event(MPTCP_EVENT_SUB_ESTABLISHED, msk, ssk, GFP_ATOMIC);
->  }
->  
-> @@ -1500,10 +1503,12 @@ static int mptcp_sendmsg_frag(struct sock *sk, struct sock *ssk,
->  		copy = 1;
->  	}
->  
-> -	/* old data acked without MPTCP opts: the peer may have fallen back */
-> +	/* data acked without MPTCP opts: the peer may have fallen back, only
-> +	 * possible before a join, see RFC 8684
-> +	 */
->  	if (unlikely(before64(data_seq, msk->snd_nxt) &&
-> -		     subflow->old_data_pending &&
-> -		     !before(tcp_sk(ssk)->snd_una, subflow->old_data_end))) {
-> +		     !test_bit(MPTCP_JOINED, &msk->flags) &&
-> +		     after(tcp_sk(ssk)->snd_una, subflow->opt_ack_seq))) {
-
-[Severity: Low]
-Can MPTCP_JOINED still be clear here after the peer already considers a
-join established?
-
-The commit message says the reset applies "only before any MP_JOIN
-subflow has been established". In two cases, though, the bit seems to be
-set later than that point.
-
-For a passive join where the msk is owned by user, mptcp_finish_join()
-only queues the subflow:
-
-net/mptcp/protocol.c:mptcp_finish_join() {
-    ...
-	} else {
-		sock_hold(ssk);
-		list_add_tail(&subflow->node, &msk->join_list);
-		__set_bit(MPTCP_FLUSH_JOIN_LIST, &msk->cb_flags);
-    ...
-}
-
-So set_bit(MPTCP_JOINED) in mptcp_subflow_joined() is deferred until:
-
-mptcp_release_cb()
-  __mptcp_flush_join_list()
-    __mptcp_finish_join()
-      mptcp_subflow_joined()
-
-For an active join, the bit is only set in check_fully_established()
-when the 4th ACK arrives. The remote passive side already considers the
-subflow established after the valid 3rd ACK. If the 4th ACK is lost,
-this window lasts until a 3rd ACK retransmission gets a reply.
-
-Some peers may omit non-advancing Data ACKs once they see the join
-established, as RFC 8684 sections 3.3.2 and 3.7 allow. Linux always
-sends the DSS ack, so this needs a different peer implementation.
-
-A bare TCP ACK on the first subflow during either window advances
-snd_una but leaves opt_ack_seq unchanged. That is because
-mptcp_incoming_options() only updates opt_ack_seq when
-mp_opt.suboptions is set.
-
-Suppose old data is then resent on that subflow, through
-__mptcp_retrans(), reinjection, or a zero window probe. Would this
-condition then bump MPTCP_MIB_FALLBACKFAILED and reset the first subflow
-with MPTCP_RST_EMIDDLEBOX, even though the peer can no longer fall back?
-
-For the active case the delay looks deliberate, given the comment in
-mptcp_subflow_joined() and the rejected-join test mentioned in the
-commit message. For the passive case, the delay seems to come only from
-the join_list deferral. Is that window expected here as well?
-
->  		tcp_remove_empty_skb(ssk);
->  		MPTCP_INC_STATS(sock_net(ssk), MPTCP_MIB_FALLBACKFAILED);
->  		subflow->reset_transient = 0;
-
-[ ... ]
-
+Cheers,
+Matt
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261209-net-mptcp-misc-fixes-7-4-rc8-v1-0-60e7d20d3bb6%40kernel.org
+Sponsored by the NGI0 Core fund.
+
