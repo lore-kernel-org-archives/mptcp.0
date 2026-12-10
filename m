@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796872886;
-	b=nE/SsM4XM1UVW5wGkqq0yi+UzI+Il+dZkPp4spW0JAbT+aBsws7whJ7UEdw/x3DSWiiV
-	 zfQhjk9FWZ8vaiMHoTXepeeIUdH/Q0x/3S7oF+dIG2jqFFv1qG0aXBs1IRz7nnBIE0Mc1
-	 ThutbMM5r2Vk2cTEpzxCk7OmvFqvhf5y/JfKwmxqejuxOoawo26pbBSYnhA2aNktZQeLR
-	 uo78kEyyelAuAhYoSyBoo3UOznysEnukLVV5RicRu3nPhV4rkYdl8TLkN6E79TPXANF9o
-	 SECFiPyI21wVnWEt+gPajo1P6/ip244oS4aSZS0qH8+c25eZZ5RmLMZeYy15Gj5BivQ==
+	t=1796872888;
+	b=B+I6cvVXFDjESVBtqDRDHFzD+XtSfcIgVmlg3FqOf92cRDLs+iFXBPaAxyagy46GgdYT
+	 vNEhNGoHrnwPOT59IP596db4giaO5i0NbsxUNFhHfCJmCafIME0rqYmYpKRtXz0OJW0h/
+	 pXOS9F2R5OYbmkFndL35XLJxNVZLx2e8+qLm223BY+nTN/V9Sf+1OTAfHMVpxIaJZZPCo
+	 THCIdkoyyoOYEffbZQyNrKO5nZ9zu54I145dG8nZVyl7Qn91UXjxH/f6fXm81CD+8LbgF
+	 mZa87IeBTan8QBOXOy5brmQfQVzdatNcSqolIm4jbbSbgA7u5D6yKCR27DBLmt0DDSw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796872886;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796872888;
 	h=Received:DKIM-Signature:From:To:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=kYBvjgfXWPyunwGyOPSV6ucQHW65gEMVnWfzMaGjN60=;
-	b=V9qccyzFQu6tEDt+3dbGhW7gwQ4Ky5za53AvQPiA+mowaG7ZzMktxZCsOFyOR2knhr+z
-	 RdbR3bNA0OOColymk5ztHigelqp+HaUO6fbYyz174GMPxOmEPdPiWJEe8ZuZWNtmCki8T
-	 8GI5ZTK2OJftx6cSDmsPs44s1GL4Xlw/t6a5/U2aBP5oEs75omS2zPnJlqU6w7l/ag1mK
-	 vnfsQDt5jnx2RtrrIq8LRfjDC+r/xpwuPKuLqlJQ58Sm6ILxj7+qRe6f4Oy6c170oEaw1
-	 GiQ6do3gRuZQXG9rkMSd7I2vCNyu355d2g3tKoFrihd2/nnL844tvsuAh1TTHXYDVwA==
+	bh=0lmuxgvvXvlhXnwEOMLgzxAY0ERx0rOOx91Z+uvkxN0=;
+	b=XPHWw20kHBQ36qi6yN4ha86+f2kyA1kBjTQC4USRt8yHKnQVCyrciZ9PY5Hu/nBxmXKS
+	 OHDFlopsorNw6AoweoIojXE2g7f1uDe2fUorp4SC8zj0s9SrugDq2ZsqTd3Dwo/WbjW0K
+	 U6YYOLRusdVzUdig4tVX4q7xM7EOuZ0mOig0Hn7MSq8N7o/WDgu+FmAha8rXYiLmU4HWy
+	 QhkhhT+pDWsRpcEZeXC9yh14PCIyR6iqhdOXOt2eobedb4oQioGuWITzi9/5r4Ot5X0NS
+	 H0SpsRIRTL6j+fAp1rGzNZv3dWQJCr8DOO4Grx8vCraIW4L2jwvZvvBfB/S121CTQ/A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="N35/QzRg";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZjbTU5SM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C66E606A31A
-	for <mptcp@lists.linux.dev>; Thu, 10 Dec 2026 03:21:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2A2D606A31A
+	for <mptcp@lists.linux.dev>; Thu, 10 Dec 2026 03:21:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N35/QzRg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BD58C1F0092B
-	for <mptcp@lists.linux.dev>; Thu, 10 Dec 2026 03:21:25 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZjbTU5SM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 02D241F00A14
+	for <mptcp@lists.linux.dev>; Thu, 10 Dec 2026 03:21:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796872886;
-	bh=kYBvjgfXWPyunwGyOPSV6ucQHW65gEMVnWfzMaGjN60=;
+	s=k20260515; t=1796872887;
+	bh=0lmuxgvvXvlhXnwEOMLgzxAY0ERx0rOOx91Z+uvkxN0=;
 	h=From:To:Subject:Date:In-Reply-To:References;
-	b=N35/QzRgPUsIYrcJMIjmF+6nqNy1wHHm3z2ydMTe5qvALD+w9hpb3XysE0HfX4FYd
-	 h5FJ/GBHr8qmlncAeuZpZaAsLmitv5VnRH9m2NoNKjlUAJX46qO0sDGUCcECI+WXvn
-	 hvGG8YuGkpbO6k8Nrkp3vAp0kB1rtfg5Pe+9VQNQBFdeOX7yR18AQpsku9bEk7g4G0
-	 3+gdot2SAxINHc1xVtbOSb9f3CoDwoWW2jW5LV+b+hL9L6j6077/CBfMev7a8nzMtm
-	 e92CCoBSHs/y0sJDMkpoYxtvZ9L9ujeQv6IrqGhhUf2aRcxOcvhKIr2B8PESUUxZqs
-	 H0fb9VjwU65KA==
+	b=ZjbTU5SMxquDgaLwFqAvRxpUQZVZjNTkb3sol5HI3+sBk1QPLGht6naIdAQ1j6y8B
+	 70bx7iNqNODhxpfU90p9BqqH609rCgNNfWBYiOcZoNcMWO26HNvhyZUg/DS9ZTDtXb
+	 0I2XuD4u8L5ANNnBQF2L7ptH9UzG6R05+XSxHECmFQEQMnKmmaj/JyxoxzpyHwOtSX
+	 kzg3rARUIdE1wtIAYK5XC06cNeckLagjb1bhQlROsx9oPLeJ2NU7224E36GrTnSAdN
+	 oPXZr6yFPIfLo4oxzMcjEncm3ubRm3SVk/si+cWKvBucFdpuQSW0xPSiyMMIJdyVcT
+	 JuhjusP/9foWg==
 From: Geliang Tang <geliang@kernel.org>
 To: mptcp@lists.linux.dev
-Subject: [PATCH mptcp-next v15 12/14] mptcp: drop redundant wakeup after errqueue splice
-Date: Thu, 10 Dec 2026 11:21:05 +0800
-Message-ID: <c1323c27f1f2cdbde70be62522bd7a0313d066d3.1796872674.git.tanggeliang@kylinos.cn>
+Subject: [PATCH mptcp-next v15 13/14] mptcp: forward ICMP errors to the msk error queue
+Date: Thu, 10 Dec 2026 11:21:06 +0800
+Message-ID: <431f4a13245ec426ab1078f62f8f16b34c275a4e.1796872674.git.tanggeliang@kylinos.cn>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <cover.1796872674.git.tanggeliang@kylinos.cn>
 References: <cover.1796872674.git.tanggeliang@kylinos.cn>
@@ -60,95 +60,88 @@ Content-Transfer-Encoding: 8bit
 
 From: Geliang Tang <tanggeliang@kylinos.cn>
 
-sock_queue_err_skb() already calls sk_error_report() for every skb
-successfully queued on the msk, so the extra wakeup triggered by the
-splice return value is redundant. Drop the moved tracking, make
-__mptcp_subflow_splice_errqueue() return void and let
-__mptcp_subflow_error_report() wake up the msk only when an error is
-actually propagated.
+Now only TX timestamps are forwarded from the subflow error queues to
+the msk, ICMP errors are dropped. If the application enables IP_RECVERR
+or IPV6_RECVERR before connect(), it can not get any error notification
+when the initial subflow handshake fails. This is different from TCP:
+poll() does not report POLLERR, and recvmsg(MSG_ERRQUEUE) returns EAGAIN.
 
-No functional change intended.
+Only the initial subflow sends SYN to the peer that connect() specified,
+so forward its SO_EE_ORIGIN_ICMP/ICMP6 records when the RECVERR option is
+set on the subflow. Reading the option from the subflow also keeps this
+correct after early fallback, when setsockopt() is delegated to it.
+The MP_JOIN handshake errors are dropped, because the legacy RECVERR ABI
+can not carry the per-subflow peer identity. Also document this behavior.
 
 Signed-off-by: Geliang Tang <tanggeliang@kylinos.cn>
 ---
- net/mptcp/protocol.c | 31 +++++++++----------------------
- 1 file changed, 9 insertions(+), 22 deletions(-)
+ Documentation/networking/mptcp.rst |  5 +++++
+ net/mptcp/protocol.c               | 27 ++++++++++++++++++++++-----
+ 2 files changed, 27 insertions(+), 5 deletions(-)
 
+diff --git a/Documentation/networking/mptcp.rst b/Documentation/networking/mptcp.rst
+index b6753ffb9c9a..bd12eb2aa112 100644
+--- a/Documentation/networking/mptcp.rst
++++ b/Documentation/networking/mptcp.rst
+@@ -126,6 +126,11 @@ Generally, the same value is propagated to all subflows, including the ones
+ created after the calls to ``setsockopt()``. eBPF can be used to set different
+ values per subflow.
+ 
++Applications can enable ``IP_RECVERR`` or ``IPV6_RECVERR`` before
++``connect()`` to receive ICMP errors for the initial subflow's handshake.
++A queued error sets ``POLLERR`` and can be read with ``recvmsg(MSG_ERRQUEUE)``
++on the MPTCP socket. Errors from MP_JOIN handshakes are dropped.
++
+ There are some MPTCP specific socket options at the ``SOL_MPTCP`` (284) level to
+ retrieve info. They fill the ``optval`` buffer of the ``getsockopt()`` system
+ call:
 diff --git a/net/mptcp/protocol.c b/net/mptcp/protocol.c
-index e2f3058ae388..30a213cc649a 100644
+index 30a213cc649a..2e44924af719 100644
 --- a/net/mptcp/protocol.c
 +++ b/net/mptcp/protocol.c
-@@ -928,44 +928,36 @@ static bool mptcp_errqueue_skb_forwardable(const struct sk_buff *skb)
- 	return SKB_EXT_ERR(skb)->ee.ee_origin == SO_EE_ORIGIN_TIMESTAMPING;
+@@ -920,12 +920,29 @@ static bool __mptcp_ofo_queue(struct mptcp_sock *msk)
+ 	return moved;
  }
  
--static bool __mptcp_subflow_splice_errqueue(struct sock *sk, struct sock *ssk)
-+static void __mptcp_subflow_splice_errqueue(struct sock *sk, struct sock *ssk)
+-static bool mptcp_errqueue_skb_forwardable(const struct sk_buff *skb)
++static bool mptcp_errqueue_skb_forwardable(const struct sock *sk,
++					   const struct sock *ssk,
++					   const struct sk_buff *skb)
  {
- 	struct sk_buff *skb;
--	bool moved = false;
+-	/* Subflow-level ICMP errors are dropped: the legacy RECVERR ABI
+-	 * cannot convey their per-subflow peer identity.
++	u8 origin = SKB_EXT_ERR(skb)->ee.ee_origin;
++
++	if (origin == SO_EE_ORIGIN_TIMESTAMPING)
++		return true;
++
++	/* TCP queues ICMP errors for failed handshakes. Only the initial
++	 * subflow's SYN was sent to the peer specified by connect().
+ 	 */
+-	return SKB_EXT_ERR(skb)->ee.ee_origin == SO_EE_ORIGIN_TIMESTAMPING;
++	if (ssk != mptcp_sk(sk)->first)
++		return false;
++
++	switch (origin) {
++	case SO_EE_ORIGIN_ICMP:
++		return inet_test_bit(RECVERR, ssk);
++	case SO_EE_ORIGIN_ICMP6:
++		return inet6_test_bit(RECVERR6, ssk);
++	default:
++		return false;
++	}
+ }
  
- 	while ((skb = skb_dequeue(&ssk->sk_error_queue))) {
+ static void __mptcp_subflow_splice_errqueue(struct sock *sk, struct sock *ssk)
+@@ -936,7 +953,7 @@ static void __mptcp_subflow_splice_errqueue(struct sock *sk, struct sock *ssk)
  		/* sock_queue_err_skb() re-homes skb->sk onto the parent and
  		 * charges sk_rmem_alloc, bounding the queue by sk_rcvbuf.
  		 */
- 		if (!mptcp_errqueue_skb_forwardable(skb) ||
--		    sock_queue_err_skb(sk, skb)) {
-+		    sock_queue_err_skb(sk, skb))
+-		if (!mptcp_errqueue_skb_forwardable(skb) ||
++		if (!mptcp_errqueue_skb_forwardable(sk, ssk, skb) ||
+ 		    sock_queue_err_skb(sk, skb))
  			kfree_skb(skb);
--			continue;
--		}
--		moved = true;
  	}
--
--	return moved;
- }
- 
- static bool __mptcp_subflow_error_report(struct sock *sk, struct sock *ssk)
- {
--	bool propagated = false;
- 	int ssk_state;
--	bool report;
- 	int err;
- 
--	report = __mptcp_subflow_splice_errqueue(sk, ssk);
-+	__mptcp_subflow_splice_errqueue(sk, ssk);
- 
- 	/* only propagate errors on fallen-back sockets or
- 	 * on MPC connect
- 	 */
- 	if (sk->sk_state != TCP_SYN_SENT && !__mptcp_check_fallback(mptcp_sk(sk)))
--		goto out;
-+		return false;
- 
- 	err = sock_error(ssk);
- 	if (!err)
--		goto out;
-+		return false;
- 	/* We need to propagate only transition to CLOSE state.
- 	 * Orphaned socket will see such state change via
- 	 * subflow_sched_work_if_closed() and that path will properly
-@@ -982,16 +974,11 @@ static bool __mptcp_subflow_error_report(struct sock *sk, struct sock *ssk)
- 		WRITE_ONCE(sk->sk_shutdown, sk->sk_shutdown | SEND_SHUTDOWN);
- 		mptcp_set_state(sk, ssk_state);
- 	}
--	report = true;
--	propagated = true;
- 
--out:
--	if (report) {
--		/* This barrier is coupled with smp_rmb() in mptcp_poll() */
--		smp_wmb();
--		sk_error_report(sk);
--	}
--	return propagated;
-+	/* This barrier is coupled with smp_rmb() in mptcp_poll() */
-+	smp_wmb();
-+	sk_error_report(sk);
-+	return true;
- }
- 
- void __mptcp_error_report(struct sock *sk)
 -- 
 2.55.0
 
