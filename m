@@ -1,52 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796872888;
-	b=iEOofVUPhCqZq9vxk2rC0mxgDLyFfr3+jdJj7FT/rAIZpDY5GfAmgzmDZEloElu/hRuT
-	 qRgC83/UvMazLZYBflNJy6KaJseHgIJq+rKIEe1X4kqCIuuScTK5oTLBx4CtDDY4vldFp
-	 dj3spE4XcMuc6po9dC2ByiK2S+hbSYbMCm4koYCTm8S0gwcKoNeABuU9dqRWfDCiaEmNz
-	 AcGeUBDSt6KQhhCRDM5CAcO6YtjngPCOM+LNLnkWQ7NE0Uo01tsREWoN9BqX0lEC4L4mD
-	 p6Nkxg5wh4gb4AePxylniUyXbMeuQTEtXKWbvxidH6vjTIm84TVF0mWZbYWGUqbSmnw==
+	t=1796873597;
+	b=jHRT2I3j3MajWxTZmu2l8LtYu7WyP8pzuTeObPUrpXxXxZL9FT8jW2Xdp+IEtojzSGfV
+	 wVqft18cgtmULS0RqS8qVOiMygQRul35Skj1mv3u4HxZp3L5/k91kkaOqjwsVpqCbdUyT
+	 XhaP9YbXCz0Wnapd/aGoM2tHMaqfxoB8HR7YYRSnmpVJBm3B2Qo5oZon6mY/k4lcj22fv
+	 +pTo88SAyofUWAqCAV6jBuY9OrpbYLzGJml/MjmyRrKzOXsnPWc/BofXfZ9sWarW6+0Fe
+	 9hbyHmfBwveqVAnSJ5R7QYCvLwLwx2l6X4OlEmiWoKNE2sks0+TMKuy4glD6+sadSfA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796872888;
-	h=Received:DKIM-Signature:From:To:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=GQml7MtGeaD3S/zbNfOq/RUfAIHQd4knz8Euk6Y18yA=;
-	b=e4ZZG8BPNafJi93DWKeuDsRircgcxsBBmEMu5KdRZgy7HInO7RuTjbO+lCQjV4/HAWHt
-	 Q+9UTZQenZlTkG/mPGzzPK4giSo5j6cNNbtfLg8EGY7LyuoIVLjKCH+5q8+/DIgrv8syt
-	 7HFHPeAttOPEZQ4xDlB/ywwlO51/eLIWPUC7Ne8wqdc/EZLqNWk3nKZOBgJ8sTLs51E4w
-	 q+fe+JD+sR52B+yY7XyV6jjYlwsWC/OnF4rK3oWbGDiVGaByWH1RJj9aujZIPCJXPgzCL
-	 vqzX3p6RRp0z0n6omjQJc5zSbJNID+zY1SXpOfwlyMZOcrWLWIdRm+ruf05rfbgQQ1g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796873597;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=IURgQgXygTAr6l+DgMIOCgH4LV3I2JVt4IFiRLZjQdE=;
+	b=A3x54pzas5WdTaav+8XA1f+NJvxQLv61Naod5XsuWHbGeiXOAw1om7o2CixZVqevJFYM
+	 EO6JsUWKEq9ch1l7thgrw5LinYezmD7KIfQSTCmZ42+sbyJ2G69/FHPmkFZBi1l4nKaGV
+	 iDvbcyoVQjYyfKlXbc0v0TnMBsFkEc/KPY+1jdkor/t1Mv/ENoYvigpUR7di4D2+yYhgm
+	 dGSIiaqAQa++ICZlXT1kd2eOePmnCrrb06n0SgjcfPLYG6w3pNvIHOrUOSOxbYMYyGaTx
+	 Rj0QxHnkOOCaYwsr9F2Ea1myitQQJVhDIpYyia+R9mR/84xZWPGxhdQk2kPrmWMz5Fw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cz4DknQN;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VMvtxFfk;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8ABC606A31A
-	for <mptcp@lists.linux.dev>; Thu, 10 Dec 2026 03:21:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98BD2606A31A
+	for <mptcp@lists.linux.dev>; Thu, 10 Dec 2026 03:33:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cz4DknQN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1D4CA1F00A11
-	for <mptcp@lists.linux.dev>; Thu, 10 Dec 2026 03:21:27 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VMvtxFfk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0F00E1F00936;
+	Thu, 10 Dec 2026 03:33:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796872888;
-	bh=GQml7MtGeaD3S/zbNfOq/RUfAIHQd4knz8Euk6Y18yA=;
-	h=From:To:Subject:Date:In-Reply-To:References;
-	b=Cz4DknQNK+MEXlTznhu6spCXLxr3FpWPM3+UFv66DrDGm039fg/j41xy0oiFJEfZO
-	 sCkOQbReR4Hl9yFU3wp8J3zxgoRgVbraOntA5BYCuut1tVpkeujPeI7kYHX4de60Zu
-	 4xAS5VU5mYmwqmbaa/3Ii/rgCeweBpFz5omacL2jaxYCWd0Aq+bXS3TeuOSEj2Axx+
-	 /c/61cMuBPxRbbCghnT458TvvDPcL8EpZ6+vhxsukpNgDq+YdWLCbhcVFWU2wdlbhq
-	 2kXvPBd0d/ypQm1HFyF/hjX0jwQYQGpo/kkhF64RLuqeCAHiCMVT0SU5mjMwHTpW5J
-	 ktaonpP817qIQ==
-From: Geliang Tang <geliang@kernel.org>
-To: mptcp@lists.linux.dev
-Subject: [PATCH mptcp-next v15 14/14] selftests: mptcp: sockopt: check RECVERR errqueue
-Date: Thu, 10 Dec 2026 11:21:07 +0800
-Message-ID: <fc64e68932706e4f3991b6dc129684431eb66aed.1796872674.git.tanggeliang@kylinos.cn>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <cover.1796872674.git.tanggeliang@kylinos.cn>
+	s=k20260515; t=1796873597;
+	bh=IURgQgXygTAr6l+DgMIOCgH4LV3I2JVt4IFiRLZjQdE=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=VMvtxFfkiUSnMOi57wxxqwtwMa8amhEM/IkKODUN2LPArMBzQ/Eh5YaWplYfC/UWM
+	 Ey9ewLHtnzUfrFNXCJpxAvbn05ipE9pPkK4n1HacKTWGpaBSeaTxtmCByMqfUQNIvy
+	 4O0tGJZGGdG7uSwo/8ds9LFjGMUCmfT42MNpMaQlX4XlZofXq4JOQ9JGVQPiyp5Ddb
+	 +2kD9q/CI+qwk9XuTD6FYUU8C9VCd7RXBJTZq8YHC5fj8AH5zR8gtqofWfxF4RytJE
+	 w5uFHJa3WGYC6LB9bHW9vVMdJEsIiICaevOXDR3q8YyrG3fjPE2yf2HhaKePUr3KNA
+	 j5jUgRUgX3Cdg==
+Message-ID: <sashiko-outbox-260082@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH mptcp-next v15 04/14] skbuff: avoid RMW on the zerocopy
+ flag in msg_zerocopy_complete()
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Geliang Tang" <geliang@kernel.org>, mptcp@lists.linux.dev
+In-Reply-To: <cd0650ac4fbc2f52363c480c497ca0f46da0fa4c.1796872674.git.tanggeliang@kylinos.cn>
 References: <cover.1796872674.git.tanggeliang@kylinos.cn>
+ <cd0650ac4fbc2f52363c480c497ca0f46da0fa4c.1796872674.git.tanggeliang@kylinos.cn>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -56,231 +60,84 @@ List-Unsubscribe: <mailto:mptcp+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Thu, 10 Dec 2026 03:33:14 +0000
 
-From: Geliang Tang <tanggeliang@kylinos.cn>
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Low] skbuff: zerocopy bitfield in msg_zerocopy_complete() still RMWs
+  and races
+- [Low] skbuff: commit message misstates socket lock serialization for
+  TCP/UDP/vsock
+--
 
-Extend mptcp_sockopt with ICMP error queue checks. The script adds an
-nft rule in the sandbox namespace to reject SYNs to port 12345 with
-ICMP instead of the usual TCP reset.
+commit 2f3455b6dc5200dcf5fce277cfec049ba3fd4e0c
+Author: Geliang Tang <geliang@kernel.org>
 
-For each address family the client connects to the rejected port with
-IP_RECVERR/IPV6_RECVERR enabled and verifies the sock_extended_err
-records: ee_errno, ee_origin, ee_type, ee_code, the cmsg level/type and
-the offender family. It drains records from retransmitted SYNs and
-expects EAGAIN afterwards. With RECVERR disabled the queue must stay
-empty. The IPv6 run also covers a v4-mapped address, which reports
-SO_EE_ORIGIN_ICMP.
+skbuff: avoid RMW on the zerocopy flag in msg_zerocopy_complete()
 
-Kernels without RECVERR or without ICMP errqueue forwarding skip the
-check unless SELFTESTS_MPTCP_LIB_EXPECT_ALL_FEATURES is set.
+This commit changes msg_zerocopy_complete() to clear uarg_zc->zerocopy
+only when !success instead of performing a read-modify-write on every
+completion.
 
-Signed-off-by: Geliang Tang <tanggeliang@kylinos.cn>
----
- .../selftests/net/mptcp/mptcp_sockopt.c       | 148 ++++++++++++++++++
- .../selftests/net/mptcp/mptcp_sockopt.sh      |   6 +
- 2 files changed, 154 insertions(+)
+> Only write the flag when !success. All writes after the ubuf is
+> published then store 0 and can not overwrite each other. No functional
+> change for TCP, UDP and vsock, where the socket lock already serializes
+> the flag updates.
 
-diff --git a/tools/testing/selftests/net/mptcp/mptcp_sockopt.c b/tools/testing/selftests/net/mptcp/mptcp_sockopt.c
-index b8158a1198eb..0ace088116e2 100644
---- a/tools/testing/selftests/net/mptcp/mptcp_sockopt.c
-+++ b/tools/testing/selftests/net/mptcp/mptcp_sockopt.c
-@@ -16,6 +16,7 @@
- #include <strings.h>
- #include <time.h>
- #include <unistd.h>
-+#include <poll.h>
- 
- #include <sys/socket.h>
- #include <sys/types.h>
-@@ -23,9 +24,12 @@
- 
- #include <netdb.h>
- #include <netinet/in.h>
-+#include <netinet/ip_icmp.h>
-+#include <netinet/icmp6.h>
- 
- #include <linux/tcp.h>
- #include <linux/compiler.h>
-+#include <linux/errqueue.h>
- 
- static int pf = AF_INET;
- 
-@@ -833,6 +837,149 @@ static void test_ip_recverr_sockopt(int fd)
- 		xerror("IP(V6)_RECVERR off mismatch val=%d len=%u", val, s);
- }
- 
-+#define RECVERR_REJECT_PORT "12345"
-+
-+static int check_ee_record(int fd, int origin)
-+{
-+	union {
-+		struct cmsghdr align;
-+		char buf[CMSG_SPACE(sizeof(struct sock_extended_err) +
-+				    sizeof(struct sockaddr_in6))];
-+	} control;
-+	struct sockaddr_storage name;
-+	unsigned char data[128];
-+	struct iovec iov = { .iov_base = data, .iov_len = sizeof(data) };
-+	struct msghdr msg = {
-+		.msg_name = &name,
-+		.msg_namelen = sizeof(name),
-+		.msg_iov = &iov,
-+		.msg_iovlen = 1,
-+		.msg_control = control.buf,
-+		.msg_controllen = sizeof(control),
-+	};
-+	int cmsg_type = pf == AF_INET6 ? IPV6_RECVERR : IP_RECVERR;
-+	int cmsg_level = pf == AF_INET6 ? SOL_IPV6 : SOL_IP;
-+	bool icmp6 = origin == SO_EE_ORIGIN_ICMP6;
-+	struct sock_extended_err *ee;
-+	struct cmsghdr *cm;
-+	int r;
-+
-+	r = recvmsg(fd, &msg, MSG_ERRQUEUE | MSG_DONTWAIT);
-+	if (r < 0) {
-+		if (errno == EAGAIN)
-+			return -1;
-+		die_perror("recvmsg MSG_ERRQUEUE");
-+	}
-+	if (msg.msg_flags != MSG_ERRQUEUE)
-+		xerror("errqueue msg flags %x", msg.msg_flags);
-+	if (msg.msg_namelen != (pf == AF_INET6 ? sizeof(struct sockaddr_in6) :
-+					       sizeof(struct sockaddr_in)))
-+		xerror("errqueue name len %u", msg.msg_namelen);
-+
-+	cm = CMSG_FIRSTHDR(&msg);
-+	if (!cm)
-+		xerror("errqueue: no cmsg");
-+	if (cm->cmsg_level != cmsg_level || cm->cmsg_type != cmsg_type)
-+		xerror("errqueue cmsg level %d type %d",
-+		       cm->cmsg_level, cm->cmsg_type);
-+	if (cm->cmsg_len < CMSG_LEN(sizeof(*ee) + msg.msg_namelen))
-+		xerror("errqueue cmsg len %zu", cm->cmsg_len);
-+
-+	ee = (void *)CMSG_DATA(cm);
-+	if (ee->ee_errno != ECONNREFUSED)
-+		xerror("ee_errno %d", ee->ee_errno);
-+	if (ee->ee_origin != origin)
-+		xerror("ee_origin %d", ee->ee_origin);
-+	if (ee->ee_type != (icmp6 ? ICMP6_DST_UNREACH : ICMP_DEST_UNREACH))
-+		xerror("ee_type %d", ee->ee_type);
-+	if (ee->ee_code != (icmp6 ? ICMP6_DST_UNREACH_NOPORT :
-+				    ICMP_PORT_UNREACH))
-+		xerror("ee_code %d", ee->ee_code);
-+	if (SO_EE_OFFENDER(ee)->sa_family != pf)
-+		xerror("offender family %d", SO_EE_OFFENDER(ee)->sa_family);
-+
-+	return 0;
-+}
-+
-+static void test_recverr_errqueue_one(const char *addr, int origin)
-+{
-+	int level = origin == SO_EE_ORIGIN_ICMP6 ? SOL_IPV6 : SOL_IP;
-+	int optname = origin == SO_EE_ORIGIN_ICMP6 ? IPV6_RECVERR : IP_RECVERR;
-+	struct addrinfo hints = {
-+		.ai_family = pf,
-+		.ai_socktype = SOCK_STREAM,
-+		.ai_flags = AI_NUMERICHOST | AI_NUMERICSERV,
-+	};
-+	struct addrinfo *ai;
-+	struct pollfd pfd;
-+	struct msghdr msg = {};
-+	int fd, one = 1, r;
-+
-+	xgetaddrinfo(addr, RECVERR_REJECT_PORT, &hints, &ai);
-+
-+	fd = socket(pf, SOCK_STREAM, IPPROTO_MPTCP);
-+	if (fd < 0)
-+		die_perror("socket MPTCP");
-+
-+	r = connect(fd, ai->ai_addr, ai->ai_addrlen);
-+	if (r != -1 || errno != ECONNREFUSED)
-+		xerror("rejected connect: r=%d errno=%d", r, errno);
-+	r = recvmsg(fd, &msg, MSG_ERRQUEUE | MSG_DONTWAIT);
-+	if (r != -1 || errno != EAGAIN)
-+		xerror("errqueue not empty with RECVERR off, r=%d errno=%d",
-+		       r, errno);
-+	close(fd);
-+
-+	fd = socket(pf, SOCK_STREAM, IPPROTO_MPTCP);
-+	if (fd < 0)
-+		die_perror("socket MPTCP");
-+
-+	r = setsockopt(fd, level, optname, &one, sizeof(one));
-+	if (r) {
-+		if (errno == EOPNOTSUPP && !expect_all_features()) {
-+			fprintf(stderr, "IP(V6)_RECVERR not supported, SKIP\n");
-+			goto out;
-+		}
-+		die_perror("setsockopt IP(V6)_RECVERR");
-+	}
-+
-+	r = connect(fd, ai->ai_addr, ai->ai_addrlen);
-+	if (r != -1 || errno != ECONNREFUSED)
-+		xerror("rejected connect: r=%d errno=%d", r, errno);
-+
-+	if (check_ee_record(fd, origin)) {
-+		if (!expect_all_features()) {
-+			fprintf(stderr, "ICMP errqueue not supported, SKIP\n");
-+			goto out;
-+		}
-+		xerror("no ICMP error record after rejected connect");
-+	}
-+
-+	pfd.fd = fd;
-+	pfd.events = 0;
-+	while (poll(&pfd, 1, 0) == 1 && (pfd.revents & POLLERR)) {
-+		if (check_ee_record(fd, origin))
-+			break;
-+	}
-+	r = recvmsg(fd, &msg, MSG_ERRQUEUE | MSG_DONTWAIT);
-+	if (r != -1 || errno != EAGAIN)
-+		xerror("errqueue not drained, r=%d errno=%d", r, errno);
-+
-+out:
-+	close(fd);
-+	freeaddrinfo(ai);
-+}
-+
-+static void test_ip_recverr_errqueue(void)
-+{
-+	test_recverr_errqueue_one(pf == AF_INET ? "127.0.0.1" : "::1",
-+				  pf == AF_INET ? SO_EE_ORIGIN_ICMP :
-+						  SO_EE_ORIGIN_ICMP6);
-+	if (pf == AF_INET6)
-+		test_recverr_errqueue_one("::ffff:127.0.0.1",
-+					  SO_EE_ORIGIN_ICMP);
-+}
-+
- static int client(int pipefd)
- {
- 	int fd = -1;
-@@ -852,6 +999,7 @@ static int client(int pipefd)
- 
- 	test_ip_tos_sockopt(fd);
- 	test_ip_recverr_sockopt(fd);
-+	test_ip_recverr_errqueue();
- 
- 	connect_one_server(fd, pipefd);
- 
-diff --git a/tools/testing/selftests/net/mptcp/mptcp_sockopt.sh b/tools/testing/selftests/net/mptcp/mptcp_sockopt.sh
-index ef2738720e24..719ce0894faa 100755
---- a/tools/testing/selftests/net/mptcp/mptcp_sockopt.sh
-+++ b/tools/testing/selftests/net/mptcp/mptcp_sockopt.sh
-@@ -70,6 +70,12 @@ init()
- {
- 	mptcp_lib_ns_init ns1 ns2 ns_sbox
- 
-+	ip netns exec "$ns_sbox" nft -f - <<-EOF
-+		add table inet recverr
-+		add chain inet recverr in { type filter hook input priority 0; }
-+		add rule inet recverr in tcp dport 12345 reject
-+	EOF
-+
- 	local i
- 	for i in $(seq 1 4); do
- 		ip link add ns1eth$i netns "$ns1" type veth peer name ns2eth$i netns "$ns2"
--- 
-2.55.0
+[Severity: Low]
+Does the socket lock really serialize zerocopy flag updates for TCP, UDP,
+and vsock?
 
+msg_zerocopy_complete() runs without the socket lock via skb_zcopy_clear()
+from skb_release_data() on TX completion (success =3D true) as well as from
+skb_copy_ubufs() and __pskb_pull_tail() (success =3D false).
+
+TCP, UDP, and vsock all share a single ubuf_info_msgzc across multiple
+skbs (for example via msg_zerocopy_realloc() or GSO segmentation), so an
+unlocked success completion in softirq could already race with a
+concurrent zerocopy =3D 0 clear and overwrite it back to 1.
+
+> diff --git a/net/core/skbuff.c b/net/core/skbuff.c
+> index c1f98b1421a3f..cbadd34c05501 100644
+> --- a/net/core/skbuff.c
+> +++ b/net/core/skbuff.c
+> @@ -1906,7 +1906,8 @@ static void msg_zerocopy_complete(struct sk_buff *s=
+kb, struct ubuf_info *uarg,
+>  {
+>  	struct ubuf_info_msgzc *uarg_zc =3D uarg_to_msgzc(uarg);
+> =20
+> -	uarg_zc->zerocopy =3D uarg_zc->zerocopy & success;
+> +	if (!success)
+> +		uarg_zc->zerocopy =3D 0;
+> =20
+>  	if (refcount_dec_and_test(&uarg->refcnt))
+>  		__msg_zerocopy_callback(uarg_zc);
+
+[Severity: Low]
+Does clearing uarg_zc->zerocopy still compile to a non-atomic RMW because
+it is a bitfield?
+
+include/linux/skbuff.h:struct ubuf_info_msgzc {
+    ...
+		struct {
+			u32 id;
+			u16 len;
+			u16 zerocopy:1;
+			u32 bytelen;
+		};
+    ...
+}
+
+Storing 0 to a 1-bit bitfield still emits a compound read-modify-write and
+cannot use WRITE_ONCE().  When tcp_sendmsg_locked() clears zerocopy while
+skb_copy_ubufs() -> skb_zcopy_clear(skb, false) runs in softirq, KCSAN
+reports a data race even under CONFIG_KCSAN_ASSUME_PLAIN_WRITES_ATOMIC.
+
+It also risks silent corruption if another bitfield is ever added to the
+remaining 15 bits.  Changing zerocopy to a plain u8 or bool adds no bytes
+to ubuf_info_msgzc, avoids the bitfield RMW, and allows
+WRITE_ONCE(uarg_zc->zerocopy, 0) as in io_tx_ubuf_complete().
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796872674.gi=
+t.tanggeliang@kylinos.cn?part=3D4
