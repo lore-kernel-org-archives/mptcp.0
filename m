@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796941201;
-	b=ELHGd3EwoCKTMixHJL5ozVBefdlUS7kRyhqfhKv5Hv/xPTtrV2EP7+dKY3RiiXyCk0+O
-	 lJOnoIYCM3LilYfIrz9QiWOOH+PFhwVI4HrsvVGf6Drf/gOPiwI5KD7EzBdiGU+IyZjI4
-	 mX5A1WvCZ+Hk/Xnb6LvuziUspLKSI9sF9kC98n5YGKL1f68WcO81+FVaZqPJFQGy2J4R0
-	 U9aUo48qPqrA+XjBIjLMzaIlFmt+sNfSKshYJuRrAvJ4oJjzdT4XQaL0Gps7aVgOWH5pp
-	 66bHCZjOOiEaovmjxx3KvI5BjTlXesNdkFUPVO2ilSHXD+h7hVmD85mInDsu43jh9ng==
+	t=1796941210;
+	b=LMB1vpxBcSwmjCDkOWVhb+VIQUtYUnjgl/Od8zMg+JN7pUmF1YqPHDEaDkhgv95SmwD7
+	 xKsoinjfOCMlFWXcrKO/lC+6LKaedaGGyl31SNEjWQbqSH20aC9VzT6uyomohiHMatplq
+	 Kyjqp8tgm00DN6hks/kzIdx1a5LUnEyl7CshTgfr2Fk4rGag+ouoq33Tjrt1mA//sB12i
+	 8AhEQ8ru/X6+VMyBPt2zjfc+trj/iAwVhCoJgl2LcHMwYr2o7Zw0oNkuh9E17ulneVobt
+	 IHjfAv+fydvQ7xYFIa4n0S4P/HjKCtAS1o0gYaT0PSgTj4d277Xua90LPFNlFK5v0ig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796941201;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796941210;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:Content-Language:To:Cc:References:From:Autocrypt:Organization:
 	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=5JaijLzIfhdGpRmhkuepSpnaj0SQvJQvZx35J9HcIYA=;
-	b=kiOTfToOTd1CwtnfL7ZfYKWyUSVvwKiZsoN7yh8op9JLT9R/bJOhg8vYomnXaQbwuaps
-	 MxaokjUhBQPruSiNWzdf5Aatedvn6s5qOExxDJ675p+V88NtRnFBwnEHdHJ+vIB8NbLJm
-	 ByaViH6JvtCszSYFH0doViRHQ4OP+a27E4TmbpQQMjuvpcsLWbZwjFu4anrImN9sIb7kb
-	 MUhXInoDB3od6WbDAZ2lJ3tKmG8ygEZ/8IPXML9ClzZjsyE3AWK/V0+/nfP/tcMjw1tkQ
-	 SlYtgSjtgMXzGL0pVUujp8eDqCf2xcxGkI16D21FAFtPB9Y3/OFtdpOOi8hOuA7uAAA==
+	bh=kk5PrbKaKmgd1AjCWO21LfwJWg7wnU15zEaJVmZOghA=;
+	b=G/y++epzegHwWEDYxgSoznDAH0+R9VXDHXWGjlZdpP9ZbjnAVqC7k81JvEDq627i9Mki
+	 qcnmJPEcZYP5cIz+0caYu2vYfoE6e5xjyJEx7G+JppVB4ecTgsYBoTg0x8NVQqU9edGkB
+	 vkAqQNwkclSlxc+uW4/ODReD1IPTw62xAl/p/XhXYgrh6+2e2Qjhz8141JX/cWjbzXqUA
+	 HZBkKLdAlM45krVvnplXHQ1D8sxMQUX89hKmVC2v1C1/LxaZ46LKBQL6GpnwfV9SHNZvr
+	 ESnAQwsuUpbGE7NBSbTF5TYfKu0zShrExtwffJYfbxwk1uHySw1dvy8D226IqHZyoRQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NW8kKSnD;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="DBcZqi/G";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6400606A325;
-	Thu, 10 Dec 2026 22:20:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E3C8606A31D;
+	Thu, 10 Dec 2026 22:20:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NW8kKSnD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 845D21F00A10;
-	Thu, 10 Dec 2026 22:19:53 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DBcZqi/G
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4BD221F00A13;
+	Thu, 10 Dec 2026 22:20:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796941200;
-	bh=5JaijLzIfhdGpRmhkuepSpnaj0SQvJQvZx35J9HcIYA=;
+	s=k20260515; t=1796941210;
+	bh=kk5PrbKaKmgd1AjCWO21LfwJWg7wnU15zEaJVmZOghA=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=NW8kKSnD4gvBqCv3f8eUOqDEbD1wGVWzTKtRgbq1eECK0Ry9QDY/F6IDfBero0u+P
-	 BVsLXv5uB7grao9R9vk5wePuG/DpZt81johyZSXqK/fDBazpFUkDCYxWqIQQNHsHjm
-	 Nc20FMKPVgr+JZyZkbw+nKoobZRSyZUzJ1Oj2vYiS1jbnhz/1Qb8zqDjc+BmK5tE7E
-	 8OW0KLoYGVT4EUL00ke5588w4YEA/kA3y/JeVeA4CHHbq5XkhJLOZd3GtaDI6sKuDK
-	 U6plaLp68cM3Zg21jehLGoUTocqm2KPnsaQtmb7nYOAzfAOgLOV1WBeDmHMw02cWvz
-	 6K3sY9nYejNNA==
-Message-ID: <ee35e3fa-6007-4938-9448-d84daf02c97d@kernel.org>
-Date: Thu, 10 Dec 2026 23:19:26 +0100
+	b=DBcZqi/Gue9TRdTVclCwcxoquswXZiXILbSkvq19HMlHC1fhVluMOwmw+2pBSbAE1
+	 NZqRxus/lEeJMs2c4skW4dEXdkN+hV1SCOftmWskqaPigi7x6QGGm24vYzfAdUY3oA
+	 FWM9mp1YBCfAeD7xdCDHIhaBFmsQJdsfUTShzIgQA3CLdgdj8iPp6p4s8jKoaPr//y
+	 BpvfRTzVJRGKp3ekJd1BzZ/EZNuBXIqR1dGtYDkyAlLe2heR5drZAT1pD3ySwfO4ni
+	 KjQmQ0rfBXMoG6zArkPx3fQw/yArESmm4nbDJSUjsbov+Jli/XK6BYD3/YXtvfqG3Q
+	 iWt0hgDyCrdGg==
+Message-ID: <1b2a5291-8514-4b7a-9ed7-6e743b4e6cdb@kernel.org>
+Date: Thu, 10 Dec 2026 23:19:31 +0100
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -52,16 +52,15 @@ List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird Beta
-Subject: Re: [PATCH net 8/9] mptcp: stop resending data to a peer that fell
- back
+Subject: Re: [PATCH net 9/9] mptcp: don't resend data acked without MPTCP opts
 Content-Language: fr
 To: netdev-bot+sashiko@kernel.org
 Cc: martineau@kernel.org, geliang@kernel.org, davem@davemloft.net,
  edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
  horms@kernel.org, fw@strlen.de, netdev@vger.kernel.org,
  mptcp@lists.linux.dev, stable@vger.kernel.org
-References: <20261209-net-mptcp-misc-fixes-7-4-rc8-v1-8-60e7d20d3bb6@kernel.org>
- <179690876975.3148.14865925207520942706@kernel.org>
+References: <20261209-net-mptcp-misc-fixes-7-4-rc8-v1-9-60e7d20d3bb6@kernel.org>
+ <179690877099.3148.13661439366680602974@kernel.org>
 From: Matthieu Baerts <matttbe@kernel.org>
 Autocrypt: addr=matttbe@kernel.org; keydata=
  xsFNBFXj+ekBEADxVr99p2guPcqHFeI/JcFxls6KibzyZD5TQTyfuYlzEp7C7A9swoK5iCvf
@@ -107,7 +106,7 @@ Autocrypt: addr=matttbe@kernel.org; keydata=
  JY6dglzGKnCi/zsmp2+1w559frz4+IC7j/igvJGX4KDDKUs0mlld8J2u2sBXv7CGxdzQoHaz
  lzVbFe7fduHbABmYz9cefQpO7wDE/Q==
 Organization: NGI0 Core
-In-Reply-To: <179690876975.3148.14865925207520942706@kernel.org>
+In-Reply-To: <179690877099.3148.13661439366680602974@kernel.org>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
@@ -115,17 +114,18 @@ Hello,
 
 On 10/12/2026 14:19, netdev-bot+sashiko@kernel.org wrote:
 > [Severity: Low]
-> 
-> Can this new reset be reached while an incoming RST is still being
-> processed?
+> Can MPTCP_JOINED still be clear here after the peer already considers a
+> join established?
 
 (...)
 
-> Only a non-Linux or crafted peer can trigger this, because Linux never puts
-> a DSS on a RST. The reset in mptcp_update_infinite_map() already allowed
-> the same thing, and this patch adds a second way to get there.
+> Some peers may omit non-advancing Data ACKs once they see the join
+> established, as RFC 8684 sections 3.3.2 and 3.7 allow. Linux always
+> sends the DSS ack, so this needs a different peer implementation.
 
-Indeed, and the subflow is being reset anyway... This is harmless.
+Indeed, plus old data resent during this short window. Only this subflow
+would then be reset, not the connection: this can be improved later if
+needed.
 
 Cheers,
 Matt
