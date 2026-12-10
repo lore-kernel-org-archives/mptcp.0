@@ -1,53 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796886664;
-	b=k6D9wxbI/iLujDHTmotQB4tyO9p2ONFiD0Mg5MY0kOuL/eUe2F9RsQgBe1J6dBdDSv+7
-	 igSYBMCiT+EIjXyD+rzw6KddQn7fTiBTaXCjBg/yacMmDkBNIgXVH2sEKRCtNQLSbj4r4
-	 8HC05tzdWxzir3SFUUwabg6h+oz9441XHjaOLoIm8HEgaiNiFgpVBM5xLCW/11Em+g2xU
-	 OjnKEonMt9UAcnuZJEBWTZVvukDKo+FKflz6WjLkWwLYfB9psTZF55y0eYJvts0zcxD/D
-	 MEI2XCCgBprU6Bv9W5nl5K625biJXrl48xIYlN4ju8tv979Y00CVPfRLPyvJuPT/Q1Q==
+	t=1796886787;
+	b=5MJfcuJAXPc2CGRid3Flet16jgxd11CJ9c7jYGtRvZTIYGvJ1il8KQc7Yw3revKJsRea
+	 G6bHODeI2RrHzrCRMRsqlym8Nm2VeVW9DWwQ1FVoFGsmKBa2Q0UFTVCobdAFebJIpPsgG
+	 lSjqPrwrkWD8CFMP72r6P9teRVGSMfz0qPybVcZCyfgCvgF7kJRXwOuOxBBlNfW7HRB1+
+	 2PmW1X9vZWWDZHyZcpd28SL9WnDGX4GCOkr2CWE80d8hihVmCcuMIWfPn/c7HiXWPnoc9
+	 yaPcekKtLQbPFWcFq8vmPeIUe7gnX1F+9nZbBp3clYrokru1u8jtrkKQCjdUDUlqv+g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796886664;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796886787;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=0U10qXP1RtP3jfjhRiOyLXpZNRS8oQ1B7dG3YT2fNF8=;
-	b=OShcr7qq6wLm0yYryYjtdpDelzS4AHldLmuMPrlbDC3rmi021F8/fY9J/qwQ4MY1TIu5
-	 OAOQ9Czs28PErRioQFVJCoGrDrO6YpFu4V+GbfNG4GW9r6iD+1M4UcG+7SZ4Yb8meQgWu
-	 heT+XjgaYfQFriiTWsqmUR9x1yKNyCyePgyrE0A/mTC7QcwSDJWMWmm2LaJxJNJIaVpl1
-	 0taVKEzJAD4gLs6TBczlu8o3gHqsbtKXCPZViSqX8KZGyzw3p3tpZtyxJ5GHkDvHRBHom
-	 cxORipIhkMvGD91Hp77YSV7W4pgWgiFaZeFjCXa58n6+Yn60j5JYTjWR5NR7XplWJ2g==
+	bh=3XQ7ympqm5MNuXhJQHnWjAVI0XnCHmxAs4podtT3Sr4=;
+	b=w0oOyJ/dxogOrOpZrLFwqe8UuzJ+WNwEuQiSRPZz0Q5uD6djj2F0HCATwmw+mdTil3XC
+	 mONk7+phnNBcOupbWsI29NJOcciMhe8MQYmExCko1kuUKyqKM812fNczlzOV/Ozsj4p2F
+	 o7Z+VcPjVY7novl2ZFWS4lf48bzu3QHfspvdg2fbMWgkE2F/ltrItxEUR9BzUhNueLuQd
+	 zuzWNnoXufn7g5eFjDuDYQ3+3EkgYnIuLxT3j+hDN0BhUQECWxOJw2MQMmLqcK3VmDStp
+	 VxrOIifwkGXabu5RJKz2AELJegYqEW/BZ+oKWYV2YNaOwrXACQuA2RuDbTP3h8KDKDQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A67N0LQW;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="hk/1b8OL";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A48D606A31A
-	for <mptcp@lists.linux.dev>; Thu, 10 Dec 2026 07:11:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33F8B606A31A
+	for <mptcp@lists.linux.dev>; Thu, 10 Dec 2026 07:13:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A67N0LQW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E210B1F00936;
-	Thu, 10 Dec 2026 07:11:02 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hk/1b8OL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ABE5F1F0092B;
+	Thu, 10 Dec 2026 07:13:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796886663;
-	bh=0U10qXP1RtP3jfjhRiOyLXpZNRS8oQ1B7dG3YT2fNF8=;
+	s=k20260515; t=1796886786;
+	bh=3XQ7ympqm5MNuXhJQHnWjAVI0XnCHmxAs4podtT3Sr4=;
 	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=A67N0LQWOhFrBTTbL31xlc2IM+bVX2qaA2Kbfj74yQlHcJGQFCrRGPnuJeh9MMCHE
-	 0OJ3GnKLbuTpbOsbdHERhTAYW+KtkZvnpX3jr508UaX6b3ijWterGx1hjdMiLUBxLM
-	 qMD0G/aJbrxTbUDw7ZSVLzP7+etOUhKIR919hFrtYdzod9RP/UGjiERUR7yPHdg52T
-	 uptxY5Oh3KpX0pQxRVyQMrIKTgfixe+kMVMKgMem6L6qNCRdUy3a6s5TgEwuMj1UJw
-	 3Yydu3tNp7UdrxkIU0ElX+ZngqE8voz0JI/UqaUEEsKHBQZ2kD8hjUl+tLAZIAKJqQ
-	 GQYcv1OufANAQ==
-Message-ID: <sashiko-outbox-260379@kernel.org>
+	b=hk/1b8OLvr14Lp34osHlqIYKf+IZjNAqpCVa+PPQCQOLVQ3rgQEd36EiPckJTMK8z
+	 QfgaoWAx14f8jI6JhNXoa7dwWEvJSDHq8eWo5B5TSOekjBur2fs+VW3EvB+ruy29+M
+	 0vE470eYvNqh1BQ9e1d76Q2vy0cTAnQGE94Gw60b9Cky8sHlTP83noNuLnkdUN8AvZ
+	 RH3T+LRI52qbfaZaZhVlHAuAnG7zoVe2bx1mQVaB675h2Rpz5amVASG7XBTtyIE+ZW
+	 60MXo7PgVcvd0kTgfpq+tD1bhQJV52ekOt/ozQsBbpXVs+weON1J4H81QD1gcP2lw/
+	 NuysSYnIRoghw==
+Message-ID: <sashiko-outbox-260383@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH mptcp-next v16 04/12] mptcp: add MSG_ZEROCOPY support
+Subject: Re: [PATCH mptcp-next v16 12/12] selftests: mptcp: sockopt: check
+ RECVERR errqueue
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Geliang Tang" <geliang@kernel.org>, mptcp@lists.linux.dev
-In-Reply-To: <e7bc30074a6f6e27fb7e08c9d383ce09c98f803d.1796884991.git.tanggeliang@kylinos.cn>
+In-Reply-To: <b22bf5204e4a7434c6eda905fe6da9550c867a22.1796884991.git.tanggeliang@kylinos.cn>
 References: <cover.1796884991.git.tanggeliang@kylinos.cn>
- <e7bc30074a6f6e27fb7e08c9d383ce09c98f803d.1796884991.git.tanggeliang@kylinos.cn>
+ <b22bf5204e4a7434c6eda905fe6da9550c867a22.1796884991.git.tanggeliang@kylinos.cn>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: mptcp@lists.linux.dev
@@ -59,104 +60,100 @@ List-Unsubscribe: <mailto:mptcp+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 07:11:02 +0000
+Date: Thu, 10 Dec 2026 07:13:06 +0000
 
 Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Medium] mptcp: large zerocopy dfrags bypass sk_sndbuf and subflow
-  burst limits
-- [Medium] mptcp: per-4KB dfrag alloc and ubuf refcount overhead in
-  MSG_ZEROCOPY
+- [Medium] selftests/mptcp: test_recverr_errqueue_one() masks EAGAIN
+  failures as PASS
+- [Low] selftests: mptcp: unchecked nft reject setup in mptcp_sockopt.sh
+  init()
 --
 
-commit 7caf982786690714d1a5793200a1821c3db66f26
+commit e80cadd88d1e749cbf7e6730e146711e4df78fca
 Author: Geliang Tang <geliang@kernel.org>
 
-mptcp: add MSG_ZEROCOPY support
+selftests: mptcp: sockopt: check RECVERR errqueue
 
-This commit adds MSG_ZEROCOPY support to MPTCP sockets by pinning user
-pages into newly allocated mptcp_data_frag entries with ubuf_info
-references and attaching them to subflow skbs with skb_zcopy_set().
+This commit extends mptcp_sockopt with ICMP error queue checks for IPv4,
+IPv6, and v4-mapped IPv6 sockets using an nft reject rule in the sandbox
+namespace.
 
-> diff --git a/net/mptcp/protocol.c b/net/mptcp/protocol.c
-> index 21c518e3248df..ff4922f1b144c 100644
-> --- a/net/mptcp/protocol.c
-> +++ b/net/mptcp/protocol.c
-
-[ ... ]
-
-> @@ -2113,28 +2177,139 @@ static void mptcp_rps_record_subflows(const stru=
-ct mptcp_sock *msk)
->  	}
->  }
-> =20
-> +static ssize_t mptcp_sendmsg_zerocopy_iter(struct sock *sk, struct msghd=
-r *msg,
-> +					   struct ubuf_info *ubuf,
-> +					   u32 copy_limit)
-> +{
+> diff --git a/tools/testing/selftests/net/mptcp/mptcp_sockopt.c b/tools/te=
+sting/selftests/net/mptcp/mptcp_sockopt.c
+> index b8158a1198eba..0ace088116e20 100644
+> --- a/tools/testing/selftests/net/mptcp/mptcp_sockopt.c
+> +++ b/tools/testing/selftests/net/mptcp/mptcp_sockopt.c
 
 [ ... ]
 
-> +	pg_len =3D iov_iter_get_pages2(&msg->msg_iter, pages,
-> +				     copy_limit, MAX_SKB_FRAGS, &pg_off);
-
-[Severity: Medium]
-Should the zerocopy dfrag size be capped against the remaining sk_sndbuf
-and MPTCP_SEND_BURST_SIZE?
-
-With default notsent_lowat, mptcp_send_limit() returns UINT_MAX whenever
-sk_wmem_queued < sk_sndbuf.  When backed by a large folio (especially on
-64 KB-page kernels), a single dfrag can span up to MAX_SKB_FRAGS *
-PAGE_SIZE (over 1 MB), overshooting sk_sndbuf.
-
-Because __subflow_push_pending() pushes an entire dfrag before rechecking
-msk->snd_burst or sk_stream_memory_free(ssk), and mptcp_sendmsg_frag()
-skips tcp_wmem_schedule() for pure zerocopy, one dfrag can dump ~17 full
-GSO skbs onto a single subflow and skew multi-subflow scheduling.
-
-On retransmission, __mptcp_push_retrans() also holds msk->fallback_lock
-with BH disabled across the whole dfrag, extending BH-off stalls when DSS
-checksumming is enabled.
+> @@ -833,6 +837,149 @@ static void test_ip_recverr_sockopt(int fd)
 
 [ ... ]
 
-> +		while (left && i < nr && pages[i] =3D=3D pages[i - 1] + 1 &&
-> +		       page_folio(pages[i]) =3D=3D folio) {
-> +			add =3D min_t(size_t, left, PAGE_SIZE);
-> +			chunk +=3D add;
-> +			left -=3D add;
-> +			run_pages++;
-> +			i++;
+> +	if (check_ee_record(fd, origin)) {
+> +		if (!expect_all_features()) {
+> +			fprintf(stderr, "ICMP errqueue not supported, SKIP\n");
+> +			goto out;
 > +		}
-> +
-> +		dfrag =3D kzalloc_obj(*dfrag, GFP_KERNEL_ACCOUNT);
-> +		if (!dfrag)
-> +			goto err;
+> +		xerror("no ICMP error record after rejected connect");
+> +	}
 
 [ ... ]
 
-> +		sk_mem_charge(sk, dfrag->overhead);
-> +		net_zcopy_get(ubuf);
+> +static void test_ip_recverr_errqueue(void)
+> +{
+> +	test_recverr_errqueue_one(pf =3D=3D AF_INET ? "127.0.0.1" : "::1",
+> +				  pf =3D=3D AF_INET ? SO_EE_ORIGIN_ICMP :
+> +						  SO_EE_ORIGIN_ICMP6);
+> +	if (pf =3D=3D AF_INET6)
+> +		test_recverr_errqueue_one("::ffff:127.0.0.1",
+> +					  SO_EE_ORIGIN_ICMP);
+> +}
 
 [Severity: Medium]
-Can the per-page dfrag allocation and ubuf refcounting here erode the CPU
-savings of MSG_ZEROCOPY on order-0 4 KB pages?
+Does skipping on EAGAIN here mask ICMP errqueue regressions as passes?
 
-When send buffers are backed by standard order-0 pages rather than large
-folios, each page is its own folio so run_pages is always 1.  Every 4 KB
-page then incurs a GFP_KERNEL_ACCOUNT slab allocation and an atomic
-net_zcopy_get(ubuf).
+When SELFTESTS_MPTCP_LIB_EXPECT_ALL_FEATURES is unset (the default in
+kselftest runs), an empty MSG_ERRQUEUE makes test_recverr_errqueue_one()
+return normally and exit 0.  do_mptcp_sockopt_tests() in
+mptcp_sockopt.sh records exit 0 as a pass for sockopt v4 and sockopt v6.
 
-__subflow_push_pending() also runs a full mptcp_sendmsg_frag() and
-mptcp_set_timeout() iteration per dfrag (16 iterations per 64 KB GSO skb
-vs. 2 on the 32 KB page_frag copy path).
+Even if skipping is intended for older kernels, test_ip_recverr_errqueue()
+does not remember that the ::1 check succeeded.  Since commit "mptcp:
+forward ICMP errors to the msk error queue" added both origins together,
+letting ::ffff:127.0.0.1 still skip on EAGAIN hides v4-mapped regressions.
 
-On ACK reception, ack_update_msk() -> __mptcp_clean_una() -> dfrag_clear()
-then executes per-page net_zcopy_put() and cross-CPU kfree(dfrag) while
-holding sk->sk_lock.slock in softirq, adding spinlock hold time and
-uarg->refcnt contention across sender, RX softirq, and TX completion CPUs.
+[ ... ]
+
+> diff --git a/tools/testing/selftests/net/mptcp/mptcp_sockopt.sh b/tools/t=
+esting/selftests/net/mptcp/mptcp_sockopt.sh
+> index ef2738720e249..719ce0894faa9 100755
+> --- a/tools/testing/selftests/net/mptcp/mptcp_sockopt.sh
+> +++ b/tools/testing/selftests/net/mptcp/mptcp_sockopt.sh
+> @@ -70,6 +70,12 @@ init()
+>  {
+>  	mptcp_lib_ns_init ns1 ns2 ns_sbox
+> =20
+> +	ip netns exec "$ns_sbox" nft -f - <<-EOF
+> +		add table inet recverr
+> +		add chain inet recverr in { type filter hook input priority 0; }
+> +		add rule inet recverr in tcp dport 12345 reject
+> +	EOF
+> +
+
+[Severity: Low]
+Should init() check the exit status of loading this nft reject rule?
+
+This rule needs CONFIG_NF_TABLES_INET, CONFIG_NFT_REJECT, and
+CONFIG_NFT_REJECT_INET, which mptcp_lib_check_tools() does not verify.
+If nft fails, connect() gets a TCP reset with an empty error queue, so
+mptcp_sockopt either silently skips or reports a kernel errqueue failure.
+
+Checking the nft exit status here (for example with
+mptcp_lib_fail_if_expected_feature and gating the errqueue check) would
+keep setup failures distinct from kernel errqueue failures.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796884991.gi=
-t.tanggeliang@kylinos.cn?part=3D4
+t.tanggeliang@kylinos.cn?part=3D12
