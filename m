@@ -1,93 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796890100;
-	b=p4GHdiAJAnaWntR6fuWAbQjyalpY+4HY6hTquGV88O7IKNm7UT9gcrN5ZGjfVd32kigI
-	 xtsqq6bb9AwfbHuxPzyz9CAlNytWvzYfNad1Snrq9il06THEwA4L4OzqnfrrHskkBT2pL
-	 PBaWifDiDWuBB2MPYD5MeEg2qflyPHD6pv6JL/+vBxXCeY2PZATKLkJ8ZeP1AB8UXGwW7
-	 YKJoMJijPc1mLqsmdlBnZWZmuMARvllSZWDcb6tS2nDij0ScWwK3bDksJQQKaDlgTRJWA
-	 gnia1yHrwGZvO4QnWkxgQRQo/nGAr9qRtwDFq7TApKjVwwn2kQ3Mm6S42YGZpEnljYQ==
+	t=1796905799;
+	b=JW5doPOlCEbYiHPVDkYzPSW8cYHPmd0YtMjtXvUzYAp6F2AKjo1ksx8jclrDqXz3B02s
+	 9gHcjNgkXuM8DtSeN8BcomTJ/fgsloQDXB/lwQzMCxOpO3yZ7NpKl+OavyZrz95SIm243
+	 BcHLtk6q13+culO2p967IMYHajBbyXqFmlCmeF6cPuVAbcgMsrvwYQSnfVxO0Cc/+bke5
+	 meAb54XcxfcvYsGvnvI5DnYzghA7yMPIZD1LASCanSvkWerhkCQ5kLal9NaBriAcRuOKC
+	 o6vG/K8EJz8Jlc/PkyhJGwCju8+J1S3YLNbiOqD0CToOEdAKqJrSjYYNxFONfrJw7Zw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796890100;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Reply-To:
-	 In-Reply-To:References:Subject:Message-ID:Content-Transfer-Encoding:
-	 Date:MIME-Version:Content-Type;
-	bh=xyhBGm0Tf7Ai3KE0IhqK58xnl7bvwtVePbKqzjYEeHc=;
-	b=rDq0oEb3usOe49y+DGdDX1El4IiVU9w+IfUSV5YB4dAshvhfQUAHWNiI11xWkLKJGy0d
-	 S2pUpg4AD/l3tGpnjd0pv7atMJaWhTo5mA3LvL2ncO/1aeVTMDC2S1xPf1VrnmCKMv9WS
-	 lfui9SZ6iJTEzxsV47rUyqj/Cmd/88anksUoXzRo8ImdmOMWANBLf4m9RWNcEAhmvrzRt
-	 uCk9icycFBWr1GACrojxLFBp642nFjZdFy0dUUDnU5Na4vz6SvzQUKfM7O0t1zC5oFdcN
-	 /53fWKJj2bauE2Oz/NbrEJxdYGqP9Via1rdvkD4uMGDpLgLiamjPpzLfq7sl+EvVplw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796905799;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=us/I85fR6xJDyg6iRAEt+DzvcNqbQnZBgyKNbYgQcto=;
+	b=a/TqBUG6LqHMMMa3SVVsaGIhSe+HSgodJq7uSvVs9TDJEluk4IbOVHhJKKjUpGd8vtk4
+	 8PnxfS193Xds8IU/5wSkgZk6pEmzv/5RUSqurJ7Em3YPk7aNJwV0DnjH2YgQUGGIP4Mi4
+	 qpSeTpaMtsdYCmEoAEvO7icTDpN0sDJAf6tQOp7hyUs+sFsoIZvsbsCi7KzHvQh4vnddl
+	 Zw3mba9PlqzWpaP/1q6BcH1AfxJKUt/KnnNjmUSknscdUPEoaK6o6muNeMoW78RBqypRv
+	 wmbFwBC69zvZDXgHtKfy4OhB8PVZIzzJRraNEc0mRnrUbfkfYXjIhDnGXXkcLKuYmtQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WZLbNhgm;
-	arc=none smtp.remote-ip=209.85.216.45
-Received: from mail-pj1-f45.google.com (mail-pj1-f45.google.com [209.85.216.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BRNYoY78;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26DB3606A331
-	for <mptcp@lists.linux.dev>; Thu, 10 Dec 2026 08:08:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 26DB3606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2771F606A31A
+	for <mptcp@lists.linux.dev>; Thu, 10 Dec 2026 12:29:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WZLbNhgm
-Received: by mail-pj1-f45.google.com with SMTP id 98e67ed59e1d1-3b4021b572dso1239412a91.2
-        for <mptcp@lists.linux.dev>; Thu, 10 Dec 2026 00:08:20 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796890099; x=1797494899; darn=lists.linux.dev;
-        h=content-type:mime-version:date:content-transfer-encoding:message-id
-         :subject:references:in-reply-to:reply-to:cc:to:from:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=xyhBGm0Tf7Ai3KE0IhqK58xnl7bvwtVePbKqzjYEeHc=;
-        b=WZLbNhgmUrgoZhfBesL8xVd3MwL60PJNXl9cbYrSAN2dws1g+NIVzgLIgtuucgeopI
-         Xv+rwYRTdYwaHpT5TWJJDWQYHUUwsy8tYn0e6nC7w+IacFthoSaEMOJ+L+eOxgmCBpcX
-         L7Xpfu4pXeMQNze1vt32xXuYKbiP7M/ZGVR1dhoqBtbxVyxR1vauLc/EqSyYnLYMnich
-         mvqsfKoWnIY429c1CbWdXS4DK/CoeGZkW2xntXuAZYu8OICKzOy2TIignPnjEFm4sW7j
-         FuYTnim3EEVu4XbMN907YbsLueQDGKUmXoXsi7iATI3ZfS3BD00NkLPW5Xc5ygXvEDVI
-         g4og==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796890099; x=1797494899;
-        h=content-type:mime-version:date:content-transfer-encoding:message-id
-         :subject:references:in-reply-to:reply-to:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=xyhBGm0Tf7Ai3KE0IhqK58xnl7bvwtVePbKqzjYEeHc=;
-        b=MvP2dFe/HbTsM5m/v+zBbIIrfvdcYo2ZoKPM3hq+bApyllfqvw+ZnQLW4sec+eQcU1
-         PAuQ/uY1tR1cPMovUf7r2U+7rIw3yUc+rOiDxPrJpHsvlD0aahxaZ0LC/gmJ3osUDKd0
-         oX2Gf0hzDMd5yqkwUk5MuaR6jfy9xAMe4VIS0YF+lw3+GAHFU2XWEhUgcn6CaXCZUvgU
-         zjWAFvfbkjBXcu1ekZTBog400tR0gNAuWWqRpL3ArGz8IMCioQliKos7PHWJsmkNdxLq
-         DQH0llHotZJ8eog5rfx2zayp/C+LBftUecBhFGChRlf+rwYkdG+xknbWAebmpAum6SOc
-         M/ng==
-X-Gm-Message-State: AB4q+uHgYLIFzQldG5NKEgtullcK4cueqeOG9BQPeBlg+YXRLw8QcFp0
-	hZqb65YdxEPfoerlR7thJkPY/9OnQa159xpg0hm/xN+veEebaIzLAjcdHjsN
-X-Gm-Gg: AZFdTZdF+YHgdbDicZzEXVnzhsGGCJM0ctks0JncIedNyWQxDgdz/VnifI5CLtqjqPZ
-	/3G3HcfbfYtIZKJJmE1dfxy/T2khDLH5Ma4NhjCQP99SfsVnvD8NM1Sym/PeSpdQk5rI9AXNLF1
-	QA/0mKRREIkdmcU3WubqKdAo/6NzPCrhqXvxlrHrrihYXOELqpgWix6D3i5V7uSsWyWOX5HHhJ1
-	DHdFFjN7BAueTuWgwDm44CidLhwvbhv3ZQAjA7uGasOlB8pCZtbXxjxtv+/l8miD2m1cvCz3kbP
-	ziP2sGkcZ4NWZ/xbM7j7OX+/D7eAHzUUQa1vVkzoPV8P4smI+VaLqsGdo3c3VruNMlR3jPSNDaZ
-	QgVv1g53hR1413ncGU/1oey6C5z05jtAch/LnWvB9Se+wd+b525Ue9dlARpv6LCyfxpfkvDSwPg
-	JYMrM51OPo+D2ytp6qWpj8IPXQYpE8Z4Zm2R8fKc5eV0rTpMNxAK7StrdhqxXw+eEtoAEdpacw2
-	wd4sTFJRwUAdoP62YgDu2KR5EHzI/hDmXU70fRKQdWw7wQcN3gV7cz08AcklFbhjL8y5+HjQmrQ
-	hnM7GEUPVPX5xPrHgJLpsc2py9E22aG5QmNoncs=
-X-Received: by 2002:a17:90b:580c:b0:3b3:c44b:b779 with SMTP id 98e67ed59e1d1-3b86f53054amr5222143a91.46.1796890099428;
-        Thu, 10 Dec 2026 00:08:19 -0800 (PST)
-Received: from github.com ([20.169.75.46])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b89d40a6b7sm2961808a91.12.2026.12.10.00.08.18
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 00:08:18 -0800 (PST)
-From: MPTCP CI <wpasupplicant.patchew@gmail.com>
-To: Geliang Tang <tanggeliang@kylinos.cn>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BRNYoY78
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E67681F00A11;
+	Thu, 10 Dec 2026 12:29:58 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796905799;
+	bh=us/I85fR6xJDyg6iRAEt+DzvcNqbQnZBgyKNbYgQcto=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=BRNYoY78Ymqlssq2W3++LpcDoIRJoPACWqIGe2qJQhcNxfJf/DxDirfii9wkH3T/C
+	 PwlLi/C+PtHXaZ2MJLujbl7oxkCKsHHUagleleaQ9hb+r4x19MedEprIPdSR9CAj/A
+	 9oK8DEbX/lN5PGFCwKBDDlPGLlTBV92639yCRUha/Ohgn0f/4+wb0JB9ZgsLMni5K9
+	 UpWp6rgcxVjpAlLGuEBHA/C1roQzd/LfFMENFusSjYeekaia5y81t1JwtpdF9DWhQ3
+	 /i2HaaPJPqXa1hC+R26nDbwLXxeyC4jCUKUlrtF9uGuZwjZc+M4xK0VJts3pwIU0WK
+	 c8ipuJH//CNwQ==
+Message-ID: <sashiko-outbox-261037@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH net 2/9] mptcp: reset the subflow on abort after
+ fallback
+Reply-To: sashiko-reviews@lists.linux.dev
+To: =?utf-8?b?TWF0dGhpZXUgQmFlcnRzIChOR0kwKQ==?= <matttbe@kernel.org>
 Cc: mptcp@lists.linux.dev
-Reply-To: mptcp@lists.linux.dev
-In-Reply-To: <cover.1796884991.git.tanggeliang@kylinos.cn>
-References: <cover.1796884991.git.tanggeliang@kylinos.cn>
-Subject: Re: [PATCH mptcp-next v16 00/12] mptcp: add MSG_ZEROCOPY support
-Message-ID: <5a82fe44-6177-6e18-9567-954d907d649d@gmail.com>
+In-Reply-To: <20261209-net-mptcp-misc-fixes-7-4-rc8-v1-2-60e7d20d3bb6@kernel.org>
+References: <20261209-net-mptcp-misc-fixes-7-4-rc8-v1-0-60e7d20d3bb6@kernel.org>
+ <20261209-net-mptcp-misc-fixes-7-4-rc8-v1-2-60e7d20d3bb6@kernel.org>
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Thu, 10 Dec 2026 08:08:18 +0000
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -97,63 +61,65 @@ List-Unsubscribe: <mailto:mptcp+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Date: Thu, 10 Dec 2026 12:29:58 +0000
 
-Hi Geliang,
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] mptcp: mptcp_do_fastclose() sends spurious RST+ACK in
+  TCP_SYN_SENT
+--
 
-Thank you for your modifications, that's great!
+commit c08355459276e8aef2bc129e7158e7dd1233bbbc
+Author: Matthieu Baerts (NGI0) <matttbe@kernel.org>
 
-Our CI did some validations and here is its report:
+mptcp: reset the subflow on abort after fallback
 
-- KVM Validation: normal (except selftest_mptcp_join): Unstable: 1 failed =
-test(s): packetdrill_regressions =E2=9A=A0=EF=B8=8F=20
-- KVM Validation: normal (only selftest_mptcp_join): Success! =E2=9C=85
-- KVM Validation: debug (except selftest_mptcp_join): Unstable: 1 failed =
-test(s): packetdrill_regressions =E2=9A=A0=EF=B8=8F=20
-- KVM Validation: debug (only selftest_mptcp_join): Success! =E2=9C=85
-- KVM Validation: btf-normal (only bpftest_all): Success! =E2=9C=85
-- KVM Validation: btf-debug (only bpftest_all): Success! =E2=9C=85
-- Perf: Unstable: error:sched-mem-pressure regression:sched-loss(7) =
-regression:sched-rmem(8) regression:sched-rr(3) regression:sched-serverlim(=
-2) validation:sched-loss =E2=9A=A0=EF=B8=8F  (5 improvements, 86 new =
-outliers to review)
-- Task: https://github.com/multipath-tcp/mptcp_net-next=
-/actions/runs/48492573993
+This commit drops the fallback early return in mptcp_do_fastclose() so
+fallback subflows also send a plain TCP reset on fastclose, and moves the
+TCP_CLOSE transition in __mptcp_close_ssk() earlier so unaccepted sockets
+are not reset a second time by inet_child_forget().
 
-Initiator: Patchew Applier
-Commits: https://github.com/multipath-tcp/mptcp_net-next/commits/a2f4078d57=
-99
-Patchwork: https://patchwork.kernel.org/project/mptcp/list/?=
-series=3D1237874
+> diff --git a/net/mptcp/protocol.c b/net/mptcp/protocol.c
+> index c866fcb72ad0f..5493f8ec7f317 100644
+> --- a/net/mptcp/protocol.c
+> +++ b/net/mptcp/protocol.c
 
+[ ... ]
 
-If there are some issues, you can reproduce them using =
-the same environment as
-the one used by the CI thanks to a docker image, e.=
-g.:
+> @@ -3182,10 +3183,7 @@ static void mptcp_do_fastclose(struct sock *sk)
+>  	mptcp_backlog_purge(sk);
+>  	msk->fastclosing =3D 1;
+> =20
+> -	/* Explicitly send the fastclose reset as need */
+> -	if (__mptcp_check_fallback(msk))
+> -		return;
+> -
+> +	/* Explicitly send the fastclose reset, a plain one after a fallback */
+>  	mptcp_for_each_subflow_safe(msk, subflow, tmp) {
+>  		struct sock *ssk =3D mptcp_subflow_tcp_sock(subflow);
 
-    $ cd [kernel source code]
-    $ docker run -v "${PWD}:${PWD}:rw" =
--w "${PWD}" --privileged --rm -it \
-        --pull always =
-mptcp/mptcp-upstream-virtme-docker:latest \
-        auto-normal
+[Severity: Medium]
+Should mptcp_do_fastclose() also skip TCPF_SYN_SENT now that fallback
+subflows reach this loop?
 
-For more details:
+An active MPTCP socket can enter fallback while its subflow is still in
+TCP_SYN_SENT, for instance via mptcp_early_fallback() in mptcp_connect()
+when mptcp_active_should_disable() is true (including with
+TCP_FASTOPEN_CONNECT before any SYN is transmitted).
 
-    https://github.com/multipath-tcp/mptcp-upstream-virt=
-me-docker
+Before this patch, the __mptcp_check_fallback() early return let teardown
+fall through to tcp_disconnect() or __tcp_close(), which both skip sending
+a reset in TCP_SYN_SENT per tcp_need_reset().
 
+Because mptcp_do_fastclose() only skips TCPF_LISTEN | TCPF_CLOSE, aborting
+the socket (e.g. via close() with SO_LINGER=3D{1, 0}) now calls
+tcp_send_active_reset() and emits an unsolicited RST+ACK with ack_seq 0.
 
-Please note that despite all the efforts that have been already=
- done to have a
-stable tests suite when executed on a public CI like here, =
-it is possible some
-reported issues are not due to your modifications. =
-Still, do not hesitate to
-help us improve that ;-)
+Adding TCPF_SYN_SENT to the skip mask avoids the spurious reset for both
+fallback and non-fallback sockets while letting __mptcp_close_ssk() close
+the subflow.  The commit message also only mentions LAST_ACK and CLOSING
+as states where a reset is sent unlike TCP, overlooking TCP_SYN_SENT.
 
-Cheers,
-MPTCP GH Action bot
-Bot operated by Matthieu Baerts (NGI0 =
-Core)
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209-net-mptcp-=
+misc-fixes-7-4-rc8-v1-0-60e7d20d3bb6@kernel.org?part=3D2
