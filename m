@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796872875;
-	b=AH8HVX+mb2vPc263Ik8IULHGaHBCVCwIz5zbBu8wK9ucuEEsRJsI+3Sz8849leOvvZtl
-	 LuAOKbJZreHeEAJHHxmqzZNODu0AgyLWtsaVWf4RbWerQimUH3Lry6C7D6H/DXl+izqXY
-	 nxwfZZQ1czLfT1ljLZtlhwP/ktrwwSIZ8xriCWl+usy2JPdGgvl4jFYvJxuEqLLdN8g/U
-	 WtZqGwDg7sB1dufSlspdJCCmdN/D54qXqh+Tg3Gnxyl+IJAvpMxohDO5WkOTLkr0FBe0c
-	 CKq9nHRkuYwqBE02CjlscCHhbzA6bSzUtr03QkBwa3MGp7XNgwxxXkKo/u5jMLPsLfQ==
+	t=1796872876;
+	b=i1mbnEjfALRz6ObqEfpN+ytV57n7Ca5yYz4elouqDgXPfkpbDSA8NPEsf1YBlx6XSNYH
+	 u3+0kiqnbA1swjw4XQI7si7EUYpywcdM5Byr8hzxOcjKaWzwcxWprgHUDeT9wl8DDc2lT
+	 shI+lOdUfjXKGmnK+EyvCp9w51rSjJwYjR9fJGjZpeTYwhyeUGIXNdX5GWf4g6hCEVrgK
+	 OgB1wEAxJvzYOaQrN6k0lyBWxpKjsZYpwuIE2yG91kB9Phc8vUSd6+RJD50UbFlSdEpNk
+	 6MID7kgnMyTrhkm72DfJB1gucfiym0rupt7sM/343KE/97p62+VzmwUeNvWxI0buhoA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796872875;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796872876;
 	h=Received:DKIM-Signature:From:To:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=l1bTzkGDXXqOOVmJrexlyLbuPqY77PvYihiNbbcMbi4=;
-	b=L5en3TE5wFA/QxQdygYUfAkp70Ez0+vp68g2jLjDkXSF4+gWKqDMlMxIt1Fjzpa4/q4y
-	 Q77vN2Q8/0UW/rWjhBzAqedZKhDIz8SLV/ewYbXNT7+WTww1VkU/wrUwrgsBq9sVCM/VI
-	 0yTo8EMyjKb2bwG7lZzRai6YVba4xvv0574x8x2loONoWpdg8UeoFsrYZsZ342UBK2nbb
-	 FY/sFXeoiXNQbm/TZg9AJiaHtiXjQAWaDNkoxDHSNZMe2cLe6sFwql/Nx+UqipFk19uJY
-	 1kD+15TcKn+XJDBdU41SADAwWEAmSLdaEQRoIr+ueLsrK8l0ZDo1YUVX7qfaZK/x0Dg==
+	bh=UBN+701+7nRDP2n/eA56KyjLCgRPn7ba5bRDjTNi2KE=;
+	b=R9dtW8Gsc+PzR90ePTJlzFJQHCVX60HKUgHst7ZERi56V5+H8HBCOCUFgKyBWfJA8Q5f
+	 fiKlExDYTAVkm80q07T3Gu1sYqMRknHswv1EDyTyBBO9jGTcP/JKBPRFTjSB/zfzPcGBk
+	 XDaUmZC2dTm7kiTyszWQsJA+TVpOADFnJRB4RgWvweIjp2xUV5CQljWF54j+IY3Qvg71E
+	 GmeGtRb7ndsJEH8vraBjRllrtwIkRXnmCz6geG6F/FIxDxif7bsrIO4duIrgFA1Gtr8QK
+	 OPJ7MhaYtyjamjq4owBU0kdQci+ME7MnMcemJCppZMHwI0NLZwGcfEppleaSiheUCyg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gmhZRpzB;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HyMRwppb;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5CFC606A31A
-	for <mptcp@lists.linux.dev>; Thu, 10 Dec 2026 03:21:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5624606A31A
+	for <mptcp@lists.linux.dev>; Thu, 10 Dec 2026 03:21:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gmhZRpzB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C7DF01F00A04
-	for <mptcp@lists.linux.dev>; Thu, 10 Dec 2026 03:21:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HyMRwppb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 141C41F00A04
+	for <mptcp@lists.linux.dev>; Thu, 10 Dec 2026 03:21:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796872875;
-	bh=l1bTzkGDXXqOOVmJrexlyLbuPqY77PvYihiNbbcMbi4=;
+	s=k20260515; t=1796872876;
+	bh=UBN+701+7nRDP2n/eA56KyjLCgRPn7ba5bRDjTNi2KE=;
 	h=From:To:Subject:Date:In-Reply-To:References;
-	b=gmhZRpzB+n+q59i91ugo5HzINcCb9jKgJoj7hOlAZQGs48NMwoYeeqAU+Ke9NPKpl
-	 tfmcNrHMjJcF89PdEQX1a/oCd3TcXjHSavLWHY2Jrs4ymCFL+zj/03pZEJSRvKd5FV
-	 BtzMsjZJXCe2jMjsCRjOAcu4ko36dHWwVG9VLBSlECV8KH24zm1p3Eqa2yYk456Inh
-	 6poTAz2bAyfynC2zpXhW3tra2Jp7p0YhFeXRgEhse4Ub53Sod4SOKxz1KSa7iQuy/r
-	 gKrLfzfzXx9PA5MPJH999OGQxCplTbTzvXBpYh1G/MyYo7tZabfOv9xay8KqGL5Iw4
-	 Gb79C+BRddocg==
+	b=HyMRwppbBiWDaIN0zmYiuZh4HXYUxcYQbVE7Y0mvsuMbCmIifuZjYgphm5ewLv5Vz
+	 7SfgZPyFn2GuUm3eFDpjmI0OlFTlo6Tem7Ezxw0qNIo/IkNzWiP3RcP4MHUgkUkrBc
+	 IIXlxU5Uh1ErKXniQaN2WC+j5hX4zrXJX2hlfb6NdXDfpRnicXy2vBxt44V1O3h/Hf
+	 sMEyHizit66wNJm3auDq/me0CXm5t4K/Mt35+EeXO6GAwF9uaZUM5X3hXM2M95L7Si
+	 m8lHJLq+uM7KBx5p9/3yDSIcr4/tdGtcEphNejTXpaDNTGtjKFT0pkd77GUqQlV9de
+	 Eryk9rpV1cA/w==
 From: Geliang Tang <geliang@kernel.org>
 To: mptcp@lists.linux.dev
-Subject: [PATCH mptcp-next v15 03/14] mptcp: remove redundant orig_offset in carve_data_frag
-Date: Thu, 10 Dec 2026 11:20:56 +0800
-Message-ID: <cbb8e41654f5de08dde5fa84186b53e275c4d345.1796872674.git.tanggeliang@kylinos.cn>
+Subject: [PATCH mptcp-next v15 04/14] skbuff: avoid RMW on the zerocopy flag in msg_zerocopy_complete()
+Date: Thu, 10 Dec 2026 11:20:57 +0800
+Message-ID: <cd0650ac4fbc2f52363c480c497ca0f46da0fa4c.1796872674.git.tanggeliang@kylinos.cn>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <cover.1796872674.git.tanggeliang@kylinos.cn>
 References: <cover.1796872674.git.tanggeliang@kylinos.cn>
@@ -60,43 +60,41 @@ Content-Transfer-Encoding: 8bit
 
 From: Geliang Tang <tanggeliang@kylinos.cn>
 
-mptcp_carve_data_frag() already receives struct page_frag via its 'pfrag'
-parameter, making the separate 'orig_offset' parameter redundant since it
-merely duplicates pfrag->offset.
+msg_zerocopy_complete() updates the flag with a read-modify-write:
+uarg_zc->zerocopy = uarg_zc->zerocopy & success. The success path
+writes back the value just read.
 
-Simplify the function signature by removing this unnecessary parameter
-and directly accessing the offset from struct pfrag internally.
+MPTCP shares one ubuf_info across subflows. A sendmsg() fallback can
+clear the flag under the msk socket lock while a completion runs in
+softirq on another subflow without that lock. If the completion reads
+1 before the clear and stores it back afterwards, the clear is lost
+and the notification omits SO_EE_CODE_ZEROCOPY_COPIED even though
+data was copied.
+
+Only write the flag when !success. All writes after the ubuf is
+published then store 0 and can not overwrite each other. No functional
+change for TCP, UDP and vsock, where the socket lock already serializes
+the flag updates.
 
 Signed-off-by: Geliang Tang <tanggeliang@kylinos.cn>
 ---
- net/mptcp/protocol.c | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ net/core/skbuff.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/net/mptcp/protocol.c b/net/mptcp/protocol.c
-index 8e710d09e3b3..69b6328b4ac2 100644
---- a/net/mptcp/protocol.c
-+++ b/net/mptcp/protocol.c
-@@ -1312,9 +1312,9 @@ static bool mptcp_page_frag_refill(struct sock *sk, struct page_frag *pfrag)
- }
- 
- static struct mptcp_data_frag *
--mptcp_carve_data_frag(const struct mptcp_sock *msk, struct page_frag *pfrag,
--		      int orig_offset)
-+mptcp_carve_data_frag(const struct mptcp_sock *msk, struct page_frag *pfrag)
+diff --git a/net/core/skbuff.c b/net/core/skbuff.c
+index c1f98b1421a3..cbadd34c0550 100644
+--- a/net/core/skbuff.c
++++ b/net/core/skbuff.c
+@@ -1906,7 +1906,8 @@ static void msg_zerocopy_complete(struct sk_buff *skb, struct ubuf_info *uarg,
  {
-+	int orig_offset = pfrag->offset;
- 	int offset = ALIGN(orig_offset, sizeof(long));
- 	struct mptcp_data_frag *dfrag;
+ 	struct ubuf_info_msgzc *uarg_zc = uarg_to_msgzc(uarg);
  
-@@ -2178,7 +2178,7 @@ static int mptcp_sendmsg(struct sock *sk, struct msghdr *msg, size_t len)
- 			if (!mptcp_page_frag_refill(sk, pfrag))
- 				goto wait_for_memory;
+-	uarg_zc->zerocopy = uarg_zc->zerocopy & success;
++	if (!success)
++		uarg_zc->zerocopy = 0;
  
--			dfrag = mptcp_carve_data_frag(msk, pfrag, pfrag->offset);
-+			dfrag = mptcp_carve_data_frag(msk, pfrag);
- 			frag_truesize = dfrag->overhead;
- 		}
- 
+ 	if (refcount_dec_and_test(&uarg->refcnt))
+ 		__msg_zerocopy_callback(uarg_zc);
 -- 
 2.55.0
 
