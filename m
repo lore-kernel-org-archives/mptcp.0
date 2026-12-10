@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796908764;
-	b=agEg9VyChML2gRHBKUP5kikAIvZlvVunu5HCvgo4pvf+t8d4RycNNUkmmESVUUs/To4x
-	 s7qMCbOoAqoePCPniuTYKNoIxRZFCbZy50JXAskkmqv9vO8o60XxBipe2esiHrfxmkji3
-	 Qpo5nhpx5tm+SJKeOcRJO/iCbgLy5aOgUPhlmERWZvdK9Li70mTUb7FG3/WGwbB+T8clz
-	 bgthaOsEia2Gyxi7eTcp/IsJM6+zXKpDCpIZ7ZzdBYUe+C8fY4uM7uJUR9JDsbEpvQ3by
-	 8g+YsnIZqeuTpt+0MdFGZEyRfBRgCj8QrmkiMYZokCHX4USBfvyekB7+FFfe0OuSJMA==
+	t=1796908766;
+	b=fhqTiHd65wano3zBSyHlcEa+zIDDZGgmhfaf8WNvm9+URmnioiiaGStbDVSEvZ3+4ONa
+	 xWuXz0K5J9NymvXqsbKKhmnL57BY34fgk787oj7Byhlyp4tOsWYIRtvL9defkue6GOrHZ
+	 DsTSFWdxMRCd+Q3g6KwojwfK97TOPbhFEEVrrCHZL1BP10mH4XGSlamamVtb8b/dMtjnT
+	 8LU5MGz6/NAUA4i7A4BI6Mcj6q4of8xSUlR2IM2r9pHUO5HjbJdPxtMQ9ExPdIwi0KCsK
+	 /R2fKWKK9hl8E3Q7ej45cZ3TTCAl5NZq+708tLVtsJBlDIZLJq8li0MTtspHX8IG9Kw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796908764;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796908766;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=dx18Ck7twH9i6AQqNk0recivXh/gbQ/G7oNc2t72/y4=;
-	b=ooQM2S60HTe7M5//K5UKNuhuDZnF9T5MdseFhpoCKysNwVIUdkYj3UEl5ush3Nx4XO4f
-	 EXeFA5MdLUbCmCyIRbBvB78dZ9Lm/H0elb5EBBPA/b+V1UB8e3LxED/xt9rSFgkWJOpXz
-	 fCtnFINpOGVRGXLWiT+SOXxW8OMn60AML2m2UwMIdDjKWWvWE6p0+urymp01j/MIFn6vv
-	 9CTkCmIgGTz8M8I0OAPpPrG8DpgCfiPsHYBZosRLsaSgXcX3Al2i+p5W55knXDlK21XFi
-	 a6Dc2JIVNNt0dXYRnShZ/7MeFIoQki/dW9iDdAs2W1p7M/CTGvvFv2LKLKLnGrgxk0Q==
+	bh=2fNGBv3Bj1jcYEqML9s5pzExtJC2PW9NX0ouz6zzggE=;
+	b=pGlM6U/Swxdl9OdRju2t5zIJSKHLhJuu8/NmqMjiZqPXzpUXYp0qZMD8lpPWHv3sMwFh
+	 X+fMgTcm3psahiq931g4vM6Q4gUJl9ccVCXsWQFA8JLh+OL77HpL0QvN/5uM+LaW+7jry
+	 Sq1A2jRd1J33s3i2RgOoSXYUCvlOPU0uVvdeUBqPU2soNRnmflu4VvDWK6MM1vNpgwPhN
+	 XifJJ6TGgym9UZ1dTlPzWUVKfPd1m5hoztNHVhYY6YDrTs0YXPrP/1G6u20SipRHwkz5x
+	 sRovsdmsZ+8jhDo1biG6dBFF7SA9HgesxQf6i9r6dmLkWV2RGU6EP4GEXDMV4zeUFCw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Iu9a+aj+;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hEpZHLAs;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78F3B606A327;
-	Thu, 10 Dec 2026 13:19:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F296E606A33B;
+	Thu, 10 Dec 2026 13:19:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Iu9a+aj+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A30551F00936;
-	Thu, 10 Dec 2026 13:19:23 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hEpZHLAs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E19701F00A20;
+	Thu, 10 Dec 2026 13:19:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796908764;
-	bh=dx18Ck7twH9i6AQqNk0recivXh/gbQ/G7oNc2t72/y4=;
+	s=k20260515; t=1796908765;
+	bh=2fNGBv3Bj1jcYEqML9s5pzExtJC2PW9NX0ouz6zzggE=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=Iu9a+aj+A9wBYS0gH6amS55cH953rRj9yqPgAXHOo/YAtawgpr7gkVw1fLZNcfovJ
-	 Z5zo3UnGTAGjU04Y0T1bGWa1RqCNrEwRjJWaJ6OyVU6Jlq1LxwTSbuMXO8nZJ6atGg
-	 sesbnPbX6mtohO0xVB7pji8QpcHMrv3ExV6PNRKAIc+fowHZpKaRD94eUSHY5eGUhV
-	 8hyQatqQemD/4jKPHZwy0pfXPyKxhW2+cufTaZ5I342422V9CjkDG9ciW4umBUEW11
-	 Ev6mN1UVeTTvoPyjdcOY9Wn2F5eHuxznD02foscD0wbagRJ5T/FsWNPC6hxph/6x9d
-	 5HBlqR+TkyCXg==
-Subject: Re: [PATCH net 2/9] mptcp: reset the subflow on abort after fallback
+	b=hEpZHLAs2rVnMCPw2ekqfNFhHfT6LA3TD/XrmtqEomxBzqV4m7WoyCm0tFr+Uc+At
+	 yNhSy54O2hsNRQMuGLMtpeQY1HC3UO5XsoYyIgTR05RoTs/lbzHlP4XgpibC9+hWzl
+	 ZGmfUNhLTMfRBHdAPM+8pwq+zaR5WE3WYFlEyBRPtwzSqVG8TPX4/Y418GxLJaSagS
+	 4G8QVlh6y5rXDU985HZXzrG4AKO3dDXX5eP5rc8ux3cv2sbgsHwz6k0UXWaRAYtSDk
+	 i+gzM5PtQ647kEZHKw6CYAomAbX1QRtVt/PzatCkAoZ02xXfz70iNeJKCBHIFUUzvq
+	 Wim1UDBab7dMw==
+Subject: Re: [PATCH net 3/9] mptcp: start close timeout on initial sf shutdown
 From: netdev-bot+sashiko@kernel.org
 To: matttbe@kernel.org
 Cc: martineau@kernel.org, geliang@kernel.org, davem@davemloft.net,
  edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
  horms@kernel.org, fw@strlen.de, netdev@vger.kernel.org, mptcp@lists.linux.dev,
  stable@vger.kernel.org
-Date: Thu, 10 Dec 2026 13:19:23 +0000
-Message-ID: <179690876324.3148.4421568496277969742@kernel.org>
-In-Reply-To: <20261209-net-mptcp-misc-fixes-7-4-rc8-v1-2-60e7d20d3bb6@kernel.org>
-References: <20261209-net-mptcp-misc-fixes-7-4-rc8-v1-2-60e7d20d3bb6@kernel.org>
-X-sashiko-severity: Low
+Date: Thu, 10 Dec 2026 13:19:24 +0000
+Message-ID: <179690876447.3148.12867329067626167338@kernel.org>
+In-Reply-To: <20261209-net-mptcp-misc-fixes-7-4-rc8-v1-3-60e7d20d3bb6@kernel.org>
+References: <20261209-net-mptcp-misc-fixes-7-4-rc8-v1-3-60e7d20d3bb6@kernel.org>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: mptcp@lists.linux.dev
@@ -64,128 +64,132 @@ List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-Low priority / nit picks for your consideration:
+Critical: 0 · High: 0 · Medium: 1 · Low: 0
 
-- [Low] After a fallback, mptcp_do_fastclose() (net/mptcp/protocol.c) now
-  sends a TCP RST on a subflow that is still in TCP_SYN_SENT.
-- [Low] mptcp_do_fastclose() (net/mptcp/protocol.c:3203) tags every reset
-  with SK_RST_REASON_TCP_ABORT_ON_CLOSE and never increments…
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Medium] In net/mptcp/protocol.c, the new else-if branch in
+  __mptcp_close_ssk() works around the missed 'all subflows closed'…
 
 --
 
-mptcp: reset the subflow on abort after fallback
+mptcp: start close timeout on initial sf shutdown
 
-This patch removes the fallback early return in mptcp_do_fastclose(), so
-subflows of fallback sockets now get a plain TCP reset when the
-connection is aborted. It also moves the TCP_CLOSE transition in
-__mptcp_close_ssk() ahead of the in-accept-queue check. This avoids a
-second reset from inet_child_forget() when a listener is closed.
+The initial subflow can be shut down without reaching TCP_CLOSE and still
+stay in the connection list. In that case the "all subflows closed" check
+in __mptcp_close_ssk() misses it, and mptcp_close_ssk() ignores the
+subflow when it closes later. This patch adds a branch that starts the
+close timeout when that shut down initial subflow is the only one left.
 
 > diff --git a/net/mptcp/protocol.c b/net/mptcp/protocol.c
-> index c866fcb72ad0f..5493f8ec7f317 100644
+> index 5493f8ec7f317..79fcebefcea53 100644
 > --- a/net/mptcp/protocol.c
 > +++ b/net/mptcp/protocol.c
+> @@ -2756,6 +2756,14 @@ static void __mptcp_close_ssk(struct sock *sk, struct sock *ssk,
+>  		} else {
+>  			mptcp_start_tout_timer(sk);
+>  		}
+> +	} else if (list_is_singular(&msk->conn_list) && msk->first &&
+> +		   mptcp_subflow_ctx(msk->first)->closing &&
+> +		   !inet_csk(sk)->icsk_mtup.probe_timestamp &&
+> +		   sk->sk_state != TCP_CLOSE) {
+> +		/* The initial subflow has only been shut down, and its later
+> +		 * close will be ignored: start the close timeout now.
+> +		 */
+> +		mptcp_start_tout_timer(sk);
 
-[ ... ]
+[Severity: Medium]
+This branch always calls mptcp_start_tout_timer(), whatever the msk
+state. Does that match what the existing check just above does once the
+first subflow reaches TCP_CLOSE?
 
-> @@ -3182,10 +3183,7 @@ static void mptcp_do_fastclose(struct sock *sk)
->  	mptcp_backlog_purge(sk);
->  	msk->fastclosing = 1;
->  
-> -	/* Explicitly send the fastclose reset as need */
-> -	if (__mptcp_check_fallback(msk))
-> -		return;
-> -
-
-[Severity: Low]
-Without this early return, the loop below skips only subflows in
-TCPF_LISTEN or TCPF_CLOSE:
-
-    /* Some subflow socket states don't allow/need a reset.*/
-    if ((1 << ssk->sk_state) & (TCPF_LISTEN | TCPF_CLOSE))
-        goto unlock;
+net/mptcp/protocol.c:__mptcp_close_ssk() {
     ...
-    tcp_send_active_reset(ssk, SK_RST_REASON_TCP_ABORT_ON_CLOSE);
-
-Does this now send a RST on a fallback subflow that is still in
-TCP_SYN_SENT?
-
-mptcp_connect() can call mptcp_early_fallback() before the subflow
-connect. This happens when MD5SIG is set, when
-mptcp_active_should_disable() is true, or when mptcp_token_new_connect()
-fails.
-
-A non-blocking connect() that returns EINPROGRESS can then be followed
-by close() with SO_LINGER {1, 0}, or by connect(AF_UNSPEC). Both reach
-mptcp_do_fastclose() with the ssk in SYN_SENT. No MPTCP option is added
-after a fallback, so this is a plain RST|ACK with ack_seq = rcv_nxt = 0.
-
-Before this patch, the ssk reached tcp_disconnect() with
-old_state == TCP_SYN_SENT. tcp_need_reset() excludes that state, so no
-RST was sent and only ECONNRESET was recorded:
-
-net/ipv4/tcp.c:tcp_disconnect() {
-    ...
-    } else if (old_state == TCP_SYN_SENT)
-        WRITE_ONCE(sk->sk_err, ECONNRESET);
+	/* Catch every 'all subflows closed' scenario, including peers silently
+	 * closing them, e.g. due to timeout.
+	 * For established sockets, allow an additional timeout before closing,
+	 * as the protocol can still create more subflows.
+	 */
+	if (list_is_singular(&msk->conn_list) && msk->first &&
+	    inet_sk_state_load(msk->first) == TCP_CLOSE) {
+		if (sock_flag(sk, SOCK_DEAD)) {
+			...
+			mptcp_schedule_work(sk);
+		} else if (sk->sk_state != TCP_ESTABLISHED ||
+			   msk->in_accept_queue) {
+			mptcp_set_state(sk, TCP_CLOSE);
+			WRITE_ONCE(sk->sk_shutdown,
+				   sk->sk_shutdown | SEND_SHUTDOWN);
+			mptcp_close_wake_up(sk);
+		} else {
+			mptcp_start_tout_timer(sk);
+		}
     ...
 }
 
-send_fastclose is now set, so __mptcp_close_ssk() moves the ssk to
-TCP_CLOSE before tcp_disconnect() runs. That branch is therefore skipped
-too.
+When the shut down first subflow later reaches TCP_CLOSE,
+__mptcp_close_subflow() calls mptcp_close_ssk(). That function still
+returns early:
 
-The commit message says:
+net/mptcp/protocol.c:mptcp_close_ssk() {
+    ...
+	if (subflow->close_event_done || READ_ONCE(subflow->local_id) < 0)
+		return;
+    ...
+}
 
-    the reset is now sent as without a fallback, also in LAST_ACK or
-    CLOSING, while TCP does not send one there once everything has been
-    sent.
+So the state-dependent handling above never runs for this subflow.
 
-Should SYN_SENT be skipped here for fallback sockets, as plain TCP does?
-If not, could the commit message mention SYN_SENT next to LAST_ACK and
-CLOSING?
+For a non-orphan msk that is not TCP_ESTABLISHED (CLOSE_WAIT, FIN_WAIT1/2,
+LAST_ACK, CLOSING), or that is still in_accept_queue, the existing check
+would move the msk to TCP_CLOSE and wake waiters right away. With this
+patch, wouldn't such a socket instead stay open with blocked send() and
+recv() for the full close_timeout (TCP_TIMEWAIT_LEN by default, or
+net.mptcp.close_timeout), and then be torn down by the worker through
+mptcp_do_fastclose()?
 
-> +	/* Explicitly send the fastclose reset, a plain one after a fallback */
->  	mptcp_for_each_subflow_safe(msk, subflow, tmp) {
->  		struct sock *ssk = mptcp_subflow_tcp_sock(subflow);
->  
+One way this could happen: the msk is in CLOSE_WAIT after the peer's
+DATA_FIN, and the initial subflow is still established. The peer then
+sends RM_ADDR for id 0, or a local PM removes the subflow:
 
-[Severity: Low]
-Fallback subflows now also get their reset from mptcp_do_fastclose().
-That function always uses SK_RST_REASON_TCP_ABORT_ON_CLOSE and never
-increments LINUX_MIB_TCPABORTONCLOSE.
+net/mptcp/pm.c:mptcp_pm_rm_addr_or_subflow() {
+    ...
+			mptcp_subflow_shutdown(sk, ssk, how);
+			removed |= subflow->request_join;
 
-include/net/rstreason.h documents this reason as:
+			/* the following takes care of updating the subflows counter */
+			mptcp_close_ssk(sk, ssk, subflow);
+    ...
+}
 
-    * @SK_RST_REASON_TCP_ABORT_ON_CLOSE: abort on close
-    * corresponding to LINUX_MIB_TCPABORTONCLOSE
+dispose_it is false for msk->first, so __mptcp_subflow_disconnect() only
+shuts the subflow down. The new branch then arms the timeout, and the
+subflow's later TCP_CLOSE transition is ignored.
 
-and __tcp_close() always pairs the two:
+The timeout also now starts when the subflow is shut down, not when it
+reaches TCP_CLOSE.
 
-    NET_INC_STATS(sock_net(sk), LINUX_MIB_TCPABORTONCLOSE);
-    tcp_set_state(sk, TCP_CLOSE);
-    tcp_send_active_reset(sk, SK_RST_REASON_TCP_ABORT_ON_CLOSE);
+Orphans are not helped either. __mptcp_close() has already started their
+timeout, so the !probe_timestamp condition skips the new branch. Won't
+they keep waiting for the timeout instead of being scheduled for
+immediate destruction, as the existing check would do?
 
-Is it intended that the tcp_send_reset tracepoint reason and the nstat
-counters for fallback connections now differ from plain TCP?
+The commit message says the existing check "missed" this subflow, but
+that check still does not see it after this patch. Would it be better to
+let the existing check run when this subflow reaches TCP_CLOSE, without
+emitting SUB_CLOSED again? That would keep the documented per-state
+behaviour and also cover the ESTABLISHED case.
 
-Closing a fallback socket with unread data now resets the connection as
-tcp_close() would, but TCPAbortOnClose stays at zero.
-
-The SO_LINGER 0, disconnect() and close timeout paths also change for
-fallback sockets. Their reset used to come from tcp_disconnect() with
-SK_RST_REASON_TCP_STATE, which is what TCP itself uses for linger 0,
-together with LINUX_MIB_TCPABORTONDATA. It is now reported as
-ABORT_ON_CLOSE.
-
-The orphan OOM path is similar:
-__mptcp_close()->mptcp_orphan_oom()->mptcp_do_fastclose(). There, TCP
-would use SK_RST_REASON_TCP_ABORT_ON_MEMORY and increment
-LINUX_MIB_TCPABORTONMEMORY.
+>  	}
+>  }
+>
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261209-net-mptcp-misc-fixes-7-4-rc8-v1-0-60e7d20d3bb6%40kernel.org
