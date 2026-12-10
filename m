@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796941136;
-	b=aEQF47CRFDTGqHw3sIxxqzv3jejFzOy6prvX7hOK3r7yJXIsDqO5rPIaQvXItPmLbSoH
-	 SJRc8os95pZ/2dSU3DsmFcjSSLiNuhMiwc48lb+36TLEtQjU6PtziVNmJ+CO6cnLBFItl
-	 /2RV2rE9JDXDOyYyzMLTmB+Jids4dr8I2mASKVhVzkqx9XABqshhKrTxrZFSXUOPIXG8V
-	 W3vhcgdnkjuqPLQ+J4aow0+Dz5DDn0GQ5nzz1G/DwHBgM1riaz1vOoA6evhE6AZAUF1ZV
-	 BPL65GgpCe/hJG5KQ+pc8bxNhNmZmXpB2FPcrEHJCzFNy7dAqPYcFpsaRwosWsCMKjA==
+	t=1796941145;
+	b=PeMdpjSx5WOuKqaOciKmRqHu/1tBt2ebAZx7jag6C0E8F+tKu9G0IvDQftzGx1TKFMrH
+	 q/iwvK3MYww3gIafrjaS3WNqwddV8CyXK8ZQh4I9RZ9vvCIznkdKn0AvDaU2qUsK2SD0M
+	 ZUCCTu8wmATHzkv4eG/yWnCgBgVDmTANZiOQu6xkk8dh1+O8lN//1biE6p2BhBQrFGgd7
+	 lVB4Xk4iS8y9olaKQBzf25Wspxff/jqguag5lxYYCeYF4UZBDjrGHb1cpOpWKC3eKMCd0
+	 4Luvbksg3HwDMbQkIth3YtYxNjUcd3/scXLLdVIDBpunpNCeLjPFuHwsCtZtjw6l6HA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796941136;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796941145;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:Content-Language:To:Cc:References:From:Autocrypt:Organization:
 	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=RWDppW47lVQUj7LkrNiTQMTcmDdGDYXxYA8Ofoua8yk=;
-	b=ihMjvxDuVbEgrUI6O8Qx8/su+u/TRB9mIXZCgm+OIYZHc2hSjn9m9WvmMuCglbje65ig
-	 3ROq8T16W004hkk61wlrplRv23e5G+YrDZG4lA+6mz65hTh723XOzOWdoCpTmbJZQ6NDM
-	 jr8rC1erEYA6rUw7w9qNa14bYZv/57hiE+EeQTzLGlq6eLxl1WcVwdhik54y4KWY0XlON
-	 QlJwHOlkKZSYw4k52W9nLonJ7qeHUwqpbBankrzBryaGIep+xfGOWG3U8oe4DdGbvXgxk
-	 0dw4k8LNycf+OfJG309cB4U0lwRYKy+UYeNZh1mt3MvkJgAAPZCr+MkDQAZ11wObpUA==
+	bh=BK+hgbEu8ElXsohVaHgiQEeMCbJ+u4iazyO9DYR5g10=;
+	b=vtu5RmozFT+kxX5srt2wpvgcTlayifpm79VK1Y0YG8BqlT4O+EN03/dii40xlVLmAhIB
+	 +0Oo1tJWQHnrNGwZ5QMQOXqtGHrYdBtiJSlfl7IPSsd/OuiyM7hAtaIz5kTE3Df8XyuF/
+	 2VNZGaumkcc0pIT8nbjIcddKDiOULY9PjgoJDXEpAHmQc1q5jML+3H1YkpkZoeuuevzM4
+	 vhENw4sFUo9jBIiqD+bkLgz+Mr2OBSl1eLwkEwb6efzWbcSKKsG04poptEzejbFpJpMr8
+	 WrEvxUB5Z1TSxBmptIU7fOfGULNNp57UyKVSs6LbjCU/bSjbcaFoNy7Hw091DdRQfww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gX68pwAs;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Scc4HoEp;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1BF9606A31A;
-	Thu, 10 Dec 2026 22:18:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A9DF606A325;
+	Thu, 10 Dec 2026 22:19:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gX68pwAs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7E4141F0092B;
-	Thu, 10 Dec 2026 22:18:47 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Scc4HoEp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 040181F00936;
+	Thu, 10 Dec 2026 22:18:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796941136;
-	bh=RWDppW47lVQUj7LkrNiTQMTcmDdGDYXxYA8Ofoua8yk=;
+	s=k20260515; t=1796941144;
+	bh=BK+hgbEu8ElXsohVaHgiQEeMCbJ+u4iazyO9DYR5g10=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=gX68pwAsOQ0ZJX7Sy5QLpAlazdoMsByyTbkdmBIzv0KS1CK/yDcTBVTUXEEoIGPmf
-	 ot4ewvq+c9w0J7QmjwxVJw5Mz1lRbU1aHaPnkxtv0v1ZeYhVXj4ZXomqlMmBc5duhP
-	 QNLVyOzjiHxC8dKhhRRlX9EUY/szFbgiC19HKhubrrRj5btxAxVstOn1RRyI1ptHXt
-	 v3N2qKf6G0OWB5pUK8AVSgt2iYipAyTj5FRlc6eKcwDURetUQQ+rbPTf/Mg1AzQMl/
-	 rWoLImYxBhfHOh9W/HBQCyPHgFaiHIGya1GVQCop+Bf5o83QdKA2exas8Ec4c47NEq
-	 PBOSZwyadTTwg==
-Message-ID: <2543c7b0-c201-4374-ade3-107e12b0816f@kernel.org>
-Date: Thu, 10 Dec 2026 23:18:44 +0100
+	b=Scc4HoEpzVR4AfZ/xuDqkY3XMDnqtLDVR2b8o/X9kVld6tGk5/YApREEVBnWfGr20
+	 /otnC0+mF780M01K8V8nPjiY2m6VtOLIp40FAZsTfjNSRahYrI8YydIxKpWJ5uRHbg
+	 18kZuDaDiJqvE0AWqV05iT+oETYDdolaTYbPct4E3Z+EkynoDQdCi/ZDisxcF5H6uC
+	 FPt9b40vVyB+kBuhoqQKPFiIGOj6s7MrjMh8k7lHeZlY7S9j7NsGeydH0a2l9bGpQy
+	 /AZi9gvhzYX3d4N35rKRt/CyERlbSVTliceCb4SHkCWt+x6SCKwg7BxC3Nxjg95893
+	 WO7XEhM6IxIfg==
+Message-ID: <36436080-51c6-4fa4-b8bf-1948edeb8086@kernel.org>
+Date: Thu, 10 Dec 2026 23:18:51 +0100
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -52,15 +52,15 @@ List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird Beta
-Subject: Re: [PATCH net 2/9] mptcp: reset the subflow on abort after fallback
+Subject: Re: [PATCH net 3/9] mptcp: start close timeout on initial sf shutdown
 Content-Language: fr
 To: netdev-bot+sashiko@kernel.org
 Cc: martineau@kernel.org, geliang@kernel.org, davem@davemloft.net,
  edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
  horms@kernel.org, fw@strlen.de, netdev@vger.kernel.org,
  mptcp@lists.linux.dev, stable@vger.kernel.org
-References: <20261209-net-mptcp-misc-fixes-7-4-rc8-v1-2-60e7d20d3bb6@kernel.org>
- <179690876324.3148.4421568496277969742@kernel.org>
+References: <20261209-net-mptcp-misc-fixes-7-4-rc8-v1-3-60e7d20d3bb6@kernel.org>
+ <179690876447.3148.12867329067626167338@kernel.org>
 From: Matthieu Baerts <matttbe@kernel.org>
 Autocrypt: addr=matttbe@kernel.org; keydata=
  xsFNBFXj+ekBEADxVr99p2guPcqHFeI/JcFxls6KibzyZD5TQTyfuYlzEp7C7A9swoK5iCvf
@@ -106,52 +106,32 @@ Autocrypt: addr=matttbe@kernel.org; keydata=
  JY6dglzGKnCi/zsmp2+1w559frz4+IC7j/igvJGX4KDDKUs0mlld8J2u2sBXv7CGxdzQoHaz
  lzVbFe7fduHbABmYz9cefQpO7wDE/Q==
 Organization: NGI0 Core
-In-Reply-To: <179690876324.3148.4421568496277969742@kernel.org>
+In-Reply-To: <179690876447.3148.12867329067626167338@kernel.org>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
 Hello,
 
 On 10/12/2026 14:19, netdev-bot+sashiko@kernel.org wrote:
-> [Severity: Low]
-> Without this early return, the loop below skips only subflows in
-> TCPF_LISTEN or TCPF_CLOSE:
-> 
->     /* Some subflow socket states don't allow/need a reset.*/
->     if ((1 << ssk->sk_state) & (TCPF_LISTEN | TCPF_CLOSE))
->         goto unlock;
->     ...
->     tcp_send_active_reset(ssk, SK_RST_REASON_TCP_ABORT_ON_CLOSE);
-> 
-> Does this now send a RST on a fallback subflow that is still in
-> TCP_SYN_SENT?
-
-Yes, as without fallback. This is harmless, and fixed in both cases by
-"mptcp: no fastclose reset from SYN_SENT subflows", in the MPTCP tree.
+> [Severity: Medium]
+> This branch always calls mptcp_start_tout_timer(), whatever the msk
+> state. Does that match what the existing check just above does once the
+> first subflow reaches TCP_CLOSE?
 
 (...)
 
-> [Severity: Low]
-> Fallback subflows now also get their reset from mptcp_do_fastclose().
-> That function always uses SK_RST_REASON_TCP_ABORT_ON_CLOSE and never
-> increments LINUX_MIB_TCPABORTONCLOSE.
-> 
-> include/net/rstreason.h documents this reason as:
-> 
->     * @SK_RST_REASON_TCP_ABORT_ON_CLOSE: abort on close
->     * corresponding to LINUX_MIB_TCPABORTONCLOSE
-> 
-> and __tcp_close() always pairs the two:
-> 
->     NET_INC_STATS(sock_net(sk), LINUX_MIB_TCPABORTONCLOSE);
->     tcp_set_state(sk, TCP_CLOSE);
->     tcp_send_active_reset(sk, SK_RST_REASON_TCP_ABORT_ON_CLOSE);
-> 
-> Is it intended that the tcp_send_reset tracepoint reason and the nstat
-> counters for fallback connections now differ from plain TCP?
+> For a non-orphan msk that is not TCP_ESTABLISHED (CLOSE_WAIT, FIN_WAIT1/2,
+> LAST_ACK, CLOSING), or that is still in_accept_queue, the existing check
+> would move the msk to TCP_CLOSE and wake waiters right away. With this
+> patch, wouldn't such a socket instead stay open with blocked send() and
+> recv() for the full close_timeout (TCP_TIMEWAIT_LEN by default, or
+> net.mptcp.close_timeout), and then be torn down by the worker through
+> mptcp_do_fastclose()?
 
-Yes, they are now the same as without fallback. This only affects the
-diag.
+Yes, but this is not a regression: before, the timeout was not started
+at all. I confirm that with an RM_ADDR for the ID 0 in FIN_WAIT2, it
+wakes waiters right away. This can be fixed in net-next, by processing
+the later close of the initial subflow (as suggested).
 
 Cheers,
 Matt
