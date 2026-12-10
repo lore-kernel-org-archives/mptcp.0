@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796941192;
-	b=OdyK1k8Vh1LMYePTM8XiIMRbMCO9QhNjJ4cQLOmh8CJJfN7W9IjYJzMvoQrf6cAE1Uea
-	 Z8mERD48ChW0xRk8DlF9o8BhAcyGWGth+D85RC6E82v3Hmr7ER1HnoYTuM7b6vaUVzP1Y
-	 XeBnf7XZTB9fHwWuZlOXKX4qCKvaeMiG9d0UES1sJ8oUye8tYCJRm+Reybn3+wYXB+FlN
-	 r/zhM0wr8ZqEkjPlw9Z6a+ZvI3ZTMJX3RAbPiT8YLDLkVH5vcm1/EgTd1sDCLrSSuk7RQ
-	 y335aJZbwynHri2DioUF0PhXH/ASqh0sKOOy/ztwZUL+kL3iXJFiB43uFWuP4MD42rg==
+	t=1796941201;
+	b=ELHGd3EwoCKTMixHJL5ozVBefdlUS7kRyhqfhKv5Hv/xPTtrV2EP7+dKY3RiiXyCk0+O
+	 lJOnoIYCM3LilYfIrz9QiWOOH+PFhwVI4HrsvVGf6Drf/gOPiwI5KD7EzBdiGU+IyZjI4
+	 mX5A1WvCZ+Hk/Xnb6LvuziUspLKSI9sF9kC98n5YGKL1f68WcO81+FVaZqPJFQGy2J4R0
+	 U9aUo48qPqrA+XjBIjLMzaIlFmt+sNfSKshYJuRrAvJ4oJjzdT4XQaL0Gps7aVgOWH5pp
+	 66bHCZjOOiEaovmjxx3KvI5BjTlXesNdkFUPVO2ilSHXD+h7hVmD85mInDsu43jh9ng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796941192;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796941201;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:Content-Language:To:Cc:References:From:Autocrypt:Organization:
 	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=9OIfZw2xvLgTEGap1a191iSH+huLhHKEB4kvwcg5938=;
-	b=Jq/dDI/+v5rWE1KN08Nf/MGwcwmSOZiFbQLjHpl/syBpQiPrD9iMJXNDApTl8oTDVqdl
-	 fmpwUsA6WGjpkuHwB2fxEDZ1EgPGkYRgbBSPPv+mqZQ4YqaK/qNQjp0mmOMd8T5VmqYzO
-	 0JdIGhJMZylbBiE2UT+5DwD29TQ3Tzr1uGlKLgp9ItpRgJTmbLkn62nWYbJRfj0pHfxaw
-	 Y7a8hq06iHCP9B79RjdE+hTTddSIDG++xZCK44M7QKj6rNibL3pHuAX9dpXaBRdUQ+giL
-	 zAEWKD6IofBVbTdHCBRqV2y3H7UQGKJqHY4CIWpUGJc2gT5fCDI0oiYx1pdLOBAuvDg==
+	bh=5JaijLzIfhdGpRmhkuepSpnaj0SQvJQvZx35J9HcIYA=;
+	b=kiOTfToOTd1CwtnfL7ZfYKWyUSVvwKiZsoN7yh8op9JLT9R/bJOhg8vYomnXaQbwuaps
+	 MxaokjUhBQPruSiNWzdf5Aatedvn6s5qOExxDJ675p+V88NtRnFBwnEHdHJ+vIB8NbLJm
+	 ByaViH6JvtCszSYFH0doViRHQ4OP+a27E4TmbpQQMjuvpcsLWbZwjFu4anrImN9sIb7kb
+	 MUhXInoDB3od6WbDAZ2lJ3tKmG8ygEZ/8IPXML9ClzZjsyE3AWK/V0+/nfP/tcMjw1tkQ
+	 SlYtgSjtgMXzGL0pVUujp8eDqCf2xcxGkI16D21FAFtPB9Y3/OFtdpOOi8hOuA7uAAA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="XWne/kN1";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NW8kKSnD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE8F9606A31A;
-	Thu, 10 Dec 2026 22:19:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6400606A325;
+	Thu, 10 Dec 2026 22:20:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XWne/kN1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E7A651F0092B;
-	Thu, 10 Dec 2026 22:19:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NW8kKSnD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 845D21F00A10;
+	Thu, 10 Dec 2026 22:19:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796941192;
-	bh=9OIfZw2xvLgTEGap1a191iSH+huLhHKEB4kvwcg5938=;
+	s=k20260515; t=1796941200;
+	bh=5JaijLzIfhdGpRmhkuepSpnaj0SQvJQvZx35J9HcIYA=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=XWne/kN1kKgHzVxXzYH+g9o7q9qHLNtYHgImcVMXWD9wX39FwGXPeZpmZpNGnewjp
-	 /s4/KQ337jTZAOLGt5QwJP079yrbRYRl9hoLCs6FDHUYzi1b0THo1VG+32LKqwL9eI
-	 XT/m5S7c0S4E5X6dhJdDoFgbQ+qZABQJaG4KNQqdYQexm77lXGehAs3xmfWFKZMf8B
-	 xaCqMLbm2ZdHmApPCUI8seKkN59P+yWrwDED2DxJk3JTP4+PPH5hiTK+zcNFeVpA95
-	 wDN+KRI1kW2rmRsoJupko/fORBDJazlCQs9PsnTf0BlZVyzxPpGB1hfaJ5VjFrn2To
-	 hIjvUJYEVNRAA==
-Message-ID: <7639b885-cee3-4406-a359-21368b5297f2@kernel.org>
-Date: Thu, 10 Dec 2026 23:19:18 +0100
+	b=NW8kKSnD4gvBqCv3f8eUOqDEbD1wGVWzTKtRgbq1eECK0Ry9QDY/F6IDfBero0u+P
+	 BVsLXv5uB7grao9R9vk5wePuG/DpZt81johyZSXqK/fDBazpFUkDCYxWqIQQNHsHjm
+	 Nc20FMKPVgr+JZyZkbw+nKoobZRSyZUzJ1Oj2vYiS1jbnhz/1Qb8zqDjc+BmK5tE7E
+	 8OW0KLoYGVT4EUL00ke5588w4YEA/kA3y/JeVeA4CHHbq5XkhJLOZd3GtaDI6sKuDK
+	 U6plaLp68cM3Zg21jehLGoUTocqm2KPnsaQtmb7nYOAzfAOgLOV1WBeDmHMw02cWvz
+	 6K3sY9nYejNNA==
+Message-ID: <ee35e3fa-6007-4938-9448-d84daf02c97d@kernel.org>
+Date: Thu, 10 Dec 2026 23:19:26 +0100
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -52,16 +52,16 @@ List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird Beta
-Subject: Re: [PATCH net 7/9] mptcp: do not fallback while old data is in
- flight
+Subject: Re: [PATCH net 8/9] mptcp: stop resending data to a peer that fell
+ back
 Content-Language: fr
 To: netdev-bot+sashiko@kernel.org
 Cc: martineau@kernel.org, geliang@kernel.org, davem@davemloft.net,
  edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
  horms@kernel.org, fw@strlen.de, netdev@vger.kernel.org,
  mptcp@lists.linux.dev, stable@vger.kernel.org
-References: <20261209-net-mptcp-misc-fixes-7-4-rc8-v1-7-60e7d20d3bb6@kernel.org>
- <179690876835.3148.7397437016062156394@kernel.org>
+References: <20261209-net-mptcp-misc-fixes-7-4-rc8-v1-8-60e7d20d3bb6@kernel.org>
+ <179690876975.3148.14865925207520942706@kernel.org>
 From: Matthieu Baerts <matttbe@kernel.org>
 Autocrypt: addr=matttbe@kernel.org; keydata=
  xsFNBFXj+ekBEADxVr99p2guPcqHFeI/JcFxls6KibzyZD5TQTyfuYlzEp7C7A9swoK5iCvf
@@ -107,43 +107,25 @@ Autocrypt: addr=matttbe@kernel.org; keydata=
  JY6dglzGKnCi/zsmp2+1w559frz4+IC7j/igvJGX4KDDKUs0mlld8J2u2sBXv7CGxdzQoHaz
  lzVbFe7fduHbABmYz9cefQpO7wDE/Q==
 Organization: NGI0 Core
-In-Reply-To: <179690876835.3148.7397437016062156394@kernel.org>
+In-Reply-To: <179690876975.3148.14865925207520942706@kernel.org>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
 Hello,
 
 On 10/12/2026 14:19, netdev-bot+sashiko@kernel.org wrote:
-> [Severity: High]
-> Once old_data_pending is cleared here, mptcp_try_fallback() and the
-> delayed infinite map in mptcp_sendmsg_frag() allow a fallback again.
-> Is a fallback really safe at that point?
+> [Severity: Low]
+> 
+> Can this new reset be reached while an incoming RST is still being
+> processed?
 
 (...)
 
-> The MP_FAIL case looks like the most direct trigger, as this patch
-> explicitly waits for the bit to clear before sending the infinite
-> map, but a middlebox stripping the DSS once the bit is clear ends the
-> same way.
+> Only a non-Linux or crafted peer can trigger this, because Linux never puts
+> a DSS on a RST. The reset in mptcp_update_infinite_map() already allowed
+> the same thing, and this patch adds a second way to get there.
 
-This offset is pre-existing: before this patch, the fallback was not
-even delayed. It is fixed by "mptcp: continue the last mapping after a
-fallback", in the MPTCP tree, which will be sent later.
-
-(...)
-
-> [Severity: Medium]
-> This check only exists in mptcp_try_fallback(). Should mptcp_subflow_fail()
-> in net/mptcp/subflow.c also refuse while old_data_pending is set?
-
-(...)
-
-> Would it avoid both problems to refuse in mptcp_subflow_fail() while
-> old_data_pending is set? The caller would then reset early with
-> EMIDDLEBOX, and the peer would never fall back.
-
-This needs DSS checksums, old data in flight, and... a corruption: this
-is theoretical, and not worse than before this patch.
+Indeed, and the subflow is being reset anyway... This is harmless.
 
 Cheers,
 Matt
