@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796943376;
-	b=xtjPT3QN2b0EJgb1qfFldE3fm3TuFRXhR9uFmY3eGRSHEg5XVD2BR/0VB0y25Vm1XzcH
-	 MI06UfhbN77DHg0/qYeGUq0gGV4pJa0mPpbUiRHBRJjVqAG2H0xEksSYAF7bjawrZaEwi
-	 jtfZuGX7bUiawMep+ATw73yxBjYbjmsgtal6EArJbp4uDYAxZudqfGrRifas+9hGE9cDC
-	 QXP5pVV+fWTiV7f/H0OmQen6WrfJQfFPY0KEbB1yVpd0kD98Es58IEfGZOOGzvyrsgEzW
-	 K22RlUtCTfrMtFRtGWrQcrfkMbkhGW2d/GS+FoPAweRfxHDcnKBTOYoHVM6HfAUMZTg==
+	t=1796943377;
+	b=2ViTkDOfZ/nNaXLjaIu5CA/h7DOr1DvgmqgYkMaW4BeZli8E5IKCxLybo2yCfjvmNRhx
+	 tXiZP5TtXU9M+uQQ93KJ2t6+nOE7za+tNOO2x9OputT+vMtI/1xzFs5Q61hNgyKGCH9hL
+	 ZCll04udXBFcXnlHg3HHLYTh5nPCpautSTx3P8zxB4TzgBz8AOS1bgEZ+5Q+AG1Lsy14a
+	 fT/B7JMiH8zyljg9TpVpl+4pYEgBm7dEVsSmf5sT25YS9WRzEtJJ1x9ddXHqdZYdD541P
+	 X3eMxJC03t9e7GBV8tiilCoCMp4BEQdoGnF5nhhCOn1QhPHXxleFAXL/Fj6QpO92Eww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796943376;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796943377;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=HiaA823ZGvHZQ9tl2uMJCGXo3zsVCycy/hLZGxH+j2I=;
-	b=viDPJxjT+CGOedBRt9ni5rIIW9p2Bu/djtI3gg+9p/Y0RsN+kRoKjGqUfF2Dcb1hnjtd
-	 DVw2IjUQU4aOlGYNpFuhDpmxtN0616ciQ4H7BltVxrTobub7v+X3TPcNYLQ1EP7Jf3HUO
-	 532gNqQFHBVtvGXM8lp5ve776CUuRcvglPZGX3TFGQOEoJkyUYLZJbDcoQE2EWYm48gom
-	 WbXQqpHu+oOwGDZkANYYrkC8H3xReRotDNSxJzv4IpzOP5y0pHowXGv/ON7TIx6J7Ci8q
-	 xbb9RIBiUe1GhjtbwF4apOWmMXJQ692gBSGUcctTbfZIavS7Um0GKDrTjTaVMVWj2/Q==
+	bh=Ei4vP4bfCq44iy+5Ksq2L8ZCPB5VulN6S7oZCEv5+/U=;
+	b=Cz7HZmgEYbwO+3CFZlF7utYYkZy3Ydl2s5aDcCxj5dyySXvlzbCLzAfQS+QKpgcGDOJt
+	 aUqYw/nyRkY/cNCAdI6J5bFdm4y4lnYdnky/fXKtOK0uHjMm3n7r4NQ/WMkpW8z47ZH1/
+	 ZDAioJrUBRLg/cOjyqy4Mzw+z/U3z9VOKyjPkV8YEeKKkmKHnTN8tygadi/Xd66woTI13
+	 N7ONJ4hDgxeTV2nO8ItjwqOKReIwoM5fOouRRWdzN5JkF2FSBuwJogpxlZ9hXEwhDi1bV
+	 nR4WrN/b08VMxYZP0H2rSRDW6gqPE2VRrtho/o1Ve6RYZQ+YWeY+9El/A4cB2EzB6VA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a6RM1Bdp;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k7jBhTxZ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 003A9606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E98D2606A31A
 	for <mptcp@lists.linux.dev>; Thu, 10 Dec 2026 22:56:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a6RM1Bdp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A73921F00936;
-	Thu, 10 Dec 2026 22:56:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k7jBhTxZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7E06A1F0092B;
+	Thu, 10 Dec 2026 22:56:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796943375;
-	bh=HiaA823ZGvHZQ9tl2uMJCGXo3zsVCycy/hLZGxH+j2I=;
+	s=k20260515; t=1796943376;
+	bh=Ei4vP4bfCq44iy+5Ksq2L8ZCPB5VulN6S7oZCEv5+/U=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=a6RM1BdpU8mHvvilPNtA/qj/1Cms5PaecISPZvlPGmwAk9tIagBYUw6y6aPtD/JsP
-	 eDDYH6YB49lkwr2yAK7NcWl1LIK3Ua3MguBR5Ymsh5fbG/OORjSeK93afF0zQFH6Bf
-	 DQSp5atCo4tuuDnF4Fvsgv8rH4il2+gpSEEIXnlQcUNClVoj925ZbkN9qnrEDZLJsO
-	 DGPyBXMhkKU4/abYcLi53H5XnXgI/VvV5JRjPpZ2+NLkDGX9LvcogNoFgxsFWsuBCL
-	 o+9Q8k2PnXhkzbIbsnhgeBHuWAquUR7/a5qTvAY5QdONDV/d/G6Ta1KE2SWDC8/ur3
-	 egz7HJEU6BjOQ==
-Subject: Re: [PATCH mptcp-next v14 03/11] mptcp: remove redundant orig_offset
- in carve_data_frag
+	b=k7jBhTxZuiSEm3cWuLCNA7x9iA8iuG3YevZT3R5BZpwl8zYYZJ4tfP2jcN7PBKjXl
+	 XKfI+9466uXqsKHV8htEGq33TFZte2k7pb6bsSKCX2oUzVBMK8G71N2LlnP+MLIAXf
+	 TtsKBTeJkWjGdiKMgrTOovMI7FK02DuxlXavzO1l/F9rzwh69QOd5ydcsKczhxYSnI
+	 6s2Yf7XUdGuuQYmTVwj8B/G0O1QAFV5KL03FdDL0wrTDz9kwqWuvluXQNcxHS0zWjc
+	 ksBm3gh+IEvth+Y1ZxKWETvJdizPyVO2yVmofqTRtFFCTRnT9On3jdHQ3qJgYOdkV3
+	 dwDp6rarEX0FA==
+Subject: Re: [PATCH mptcp-next v14 04/11] skbuff: factor out
+ __skb_can_coalesce_netmem()
 From: netdev-bot+sashiko@kernel.org
 To: geliang@kernel.org
 Cc: mptcp@lists.linux.dev, kuba@kernel.org
-Date: Thu, 10 Dec 2026 22:56:15 +0000
-Message-ID: <179694337521.3145.198110934216981183@kernel.org>
-In-Reply-To: <966dee5031d942291991532f5e4d3db2914c8a4c.1796808587.git.tanggeliang@kylinos.cn>
-References: <966dee5031d942291991532f5e4d3db2914c8a4c.1796808587.git.tanggeliang@kylinos.cn>
+Date: Thu, 10 Dec 2026 22:56:16 +0000
+Message-ID: <179694337602.3145.17597318763243175494@kernel.org>
+In-Reply-To: <40366798b2a72d068e197379b3e7ed03c148d60d.1796808587.git.tanggeliang@kylinos.cn>
+References: <40366798b2a72d068e197379b3e7ed03c148d60d.1796808587.git.tanggeliang@kylinos.cn>
 X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -68,43 +68,47 @@ you want to address the nit picks below when you respin.
 
 Low priority / nit picks for your consideration:
 
-- [Low] The commit author's email doesn't match the email in its only
-  Signed-off-by tag.
+- [Low] The author and the Signed-off-by use different email addresses.
 
 --
 
-mptcp: remove redundant orig_offset in carve_data_frag
+skbuff: factor out __skb_can_coalesce_netmem()
 
-This commit removes the orig_offset parameter from mptcp_carve_data_frag()
-in net/mptcp/protocol.c. The function now reads pfrag->offset itself. The
-only caller, mptcp_sendmsg(), is updated to match.
+This commit moves the page/offset contiguity check from
+skb_can_coalesce_netmem() into a new __skb_can_coalesce_netmem() helper.
+The skb_zcopy() check stays in skb_can_coalesce_netmem(), which now wraps
+the helper. The upcoming MPTCP MSG_ZEROCOPY support will call the new
+helper directly.
 
 > Author: Geliang Tang <geliang@kernel.org>
-
 [ ... ]
-
 >     Signed-off-by: Geliang Tang <tanggeliang@kylinos.cn>
 
 [Severity: Low]
-The author address is geliang@kernel.org, but the only Signed-off-by uses
-tanggeliang@kylinos.cn. checkpatch.pl reports this as a From/Signed-off-by
-mismatch.
+This isn't a bug, but the author address and the Signed-off-by address
+are different. The author is geliang@kernel.org, and the only sign-off
+uses tanggeliang@kylinos.cn.
 
-Could a Signed-off-by: Geliang Tang <geliang@kernel.org> line be added?
-Setting the author to tanggeliang@kylinos.cn would also fix it.
+Documentation/process/submitting-patches.rst expects the author to have
+a matching Signed-off-by. For this case checkpatch.pl reports
+FROM_SIGN_OFF_MISMATCH ("From:/Signed-off-by: email address mismatch").
 
-Most other patches in the series have the same mismatch, including:
+Other patches in the series have the same mismatch:
 
   mptcp: use local variable tp in sendmsg_frag
   mptcp: use local variable subflow in sendmsg_frag
+  mptcp: remove redundant orig_offset in carve_data_frag
+  mptcp: widen data frag fields to u32
   mptcp: add MSG_ZEROCOPY support
+  mptcp: handle SO_ZEROCOPY in setsockopt
+  both selftest patches
 
-The last two patches sign off with geliang@kernel.org:
+"mptcp: drop redundant wakeup after errqueue splice" and "mptcp: forward
+ICMP errors to the msk error queue" are signed off as geliang@kernel.org,
+so they match.
 
-  mptcp: drop redundant wakeup after errqueue splice
-  mptcp: forward ICMP errors to the msk error queue
-
-Would it make sense to use the same addresses across the whole series?
+Could a Signed-off-by for the author address be added, or could the
+author be changed to match the sign-off address?
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/cover.1796808587.git.tanggeliang%40kylinos.cn
