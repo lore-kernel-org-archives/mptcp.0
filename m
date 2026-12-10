@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796943377;
-	b=2ViTkDOfZ/nNaXLjaIu5CA/h7DOr1DvgmqgYkMaW4BeZli8E5IKCxLybo2yCfjvmNRhx
-	 tXiZP5TtXU9M+uQQ93KJ2t6+nOE7za+tNOO2x9OputT+vMtI/1xzFs5Q61hNgyKGCH9hL
-	 ZCll04udXBFcXnlHg3HHLYTh5nPCpautSTx3P8zxB4TzgBz8AOS1bgEZ+5Q+AG1Lsy14a
-	 fT/B7JMiH8zyljg9TpVpl+4pYEgBm7dEVsSmf5sT25YS9WRzEtJJ1x9ddXHqdZYdD541P
-	 X3eMxJC03t9e7GBV8tiilCoCMp4BEQdoGnF5nhhCOn1QhPHXxleFAXL/Fj6QpO92Eww==
+	b=ITtaP4nNtWb1dton4fR/h4Rn6P2UsvyaNpTdjAVkuMpRAx5QpwSHfHXnluEI1F8iT7t5
+	 zaE3kuUzPuytTNOKGlsRl9VwBLyLoq6W7b2FTpTHGVGTOdsxOnHGHU4ttIVzO/md3b9bC
+	 zcJfZpvyMXvMHRuA7Ou37nnv1w6i5iQMtRuipzwBGDDaZztT7Nxmo3yWKpVyrd/3zApDx
+	 Jc3lzc0F2ostqlmwECjM6QMl7Twp1uesPGrZPy78RZcPwcXEYOH00jeln4yZ3F0u9qHCk
+	 EUSM6/0rZTi4gJJguxGzMjJrbQNXlmRmGsrnWQszBLpa4CZotXWrS8TPy7HrVksg8BQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796943377;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=Ei4vP4bfCq44iy+5Ksq2L8ZCPB5VulN6S7oZCEv5+/U=;
-	b=Cz7HZmgEYbwO+3CFZlF7utYYkZy3Ydl2s5aDcCxj5dyySXvlzbCLzAfQS+QKpgcGDOJt
-	 aUqYw/nyRkY/cNCAdI6J5bFdm4y4lnYdnky/fXKtOK0uHjMm3n7r4NQ/WMkpW8z47ZH1/
-	 ZDAioJrUBRLg/cOjyqy4Mzw+z/U3z9VOKyjPkV8YEeKKkmKHnTN8tygadi/Xd66woTI13
-	 N7ONJ4hDgxeTV2nO8ItjwqOKReIwoM5fOouRRWdzN5JkF2FSBuwJogpxlZ9hXEwhDi1bV
-	 nR4WrN/b08VMxYZP0H2rSRDW6gqPE2VRrtho/o1Ve6RYZQ+YWeY+9El/A4cB2EzB6VA==
+	bh=K5xoBuE7L8FRLpC8kj/XjE/nf7+37nzXCt7b+N/huw4=;
+	b=bmwlJ8Vwo25st2adYQsNky1PvUVWMkHz9tw9kuAdnoXBgTMpjjWADR8W23HJEGU45pLZ
+	 nwVyIt6JP9wd7IjnAME1AMHoSfBB11U3fjAtXxBr1iRbkdtfq+nQDnajXtkNdB65nrw8h
+	 xJaEW7LLBnwaQxjWeFcCbNZVOFXQ1bYhepHQFu7vIov7fldiZF2R8pbaR1F3Sp+y1k/NR
+	 jSVJkE9kIWbFBBqQXCP8LI40+4KS1KbSlpWg8eGDhuCveOCwdqH7sCraMxszfvaCygBOZ
+	 VFrwUgP7y9kNc9akVx2qdNncuQ/cAygCCzFaPMyCAz91RwnZChMWgI+DORpfG7pTh/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k7jBhTxZ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E3Ua0aws;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E98D2606A31A
-	for <mptcp@lists.linux.dev>; Thu, 10 Dec 2026 22:56:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA20A606A31A
+	for <mptcp@lists.linux.dev>; Thu, 10 Dec 2026 22:56:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k7jBhTxZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7E06A1F0092B;
-	Thu, 10 Dec 2026 22:56:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E3Ua0aws
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4ECDF1F00A10;
+	Thu, 10 Dec 2026 22:56:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796943376;
-	bh=Ei4vP4bfCq44iy+5Ksq2L8ZCPB5VulN6S7oZCEv5+/U=;
+	s=k20260515; t=1796943377;
+	bh=K5xoBuE7L8FRLpC8kj/XjE/nf7+37nzXCt7b+N/huw4=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=k7jBhTxZuiSEm3cWuLCNA7x9iA8iuG3YevZT3R5BZpwl8zYYZJ4tfP2jcN7PBKjXl
-	 XKfI+9466uXqsKHV8htEGq33TFZte2k7pb6bsSKCX2oUzVBMK8G71N2LlnP+MLIAXf
-	 TtsKBTeJkWjGdiKMgrTOovMI7FK02DuxlXavzO1l/F9rzwh69QOd5ydcsKczhxYSnI
-	 6s2Yf7XUdGuuQYmTVwj8B/G0O1QAFV5KL03FdDL0wrTDz9kwqWuvluXQNcxHS0zWjc
-	 ksBm3gh+IEvth+Y1ZxKWETvJdizPyVO2yVmofqTRtFFCTRnT9On3jdHQ3qJgYOdkV3
-	 dwDp6rarEX0FA==
-Subject: Re: [PATCH mptcp-next v14 04/11] skbuff: factor out
- __skb_can_coalesce_netmem()
+	b=E3Ua0awszPpDmlR3DVrU4Otn0d+yBUHIEaYf7knbKiZ6IKqg6CkSVifHLMTrbtNPR
+	 dmyD6nhnmtqU44GQ0+VAEOwQjS4CAh/k2buoXyJFnh1cdjmAbJ37cDBuuHu0AJKTdF
+	 X/pcnuWAnW421YMxnTVw61VfITD9Vu9Kc3Yynrr3y5P8pb7/rhP2GtoeI7dGld8Ysj
+	 8q9zn3h2HnuCyUGYSf69VbyicQ4PgVUrBys5UQolvRUzfZ+lHfi339/xkk9x9GoCW6
+	 4fVt1wU7XwbwizZsBZoKf5LW9DJXqHF20ZnLG+W8cLksdqwn5sgYpvQn886pMGy46i
+	 viPQxUy8a5/5w==
+Subject: Re: [PATCH mptcp-next v14 05/11] mptcp: widen data frag fields to u32
 From: netdev-bot+sashiko@kernel.org
 To: geliang@kernel.org
 Cc: mptcp@lists.linux.dev, kuba@kernel.org
 Date: Thu, 10 Dec 2026 22:56:16 +0000
-Message-ID: <179694337602.3145.17597318763243175494@kernel.org>
-In-Reply-To: <40366798b2a72d068e197379b3e7ed03c148d60d.1796808587.git.tanggeliang@kylinos.cn>
-References: <40366798b2a72d068e197379b3e7ed03c148d60d.1796808587.git.tanggeliang@kylinos.cn>
-X-sashiko-severity: Low
+Message-ID: <179694337688.3145.1380693373122110943@kernel.org>
+In-Reply-To: <bfb8328e0f868551211102211523b76a6d87ad0e.1796808587.git.tanggeliang@kylinos.cn>
+References: <bfb8328e0f868551211102211523b76a6d87ad0e.1796808587.git.tanggeliang@kylinos.cn>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: mptcp@lists.linux.dev
@@ -62,53 +61,139 @@ List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+Thank you for your contribution! Sashiko AI review found 3 potential
+issue(s) to consider.
 
-Low priority / nit picks for your consideration:
+Critical: 0 · High: 0 · Medium: 1 · Low: 2
 
-- [Low] The author and the Signed-off-by use different email addresses.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Medium] The commit message's reason for the change is wrong.
+- [Low] The commit message says "The struct size stays 48 bytes".
+- [Low] The author address and the Signed-off-by address differ.
 
 --
 
-skbuff: factor out __skb_can_coalesce_netmem()
+mptcp: widen data frag fields to u32
 
-This commit moves the page/offset contiguity check from
-skb_can_coalesce_netmem() into a new __skb_can_coalesce_netmem() helper.
-The skb_zcopy() check stays in skb_can_coalesce_netmem(), which now wraps
-the helper. The upcoming MPTCP MSG_ZEROCOPY support will call the new
-helper directly.
+This commit widens the data_len, offset and already_sent fields of struct
+mptcp_data_frag from u16 to u32. It also widens the limit and sent fields
+of struct mptcp_sendmsg_info and the related locals in
+__mptcp_push_retrans(). The change is described as preparation for
+MSG_ZEROCOPY support.
 
-> Author: Geliang Tang <geliang@kernel.org>
-[ ... ]
->     Signed-off-by: Geliang Tang <tanggeliang@kylinos.cn>
+> The data_len, offset and already_sent fields of struct mptcp_data_frag
+> are u16, so a data frag can not cover more than 64K bytes. On 64K-page
+> kernels a single page already exceeds U16_MAX, and the page_frag offset
+> can grow up to 512K, so these fields can truncate.
+
+[Severity: Medium]
+Is this the right configuration and mechanism?
+
+mptcp_sendmsg() gets its buffer from sk_page_frag(sk), and
+skb_page_frag_refill() refills it using:
+
+include/net/sock.h:
+    #define SKB_FRAG_PAGE_ORDER	get_order(32768)
+
+On 64K-page kernels that is order 0, so pfrag->size is at most 64K, not
+512K.
+
+The dfrag header lives in the same page. mptcp_page_frag_refill() reserves
+32 + sizeof(struct mptcp_data_frag), and mptcp_carve_data_frag() puts
+dfrag->offset after the header. mptcp_sendmsg() then computes:
+
+    offset = dfrag->offset + dfrag->data_len;
+    psize = pfrag->size - offset;
+    ...
+    dfrag->data_len += psize;
+
+So offset + data_len <= 65536. On 64K pages that means data_len, offset
+and already_sent all fit in u16.
+
+Truncation can happen when PAGE_SIZE is 128K or more, for example
+PPC_256K_PAGES or Hexagon with 256K pages. There pfrag->size is 256K, and
+"dfrag->data_len += psize" in mptcp_sendmsg() silently truncates while
+msk->write_seq still advances by the full psize.
+
+That looks like a long-standing bug which this patch fixes. Could the
+commit message describe the affected configurations, rather than calling
+the change only preparation for MSG_ZEROCOPY? Would a Fixes: tag also be
+appropriate, so stable maintainers can pick it up?
+
+> Signed-off-by: Geliang Tang <tanggeliang@kylinos.cn>
 
 [Severity: Low]
-This isn't a bug, but the author address and the Signed-off-by address
-are different. The author is geliang@kernel.org, and the only sign-off
-uses tanggeliang@kylinos.cn.
+This isn't a bug, but the author is "Geliang Tang <geliang@kernel.org>"
+while the only Signed-off-by is "Geliang Tang <tanggeliang@kylinos.cn>".
+checkpatch reports this as FROM_SIGN_OFF_MISMATCH.
 
-Documentation/process/submitting-patches.rst expects the author to have
-a matching Signed-off-by. For this case checkpatch.pl reports
-FROM_SIGN_OFF_MISMATCH ("From:/Signed-off-by: email address mismatch").
+Could a Signed-off-by be added for the author address, or the author
+field changed to match the sign-off?
 
-Other patches in the series have the same mismatch:
+[ ... ]
 
-  mptcp: use local variable tp in sendmsg_frag
-  mptcp: use local variable subflow in sendmsg_frag
-  mptcp: remove redundant orig_offset in carve_data_frag
-  mptcp: widen data frag fields to u32
-  mptcp: add MSG_ZEROCOPY support
-  mptcp: handle SO_ZEROCOPY in setsockopt
-  both selftest patches
+> diff --git a/net/mptcp/protocol.h b/net/mptcp/protocol.h
+> index 7cdd0a7e8296b..3ba7ab1b1e47a 100644
+> --- a/net/mptcp/protocol.h
+> +++ b/net/mptcp/protocol.h
+> @@ -281,11 +281,11 @@ struct mptcp_pm_addr_entry {
+>  struct mptcp_data_frag {
+>  	struct list_head list;
+>  	u64 data_seq;
+> -	u16 data_len;
+> -	u16 offset;
+> +	u32 data_len;
+> +	u32 offset;
+>  	u8 overhead;
+>  	u8 eor;			/* currently using 1 bit */
+> -	u16 already_sent;
+> +	u32 already_sent;
+>  	struct page *page;
+>  };
 
-"mptcp: drop redundant wakeup after errqueue splice" and "mptcp: forward
-ICMP errors to the msk error queue" are signed off as geliang@kernel.org,
-so they match.
+[Severity: Low]
+The commit message says "The struct size stays 48 bytes". Is that
+accurate for this layout?
 
-Could a Signed-off-by for the author address be added, or could the
-author be changed to match the sign-off address?
+Before the patch, on 64-bit:
+
+    list          0
+    data_seq      16
+    data_len      24  (u16)
+    offset        26  (u16)
+    overhead      28
+    eor           29
+    already_sent  30  (u16)
+    page          32
+    total         40
+
+After the patch:
+
+    data_len      24  (u32)
+    offset        28  (u32)
+    overhead      32
+    eor           33
+    (padding)     34
+    already_sent  36  (u32)
+    page          40
+    total         48
+
+So the struct grows from 40 to 48 bytes. No ubuf member exists at this
+commit. If the message assumed the MSG_ZEROCOPY patch, which adds struct
+ubuf_info *ubuf, was applied first, the struct would grow from 48 to 56
+bytes. The claim is wrong in either order.
+
+sizeof(struct mptcp_data_frag) feeds dfrag->overhead and dfrag->offset in
+mptcp_carve_data_frag(), so every carved dfrag now uses 8 more bytes of
+page-frag space and wmem accounting. The BUILD_BUG_ON on overhead still
+holds (7 + 48 <= U8_MAX).
+
+Could the commit message be updated to state the actual size change?
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/cover.1796808587.git.tanggeliang%40kylinos.cn
