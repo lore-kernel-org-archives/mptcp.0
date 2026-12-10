@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796941210;
-	b=LMB1vpxBcSwmjCDkOWVhb+VIQUtYUnjgl/Od8zMg+JN7pUmF1YqPHDEaDkhgv95SmwD7
-	 xKsoinjfOCMlFWXcrKO/lC+6LKaedaGGyl31SNEjWQbqSH20aC9VzT6uyomohiHMatplq
-	 Kyjqp8tgm00DN6hks/kzIdx1a5LUnEyl7CshTgfr2Fk4rGag+ouoq33Tjrt1mA//sB12i
-	 8AhEQ8ru/X6+VMyBPt2zjfc+trj/iAwVhCoJgl2LcHMwYr2o7Zw0oNkuh9E17ulneVobt
-	 IHjfAv+fydvQ7xYFIa4n0S4P/HjKCtAS1o0gYaT0PSgTj4d277Xua90LPFNlFK5v0ig==
+	t=1796941234;
+	b=4CSHuMRWNUFc8sBJm8yPUv+eDjTh9wcSxRhh803E5CcvAuLQh3tnm3Lich18lMV1ySnX
+	 yZZ7h0rYCyIT8wvEosFTJzS/xTmW1M+8l4gxLzHq2SQCEK//ZLJ2Mw5WTFNxvZpQ+POa4
+	 /P41Yw6mJ5MWTWRvFX7M9qajY93ksOi4FNXFC8r0G4+pKHR+8rUbrNQwDpp6XH0Cj01QI
+	 u5Lp+B49X8LtPV5nTBvYA4ONqDOReYO5s11G73RKUIu5wBCZFPQdPQTvb1vjPRdOcdlN+
+	 qtqxVEQsTY6VYv1cJqMwpJhPwBDIYPo1jTDa7vnknq3vIOt2LsSBNrlPFKGVcFW+ROA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796941210;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796941234;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:Content-Language:To:Cc:References:From:Autocrypt:Organization:
 	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=kk5PrbKaKmgd1AjCWO21LfwJWg7wnU15zEaJVmZOghA=;
-	b=G/y++epzegHwWEDYxgSoznDAH0+R9VXDHXWGjlZdpP9ZbjnAVqC7k81JvEDq627i9Mki
-	 qcnmJPEcZYP5cIz+0caYu2vYfoE6e5xjyJEx7G+JppVB4ecTgsYBoTg0x8NVQqU9edGkB
-	 vkAqQNwkclSlxc+uW4/ODReD1IPTw62xAl/p/XhXYgrh6+2e2Qjhz8141JX/cWjbzXqUA
-	 HZBkKLdAlM45krVvnplXHQ1D8sxMQUX89hKmVC2v1C1/LxaZ46LKBQL6GpnwfV9SHNZvr
-	 ESnAQwsuUpbGE7NBSbTF5TYfKu0zShrExtwffJYfbxwk1uHySw1dvy8D226IqHZyoRQ==
+	bh=0Hs/6otmpHIzIffEXCfBBLpE3oE8tL+RXwyT7u2/TSc=;
+	b=0aTR+iJ0//WtJWOQ2gU+/V8fmoPzLAn3Kbdqbaegj552RnCwtsCIBGcJEZ3rAN7G6k8C
+	 4ZLc2IIiB8qbTRKz1FZlT3deigKfvRn8doIueB9B8kDxyJa8xs2ZEElWLH0Xvkx2FsIZz
+	 FXmwLsyKg8Askb8y1N9Sf9TaOQEXcX7CUq03PVWcY6Zvq4oqh80XRi9kcHfGXNQk59mQL
+	 t3PEnEJ70uhvJLV/9iWYJ2aXXGvjMPocn1Pm6Lwh/o7lq443Yq6Ie3mHkyds1ZLHxH7JD
+	 Rxo2I6/0ALm675kUCQK7JxvsRKDcaHhRGPPIlhf6O67vVt++ur0tLy7hAhjY+B1N2Ug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="DBcZqi/G";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f3zWIm5d;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E3C8606A31D;
-	Thu, 10 Dec 2026 22:20:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36CAD606A31A;
+	Thu, 10 Dec 2026 22:20:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DBcZqi/G
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4BD221F00A13;
-	Thu, 10 Dec 2026 22:20:00 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f3zWIm5d
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B53B21F00A07;
+	Thu, 10 Dec 2026 22:20:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796941210;
-	bh=kk5PrbKaKmgd1AjCWO21LfwJWg7wnU15zEaJVmZOghA=;
+	s=k20260515; t=1796941234;
+	bh=0Hs/6otmpHIzIffEXCfBBLpE3oE8tL+RXwyT7u2/TSc=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=DBcZqi/Gue9TRdTVclCwcxoquswXZiXILbSkvq19HMlHC1fhVluMOwmw+2pBSbAE1
-	 NZqRxus/lEeJMs2c4skW4dEXdkN+hV1SCOftmWskqaPigi7x6QGGm24vYzfAdUY3oA
-	 FWM9mp1YBCfAeD7xdCDHIhaBFmsQJdsfUTShzIgQA3CLdgdj8iPp6p4s8jKoaPr//y
-	 BpvfRTzVJRGKp3ekJd1BzZ/EZNuBXIqR1dGtYDkyAlLe2heR5drZAT1pD3ySwfO4ni
-	 KjQmQ0rfBXMoG6zArkPx3fQw/yArESmm4nbDJSUjsbov+Jli/XK6BYD3/YXtvfqG3Q
-	 iWt0hgDyCrdGg==
-Message-ID: <1b2a5291-8514-4b7a-9ed7-6e743b4e6cdb@kernel.org>
-Date: Thu, 10 Dec 2026 23:19:31 +0100
+	b=f3zWIm5ddwOY7qompZ8eqH9qFIpblGKqe6sKYIjuUdl7lihPEwiDWCtNygb3Ih4m5
+	 fCSF5TyKBNC81uAyMP5kNrLeaQNylO4HaMKxr7ATTY6EDHPOpeUG4Ag1V90mA7jjmq
+	 0zIkAL7opFrBsoHzvpdu2q1MmteltVlYy/eZuZvwsMh9zDOscArB1hfi5dXh5+MNV0
+	 75kZfhYo+jGZ6nmSe8QQNmoL+HyU9UFBVNA5x+6JC2ocKoNH67EYaJAg7jXsfbghQA
+	 P6Kv1rlUCrGk9uyP/6KAwm2+3ze5UvibAgsHx41jH3aEQWsYwO0byD8pyQZIp1Z+u/
+	 mb4JWAKyxXwfQ==
+Message-ID: <211bab49-d507-4dae-8dc4-3c0fbf656380@kernel.org>
+Date: Thu, 10 Dec 2026 23:19:49 +0100
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -52,15 +52,16 @@ List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird Beta
-Subject: Re: [PATCH net 9/9] mptcp: don't resend data acked without MPTCP opts
+Subject: Re: [PATCH net 0/9] mptcp: misc fixes for v7.4-rc8
 Content-Language: fr
-To: netdev-bot+sashiko@kernel.org
-Cc: martineau@kernel.org, geliang@kernel.org, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
- horms@kernel.org, fw@strlen.de, netdev@vger.kernel.org,
- mptcp@lists.linux.dev, stable@vger.kernel.org
-References: <20261209-net-mptcp-misc-fixes-7-4-rc8-v1-9-60e7d20d3bb6@kernel.org>
- <179690877099.3148.13661439366680602974@kernel.org>
+To: Mat Martineau <martineau@kernel.org>
+Cc: Geliang Tang <geliang@kernel.org>, "David S. Miller"
+ <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>,
+ Florian Westphal <fw@strlen.de>, netdev@vger.kernel.org,
+ mptcp@lists.linux.dev, Chris Mason <mason@kernel.org>, stable@vger.kernel.org
+References: <20261209-net-mptcp-misc-fixes-7-4-rc8-v1-0-60e7d20d3bb6@kernel.org>
 From: Matthieu Baerts <matttbe@kernel.org>
 Autocrypt: addr=matttbe@kernel.org; keydata=
  xsFNBFXj+ekBEADxVr99p2guPcqHFeI/JcFxls6KibzyZD5TQTyfuYlzEp7C7A9swoK5iCvf
@@ -106,26 +107,48 @@ Autocrypt: addr=matttbe@kernel.org; keydata=
  JY6dglzGKnCi/zsmp2+1w559frz4+IC7j/igvJGX4KDDKUs0mlld8J2u2sBXv7CGxdzQoHaz
  lzVbFe7fduHbABmYz9cefQpO7wDE/Q==
 Organization: NGI0 Core
-In-Reply-To: <179690877099.3148.13661439366680602974@kernel.org>
+In-Reply-To: <20261209-net-mptcp-misc-fixes-7-4-rc8-v1-0-60e7d20d3bb6@kernel.org>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
 Hello,
 
-On 10/12/2026 14:19, netdev-bot+sashiko@kernel.org wrote:
-> [Severity: Low]
-> Can MPTCP_JOINED still be clear here after the peer already considers a
-> join established?
+On 09/12/2026 13:28, Matthieu Baerts (NGI0) wrote:
+> Here are some unrelated fixes:
+> 
+> - Patch 1: in a memory shortage, retry pushing the data left unsent, not
+>   to stall an idle connection. A fix for a fix introduced in v6.19 and
+>   backported to v6.1.
+> 
+> - Patch 2: after a fallback to TCP, send a reset when closing with
+>   unread data, as TCP does: the peer got a truncated stream, followed by
+>   EOF. A fix for a fix introduced in v6.18 and backported to v6.1.
+> 
+> - Patch 3: start the close timeout when only the initial subflow is
+>   left, and has been shut down, e.g. after a FIN without DATA_FIN:
+>   send() or recv() calls stayed blocked for good. A fix for a fix
+>   introduced in v6.6 and backported to v6.1.
+> 
+> - Patch 4: with SYN cookies, do not let ACKs without MP_JOIN fill the
+>   accept queue of the listener of a port-based endpoint: new subflows
+>   were then refused, and the netns pinned. A fix for v5.12.
+> 
+> - Patch 5: close a subflow reset because of a bad mapping, not to keep
+>   the connection without subflow, and blocked, for good. A fix for
+>   v5.12.
+> 
+> - Patch 6: after an MP_FAIL, send the infinite mapping in a single
+>   segment, not to stall the connection. A fix for v5.19.
+> 
+> - Patches 7-9: do not fall back to TCP while old data is in flight, and
+>   stop resending data to a peer that fell back: when a middlebox removed
+>   the MPTCP options, the stream could be silently corrupted, with data
+>   delivered twice, or more. Fixes for v5.19, and for a fix introduced in
+>   v6.12 and backported to v5.15.
 
-(...)
-
-> Some peers may omit non-advancing Data ACKs once they see the join
-> established, as RFC 8684 sections 3.3.2 and 3.7 allow. Linux always
-> sends the DSS ack, so this needs a different peer implementation.
-
-Indeed, plus old data resent during this short window. Only this subflow
-would then be reset, not the connection: this can be improved later if
-needed.
+TL;DR regarding Clashiko reviews: none of them are regressions caused by
+the series. Some old bugs already in MPTCP tree that will come later and
+an "incomplete fix" that can be addressed later on.
 
 Cheers,
 Matt
