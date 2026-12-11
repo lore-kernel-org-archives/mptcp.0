@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797022610;
-	b=hnju5Yhj+1cHzKXW169VWUIVFrnRC3I/xIwzhmLVMrkZIHO6WaeDUrDbhVwhuz3Jr2Kj
-	 fPkMAJt6iEBsNzW1mdgdSqKqjfvhOIk4ReWxMhQ8iBjHvKSUPk43ZgOCAoXanpU4hZ/XR
-	 a2HezmcXtqVYGQwQ0D+IiVRdFpvNG9ggFsJLMk4DtY81Jw+tSdoCKGPmXsnjWqHR+HMS6
-	 lq1AhtthholgT7hq28s8rhwbYpXZNWt79Iolr3qeuVOP9ie2DmvZFG2NAmDTKz7crNTSC
-	 mqWqbUCcLBLF/yaUNpSzwRoxwJXAA+8jAdxp1rVYxsRm5+hjccvj7BN+D3DWDA4Aqww==
+	t=1797022611;
+	b=KRcOoO7LGGeYMegQjorcKAd0vCsPsPxEOJUkR7YdLhkCGetR4wwKaPQc2u9desvhhxq7
+	 dbvvV8Oj31Zzsw8leW+6HeMXD/EUlohu+NeLEeqSDVRWpyltiDEdit3Tm7624kXmPAbFK
+	 Cjuflyc2c3JnmaKFQ351HZP29FhbCl+LLxxN4ycY3wR8DGqrbVbDyosdDGdFRddXErvbb
+	 yLYBls1WEK26K1xrvzZlpNoXoirdqaUtqvxLqo1wcIDwEd5goZ2/GGwZuilLfKMN7uye/
+	 RjDlh6+3cxt5ZukASwUWGGUi9AWrqep4cHFEVZJGttF5LmaST1pHgqHMue/UUL85AuA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797022610;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797022611;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=IzbjAhavXKYHTY+d4MUjbq7EsPDei9Sbxbg1puvUvjY=;
-	b=bGeW5uU4rk0JR2rxIypANOEVt9/FbBFBUpnpR+5CcdecgAtBRB1ZMGr/Pw5I51rwUBTz
-	 TVjgOBqPOHZsU7fybFE+GdhInzesWveC/+8xHD/alMSigO6Rs00BxcAVUb83u+IZ39/qG
-	 0oaVzeK+oXK+3tUSkY2flumUICxdisfmBXUJlHBW7yqn4az02OqafohwJdHArer65up8o
-	 J0Kde/H76EAbFV9nDNyyA8pE+0fZDqzT3QXhIT4r0xWm8K/K2mT1b2CXyB0NgBBMplVdb
-	 uLwxHC7DMCNkuG+LTP5IWyanSFpeXX1wUD+aPcFbVf9/3p6HeXPGoPW80GG8Vj82mFQ==
+	bh=u2BQH9JMzSfs2v2DrwdtZkUe3xJtNTzCkb1AGs5TZvQ=;
+	b=PAaKgWPX4TrF300CG1E9UQuxd+IdazvgwHp6jTOhwFnEkcJXJ68Pa4R6ADyv4Ge+w1rS
+	 edvo2LRsLphkivZK9yzN8ErQyEEhxZZVqNR1HKM8OEvJwQrbLieRRm1kvaRZSCsIKevrU
+	 ecqvhqNXE2ohEEX96Q0y+/SOFSAtvNJFpbhh+kqxBsG7BgttCo5PCz8yFHJyxqyYfpIPH
+	 ENU5rmxafw+ZPmWt8Nzl+/zQ1hL37HqyuV9BwkEu+X0AV/XyqWyoBTiuuNzKxBQBw2h6Y
+	 IYnFNnogS2et2yJtQ077ZFsKr78i3/NgMg9Y6XzfHgKxdS/gIU9vmv8k4tgt9epgqHQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g1NmftN0;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iSQfsCMm;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A091E606A325
-	for <mptcp@lists.linux.dev>; Fri, 11 Dec 2026 20:56:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39657606A325
+	for <mptcp@lists.linux.dev>; Fri, 11 Dec 2026 20:56:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g1NmftN0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 16D2E1F0156A;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iSQfsCMm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DF3E61F0156A;
 	Fri, 11 Dec 2026 20:56:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797022610;
-	bh=IzbjAhavXKYHTY+d4MUjbq7EsPDei9Sbxbg1puvUvjY=;
+	s=k20260515; t=1797022611;
+	bh=u2BQH9JMzSfs2v2DrwdtZkUe3xJtNTzCkb1AGs5TZvQ=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=g1NmftN0TJDb6LmjCVyJYZ5bcZChlCm9FlF17RHGzLr+K7mXu6R+eEIOzTmiIs4G4
-	 GwBzr+4OzjYTtZxOjTxWFAjIBfxxCBHIlplKyJe0AH2FcD9fTeBmLc7Ni2SGAfURcq
-	 dSPvrp2baE6fHLEH72gU2fDicb5ma+aMsG+hROEpmDZfukIJu8D/7e20yCvKD73z04
-	 sV0rxrmSsRz+ybIuzWz1f1Z7oiFuAix46BEoe7ELX1rEWllMVF26k3UT6JO0i5xMA7
-	 ZHrJh7Rq+3D0WM8Fm+ZK1PUHNOt/ezSuJ/rs8tffXozqrIpb3n99KnYntbGAsYd14z
-	 augR0y1YRH+dg==
-Subject: Re: [PATCH mptcp-next v16 06/12] selftests: net: msg_zerocopy: add
- MPTCP support
+	b=iSQfsCMmhQCDdrIEYnu+FXSw+mejRuAgRmu9AP7dDQveJGEuUiu9DY9HoCOa9GRoZ
+	 5i/8Kg/gKatRz1mHhctqblB2SIILpBJtSnxbVlL+CGQcAXb0PucPW8NKZO6Nd8WeDg
+	 auQCL047EeYLgnniV3IW/SNMY96taabRX48/60SA3K5iMPAIPcmSbfb29+Hy1UFOJS
+	 yOuKvBAXGbvKl7dJtQpAPcFmfNsEZWIirAnXaGfyC6jFMLpD1SkhwfBdSuOpFj4jUK
+	 PDT0ffi8LI+g2sweXnnePIourbnfdqREixOuP9gpO+VHFFd1Ahpehqoe54Fz3BGjIW
+	 kCccc4hNq4plw==
+Subject:
+ Re: [PATCH mptcp-next v16 07/12] selftests: mptcp: cover msg_zerocopy test
 From: netdev-bot+sashiko@kernel.org
 To: geliang@kernel.org
 Cc: mptcp@lists.linux.dev, kuba@kernel.org
-Date: Fri, 11 Dec 2026 20:56:49 +0000
-Message-ID: <179702260960.3145.16022258637498561631@kernel.org>
-In-Reply-To: <fe5bf0f58ccdb59ec5fa3b87ea4393b67cf9d73b.1796884991.git.tanggeliang@kylinos.cn>
-References: <fe5bf0f58ccdb59ec5fa3b87ea4393b67cf9d73b.1796884991.git.tanggeliang@kylinos.cn>
+Date: Fri, 11 Dec 2026 20:56:50 +0000
+Message-ID: <179702261045.3145.10487203145550442387@kernel.org>
+In-Reply-To: <72a357d0b405f4c49289c6febb466360f0c927c8.1796884991.git.tanggeliang@kylinos.cn>
+References: <72a357d0b405f4c49289c6febb466360f0c927c8.1796884991.git.tanggeliang@kylinos.cn>
 X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -73,150 +73,113 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] The new 'sg off' round at the end of
-  tools/testing/selftests/net/msg_zerocopy.sh does not test the non-SG…
-- [Low] In the default (no-argument) suite of
-  tools/testing/selftests/net/msg_zerocopy.sh, the new MPTCP sub-runs…
+- [Medium] The new wrapper
+  tools/testing/selftests/net/mptcp/msg_zerocopy.sh reports…
+- [Low] The wrapper's pass/fail mapping cannot see the net script's
+  internal skip of the 'sg off' round.
 
 --
 
-selftests: net: msg_zerocopy: add MPTCP support
+selftests: mptcp: cover msg_zerocopy test
 
-This adds an "mptcp" mode to the msg_zerocopy selftest, plus a "check"
-mode that probes MPTCP socket creation and SO_ZEROCOPY support. The
-script runs the IPv4 and IPv6 MPTCP tests in the default suite. For tcp
-and mptcp it also adds an extra zerocopy round with SG turned off on the
-veth pair.
+This adds a wrapper under selftests/net/mptcp that runs
+../msg_zerocopy.sh in tcp and mptcp modes for IPv4 and IPv6. Each run is
+reported as a TAP result through mptcp_lib_result_code. The Makefile now
+builds msg_zerocopy from ../msg_zerocopy.c and installs the net script.
 
-> diff --git a/tools/testing/selftests/net/msg_zerocopy.sh b/tools/testing/selftests/net/msg_zerocopy.sh
-> index 28178a38a4e7b..7ad9ae177b7b8 100755
-> --- a/tools/testing/selftests/net/msg_zerocopy.sh
-> +++ b/tools/testing/selftests/net/msg_zerocopy.sh
-> @@ -32,13 +32,21 @@ if [[ "$#" -eq "0" ]]; then
->  	$0 4 udp -t 1 || ret=1
->  	$0 6 udp -t 1 || ret=1
->  
-> +	rc=0
-> +	$0 4 mptcp -t 1 || rc=$?
-> +	[[ "${rc}" == "0" || "${rc}" == "4" ]] || ret=1
+> diff --git a/tools/testing/selftests/net/mptcp/msg_zerocopy.sh b/tools/testing/selftests/net/mptcp/msg_zerocopy.sh
+> new file mode 100755
+> index 0000000000000..6ed81993c00bc
+> --- /dev/null
+> +++ b/tools/testing/selftests/net/mptcp/msg_zerocopy.sh
+> @@ -0,0 +1,35 @@
+> +#!/bin/bash
+> +# SPDX-License-Identifier: GPL-2.0
 > +
-> +	rc=0
-> +	$0 6 mptcp -t 1 || rc=$?
-> +	[[ "${rc}" == "0" || "${rc}" == "4" ]] || ret=1
+> +. "$(dirname "${0}")/mptcp_lib.sh"
 > +
->  	[[ "$ret" == "0" ]] && echo "OK. All tests passed"
->  	exit $ret
+> +mptcp_lib_check_mptcp
+> +mptcp_lib_check_tools ip
 
 [Severity: Low]
-If either MPTCP sub-run exits with 4, ret stays 0. The default suite
-then prints "OK. All tests passed" and exits 0.
+Can the wrapper see when the net script skips the "sg off" round?
 
-Take a kernel without CONFIG_MPTCP, or one without MPTCP SO_ZEROCOPY
-support. Wouldn't the net selftest run report the same PASS there as on
-a kernel where the MPTCP zerocopy tests actually ran? The only sign of
-the skip is the "SKIP: MPTCP ..." line printed by the sub-run.
+The tail of tools/testing/selftests/net/msg_zerocopy.sh does this:
 
-The commit message says:
+    if [[ "${TXMODE}" == "tcp" || "${TXMODE}" == "mptcp" ]]; then
+        if ip netns exec "${NS1}" ethtool -K "${DEV}" sg off 2>/dev/null &&
+           ip netns exec "${NS2}" ethtool -K "${DEV}" sg off 2>/dev/null; then
+            ...
+            do_test "-z ${EXTRA_ARGS}"
+        else
+            echo "SKIP: sg off round (ethtool failed to disable SG)"
+        fi
+    fi
 
-    The default suite treats exit 4 as a skip and any other failure as
-    an error.
+If ethtool is not installed, or fails in either namespace, ret is left
+alone and the script exits 0.
 
-In practice the skip is counted as a pass. Could the final summary line
-say that some subtests were skipped?
+The wrapper only checks for ip, and it treats only rc == KSFT_SKIP as a
+skip. So this case gets recorded as a plain "ok" for
+"msg_zerocopy mptcp IPv<fam>", with no "# SKIP" marker. That holds even
+when SELFTESTS_MPTCP_LIB_EXPECT_ALL_FEATURES=1 is set.
 
-A later patch in the series, "selftests: mptcp: cover msg_zerocopy
-test", adds a separate wrapper under net/mptcp/ that reports skips for
-each subtest through TAP. The net/ default suite is still the same at
-the end of the series.
+Coverage of the non-SG MPTCP zerocopy path can therefore drop out while
+the TAP output still reads as a full pass. Should ethtool be checked
+here, or should the partial skip be reported some other way?
 
-[ ... ]
-
-> @@ -143,8 +175,8 @@ do_test() {
->  		-S "${SADDR}" -D "${DADDR}" ${ARGS} "${TXMODE}" -Z 0 || ret=1
->  	wait
->  
-> -	# next test is unconnected tx to dummy0, cannot exercise with tcp
-> -	[[ "${TXMODE}" == "tcp" ]] && return
-> +	# next test is unconnected tx to dummy0, cannot exercise with tcp/mptcp
-> +	[[ "${TXMODE}" == "tcp" || "${TXMODE}" == "mptcp" ]] && return
-
-[ ... ]
-
-> @@ -158,4 +190,14 @@ do_test() {
->  do_test "${EXTRA_ARGS}"
->  do_test "-z ${EXTRA_ARGS}"
->  
-> +if [[ "${TXMODE}" == "tcp" || "${TXMODE}" == "mptcp" ]]; then
-> +	if ip netns exec "${NS1}" ethtool -K "${DEV}" sg off 2>/dev/null &&
-> +	   ip netns exec "${NS2}" ethtool -K "${DEV}" sg off 2>/dev/null; then
-> +		echo -e "\nipv${IP} ${TXMODE} sg off\n"
-> +		do_test "-z ${EXTRA_ARGS}"
+> +
+> +cd "$(dirname "${0}")" || exit ${KSFT_FAIL}
+> +
+> +ret=${KSFT_SKIP}
+> +
+> +for fam in 4 6; do
+> +	for proto in tcp mptcp; do
+> +		rc=0
+> +		../msg_zerocopy.sh "${fam}" "${proto}" -t 1 || rc=$?
+> +		case "${rc}" in
+> +		"${KSFT_PASS}")
+> +			mptcp_lib_result_code "${KSFT_PASS}" "msg_zerocopy ${proto} IPv${fam}"
 
 [Severity: Medium]
-Does this round reach the path that the commit message describes as "to
-cover the non-SG fallback path"?
+Would this PASS for the mptcp runs catch a regression where MPTCP zerocopy
+completions stop arriving?
 
-ethtool -K sg off only clears NETIF_F_SG in dev->features. For TCP
-sockets, and so for MPTCP subflows too, sk_setup_caps() sets it again in
-sk_route_caps:
+For TXMODE tcp and mptcp, do_test() in ../msg_zerocopy.sh runs only the
+tx-rx case with "-Z 0". It then returns before the tx-only case, which is
+the only one that runs with "-Z 1":
 
-net/core/sock.c:sk_setup_caps() {
-    ...
-	sk->sk_route_caps = dev->features;
-	if (sk_is_tcp(sk)) {
-		...
-		sk->sk_route_caps |= NETIF_F_GSO;
-		...
-	}
-	if (sk->sk_route_caps & NETIF_F_GSO)
-		sk->sk_route_caps |= NETIF_F_GSO_SOFTWARE;
-	...
-	if (sk_can_gso(sk)) {
-		if (dst->header_len && !xfrm_dst_offload_ok(dst)) {
-			...
-		} else {
-			sk->sk_route_caps |= NETIF_F_SG | NETIF_F_HW_CSUM;
-    ...
-}
+    ip netns exec "${NS1}" "${BIN}" ... "${TXMODE}" -Z 0 || ret=1
+    wait
 
-NETIF_F_GSO_SOFTWARE includes TSO/TSO6, so sk_can_gso() is true for
-SKB_GSO_TCPV4 and SKB_GSO_TCPV6. Only sk_gso_disabled (TCP-MD5/AO) or an
-xfrm dst would stop this, and this test sets up neither.
+    # next test is unconnected tx to dummy0, cannot exercise with tcp/mptcp
+    [[ "${TXMODE}" == "tcp" || "${TXMODE}" == "mptcp" ]] && return
 
-Both zerocopy decisions read sk_route_caps, not the device features:
+In msg_zerocopy.c, the ee_code check that sets exitcode only runs on
+notifications that actually arrive. When notifications are missing,
+do_recv_remaining_completions() just prints a message and leaves exitcode
+at 0:
 
-net/ipv4/tcp.c:tcp_sendmsg_locked() {
-    ...
-			if (sk->sk_route_caps & NETIF_F_SG)
-				zc = MSG_ZEROCOPY;
-			else
-				uarg_to_msgzc(uarg)->zerocopy = 0;
-    ...
-}
+    if (completions < expected_completions)
+        fprintf(stderr, "missing notifications: %lu < %lu\n",
+            completions, expected_completions);
 
-net/mptcp/protocol.c:mptcp_sendmsg_frag() {
-    ...
-	zc = dfrag->ubuf && (ssk->sk_route_caps & NETIF_F_SG);
-    ...
-}
+The background receiver is reaped by a bare "wait", which returns 0 no
+matter how the receiver exited.
 
-So does this round just run the normal SG zerocopy path again while
-printing "sg off"?
+So if the MPTCP sendmsg path accepts MSG_ZEROCOPY but never queues
+errqueue completions, or silently does a plain copy, the sender still
+exits 0. The net script then exits 0 and this wrapper records
+"msg_zerocopy mptcp IPv<fam>" as ok.
 
-The pass condition also can't tell the two paths apart. For tcp and
-mptcp, do_test() only runs the tx-rx case with -Z 0 and returns before
-the tx-only -Z 1 case. Locally delivered packets already get a COPIED
-notification on the SG path, so a broken non-SG fallback would pass the
-same way.
+Could the sender treat missing notifications as an error, or could the
+receiver's exit status be checked, so this test can catch that kind of
+regression?
 
-The code is the same at the end of the series. Should this round be
-reworked so it reaches the non-SG branch, or should the commit message
-be changed?
+> +			[[ "${ret}" == "${KSFT_FAIL}" ]] || ret=${KSFT_PASS}
+> +			;;
 
-> +	else
-> +		echo "SKIP: sg off round (ethtool failed to disable SG)"
-> +	fi
-> +fi
+[ ... ]
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/cover.1796884991.git.tanggeliang%40kylinos.cn
