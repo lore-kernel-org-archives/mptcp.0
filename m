@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797022611;
-	b=KRcOoO7LGGeYMegQjorcKAd0vCsPsPxEOJUkR7YdLhkCGetR4wwKaPQc2u9desvhhxq7
-	 dbvvV8Oj31Zzsw8leW+6HeMXD/EUlohu+NeLEeqSDVRWpyltiDEdit3Tm7624kXmPAbFK
-	 Cjuflyc2c3JnmaKFQ351HZP29FhbCl+LLxxN4ycY3wR8DGqrbVbDyosdDGdFRddXErvbb
-	 yLYBls1WEK26K1xrvzZlpNoXoirdqaUtqvxLqo1wcIDwEd5goZ2/GGwZuilLfKMN7uye/
-	 RjDlh6+3cxt5ZukASwUWGGUi9AWrqep4cHFEVZJGttF5LmaST1pHgqHMue/UUL85AuA==
+	t=1797022612;
+	b=AKJU7lG1n1XHmd9hpaCpdqksE/P2NO31DprN9ZixdyYEtlQlyDgiA62EFoFgG6PO5HNT
+	 /xB9tTwplYqZrfOuiCOO9Kwgl5mDffsnWvbrOHSstzzpoVdHpQDziRsa7dG1vU6RSVWlQ
+	 r1UHDWzdTrpuwl5fDeRH8MGg9SBor0hfw2q2rWZPufw367TK4S+KxxeHe6LK0GcBr4UO2
+	 e7VJJccmZaRwimrNsrn+Q68kmqnoUSdSOWoWTHx/oh2rgSBik1XMniQBT5XTWwM4rtQzg
+	 znxSCBWIk/uPJFwwRl481hCxc5/9/+g5pkrRB5ImFW0n8D2Ld5pBgDPE83B2SHiI5Yw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797022611;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797022612;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=u2BQH9JMzSfs2v2DrwdtZkUe3xJtNTzCkb1AGs5TZvQ=;
-	b=PAaKgWPX4TrF300CG1E9UQuxd+IdazvgwHp6jTOhwFnEkcJXJ68Pa4R6ADyv4Ge+w1rS
-	 edvo2LRsLphkivZK9yzN8ErQyEEhxZZVqNR1HKM8OEvJwQrbLieRRm1kvaRZSCsIKevrU
-	 ecqvhqNXE2ohEEX96Q0y+/SOFSAtvNJFpbhh+kqxBsG7BgttCo5PCz8yFHJyxqyYfpIPH
-	 ENU5rmxafw+ZPmWt8Nzl+/zQ1hL37HqyuV9BwkEu+X0AV/XyqWyoBTiuuNzKxBQBw2h6Y
-	 IYnFNnogS2et2yJtQ077ZFsKr78i3/NgMg9Y6XzfHgKxdS/gIU9vmv8k4tgt9epgqHQ==
+	bh=qisEjKlCiOlQ2y9CHgYAAVW5uIpYSU9HQD0KhjNot1A=;
+	b=qdIgk6LlX6bv51AfvI4I5g3/Y+T9OWaiYtyugDMEr2Jsx1ntNr30yFRNr/D9ACajmVpS
+	 6kJhZzQyEinXfQoADj2sXY9E6TuZoF+NLRlTNSF2B7gNRyuLKCNuORf53n6OlIgs16k0d
+	 gnnfW3vHlXVgVBHNyABmIrLQIXaXKK9070AtCfOuoFl1utY8rB3TPtEQlm0aWYqRuHhBw
+	 cAfYvBJU9N3alDn/RCwESkoBYbU28713zlEHIo13GPnTidLmvUpEOEkl3WQEk8EL6BC07
+	 YzHj0OcTSQx5zsIbwgDmION1yfDM/+oZ7Ln5/6FW8Bkc8YWgeE4flFHpXU+H66U0sDQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iSQfsCMm;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h8wbUQ+y;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39657606A325
-	for <mptcp@lists.linux.dev>; Fri, 11 Dec 2026 20:56:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EE04606A31D
+	for <mptcp@lists.linux.dev>; Fri, 11 Dec 2026 20:56:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iSQfsCMm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DF3E61F0156A;
-	Fri, 11 Dec 2026 20:56:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h8wbUQ+y
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AF33A1F0156A;
+	Fri, 11 Dec 2026 20:56:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797022611;
-	bh=u2BQH9JMzSfs2v2DrwdtZkUe3xJtNTzCkb1AGs5TZvQ=;
+	bh=qisEjKlCiOlQ2y9CHgYAAVW5uIpYSU9HQD0KhjNot1A=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=iSQfsCMmhQCDdrIEYnu+FXSw+mejRuAgRmu9AP7dDQveJGEuUiu9DY9HoCOa9GRoZ
-	 5i/8Kg/gKatRz1mHhctqblB2SIILpBJtSnxbVlL+CGQcAXb0PucPW8NKZO6Nd8WeDg
-	 auQCL047EeYLgnniV3IW/SNMY96taabRX48/60SA3K5iMPAIPcmSbfb29+Hy1UFOJS
-	 yOuKvBAXGbvKl7dJtQpAPcFmfNsEZWIirAnXaGfyC6jFMLpD1SkhwfBdSuOpFj4jUK
-	 PDT0ffi8LI+g2sweXnnePIourbnfdqREixOuP9gpO+VHFFd1Ahpehqoe54Fz3BGjIW
-	 kCccc4hNq4plw==
-Subject:
- Re: [PATCH mptcp-next v16 07/12] selftests: mptcp: cover msg_zerocopy test
+	b=h8wbUQ+yGdZxBT+EwcT0Wy5kKF4uC+P4z1JwZUAhzx0aN3CYXkVAaMGEtWeV32wci
+	 gi5lrzU2DX7b/AXW3W8rmWwJC+ulsVLQQOvr2zEDyRCwJAPu7kxSasj4nfqZlA2ULU
+	 tWSaNxTw0Cqur6EbL6MuWtCTjRK8fVHVQVDRQoHolxfzA50675UQrSHu8yndUn+VCZ
+	 X2DCebdC6i+SBoNTSEuKqbAEZcQtajQAYLXyYZtXXt5oH1i+xiOulVIi3V1a8c6e0k
+	 +vrmEWxprfI0oTJ/IgYLrBDOsO7t2wz1n/TDFavmpD8bAprywBqjXI+CIijhFL0vFe
+	 +reQG6sGxr8aw==
+Subject: Re: [PATCH mptcp-next v16 08/12] mptcp: fix RECVERR disable racing
+ with errqueue splice
 From: netdev-bot+sashiko@kernel.org
 To: geliang@kernel.org
 Cc: mptcp@lists.linux.dev, kuba@kernel.org
-Date: Fri, 11 Dec 2026 20:56:50 +0000
-Message-ID: <179702261045.3145.10487203145550442387@kernel.org>
-In-Reply-To: <72a357d0b405f4c49289c6febb466360f0c927c8.1796884991.git.tanggeliang@kylinos.cn>
-References: <72a357d0b405f4c49289c6febb466360f0c927c8.1796884991.git.tanggeliang@kylinos.cn>
-X-sashiko-severity: Medium
+Date: Fri, 11 Dec 2026 20:56:51 +0000
+Message-ID: <179702261126.3145.9009785117299301622@kernel.org>
+In-Reply-To: <11cd29508c03901e4d0bc68f2467a1db0e944ab5.1796884991.git.tanggeliang@kylinos.cn>
+References: <11cd29508c03901e4d0bc68f2467a1db0e944ab5.1796884991.git.tanggeliang@kylinos.cn>
+X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: mptcp@lists.linux.dev
@@ -62,124 +62,91 @@ List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 1
+Low priority / nit picks for your consideration:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] The new wrapper
-  tools/testing/selftests/net/mptcp/msg_zerocopy.sh reports…
-- [Low] The wrapper's pass/fail mapping cannot see the net script's
-  internal skip of the 'sg off' round.
+- [Low] The race this commit message describes cannot happen at this
+  commit or at the commit named in its Fixes: tag (4166a0722a9a).
 
 --
 
-selftests: mptcp: cover msg_zerocopy test
+mptcp: fix RECVERR disable racing with errqueue splice
 
-This adds a wrapper under selftests/net/mptcp that runs
-../msg_zerocopy.sh in tcp and mptcp modes for IPv4 and IPv6. Each run is
-reported as a TAP result through mptcp_lib_result_code. The Makefile now
-builds msg_zerocopy from ../msg_zerocopy.c and installs the net script.
+This patch adds a second purge of the msk error queue in
+mptcp_setsockopt_recverr(). The purge runs under lock_sock(), after the
+subflow RECVERR bits have been cleared. It is meant to close a window in
+which a softirq splice could leave a stale error on the msk after
+IP_RECVERR/IPV6_RECVERR is disabled.
 
-> diff --git a/tools/testing/selftests/net/mptcp/msg_zerocopy.sh b/tools/testing/selftests/net/mptcp/msg_zerocopy.sh
-> new file mode 100755
-> index 0000000000000..6ed81993c00bc
-> --- /dev/null
-> +++ b/tools/testing/selftests/net/mptcp/msg_zerocopy.sh
-> @@ -0,0 +1,35 @@
-> +#!/bin/bash
-> +# SPDX-License-Identifier: GPL-2.0
-> +
-> +. "$(dirname "${0}")/mptcp_lib.sh"
-> +
-> +mptcp_lib_check_mptcp
-> +mptcp_lib_check_tools ip
-
-[Severity: Low]
-Can the wrapper see when the net script skips the "sg off" round?
-
-The tail of tools/testing/selftests/net/msg_zerocopy.sh does this:
-
-    if [[ "${TXMODE}" == "tcp" || "${TXMODE}" == "mptcp" ]]; then
-        if ip netns exec "${NS1}" ethtool -K "${DEV}" sg off 2>/dev/null &&
-           ip netns exec "${NS2}" ethtool -K "${DEV}" sg off 2>/dev/null; then
-            ...
-            do_test "-z ${EXTRA_ARGS}"
-        else
-            echo "SKIP: sg off round (ethtool failed to disable SG)"
-        fi
-    fi
-
-If ethtool is not installed, or fails in either namespace, ret is left
-alone and the script exits 0.
-
-The wrapper only checks for ip, and it treats only rc == KSFT_SKIP as a
-skip. So this case gets recorded as a plain "ok" for
-"msg_zerocopy mptcp IPv<fam>", with no "# SKIP" marker. That holds even
-when SELFTESTS_MPTCP_LIB_EXPECT_ALL_FEATURES=1 is set.
-
-Coverage of the non-SG MPTCP zerocopy path can therefore drop out while
-the TAP output still reads as a full pass. Should ethtool be checked
-here, or should the partial skip be reported some other way?
-
-> +
-> +cd "$(dirname "${0}")" || exit ${KSFT_FAIL}
-> +
-> +ret=${KSFT_SKIP}
-> +
-> +for fam in 4 6; do
-> +	for proto in tcp mptcp; do
-> +		rc=0
-> +		../msg_zerocopy.sh "${fam}" "${proto}" -t 1 || rc=$?
-> +		case "${rc}" in
-> +		"${KSFT_PASS}")
-> +			mptcp_lib_result_code "${KSFT_PASS}" "msg_zerocopy ${proto} IPv${fam}"
-
-[Severity: Medium]
-Would this PASS for the mptcp runs catch a regression where MPTCP zerocopy
-completions stop arriving?
-
-For TXMODE tcp and mptcp, do_test() in ../msg_zerocopy.sh runs only the
-tx-rx case with "-Z 0". It then returns before the tx-only case, which is
-the only one that runs with "-Z 1":
-
-    ip netns exec "${NS1}" "${BIN}" ... "${TXMODE}" -Z 0 || ret=1
-    wait
-
-    # next test is unconnected tx to dummy0, cannot exercise with tcp/mptcp
-    [[ "${TXMODE}" == "tcp" || "${TXMODE}" == "mptcp" ]] && return
-
-In msg_zerocopy.c, the ee_code check that sets exitcode only runs on
-notifications that actually arrive. When notifications are missing,
-do_recv_remaining_completions() just prints a message and leaves exitcode
-at 0:
-
-    if (completions < expected_completions)
-        fprintf(stderr, "missing notifications: %lu < %lu\n",
-            completions, expected_completions);
-
-The background receiver is reaped by a bare "wait", which returns 0 no
-matter how the receiver exited.
-
-So if the MPTCP sendmsg path accepts MSG_ZEROCOPY but never queues
-errqueue completions, or silently does a plain copy, the sender still
-exits 0. The net script then exits 0 and this wrapper records
-"msg_zerocopy mptcp IPv<fam>" as ok.
-
-Could the sender treat missing notifications as an error, or could the
-receiver's exit status be checked, so this test can catch that kind of
-regression?
-
-> +			[[ "${ret}" == "${KSFT_FAIL}" ]] || ret=${KSFT_PASS}
-> +			;;
+> mptcp_setsockopt_recverr() purges the msk error queue before taking
+> lock_sock(), but the subflow RECVERR bits are cleared later. In
+> between, a softirq error report can still splice an error skb to the
+> msk, leaving a stale error after IP_RECVERR/IPV6_RECVERR is disabled.
 
 [ ... ]
+
+> Fixes: 4166a0722a9a ("mptcp: propagate RECVERR sockopts to subflows")
+
+> diff --git a/net/mptcp/sockopt.c b/net/mptcp/sockopt.c
+> index 641d0e789796b..22a00eb003afd 100644
+> --- a/net/mptcp/sockopt.c
+> +++ b/net/mptcp/sockopt.c
+> @@ -506,6 +506,8 @@ static int mptcp_setsockopt_recverr(struct mptcp_sock *msk, int level,
+>  
+>  	ret = mptcp_setsockopt_all_sf(msk, level, optname,
+>  				      KERNEL_SOCKPTR(&val), sizeof(val));
+> +	if (!val && (optname == IP_RECVERR || optname == IPV6_RECVERR))
+> +		skb_errqueue_purge(&sk->sk_error_queue);
+
+[Severity: Low]
+Can the race in the commit message actually happen at this commit, or at
+4166a0722a9a?
+
+At this point in the tree, __mptcp_subflow_splice_errqueue() is the only
+code that moves subflow errors onto the msk. It forwards only the skbs that
+pass this filter:
+
+net/mptcp/protocol.c:mptcp_errqueue_skb_forwardable() {
+	/* Subflow-level ICMP errors are dropped: the legacy RECVERR ABI
+	 * cannot convey their per-subflow peer identity.
+	 */
+	return SKB_EXT_ERR(skb)->ee.ee_origin == SO_EE_ORIGIN_TIMESTAMPING;
+}
+
+ICMP, ICMP6 and LOCAL errors are freed with kfree_skb() instead. The only
+other thing that queues to the msk errqueue is MSG_ZEROCOPY completion.
+msg_zerocopy_realloc() is called on the msk, so those entries carry
+SO_EE_ORIGIN_ZEROCOPY.
+
+skb_errqueue_purge() skips both of those origins:
+
+	if (SKB_EXT_ERR(skb)->ee.ee_origin == SO_EE_ORIGIN_ZEROCOPY ||
+	    SKB_EXT_ERR(skb)->ee.ee_origin == SO_EE_ORIGIN_TIMESTAMPING)
+		continue;
+
+So it looks like the new skb_errqueue_purge() call never finds anything to
+remove here. The same goes for the first purge in do_ip_setsockopt(), and
+the gap between the two purges cannot leave a stale error.
+
+The window seems to open only with the later patch "mptcp: forward ICMP
+errors to the msk error queue". That patch makes
+mptcp_errqueue_skb_forwardable() also forward SO_EE_ORIGIN_ICMP/ICMP6 skbs
+from msk->first when the subflow RECVERR bit is set. With that patch
+applied, an ICMP skb can be spliced after ip_setsockopt() purges the msk
+queue but before mptcp_setsockopt_all_sf() clears the subflow bits. At that
+point the added purge does real work.
+
+With the full series applied, the code itself looks correct. Should this
+change be folded into, or placed after, "mptcp: forward ICMP errors to the
+msk error queue", with the Fixes: tag dropped? As written, the tag marks a
+no-op as a net/stable candidate for a race that 4166a0722a9a does not have.
+
+>  	release_sock(sk);
+>  	return ret;
+>  }
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/cover.1796884991.git.tanggeliang%40kylinos.cn
