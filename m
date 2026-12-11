@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797022612;
-	b=AKJU7lG1n1XHmd9hpaCpdqksE/P2NO31DprN9ZixdyYEtlQlyDgiA62EFoFgG6PO5HNT
-	 /xB9tTwplYqZrfOuiCOO9Kwgl5mDffsnWvbrOHSstzzpoVdHpQDziRsa7dG1vU6RSVWlQ
-	 r1UHDWzdTrpuwl5fDeRH8MGg9SBor0hfw2q2rWZPufw367TK4S+KxxeHe6LK0GcBr4UO2
-	 e7VJJccmZaRwimrNsrn+Q68kmqnoUSdSOWoWTHx/oh2rgSBik1XMniQBT5XTWwM4rtQzg
-	 znxSCBWIk/uPJFwwRl481hCxc5/9/+g5pkrRB5ImFW0n8D2Ld5pBgDPE83B2SHiI5Yw==
+	b=B+poHJdMNPgbLYzjZswGhBkesL68AJoNuZ7NzeTX6LGAUBesrk/Azfz54jrXoykmQkgD
+	 rLy0LqH+pmiPQX9Fl6j0jcx1zo7VumzE6Vyb7KF2hZg7k2rcGyBMqomQjYgtvX/C7Rf7R
+	 OkhRwNs9XmWcxrKhUINDCtNAm3VmReQ10tlVnXZGZ7Q4noeLNUFyQTI+MEEHRAI30CoQU
+	 U2SzSUEqcyEwOkRABWiCPb0LlqOYvklHxbg9TvPMf7vp6k1XPOuIylAki8Zgx4pX7uKXt
+	 S7KMgzulNfDzz3OiShnulkm+UFSV3ujxh2jsJPqX3lf9vfdqNnAhSFK5UTBCsxjjMjQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797022612;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=qisEjKlCiOlQ2y9CHgYAAVW5uIpYSU9HQD0KhjNot1A=;
-	b=qdIgk6LlX6bv51AfvI4I5g3/Y+T9OWaiYtyugDMEr2Jsx1ntNr30yFRNr/D9ACajmVpS
-	 6kJhZzQyEinXfQoADj2sXY9E6TuZoF+NLRlTNSF2B7gNRyuLKCNuORf53n6OlIgs16k0d
-	 gnnfW3vHlXVgVBHNyABmIrLQIXaXKK9070AtCfOuoFl1utY8rB3TPtEQlm0aWYqRuHhBw
-	 cAfYvBJU9N3alDn/RCwESkoBYbU28713zlEHIo13GPnTidLmvUpEOEkl3WQEk8EL6BC07
-	 YzHj0OcTSQx5zsIbwgDmION1yfDM/+oZ7Ln5/6FW8Bkc8YWgeE4flFHpXU+H66U0sDQ==
+	bh=XoTGvquGwkZbFNZ0+jXSNOdntD+raxFNM2QEgkDbE8w=;
+	b=OXPQwDm2E1r17vMolshewl9rV+fSJskfc28FpwcQIRyEvK7GNfvJ6ukk9CZ6KMjxDlvs
+	 EISBz3gAKRTtdMyfFdGBEGnujnjYlltnT/pYx00pzcFgVtoYQo8YAlaLGdMs1Tj26aNkj
+	 X9DQIyTHh7rjjKF7H04QffEZLAKEFI0rWVG3OxmqSRLhXTHNG112OIqZpXMBMseIUOwVB
+	 zfoZ8gDrhCMLivjge1SkdNwHrXij5k/4WQZNi+aMBIhSm/V8X78JCME1vLpBLQRMO1aTT
+	 yizAY27UmZBl6xtgHsZLF5vY4X2pIupX7P8ZqI2NPNJkSJqw1+XfFD15vskNnLRy+xQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h8wbUQ+y;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U4sR10tJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EE04606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DEE06606A31A
 	for <mptcp@lists.linux.dev>; Fri, 11 Dec 2026 20:56:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h8wbUQ+y
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AF33A1F0156A;
-	Fri, 11 Dec 2026 20:56:51 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U4sR10tJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8B8E51F01564;
+	Fri, 11 Dec 2026 20:56:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797022611;
-	bh=qisEjKlCiOlQ2y9CHgYAAVW5uIpYSU9HQD0KhjNot1A=;
+	s=k20260515; t=1797022612;
+	bh=XoTGvquGwkZbFNZ0+jXSNOdntD+raxFNM2QEgkDbE8w=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=h8wbUQ+yGdZxBT+EwcT0Wy5kKF4uC+P4z1JwZUAhzx0aN3CYXkVAaMGEtWeV32wci
-	 gi5lrzU2DX7b/AXW3W8rmWwJC+ulsVLQQOvr2zEDyRCwJAPu7kxSasj4nfqZlA2ULU
-	 tWSaNxTw0Cqur6EbL6MuWtCTjRK8fVHVQVDRQoHolxfzA50675UQrSHu8yndUn+VCZ
-	 X2DCebdC6i+SBoNTSEuKqbAEZcQtajQAYLXyYZtXXt5oH1i+xiOulVIi3V1a8c6e0k
-	 +vrmEWxprfI0oTJ/IgYLrBDOsO7t2wz1n/TDFavmpD8bAprywBqjXI+CIijhFL0vFe
-	 +reQG6sGxr8aw==
-Subject: Re: [PATCH mptcp-next v16 08/12] mptcp: fix RECVERR disable racing
- with errqueue splice
+	b=U4sR10tJeiAtVRrTG4cCzlFGSyDeA0/6XzcLcRTX0yt30PzT4wOx4JR5+HOvYyzD6
+	 7gX8hyAS8ObMaa5IbLmvnTV3WDYYyacxbc+wUnsGZCkC5+OVbzd+QwmF1ObjPCdoOP
+	 1HqiVHcyNhB9cIel1X8+SPBy1iNf1owa313t7rW+5NmGbPBqEDSkQqqDhkk+hcSugN
+	 lyOMlCSWClbFRuwUYIbmWOKV385ta3MlFzcjMaBQUUQteTDHllvv5neag6APOXhicy
+	 XG1Yqnz58WqJ3lDUUL/tdPmDRxDOliE5qu091rTEElPIDhWty5xDQHxXjF3i4tk5Dn
+	 GFquWWVPh7nmA==
+Subject: Re: [PATCH mptcp-next v16 09/12] mptcp: handle RECVERR setsockopt on
+ the msk during fallback
 From: netdev-bot+sashiko@kernel.org
 To: geliang@kernel.org
 Cc: mptcp@lists.linux.dev, kuba@kernel.org
-Date: Fri, 11 Dec 2026 20:56:51 +0000
-Message-ID: <179702261126.3145.9009785117299301622@kernel.org>
-In-Reply-To: <11cd29508c03901e4d0bc68f2467a1db0e944ab5.1796884991.git.tanggeliang@kylinos.cn>
-References: <11cd29508c03901e4d0bc68f2467a1db0e944ab5.1796884991.git.tanggeliang@kylinos.cn>
+Date: Fri, 11 Dec 2026 20:56:52 +0000
+Message-ID: <179702261206.3145.4815784880057954082@kernel.org>
+In-Reply-To: <82cf7dec6f63376d5bcd9912485ea25dccc26aa6.1796884991.git.tanggeliang@kylinos.cn>
+References: <82cf7dec6f63376d5bcd9912485ea25dccc26aa6.1796884991.git.tanggeliang@kylinos.cn>
 X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -68,85 +68,88 @@ you want to address the nit picks below when you respin.
 
 Low priority / nit picks for your consideration:
 
-- [Low] The race this commit message describes cannot happen at this
-  commit or at the commit named in its Fixes: tag (4166a0722a9a).
+- [Low] The block comment in mptcp_setsockopt() (net/mptcp/sockopt.c,
+  lines 1036-1041) still says that once the socket is in TCP fallback,…
+- [Low] mptcp: wrong errno for SOL_IPV6 RECVERR on AF_INET fallback when
+  IPV6=n
 
 --
 
-mptcp: fix RECVERR disable racing with errqueue splice
+mptcp: handle RECVERR setsockopt on the msk during fallback
 
-This patch adds a second purge of the msk error queue in
-mptcp_setsockopt_recverr(). The purge runs under lock_sock(), after the
-subflow RECVERR bits have been cleared. It is meant to close a window in
-which a softirq splice could leave a stale error on the msk after
-IP_RECVERR/IPV6_RECVERR is disabled.
+After an early fallback, mptcp_setsockopt() hands every option to the
+single subflow, so turning off IP_RECVERR/IPV6_RECVERR left the msk bit
+set and stale errors on the msk error queue. This patch sends the
+RECVERR options through the mptcp path even in fallback, so both the
+msk and the subflow get updated and both error queues are purged.
 
-> mptcp_setsockopt_recverr() purges the msk error queue before taking
-> lock_sock(), but the subflow RECVERR bits are cleared later. In
-> between, a softirq error report can still splice an error skb to the
-> msk, leaving a stale error after IP_RECVERR/IPV6_RECVERR is disabled.
+> diff --git a/net/mptcp/sockopt.c b/net/mptcp/sockopt.c
+> index 22a00eb003afd..f3fb525158d9a 100644
+> --- a/net/mptcp/sockopt.c
+> +++ b/net/mptcp/sockopt.c
 
 [ ... ]
 
-> Fixes: 4166a0722a9a ("mptcp: propagate RECVERR sockopts to subflows")
-
-> diff --git a/net/mptcp/sockopt.c b/net/mptcp/sockopt.c
-> index 641d0e789796b..22a00eb003afd 100644
-> --- a/net/mptcp/sockopt.c
-> +++ b/net/mptcp/sockopt.c
-> @@ -506,6 +506,8 @@ static int mptcp_setsockopt_recverr(struct mptcp_sock *msk, int level,
->  
->  	ret = mptcp_setsockopt_all_sf(msk, level, optname,
->  				      KERNEL_SOCKPTR(&val), sizeof(val));
-> +	if (!val && (optname == IP_RECVERR || optname == IPV6_RECVERR))
-> +		skb_errqueue_purge(&sk->sk_error_queue);
+> @@ -1032,7 +1042,7 @@ int mptcp_setsockopt(struct sock *sk, int level, int optname,
+>  	lock_sock(sk);
+>  	ssk = __mptcp_tcp_fallback(msk);
+>  	release_sock(sk);
+> -	if (ssk)
+> +	if (ssk && !mptcp_opt_is_recverr(level, optname))
+>  		return tcp_setsockopt(ssk, level, optname, optval, optlen);
 
 [Severity: Low]
-Can the race in the commit message actually happen at this commit, or at
-4166a0722a9a?
+This isn't a bug, but should the block comment just above this in
+mptcp_setsockopt() be updated too? It still says:
 
-At this point in the tree, __mptcp_subflow_splice_errqueue() is the only
-code that moves subflow errors onto the msk. It forwards only the skbs that
-pass this filter:
-
-net/mptcp/protocol.c:mptcp_errqueue_skb_forwardable() {
-	/* Subflow-level ICMP errors are dropped: the legacy RECVERR ABI
-	 * cannot convey their per-subflow peer identity.
+	/* @@ the meaning of setsockopt() when the socket is connected and
+	 * there are multiple subflows is not yet defined. It is up to the
+	 * MPTCP-level socket to configure the subflows until the subflow
+	 * is in TCP fallback, when TCP socket options are passed through
+	 * to the one remaining subflow.
 	 */
-	return SKB_EXT_ERR(skb)->ee.ee_origin == SO_EE_ORIGIN_TIMESTAMPING;
-}
 
-ICMP, ICMP6 and LOCAL errors are freed with kfree_skb() instead. The only
-other thing that queues to the msk errqueue is MSG_ZEROCOPY completion.
-msg_zerocopy_realloc() is called on the msk, so those entries carry
-SO_EE_ORIGIN_ZEROCOPY.
+After this change, IP_RECVERR, IP_RECVERR_RFC4884, IPV6_RECVERR and
+IPV6_RECVERR_RFC4884 are no longer passed through in fallback. They go
+through mptcp_setsockopt_v4()/mptcp_setsockopt_v6() instead.
 
-skb_errqueue_purge() skips both of those origins:
+Would it help to mention this exception in the comment, along with the
+reason for it? The reason is that the msk RECVERR bits have to stay
+accurate, because sync_socket_options() copies them onto new subflows.
 
-	if (SKB_EXT_ERR(skb)->ee.ee_origin == SO_EE_ORIGIN_ZEROCOPY ||
-	    SKB_EXT_ERR(skb)->ee.ee_origin == SO_EE_ORIGIN_TIMESTAMPING)
-		continue;
+The comment is the same at the end of the series, and no later patch
+updates it.
 
-So it looks like the new skb_errqueue_purge() call never finds anything to
-remove here. The same goes for the first purge in do_ip_setsockopt(), and
-the gap between the two purges cannot leave a stale error.
+>  
+>  	if (level == SOL_IP)
 
-The window seems to open only with the later patch "mptcp: forward ICMP
-errors to the msk error queue". That patch makes
-mptcp_errqueue_skb_forwardable() also forward SO_EE_ORIGIN_ICMP/ICMP6 skbs
-from msk->first when the subflow RECVERR bit is set. With that patch
-applied, an ICMP skb can be spliced after ip_setsockopt() purges the msk
-queue but before mptcp_setsockopt_all_sf() clears the subflow bits. At that
-point the added purge does real work.
+[Severity: Low]
+Does this change the errno userspace sees for SOL_IPV6 RECVERR options
+on a fallen-back socket when CONFIG_IPV6 is disabled?
 
-With the full series applied, the code itself looks correct. Should this
-change be folded into, or placed after, "mptcp: forward ICMP errors to the
-msk error queue", with the Fixes: tag dropped? As written, the tag marks a
-no-op as a net/stable candidate for a race that 4166a0722a9a does not have.
+mptcp_opt_is_recverr() matches IPV6_RECVERR and IPV6_RECVERR_RFC4884
+unconditionally. mptcp_supported_sockopt() also accepts them without
+checking CONFIG_IPV6.
 
->  	release_sock(sk);
->  	return ret;
->  }
+Before this patch, an AF_INET msk in fallback passed them to
+tcp_setsockopt(ssk, SOL_IPV6, ...). That ends up in ip_setsockopt(),
+which returns -ENOPROTOOPT, the same as a plain IPv4 TCP socket.
+
+Now these options skip the fallback path and go to
+mptcp_setsockopt_v6() and then mptcp_setsockopt_recverr(). In that
+function, the SOL_IPV6 branch is inside #if IS_ENABLED(CONFIG_IPV6).
+That branch holds the sk->sk_family != AF_INET6 check that returns
+-ENOPROTOOPT. With CONFIG_IPV6=n it is compiled out, so the call falls
+through to the final else and returns -EOPNOTSUPP.
+
+Nothing breaks for valid options. However, the errno no longer matches
+plain TCP, a CONFIG_IPV6=y build, or mptcp_getsockopt_v6().
+
+Would it be better to move the family check outside the #if block in
+mptcp_setsockopt_recverr()? That would also fix the non-fallback
+case. Alternatively, mptcp_opt_is_recverr() could match SOL_IPV6 only
+when IS_ENABLED(CONFIG_IPV6), so fallback keeps using
+tcp_setsockopt().
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/cover.1796884991.git.tanggeliang%40kylinos.cn
