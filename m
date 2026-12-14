@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797274097;
-	b=ofDIjIJkyjAQOznmPDg5VUVz32OGpKLWnvzUA4k7x8aTXZozY0xu4tkujp/N8U/ralOt
-	 gMQluDGANv9QoZfmNF+PdxO9PagzI+5om8VdDYuo3fbx/ufBriIpxLVVZVzQpQpUYyKt4
-	 MGzQLEJge38SWUl5GqEuiKA/ndxhOD0eZpm2TIZo+jih9uL/LVI/85S/u64BU2V8Xg8iG
-	 Dy+BaPve/KHoNpFY3I/XyVuow2612gC3KlNACH0QfI8HwC6dPczGORbgUuvFjbXNud8cC
-	 9QSZ7yL1nNymdLBz4sln6yYKbm1GiyUAniP9XLeKVspEd6r2B7IeEYnVTr3zrBdqArg==
+	t=1797274100;
+	b=J9z+9qoBE2elmIxuBTIT9r/3giWpXxFzVuwlWKgvtgLFOHJ9JGGIARVvOzjirv9tq+ZC
+	 fU+dexat6nlW6mHboh/pEc5lPYwb44+XqdhCIrnDYlhFo8/YHXVrkxEpFdlGFe9HDfVvM
+	 mgkCus8Vda9GolenJ64DZhYTWOAKcRPhBglREY2Ule1Ozv8J2UFdNuHT59RPIsG4Gdz+r
+	 KDDZ6u9cM0PP30Lnhf+is2x2SEq5IxNIeT0lC1ZNXC73uuGhwfg4viYxQfSDXbVkHiJqq
+	 G93m/iD9dUL68ywl14i+QUXvlwbickmt732LdCs3Fno1SAkHrLN2G+yQXnlnSp3QgKw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797274097;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797274100;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=OvlGZ4tBmO/Gj7Im3lBSiuTfHyIjVkkjln3ouBpJHg0=;
-	b=Ox7BRpJNffA2KBrRYHTB+tIGD4Fbni1vNpSPOSfayC0cv3uz+D1e2u3X17HopaCk/40n
-	 Qsi3X6f31FsYKPPr/msGBRfykgShTaY37SVhcoSG+wGATvIDwVu/4A1gkb66KXu1nS/U+
-	 jD6KfCdhjnQy9A5LTdI0V5BoZTJjrezWQ75rmjIWsKu70MghYKFoGZoc03EZKhHQ3IayF
-	 N83m7PCRqvJX7NqCNNQk0eontlE+jG3qiDCT/vp10PWA7KmGUcXotvSghQQiCIReVbGIl
-	 3+BMakEIHvP9n00OBGIB6W2o+e3gMphHFQah0a32yTKzda/TuCIiacj3X8w8xh5LLDw==
+	bh=yKfksTGkje+5hBMH5x7SykWkOEXaEc168z/8NvUV3uk=;
+	b=FRBzqemxeS0HSNkKC0iPAoB5SMCBbrHGxCXHKVA+KX07AJEnjaEoLjCQQNk1c3n0cFwZ
+	 taennlygxOwTTDxPYAcqN5A6v4L5e3xVqTqb5ABRxWM9OK22Bp3JCXndNadMnvYsPgjuD
+	 6yQ4fQOmqQACMjn1IS4/KBXQJlqsPkXZH3zfSZMkpldRqeZ6wLBmvayVwLpZN9Tp+F19D
+	 66771BPIeLCBPE6SlvdrCKskyp0GSUeD/dHyLFhrB+ek+oYkhj67iKrFfkjcoffxaZ+N+
+	 s/vNNK04e0OWaDUiaNshDVCLtl41rynVBwiindBG4e37mnKUcPuup3NXr9jsgMEJIUw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gMnm5nxN;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kPApfCsE;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A788C606A31D;
-	Mon, 14 Dec 2026 18:48:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78CBB606A324;
+	Mon, 14 Dec 2026 18:48:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gMnm5nxN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8C4BE1F00936;
-	Mon, 14 Dec 2026 18:48:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kPApfCsE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E383B1F00936;
+	Mon, 14 Dec 2026 18:48:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797274097;
-	bh=OvlGZ4tBmO/Gj7Im3lBSiuTfHyIjVkkjln3ouBpJHg0=;
+	s=k20260515; t=1797274100;
+	bh=yKfksTGkje+5hBMH5x7SykWkOEXaEc168z/8NvUV3uk=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=gMnm5nxNEkPytjpl6109AfX4mBjH/PTYLWTzKVXfinAUFJJfp8NJgLJ02oWxuzHZP
-	 ptB3vgbiPQhMVXlVS9ZSeN75qZbc9+JwuP4pHQu4amM9JbyyEMVhLPZ3bqPoFcT6Lr
-	 TBhSO2amsFQpo9AE+5BE+hFyty7DO7+rAXkM7CPe7c92XtereB3GPjbArWom8QY9rc
-	 H8z8GGrVZL5O7/bdIYG2ItcO6visDfC7Z7R+R+d0quolDFB9O9j31UDbFlgOhTuCR8
-	 w1iir4HY5FRam6ZrFnaumYn79t9ZSEaPulMlzw0nV/icZTSA+5huGstAJkNX3bHWAv
-	 oe2NJkDopLqZA==
+	b=kPApfCsEzwgdgb0xX9mGHyQq/vHBVYKtfYYUygtDpzK7te6/Eb9BdWIH8IA3s3vqf
+	 xxtMDRaDDZRrU/y9lP1b1XWUCL2rn74zIoAEv9KKfMN1vMLByUr1/o9TNZ96tv4NVt
+	 WbUqngtJEiJ5TYstVSQBW/K7UcFpqa9IwpP/ZuaH9fOU8xu93VjpmReOVr0Rp4pKgy
+	 SiEo19j3YdkCnE159jLZIxdQLDPWn4n4WffkNAcdVNRJTp81Bf+SHhTWkdPrNbeJ2w
+	 mhbWiRBMt+C7Jb2cFyYbKXJg83vQPJV8HMvUnJKXO/k7m5E1gJMl+CTVz1WliRgfBX
+	 wTOOG/7Ygi10Q==
 From: "Matthieu Baerts (NGI0)" <matttbe@kernel.org>
-Date: Mon, 14 Dec 2026 19:47:17 +0100
-Subject: [PATCH net-next 07/13] mptcp: don't charge a subflow twice when it
- joins during accept()
+Date: Mon, 14 Dec 2026 19:47:18 +0100
+Subject: [PATCH net-next 08/13] mptcp: pm: kernel: don't count
+ signal+subflow ID 0 endp
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -55,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261214-net-next-mptcp-misc-non-urgent-fixes-7-5-v1-7-93da7d8d2e37@kernel.org>
+Message-Id: <20261214-net-next-mptcp-misc-non-urgent-fixes-7-5-v1-8-93da7d8d2e37@kernel.org>
 References: <20261214-net-next-mptcp-misc-non-urgent-fixes-7-5-v1-0-93da7d8d2e37@kernel.org>
 In-Reply-To: <20261214-net-next-mptcp-misc-non-urgent-fixes-7-5-v1-0-93da7d8d2e37@kernel.org>
 To: Mat Martineau <martineau@kernel.org>, Geliang Tang <geliang@kernel.org>, 
@@ -64,84 +64,87 @@ To: Mat Martineau <martineau@kernel.org>, Geliang Tang <geliang@kernel.org>,
  Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, 
  Florian Westphal <fw@strlen.de>
 Cc: netdev@vger.kernel.org, mptcp@lists.linux.dev, 
- "Matthieu Baerts (NGI0)" <matttbe@kernel.org>
+ "Matthieu Baerts (NGI0)" <matttbe@kernel.org>, 
+ Josef Bacik <josef@toxicpanda.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3114; i=matttbe@kernel.org;
- h=from:subject:message-id; bh=isZqaexcATIq1X7lBHz2btE8v8IPqB89uGnfpBJtFGw=;
- b=owGbwMvMwCVWo/Th0Gd3rumMp9WSGLIVLK9HBzOsXCg5p+PztkucPdZdiuH7g3ml+jhtQt+F7
- 17qsPxORykLgxgXg6yYIot0W2T+zOdVvCVefhYwc1iZQIYwcHEKwEQi8hkZbl9Xb2IK53Ez+cm0
- 0/1l+J75C8ydGN8dWvFU0ODn+0ilKwz/He1qOa9kMPQsOSZvarpq2pby9wdmWk+8aOHkKmb28P8
- qPgA=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3093; i=matttbe@kernel.org;
+ h=from:subject:message-id; bh=nDMpIbFeZaZwpj7EabUGBKDDVetKv7egxkOcR4B2S00=;
+ b=owGbwMvMwCVWo/Th0Gd3rumMp9WSGLIVLK8fOlKhOl21mNGf/8InrYU26y8rrNTYXlG968o37
+ RXK/p8VOkpZGMS4GGTFFFmk2yLzZz6v4i3x8rOAmcPKBDKEgYtTACay7Bkjw269fbMjhMNiY99Y
+ qbk7xudNO34xaEZ0/Pbf/2bE3Xmx6D7DPyO1xGdPXU4vyz6vvGeye8gSEZXWmpi8qtfXT//iFHt
+ 0lhkA
 X-Developer-Key: i=matttbe@kernel.org; a=openpgp;
  fpr=E8CB85F76877057A6E27F77AF6B7824F4269A073
 
-A subflow that joins an MPTCP connection while accept() runs can be
-charged twice to the memory cgroup of the server, for the memory that
-it already holds when accept() charges it. Nothing removes this extra
-charge.
+From: Josef Bacik <josef@toxicpanda.com>
 
-At accept(), __inet_accept() gives the MPTCP socket (msk) the memory
-cgroup of the caller, then sets its sk_socket. From then on,
-mptcp_finish_join() gives this memory cgroup to a joining subflow, via
-mptcp_sock_check_graft(), and each page that the subflow reserves is
-charged. Because accept() owns the msk, such a subflow is added to the
-join list, which mptcp_graft_subflows() moves to the subflow list
-before charging each subflow for the memory that it holds. A subflow
-that joined in between is then charged a second time for this memory,
-which will be uncharged only once.
+local_addr_used must not be incremented for the endpoint of the initial
+subflow, because __mark_subflow_endp_available() does not decrement it
+for ID 0. mptcp_pm_create_subflow_or_signal_addr() tells that endpoint
+by local.addr.id == msk->mpc_endpoint_id, in the loop that creates the
+subflows and after it.
 
-The window is short: from the end of __inet_accept() to the start of
-mptcp_graft_subflows(). And the extra charge is not zero only if data
-was received on the new subflow before mptcp_graft_subflows() gets to
-it, while a peer must not send data on it before the fourth ACK
-(RFC 8684, section 3.2).
+For an endpoint with both the signal and the subflow flag that
+comparison comes too late: the part that announces the address has
+replaced local.addr.id by 0 already. So the counter goes up each time
+such an endpoint is removed and added again while a connection that
+started from its address is alive, and never comes down. When it has
+reached the number of subflow endpoints, the connection does not use any
+new endpoint: after four rounds local_addr_used was 5 instead of 1, and
+an endpoint added then got no subflow.
 
-The fix used here is to skip, in mptcp_graft_subflows(), the subflows
-that already have a memory cgroup: they got it when they joined, and
-their memory has been charged since then.
+ID 0 can't be the ID of any other endpoint: look at that, after the
+replacement.
 
-This issue has been found by an AI code review agent, while reviewing
-the code of commit 224b44824737 ("mptcp: don't charge a shared page
-twice at accept()"). It cannot be triggered on demand: the window is too
-narrow. It has been reproduced with a 500 ms sleep added after
-__inet_accept(), to widen it, and a Packetdrill script sending 1000
-bytes on a subflow joining during accept(). Without this patch, a page
-stayed charged to the memory cgroup once all the sockets were freed, and
-none with it:
+This issue has been found with the help of an LLM. It has been
+reproduced with the modified "delete and re-add" subtest of
+mptcp_join.sh, from the next commit: without this patch, the subflow of
+the ID 0 endpoint was not created again at the third round,
+local_addr_used being above local_addr_max:
 
-  memcg sock: 4096 bytes
+  # 002 delete and re-add
+  [...]
+  #       after re-add id 0 (3)               [FAIL] got 2:2 subflows expected 3
+  [...]
+  [...] subflows:2 [...] local_addr_used:4 local_addr_max:3 [...]
 
-Fixes: 6228efe0cc01 ("mptcp: leverage the backlog for RX packet processing")
+The check after the loop comes from commit 579a752464a6 ("mptcp: pm:
+in-kernel: always mark signal+subflow endp as used"), which is in all
+the stable versions having the commit below.
+
+Fixes: 9366922adc6a ("mptcp: pm: fix ID 0 endp usage after multiple re-creations")
+Signed-off-by: Josef Bacik <josef@toxicpanda.com>
+[ Keep the original one-line comment. Commit message: 'behind it' ->
+  'after it' + how the issue was found, and its symptoms. ]
 Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
 ---
- net/mptcp/protocol.c | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ net/mptcp/pm_kernel.c | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/net/mptcp/protocol.c b/net/mptcp/protocol.c
-index aa4472ff5213..394acacf2dec 100644
---- a/net/mptcp/protocol.c
-+++ b/net/mptcp/protocol.c
-@@ -4517,8 +4517,8 @@ static void mptcp_graft_subflows(struct sock *sk)
+diff --git a/net/mptcp/pm_kernel.c b/net/mptcp/pm_kernel.c
+index d465524902f0..07a52a23415f 100644
+--- a/net/mptcp/pm_kernel.c
++++ b/net/mptcp/pm_kernel.c
+@@ -411,7 +411,9 @@ static void mptcp_pm_create_subflow_or_signal_addr(struct mptcp_sock *msk)
+ 		/* Special case for ID0: set the correct ID */
+ 		if (local.addr.id == msk->mpc_endpoint_id)
+ 			local.addr.id = 0;
+-		else /* local_addr_used is not decr for ID 0 */
++
++		/* local_addr_used is not decr for ID 0 */
++		if (local.addr.id)
+ 			msk->pm.local_addr_used++;
  
- 		/* Subflows joining after __inet_accept() will get the
- 		 * mem CG properly initialized at mptcp_finish_join() time,
--		 * but subflows pending in join_list need explicit
--		 * initialization by the loop below.
-+		 * even if pending in join_list. The ones that joined before
-+		 * need explicit initialization by the loop below.
- 		 */
- 		mptcp_data_lock(sk);
- 		list_splice_init(&msk->join_list, &join_list);
-@@ -4541,7 +4541,8 @@ static void mptcp_graft_subflows(struct sock *sk)
- 		if (!ssk->sk_socket)
- 			mptcp_sock_graft(ssk, sk->sk_socket);
+ 		nr = fill_remote_addresses_vec(msk, &local.addr, fullmesh,
+@@ -432,7 +434,7 @@ static void mptcp_pm_create_subflow_or_signal_addr(struct mptcp_sock *msk)
+ 	 * case. This avoids issues later when removing the endpoint and calling
+ 	 * __mark_subflow_endp_available(), which expects the increment here.
+ 	 */
+-	if (signal_and_subflow && local.addr.id != msk->mpc_endpoint_id)
++	if (signal_and_subflow && local.addr.id)
+ 		msk->pm.local_addr_used++;
  
--		if (!mem_cgroup_sk_enabled(sk))
-+		/* Got the memcg when joining: its memory is already charged */
-+		if (!mem_cgroup_sk_enabled(sk) || mem_cgroup_from_sk(ssk))
- 			goto unlock;
- 
- 		__mptcp_inherit_cgrp_data(sk, ssk);
+ 	mptcp_pm_nl_check_work_pending(msk);
 
 -- 
 2.55.0
