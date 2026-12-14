@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797274093;
-	b=j/lox4HpFFeCAj3H6StdH8KdgtMYopX6V+pNBOCz7q8jaTt+U+vDyl+H3UIy/xrmx4UX
-	 KzvnY+wfQuu1ha66XBgfE0Kv+YqvNHdzkQqppngBt3KdBJtsRE6maj52+qtP7PZMsdhlr
-	 1bBMbCRu/l/sei5d4Af6wR7YEmWBEZrwh35qpUyFa8O7NC02+Tnkuj4OLTh4kFML2iOzn
-	 /WQTXxABDOfjSsYnz+jwvFoheHDGTvB9eRvBAIrTGRuDNtxK3ey4gA/4M7hKqem9l3Dh+
-	 gt+C5VgLsy+Vs+35vQzFWlo8I5/itgEpgk0ZX4at6JHpYM54odH8n6HsWVBaRTSs4Pw==
+	t=1797274095;
+	b=DZmilElEgvtB6BXmLPuOJXB27Zi3P5krHyGcGJBqvDkGMpeXjWjXrjve+yTGeOfCHbrw
+	 3hLAr6wd4REl6cgMygNM/K+GZBGr+BY67LDP7+bkErH5Mq1Vl5N+prN7S9DFZ7goNxFNo
+	 fDS193SJR8AIRXbEKYqfDPLuKDapy5XtIPP3Sh1Q8QDcOm1ueMYv3qoaBsxDFuTNOH1GF
+	 ZXslPExwIbXqDfN3+AanGLfzaLzZK9GRTtpuLZEKkbO3MN2v2tEbqBEQsFJSYbxPO9GPC
+	 z9q73ZYiGAPx6Eii0t+KOlx/HK4BX44gFq/RrRyUOQB+CsHFzM1f9qJTPKYk03zgOZw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797274093;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797274095;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=BJPMZOfi+cqk+wLTp75HAV4ncTHryMY7+hbP5jKUr38=;
-	b=W0R72psM/XVS9uvVEFoHA/Ykx5GnNi9+EEiXXID8rI9jfwkKE1GmKWIlpftmSGK88i9a
-	 syxiUNsCQea+4hPh9JCTWFmdR/pj3kmSEd3UlWOPKAo+czKYv6/PkKIY8sL7j6WYvaMi6
-	 2UovtRKPGqWFojAFhVa4xzIKDi1n06/aA2U0JT1InTpm/xHECrCtx7oOlxJndOuHuW5iC
-	 PMnDidoMdRWLM0jsfjpBEOEbvqLXnV1t0732A0Hw59itaPf3OYryBSEYjs8DoX26juLrW
-	 CZovXrP/FQAqueapN2f/QphwezKOLNw/zq+ZGEW1YoG/98sWlf2fGy1O9rEonEL/jaQ==
+	bh=ChtKhW9VctJvsgWZPHcPAOL2cyQCHfw991Pf9k58cMU=;
+	b=OzRTayWixn9g9NcgIgV4sXWSLrHX8wFyUyuE8e7dA0PZ53Tx+qaerhMj/j6wR8+Mc12N
+	 vpT4Hs5pWtJ5k5t35BJpTQXA4g8OotlzBgxGevr8cE2f8OSgmiVeaq09H9scG5RiNwleM
+	 NdaOVNYvViLHlxVcBMa2GQMjDKCNRyeBOEJrzmtZa4UZZZjXlhjRljjhTBEZjTLUeYikW
+	 Q90MYJJ5mL4de/cSkxtey69E+4hDSEekO8vPwb33VLi6aBaCCe/cLOP6FUSjJg9D9mHTI
+	 4atAm2ADN5c8/Bew6o2pPTvu+s8q7i7yjZ58Y7XGIW89yABV96wcx0PRioEuXz6hhEA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KFVgqD+N;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f+5kg6ds;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EAC1E606A31D;
-	Mon, 14 Dec 2026 18:48:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FD0A606A31D;
+	Mon, 14 Dec 2026 18:48:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KFVgqD+N
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C9FDC1F00936;
-	Mon, 14 Dec 2026 18:48:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f+5kg6ds
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3251A1F00936;
+	Mon, 14 Dec 2026 18:48:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797274092;
-	bh=BJPMZOfi+cqk+wLTp75HAV4ncTHryMY7+hbP5jKUr38=;
+	s=k20260515; t=1797274095;
+	bh=ChtKhW9VctJvsgWZPHcPAOL2cyQCHfw991Pf9k58cMU=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=KFVgqD+NL0OycO4jCJ+xYtcOfZ6rfQBg5pQF113EAjg5PExXL+77yCwelwaGSCBIA
-	 XQ5Ti9rCpRn+9/XeEdJ/nY47yjBIaxAyJjJAVRBNHEhInMm4Xh5Tqa2GRem8rKtR4w
-	 KNodBkCkH7ohqvf9OC+RRX5PCUwX9bH0N16POlpfer/RpuDWgZfuns4BvYjTwqpLSh
-	 qGIaE8m4MViR2055FmrPGuijCxlZRGuXxwRkMbXCukCnhK6ICodLaE5zuLUpFOexhG
-	 6gf9pt2TRArosRdFqXJw0Mi25YTEIhv2IznuirsAGUmRCkNa+ltFqAZimUJp3XD5l0
-	 5D/iYpN3t1xTA==
+	b=f+5kg6dsHobfPWS+piuS5ARMZ97TFqUvZAGTnJxCy6z0c3QP3RtWZ/yZuuuHTnnJf
+	 Hof1pIw8qwilWb0rsxrsvhqPvFNb6m40d7xpnwiZA1nc/F701xnJvtyHIf+NeKNbpx
+	 xTIQMhf1OqgWuRWT1Z9dDX01aX719P1iEoWTHe3Yz01llnGm2u2M7NYXYm+o6dincL
+	 LDKdbPpgFR5f2n/CGe8+wTki2akpWioJeRcZCw8YyyBl4w7QfoIoZ7iyNAoE/AL/z4
+	 KUd+7L+pgd4PIxyYr8M12hkwPOQzYhGt8tb1NxNPN/tUfjDyKPvqraBF6yvg/svsBv
+	 ReTg6bj7MFQWQ==
 From: "Matthieu Baerts (NGI0)" <matttbe@kernel.org>
-Date: Mon, 14 Dec 2026 19:47:15 +0100
-Subject: [PATCH net-next 05/13] mptcp: don't inherit fastopening from a
- listener
+Date: Mon, 14 Dec 2026 19:47:16 +0100
+Subject: [PATCH net-next 06/13] mptcp: count a listener once when listen()
+ is called again
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -55,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261214-net-next-mptcp-misc-non-urgent-fixes-7-5-v1-5-93da7d8d2e37@kernel.org>
+Message-Id: <20261214-net-next-mptcp-misc-non-urgent-fixes-7-5-v1-6-93da7d8d2e37@kernel.org>
 References: <20261214-net-next-mptcp-misc-non-urgent-fixes-7-5-v1-0-93da7d8d2e37@kernel.org>
 In-Reply-To: <20261214-net-next-mptcp-misc-non-urgent-fixes-7-5-v1-0-93da7d8d2e37@kernel.org>
 To: Mat Martineau <martineau@kernel.org>, Geliang Tang <geliang@kernel.org>, 
@@ -66,51 +66,79 @@ To: Mat Martineau <martineau@kernel.org>, Geliang Tang <geliang@kernel.org>,
 Cc: netdev@vger.kernel.org, mptcp@lists.linux.dev, 
  "Matthieu Baerts (NGI0)" <matttbe@kernel.org>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1679; i=matttbe@kernel.org;
- h=from:subject:message-id; bh=zwADxnSAxBjCAuvVsdiaXZefWQuWYRIul980YWcoGzk=;
- b=owGbwMvMwCVWo/Th0Gd3rumMp9WSGLIVLK++OL7K+rrCvnUTE7iYN2u2PFDQde2JLDAOW/+7L
- FNo/qqCjlIWBjEuBlkxRRbptsj8mc+reEu8/Cxg5rAygQxh4OIUgIko/Wb4Z5UcPeHQxStPtvIX
- fgo8sChgf2qujOyLbbyyRmr3Up97r2ZkWP2Tt3W+20XvX4yCMxuSKqbk6n+xjJdvv/YrrkhG58I
- FXgA=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2710; i=matttbe@kernel.org;
+ h=from:subject:message-id; bh=ei1H+Vg+kUQ5Q+xWkJRObf9GnmxI6D2LhFcBppju17Y=;
+ b=kA0DAAoWfCLwwvNHCpcByyZiAGsgOdbIwf8YVW2qNjXwBNHawGWa1Xky4IMcvyJ6Ntwl17vGe
+ 4h1BAAWCgAdFiEEG4ZZb5nneg10Sk44fCLwwvNHCpcFAmsgOdYACgkQfCLwwvNHCpcx3AD9FXA2
+ x9iMsL4hhfHIRY8Sw3OIZhXQuGbVKqQjboCEMbAA/Av59Rcehf5GbCBlvD/lSzoUHksvTHv6yJS
+ BtF2xkbgC
 X-Developer-Key: i=matttbe@kernel.org; a=openpgp;
  fpr=E8CB85F76877057A6E27F77AF6B7824F4269A073
 
-A new msk is a copy of its listener, made without the listener's lock:
-if the application calls sendmsg() with MSG_FASTOPEN on the listener at
-the same time, the new msk can inherit msk->fastopening, only set during
-tcp_sendmsg_fastopen(). mptcp_disconnect() then fails on this socket:
-connect(AF_UNSPEC) returns EBUSY.
+listen() on a listening MPTCP socket only updates its backlog, as with
+TCP. But mptcp_listen() then counts this socket once more in the
+"sockets" column of the MPTCP or MPTCPv6 row of /proc/net/protocols, and
+sends a new MPTCP_EVENT_LISTENER_CREATED event, while only one decrement
+and one MPTCP_EVENT_LISTENER_CLOSED event are done when it is closed.
+Each extra listen() call then leaves the counter one above the number of
+MPTCP sockets in use, for the lifetime of the netns, and a userspace
+path manager can see two listeners created for one closed.
 
-Clear this flag when creating a new msk.
+With TCP, the socket is only counted when it is hashed, which is not
+done again for a listening socket.
 
-This issue has been found by an AI code review agent, while reviewing
-"mptcp: fastopen: keep listeners and connections": before this other
-fix, these new sockets were mostly reset with the listener. It has been
-confirmed with a Packetdrill test, and a debug delay added in
-mptcp_sendmsg_fastopen(), during which the handshake completes. Without
-this patch, connect(AF_UNSPEC) on the accepted socket failed:
+The fix used here is to only count the socket, and send the event, if it
+was not already listening.
 
-  runtime error in connect call: Expected result 0 but got -1 with errno 16 (Device or resource busy)
+This issue has been found by an AI code review agent, while reviewing a
+similar fix, and confirmed with a new Packetdrill test, and with a
+script calling listen() twice. Without this patch:
 
-Fixes: 7d803344fdc3 ("mptcp: fix deadlock in fastopen error path")
-Reviewed-by: Geliang Tang <geliang@kernel.org>
+  listen_listen.pkt:12: error executing `test $(awk '/^MPTCP/ { n += $3 } END { print n }' /proc/net/protocols) -eq 1` command: non-zero status 1
+
+  inuse: relisten: listening: 2 (expected 1)
+  inuse: relisten: closed: 1 (expected 0)
+
+The extra event comes from the commit below, and the extra count from
+commit c558246ee73e ("mptcp: add statistics for mptcp socket in use"),
+which is in all the stable versions having the commit below.
+
+Fixes: f8c9dfbd875b ("mptcp: add pm listener events")
 Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
 ---
- net/mptcp/protocol.c | 1 +
- 1 file changed, 1 insertion(+)
+ net/mptcp/protocol.c | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
 diff --git a/net/mptcp/protocol.c b/net/mptcp/protocol.c
-index a98b0a4abc6f..510e6b02d448 100644
+index 510e6b02d448..aa4472ff5213 100644
 --- a/net/mptcp/protocol.c
 +++ b/net/mptcp/protocol.c
-@@ -3884,6 +3884,7 @@ struct sock *mptcp_sk_clone_init(const struct sock *sk,
- 	WRITE_ONCE(msk->local_key, subflow_req->local_key);
- 	WRITE_ONCE(msk->token, subflow_req->token);
- 	msk->in_accept_queue = 1;
-+	msk->fastopening = 0;
- 	WRITE_ONCE(msk->fully_established, false);
- 	if (mp_opt->suboptions & OPTION_MPTCP_CSUMREQD)
- 		WRITE_ONCE(msk->csum_enabled, true);
+@@ -4447,6 +4447,7 @@ static int mptcp_listen(struct socket *sock, int backlog)
+ 	struct mptcp_sock *msk = mptcp_sk(sock->sk);
+ 	struct sock *sk = sock->sk;
+ 	struct sock *ssk;
++	bool listening;
+ 	int err;
+ 
+ 	pr_debug("msk=%p\n", msk);
+@@ -4463,6 +4464,7 @@ static int mptcp_listen(struct socket *sock, int backlog)
+ 		goto unlock;
+ 	}
+ 
++	listening = sk->sk_state == TCP_LISTEN;
+ 	set_bit(MPTCP_RTX_ENABLED, &msk->flags);
+ 	mptcp_set_state(sk, TCP_LISTEN);
+ 	sock_set_flag(sk, SOCK_RCU_FREE);
+@@ -4477,7 +4479,8 @@ static int mptcp_listen(struct socket *sock, int backlog)
+ 	release_sock(ssk);
+ 	mptcp_set_state(sk, inet_sk_state_load(ssk));
+ 
+-	if (!err) {
++	/* only the backlog changes when listening already */
++	if (!err && !listening) {
+ 		sock_prot_inuse_add(sock_net(sk), sk->sk_prot, 1);
+ 		mptcp_copy_inaddrs(sk, ssk);
+ 		mptcp_event_pm_listener(ssk, MPTCP_EVENT_LISTENER_CREATED);
 
 -- 
 2.55.0
