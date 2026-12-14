@@ -1,47 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797242206;
-	b=ODE5AeuijdwWdsVL20C1aapZeVn5KhPj53rUyLUNOnxc2NMKwlwQGynWqa2PODcE6i7C
-	 QKcupAczH3fYSTmPGkgk0DkYYx+9crHEEprXytLds+DNpxBbRm7ogmh0eVi2YKUjv756V
-	 IUbWVJL2yedzUAXht/aghy58QFXRx7wa5P21+DPTSNNuoI6cu/0qkGn6erHc86SLdtwI4
-	 VEqPPKO+G5l73Ep4Id2GBuLEGNAfYM5NAAmglGJkDOdSEJCu4slEX4c3gyyfHsl8rM6BV
-	 CCElxOUsKKhVG6lvtYZbrLbXekFyLYFovbt1csxRmrw7Qo1UzOKnkjA5flgyx1Q7/ug==
+	t=1797258927;
+	b=y7CIerFZeIvIJ76vYdaPrjTjPDQ6iKnEBPlOPIrBHTiznKLarx5T3VDqI9MhhwPhnV0w
+	 7rQgIaFWtlbmQFJwIS4bnoKEd/VrAuBmaTpSOIot3nY/oc0JSSY6NtOIhp+SSBkbSTnPg
+	 KTjCWIGLTWTfFtBucQRct4zPZV3ufxKX4eTXDDh+dLdx6iPI9VnY3coFIBv/YmZEvgXqt
+	 ltEV0j2uK1Vfvp/uKrLlNRUEw7d0Q4dEGhfJMLJ1ewL+Zq3AdCN+ARs/W3ISBOhiRbQzz
+	 rkA7KtXCoS1GyFOQpcZ6W/3kf3wTrFLVs/6PUTntp6PpAMnYWzlwc9mck74uXAc7P7A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797242206;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:Content-Language:To:Cc:References:From:Autocrypt:Organization:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=2RvLm02GDi1ZdMmeQBV71GIzWAfU5W4DOOJ6akM1liI=;
-	b=B30hrGK+s9oM+Sy/CWmj9t94zMbaTcUzPhMVXCbAUtmoPv2J61vjQRs89fazHcsdM9e5
-	 +ggWC1AqKGMWTC0zFfWyAcYvpKDOXGbJ5oJMuFZmEuk1O9GQmEWLg5qJWmUvH0pqDePf9
-	 yP3uWPEvInmKgGbKRpe8oZbghdtnIdkr8EboDa6tLIJJZOrmFzQJmQoJwyHfNHTBi4Iud
-	 kHWktetXE2z0zDby3VRjcfVhlFvd5C5wYjL9MFBaXhRQPvi3CLjw0yvVWcYSr7PGU7Woz
-	 uKiuU+nw40UNg6bjsPCmQ/Ab67sNQtgb0ZnSn2Nhwpvv2o6ZkrUchEISn7F2Yzti8tA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797258927;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=/vOLkMjFRmBPg+2fKKXRWYsHpP+p4eG/2g+ppqM5AUU=;
+	b=UYdBS5OQtx5vwrUlz90B79RLrkEe2Y5121SIwyWXmNqkj/F1e/FlhFGJ43qB29eUCDCT
+	 d593N6XttIte3K87PruutW7M3a/fI/1ob41fhmr5SaUCc9EoPjuBKocxsJ9Tb/0IiRT8o
+	 Jk9IEQTGmGOBQ+cnFr8LoznsBIfyF7mvh4bVVfArVxOfSwQo9Svz01noBZc4NK2rTSOlq
+	 ruDXXRvL2amCEnW2U/EhXM9w5iEVmUWEm1MUKscSMs+74/Pdh7L/MppH7tp+H5cp0ZQx1
+	 af2gjwzN0fybTrFupfO+JZoMPeMu9BzAilrX2b2xkOkksJskVHaFY5zcH+T6HeDCMBA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J12ZoALq;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JMF52WeH;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64540606A31D;
-	Mon, 14 Dec 2026 09:56:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08443606A31D;
+	Mon, 14 Dec 2026 14:35:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J12ZoALq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A57FA1F00936;
-	Mon, 14 Dec 2026 09:56:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JMF52WeH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BD0F31F00936;
+	Mon, 14 Dec 2026 14:35:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797242206;
-	bh=2RvLm02GDi1ZdMmeQBV71GIzWAfU5W4DOOJ6akM1liI=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=J12ZoALqOQtJ66Idl7yQwZqRR1bWOTgwlbtPA+nBPYMgttsWh1TBZGXWeXLQj0uRd
-	 2dsEeIXZzOxcmP+QN2zUJ73wyqseSGownwFHVlXyOgJGIVEnZCJoxesv9wdaeIsp+6
-	 ZuGd+otR6WSNU0I0V7n+NeDJ8GpNuQUgg3Caks3S8/LYfquWpkBjLUzsSTDwHpnePs
-	 lL8wABAiMs91DIvVdfjQ1qJnksHno+8XiPqYZoUL4tQ4kCtwqnHvYXmLlMutyON+0r
-	 BQloaMyrLGT7JUp773ynoL/skOsxrZ9lNWPjFWOC6FEoEVllyZkxr5GPjdxeG+AK0o
-	 c0APZDtg3lSKQ==
-Message-ID: <457550bc-0a19-4250-a58b-69c8b07daa45@kernel.org>
-Date: Mon, 14 Dec 2026 10:56:32 +0100
+	s=k20260515; t=1797258926;
+	bh=/vOLkMjFRmBPg+2fKKXRWYsHpP+p4eG/2g+ppqM5AUU=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=JMF52WeHKmMTm3SdDCRC1vuwek/5lJFqMnfh3Z/DUUMAvQ7y4vtn7DkHwYUUW5dIa
+	 x53O+pEbKgXOkESB0OqU1iT9dUZgN/i+tjyP2E9LQJF+StEK6i+weNTk/tIx5a9trh
+	 TP2Obi/v/+UM7aYohXKxLjPCjnJHxI4cWAkkgEefTxmuZcvjGhVWr+evjujXO/aIxR
+	 4aSPoiVzS6iXWL8wWXqsUf6mygcI+hdjx79b1YjBv2oQoAbWng9HbDxfX8S0jajL+s
+	 zlqWoscdikmSmsqCzJHmyFMtANNSPYYahcfVK0hjUd3PRDZCGvZZoRPBkhXmj41Yzx
+	 0JNYnUzP13aYw==
+Message-ID: <sashiko-outbox-268707@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH net-next v5 01/16] ipv4: introduce CONFIG_IPV4 to
+ decouple the IPv4 stack
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Fernando Fernandez Mancera" <fmancera@suse.de>
+Cc: linux-rdma@vger.kernel.org, intel-wired-lan@lists.osuosl.org, linux-nvme@lists.infradead.org, linux-s390@vger.kernel.org, linux-scsi@vger.kernel.org, target-devel@vger.kernel.org, mptcp@lists.linux.dev, linux-security-module@vger.kernel.org, marek.lindner@mailbox.org, sw@simonwunderlich.de, antonio@mandelbit.com, sven@narfation.org, "Chuck
+ Lever" <cel@kernel.org>, "Jeff Layton" <jlayton@kernel.org>, "Anna
+ Schumaker" <anna@kernel.org>, "Heiko Carstens" <hca@linux.ibm.com>, "Vasily
+ Gorbik" <gor@linux.ibm.com>, "Alexander Gordeev" <agordeev@linux.ibm.com>, "Christian
+ Borntraeger" <borntraeger@linux.ibm.com>
+In-Reply-To: <20261213142444.4623-2-fmancera@suse.de>
+References: <20261213142444.4623-1-fmancera@suse.de>
+ <20261213142444.4623-2-fmancera@suse.de>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -51,107 +65,96 @@ List-Unsubscribe: <mailto:mptcp+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird Beta
-Subject: Re: [PATCH net-next v2 1/6] tcp: avoid a stack canary in
- __tcp_select_window()
-Content-Language: fr
-To: Xuanqiang Luo <xuanqiang.luo@linux.dev>
-Cc: netdev@vger.kernel.org, Simon Horman <horms@kernel.org>,
- David Laight <david.laight.linux@gmail.com>, Gang Yan <gang.yan@linux.dev>,
- "David S . Miller" <davem@davemloft.net>, Eric Dumazet
- <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Alexei Starovoitov <ast@kernel.org>,
- Daniel Borkmann <daniel@iogearbox.net>,
- John Fastabend <john.fastabend@gmail.com>,
- Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>,
- Kumar Kartikeya Dwivedi <memxor@gmail.com>,
- Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>,
- Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>,
- Emil Tsalapatis <emil@etsalapatis.com>,
- Ihor Solodrai <ihor.solodrai@linux.dev>, Mat Martineau
- <martineau@kernel.org>, Geliang Tang <geliang@kernel.org>,
- David Ahern <dsahern@kernel.org>, Ido Schimmel <idosch@nvidia.com>,
- Stanislav Fomichev <sdf@fomichev.me>, Neal Cardwell <ncardwell@google.com>,
- Kuniyuki Iwashima <kuniyu@google.com>,
- Pablo Neira Ayuso <pablo@netfilter.org>, Florian Westphal <fw@strlen.de>,
- Phil Sutter <phil@nwl.cc>, bpf@vger.kernel.org,
- linux-kernel@vger.kernel.org, mptcp@lists.linux.dev,
- netfilter-devel@vger.kernel.org, coreteam@netfilter.org,
- Xuanqiang Luo <luoxuanqiang@kylinos.cn>
-References: <20261214020143.1677305-1-xuanqiang.luo@linux.dev>
- <20261214020143.1677305-2-xuanqiang.luo@linux.dev>
-From: Matthieu Baerts <matttbe@kernel.org>
-Autocrypt: addr=matttbe@kernel.org; keydata=
- xsFNBFXj+ekBEADxVr99p2guPcqHFeI/JcFxls6KibzyZD5TQTyfuYlzEp7C7A9swoK5iCvf
- YBNdx5Xl74NLSgx6y/1NiMQGuKeu+2BmtnkiGxBNanfXcnl4L4Lzz+iXBvvbtCbynnnqDDqU
- c7SPFMpMesgpcu1xFt0F6bcxE+0ojRtSCZ5HDElKlHJNYtD1uwY4UYVGWUGCF/+cY1YLmtfb
- WdNb/SFo+Mp0HItfBC12qtDIXYvbfNUGVnA5jXeWMEyYhSNktLnpDL2gBUCsdbkov5VjiOX7
- CRTkX0UgNWRjyFZwThaZADEvAOo12M5uSBk7h07yJ97gqvBtcx45IsJwfUJE4hy8qZqsA62A
- nTRflBvp647IXAiCcwWsEgE5AXKwA3aL6dcpVR17JXJ6nwHHnslVi8WesiqzUI9sbO/hXeXw
- TDSB+YhErbNOxvHqCzZEnGAAFf6ges26fRVyuU119AzO40sjdLV0l6LE7GshddyazWZf0iac
- nEhX9NKxGnuhMu5SXmo2poIQttJuYAvTVUNwQVEx/0yY5xmiuyqvXa+XT7NKJkOZSiAPlNt6
- VffjgOP62S7M9wDShUghN3F7CPOrrRsOHWO/l6I/qJdUMW+MHSFYPfYiFXoLUZyPvNVCYSgs
- 3oQaFhHapq1f345XBtfG3fOYp1K2wTXd4ThFraTLl8PHxCn4ywARAQABzSRNYXR0aGlldSBC
- YWVydHMgPG1hdHR0YmVAa2VybmVsLm9yZz7CwZEEEwEIADsCGwMFCwkIBwIGFQoJCAsCBBYC
- AwECHgECF4AWIQToy4X3aHcFem4n93r2t4JPQmmgcwUCZUDpDAIZAQAKCRD2t4JPQmmgcz33
- EACjROM3nj9FGclR5AlyPUbAq/txEX7E0EFQCDtdLPrjBcLAoaYJIQUV8IDCcPjZMJy2ADp7
- /zSwYba2rE2C9vRgjXZJNt21mySvKnnkPbNQGkNRl3TZAinO1Ddq3fp2c/GmYaW1NWFSfOmw
- MvB5CJaN0UK5l0/drnaA6Hxsu62V5UnpvxWgexqDuo0wfpEeP1PEqMNzyiVPvJ8bJxgM8qoC
- cpXLp1Rq/jq7pbUycY8GeYw2j+FVZJHlhL0w0Zm9CFHThHxRAm1tsIPc+oTorx7haXP+nN0J
- iqBXVAxLK2KxrHtMygim50xk2QpUotWYfZpRRv8dMygEPIB3f1Vi5JMwP4M47NZNdpqVkHrm
- jvcNuLfDgf/vqUvuXs2eA2/BkIHcOuAAbsvreX1WX1rTHmx5ud3OhsWQQRVL2rt+0p1DpROI
- 3Ob8F78W5rKr4HYvjX2Inpy3WahAm7FzUY184OyfPO/2zadKCqg8n01mWA9PXxs84bFEV2mP
- VzC5j6K8U3RNA6cb9bpE5bzXut6T2gxj6j+7TsgMQFhbyH/tZgpDjWvAiPZHb3sV29t8XaOF
- BwzqiI2AEkiWMySiHwCCMsIH9WUH7r7vpwROko89Tk+InpEbiphPjd7qAkyJ+tNIEWd1+MlX
- ZPtOaFLVHhLQ3PLFLkrU3+Yi3tXqpvLE3gO3LM7BTQRV4/npARAA5+u/Sx1n9anIqcgHpA7l
- 5SUCP1e/qF7n5DK8LiM10gYglgY0XHOBi0S7vHppH8hrtpizx+7t5DBdPJgVtR6SilyK0/mp
- 9nWHDhc9rwU3KmHYgFFsnX58eEmZxz2qsIY8juFor5r7kpcM5dRR9aB+HjlOOJJgyDxcJTwM
- 1ey4L/79P72wuXRhMibN14SX6TZzf+/XIOrM6TsULVJEIv1+NdczQbs6pBTpEK/G2apME7vf
- mjTsZU26Ezn+LDMX16lHTmIJi7Hlh7eifCGGM+g/AlDV6aWKFS+sBbwy+YoS0Zc3Yz8zrdbi
- Kzn3kbKd+99//mysSVsHaekQYyVvO0KD2KPKBs1S/ImrBb6XecqxGy/y/3HWHdngGEY2v2IP
- Qox7mAPznyKyXEfG+0rrVseZSEssKmY01IsgwwbmN9ZcqUKYNhjv67WMX7tNwiVbSrGLZoqf
- Xlgw4aAdnIMQyTW8nE6hH/Iwqay4S2str4HZtWwyWLitk7N+e+vxuK5qto4AxtB7VdimvKUs
- x6kQO5F3YWcC3vCXCgPwyV8133+fIR2L81R1L1q3swaEuh95vWj6iskxeNWSTyFAVKYYVskG
- V+OTtB71P1XCnb6AJCW9cKpC25+zxQqD2Zy0dK3u2RuKErajKBa/YWzuSaKAOkneFxG3LJIv
- Hl7iqPF+JDCjB5sAEQEAAcLBXwQYAQIACQUCVeP56QIbDAAKCRD2t4JPQmmgc5VnD/9YgbCr
- HR1FbMbm7td54UrYvZV/i7m3dIQNXK2e+Cbv5PXf19ce3XluaE+wA8D+vnIW5mbAAiojt3Mb
- 6p0WJS3QzbObzHNgAp3zy/L4lXwc6WW5vnpWAzqXFHP8D9PTpqvBALbXqL06smP47JqbyQxj
- Xf7D2rrPeIqbYmVY9da1KzMOVf3gReazYa89zZSdVkMojfWsbq05zwYU+SCWS3NiyF6QghbW
- voxbFwX1i/0xRwJiX9NNbRj1huVKQuS4W7rbWA87TrVQPXUAdkyd7FRYICNW+0gddysIwPoa
- KrLfx3Ba6Rpx0JznbrVOtXlihjl4KV8mtOPjYDY9u+8x412xXnlGl6AC4HLu2F3ECkamY4G6
- UxejX+E6vW6Xe4n7H+rEX5UFgPRdYkS1TA/X3nMen9bouxNsvIJv7C6adZmMHqu/2azX7S7I
- vrxxySzOw9GxjoVTuzWMKWpDGP8n71IFeOot8JuPZtJ8omz+DZel+WCNZMVdVNLPOd5frqOv
- mpz0VhFAlNTjU1Vy0CnuxX3AM51J8dpdNyG0S8rADh6C8AKCDOfUstpq28/6oTaQv7QZdge0
- JY6dglzGKnCi/zsmp2+1w559frz4+IC7j/igvJGX4KDDKUs0mlld8J2u2sBXv7CGxdzQoHaz
- lzVbFe7fduHbABmYz9cefQpO7wDE/Q==
-Organization: NGI0 Core
-In-Reply-To: <20261214020143.1677305-2-xuanqiang.luo@linux.dev>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Date: Mon, 14 Dec 2026 14:35:25 +0000
 
-Hi Xuanqiang,
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] net: quic: IP_QUIC selects NET_UDP_TUNNEL without depending
+  on IPV4
+- [Low] ipv6: unnecessary CONFIG_IPV4 dependency on IPV6_ILA and
+  IPV6_MROUTE
+--
 
-On 14/12/2026 03:01, Xuanqiang Luo wrote:
-> __tcp_select_window() passes the address of two locals to
-> mptcp_space(), but only for MPTCP subflows.
-> 
-> With CONFIG_STACKPROTECTOR_STRONG=y, this forces a stack canary in
-> __tcp_select_window() for all TCP sockets.
-> 
-> Return both values in a small structure instead, following commit
-> 7a4cd71fa451 ("net: add vlan_get_protocol_offset_inline() helper"). On
-> ABIs that do not return 8-byte structures in registers, the compiler
-> uses a hidden stack return slot instead of passing two out-pointers.
-> 
-> While we are at it, do not compute tcp_space() and tcp_full_space()
-> for MPTCP subflows, their values were overwritten.
+commit 9646b458fe0f2f3102fc434e25acce388f9d036d
+Author: Fernando Fernandez Mancera <fmancera@suse.de>
 
-Thank you for looking at that!
+ipv4: introduce CONFIG_IPV4 to decouple the IPv4 stack
 
-Acked-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
+This commit introduces the CONFIG_IPV4 Kconfig symbol (defaulting to y) to
+begin decoupling the IPv4 stack from core INET, moves IPv4-specific
+objects in net/ipv4/Makefile under obj-$(CONFIG_IPV4), and adds IPV4
+dependencies to networking features, drivers, and filesystems across the
+tree.
 
-Cheers,
-Matt
--- 
-Sponsored by the NGI0 Core fund.
+[ ... ]
 
+> diff --git a/net/ipv4/Kconfig b/net/ipv4/Kconfig
+> index 3545fb0a045b3..f34e31f06c7fc 100644
+> --- a/net/ipv4/Kconfig
+> +++ b/net/ipv4/Kconfig
+
+[ ... ]
+
+> @@ -315,11 +324,13 @@ config NET_IPVTI
+> =20
+>  config NET_UDP_TUNNEL
+>  	tristate
+> +	depends on IPV4
+>  	select NET_IP_TUNNEL
+>  	default n
+
+[Severity: Medium]
+Should IP_QUIC in net/quic/Kconfig also depend on IPV4?
+
+IP_QUIC selects NET_UDP_TUNNEL while only depending on INET and IPV6.
+Once CONFIG_IPV4 can be disabled, enabling IP_QUIC with IPV4=3Dn causes
+Kconfig unmet direct dependency warnings for NET_UDP_TUNNEL and
+NET_IP_TUNNEL.
+
+It also forces ip_tunnel.o and udp_tunnel.o into an IPv4-disabled build
+even though net/quic/family.c relies on IPv4 routing and tunnel xmit
+helpers such as ip_route_output_flow() and udp_tunnel_xmit_skb().
+
+[ ... ]
+
+> diff --git a/net/ipv6/Kconfig b/net/ipv6/Kconfig
+> index c3806c6ac96f9..f83efc1505cc4 100644
+> --- a/net/ipv6/Kconfig
+> +++ b/net/ipv6/Kconfig
+
+[ ... ]
+
+> @@ -119,6 +123,7 @@ config IPV6_MIP6
+> =20
+>  config IPV6_ILA
+>  	tristate "IPv6: Identifier Locator Addressing (ILA)"
+> +	depends on IPV4
+>  	depends on NETFILTER
+>  	select DST_CACHE
+>  	select LWTUNNEL
+
+[ ... ]
+
+> @@ -256,7 +265,7 @@ config IPV6_SUBTREES
+> =20
+>  config IPV6_MROUTE
+>  	bool "IPv6: multicast routing"
+> -	depends on IPV6
+> +	depends on IPV4 && IPV6
+>  	select IP_MROUTE_COMMON
+>  	help
+>  	  Support for IPv6 multicast forwarding.
+
+[Severity: Low]
+Do IPV6_ILA and IPV6_MROUTE need to depend on IPV4?
+
+Neither net/ipv6/ila/* nor net/ipv6/ip6mr.c (with IP_MROUTE_COMMON in
+net/ipv4/ipmr_base.c) uses symbols gated by obj-$(CONFIG_IPV4).
+
+Keeping these dependencies prevents IPv6-only (CONFIG_IPV4=3Dn) builds from
+enabling IPv6 ILA or IPv6 multicast routing (including
+IPV6_MROUTE_MULTIPLE_TABLES and IPV6_PIMSM_V2).
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213142444.4623=
+-1-fmancera@suse.de?part=3D1
