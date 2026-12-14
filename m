@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797274095;
-	b=DZmilElEgvtB6BXmLPuOJXB27Zi3P5krHyGcGJBqvDkGMpeXjWjXrjve+yTGeOfCHbrw
-	 3hLAr6wd4REl6cgMygNM/K+GZBGr+BY67LDP7+bkErH5Mq1Vl5N+prN7S9DFZ7goNxFNo
-	 fDS193SJR8AIRXbEKYqfDPLuKDapy5XtIPP3Sh1Q8QDcOm1ueMYv3qoaBsxDFuTNOH1GF
-	 ZXslPExwIbXqDfN3+AanGLfzaLzZK9GRTtpuLZEKkbO3MN2v2tEbqBEQsFJSYbxPO9GPC
-	 z9q73ZYiGAPx6Eii0t+KOlx/HK4BX44gFq/RrRyUOQB+CsHFzM1f9qJTPKYk03zgOZw==
+	t=1797274097;
+	b=ofDIjIJkyjAQOznmPDg5VUVz32OGpKLWnvzUA4k7x8aTXZozY0xu4tkujp/N8U/ralOt
+	 gMQluDGANv9QoZfmNF+PdxO9PagzI+5om8VdDYuo3fbx/ufBriIpxLVVZVzQpQpUYyKt4
+	 MGzQLEJge38SWUl5GqEuiKA/ndxhOD0eZpm2TIZo+jih9uL/LVI/85S/u64BU2V8Xg8iG
+	 Dy+BaPve/KHoNpFY3I/XyVuow2612gC3KlNACH0QfI8HwC6dPczGORbgUuvFjbXNud8cC
+	 9QSZ7yL1nNymdLBz4sln6yYKbm1GiyUAniP9XLeKVspEd6r2B7IeEYnVTr3zrBdqArg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797274095;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797274097;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=ChtKhW9VctJvsgWZPHcPAOL2cyQCHfw991Pf9k58cMU=;
-	b=OzRTayWixn9g9NcgIgV4sXWSLrHX8wFyUyuE8e7dA0PZ53Tx+qaerhMj/j6wR8+Mc12N
-	 vpT4Hs5pWtJ5k5t35BJpTQXA4g8OotlzBgxGevr8cE2f8OSgmiVeaq09H9scG5RiNwleM
-	 NdaOVNYvViLHlxVcBMa2GQMjDKCNRyeBOEJrzmtZa4UZZZjXlhjRljjhTBEZjTLUeYikW
-	 Q90MYJJ5mL4de/cSkxtey69E+4hDSEekO8vPwb33VLi6aBaCCe/cLOP6FUSjJg9D9mHTI
-	 4atAm2ADN5c8/Bew6o2pPTvu+s8q7i7yjZ58Y7XGIW89yABV96wcx0PRioEuXz6hhEA==
+	bh=OvlGZ4tBmO/Gj7Im3lBSiuTfHyIjVkkjln3ouBpJHg0=;
+	b=Ox7BRpJNffA2KBrRYHTB+tIGD4Fbni1vNpSPOSfayC0cv3uz+D1e2u3X17HopaCk/40n
+	 Qsi3X6f31FsYKPPr/msGBRfykgShTaY37SVhcoSG+wGATvIDwVu/4A1gkb66KXu1nS/U+
+	 jD6KfCdhjnQy9A5LTdI0V5BoZTJjrezWQ75rmjIWsKu70MghYKFoGZoc03EZKhHQ3IayF
+	 N83m7PCRqvJX7NqCNNQk0eontlE+jG3qiDCT/vp10PWA7KmGUcXotvSghQQiCIReVbGIl
+	 3+BMakEIHvP9n00OBGIB6W2o+e3gMphHFQah0a32yTKzda/TuCIiacj3X8w8xh5LLDw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f+5kg6ds;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gMnm5nxN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FD0A606A31D;
-	Mon, 14 Dec 2026 18:48:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A788C606A31D;
+	Mon, 14 Dec 2026 18:48:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f+5kg6ds
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3251A1F00936;
-	Mon, 14 Dec 2026 18:48:13 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gMnm5nxN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8C4BE1F00936;
+	Mon, 14 Dec 2026 18:48:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797274095;
-	bh=ChtKhW9VctJvsgWZPHcPAOL2cyQCHfw991Pf9k58cMU=;
+	s=k20260515; t=1797274097;
+	bh=OvlGZ4tBmO/Gj7Im3lBSiuTfHyIjVkkjln3ouBpJHg0=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=f+5kg6dsHobfPWS+piuS5ARMZ97TFqUvZAGTnJxCy6z0c3QP3RtWZ/yZuuuHTnnJf
-	 Hof1pIw8qwilWb0rsxrsvhqPvFNb6m40d7xpnwiZA1nc/F701xnJvtyHIf+NeKNbpx
-	 xTIQMhf1OqgWuRWT1Z9dDX01aX719P1iEoWTHe3Yz01llnGm2u2M7NYXYm+o6dincL
-	 LDKdbPpgFR5f2n/CGe8+wTki2akpWioJeRcZCw8YyyBl4w7QfoIoZ7iyNAoE/AL/z4
-	 KUd+7L+pgd4PIxyYr8M12hkwPOQzYhGt8tb1NxNPN/tUfjDyKPvqraBF6yvg/svsBv
-	 ReTg6bj7MFQWQ==
+	b=gMnm5nxNEkPytjpl6109AfX4mBjH/PTYLWTzKVXfinAUFJJfp8NJgLJ02oWxuzHZP
+	 ptB3vgbiPQhMVXlVS9ZSeN75qZbc9+JwuP4pHQu4amM9JbyyEMVhLPZ3bqPoFcT6Lr
+	 TBhSO2amsFQpo9AE+5BE+hFyty7DO7+rAXkM7CPe7c92XtereB3GPjbArWom8QY9rc
+	 H8z8GGrVZL5O7/bdIYG2ItcO6visDfC7Z7R+R+d0quolDFB9O9j31UDbFlgOhTuCR8
+	 w1iir4HY5FRam6ZrFnaumYn79t9ZSEaPulMlzw0nV/icZTSA+5huGstAJkNX3bHWAv
+	 oe2NJkDopLqZA==
 From: "Matthieu Baerts (NGI0)" <matttbe@kernel.org>
-Date: Mon, 14 Dec 2026 19:47:16 +0100
-Subject: [PATCH net-next 06/13] mptcp: count a listener once when listen()
- is called again
+Date: Mon, 14 Dec 2026 19:47:17 +0100
+Subject: [PATCH net-next 07/13] mptcp: don't charge a subflow twice when it
+ joins during accept()
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -55,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261214-net-next-mptcp-misc-non-urgent-fixes-7-5-v1-6-93da7d8d2e37@kernel.org>
+Message-Id: <20261214-net-next-mptcp-misc-non-urgent-fixes-7-5-v1-7-93da7d8d2e37@kernel.org>
 References: <20261214-net-next-mptcp-misc-non-urgent-fixes-7-5-v1-0-93da7d8d2e37@kernel.org>
 In-Reply-To: <20261214-net-next-mptcp-misc-non-urgent-fixes-7-5-v1-0-93da7d8d2e37@kernel.org>
 To: Mat Martineau <martineau@kernel.org>, Geliang Tang <geliang@kernel.org>, 
@@ -66,79 +66,82 @@ To: Mat Martineau <martineau@kernel.org>, Geliang Tang <geliang@kernel.org>,
 Cc: netdev@vger.kernel.org, mptcp@lists.linux.dev, 
  "Matthieu Baerts (NGI0)" <matttbe@kernel.org>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2710; i=matttbe@kernel.org;
- h=from:subject:message-id; bh=ei1H+Vg+kUQ5Q+xWkJRObf9GnmxI6D2LhFcBppju17Y=;
- b=kA0DAAoWfCLwwvNHCpcByyZiAGsgOdbIwf8YVW2qNjXwBNHawGWa1Xky4IMcvyJ6Ntwl17vGe
- 4h1BAAWCgAdFiEEG4ZZb5nneg10Sk44fCLwwvNHCpcFAmsgOdYACgkQfCLwwvNHCpcx3AD9FXA2
- x9iMsL4hhfHIRY8Sw3OIZhXQuGbVKqQjboCEMbAA/Av59Rcehf5GbCBlvD/lSzoUHksvTHv6yJS
- BtF2xkbgC
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3114; i=matttbe@kernel.org;
+ h=from:subject:message-id; bh=isZqaexcATIq1X7lBHz2btE8v8IPqB89uGnfpBJtFGw=;
+ b=owGbwMvMwCVWo/Th0Gd3rumMp9WSGLIVLK9HBzOsXCg5p+PztkucPdZdiuH7g3ml+jhtQt+F7
+ 17qsPxORykLgxgXg6yYIot0W2T+zOdVvCVefhYwc1iZQIYwcHEKwEQi8hkZbl9Xb2IK53Ez+cm0
+ 0/1l+J75C8ydGN8dWvFU0ODn+0ilKwz/He1qOa9kMPQsOSZvarpq2pby9wdmWk+8aOHkKmb28P8
+ qPgA=
 X-Developer-Key: i=matttbe@kernel.org; a=openpgp;
  fpr=E8CB85F76877057A6E27F77AF6B7824F4269A073
 
-listen() on a listening MPTCP socket only updates its backlog, as with
-TCP. But mptcp_listen() then counts this socket once more in the
-"sockets" column of the MPTCP or MPTCPv6 row of /proc/net/protocols, and
-sends a new MPTCP_EVENT_LISTENER_CREATED event, while only one decrement
-and one MPTCP_EVENT_LISTENER_CLOSED event are done when it is closed.
-Each extra listen() call then leaves the counter one above the number of
-MPTCP sockets in use, for the lifetime of the netns, and a userspace
-path manager can see two listeners created for one closed.
+A subflow that joins an MPTCP connection while accept() runs can be
+charged twice to the memory cgroup of the server, for the memory that
+it already holds when accept() charges it. Nothing removes this extra
+charge.
 
-With TCP, the socket is only counted when it is hashed, which is not
-done again for a listening socket.
+At accept(), __inet_accept() gives the MPTCP socket (msk) the memory
+cgroup of the caller, then sets its sk_socket. From then on,
+mptcp_finish_join() gives this memory cgroup to a joining subflow, via
+mptcp_sock_check_graft(), and each page that the subflow reserves is
+charged. Because accept() owns the msk, such a subflow is added to the
+join list, which mptcp_graft_subflows() moves to the subflow list
+before charging each subflow for the memory that it holds. A subflow
+that joined in between is then charged a second time for this memory,
+which will be uncharged only once.
 
-The fix used here is to only count the socket, and send the event, if it
-was not already listening.
+The window is short: from the end of __inet_accept() to the start of
+mptcp_graft_subflows(). And the extra charge is not zero only if data
+was received on the new subflow before mptcp_graft_subflows() gets to
+it, while a peer must not send data on it before the fourth ACK
+(RFC 8684, section 3.2).
 
-This issue has been found by an AI code review agent, while reviewing a
-similar fix, and confirmed with a new Packetdrill test, and with a
-script calling listen() twice. Without this patch:
+The fix used here is to skip, in mptcp_graft_subflows(), the subflows
+that already have a memory cgroup: they got it when they joined, and
+their memory has been charged since then.
 
-  listen_listen.pkt:12: error executing `test $(awk '/^MPTCP/ { n += $3 } END { print n }' /proc/net/protocols) -eq 1` command: non-zero status 1
+This issue has been found by an AI code review agent, while reviewing
+the code of commit 224b44824737 ("mptcp: don't charge a shared page
+twice at accept()"). It cannot be triggered on demand: the window is too
+narrow. It has been reproduced with a 500 ms sleep added after
+__inet_accept(), to widen it, and a Packetdrill script sending 1000
+bytes on a subflow joining during accept(). Without this patch, a page
+stayed charged to the memory cgroup once all the sockets were freed, and
+none with it:
 
-  inuse: relisten: listening: 2 (expected 1)
-  inuse: relisten: closed: 1 (expected 0)
+  memcg sock: 4096 bytes
 
-The extra event comes from the commit below, and the extra count from
-commit c558246ee73e ("mptcp: add statistics for mptcp socket in use"),
-which is in all the stable versions having the commit below.
-
-Fixes: f8c9dfbd875b ("mptcp: add pm listener events")
+Fixes: 6228efe0cc01 ("mptcp: leverage the backlog for RX packet processing")
 Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
 ---
- net/mptcp/protocol.c | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ net/mptcp/protocol.c | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
 diff --git a/net/mptcp/protocol.c b/net/mptcp/protocol.c
-index 510e6b02d448..aa4472ff5213 100644
+index aa4472ff5213..394acacf2dec 100644
 --- a/net/mptcp/protocol.c
 +++ b/net/mptcp/protocol.c
-@@ -4447,6 +4447,7 @@ static int mptcp_listen(struct socket *sock, int backlog)
- 	struct mptcp_sock *msk = mptcp_sk(sock->sk);
- 	struct sock *sk = sock->sk;
- 	struct sock *ssk;
-+	bool listening;
- 	int err;
+@@ -4517,8 +4517,8 @@ static void mptcp_graft_subflows(struct sock *sk)
  
- 	pr_debug("msk=%p\n", msk);
-@@ -4463,6 +4464,7 @@ static int mptcp_listen(struct socket *sock, int backlog)
- 		goto unlock;
- 	}
+ 		/* Subflows joining after __inet_accept() will get the
+ 		 * mem CG properly initialized at mptcp_finish_join() time,
+-		 * but subflows pending in join_list need explicit
+-		 * initialization by the loop below.
++		 * even if pending in join_list. The ones that joined before
++		 * need explicit initialization by the loop below.
+ 		 */
+ 		mptcp_data_lock(sk);
+ 		list_splice_init(&msk->join_list, &join_list);
+@@ -4541,7 +4541,8 @@ static void mptcp_graft_subflows(struct sock *sk)
+ 		if (!ssk->sk_socket)
+ 			mptcp_sock_graft(ssk, sk->sk_socket);
  
-+	listening = sk->sk_state == TCP_LISTEN;
- 	set_bit(MPTCP_RTX_ENABLED, &msk->flags);
- 	mptcp_set_state(sk, TCP_LISTEN);
- 	sock_set_flag(sk, SOCK_RCU_FREE);
-@@ -4477,7 +4479,8 @@ static int mptcp_listen(struct socket *sock, int backlog)
- 	release_sock(ssk);
- 	mptcp_set_state(sk, inet_sk_state_load(ssk));
+-		if (!mem_cgroup_sk_enabled(sk))
++		/* Got the memcg when joining: its memory is already charged */
++		if (!mem_cgroup_sk_enabled(sk) || mem_cgroup_from_sk(ssk))
+ 			goto unlock;
  
--	if (!err) {
-+	/* only the backlog changes when listening already */
-+	if (!err && !listening) {
- 		sock_prot_inuse_add(sock_net(sk), sk->sk_prot, 1);
- 		mptcp_copy_inaddrs(sk, ssk);
- 		mptcp_event_pm_listener(ssk, MPTCP_EVENT_LISTENER_CREATED);
+ 		__mptcp_inherit_cgrp_data(sk, ssk);
 
 -- 
 2.55.0
