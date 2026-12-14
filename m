@@ -1,72 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797272017;
-	b=Jj0tNo+OZHo79tl1t0SLhqdHe6MtbITe44ZrMJiIPP7po8u0eyaPpOGtXm2aixR1XhgJ
-	 YUhpzBjrB9znjPMa1CuvjuBAD4Z6KhOl09CjlcYxw9tfLn6U7UED1qi5MJTUXx/Co68MV
-	 TmL7X84epuHIVRprTTTBK7l/wBvonoRe5flSXGvoOXCpgvsSERyzTsb3vmeeuPiwSplOa
-	 Zk4923uolPnReI7k6rOqq41vN0gAWvLFJJwKhqDmXs2/ezRDCzEMlXwn40yRMCuJVQ89v
-	 cGNZtYppyEjfG/N/ilOoujZdIVWaKUDirX7jnAjdZ4I2aztBCMMklTmWrw/CHJBwgjA==
+	t=1797274081;
+	b=V7+IqKHMZF5G9WUV5vfWnWeOgrJ4pGMH3a6ajC6qwh4k2jsp90bBTmBzsZgc1h0M2E06
+	 Ua+GALPNIqqYRC4Ur1mzlcq8401HFE/ruUmQ7Djnvs3Zaccvn+U5gJ4UkgnfgRr31kzp2
+	 +4VL2HI7KclaOXq9LyD30xGVuYdWlpSUUUS4KaIR9rD7DQj0kVorqxeYB+diDah2+Npft
+	 bhQzCUF7STB/JpR/JhQ9JND7cj4XjgxOe1/AERD8px1PYnEhLaEHxcoxB7kV9EcchO5ic
+	 +6ZTVN6BsKuNtw6FR93Moc+b6hRBNWmudqa4UGqBwupKelUuQKKrnlJsCTMRdc8xxog==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797272017;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
-	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=EO0Bd8E8j0+97jvzbo70quhrADsBJ7PCT8WqR0wA7uI=;
-	b=mWbwwxPOmPN57hr79/EyM8Biy0wc0ItCCf5zcYxENQTrTze7JZXsZ0+WlsZ19/a7YV1r
-	 ftUYx8i1kFazMCusS0kv+rYS0jOyBUIDFPAxwaRqrGBxQEM8b7xQQIcsy8kCilWhFFwI4
-	 6vXTueJA0Fb05QDFjA4fS9SzJKDchNIehBgUI1Jcnv3plRS/TlTOvxOqYopJBz22DP1wH
-	 ErSe6iK5U0tzMmDT8kEJWOyuowNWDqi5t1iD5hUSgfLDMfA8xp3w/w4EPKAd/J1q5RLmd
-	 U3WjMcgZY7jXmdT0EfgDA8H0Nu7stc45Z784/lXAH/k1PFSNpOd4lHTd8G/vFZj+mdg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797274081;
+	h=Received:DKIM-Signature:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=qtw9UUg37x/iLO1kX3OrnRVgi4+FSOIZPGDt5VpNf6Y=;
+	b=oxlUMVLLd9z2Rn1I1ftGpKCc4OUXymLey/U+AJLM5SJ1yu6LNITM0iBEpdvJmeOstXjJ
+	 qXuk/puNzYPCoCO9phqMI3tzqltFJnu37oLQ6buThRyXy2eDCPoMmu/qI6WymSp0MVxwX
+	 mEnYqLQVsi5YcqlEFx4YyvhoIzF/0osT0a7rATA5meocAdFZVpAdwzhKkClJwyz4O934M
+	 g8ZGNb2xGiPQWeRnxgOSIcsrUKUAPU2TPSDBe17WwhTiuLgiCcjNL8XBJ/CvwpLTowq5T
+	 KTRijvky0oLQDKHr0nyk6LA/Vc9w6W8PLJMwF4VpNJ8vledckQkN7ZjONaRRHcwKfGQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=a9hmFOHN;
-	arc=none smtp.remote-ip=209.85.161.72
-Received: from mail-oo1-f72.google.com (mail-oo1-f72.google.com [209.85.161.72])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n8sQvYWa;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D22A3606A337
-	for <mptcp@lists.linux.dev>; Mon, 14 Dec 2026 18:13:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D22A3606A337
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51427606A31D;
+	Mon, 14 Dec 2026 18:48:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=a9hmFOHN
-Received: by mail-oo1-f72.google.com with SMTP id 006d021491bc7-71c7a86f81bso791500eaf.3
-        for <mptcp@lists.linux.dev>; Mon, 14 Dec 2026 10:13:36 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797272016; x=1797876816; darn=lists.linux.dev;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=EO0Bd8E8j0+97jvzbo70quhrADsBJ7PCT8WqR0wA7uI=;
-        b=a9hmFOHN+MtmQmASPHWY+2cR3QQOC3HQF9d525/ZpOcAJ+qSMI+pr8L0vHHbBaY+Xr
-         mrSjurP60i5B3Zf5cmkn5myJyg/70I4MG4VE/IleU1T00aTErmphJreDfmYADwfA23Px
-         qiVunMITPOcVD3ATdgXBWqwUvJC9kNJ1aHxqQqT6f6G10KujxI08vBspHWtbumKO/wsD
-         0oxa1SMylscMnfI5SxznX92La8eTgGbp4jmkUuzSq5pBYmtf0IH4IVZ7g0xpIOsjCtn1
-         hYX4hULE+gtGoIsm5jD8izlkXaH8LPJcQVazlfd61Klp7389iiV3vQT/GYCPkKEfMBMA
-         hSAA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797272016; x=1797876816;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=EO0Bd8E8j0+97jvzbo70quhrADsBJ7PCT8WqR0wA7uI=;
-        b=GxeWr0DYMMpaOljOajNRmUpuzeYIesC4mlN5gsZheM+l61G8YnVxTIID+Hj2Oy58hG
-         LRtq5P3BeGgzAYWETEHh22EZdRcQ2NAld9VPPPN61hNmLFnZGvmh/oouGGzgy9Uu40Rq
-         tiIRRqkdW0iAjcxUTIBFcwr9vPespwbqZw/lByucDdaUaYGcEUQrxuDDuYQ8/y0ngZeb
-         XX25q+CSlGtxfYvCgI+ym/mSwjDEtP3wouXAdffx32y9WNQS3XndKhYWXpA1cOWeWj/0
-         OHXizwlR6sfb2EBmGW9I4PrqdNE5/3X5oDLI8BC/4HC+iPwb9zgMLswjsBbTQglhfarY
-         cHYw==
-X-Forwarded-Encrypted: i=1; AL+hErF8URQk9zq20MSFbpFw9ACwjjA5D64mKyZzJv5J1HsMae0vTONlonuWJZpyqHqIyQTA1SNduQ==@lists.linux.dev
-X-Gm-Message-State: APuU4Z8wfU+SvDEj67oAFhYiOfWlbUAFl7WJHmgX43YOd4AyGED+zIOj
-	tqQhdMzyTD8uJz8ngif6lZv9sRjL240vHLZ5VrPRjuHyDoTXQyD7JokA3az9TeiErXDC7zpyuwg
-	qoEUiXEhpdQ==
-X-Received: from oaciv30.prod.google.com ([2002:a05:6871:cd1e:b0:4dc:6ca2:5869])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6820:1787:b0:71b:b200:2532
- with SMTP id 006d021491bc7-71c5fc1644dmr6845289eaf.81.1797272015483; Mon, 14
- Dec 2026 10:13:35 -0800 (PST)
-Date: Mon, 14 Dec 2026 10:13:32 -0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n8sQvYWa
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 636091F01565;
+	Mon, 14 Dec 2026 18:47:57 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797274080;
+	bh=qtw9UUg37x/iLO1kX3OrnRVgi4+FSOIZPGDt5VpNf6Y=;
+	h=From:Subject:Date:To:Cc;
+	b=n8sQvYWa5Pc+xSVaTxdy3pnMo8TEiTjuWXuRROTybSW3mG7y/WgFt5CXln1MbrSV/
+	 2z30QXGMGSFQFll5sMYePbCn7SYZc5fulmRMWnswIr3ErW7/HCbyXAT+xK2r/djBDS
+	 YJLavbeE8SiBOg69uxCEWqQBOg/RN837c1A25fKt5oFIqKwkIXxf8aJHyFH/wX2r3q
+	 Ln1UwFGuKdqrt9tEc+VRzk2c10TYDf0UD3YwvKE+MVugoavy7rAsxK9F+2iRlTKWRu
+	 7tjGW/Hgpzhp5vDrHrRA718kOD7a31hGZEL3G04T2l9i6noW3F7yFbACbex1lZMfcR
+	 E9ZCMlAAyYCjg==
+From: "Matthieu Baerts (NGI0)" <matttbe@kernel.org>
+Subject: [PATCH net-next 00/13] mptcp: misc non-urgent fixes for v7.5
+Date: Mon, 14 Dec 2026 19:47:10 +0100
+Message-Id: <20261214-net-next-mptcp-misc-non-urgent-fixes-7-5-v1-0-93da7d8d2e37@kernel.org>
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -75,101 +52,115 @@ List-Subscribe: <mailto:mptcp+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:mptcp+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
-Mime-Version: 1.0
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261214181332.532193-1-irogers@google.com>
-Subject: [PATCH net] mptcp: fix 32-bit jiffies wraparound in mptcp_reset_tout_timer()
-From: Ian Rogers <irogers@google.com>
-To: Matthieu Baerts <matttbe@kernel.org>, Mat Martineau <martineau@kernel.org>, 
-	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
-Cc: Geliang Tang <geliang@kernel.org>, Simon Horman <horms@kernel.org>, 
-	Nathan Chancellor <nathan@kernel.org>, llvm@lists.linux.dev, netdev@vger.kernel.org, 
-	mptcp@lists.linux.dev, linux-kernel@vger.kernel.org, 
-	Ian Rogers <irogers@google.com>, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/zWNQQrCMBBFr1Jm7YAJmopXERcx/dYROi2ZVAqld
+ zcqLv7i8eD9lQxZYHRuVsp4icmoFdyuofSI2oOlq0x+74Pz7sCKUrcUHqaSJh7EEuuoPOceWvg
+ uC4xbPjI652Nwp9giUM1NGV9Zaxf6V+j6Mzbfnkjl80Tb9gboYjswlgAAAA==
+X-Change-ID: 20261214-net-next-mptcp-misc-non-urgent-fixes-7-5-ed12a618a7e6
+To: Mat Martineau <martineau@kernel.org>, Geliang Tang <geliang@kernel.org>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, 
+ Florian Westphal <fw@strlen.de>
+Cc: netdev@vger.kernel.org, mptcp@lists.linux.dev, 
+ "Matthieu Baerts (NGI0)" <matttbe@kernel.org>, 
+ Josef Bacik <josef@toxicpanda.com>, Shuah Khan <shuah@kernel.org>, 
+ linux-kselftest@vger.kernel.org, Lin Lei <llleigoing@gmail.com>, 
+ Zqiang <qiang.zhang@linux.dev>, Geliang Tang <geliang@kernel.org>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3629; i=matttbe@kernel.org;
+ h=from:subject:message-id; bh=j27Y1Jxr4+fkXypy2FK/u1vllVyEJ3GF+kHD5B52kn8=;
+ b=owGbwMvMwCVWo/Th0Gd3rumMp9WSGLIVLC/8T14ROX3x8ikrz2usudgRGF956fuJrgy7jOZH1
+ 2YYqUn5dJSyMIhxMciKKbJIt0Xmz3xexVvi5WcBM4eVCWQIAxenAEwkfQ8jw7+MJ1wivqYigu4/
+ 85ZMeHteQ/RMcdPlpffex2/oW9jboMPIcK1E+MZzjwkVdT8sVL88iz50b1cne0od+87VSfVzDW/
+ FswEA
+X-Developer-Key: i=matttbe@kernel.org; a=openpgp;
+ fpr=E8CB85F76877057A6E27F77AF6B7824F4269A073
 
-In mptcp_reset_tout_timer(), `icsk_mtup.probe_timestamp` stores a 32-bit
-`tcp_jiffies32` timestamp (often in the past, e.g. set via
-`tcp_jiffies32 - (mptcp_close_timeout(sk) + 1)`). Commit b169e76ebad2
-("mptcp: fix possible integer overflow in mptcp_reset_tout_timer") added
-an `(unsigned long)` cast to fix the non-wrapping case on 64-bit kernels:
+Here are some unrelated fixes, for issues mostly found by code
+inspection or during reviews. They are not urgent, and can be backported
+if it is easy to do so:
 
-  close_timeout = (unsigned long)inet_csk(sk)->icsk_mtup.probe_timestamp -
-                  tcp_jiffies32;
-  close_timeout += jiffies + mptcp_close_timeout(sk);
+- Patch 1: clear the error of the previous connection on connect(), as
+  TCP does, not to report it for the new one. A fix for v5.17.
 
-However, promoting `probe_timestamp` to `unsigned long` before
-subtracting `tcp_jiffies32` still breaks whenever `probe_timestamp` and
-`tcp_jiffies32` straddle a 32-bit jiffies wraparound (which first
-happens 5 minutes after boot due to `INITIAL_JIFFIES`, and every ~49.7
-days thereafter at HZ=1000). When `probe_timestamp` is just below 2^32
-and `tcp_jiffies32` has wrapped past 0,
-`(unsigned long)probe_timestamp - tcp_jiffies32` evaluates to a positive
-value near 2^32 instead of a small negative delta, arming
-`mptcp_tout_timer` ~49.7 days in the future.
+- Patch 2: clear DEFER_CONNECT on disconnect, as TCP does, not to try to
+  connect again at the next write(). A fix for v6.1.
 
-Read `jiffies` once into `now` inside the `probe_ts` branch, compute the
-signed 32-bit difference `(s32)(probe_ts - (u32)now)`, and sign-extend
-it to `long` before adding to `now + mptcp_close_timeout(sk)`. This also
-avoids two separate volatile reads of `jiffies` and skips reading
-`jiffies` and calling mptcp_close_timeout() when `probe_timestamp` is 0.
+- Patch 3: no longer send a reset when disconnecting in SYN_SENT: TCP
+  does not send one either. A fix for a fix introduced in v6.18 and
+  backported to v6.1.
 
-This issue was discovered by manual code inspection while auditing
-Clang's -Wunsequenced diagnostic on `jiffies` in
-mptcp_reset_tout_timer() (with AI assistance). It was reproduced and
-tested in QEMU (x86_64 + KASAN/UBSAN) via a temporary debugfs harness
-calling mptcp_reset_tout_timer() before and after the natural 300s
-INITIAL_JIFFIES 32-bit wraparound (at uptime 361s, jiffies=0x10000e4e0,
-probe_ts=0xfffffa7f): before the patch, mptcp_tout_timer was armed
-4,294,967,295 jiffies (~49.7 days) in the future; after the patch, it
-expires immediately (delta=-1 jiffies), matching pre-wrap behavior.
-MPTCP kernel selftests were not run against this change.
+- Patch 4: when sendto(MSG_FASTOPEN) fails, do not close a listener, nor
+  drop the data still to be read on a closed connection. A fix for a fix
+  introduced in v6.2 and backported to v6.1.
 
-Fixes: 76a13b315709 ("mptcp: invoke MP_FAIL response when needed")
-Cc: stable@vger.kernel.org
-Signed-off-by: Ian Rogers <irogers@google.com>
+- Patch 5: do not copy the fastopening flag from a listener to a new
+  socket: its disconnect could be refused. A fix for a fix introduced in
+  v6.2 and backported to v6.1.
+
+- Patch 6: when listen() is called again on a listener, do not count it
+  twice, nor send a second creation event. A fix for v6.2.
+
+- Patch 7: do not charge the memory of a subflow twice to the memory
+  cgroup when it joins during accept(). A fix for v6.19.
+
+- Patches 8-9: do not count the endpoint of the initial subflow as used
+  each time it is re-added with the signal and subflow flags: new
+  endpoints were no longer used after a while. A fix, with a test, for a
+  fix introduced in v6.11 and backported to v6.1.
+
+- Patch 10: add missing memory barriers when a DATA_FIN is received, not
+  to delay its processing on weakly-ordered architectures. A fix for
+  v5.9.
+
+- Patch 11: do not count the data read with MSG_PEEK in the receive
+  buffer autotuning: reading the same data several times was growing
+  this buffer, up to its limit. Found when investigating another issue
+  with this autotuning. A fix for a fix introduced in v6.12 and
+  backported to v6.1.
+
+- Patch 12: do not count the DATA_FIN in SIOCINQ: TCP does not count the
+  FIN either. A fix for v5.17.
+
+- Patch 13: with TCP_CM_INQ, only count the end of the stream after a
+  DATA_FIN or a FIN, as TCP does, e.g. no longer after a reset.
+
+Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
 ---
-Gemini helped audit the arithmetic and draft the patch.
+Geliang Tang (3):
+      mptcp: add missing memory barriers for rcv_data_fin_seq
+      mptcp: add mptcp_inq() for SIOCINQ
+      mptcp: use SOCK_DONE in mptcp_inq_hint
 
- net/mptcp/protocol.c | 18 +++++++++++-------
- 1 file changed, 11 insertions(+), 7 deletions(-)
+Josef Bacik (1):
+      mptcp: pm: kernel: don't count signal+subflow ID 0 endp
 
-diff --git a/net/mptcp/protocol.c b/net/mptcp/protocol.c
-index cef861ea026e..12ef18ac4734 100644
---- a/net/mptcp/protocol.c
-+++ b/net/mptcp/protocol.c
-@@ -3123,19 +3123,23 @@ clear_scheduled:
- void mptcp_reset_tout_timer(struct mptcp_sock *msk, unsigned long fail_tout)
- {
- 	struct sock *sk = (struct sock *)msk;
--	unsigned long timeout, close_timeout;
-+	u32 probe_ts = READ_ONCE(inet_csk(sk)->icsk_mtup.probe_timestamp);
-+	unsigned long timeout;
- 
--	if (!fail_tout && !inet_csk(sk)->icsk_mtup.probe_timestamp)
-+	if (!fail_tout && !probe_ts)
- 		return;
- 
--	close_timeout = (unsigned long)inet_csk(sk)->icsk_mtup.probe_timestamp -
--			tcp_jiffies32;
--	close_timeout += jiffies + mptcp_close_timeout(sk);
--
- 	/* the close timeout takes precedence on the fail one, and here at least one of
- 	 * them is active
- 	 */
--	timeout = inet_csk(sk)->icsk_mtup.probe_timestamp ? close_timeout : fail_tout;
-+	if (probe_ts) {
-+		unsigned long now = jiffies;
-+
-+		timeout = now + (long)(s32)(probe_ts - (u32)now) +
-+			  mptcp_close_timeout(sk);
-+	} else {
-+		timeout = fail_tout;
-+	}
- 
- 	sk_reset_timer(sk, &inet_csk(sk)->mptcp_tout_timer, timeout);
- }
--- 
-2.56.1.987.g2ec0ab4260-goog
+Lin Lei (1):
+      mptcp: exclude MSG_PEEK from receive buffer autotuning
+
+Matthieu Baerts (NGI0) (8):
+      mptcp: clear sk_err on connect(), as TCP does
+      mptcp: clear DEFER_CONNECT on disconnect
+      mptcp: no fastclose reset from SYN_SENT subflows
+      mptcp: fastopen: keep listeners and connections
+      mptcp: don't inherit fastopening from a listener
+      mptcp: count a listener once when listen() is called again
+      mptcp: don't charge a subflow twice when it joins during accept()
+      selftests: mptcp: join: check re-adding signal+subflow ID 0 endp
+
+ net/mptcp/options.c                             |  1 +
+ net/mptcp/pm_kernel.c                           |  6 ++-
+ net/mptcp/protocol.c                            | 53 ++++++++++++++++++++-----
+ tools/testing/selftests/net/mptcp/mptcp_join.sh | 13 +++++-
+ 4 files changed, 60 insertions(+), 13 deletions(-)
+---
+base-commit: 5522001ea087422dccd05018e1b7ec9dc1060cd7
+change-id: 20261214-net-next-mptcp-misc-non-urgent-fixes-7-5-ed12a618a7e6
+
+Best regards,
+--  
+Matthieu Baerts (NGI0) <matttbe@kernel.org>
 
