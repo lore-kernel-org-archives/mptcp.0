@@ -1,48 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797274086;
-	b=reuTt4yi8kIUfnKqSGiynHTsdDh0IGEz5eW7kU8Un6lV1fTwIDofSZPebD2Uj3ExZIf3
-	 NbmpaQXAOKKKze7aGWe6v3e5rMjt0N2lqObzcH709OCtn+RrQtd8kbmLHvBBe71E2schE
-	 kXALGYLRjKheL1pm3sd3Ueid3mz7RdYoo7OLHl0n6TFidv578xkte3b/8gEoEBIfIGpf2
-	 Xjh0D5RU3hUgJo3U9TfJyCPtl82JmiOrYeQ7ubLP5l5tV7p2dM9toPfDew7Bx7+GdeFfT
-	 wgZ8kTLXKmOq8lO0o3Mgp+5TerVCY7v1hAHsYfIV6y/v51LIZ2cHO7T5QQRQt4Pa7kA==
+	t=1797274088;
+	b=lyDWVpT0OywrWmNwPQche4KK07iq4kXPYcfMkb5I4eFbALH52v1LVVs+k8j8SGUMvc3G
+	 19TN/bSzixRt5RD5jAtIDRYfR2rA0QPeI08Q2Rkx8/o53yaaIUT412ycdhotAWdGOKCEs
+	 f73ZXIOveZSVEIPgdhVdOZDWZhWdp576z3bG8Yyaj0LOaRkwSJE65X9gz9BYidybdwRrr
+	 qGi2w7tU6KqwebHu8ZIVl4RcLFBK2WFL/G6m6EwsBCe2c+HjSvRXKTLlMr+R08NDXRzCT
+	 of+IdK6AJvObH/BeNIDgqT4w6Bij9k2yNOEMMaXXtCjTPZYqHOCsW8P2jqyOp8EqMnA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797274086;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797274088;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=fxHzt4sAtUheIqPm95g8x0G1vtM7D++yW9ya1XOojZ0=;
-	b=eRl+oVpPm4zClBxO1dOkxfRe//ykb2ZS88tnKgNmnPs8fLf7Is3nslHnaiWCsOL860U/
-	 Usq9tZ+/vogJWUlSxyj+QpQpgbAMRLm4Q4Sx414kAUZXjFUDBj/f2X/CrQJxvWPHxKMiR
-	 gHONTuScWv3YU4miIWURIDJOFKFK6Czy1nB1iDACnjhedAdDCYH//+CK2PltDeEagpZFO
-	 VP82a54StwLemPYZTHmPlevWhT+3Ro8FsVK5ZV5tthNHgVQsOekIqdWSFc8M1a+n9liqS
-	 WVdHFm4x/iPQAAm6S+e5J05/m5gGDzdZd2WsKZfGLeaYDMxZ9o6X/0h3RG3LLraqh2Q==
+	bh=PAtkSFVMPuxHHSGh04kRIoyuqzRQmyibE3NcKtpvY/g=;
+	b=40Hxq1/3li65AYCnnwDIwHlb/GwxrNeP6yLuCsKJDwD0778WVIgZM963sHHgVyqoLfgh
+	 f80Tw4jKliKXl9+1KQ1AMrx4Zu643CtLi0maiucEwJVbd/IZF+ffWtle+DcnnA9nnNHHw
+	 AnQ7Sq51xQEsPA7w6k2dvQGzLcY37g4PRiO61N+G7q6LRNdvsGYB+jsTN9Itdh1Og85pb
+	 FGxkcOuoDAXKeZOOBpY80UhrEZsU17bLyiLUHULh3vHZYViLqxglWAKVoncMmohshq+mH
+	 vI5uJvC3hruSgS2zEyHUIPtKxBTZBgkUqUaFxWDPodYr3M7SujbU2qGpY13KGojXtDg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xj7e376l;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cUOn3LGb;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B135606A31D;
-	Mon, 14 Dec 2026 18:48:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34ADE606A31D;
+	Mon, 14 Dec 2026 18:48:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xj7e376l
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B49631F0156C;
-	Mon, 14 Dec 2026 18:48:03 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cUOn3LGb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 18E011F00936;
+	Mon, 14 Dec 2026 18:48:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797274085;
-	bh=fxHzt4sAtUheIqPm95g8x0G1vtM7D++yW9ya1XOojZ0=;
+	s=k20260515; t=1797274088;
+	bh=PAtkSFVMPuxHHSGh04kRIoyuqzRQmyibE3NcKtpvY/g=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=Xj7e376l+oeke09+BVflu4SlkJevhF9AR5QzS7tvejoxSZboTFTLLD+MAorS8gpvH
-	 dwrIeQ+Kj1Vs/Toj7JJb5C0D14oqk3Ar7cVGbWkpLRwjQ0hdZnuhncgpJ+xvv3tOnO
-	 CkyaW3t8VuZE2cPxsAdIFY0LZ73jKFEUCND5s5/hZ4uJFh2BwyZDREIE23u49Un5rY
-	 jiWHdrzVmbxVEJqfrAHiSwcqHROG9MhghKZbprPTgxiQZ8uL9V1W34PMKEjOtXYgJp
-	 bDTQ+ein19d6xC+BN+z3jsTy5uIYiTtHprZWPVMTrkpXmzJyGszKRxcng1tNWqR6q7
-	 rc1a1vjt7R1iw==
+	b=cUOn3LGbvMh62W6QrBcZtfEpPspqAWTK3aHsV2tojtJuf4UwaX5XpRH5E2rJ/hrxR
+	 V/zCoGh5ETuAjOmO1+vlzEJQ4RXJsK1C5jOFNOAnLIR24b27ilLFB/UBJlPrlsMq+n
+	 T02ac1fJ0Owr2RmGZlWaRQH1tO43r8zdcgC5p32K3C7vEA+QyFey4by6Qr/DMffxBi
+	 GfUfYcU8PWKJEVnZ6lZ3kPHlyes0v18JBLFmNncDG+CbuPrkqhk29tJE3IfKa9WZI+
+	 QwGCkGje3MoETND/boeOC8S4yFRpsl3zzmdwZ/n+1l4utEwQQD98kHsY5zwDEhoDdP
+	 hytO4xZH5l11w==
 From: "Matthieu Baerts (NGI0)" <matttbe@kernel.org>
-Date: Mon, 14 Dec 2026 19:47:12 +0100
-Subject: [PATCH net-next 02/13] mptcp: clear DEFER_CONNECT on disconnect
+Date: Mon, 14 Dec 2026 19:47:13 +0100
+Subject: [PATCH net-next 03/13] mptcp: no fastclose reset from SYN_SENT
+ subflows
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -54,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261214-net-next-mptcp-misc-non-urgent-fixes-7-5-v1-2-93da7d8d2e37@kernel.org>
+Message-Id: <20261214-net-next-mptcp-misc-non-urgent-fixes-7-5-v1-3-93da7d8d2e37@kernel.org>
 References: <20261214-net-next-mptcp-misc-non-urgent-fixes-7-5-v1-0-93da7d8d2e37@kernel.org>
 In-Reply-To: <20261214-net-next-mptcp-misc-non-urgent-fixes-7-5-v1-0-93da7d8d2e37@kernel.org>
 To: Mat Martineau <martineau@kernel.org>, Geliang Tang <geliang@kernel.org>, 
@@ -65,56 +66,60 @@ To: Mat Martineau <martineau@kernel.org>, Geliang Tang <geliang@kernel.org>,
 Cc: netdev@vger.kernel.org, mptcp@lists.linux.dev, 
  "Matthieu Baerts (NGI0)" <matttbe@kernel.org>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1896; i=matttbe@kernel.org;
- h=from:subject:message-id; bh=i4jsF9/QUfEJWbwW3JEPUfJYUhapjdpC1t7uyBjdUQU=;
- b=owGbwMvMwCVWo/Th0Gd3rumMp9WSGLIVLC+dlNr8rLDLbVqEoL5Td9rx6tcqG1Kvzi/M3jQ7L
- S5MIfZ3RykLgxgXg6yYIot0W2T+zOdVvCVefhYwc1iZQIYwcHEKwEQyjzEy9CqrbFqt2cPYzdje
- scl1/q7Df3I0HxYqeh81/7Jj4oqSfEaG+29X1eYU/bzXp3NT+M6HaWennFnzUGrpYjPHKn/pv0+
- X8AIA
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2055; i=matttbe@kernel.org;
+ h=from:subject:message-id; bh=VvKSJ8BUAVyUel4EhJuKlub2Cb884TDTiZ6duMGd3zk=;
+ b=owGbwMvMwCVWo/Th0Gd3rumMp9WSGLIVLC/vF96xrvnIlNYbSt6/Lht4T/ERMFihG3h0P/unE
+ 7UnlCcVdJSyMIhxMciKKbJIt0Xmz3xexVvi5WcBM4eVCWQIAxenAExk8x6G/24s3xin6u+8LTPn
+ pu/V1m+8Wl89u5gL0yb5xc5jV99p+Izhv4eh5N5tt+9N+lUz47j11PKAFK/Jzz4oXNlaYGV3kFs
+ skQ8A
 X-Developer-Key: i=matttbe@kernel.org; a=openpgp;
  fpr=E8CB85F76877057A6E27F77AF6B7824F4269A073
 
-With TCP_FASTOPEN_CONNECT, mptcp_connect() copies the DEFER_CONNECT bit
-of the first subflow to the msk. This bit is cleared on the first
-write(), but not when the msk is disconnected, e.g. with
-connect(AF_UNSPEC) before any write().
+mptcp_do_fastclose() sends a reset with an MP_FASTCLOSE on each subflow
+not in LISTEN or CLOSE, also on the ones in SYN_SENT, while TCP sends no
+reset in this state, see tcp_need_reset() used by tcp_disconnect(). On a
+disconnect in SYN_SENT, e.g. with connect(AF_UNSPEC), an MPTCP client
+then sends a reset with an MP_FASTCLOSE carrying an unknown key, 0. With
+TCP_FASTOPEN_CONNECT, this reset is even sent before any SYN.
 
-tcp_disconnect() clears this bit on the subflow, but mptcp_disconnect()
-leaves it set on the msk. The next write() then goes through
-mptcp_sendmsg_fastopen(), and tries to connect the msk again with a NULL
-address: mptcp_connect() moves the msk back to SYN_SENT, possibly
-allocates a token and increments the MPCapableActive counter, before the
-subflow connect() fails. -EINVAL is then returned, instead of -EPIPE.
-The stale bit is also reported by the diag interface.
+Before the commit below, these resets were sent by tcp_disconnect(), so
+not in SYN_SENT. Skip them again in this state, as TCP does, but move
+the subflow to TCP_CLOSE at once, as tcp_disconnect() does: a SYN-ACK
+received before the end of the close cannot complete the connection, and
+a later one gets a reset from the stack.
 
-Clear DEFER_CONNECT in mptcp_disconnect(), like tcp_disconnect() does.
+This issue has been found by an AI code review agent, while reviewing
+"mptcp: clear DEFER_CONNECT on disconnect", and confirmed with a new
+Packetdrill test: a disconnect in SYN_SENT, then the SYN-ACK. Without
+this patch, a reset with MPTCP options was sent at the disconnect,
+before the one replying to the SYN-ACK:
 
-This issue has been found by an AI code review agent, while fixing a
-similar issue, and confirmed with a new Packetdrill test: a deferred
-connect, then connect(AF_UNSPEC), then send(). Without this patch,
-send() failed with EINVAL:
+  disconnect_in_syn_sent.pkt:16: error handling packet: live packet field ipv4_total_length: expected: 40 (0x28) vs actual: 56 (0x38)
 
-  client-TCP_FASTOPEN_CONNECT-disconnect.pkt:35: runtime error in send call: Expected errno 32 (Broken pipe) but got 22 (Invalid argument)
-
-Fixes: a42cf9d18278 ("mptcp: poll allow write call before actual connect")
+Fixes: ae155060247b ("mptcp: fix duplicate reset on fastclose")
 Reviewed-by: Geliang Tang <geliang@kernel.org>
 Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
 ---
- net/mptcp/protocol.c | 1 +
- 1 file changed, 1 insertion(+)
+ net/mptcp/protocol.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
 diff --git a/net/mptcp/protocol.c b/net/mptcp/protocol.c
-index bcd003252ddf..bc1f85cd0bf5 100644
+index bc1f85cd0bf5..25d58e8a0e95 100644
 --- a/net/mptcp/protocol.c
 +++ b/net/mptcp/protocol.c
-@@ -3718,6 +3718,7 @@ static int mptcp_disconnect(struct sock *sk, int flags)
+@@ -3204,6 +3204,12 @@ static void mptcp_do_fastclose(struct sock *sk)
  
- 	mptcp_check_listen_stop(sk);
- 	mptcp_set_state(sk, TCP_CLOSE);
-+	inet_clear_bit(DEFER_CONNECT, sk);
+ 		subflow->send_fastclose = 1;
  
- 	/* The later subflow close can not kick again the tout timer,
- 	 * as the msk is already in closed status.
++		/* no reset in SYN_SENT, but a close at once, as TCP does */
++		if (ssk->sk_state == TCP_SYN_SENT) {
++			tcp_set_state(ssk, TCP_CLOSE);
++			goto unlock;
++		}
++
+ 		/* Initialize rcv_mss to TCP_MIN_MSS to avoid division by 0
+ 		 * issue in __tcp_select_window(), see tcp_disconnect().
+ 		 */
 
 -- 
 2.55.0
