@@ -1,49 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797274083;
-	b=DV7s1zmrd772W4o88rEpzG9Zsph9MPMuHijjG7WQ7bV7opWBfBw5lKmr/M/CdL/Savab
-	 X6MzbHKhAzHq3LyTG0bRqUpIcFd22WbiaqvcODgbTAi56rDXm6YsQeCRsEj19kO2efykc
-	 JPQYQrjhMgbanjr15DnCUW3yu12Y6ZVseL5DSxch/nw6OCtuo893dMS8sPLmdEIFc1f7d
-	 4GqrZnebvGX0TpiYFUf2Pf4AIKU7yqHEjKRGNmBVs49tvDoaBQ+Kh3WtXbbjI9XlGCbMW
-	 GcKS9RE4rffuG3Vn2qSNUlVsVQ5TzGX6YCU6wc5L/Y6JiUCUItcNxw/srUb6Ge+xcqw==
+	t=1797274086;
+	b=reuTt4yi8kIUfnKqSGiynHTsdDh0IGEz5eW7kU8Un6lV1fTwIDofSZPebD2Uj3ExZIf3
+	 NbmpaQXAOKKKze7aGWe6v3e5rMjt0N2lqObzcH709OCtn+RrQtd8kbmLHvBBe71E2schE
+	 kXALGYLRjKheL1pm3sd3Ueid3mz7RdYoo7OLHl0n6TFidv578xkte3b/8gEoEBIfIGpf2
+	 Xjh0D5RU3hUgJo3U9TfJyCPtl82JmiOrYeQ7ubLP5l5tV7p2dM9toPfDew7Bx7+GdeFfT
+	 wgZ8kTLXKmOq8lO0o3Mgp+5TerVCY7v1hAHsYfIV6y/v51LIZ2cHO7T5QQRQt4Pa7kA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797274083;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797274086;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=+59FjQAVVhn+FuC7pxE8/Bz79Grg4C3wU5FZsgRVYvQ=;
-	b=rUeBlC4LrD3j98wLLgHNe/iTGh4JoIEoOS0Ad0ne7xFOxLSd3P8WxsiyrmSbXq1JC8Jb
-	 bCnbGkUW/gd9e5kQfyyb+5rU3mEVWKG81j8jVcz3sXKKGiokBqJiHOPm6KSNXZ8lY4efY
-	 4FvutRGyESDMA6q6lXfvnVf6SUg/huGILUAymbr/YBibKnPE52BN9mX5M1fFZ4ZruJAhA
-	 luKmZjCYxq7Er6RBhp7mLxqXhRVo8sTGJ1IH9ZURgMXpnuHJb9It7un2/olMIlx9qYXYs
-	 Drnma8/4AtEM4wDGw8jwamxTzkZYldx18ULB48BAgiNT9IMKcKNa8MnKtdc/b9vl4Hg==
+	bh=fxHzt4sAtUheIqPm95g8x0G1vtM7D++yW9ya1XOojZ0=;
+	b=eRl+oVpPm4zClBxO1dOkxfRe//ykb2ZS88tnKgNmnPs8fLf7Is3nslHnaiWCsOL860U/
+	 Usq9tZ+/vogJWUlSxyj+QpQpgbAMRLm4Q4Sx414kAUZXjFUDBj/f2X/CrQJxvWPHxKMiR
+	 gHONTuScWv3YU4miIWURIDJOFKFK6Czy1nB1iDACnjhedAdDCYH//+CK2PltDeEagpZFO
+	 VP82a54StwLemPYZTHmPlevWhT+3Ro8FsVK5ZV5tthNHgVQsOekIqdWSFc8M1a+n9liqS
+	 WVdHFm4x/iPQAAm6S+e5J05/m5gGDzdZd2WsKZfGLeaYDMxZ9o6X/0h3RG3LLraqh2Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OqTw6+md;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xj7e376l;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3E2C606A31D;
-	Mon, 14 Dec 2026 18:48:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B135606A31D;
+	Mon, 14 Dec 2026 18:48:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OqTw6+md
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 539581F00936;
-	Mon, 14 Dec 2026 18:48:01 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xj7e376l
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B49631F0156C;
+	Mon, 14 Dec 2026 18:48:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797274083;
-	bh=+59FjQAVVhn+FuC7pxE8/Bz79Grg4C3wU5FZsgRVYvQ=;
+	s=k20260515; t=1797274085;
+	bh=fxHzt4sAtUheIqPm95g8x0G1vtM7D++yW9ya1XOojZ0=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=OqTw6+mdDjsqd4hHigHRt36YpUTN+wUjNk5EPWiUluzEhVueav3tQ/U1TxRdNEtBX
-	 k8GBcZHtOJoH8aSfWcFhZDjzNdUJWJxGHX0XJw2wy6o5l7g3sA1tJ+ecv3Q2AkXLV5
-	 FE/LkO4UXFAT2IzkRiqwqGXAmC71T5FegAL0RBB5iKj5Xx0trg6ermgvvPOF21TKBE
-	 KmXIq5f2QMmVdzLRN8ToLWfTa2T2AFIfTIjU0ZijjozdC+rVH+uQJ/PxOljwBYW7F/
-	 1OlPTLSQXCrigmeIMbd4aun/r39RlQ2Axqj2kXDhOpx2DrEPP6FyaapmWZ9YE5bOKQ
-	 e+V+pCxrizRew==
+	b=Xj7e376l+oeke09+BVflu4SlkJevhF9AR5QzS7tvejoxSZboTFTLLD+MAorS8gpvH
+	 dwrIeQ+Kj1Vs/Toj7JJb5C0D14oqk3Ar7cVGbWkpLRwjQ0hdZnuhncgpJ+xvv3tOnO
+	 CkyaW3t8VuZE2cPxsAdIFY0LZ73jKFEUCND5s5/hZ4uJFh2BwyZDREIE23u49Un5rY
+	 jiWHdrzVmbxVEJqfrAHiSwcqHROG9MhghKZbprPTgxiQZ8uL9V1W34PMKEjOtXYgJp
+	 bDTQ+ein19d6xC+BN+z3jsTy5uIYiTtHprZWPVMTrkpXmzJyGszKRxcng1tNWqR6q7
+	 rc1a1vjt7R1iw==
 From: "Matthieu Baerts (NGI0)" <matttbe@kernel.org>
-Date: Mon, 14 Dec 2026 19:47:11 +0100
-Subject: [PATCH net-next 01/13] mptcp: clear sk_err on connect(), as TCP
- does
+Date: Mon, 14 Dec 2026 19:47:12 +0100
+Subject: [PATCH net-next 02/13] mptcp: clear DEFER_CONNECT on disconnect
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -55,7 +54,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261214-net-next-mptcp-misc-non-urgent-fixes-7-5-v1-1-93da7d8d2e37@kernel.org>
+Message-Id: <20261214-net-next-mptcp-misc-non-urgent-fixes-7-5-v1-2-93da7d8d2e37@kernel.org>
 References: <20261214-net-next-mptcp-misc-non-urgent-fixes-7-5-v1-0-93da7d8d2e37@kernel.org>
 In-Reply-To: <20261214-net-next-mptcp-misc-non-urgent-fixes-7-5-v1-0-93da7d8d2e37@kernel.org>
 To: Mat Martineau <martineau@kernel.org>, Geliang Tang <geliang@kernel.org>, 
@@ -66,47 +65,56 @@ To: Mat Martineau <martineau@kernel.org>, Geliang Tang <geliang@kernel.org>,
 Cc: netdev@vger.kernel.org, mptcp@lists.linux.dev, 
  "Matthieu Baerts (NGI0)" <matttbe@kernel.org>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1421; i=matttbe@kernel.org;
- h=from:subject:message-id; bh=EXekhLjKoDUdBBIGvQg0ZKvYnNO8b0fgFR/KtBGuobM=;
- b=owGbwMvMwCVWo/Th0Gd3rumMp9WSGLIVLC++WirHX9ipq958ySP94KoNW8O+8T1q/vJl8arJJ
- qf5j+9c11HKwiDGxSArpsgi3RaZP/N5FW+Jl58FzBxWJpAhDFycAjCRNwcZ/oprvNU0MVy00Dnb
- 2Fv7yKLFr7hL3lastz+wPsrOc0bFlFJGhvaTH8/88brA9G3Rvrd8OZsrxC/UJFj03Ate6zb72v1
- 3bFwA
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1896; i=matttbe@kernel.org;
+ h=from:subject:message-id; bh=i4jsF9/QUfEJWbwW3JEPUfJYUhapjdpC1t7uyBjdUQU=;
+ b=owGbwMvMwCVWo/Th0Gd3rumMp9WSGLIVLC+dlNr8rLDLbVqEoL5Td9rx6tcqG1Kvzi/M3jQ7L
+ S5MIfZ3RykLgxgXg6yYIot0W2T+zOdVvCVefhYwc1iZQIYwcHEKwEQyjzEy9CqrbFqt2cPYzdje
+ scl1/q7Df3I0HxYqeh81/7Jj4oqSfEaG+29X1eYU/bzXp3NT+M6HaWennFnzUGrpYjPHKn/pv0+
+ X8AIA
 X-Developer-Key: i=matttbe@kernel.org; a=openpgp;
  fpr=E8CB85F76877057A6E27F77AF6B7824F4269A073
 
-After a disconnect with connect(AF_UNSPEC), an error from the previous
-connection, e.g. a reset not reported yet to the application, was still
-reported for the next connection, by poll(), SO_ERROR, and the first
-send() or recv(). TCP clears it in tcp_connect_init(): do the same,
-once the subflow connect() succeeded, so an early failure keeps it.
+With TCP_FASTOPEN_CONNECT, mptcp_connect() copies the DEFER_CONNECT bit
+of the first subflow to the msk. This bit is cleared on the first
+write(), but not when the msk is disconnected, e.g. with
+connect(AF_UNSPEC) before any write().
 
-This issue has been found by an AI code review agent, while reviewing
-other fixes, and confirmed with a reproducer: the peer resets the
-connection, the error is not read, then the socket is disconnected and
-connected again. SO_ERROR then reported ECONNRESET each time, while TCP
-reported no error, as MPTCP now does.
+tcp_disconnect() clears this bit on the subflow, but mptcp_disconnect()
+leaves it set on the msk. The next write() then goes through
+mptcp_sendmsg_fastopen(), and tries to connect the msk again with a NULL
+address: mptcp_connect() moves the msk back to SYN_SENT, possibly
+allocates a token and increments the MPCapableActive counter, before the
+subflow connect() fails. -EINVAL is then returned, instead of -EPIPE.
+The stale bit is also reported by the diag interface.
 
-Fixes: 3d1d6d66e156 ("mptcp: implement support for user-space disconnect")
+Clear DEFER_CONNECT in mptcp_disconnect(), like tcp_disconnect() does.
+
+This issue has been found by an AI code review agent, while fixing a
+similar issue, and confirmed with a new Packetdrill test: a deferred
+connect, then connect(AF_UNSPEC), then send(). Without this patch,
+send() failed with EINVAL:
+
+  client-TCP_FASTOPEN_CONNECT-disconnect.pkt:35: runtime error in send call: Expected errno 32 (Broken pipe) but got 22 (Invalid argument)
+
+Fixes: a42cf9d18278 ("mptcp: poll allow write call before actual connect")
 Reviewed-by: Geliang Tang <geliang@kernel.org>
 Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
 ---
- net/mptcp/protocol.c | 2 ++
- 1 file changed, 2 insertions(+)
+ net/mptcp/protocol.c | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/net/mptcp/protocol.c b/net/mptcp/protocol.c
-index dd4b8d61828e..bcd003252ddf 100644
+index bcd003252ddf..bc1f85cd0bf5 100644
 --- a/net/mptcp/protocol.c
 +++ b/net/mptcp/protocol.c
-@@ -4342,6 +4342,8 @@ static int mptcp_connect(struct sock *sk, struct sockaddr_unsized *uaddr,
- 	if (err < 0)
- 		goto out;
+@@ -3718,6 +3718,7 @@ static int mptcp_disconnect(struct sock *sk, int flags)
  
-+	/* as tcp_connect_init(): drop an error from a previous connection */
-+	WRITE_ONCE(sk->sk_err, 0);
- 	inet_assign_bit(DEFER_CONNECT, sk, inet_test_bit(DEFER_CONNECT, ssk));
+ 	mptcp_check_listen_stop(sk);
+ 	mptcp_set_state(sk, TCP_CLOSE);
++	inet_clear_bit(DEFER_CONNECT, sk);
  
- out:
+ 	/* The later subflow close can not kick again the tout timer,
+ 	 * as the msk is already in closed status.
 
 -- 
 2.55.0
