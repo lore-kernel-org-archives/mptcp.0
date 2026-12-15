@@ -1,50 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797358088;
-	b=vW4PBUdkMMwnFOcBWc4/ruIm1Bv5FoCL3NoPSySguUQ3XOQ13faTH5MeZPNPHYIMDI6C
-	 GrAzoYi3Yd+6+pBwu8vA3KPtNmQOdhc3cvjtvdoN1X+XA7009NnVnx4jnHcefLaB9hpL2
-	 iG5ZfIOVXdVz+rxKlT9lhXeA/NMthNRcuAb0brt76uoMT02wMBCWTOqSSlNDhTeeDHHlq
-	 Z4mcy0ERZp+Y7PDjIOhRMZsVHGrX523852JKMiTse9zG3grvvbmjt6tgk/8APTcr3DUhk
-	 TRAaaGbWA7vYCSka6zae73WM4Y2fbzT3W7fqnXbYG1r9wUm1vohClykdSuOCfLYbMMA==
+	t=1797358089;
+	b=2LCN1rnfNu6mqNDhxHP+iDagTsq0p2DKV+IKBl40vxwz8Cw6/ClRl/IJY1gqdpBgWS9g
+	 TFhrwyD9uvnEXy86vFiwmmzRzWq+FLNL6cjvw+EyX+pvaZYY2Oe0TblZ8SH+lATtUbqFN
+	 GPH19h1n6eCNva5MmbaNrZO8aFsx9yjf5ddIFKelGnC0jiWZOACquN+Ngf7bVrddzkDb6
+	 WEMIEcjBM2fTqHLH2eI0YexJ0OvezjcugJ82I+mdsv6US3tJstFoAjWfBroV66W82SGd+
+	 PF1bjbq9J8tOktLMol+Unks8Jo+A2c1zfva5b/H8zBflWxl3yOef0iFp+UXrYiAdNDQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797358088;
-	h=Received:DKIM-Signature:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=Rq3zDjxFk0krp3oT84TC6EDSfEFWHuth3myUNPYJcGk=;
-	b=lnrRNJ8GsiKBZEy+2JgslVgpOSSImCVb7q3CHkCtDsTqlRqk72SgwyK7v0freh8haQDf
-	 EspPVw8PlTFqAJiIqcR5sWz92fCDKdhIHewNmj6oVI5ebt6kq/1BidQL4+c9w/XhJBFsG
-	 B70MH7TWTwp26M3HSCoVmeSTFso19EII5vV0BmkEBJRJ6BrJuXVFW5sP/Cqe/h8V0ac0x
-	 jPbThFrwsj+Rzu/9BARNbjL4TDHktqSuHzUBQSCwnjISbrztLYezPVyAUlQfqehn3eP1r
-	 grDXGKmoqIBNjUtwMvyMQt1dmj1hnkl3Uifef4kT0RmLCxljinMmHivXdbrCKxo6cNg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797358089;
+	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=7rRFo5F9lK4qBbOQR/Nzg6ZsU1fPTcozO2oj6mpIq9A=;
+	b=Q1s1SQ/XsuDKLZYdviNqOC0JlOXXWLcRB8SN2AvNAqnYLmEZQYhYdj2He8VJ215t6NsK
+	 L11xZdWbKY1/D0x03PVQJbrISg2zgK34ZUDnA6iN77bVrwjICIXY1O0bgDpL1HqrNC4nF
+	 Ix8EWewAFgy5+APw8oyoLmzTKybbM95kcEjoeo0KCn0Eq/gsdBQbvlkbf8fzDiDQRgurl
+	 is67+1nubww2A+jUVzWCi+cCJdhgPbRcISycajhiXgX3C/vkeefhxP38Jwm7JagV0ZdtJ
+	 yea7fVi7Sjcokp4aDnSX9N2x0CnNxx6D9dcNrhw4FQTcuSoS24+0tLJpoUKqF5HMvOQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BvIgIJq1;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HpE0g9Of;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7834D606A31D
-	for <mptcp@lists.linux.dev>; Tue, 15 Dec 2026 18:08:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96ACB606A31D
+	for <mptcp@lists.linux.dev>; Tue, 15 Dec 2026 18:08:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BvIgIJq1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 984011F01566;
-	Tue, 15 Dec 2026 18:08:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HpE0g9Of
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B68771F01566;
+	Tue, 15 Dec 2026 18:08:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797358088;
-	bh=Rq3zDjxFk0krp3oT84TC6EDSfEFWHuth3myUNPYJcGk=;
-	h=From:Subject:Date:To:Cc;
-	b=BvIgIJq1nMPXJkjzCPkc1RtXHfJ8OyWQcMG+AWRB6Sv0Ogk9UYkLd0sT9YtnNDHhq
-	 449ju8Xn4wWNQaqqJUx4YLSNfJiIXboC2jNJC0Shjlm5NSTlfq3kaxEvqA4UMTcmZz
-	 LvQ1C+V5eHqY/E7tu1Rspn3KrwVRYNOOtayeyQHRwbgJIjz/luCNwZ+VE2tK/j+2Wt
-	 M+V8SIWQsGin0n42hPJ0/0Ixi67T5lT9khTMAQT0dmtKDQL+XML/TwXQsH5SJqyJCv
-	 d9bhuYpuoRvoJg1ZlMsNCPhRaNipczvLpgn1m7jNSP82YPbw2MnjnAsgpEU89gaOWN
-	 AoG2qf9tmKjaQ==
+	s=k20260515; t=1797358089;
+	bh=7rRFo5F9lK4qBbOQR/Nzg6ZsU1fPTcozO2oj6mpIq9A=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc;
+	b=HpE0g9Of28EMcBYTe9KoBf+NMw0ufcXRHhXh6UeWTnbWBLdEivLhu/SSZh2EXFAbs
+	 ULtK2BpMYVT9eKDtuE0JgACV4QvdJtwcGpwMMtbpoJSkzjT2be1WSTuTWo6iGm8gx4
+	 3moz6XxHU5wIBPg1Ac1XuGWPuBaPMEHEHexkSWRWtFnqpX7R+nMg6Hm/priZHzanJs
+	 gurDiXps+0lik7c5HUiMRUC1O1uyBt3DyHWlev+b31WNVnW5pPYI2ZPdNQ6ucp8vPt
+	 CjiTdBU9rdMywsx7IBAsNJ6hq+Lk7cEPawSCuEi0WObxZQczxLMM/zl00c+n14u7sL
+	 ZUnb1w+hWIf/Q==
 From: "Matthieu Baerts (NGI0)" <matttbe@kernel.org>
-Subject: [PATCH mptcp-next v3 0/5] mptcp: reset fully_estab after fallback
- & reject MPJ earlier
-Date: Tue, 15 Dec 2026 19:07:56 +0100
-Message-Id: <20261215-mptcp-reset-mpj-early-v3-0-51bcb67cec7f@kernel.org>
+Date: Tue, 15 Dec 2026 19:07:57 +0100
+Subject: [PATCH mptcp-next v3 1/5] mptcp: no longer fully_established after
+ a fallback
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -56,72 +55,51 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/4WOzQ6CMBCEX4X0bE1/CFhPvofxgO0WilhIWwmE8
- O6Wkph4MN52sjPfzII8OAMenbMFORiNN72Ngh8yJJvK1oCNihoxwgpyojl+DkEO2IGHEO8WQ+W
- 6GSspS5UrwZQWKGYHB9pMiXtFe8TCFNBt//nXvQUZNvDmbowPvZvTiJGmzJ++kWKCuax4dGmRl
- /nlAc5Cd+xdnUpG9sFQwskvDIsYQTSlggvGCv6FWdf1Ddb+FEIgAQAA
-X-Change-ID: 20260814-mptcp-reset-mpj-early-dcc7d4d92df9
+Message-Id: <20261215-mptcp-reset-mpj-early-v3-1-51bcb67cec7f@kernel.org>
+References: <20261215-mptcp-reset-mpj-early-v3-0-51bcb67cec7f@kernel.org>
+In-Reply-To: <20261215-mptcp-reset-mpj-early-v3-0-51bcb67cec7f@kernel.org>
 To: MPTCP Linux <mptcp@lists.linux.dev>
 Cc: Chenguang Zhao <chenguang.zhao@linux.dev>, 
  Gang Yan <gang.yan@linux.dev>, 
  "Matthieu Baerts (NGI0)" <matttbe@kernel.org>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2063; i=matttbe@kernel.org;
- h=from:subject:message-id; bh=bdJWgIc8ky8s/K8oOw8bjWhB+qjpInZ7UVud3CcFn6s=;
- b=owGbwMvMwCVWo/Th0Gd3rumMp9WSGLIVm1gmWESq/W1TnettfPfjquVz/x+/s+bDBc5lpQ1Lf
- nx657trU0cpC4MYF4OsmCKLdFtk/sznVbwlXn4WMHNYmUCGMHBxCsBEHhxlZFirqqow/+v5+4Ln
- 1MrE1BsuWDN9j7KtjD57eOLzpzPfh69h+GdXENbibm9eufvzAr5nLkbS317/FxZY4li5pG1L3xe
- hFFYA
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1031; i=matttbe@kernel.org;
+ h=from:subject:message-id; bh=5yN7wWuOt1u9weVfI7GTzCWiS5MDwIX/mHTHYXDfR0E=;
+ b=owGbwMvMwCVWo/Th0Gd3rumMp9WSGLIVm1hym3RXdrnFStxhPvbt4J9VB8Ik4k/Nu1y73dMto
+ 1XPZbJJRykLgxgXg6yYIot0W2T+zOdVvCVefhYwc1iZQIYwcHEKwEQWtzMy3EmPl5zh57TAK3lR
+ Muua7R+UDrR/PP/urY5/rtB6u3Q/CYZ/WnLcpde4WmINpvlKXmhLO5LyKvq4RMSWLd37WxTLIs8
+ yAQA=
 X-Developer-Key: i=matttbe@kernel.org; a=openpgp;
  fpr=E8CB85F76877057A6E27F77AF6B7824F4269A073
 
-Bailing out early when we can: reset the fully established when a
-fallback is done, then reject the MPJ earlier, and finally stop
-processing connections early with the in-kernel PM. Plus two
-refactoring patches.
+When a fallback is done, the MPTCP_FALLBACK_DONE bit is set, which is
+protected by the fallback lock. That's good, but while at it, the msk
+fully established state can also be reset, to easily prevent some
+operations.
 
-Maybe the first patch should be backported? Eventually the second
-and fourth ones if we find related issues? (That's why I put the
-refactoring patches after.)
+This is just an optimisation to bail early in some situations: with the
+PM, or when receiving an MP_JOIN. This is not a protection that requires
+locks to avoid races: the fallback lock and other variables are there
+for that.
 
 Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
 ---
-Changes in v3:
-- Patch 2: selftests: support joins rejected after the SYN+ACK, the
-  early check being racy (Clashiko), and mention the not fully
-  established case (Sashiko).
-- Patch 3: keep the original order of the checks. (Clashiko)
-- Patch 4: no longer change the check when adding endpoints, and reword
-  the commit message. (Clashiko)
-- Link to v2: https://patch.msgid.link/20261030-mptcp-reset-mpj-early-v2-0-90f119392263@kernel.org
+ net/mptcp/protocol.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-Changes in v2:
-- patch 2: why the new racy check is OK, +ed, support old kernels & synC
-- patch 3: new
-- patch 4: safer approach
-- patch 5: new
-- Link to v1: https://patch.msgid.link/20260814-mptcp-reset-mpj-early-v1-0-3ca3260f9474@kernel.org
+diff --git a/net/mptcp/protocol.c b/net/mptcp/protocol.c
+index 14fca55d4619..b5cac6ff5eae 100644
+--- a/net/mptcp/protocol.c
++++ b/net/mptcp/protocol.c
+@@ -94,6 +94,7 @@ bool __mptcp_try_fallback(struct mptcp_sock *msk, int fb_mib)
+ 		return false;
+ 	}
+ 
++	WRITE_ONCE(msk->fully_established, false);
+ 	msk->allow_subflows = false;
+ 	set_bit(MPTCP_FALLBACK_DONE, &msk->flags);
+ 	clear_bit(MPTCP_RTX_ENABLED, &msk->flags);
 
----
-Matthieu Baerts (NGI0) (5):
-      mptcp: no longer fully_established after a fallback
-      mptcp: reject MP_JOIN earlier
-      mptcp: subflow: split subflow_check_req()
-      mptcp: pm: kernel: skip not fully established msk
-      mptcp: pm: kernel: avoid mptcp_pm_is_userspace checks
-
- net/mptcp/mib.c                                 |   1 +
- net/mptcp/mib.h                                 |   1 +
- net/mptcp/pm_kernel.c                           |  16 +-
- net/mptcp/protocol.c                            |   1 +
- net/mptcp/subflow.c                             | 211 +++++++++++++-----------
- tools/testing/selftests/net/mptcp/mptcp_join.sh |  43 ++++-
- 6 files changed, 163 insertions(+), 110 deletions(-)
----
-base-commit: df3733e1447184a403527cdca076d380193536c1
-change-id: 20260814-mptcp-reset-mpj-early-dcc7d4d92df9
-
-Best regards,
---  
-Matthieu Baerts (NGI0) <matttbe@kernel.org>
+-- 
+2.55.0
 
