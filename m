@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797359118;
-	b=T3z4bsUkwYLbCWFRqDqt03ZlPvEHpa4kUmLMNf9syoSsv0/VuC9qCzF9tdC20PnRxTKZ
-	 1bKi2RdyUDBsr/8anVeOadPgI3ErOc53a7AHOrlgFjrOB7LRVJIat+jX9JBEn+DkL8+KV
-	 FcH239t/0iQTauqVHOUDMsXrrEin0FxlrXOHIepQhSpO4WklrLpaYunb65Jf/FPb4R0Re
-	 kDTts3/AJP7cDTpl6fXP3YGR5fNZvkX+b9WCRdoiTvOs5ZHF+iwta6BXcisEUrgWVOA7I
-	 Dr9V8RUDRdk+DW/JTYA/0qLOXRDr4wuA32zMoVNZbnBdzH3aLQjSAzSNnDyIRvjZWSg==
+	t=1797359129;
+	b=LWCQIgGvCexxAJVWC9vWkbf7nTpQ0GiRl8mDETzFT/uqx8MyryV85CHawIzq11gMFpSm
+	 9II6Qh7VdMM2efBPyeWlqht4u0mweoNCnjHjJ1bzFsV0HcJmYVVaLwDLQ70pCM/MEKoU+
+	 wV/9ROPFrgO7ZlcavrWmrOhbLVW9WAu9i15Smd1Wcdh/tHneeGDwYlKzD9oyEYE7b4qXv
+	 3bDxKz2YjZbE/n693k5mClsgkVk4EzurnCWlDD7RcFQRC6vxFJZqiCMK/Lw0TFupgMb78
+	 STTx3nZCRp/PgNmfYR/M+TXchq55NqXJEIzBzx3kg9X6Jlra3RlDo1KzOFOKiOxOj5A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797359118;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797359129;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=l8j/CNtanknw+U769dGDY94bAzlX1BYJrSBgW2eZGDc=;
-	b=mcSjqJCoVE/7TTAAVex4L70PEXBFigubxfJ5KoAUKxFHdgSsm1cCFwn1bgD7mu6Z8jB8
-	 1aAIThxbJP6symbabMlg7NiSLFvBhSBwIqB+ql6n3olA/Y8yNpW+EDUgkycgqtoV4tNXG
-	 Rr4FNl0Pq04p4ZjwpIS2zg4qlMNmvrCscdlRLx6PJsXqiGFPwpYZpHU/nG4q1HCxeMq82
-	 jxKf2YYRbYn4W/y4eHg4XEAOFAQNMchxhs0RTBkhJjZm5K2zeuD5h3g4I8I5uph5esdvB
-	 JAaxLb0s8T/DySZIpcDyiuGm9XxBcOXY9VOvWfEySO0YcqgGRQeSErluuwWcRn99x7A==
+	bh=2GZMS1mj9f3N6MFp08Sw2CMGmlpiFp7cg6na4UOnv8U=;
+	b=3H+o1RqYPJkGiIQnLWSIL7/DS6BEqQJ6qz/Gim8btAXNUxXeyC7ETdWXiCmZ5FZIPURk
+	 5sQrLFuMFipnxtPtfaqwfZ2aZnPG5Mxji10B3niSLi+ktL2gW4UjC1YFA8QPNEypeTMLK
+	 bj4GKj4pAxrgEtm8uslcJhmJtFkPB6q0G+Oak3LzLJZ4cqi4U+8OyLRilgU/sUnT+v631
+	 xDkq1nZg8BUGQl2fGJeq7nH+WiEARISGXQ7JWrIvWM5NPTnwyXvA2FsuaDGalAKZzz8gu
+	 rA8EGR2wPH3fPHAIEXXeGxoR5HqwTX+cXTa8B2z9KuxnUorslS2eoFHNgMmR7DczsEw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jz3SnPgx;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TsKVRHp4;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A37A606A31D
-	for <mptcp@lists.linux.dev>; Tue, 15 Dec 2026 18:25:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F063E606A31D
+	for <mptcp@lists.linux.dev>; Tue, 15 Dec 2026 18:25:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jz3SnPgx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E8FBD1F00936;
-	Tue, 15 Dec 2026 18:25:17 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TsKVRHp4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7C64F1F00936;
+	Tue, 15 Dec 2026 18:25:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797359118;
-	bh=l8j/CNtanknw+U769dGDY94bAzlX1BYJrSBgW2eZGDc=;
+	s=k20260515; t=1797359128;
+	bh=2GZMS1mj9f3N6MFp08Sw2CMGmlpiFp7cg6na4UOnv8U=;
 	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=Jz3SnPgxIV0yFkB3scz1rGKBck8qkOmEAukfPBPAxHbHB23lqyzliFfT7Yg7NPwVS
-	 qRr7oTWcVKLgvibcuandOPJ+Ito28BFw76OErFLCtIJMxv8Rr2xIVSNJEVXWEDfyzm
-	 Sa8rwWissEzwhvbPJ0gBZxsA9l8FMntDb9TZmFw/dPq8YqQQ1oqVJ+1TZCbGLvWxfg
-	 QWHLw7X9T6GdVHfkav2kJEEjZJRV9zO7h5hIT72MIfQfNZ2v+e1Xm4cuNraZf1k1Pr
-	 DhUFqRIq7PPIBHy7XU1YgYujpBi200R/C3C1YVLfbipS8ND79qMtTGbFfCObPcLT2g
-	 POaJcYkVOhIXA==
-Message-ID: <sashiko-outbox-271230@kernel.org>
+	b=TsKVRHp4a1XYc68mAnrLQIlyQrkM1jij8JXaqP9d1Hq1EqXMVjCfsQNr7pRrVZ94N
+	 7bUx+LL4ekMYK2xlCUs2J4LeyABnZ8b6EUd6xl6EblAuIPsiZ3Wq0yzFHTpAr5TD6N
+	 XVc9JniVr75BJHEZZyM/ONYUOMPWcxXLupi9oVEkp8J6SoSO4ObPIJDpRvlra45Csa
+	 3eeUAa7KVOvYD9osWFHeJjfC8M3swh049W69+qIYl/1RT0B5P3ra92PRrpK0Pq59XB
+	 fkGBrGvVI4Z+esxEoMfrnV0Gnmc+e92GuiShv4rH+bm4eT80/CKXdXrrGP8xPAlv+d
+	 cmSsV1WXx3i0Q==
+Message-ID: <sashiko-outbox-271231@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH mptcp-next v3 4/5] mptcp: pm: kernel: skip not fully
- established msk
+Subject: Re: [PATCH mptcp-next v4 2/3] mptcp: options: track invalid
+ suboptions
 Reply-To: sashiko-reviews@lists.linux.dev
 To: =?utf-8?b?TWF0dGhpZXUgQmFlcnRzIChOR0kwKQ==?= <matttbe@kernel.org>, "MPTCP
  Linux" <mptcp@lists.linux.dev>
-In-Reply-To: <20261215-mptcp-reset-mpj-early-v3-4-51bcb67cec7f@kernel.org>
-References: <20261215-mptcp-reset-mpj-early-v3-0-51bcb67cec7f@kernel.org>
- <20261215-mptcp-reset-mpj-early-v3-4-51bcb67cec7f@kernel.org>
+In-Reply-To: <20261215-mptcp-mib-inval-opt-v4-2-4ed301edbdd9@kernel.org>
+References: <20261215-mptcp-mib-inval-opt-v4-0-4ed301edbdd9@kernel.org>
+ <20261215-mptcp-mib-inval-opt-v4-2-4ed301edbdd9@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: mptcp@lists.linux.dev
@@ -61,108 +61,91 @@ List-Unsubscribe: <mailto:mptcp+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 18:25:17 +0000
+Date: Tue, 15 Dec 2026 18:25:28 +0000
 
 Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Low] mptcp: skipping !fully_established msk leaves stale PM state on
-  OoO ADD_ADDR
-- [Low] mptcp: missing smp_mb() before lockless fully_established check
+- [Medium] mptcp: mptcp_parse_option() counts valid RM_ADDR over 8 IDs
+  as OptInvalid
+- [Low] mptcp: mptcp_get_options() misses OptInvalid on truncated or
+  silly options
 --
 
-commit f3c90877726a670cba38413b7da4d85a3a32ef3e
+commit b227d7a499fb4503c4c7933c7252d5e279e59979
 Author: Matthieu Baerts (NGI0) <matttbe@kernel.org>
 
-mptcp: pm: kernel: skip not fully established msk
+mptcp: options: track invalid suboptions
 
-This commit skips MPTCP sockets where msk->fully_established is false when
-iterating over connections to remove endpoints, flush addresses, or update
-endpoint flags in the in-kernel path manager.
+This commit adds the MPTCP_MIB_OPTINVALID ("OptInvalid") MIB counter and
+passes the socket to mptcp_get_options() and mptcp_parse_option() to
+count invalid MPTCP option combinations, sizes, and unexpected MP_TCPRST
+options.
 
-> diff --git a/net/mptcp/pm_kernel.c b/net/mptcp/pm_kernel.c
-> index 47c6ccb0a29e4..9002109f82353 100644
-> --- a/net/mptcp/pm_kernel.c
-> +++ b/net/mptcp/pm_kernel.c
-> @@ -1107,7 +1107,8 @@ static int mptcp_nl_remove_subflow_and_signal_addr(=
-struct net *net,
->  		struct sock *sk =3D (struct sock *)msk;
->  		bool remove_subflow;
-> =20
-> -		if (mptcp_pm_is_userspace(msk))
-> +		if (!READ_ONCE(msk->fully_established) ||
-> +		    mptcp_pm_is_userspace(msk))
->  			goto next;
-> =20
->  		lock_sock(sk);
-
-[Severity: Low]
-Can skipping !msk->fully_established here leave stale PM state on msk if an
-out-of-order ADD_ADDR was already processed?
-
-On an active client connection after SYN+ACK, msk->remote_key is set while
-msk->fully_established is still false.  If an out-of-order segment carrying
-OPTION_MPTCP_ADD_ADDR arrives before the first in-sequence segment,
-check_fully_established() returns subflow->mp_capable without setting
-msk->fully_established, so mptcp_pm_nl_add_addr_received() still runs.  It
-calls mptcp_mpc_endpoint_setup() and fill_local_addresses_vec() before
-__mptcp_subflow_connect() fails with -ENOTCONN, leaving msk->mpc_endpoint_i=
-d,
-MPTCP_PM_MPC_ENDPOINT_ACCOUNTED, msk->pm.id_avail_bitmap, and
-msk->pm.local_addr_used mutated.
-
-If that endpoint is deleted (or flushed in mptcp_nl_flush_addrs_list(), or
-updated in mptcp_pm_nl_set_flags_all()) before the first in-sequence segment
-arrives, this patch skips msk.  Once msk later becomes fully established,
-mptcp_mpc_endpoint_setup() returns early because
-MPTCP_PM_MPC_ENDPOINT_ACCOUNTED is already set, leaving the stale accounting
-for the rest of the connection.
-
-Should mptcp_pm_nl_add_addr_received() check mptcp_is_fully_established(sk)
-before mutating endpoint accounting?
+> diff --git a/net/mptcp/options.c b/net/mptcp/options.c
+> index 69b6c421669e2..18e5809938523 100644
+> --- a/net/mptcp/options.c
+> +++ b/net/mptcp/options.c
 
 [ ... ]
 
-> @@ -1514,7 +1518,9 @@ static void mptcp_pm_nl_set_flags_all(struct net *n=
-et,
->  	while ((msk =3D mptcp_token_iter_next(net, &s_slot, &s_num)) !=3D NULL)=
- {
->  		struct sock *sk =3D (struct sock *)msk;
+> @@ -343,11 +351,11 @@ static void mptcp_parse_option(const struct sk_buff=
+ *skb,
+>  					    OPTION_MPTCP_DSS |
+>  					    OPTION_MPTCP_ADD_ADDR |
+>  					    OPTION_MPTCP_PRIO)) !=3D 0)
+> -			break;
+> +			goto invalid;
 > =20
-> -		if (list_empty(&msk->conn_list) || mptcp_pm_is_userspace(msk))
-> +		if (list_empty(&msk->conn_list) ||
-> +		    !READ_ONCE(msk->fully_established) ||
-> +		    mptcp_pm_is_userspace(msk))
->  			goto next;
-> =20
->  		lock_sock(sk);
+>  		if (opsize < TCPOLEN_MPTCP_RM_ADDR_BASE + 1 ||
+>  		    opsize > TCPOLEN_MPTCP_RM_ADDR_BASE + MPTCP_RM_IDS_MAX)
+> -			break;
+> +			goto invalid;
+
+[Severity: Medium]
+Should an RM_ADDR option with more than MPTCP_RM_IDS_MAX (8) Address IDs
+increment MPTCP_MIB_OPTINVALID?
+
+RFC 8684 Section 3.4.2 allows up to 37 Address IDs in one RM_ADDR option,
+while MPTCP_RM_IDS_MAX is an internal limit on struct mptcp_rm_list.
+Elsewhere in mptcp_pm_rm_addr_received(), exceeding this limit is counted
+as MPTCP_MIB_RMADDRDROP rather than an invalid option.
+
+Counting opsize > TCPOLEN_MPTCP_RM_ADDR_BASE + MPTCP_RM_IDS_MAX as invalid
+misclassifies compliant peers.  With commit "mptcp: options: reset parsing
+in case of invalidity", it also discards valid sibling options like DSS on
+the same packet, causing spurious fallback or subflow reset.
+
+Splitting the upper-bound check to break instead of jumping to invalid
+would keep valid-but-unsupported RM_ADDR options out of OptInvalid.
+
+[ ... ]
+
+> @@ -465,7 +479,8 @@ void mptcp_get_options(const struct sk_buff *skb,
+>  			if (opsize > length)
+>  				return;	/* don't parse partial options */
+>  			if (opcode =3D=3D TCPOPT_MPTCP)
+> -				mptcp_parse_option(skb, ptr, opsize, mp_opt);
+> +				mptcp_parse_option(sk, skb, ptr, opsize,
+> +						   mp_opt);
+>  			ptr +=3D opsize - 2;
+>  			length -=3D opsize;
+>  		}
 
 [Severity: Low]
-Is a full memory barrier needed before this lockless
-READ_ONCE(msk->fully_established) check?
+Does mptcp_get_options() miss incrementing MPTCP_MIB_OPTINVALID for
+truncated or silly TCPOPT_MPTCP options?
 
-In mptcp_pm_nl_set_flags(), the entry->flags update is followed only by
-spin_unlock_bh(&pernet->lock) (release-only) and mptcp_token_iter_next()
-(whose refcount_inc_not_zero() is relaxed).  On weakly ordered architecture=
-s,
-this load can be reordered before the entry->flags store:
+tcp_parse_options() returns early without dropping packets when
+length < 2, opsize < 2, or opsize > length, so they still reach
+mptcp_get_options().  Because the early returns here happen before
+checking opcode =3D=3D TCPOPT_MPTCP, those packets skip mptcp_parse_option(=
+).
 
-CPU0                                 CPU1
-mptcp_pm_nl_set_flags()              __mptcp_subflow_fully_established()
-  entry->flags =3D ...                   WRITE_ONCE(msk->fully_established,
-  spin_unlock_bh(&pernet->lock)                   true)
-  mptcp_pm_nl_set_flags_all()          ...
-    READ_ONCE(msk->fully_established)  mptcp_pm_worker()
-      -> false  <-- reordered, skips     rcu_read_lock()
-                                         reads stale entry->flags
-
-mptcp_pm_nl_del_addr_doit() -> mptcp_nl_remove_subflow_and_signal_addr() has
-the same gap because synchronize_rcu() runs only after the loop, so CPU1's =
-PM
-worker can still consume the deleted endpoint while CPU0 skips msk.  Adding
-smp_mb() after spin_unlock_bh(&pernet->lock) (or moving synchronize_rcu()
-before mptcp_nl_remove_subflow_and_signal_addr()) would order these accesse=
-s.
+As a result, a 2-byte MPTCP option is counted as OptInvalid, whereas a
+truncated or silly one (length < 2, opsize < 2, or opsize > length) is
+silently ignored.  With commit "mptcp: options: reset parsing in case of
+invalidity", these returns also skip resetting mp_opt->status.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215-mptcp-rese=
-t-mpj-early-v3-0-51bcb67cec7f@kernel.org?part=3D4
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215-mptcp-mib-=
+inval-opt-v4-0-4ed301edbdd9@kernel.org?part=3D2
