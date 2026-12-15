@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797359155;
-	b=OSGXfnOUBGauBUqU8EKTQr5QusOaObINRBes015ZOuIQO9RT4SC3Avu24rqhUZBWDwkN
-	 oc55DORL3t7hnnZSzi1Q08GY5divii83DHFuTEBxR0/Jq8TKx3lenGPI6hElMfDkWYchI
-	 icLjCmODpZQi9OEHSqg5rEqSspoYv5LwAgx5ldUrdXJvuCVb/m2kllFb6YUaroAaTVg1Q
-	 z2E+soNKtz2an3qLAaIZmfs+WME+MqG0cqggKDxRp8i2oSEXx+twpfrvc/k+gfnfnhOvb
-	 5tM80dqfVOQnoZXiLrtAc4ylDqErp5g8QhsGI7pR+0cljymv9WzoPAwnjU15wX4KzOQ==
+	t=1797360525;
+	b=kuq1V8uSnIhS27q6ZKlG/Eb223EW0cbmZxSRi7DMfVOFCYFAEsgU77KB19ZIMxAsFu+J
+	 A+qwEezSmOIFtfsBMxgFc3paw3Ut9pMaSVVUnQctnY395APYz5wmkYrAC0yZ8Fk7CSMdx
+	 FIDJH40HeWy+2jsWzKqNjpSDZgwX53JWtSzJUvAu5N57mAA7aLrdCyV+s8fjWLKY3GNs/
+	 eL19lOQyaDLF52VvGP0/JzjjzdC7OG9oQsnEtmPzeN2M76Sbmmbp50vkigq0CIqA9RjTN
+	 ndEr7a0kJ5kxLcGWz7/BsEKN2M1hy76KFcatNMM2SgU6zPh9y+9jqvO7q7dUirhrDRw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797359155;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797360525;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=z+qTJ3SjxfiEn3OqaTeg5D62dsWePQfILswrtk+iI5I=;
-	b=meFB/rkZN4tyFCgU98ZGqhGWPLKhrXLTx0XQoOqZn0LRLlAllOw0sGaQPSmIQ7TcR0Bh
-	 w8HzHts+ftjHDam/jnWbVcJy0fD0v8PpB13r46INgYUC+3aOwlg1Cy3d43M/9HNbgZ2FP
-	 KbyjljpDEwO1d+Tr8mOTLXVyIjph0t/GJI8Tx4Hk73d63HsTNxDwxiTfOQEZQM1FxhQRw
-	 mBIDp5ZbOKawJEtWNe83xS4GIoH+yhFiFj46xME6Q/v7jwGgW9qmKsQb5YTgeBR7l3FEP
-	 TkLiXwdq+8lVDFssA7yrlUWvlEWy0/UZXJvRobb8Nan4HoWnbfaJNPlAioU0cKK+8cg==
+	bh=V7G2jLfiYLXvQvwBA9LIY92cLkCp58CMDuXYGcQsJrc=;
+	b=pm82ziMu/K4lDCd0lo8w0EFUjozhjXHuq9gEkOjnSfaOtX8lNLpsu1DW4DIzzNhACrPo
+	 G2NmKuBoSBiUDeI4tXY2kB0hlYHbPVL7rG3Bf/eGZdiw6fMdJJz7PwLhwhdgKPJ1AoMez
+	 T+Ukksx4V+INiQxnm7LEYJVhi9KAGy8mgaarG/u5rPWpD/lSkFCvSB6gCExvGajFaDy4D
+	 ozlD624Troe2iznO+XDjWCoGy7l/ZusAkSKuvavA1Rff7P+tbHsUJ7gOtZoBkgYsU2Gj7
+	 9ykZzQVwIqjAUayn555X3oRhBwibg9NrrQE8rE23EGyqszjrSM2lPsEYzh8nc4c7Zag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="h92k3/8W";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VR0d9N72;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0781C606A31D
-	for <mptcp@lists.linux.dev>; Tue, 15 Dec 2026 18:25:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76989606A31D
+	for <mptcp@lists.linux.dev>; Tue, 15 Dec 2026 18:48:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h92k3/8W
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C3A5D1F01565;
-	Tue, 15 Dec 2026 18:25:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VR0d9N72
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3F3101F00936;
+	Tue, 15 Dec 2026 18:48:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797359154;
-	bh=z+qTJ3SjxfiEn3OqaTeg5D62dsWePQfILswrtk+iI5I=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=h92k3/8WznenP2wbe5kaOsUaHWDA34oGiHfdng6xmGYzJTrWH9rBONQF8ICrCwW6l
-	 g72KlET3DyUEPqBC5Q5rcT18kZGDlv2k7bOg5KCovJjFuYgeOVqpnV+yHqkEpj1PyM
-	 SLtBFYtAV2o55OdrnkzagZuhKu2FosQSVaUb9MySlsyb28D3AeoiQS23VrRTGWCqWa
-	 tV+bD7sgDKOAsc2ScAGQPMoGXMA2DrLvczvvcqitg8inlY1bNkIYmGRftNMdmiDIdH
-	 sD9OD2TpQ99C/gAyYTIS2en0EMIQyH+VymFp81RqHbT9JM8ekdBXNAk3ysJP5lXjwQ
-	 2WDIYu+n5w4cg==
-Message-ID: <sashiko-outbox-271233@kernel.org>
+	s=k20260515; t=1797360525;
+	bh=V7G2jLfiYLXvQvwBA9LIY92cLkCp58CMDuXYGcQsJrc=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=VR0d9N72RwkoIKwwsEVLOVcRgI/YhkauJb4bgg5igNH6tfzrw7qXKCSqpc4PBqZPw
+	 1CwZWS4Y8GcPVhTuLO2w2Tub5WpUgwMyyBNLBOPXnwxDdk59ptrfeCHWmbKt1jKQJv
+	 Tgl0xL6Z2o0LAli4jxCvPvscUYocLBLIa1pTDsFu2+9CFutxBatlDxVupbkXccdbOt
+	 6LkcIbO0hi3UwIfrWsEFtXYMUzCLwluhO8ltyVmpCGyY30CxxRTVlzD+1dsKfE1QaF
+	 bBTMC0sBFUUuvoII8I/VWUaVDrhcAge8WauSvaeOzHeDoRzbXNfl6/dG7S1s+7nBF+
+	 IcirC0G/GxM5g==
+Message-ID: <sashiko-outbox-271263@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH mptcp-next v4 3/3] mptcp: options: reset parsing in case
- of invalidity
+Subject: Re: [PATCH net-next 04/13] mptcp: fastopen: keep listeners and
+ connections
 Reply-To: sashiko-reviews@lists.linux.dev
-To: =?utf-8?b?TWF0dGhpZXUgQmFlcnRzIChOR0kwKQ==?= <matttbe@kernel.org>, "MPTCP
- Linux" <mptcp@lists.linux.dev>
-In-Reply-To: <20261215-mptcp-mib-inval-opt-v4-3-4ed301edbdd9@kernel.org>
-References: <20261215-mptcp-mib-inval-opt-v4-0-4ed301edbdd9@kernel.org>
- <20261215-mptcp-mib-inval-opt-v4-3-4ed301edbdd9@kernel.org>
+To: =?utf-8?b?TWF0dGhpZXUgQmFlcnRzIChOR0kwKQ==?= <matttbe@kernel.org>
+Cc: mptcp@lists.linux.dev
+In-Reply-To: <20261214-net-next-mptcp-misc-non-urgent-fixes-7-5-v1-4-93da7d8d2e37@kernel.org>
+References: <20261214-net-next-mptcp-misc-non-urgent-fixes-7-5-v1-0-93da7d8d2e37@kernel.org>
+ <20261214-net-next-mptcp-misc-non-urgent-fixes-7-5-v1-4-93da7d8d2e37@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: mptcp@lists.linux.dev
@@ -61,77 +61,65 @@ List-Unsubscribe: <mailto:mptcp+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 18:25:54 +0000
+Date: Tue, 15 Dec 2026 18:48:44 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] mptcp: wiping prior options on invalid mask breaks valid RFC
-  8684 combos
-- [Low] mptcp: malformed option length bypasses reset in
-  mptcp_get_options()
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] mptcp: incomplete state guard in mptcp_sendmsg_fastopen()
+  disconnect retry
 --
 
-commit a10e1c09b8777892bcadafb5359dc3c1e2ab078a
+commit 9baeb1aaa0303c349b269a1ae23bdd8bc9022214
 Author: Matthieu Baerts (NGI0) <matttbe@kernel.org>
 
-mptcp: options: reset parsing in case of invalidity
+mptcp: fastopen: keep listeners and connections
 
-This commit changes mptcp_parse_option() to return a boolean indicating
-whether the parsed option was valid.  When it returns false,
-mptcp_get_options() clears mp_opt->status and stops parsing further options
-in the packet.
+Skip the deferred mptcp_disconnect() retry in mptcp_sendmsg_fastopen()
+when the socket is in TCP_LISTEN or SS_CONNECTED, matching TCP behavior
+for listeners and connected sockets.
 
-> diff --git a/net/mptcp/options.c b/net/mptcp/options.c
-> index 18e5809938523..83920a75ee907 100644
-> --- a/net/mptcp/options.c
-> +++ b/net/mptcp/options.c
-
-[ ... ]
-
-> @@ -478,9 +473,12 @@ void mptcp_get_options(const struct sock *sk, const =
-struct sk_buff *skb,
->  				return;
->  			if (opsize > length)
->  				return;	/* don't parse partial options */
-
-[Severity: Low]
-Should these early returns (and the length < 2 check above) also clear
-mp_opt->status and increment MPTCP_MIB_OPTINVALID when opcode =3D=3D
-TCPOPT_MPTCP?
-
-tcp_parse_options() does not drop packets with malformed or truncated
-options, so they still reach mptcp_get_options().  Unlike opsize =3D=3D 2 in
-mptcp_parse_option(), a trailing TCPOPT_MPTCP option with opsize < 2,
-opsize > length, or length < 2 leaves prior options intact and uncounted.
-
-> -			if (opcode =3D=3D TCPOPT_MPTCP)
-> -				mptcp_parse_option(sk, skb, ptr, opsize,
-> -						   mp_opt);
-> +			if (opcode =3D=3D TCPOPT_MPTCP &&
-> +			    !mptcp_parse_option(sk, skb, ptr, opsize, mp_opt)) {
-> +				/* invalid option, drop previously parsed opt */
-> +				*(u32 *)&mp_opt->status =3D 0;
-> +				return;
-> +			}
+> diff --git a/net/mptcp/protocol.c b/net/mptcp/protocol.c
+> index 25d58e8a0e958..a98b0a4abc6fa 100644
+> --- a/net/mptcp/protocol.c
+> +++ b/net/mptcp/protocol.c
+> @@ -1938,11 +1938,14 @@ static int mptcp_sendmsg_fastopen(struct sock *sk=
+, struct msghdr *msg,
+>  		 */
+>  		if (ret && ret !=3D -EINPROGRESS && ret !=3D -ERESTARTSYS && ret !=3D =
+-EINTR)
+>  			*copied_syn =3D 0;
+> -	} else if (ret && ret !=3D -EINPROGRESS) {
+> +	} else if (ret && ret !=3D -EINPROGRESS && sk->sk_state !=3D TCP_LISTEN=
+ &&
+> +		   sk->sk_socket->state !=3D SS_CONNECTED) {
+>  		/* The disconnect() op called by tcp_sendmsg_fastopen()/
+>  		 * __inet_stream_connect() can fail, due to looking check,
+>  		 * see mptcp_disconnect().
+>  		 * Attempt it again outside the problematic scope.
+> +		 * A listener or a connected socket is not disconnected there,
+> +		 * as with TCP.
+>  		 */
+>  		if (!mptcp_disconnect(sk, 0)) {
+>  			sk->sk_disconnects++;
 
 [Severity: Medium]
-Can clearing mp_opt->status on every goto invalid break valid RFC 8684
-option combinations that mptcp_parse_option() cannot represent at once?
+Can this still call mptcp_disconnect() on error paths where
+__inet_stream_connect() never attempted to disconnect?
 
-Some compatibility masks in mptcp_parse_option() reject legal combinations
-that fit in 40 bytes because struct mptcp_options_received only has one slot
-per type.  For example, a peer sending DSS with two ADD_ADDR options (such
-as an announcement and an echo) hits goto invalid on the second ADD_ADDR.
+For example, on a TCP_FASTOPEN_CONNECT socket in SS_CONNECTING
+(TCP_SYN_SENT), an early error in tcp_sendmsg_fastopen() such as
+-EOPNOTSUPP returns before __inet_stream_connect() runs, yet this branch
+tears down the deferred connection and resets the socket to SS_UNCONNECTED.
 
-Previously, only the second ADD_ADDR was ignored and the DSS was preserved.
-Now mptcp_get_options() wipes mp_opt->status, so mptcp_incoming_options()
-skips attaching SKB_EXT_MPTCP and get_mapping_status() returns
-MAPPING_NODSS, causing a fallback to plain TCP or a subflow reset.
+Similarly, if inet_shutdown() moved a closed SS_CONNECTING socket to
+SS_DISCONNECTING without purging sk->sk_receive_queue, a subsequent
+MSG_FASTOPEN returns -EINVAL without disconnecting, and this branch
+still calls mptcp_disconnect() and drops unread data.
 
-Could valid-but-unrepresented combinations break out of the switch instead
-of jumping to invalid, like unsupported versions or IPv6 ADD_ADDR when
-CONFIG_MPTCP_IPV6 is disabled?
+Instead of filtering socket states here, could mptcp_disconnect() record
+when it actually deferred a disconnect due to msk->fastopening, and gate
+this retry on that flag?
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215-mptcp-mib-=
-inval-opt-v4-0-4ed301edbdd9@kernel.org?part=3D3
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214-net-next-m=
+ptcp-misc-non-urgent-fixes-7-5-v1-0-93da7d8d2e37@kernel.org?part=3D4
