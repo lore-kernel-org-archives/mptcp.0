@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797360525;
-	b=kuq1V8uSnIhS27q6ZKlG/Eb223EW0cbmZxSRi7DMfVOFCYFAEsgU77KB19ZIMxAsFu+J
-	 A+qwEezSmOIFtfsBMxgFc3paw3Ut9pMaSVVUnQctnY395APYz5wmkYrAC0yZ8Fk7CSMdx
-	 FIDJH40HeWy+2jsWzKqNjpSDZgwX53JWtSzJUvAu5N57mAA7aLrdCyV+s8fjWLKY3GNs/
-	 eL19lOQyaDLF52VvGP0/JzjjzdC7OG9oQsnEtmPzeN2M76Sbmmbp50vkigq0CIqA9RjTN
-	 ndEr7a0kJ5kxLcGWz7/BsEKN2M1hy76KFcatNMM2SgU6zPh9y+9jqvO7q7dUirhrDRw==
+	t=1797360528;
+	b=Vw9vfPuRkAKzgsHDeE1nlrBdObYYw6QigGjZ1EBc6FrqoeTUVHzhSJTzvckB3NSq/yl3
+	 J/F31RUHwu4co7waogslVquSojhQHERXTiLrr26AUQyf3uGhBbd+iqQCkttOkwTreB1Na
+	 X6YCcUcxps56X35X96QWjQ8Hg9b6F9t3beL4AsQj3jL2Jc64RmZ2b4mzIWpWRYOIZE6sr
+	 TVcEcpH7BPw0cPiPbu8crcz/JU/TyfoMLChUIxduzOP1xlTwV5lHeOJEipo4/sAX46HIg
+	 R82wF8/TI4BJuc1HYyTSzCjF4trsqgH7Y/g4JT+ww2jk0fDbanIMwoZk/PJ6bNFLV/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797360525;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797360528;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=V7G2jLfiYLXvQvwBA9LIY92cLkCp58CMDuXYGcQsJrc=;
-	b=pm82ziMu/K4lDCd0lo8w0EFUjozhjXHuq9gEkOjnSfaOtX8lNLpsu1DW4DIzzNhACrPo
-	 G2NmKuBoSBiUDeI4tXY2kB0hlYHbPVL7rG3Bf/eGZdiw6fMdJJz7PwLhwhdgKPJ1AoMez
-	 T+Ukksx4V+INiQxnm7LEYJVhi9KAGy8mgaarG/u5rPWpD/lSkFCvSB6gCExvGajFaDy4D
-	 ozlD624Troe2iznO+XDjWCoGy7l/ZusAkSKuvavA1Rff7P+tbHsUJ7gOtZoBkgYsU2Gj7
-	 9ykZzQVwIqjAUayn555X3oRhBwibg9NrrQE8rE23EGyqszjrSM2lPsEYzh8nc4c7Zag==
+	bh=rznlMmeieFV4LtgWP816SnS66yRt7DFO1HglXxXV4Sw=;
+	b=RZdtBoPq8d910DYOZ70qZPKjncWlj2lN4bNLc/wRrMCXDZT+SYYmzm6e9E3JaKTZ29ms
+	 9F4Hu8/k5M5+Ee2qWlPm1MQvYj5zgVamCeVJSQxSIBRBWcw3SEylXLA8iCyScaNuNhCgr
+	 Dr1UQPHVViw0YO9SRIvj08ZoeCBJVlUarQ+21oQGz937pq/xcnJ44gcjQ34dxm38zY+z7
+	 zOkRZrEkKLWCeZAiEd0uZQY6aGmom1AUpbhiTXqh2KWb0XNguuESqoQKXqVckciwnbKm+
+	 bPI/GXAWEG3pmO9Ur+z2sCnkcvG6ABr/09uHIBp4m2d5q5X6HCmTV18JiIYiUHVZV7A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VR0d9N72;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W5rgBrCn;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76989606A31D
-	for <mptcp@lists.linux.dev>; Tue, 15 Dec 2026 18:48:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04ED8606A31D
+	for <mptcp@lists.linux.dev>; Tue, 15 Dec 2026 18:48:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VR0d9N72
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3F3101F00936;
-	Tue, 15 Dec 2026 18:48:45 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W5rgBrCn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 852091F01566;
+	Tue, 15 Dec 2026 18:48:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797360525;
-	bh=V7G2jLfiYLXvQvwBA9LIY92cLkCp58CMDuXYGcQsJrc=;
+	s=k20260515; t=1797360527;
+	bh=rznlMmeieFV4LtgWP816SnS66yRt7DFO1HglXxXV4Sw=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=VR0d9N72RwkoIKwwsEVLOVcRgI/YhkauJb4bgg5igNH6tfzrw7qXKCSqpc4PBqZPw
-	 1CwZWS4Y8GcPVhTuLO2w2Tub5WpUgwMyyBNLBOPXnwxDdk59ptrfeCHWmbKt1jKQJv
-	 Tgl0xL6Z2o0LAli4jxCvPvscUYocLBLIa1pTDsFu2+9CFutxBatlDxVupbkXccdbOt
-	 6LkcIbO0hi3UwIfrWsEFtXYMUzCLwluhO8ltyVmpCGyY30CxxRTVlzD+1dsKfE1QaF
-	 bBTMC0sBFUUuvoII8I/VWUaVDrhcAge8WauSvaeOzHeDoRzbXNfl6/dG7S1s+7nBF+
-	 IcirC0G/GxM5g==
-Message-ID: <sashiko-outbox-271263@kernel.org>
+	b=W5rgBrCnQa5VsU1SRC+teTCVY7LwFf5np28e42UT0+gtbzc8vQ4wlUA0JJAE7GNGs
+	 AIiBczkfdZZ4wGDNb/YyaR4AQoqQ6Bsyz+CXdj6jayMIuOwQM2gEF1RnjgypU2W/fz
+	 MDyLrMPczcKmp+eI2HVp7uOeqpnJw4cdN9BA9W/JDhGW9dxryF4DPXqorA8ObkdVxv
+	 zeekn1Lqes5fCv87FQGtmSZPRbdPmq1H5e6Te5M6AJiW3tepjPTNRx4tYyyhvOjHZI
+	 TvaWXKKPKQbg7SMuC22Ml4pUqG1cDKtRbpR1KUppukeJojPKhSR6Ip92WsNp33f3jw
+	 h1XQ/Ok0k8Fog==
+Message-ID: <sashiko-outbox-271268@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net-next 04/13] mptcp: fastopen: keep listeners and
- connections
+Subject: Re: [PATCH net-next 09/13] selftests: mptcp: join: check re-adding
+ signal+subflow ID 0 endp
 Reply-To: sashiko-reviews@lists.linux.dev
 To: =?utf-8?b?TWF0dGhpZXUgQmFlcnRzIChOR0kwKQ==?= <matttbe@kernel.org>
 Cc: mptcp@lists.linux.dev
-In-Reply-To: <20261214-net-next-mptcp-misc-non-urgent-fixes-7-5-v1-4-93da7d8d2e37@kernel.org>
+In-Reply-To: <20261214-net-next-mptcp-misc-non-urgent-fixes-7-5-v1-9-93da7d8d2e37@kernel.org>
 References: <20261214-net-next-mptcp-misc-non-urgent-fixes-7-5-v1-0-93da7d8d2e37@kernel.org>
- <20261214-net-next-mptcp-misc-non-urgent-fixes-7-5-v1-4-93da7d8d2e37@kernel.org>
+ <20261214-net-next-mptcp-misc-non-urgent-fixes-7-5-v1-9-93da7d8d2e37@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: mptcp@lists.linux.dev
@@ -61,65 +61,63 @@ List-Unsubscribe: <mailto:mptcp+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 18:48:44 +0000
+Date: Tue, 15 Dec 2026 18:48:45 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] mptcp: incomplete state guard in mptcp_sendmsg_fastopen()
-  disconnect retry
+- [Low] selftests: mptcp: mark_as_skipped() exits without killing
+  tests_pid
 --
 
-commit 9baeb1aaa0303c349b269a1ae23bdd8bc9022214
+commit a3325361ba37a283d22b51d0119b4a5021841b54
 Author: Matthieu Baerts (NGI0) <matttbe@kernel.org>
 
-mptcp: fastopen: keep listeners and connections
+selftests: mptcp: join: check re-adding signal+subflow ID 0 endp
 
-Skip the deferred mptcp_disconnect() retry in mptcp_sendmsg_fastopen()
-when the socket is in TCP_LISTEN or SS_CONNECTED, matching TCP behavior
-for listeners and connected sockets.
+This commit extends the "delete and re-add" subtest in mptcp_join.sh to re-=
+add
+the ID 0 endpoint with both the signal and subflow flags on the second and
+third rounds, while dropping the resulting ADD_ADDR packets via nftables.
 
-> diff --git a/net/mptcp/protocol.c b/net/mptcp/protocol.c
-> index 25d58e8a0e958..a98b0a4abc6fa 100644
-> --- a/net/mptcp/protocol.c
-> +++ b/net/mptcp/protocol.c
-> @@ -1938,11 +1938,14 @@ static int mptcp_sendmsg_fastopen(struct sock *sk=
-, struct msghdr *msg,
->  		 */
->  		if (ret && ret !=3D -EINPROGRESS && ret !=3D -ERESTARTSYS && ret !=3D =
--EINTR)
->  			*copied_syn =3D 0;
-> -	} else if (ret && ret !=3D -EINPROGRESS) {
-> +	} else if (ret && ret !=3D -EINPROGRESS && sk->sk_state !=3D TCP_LISTEN=
- &&
-> +		   sk->sk_socket->state !=3D SS_CONNECTED) {
->  		/* The disconnect() op called by tcp_sendmsg_fastopen()/
->  		 * __inet_stream_connect() can fail, due to looking check,
->  		 * see mptcp_disconnect().
->  		 * Attempt it again outside the problematic scope.
-> +		 * A listener or a connected socket is not disconnected there,
-> +		 * as with TCP.
->  		 */
->  		if (!mptcp_disconnect(sk, 0)) {
->  			sk->sk_disconnects++;
+> diff --git a/tools/testing/selftests/net/mptcp/mptcp_join.sh b/tools/test=
+ing/selftests/net/mptcp/mptcp_join.sh
+> index c3ccce96b45b1..4c045532f1370 100755
+> --- a/tools/testing/selftests/net/mptcp/mptcp_join.sh
+> +++ b/tools/testing/selftests/net/mptcp/mptcp_join.sh
+> @@ -4387,17 +4387,26 @@ endpoint_tests()
+>  		ip netns exec "${ns2}" nft insert rule ip filter OUTPUT \
+>  			ip saddr 10.0.1.2 meta l4proto tcp \
+>  			"${RM_ADDR_OFFSETS}" drop || nft=3D0
+> -		local i
+> +		# No ADD_ADDR to ns1: it could try to connect back to ns2's port
+> +		local i flags=3D"subflow" signal=3D"signal,subflow"
+> +		ip netns exec "${ns2}" sysctl -q net.mptcp.add_addr_timeout=3D0
+> +		if ! ip netns exec "${ns2}" nft insert rule ip filter OUTPUT \
+> +				meta l4proto tcp \
+> +				tcp option mptcp subtype add-addr drop; then
+> +			mark_as_skipped "unable to set the 'add addr' rule"
+> +			signal=3D"subflow"
+> +		fi
 
-[Severity: Medium]
-Can this still call mptcp_disconnect() on error paths where
-__inet_stream_connect() never attempted to disconnect?
+[Severity: Low]
+Can mark_as_skipped() exit here while the background tests_pid job is still
+running?
 
-For example, on a TCP_FASTOPEN_CONNECT socket in SS_CONNECTING
-(TCP_SYN_SENT), an early error in tcp_sendmsg_fastopen() such as
--EOPNOTSUPP returns before __inet_stream_connect() runs, yet this branch
-tears down the deferred connection and resets the socket to SS_UNCONNECTED.
+When nft fails to insert the rule and SELFTESTS_MPTCP_LIB_EXPECT_ALL_FEATUR=
+ES
+is enabled, mark_as_skipped() -> mptcp_lib_fail_if_expected_feature() exits
+the main shell immediately, bypassing mptcp_lib_kill_group_wait $tests_pid.
 
-Similarly, if inet_shutdown() moved a closed SS_CONNECTING socket to
-SS_DISCONNECTING without purging sk->sk_receive_queue, a subsequent
-MSG_FASTOPEN returns -EINVAL without disconnecting, and this branch
-still calls mptcp_disconnect() and drops unread data.
+The exit trap (cleanup_partial() -> mptcp_lib_ns_exit()) only kills process=
+es
+inside ns1 and ns2, leaving the tests_pid subshell alive in the root netns.
+Once mptcp_connect is killed, do_transfer() unblocks, recreates
+/tmp/${ns}.out via mptcp_lib_nstat_get(), and prints spurious failure outpu=
+t.
 
-Instead of filtering socket states here, could mptcp_disconnect() record
-when it actually deferred a disconnect due to msk->fastopening, and gate
-this retry on that flag?
+Checking nft support before starting run_tests, or killing tests_pid before
+calling mark_as_skipped(), would avoid the teardown race.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214-net-next-m=
-ptcp-misc-non-urgent-fixes-7-5-v1-0-93da7d8d2e37@kernel.org?part=3D4
+ptcp-misc-non-urgent-fixes-7-5-v1-0-93da7d8d2e37@kernel.org?part=3D9
