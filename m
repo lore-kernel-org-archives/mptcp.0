@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797353264;
-	b=ZLxwXlZ7OKMehs7alc4n2684BmzXdfdju0On/Ol9qBBDVPHgyOgO1XgARPa7YOATP8A/
-	 AY8Vm/o14PXl+qX/YUD1CJS/MwuofQVrjw18qGv6gWmpCN7JNEhfYQ0Yh+8YGVLE0niOx
-	 8EXlItHXsRPzCzSNzva42gqoVIpvLLbjto4EinSIjKff83FjO6jSheayrL+XrTfNxu5TB
-	 eJXpEMN3lG+jIwpI5zlYwmdbrB8dZlfzeQx7+d7XNNMr4BWbCxmYSwxVhGkaPOlzoL2b+
-	 rWcVV9oT9ixBsUGflR1pVd28+ndOUKaC0f9hc9PyIyt+pGDOxfekEjy6jPZtMgrFzDQ==
+	t=1797353267;
+	b=BXiO0GxqgXqU3rB3nzczdL00qtA51FOLbYDzH94beqQw3LS7AM9QKFhOI8LQ6je3oEFI
+	 66ut/Am35EtyBx81AKasFWC3j5bhjVTE4grk1Tv+egz0e+BbBLEMyGTnSGIFOwY2guJ/S
+	 VJ1SgMIW43dSnBvxiRIi8O1L7EvHXTt1YoePAZKzrzCY1ZEkj4tewxcsbC0wqgw2229G5
+	 w0T1LDQeC3s+CqjDqluaNNznxaCjLNIx+rjXhE7Aj4dq5mIKKEvGkKe+3tdlfszkckY3o
+	 EA4xsBQwgwi8GJTYEn8Srh8SGTrru1miaLPx1QBodXJcDVYNfOAWJEs2k7PqiNPz5MQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797353264;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797353267;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=vPnjnbjJaZ00sy1Lrs6IXRe2iN7yWFvpGJB6Bjalv/I=;
-	b=WGqKABPPrSdtcscVOZMMA1vlflF6HFKDoj0Zjp/DPqhrPEJwxKAtqqS6NfHnoOZaHVrH
-	 q4YdD8/ceoEQq7ZtnNtmhwgfqsQoB1dAuLachnmz10tScS+LNIRjE0ekNw4nmj1dtYX45
-	 sLayZmOZxZXidJ1gy9NwnjzEI/NLJMd1x0gl0ymJS1K9BRN8MP4dC4cXsd5tu0ekpJcPU
-	 HI1kGj9ntXnVe6vA7l9GakTgmPqU5IoADBP7I5L1yokk1n8KBG/Yf7tXht5+5oX5wREEH
-	 lDrXoiBF1gKsTOfczkAidasg17Ed42ytlAMbe8l22S30wdec96r+XXK+KCKcUukKaCw==
+	bh=4xFxg6R8BhSJmBo0LrZGyi8AH8vJy2PRcTCXbm8CAYQ=;
+	b=bQTPxUCvNY9tSyg986siVOycXSjvWnc6M7MXqqVNa2mcKfRZ8OVm4bwrSbd1X/rluWRZ
+	 tXrWxZAz08ipHDspIjuhbT0+BQM4BImJ1zCzoiNQqML+LoYvm1L6FdN7FELecwN/8ICZu
+	 pEoH7vetoUVTMe6pX47rRvKoYhDYBaqlxKnvkxSnrJMDdAoNFpAPyCRiyucrdhq2WkFgJ
+	 gE7vGEaRxb8EWqLKh4iQ6Fqf1D9Hpr7RcAtad5TYnru4lHIOszOdfC+KP2elMJv70VzyJ
+	 q1MvVC03lJc/ZnmaGmO3etCe6rTLuF0NiFt1Bg/uHFLuKk7ltNS+McMuf97GBxqbXnQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="eaxFz/W5";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BWU30SA9;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CB9A606A31D;
-	Tue, 15 Dec 2026 16:47:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8413E606A31D;
+	Tue, 15 Dec 2026 16:47:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eaxFz/W5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 92B771F01569;
-	Tue, 15 Dec 2026 16:47:41 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BWU30SA9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 88EF61F00936;
+	Tue, 15 Dec 2026 16:47:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797353264;
-	bh=vPnjnbjJaZ00sy1Lrs6IXRe2iN7yWFvpGJB6Bjalv/I=;
+	s=k20260515; t=1797353267;
+	bh=4xFxg6R8BhSJmBo0LrZGyi8AH8vJy2PRcTCXbm8CAYQ=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=eaxFz/W5hhhKeRa399GHp1zXUs6r1/goSel5SDcpyBvPSAFVgXLqMP7QpH1r7xZY/
-	 l30eHdKuu8OUTM43NL4jQi7dfD1FmDhoYIAf9CgEDOVN9/bSNhEW9FqDLw71Bd+NO1
-	 55HxJWDnZSMyMzSLMhn5IXQVUnUHu6XE0ISDLVc22vLqa8QOOuF3UIrHXInL+jDgOw
-	 DJPOEWfMbFqW3IUG/E2hfm2wKpYVqU/87Wv6nnU4v+lwAmmuLIAYXlQTe01kPAllcX
-	 bN6aGVoY4kDQIEQYbxoHA2Z13Lq6xC92nAKb7ln1o5/6CsfTrnORmB7hif4fMe4QWB
-	 9DT0Yt7i3Wktw==
+	b=BWU30SA9fuGzTGH7Op4riKzb2bAg2pu87dYbfVJIek35lh87OO50bwhJGpGHyy2Mh
+	 pNVRmLV07+eFSoMUOd84Xo7PDECiHeXlp155OjCIsRCCa+Wz1QS76UgUNohx3Usks3
+	 dkkGNR5XadEXpMTL18W60sGkRGshd2/kvLiDwmHjsWzJc2al+U6ci55BR7LwZfm4Bz
+	 JCa2ybgMr8ZgUdvf0BQK8BM+EuTMYyVq5gJaafFZTb3xTmEXkKKwT0jDIk98AgYMiL
+	 fYoqQ3IlQ9UvmNoPV+b2sGwl8ifSceQsOWZsYm6jpaVwQZnnQrnKbz8NOo3a/BeBPa
+	 RNKhqqUzV3NzQ==
 From: "Matthieu Baerts (NGI0)" <matttbe@kernel.org>
-Date: Tue, 15 Dec 2026 17:47:06 +0100
-Subject: [PATCH net 1/9] mptcp: options: avoid reading past short options
+Date: Tue, 15 Dec 2026 17:47:07 +0100
+Subject: [PATCH net 2/9] mptcp: process a DATA_FIN received with old data
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -54,7 +54,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261215-net-mptcp-misc-fixes-7-5-rc0-v1-1-39063154cdfb@kernel.org>
+Message-Id: <20261215-net-mptcp-misc-fixes-7-5-rc0-v1-2-39063154cdfb@kernel.org>
 References: <20261215-net-mptcp-misc-fixes-7-5-rc0-v1-0-39063154cdfb@kernel.org>
 In-Reply-To: <20261215-net-mptcp-misc-fixes-7-5-rc0-v1-0-39063154cdfb@kernel.org>
 To: Mat Martineau <martineau@kernel.org>, Geliang Tang <geliang@kernel.org>, 
@@ -66,74 +66,101 @@ To: Mat Martineau <martineau@kernel.org>, Geliang Tang <geliang@kernel.org>,
 Cc: netdev@vger.kernel.org, mptcp@lists.linux.dev, 
  "Matthieu Baerts (NGI0)" <matttbe@kernel.org>, stable@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2006; i=matttbe@kernel.org;
- h=from:subject:message-id; bh=wxZjanMowbAZPA2sNDeMwRE3aJ1sCJXHmPwpU89uNTI=;
- b=owGbwMvMwCVWo/Th0Gd3rumMp9WSGLIV81XCjZgi/rx+dc5uodd2r+lMihmhEa8uHlwnbb1f+
- fDxG3/iO0pZGMS4GGTFFFmk2yLzZz6v4i3x8rOAmcPKBDKEgYtTACayu4nhv8vS9V0yk7rkp77p
- eFQz5dWpyIUsGzMYDHSnP3zNFyF3mIHhv8fhrG/ZEnfOK2rvPVfVa6h9e0fA552Tfwduemzx4KF
- RJzMA
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3995; i=matttbe@kernel.org;
+ h=from:subject:message-id; bh=oXv0lp8IfVmJmT4gZ3RTr44+OeeRkUusKjpUwxAq3ZQ=;
+ b=owGbwMvMwCVWo/Th0Gd3rumMp9WSGLIV81Wft03aHxZvuPyl24W0j/X8O3QOX/i/xOjbktIFm
+ h0NUyXfd5SyMIhxMciKKbJIt0Xmz3xexVvi5WcBM4eVCWQIAxenAEwkbwLDX/F5l24Hh+cdaOzV
+ iny4a0/FrtZWHy8m4fad5ZOj7PymzGP4nzHtmvGKI57tAh77P+5PbTx5LqSVe/u+EwzJhsfOnb1
+ ezgAA
 X-Developer-Key: i=matttbe@kernel.org; a=openpgp;
  fpr=E8CB85F76877057A6E27F77AF6B7824F4269A073
 
-An MPTCP option contains at least the kind, the length, and the subtype.
-With a shorter option, the subtype -- and for a DSS, the flags -- were
-read from the next option, or after the TCP options, possibly past the
-end of the packet.
+A DATA_FIN received in a DSS option with a data mapping, or without data
+in the middle of a mapping, is recorded by get_mapping_status(), but its
+processing was left to the code moving the mapped data to the MPTCP
+socket. If this data is old, e.g. the last data retransmitted at the
+MPTCP level with the DATA_FIN, it is discarded at the subflow level, and
+never moved to the MPTCP socket: the DATA_FIN is then not processed,
+while ack_seq has already reached it. Later retransmissions of this
+DATA_FIN are ignored too, as it has already been recorded: the peer
+might then never get a DATA_ACK for it, and the reader the end of file.
 
-These bytes only steered the parsing until the option got ignored due to
-its size: no other consequences than reading outside the option. Still,
-better to address it to silent harmless reports from KMSAN and other
-tools, especially if a remote could trigger it.
+This issue was causing a subtest from mptcp_connect_mmap.sh to fail,
+after a spurious MPTCP-level retransmission from the client
+(MPTCPRetrans on the client, DuplicateData on the server). The server
+had received all the data, its ack_seq being at the DSN of the
+DATA_FIN, which was retransmitted 9 times by the client, still in
+FIN-WAIT-1:
 
-This issue has been found by AI code review agents (Sashiko and
-Clashiko), while reviewing a patch adding a counter for invalid options.
-It has been confirmed by sending a SYN with a 2-byte MPTCP option
-followed by a TFO one (1e 02 22 02), with the debug messages of the
-MPTCP options parsing enabled:
+  26 ns2 MPTCP -> ns4 (dead:beef:3::1:10023) MPTCP     timeout
+  (...)
+  mptcp ESTAB (...) rcv_nxt:17234557033099169620 (...)
+  (...)
+  mptcp FIN-WAIT-1 (...) write_seq:17234557033099169621 snd_una:17234557033099169620 (...) retransmits:9 (...)
+  (...)
+  (duration 61384ms) [FAIL] client exit code 143, server 143
 
-  MPTCP: DSS
-  MPTCP: data_fin=0 dsn64=0 use_map=0 ack64=1 use_ack=0
+The root cause has been confirmed with new Packetdrill tests: data is
+received, then the same data again at the MPTCP level, with the DATA_FIN
+in the same DSS option, or in a DSS option without data, in the middle
+of this mapping. Without this patch, the DATA_FIN was never acked:
 
-Fixes: eda7acddf808 ("mptcp: Handle MPTCP TCP options")
+  dss_fin_after_old_data_server.pkt:23: error handling packet: Timed out waiting for packet
+  dss_fin_mid_old_mapping_server.pkt:22: error handling packet: Timed out waiting for packet
+
+To fix this, schedule the worker when this DATA_FIN is recorded, as it
+is already done for a DATA_FIN without data outside a mapping:
+mptcp_check_data_fin() then processes it if ack_seq has already reached
+it. If not, it is still processed once the data before it is moved to
+the MPTCP socket.
+
+Fixes: 43b54c6ee382 ("mptcp: Use full MPTCP-level disconnect state machine")
 Cc: stable@vger.kernel.org
 Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
 ---
- net/mptcp/options.c | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+Note: "mptcp: drop an empty FIN received with a DATA_FIN" is going to be
+sent to -net later. It fixes get_mapping_status(), keeping a segment
+without data, received with a FIN and a DATA_FIN: the subflow was then
+never closed after a reset.
+---
+ net/mptcp/subflow.c | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
 
-diff --git a/net/mptcp/options.c b/net/mptcp/options.c
-index d69f9af2e499..bd9b2b73cad5 100644
---- a/net/mptcp/options.c
-+++ b/net/mptcp/options.c
-@@ -24,13 +24,18 @@ static void mptcp_parse_option(const struct sk_buff *skb,
- 			       const unsigned char *ptr, int opsize,
- 			       struct mptcp_options_received *mp_opt)
- {
--	u8 subtype = *ptr >> 4;
- 	int expected_opsize;
- 	u16 subopt;
-+	u8 subtype;
- 	u8 version;
- 	u8 flags;
- 	u8 i;
- 
-+	/* too short to contain the subtype */
-+	if (opsize < 3)
-+		return;
+diff --git a/net/mptcp/subflow.c b/net/mptcp/subflow.c
+index 856bebda076b..712e23d2d7a5 100644
+--- a/net/mptcp/subflow.c
++++ b/net/mptcp/subflow.c
+@@ -1248,6 +1248,10 @@ static enum mapping_status get_mapping_status(struct sock *ssk,
+ 			bool updated = mptcp_update_rcv_data_fin(msk, mpext->data_seq,
+ 								 mpext->dsn64);
+ 			pr_debug("DATA_FIN with no payload seq=%llu\n", mpext->data_seq);
++			/* The current mapping, if any, can be old: not moved */
++			if (updated)
++				mptcp_schedule_work((struct sock *)msk);
 +
-+	subtype = *ptr >> 4;
- 	switch (subtype) {
- 	case MPTCPOPT_MP_CAPABLE:
- 		/* strict size checking */
-@@ -178,6 +183,9 @@ static void mptcp_parse_option(const struct sk_buff *skb,
- 					    OPTION_MPTCP_FAIL)) != 0)
- 			break;
+ 			if (subflow->map_valid) {
+ 				/* A DATA_FIN might arrive in a DSS
+ 				 * option before the previous mapping
+@@ -1258,9 +1262,6 @@ static enum mapping_status get_mapping_status(struct sock *ssk,
+ 				return MAPPING_OK;
+ 			}
  
-+		if (opsize < TCPOLEN_MPTCP_DSS_BASE)
-+			break;
-+
- 		pr_debug("DSS\n");
- 		ptr++;
+-			if (updated)
+-				mptcp_schedule_work((struct sock *)msk);
+-
+ 			return MAPPING_DATA_FIN;
+ 		}
+ 
+@@ -1272,7 +1273,9 @@ static enum mapping_status get_mapping_status(struct sock *ssk,
+ 		if (!mpext->dsn64)
+ 			data_fin_seq &= GENMASK_ULL(31, 0);
+ 
+-		mptcp_update_rcv_data_fin(msk, data_fin_seq, mpext->dsn64);
++		/* The mapped data can be old, and then not moved to the msk */
++		if (mptcp_update_rcv_data_fin(msk, data_fin_seq, mpext->dsn64))
++			mptcp_schedule_work((struct sock *)msk);
+ 		pr_debug("DATA_FIN with mapping seq=%llu dsn64=%d\n",
+ 			 data_fin_seq, mpext->dsn64);
  
 
 -- 
