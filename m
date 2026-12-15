@@ -1,95 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797361863;
-	b=N63rsI9yitFwMDjzuX5gS+pTVxWb4XYNb/F6AwJW2wGm8Amp+sS6q8aDKRJIu6oWRwab
-	 8f/HXUTsu34d7M/ChYhL9CQqaa2QEXdqKgmg+Vfbdx2AqTgZd+K+JFKZROEJzuNwNkioZ
-	 xHWORcHdRQvq2hRhhn+0cQrcljls+q9HLbdcZ0LJXO8Hbh4R2Za+RyLNNAw/PKLqUI8N6
-	 rQQYLu5jULPcfICjTSS4hBEt41/lget49xKduAUMmEK3EvTjiUZZp9r6GeS6I+BbiCG+g
-	 3SknLY279vRIV0PhVBOvAKIyK3RiBYYzWF0haIvljO2ariWRmzPz+gA2kqDUbsvrdOw==
+	t=1797362826;
+	b=y9i7jV/AdTUdd0pKQ5i6m4Upd3zABilhprYbpzzoXw+/LwjC1rCD6p0kvflDBz5dTZMX
+	 ggXDDLkEyFD7LU6s1rEzjOhjLmYpIpWOSk0/iN9JlFhWfSIvLGWVWATc0m0wTx00Za3XP
+	 FwRECw/d8kvA3Hac3JGCOkwjxZC8ieu4F15FICohEc2JNXH62xcQz5PBiqH9RybryQ6ld
+	 qNkMNxqE59Gyi7x+W6aOcZVmANrBlTxOY85/XA7nsITz4PIcH26M0iHNW0utBCyN/vGaZ
+	 1gHATGSKjeRjuACzBp2cIDI84V1EiM3EzJSFKqNDL7DEsvC0578S8xj9dkl4MhOUpGw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797361863;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797362826;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Reply-To:
 	 In-Reply-To:References:Subject:Message-ID:Content-Transfer-Encoding:
 	 Date:MIME-Version:Content-Type;
-	bh=x094dx3rtbhJr7bekX9OV9YB0IxltrBSBBCkGPblHKs=;
-	b=0CZfYdioBAPvAqXKgkF4+uO/cX6ZDlXMCqy9LY1lMQBmTvOwl/yWaPvL8dNn2PKSBGKJ
-	 Y760snDYOVUE8/4F6LfGT6cq3qUzA1IxQ0wMr/cHga2Rulu3gMYWa1d9oUPID6AsRN/O5
-	 Dl5H3u3O5d+pntNM6P/GLYstzMOHTEH9ULFZ3d8lVT6b4X0Fz9O8BBflGLbAdTMX1vDlU
-	 jpIcYrmsvxSrC1IolPerF2GNUOZODsZgyns1RibBG+DVlV8EHCnuS3z3aZ76DF+nP1Zct
-	 iUzhQrZtPkWl4Cq1brPki4HcSD8P5AfqBuCLPTQtzAH81wYD7O8131mUHn+tQqZGtAQ==
+	bh=kC/L8UPVqbOw87zquS5sVu+OJvLmYNTmoB2U7j9pXbI=;
+	b=Izx4eQqIkwlrqrAQsKscayd3j8GsazMahj20/ASoX41K6mDCxr4x9lQbs3ylrIh3Q+GC
+	 7KeUg51Z0y8jGHg62E74Qz06OvZQNaYMDVdo9hzpIwBwYRWwdZE5hnwL2+O72ZyHyxGM4
+	 wnhv5/6WzUc9x5aRKBp1Ix05kZjkuH6eSuL/Po0RKusQuOS2b1MMrDHzWeJLLXbOvHXlz
+	 IdiZXr3OHjMdBWiF0a/4VsQ6VDcSeFuCT0OinPuqP53tIXlu9Xj+igDFZhcQQPt28YJCf
+	 Tl3YKjjjBorU6SQYcNgmRFfA0u7xp09CN90P3qfzCm+nSZAxH7fQsamGqcvrSzlbnPA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HxxGpV5v;
-	arc=none smtp.remote-ip=209.85.215.176
-Received: from mail-pg1-f176.google.com (mail-pg1-f176.google.com [209.85.215.176])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=w3je2KrO;
+	arc=none smtp.remote-ip=209.85.214.179
+Received: from mail-pl1-f179.google.com (mail-pl1-f179.google.com [209.85.214.179])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19FFD606A31D
-	for <mptcp@lists.linux.dev>; Tue, 15 Dec 2026 19:11:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 19FFD606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF300606A31D
+	for <mptcp@lists.linux.dev>; Tue, 15 Dec 2026 19:27:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF300606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HxxGpV5v
-Received: by mail-pg1-f176.google.com with SMTP id 41be03b00d2f7-ce1b8d16c31so591654a12.1
-        for <mptcp@lists.linux.dev>; Tue, 15 Dec 2026 11:11:02 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=w3je2KrO
+Received: by mail-pl1-f179.google.com with SMTP id d9443c01a7336-2f1d18fbb98so8916425ad.3
+        for <mptcp@lists.linux.dev>; Tue, 15 Dec 2026 11:27:05 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797361862; x=1797966662; darn=lists.linux.dev;
+        d=gmail.com; s=20260707; t=1797362825; x=1797967625; darn=lists.linux.dev;
         h=content-type:mime-version:date:content-transfer-encoding:message-id
          :subject:references:in-reply-to:reply-to:cc:to:from:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=x094dx3rtbhJr7bekX9OV9YB0IxltrBSBBCkGPblHKs=;
-        b=HxxGpV5vuu24IqIixqtXUww4zYHGKJR+LAFgWS1dFBvZrVnwDkdCy3b4/u1YjOELaL
-         zuhnrlLklfXCEKc0T9RrsxtQChZRlsJg54TONTIqaWHWwqdlxrQeBMJDFJV3Hebhj80S
-         SSMQUQZVZPE//oTeZUrYChoMtkmAPJFFILnajeVLfuWIgLWi7hMvib4qWKaVHaa5etRl
-         hGERrNlBpSQI2B59xq499Z0+OLc87tAS6rOpSGffwuDmjGImCfQsKl/E7yxPzYlW97et
-         xFl4LuebIdaQWEFrjkXRlG+cax29C+wX42XMxuIJqgDC4ft/fGlhjrXMbIpU1/I/70ty
-         5djQ==
+        bh=kC/L8UPVqbOw87zquS5sVu+OJvLmYNTmoB2U7j9pXbI=;
+        b=w3je2KrOkzBzY3LYwVDCiGDbRgPABIMuq79lvIpSibC54KIZ5iZbbCMZrFvf9p4tLi
+         UOow2YbwL9VpWfYcWowTcfjj7GRqKpAuW9ocSvBTHNEJ+43xqFYrcowxnkGCr6wDULr3
+         OszoNdIztnpMcpBd1ibcIRqNlm4GjSzlM561k8Fc5ymt2le7jb01eLi2CyvML7Bv1DQT
+         Y0K27Ob8ajoAu3ywkWVEJKZiz6FYWcNUQsQC6J+Ummnr/Nax77HujkbBrvd+LQYIpjl1
+         DsWQxihwXujXWzEVFQK4Ypu5h6ipQhhKM9d/SIujLSwYbUhtziYqMesmjYZzXJhq5d70
+         dpnQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797361862; x=1797966662;
+        d=1e100.net; s=20260707; t=1797362825; x=1797967625;
         h=content-type:mime-version:date:content-transfer-encoding:message-id
          :subject:references:in-reply-to:reply-to:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=x094dx3rtbhJr7bekX9OV9YB0IxltrBSBBCkGPblHKs=;
-        b=V+J7Uva5XOZM/bOcI4yRyAg9sE87hUw7P0W+U5slaf4c9hrkWLjZQ2LbXQ7b5ko0Fx
-         ojj/WDAfygS3tdZandtJA47y+Vb4vudTNryWTKWTnXD7yiqpWyB1jUFQdpeGYMd6XGnd
-         N2PiYsNF5exKaH+srBng8zlVkHchMktetlqf3My2xjMiWGwLEh7fUjDPoNFrROQnRw3c
-         7nGDqVDzuYIhhMdekKxot6eA3Fad0+wCXe5lEclOKSn7MVp0kKoqUFz0t4hBLInhbFfC
-         Ijm2FXgz5Ihb9ZT/9vRS2ro32mOf427yKJUGfiAz0rhUf9LgNfBfUuEz2kvBDGdtE9Le
-         10hA==
-X-Gm-Message-State: AB4q+uFXmwhk2QlHjSB/M5h+puNso9Jw9Aeu5iE6mK5iCGUGjb0hvPhy
-	IeRTS+giTnt1bzDfQfLA3S19fKi36MPqH3BXwIi572OGXBHBfHLksq59P6GS
-X-Gm-Gg: AZFdTZdlHBUnsV1ZCDJ4siAG+Xm+DpFuyWvk/V6kvajsYE2T+kJjDysxeEZWIgqCHDo
-	X5VRwqkQfDVwGhIBh4ESPWaSFirl1E6hiIlvKsKh635/OLvWL0onnRIuGXAx/l3oBuNq1n6WQmd
-	EP8pqsvpyCHr1SR+lqIVni/JXS8b2vSQ8g/3A6ivlqLZ7ma2z4qfzya5h6VFJ9wx0il/k1EjBbW
-	IA+MQzK3GZ4iqEKxdbMhsYqQOWZyHjsX0ZRVxdk94UOo0vOx7hKkj3cixSvtrhhl/YQ42we7Aei
-	SIiOLhA46dOO/EUMidElIJr4nH2mk7wC+H/aDa1+rZv0VfNBx4ATISqO8wggPLexSYjJ3GJMdHu
-	omj7bXlTqyFMx1FTdmk6DG/X683f0sTADOMVQAn4D8GbMUIrYh305KBK5Fpdy0H8It/Qc3nPh26
-	cMXK4Y0KPV/mB6IlEjn59QgWeyW4ohSRUYOhORnkF4p3mDz0HY86IeLU17CDi8VCex99k8srHJ+
-	Os7xaLfhwEXVxDMHGjHKbJyUyNvuj5orhkgPXoEzUjdhTYOkkmOj7I1BgXUYcudld0QmKphSz/I
-	Ro0X2f90lr10M+/egMHR493KEALv5WAFhyqfqL9BfGZoYaAzZfdzj+MlndnB4BX7LY6PTrBSwBc
-	R8qNYHD5xW1IWAsqukKNKPGAMQznqudKbhwv9Asg=
-X-Received: by 2002:a17:902:d549:b0:2f0:4dea:d2b9 with SMTP id d9443c01a7336-2f51f293b8emr2139545ad.28.1797361862148;
-        Tue, 15 Dec 2026 11:11:02 -0800 (PST)
-Received: from github.com (ec2-3-42-157-131.us-west-2.compute.amazonaws.com. [3.42.157.131])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f509ba0d91sm27230035ad.53.2026.12.15.11.11.01
+        bh=kC/L8UPVqbOw87zquS5sVu+OJvLmYNTmoB2U7j9pXbI=;
+        b=RH8tX1t3MYr+YlA3R2XPqUFZsrvnPuOhmuJu4K8UT6BSD1m3Wnlow8ltS8CJpY+PZK
+         Shob8Wih6zVvqDJUvOn1gAht/nSi9KCBZw/8wsYDgceFjnOYZzv+GV10ZDNbhMvSyuQn
+         V7tMAeUWdVIPxYWk+/QecdiOu7yAonbkHaUiVPR1QQNaH9GUOF/dNC1rxfYqPYqCRKVz
+         HACBA5l9OWHNf7d+GMi3lBhgqdLg0SVhr2xqKgNpTpA1sdunsc1ECquUTwZ65CaNtdlE
+         SVBwwVi3DrpPmcb5GwF9n5wY2xosMYy8xk8YAPP+6Lr3c4KSl3nlBKY/Uej4iKw19uA1
+         4NAQ==
+X-Gm-Message-State: AB4q+uHq+pgEgRVsMuOxP12UPOp4VDqZByc1r/PxvzzNsTURinjXIiDB
+	YSB/njNTtT3atuXxICUjtNRXTZSXRxV2mSoSc2JirEHgVP3+XS71J9H6va6J
+X-Gm-Gg: AZFdTZdsjF7gsgZKjuMyeS0NqfkKDhpc+I9UP7bz4i8Ta2AaJy6g05I0i5cLrK8lr8H
+	/7kyKUhQnEIHejsMu8OYhYdsmsGjdk0NrMB5GjDceIsycmlChpR6YzcO7z8UdGU3aeOVD03pj0A
+	niN6I57mP9L+oXE33Tc+m+sBsn3m1oWdyHsceE+qla1MECoIvvbJrdb606JTw3FxbswWPLSAZBQ
+	XGih76arjG0EhxxrWO5BL+RsL7hKQsFSLnn7l1ba/t+UpV9iPwnhvgTQ/iBBqxn3JXVsGmA7WNU
+	tbNDgE6P2CNldjzJnTZCglW9oBC0ES6OE5F2owoQtEX1TR4wdGhTC0baWuvW8WLFY2VpB1GlWPb
+	fo22j4EZMotyA/xCWZwZL6yU906pc0xNKTELXdB8TK6JWtBnnF+jxEoxQd4vuDxnn3v4skPBMpL
+	hCWETZdruSdva3uh5VGfbOu7zJbj6tjJJwUk+FVqzVruq7aIMBe2eefl4I35Of59IPl+xzdxepC
+	Z5Elld2FbSdgzRX6E2gq+z5PWs5fLCZoo092oScr75y9b4G0g/fWeiZVD3l0tUa8QvjifStrZNL
+	hQAXA85hBQh7dJ7+MqdBuxFgdtvGk48RXUeLBzTtJA==
+X-Received: by 2002:a17:902:ef43:b0:2ed:99b9:7fd8 with SMTP id d9443c01a7336-2f51f2cf55fmr2665305ad.30.1797362824952;
+        Tue, 15 Dec 2026 11:27:04 -0800 (PST)
+Received: from github.com ([4.155.149.109])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f509baeff3sm26291595ad.54.2026.12.15.11.27.04
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 11:11:01 -0800 (PST)
+        Tue, 15 Dec 2026 11:27:04 -0800 (PST)
 From: MPTCP CI <wpasupplicant.patchew@gmail.com>
 To: Matthieu Baerts <matttbe@kernel.org>
 Cc: mptcp@lists.linux.dev
 Reply-To: mptcp@lists.linux.dev
-In-Reply-To: <20261215-mptcp-reset-mpj-early-v3-0-51bcb67cec7f@kernel.org>
-References: <20261215-mptcp-reset-mpj-early-v3-0-51bcb67cec7f@kernel.org>
-Subject: Re: [PATCH mptcp-next v3 0/5] mptcp: reset fully_estab after
- fallback & reject MPJ earlier
-Message-ID: <b5b12f29-3f94-d484-829a-ae48f393cdbf@gmail.com>
+In-Reply-To: <20261215-mptcp-mib-inval-opt-v4-0-4ed301edbdd9@kernel.org>
+References: <20261215-mptcp-mib-inval-opt-v4-0-4ed301edbdd9@kernel.org>
+Subject: Re: [PATCH mptcp-next v4 0/3] mptcp: options: MIB for invalid &
+ drop suboptions
+Message-ID: <d5064e44-c230-1342-c4fc-236e8bc9148f@gmail.com>
 Content-Transfer-Encoding: quoted-printable
-Date: Tue, 15 Dec 2026 19:11:01 +0000
+Date: Tue, 15 Dec 2026 19:27:03 +0000
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -109,22 +108,25 @@ Our CI did some validations and here is its report:
 
 - KVM Validation: normal (except selftest_mptcp_join): Success! =E2=9C=85
 - KVM Validation: normal (only selftest_mptcp_join): Success! =E2=9C=85
-- KVM Validation: debug (except selftest_mptcp_join): Success! =E2=9C=85
-- KVM Validation: debug (only selftest_mptcp_join): Success! =E2=9C=85
-- KVM Validation: btf-normal (only bpftest_all): Success! =E2=9C=85
-- KVM Validation: btf-debug (only bpftest_all): Success! =E2=9C=85
-- Perf: Unstable: regression:sched-baseline(2) regression:sched-bidir(2) =
-regression:sched-clientlim regression:sched-loss(2) regression:sched-rmem =
-regression:sched-serverlim =E2=9A=A0=EF=B8=8F  (2 improvements, 91 new =
-outliers to review)
-- Task: https://github.com/multipath-tcp/mptcp_net-next=
-/actions/runs/49614554555
+- KVM Validation: debug (except selftest_mptcp_join): Unstable: 1 failed =
+test(s): selftest_diag =E2=9A=A0=EF=B8=8F=20
+- KVM Validation: debug (only =
+selftest_mptcp_join): Success! =E2=9C=85
+- KVM Validation: btf-normal (only=
+ bpftest_all): Success! =E2=9C=85
+- KVM Validation: btf-debug (only =
+bpftest_all): Success! =E2=9C=85
+- Perf: Unstable: regression:sched-loss(6)=
+ regression:sched-rmem(6) regression:sched-serverlim validation:sched-loss =
+=E2=9A=A0=EF=B8=8F  (3 improvements, 91 new outliers to review)
+- Task: https://github.com/multipath-tcp/mptcp_net-next/actions/runs/496147=
+59926
 
 Initiator: Patchew Applier
-Commits: https://github.com/multipath-tcp/mptcp_net-next/commits/6569c0796a=
-56
+Commits: https://github.=
+com/multipath-tcp/mptcp_net-next/commits/795b36f1b641
 Patchwork: https://patchwork.kernel.org/project/mptcp/list/?=
-series=3D1244537
+series=3D1244540
 
 
 If there are some issues, you can reproduce them using =
