@@ -1,46 +1,46 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797441288;
-	b=f2JzLIXd/FgFnYPoRavm9ypsRwAzuW46njkxqLGh0Rus/78YfZfBnJE9QIKyKXgFg0O8
-	 usR6+RNt2BQTNcrwJATLSI2GHYcv8fjPsxAxb+HADEZf75aT7aXUq4w2V9WDYTSAQQtPo
-	 CugQHdQx+ibgXYGXVAEnW+mCEm9myQIR3MrkUsYW6poe3exfX0omATBmK4IfIwOocHi1u
-	 tMebuivUtANt1icQMUZGYllIP0NqaqaX9FLuaBazBrPFLQpvBrYBsHKaauHkC+/wrUg/O
-	 Z7lITHsJOlyWpM/KaXJzA+igQQI7YpUWw8O60vUFNfxR474e93RUJmxeOybHnYE2VPA==
+	t=1797441290;
+	b=O3ezSYmly0WCL0dpI8NlUAxGJTJ2MnOExJGpCoW3QRRbrZC78VGZBOYmYqKsmW5oh179
+	 gphuCfagHvIUZgy+IO0+dF2z9vgizwtB1BgHan5zM4zzrjv3/8NlKjqEJo3OKNsbnLruB
+	 r46Q46hJdyDDs24Ip5pdoT+x/mj4YpMvxm8/xqDnkr1aOKH0Lm+txupvGFsvim9xB6b3D
+	 x1XrXRyIwy6w3mLp/8c18WJIyCAxUYRm8i5PrNXIWUKcSsCXKZTBO9APniSxApBhZb82I
+	 7Pm6G5BurpDAusyZOP3pQbTq1hJdiv3f/350ojvA3If5935E2QdGUMp9qv3a77MtJVA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797441288;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797441290;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=Jy5wsybMPWNJrmniwPlfo8azSRwV87lQ1Yd+E2H3Xb8=;
-	b=S9Jvqx3s06eMqYAV90DuPSuZrcTnYILNXJO7kcSoZx9zpwyZZC+OWujfH7KZM+Kl2EkN
-	 0LZCmhIXyeu+YUxAz2J5zxgtvU8oWpAGGGqyffUezkb69PwolHMNO4FkaUs2Z800hiWXQ
-	 gm2KIRuSljrA1ceXeTcpbdelfgNfVwMkh4nu2ifM6XXVFsy9p5Dx7/5HPBEeyYFu2/Lyr
-	 oKA8P9E0elfgtB76Xo5PFLAb29TWfX/U4KyT3cs2WamEp4SIyI2kQxOo8448Dkp+7NTkr
-	 Smho9GqVW6mk/XdmTKhpEDj8hZIzj8UlFMKaOpUkp1LTFQLssTEVRr1yAtT2xALqrSw==
+	bh=sH301HEiIGpPozfaeejt+vaXcG3Vphu5KE2llErymyY=;
+	b=2P8p0gicXl7C4RmkFa1GTskw7ZKOPglM8h4wt/kj6KE4qMdHtztEbnoHauTRhEdvE0fy
+	 HyA69oWSub+VCUzC0n/SSlVGwQvnnzyWR48rzAX74n+5JMcOigZVscBrKvsH8PqEcx4ff
+	 AET2kV43oyQH/UOE26KJ07ewfm2APp+tMy+k5D3kSkkiHsYLKJqez1yyHQWrtorveFyxT
+	 fxSMKaJUK85ziIZA0CJsB1MDqmhNM64MDvOYJaWSvHWjRbo+dW6PaHyvHBGifad2SEHll
+	 rulpVM8xgBiY0WJ+WxdGd3lgEu5nhsVRmL00LUBsRVqWcqDMwo+aeaojSAw90RN1niQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dd3etHNx;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KCnRTdDl;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B74D1606A329;
-	Wed, 16 Dec 2026 17:14:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2154B606A339;
+	Wed, 16 Dec 2026 17:14:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dd3etHNx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6D85F1F01562;
-	Wed, 16 Dec 2026 17:14:47 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KCnRTdDl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 019FA1F00936;
+	Wed, 16 Dec 2026 17:14:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797441288;
-	bh=Jy5wsybMPWNJrmniwPlfo8azSRwV87lQ1Yd+E2H3Xb8=;
+	s=k20260515; t=1797441289;
+	bh=sH301HEiIGpPozfaeejt+vaXcG3Vphu5KE2llErymyY=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=Dd3etHNxsOpJ9iFpTXqh+O9/JCmqSTh84sKsJe3+jLkv1mv/iwneIjPW1Pm0qYZY1
-	 q0vKjbEBIc62aUh5cLJcTNoG7+a+D+Q305N1rRrFGrfhfNRfOAE2WxzHGAoGajhaUr
-	 +9H1iml7h8sYln4ORO+hMvT61+p9YD9CwQ44f6gal1G6VfedfaVWM3LZaXxQJdAViD
-	 tl39Oi6EVxINhH108HFppjQ7oeiB2G/O17cYB+ogUcWPBtuKo7SlGpqg63BaPLBtbj
-	 X+xINBCcWP7ezczvgbTBdcCmHS8U+edwrfW4GTBkSxYEvkYZ2MAI6lfon23/++9UJx
-	 z2CSDMi/oYQUw==
-Subject: Re: [PATCH net 4/9] mptcp: set SEND_SHUTDOWN on close by an sf error
+	b=KCnRTdDlFTY4Xxz9E0c1MpmZMrvCkdAL48IznpH4IwzMcAa7SBKuXHLkIz5RuBMGI
+	 V4mPXWqsNn8+tAwMZEs95EH5sSp48Pys8SAvfV1BRwImxgKHIPs6lD2z6DcEBU6Uug
+	 WQjFThifnLR5BXn5lajYoM66zt5O3v80domEqF5ES959Ne5rbge3b3Jt8QaI5fxoBg
+	 bZvgdvIzVHcnEAuw+AlVRA1UoIDFvMQsCaU0DEgwI7sslBI9RmzFiLXFo/wnFf2Nqn
+	 7h2NeH6Zsxx/13eAknKpNpx0Zlv1kCu/oY3VEqndVWlA2rQWih9svS7uJfJBGm++xb
+	 cxvNlm0oaeUqA==
+Subject: Re: [PATCH net 5/9] mptcp: keep room for infinite map after fallback
 From: netdev-bot+sashiko@kernel.org
 To: matttbe@kernel.org
 Cc: martineau@kernel.org, geliang@kernel.org, davem@davemloft.net,
@@ -48,11 +48,11 @@ Cc: martineau@kernel.org, geliang@kernel.org, davem@davemloft.net,
  horms@kernel.org, dcaratti@redhat.com, cpaasch@openai.com, fw@strlen.de,
  dmytro@shytyi.net, netdev@vger.kernel.org, mptcp@lists.linux.dev,
  mason@kernel.org, stable@vger.kernel.org
-Date: Wed, 16 Dec 2026 17:14:46 +0000
-Message-ID: <179744128693.3136.14689473162064846215@kernel.org>
-In-Reply-To: <20261215-net-mptcp-misc-fixes-7-5-rc0-v1-4-39063154cdfb@kernel.org>
-References: <20261215-net-mptcp-misc-fixes-7-5-rc0-v1-4-39063154cdfb@kernel.org>
-X-sashiko-severity: Low
+Date: Wed, 16 Dec 2026 17:14:48 +0000
+Message-ID: <179744128854.3136.10141536414697888946@kernel.org>
+In-Reply-To: <20261215-net-mptcp-misc-fixes-7-5-rc0-v1-5-39063154cdfb@kernel.org>
+References: <20261215-net-mptcp-misc-fixes-7-5-rc0-v1-5-39063154cdfb@kernel.org>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: mptcp@lists.linux.dev
@@ -65,81 +65,107 @@ List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-Low priority / nit picks for your consideration:
+Critical: 0 · High: 0 · Medium: 1 · Low: 0
 
-- [Low] The barrier-pairing comments in net/mptcp/protocol.c now disagree
-  with each other and with the code, which makes the ordering this patch…
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Medium] The patch reserves room for the infinite-mapping DSS in the
+  MSS only while `subflow->send_infinite_map` is set.
 
 --
 
-mptcp: set SEND_SHUTDOWN on close by an sf error
+mptcp: keep room for infinite map after fallback
 
-After a fallback to TCP, or during the MPC connection, a subflow error
-can move the MPTCP socket to TCP_CLOSE. This patch also sets
-SEND_SHUTDOWN in that case, so a thread blocked in send() is woken up
-even if another thread consumed the error first. A new smp_wmb() orders
-the sk_err store before the sk_shutdown and sk_state stores, as
-tcp_done_with_error() does.
+When an MPTCP socket has fallen back to TCP but the infinite mapping is
+still waiting to be sent, the NULL-skb MSS estimate now keeps room for
+the DSS option. The aim is that the skb carrying the infinite mapping
+fits in the MTU. A comment in mptcp_sendmsg_frag() is also updated.
 
-> diff --git a/net/mptcp/protocol.c b/net/mptcp/protocol.c
-> index 2e74d4adb9234..2507e865e0f5a 100644
-> --- a/net/mptcp/protocol.c
-> +++ b/net/mptcp/protocol.c
-> @@ -941,9 +941,13 @@ static bool __mptcp_subflow_error_report(struct sock *sk, struct sock *ssk)
->  	/* a FIN received before still leads to EOF, as with TCP */
->  	if (sock_flag(ssk, SOCK_DONE) && mptcp_pending_data_fin(sk, NULL))
->  		sock_set_flag(sk, SOCK_DONE);
-> -	if (ssk_state == TCP_CLOSE && !sock_flag(sk, SOCK_DEAD))
-> -		mptcp_set_state(sk, ssk_state);
->  	WRITE_ONCE(sk->sk_err, -err);
-> +	if (ssk_state == TCP_CLOSE && !sock_flag(sk, SOCK_DEAD)) {
-> +		/* This barrier is coupled with smp_rmb() in mptcp_poll() */
-> +		smp_wmb();
-> +		WRITE_ONCE(sk->sk_shutdown, sk->sk_shutdown | SEND_SHUTDOWN);
-> +		mptcp_set_state(sk, ssk_state);
-> +	}
+> diff --git a/net/mptcp/options.c b/net/mptcp/options.c
+> index bd9b2b73cad55..4643025c4c13d 100644
+> --- a/net/mptcp/options.c
+> +++ b/net/mptcp/options.c
+> @@ -894,9 +894,11 @@ int mptcp_established_options(struct sock *sk, struct sk_buff *skb,
+>  	opts->suboptions = 0;
 >  
->  	/* This barrier is coupled with smp_rmb() in mptcp_poll() */
->  	smp_wmb();
+>  	/* Force later mptcp_write_options(), but do not use any actual
+> -	 * option space.
+> +	 * option space, except for an infinite mapping still to be sent.
+>  	 */
+> -	if (unlikely(__mptcp_check_fallback(msk) && !mptcp_check_infinite_map(skb)))
+> +	if (unlikely(__mptcp_check_fallback(msk) &&
+> +		     !mptcp_check_infinite_map(skb) &&
+> +		     (skb || !subflow->send_infinite_map)))
+>  		return 0;
 
-[Severity: Low]
-This isn't a bug, but the comments on the barrier pairing now disagree
-with each other. The ordering itself looks correct. mptcp_poll() loads
-sk_state and sk_shutdown, then calls smp_rmb(), then reads sk_err. The new
-smp_wmb() pairs with that.
+[Severity: Medium]
+Is the DSS room kept for long enough here? The same mptcp_sendmsg_frag()
+call that builds the infinite-map skb also clears send_infinite_map:
 
-The problem is that __mptcp_subflow_error_report() now has two smp_wmb()
-calls, and both comments say they pair with the smp_rmb() in
-mptcp_poll(). Is only the new one actually paired?
+net/mptcp/protocol.c:mptcp_update_infinite_map() {
+    ...
+	mpext->infinite_map = 1;
+	mpext->data_len = 0;
+    ...
+	mptcp_subflow_ctx(ssk)->send_infinite_map = 0;
+}
 
-After this patch, every store that mptcp_poll() checks before its smp_rmb()
-happens before the older barrier. That barrier now only orders the
-sk_error_report() wakeup.
+>From then on, every NULL-skb estimate takes the early "return 0" above,
+but the skb itself still has mpext->infinite_map set.
 
-The comment on the reader side in mptcp_poll() still says:
+tcp_current_mss(), as reached from tcp_push_pending_frames(),
+tcp_data_snd_check() and tcp_retransmit_skb(), would then leave out the
+DSS. __tcp_transmit_skb() would still write the full DSS (24 to 28
+bytes) for that skb.
 
-	/* This barrier is coupled with smp_wmb() in __mptcp_error_report() */
-	smp_rmb();
-	if (READ_ONCE(sk->sk_err))
-		mask |= EPOLLERR;
+tcp_established_options() lets SACK use whatever option space MPTCP
+leaves. Can the infinite-map segment then grow past the MTU without any
+PMTU change? Without timestamps:
 
-However, __mptcp_error_report() has no barrier. It only loops over the
-subflows and calls __mptcp_subflow_error_report().
+- At creation there are no SACK blocks. The MSS is MTU - 40 - 28, so
+  skb->len is MTU - 68.
+- Later, one SACK block or a D-SACK is pending. tcp_current_mss()
+  returns MTU - 40 - 12, which is larger than skb->len. Neither
+  tcp_write_xmit() nor tcp_retransmit_skb() splits the skb.
+- __tcp_transmit_skb() writes the DSS (28) plus one SACK block (12),
+  which is 40 bytes of options. The segment is MTU + 12.
 
-The notes below the commit message mention the mptcp_poll() wording and
-leave it for net-next. The duplicated pairing claim on the older barrier
-is new, though: it comes from this patch moving the stores ahead of that
-barrier.
+With DF set, would ip_fragment() or ip6_fragment() drop it with
+-EMSGSIZE? Each retry would then fail the same way until the SACK or
+D-SACK state clears.
 
-Could this use a single barrier, or reword the older comment, and fix the
-mptcp_poll() comment at the same time?
+With timestamps, only 4 bytes remain after TS + DSS. In that case it
+looks like only the AccECN and BPF option paths could still grow the
+header.
 
-The same mismatch is still there at the end of the series, at "mptcp:
-continue the last mapping after a fallback".
+The commit message says:
+
+  This room is only kept until the skb carrying the infinite mapping is
+  created, not until it is acked: an MSS decrease in between, e.g. after
+  a PMTU drop, is unlikely right after an MP_FAIL
+
+SACK and D-SACK blocks show up whenever inbound data is lost or
+reordered, so this window looks easier to hit than a PMTU drop.
+
+The regular path seems to have the same window, since the fallback
+happens in mptcp_update_infinite_map() itself.
+
+Could the DSS room be kept until the infinite-map skb is acked? For
+example, it could be kept while an skb with infinite_map set is still
+in the write or retransmit queue, instead of being dropped when the skb
+is created.
+
+>  
+>  	if (unlikely(skb && TCP_SKB_CB(skb)->tcp_flags & TCPHDR_RST)) {
+
+[ ... ]
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261215-net-mptcp-misc-fixes-7-5-rc0-v1-0-39063154cdfb%40kernel.org
