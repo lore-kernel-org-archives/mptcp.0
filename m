@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797422399;
-	b=p2Muh0/f3tG8m2NVQIfZozXKF6GcuvkgXErkbDE5jN+/JH090fr5bTBq75OVeMXrItFp
-	 IyCL2DvbJOxJ/AkmAOakOLu1ZtCInjeY+nZsXI52WaQqNpROncAaJ/bZfoxC93Xj8osnI
-	 jd60OBhsSdOT9jlEvdylJg8bu7Zk5+i6J448V7q19FqYCV71ELuALyP3hLl+s5Cmt6LUe
-	 oD4vweMIMYAe58Joa/N9DLV5veuqhYbFx8G0u5ilubRoUfWWty1fVSON0B20/rYO+pU91
-	 LelQa4dHAJtp22z42dzsh6UEM4/RFxD/AEea2ecVl4xVVNDWCp9e4cyqzBIY3Yiq1kg==
+	t=1797439697;
+	b=SbD7tmILiR3cQFJiudDvj3zqhc2pQ9Tqze+s74N8UstzP2FuVAOCcM2mLJ1nZzoRJIPS
+	 ic8Y2nfX5I4S26R+LYuKsCQccQQPNIzRoWrOQV4vLjCRaMYYtOYA97+B+ED//AgdDXH6h
+	 qx34G/nMOUrhVbvRgwhIVkdAjZU0M+rX/oMmFsC95SZQtgj6WoE7bwQdyv9KNyYkoZzm8
+	 keMwAgXa7BfXTr5JuUFwd7QtFbMl1kc32v/mASeuq54/p0M8R3zjvKJ+VX377bKFyMe0f
+	 D5v+vaDYT9FpZGORl0WIaGZ9ypq5FnHFhcUZ7EpE1T4LKvylz3hKwv3aQDMsFFHalWg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797422399;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797439697;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=913j+yjYV0DAdMMyq+88XSYkA7YU8KzIQxcCdrW0DLM=;
-	b=5D8GgnlOshay/3q2o+ANRIYCPpMcR4rNujGlgBw4iWTM8LA8YJKalLXKecBUBAX1MbYO
-	 W9q8IEApOqzqqhgREBesLGFuNU1Y8W24kx0H2+kHvks+kkMBUhl80He/SHXWjqbsNV6Vn
-	 2/8gPH7v5qvh+huna0qFR46uRtoIdo65HnEEhNWPHawC7dH/fETf3wrqaXtLQae1j/vIv
-	 ybihcJd9jatcYG4ygemvHkZd/94RRJRwbYEMJcvUWAJrLAk+N8nSbHq+NMqDmJQMh9awE
-	 RhBDTzP9wkmZxJC7w78c/g0Mc228g09y/0M//9+4BYW6PoURkWHZ7gYSqWN4/31zSig==
+	bh=e9Q9P1rLkQsHWoRaMC3zOO8ihreWTOfE3m1oZz7MRsA=;
+	b=vWu4e0Fbf+UkIpYYz54p60pMc/bT03R5Dl2buQxjGUr6uHHCvqZvC/bRKCJgf1ROsXfP
+	 jZptkywqWjSSeSD6reO4aLIflUsjmLZ+1I7I1OQi1uhWbOUtpKmQqa9NvAWb///A6lGbY
+	 ypqLGfZyhZN9lmNnQBIAFG315ONApgYYt9VA7NWeYjoHkkwkBzzSiK+G0rMKe1J0MzTd3
+	 Yua1yfzOwXIISHzB9KFAFYV9WGdDBK97eZNU/uczF0n4Ag5EnA57NuJo0JvcHeIEkgMtL
+	 NCiYMdrOlxxXeogF4pjDoiWmsWmF9vtjfswcZk7fOlsak30Oc+ZUewUxwE/48xoveGA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HHt7oEXZ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j2jY+sap;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA47C606A31D
-	for <mptcp@lists.linux.dev>; Wed, 16 Dec 2026 11:59:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66502606A329
+	for <mptcp@lists.linux.dev>; Wed, 16 Dec 2026 16:48:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HHt7oEXZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 542B61F00936;
-	Wed, 16 Dec 2026 11:59:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j2jY+sap
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2FDCF1F0156B;
+	Wed, 16 Dec 2026 16:48:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797422399;
-	bh=913j+yjYV0DAdMMyq+88XSYkA7YU8KzIQxcCdrW0DLM=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=HHt7oEXZSzicXt7FIIeNWL/X2CHaECsN5Hg8sEyMGELrhqC7NUY4v9Xd9x8rBghzy
-	 p0N3cROsAIPo0RREBjMCTF0qb4DiR39KGOVZvEPWkNHIFCNAqM9Ksw/qieQV7avnNX
-	 LoGmG3/Y+yBGQHHNswsQnE2zyotoj4wCF62W4dQ1nQWoufNA4NNPgixyJ/5k+9g4LD
-	 NXq/r/N7xcE/cBy8z0cl2cEEULvyOk9CBFkXa0m3y5N28n/4AwRbpjdVd/esruXAYz
-	 zYYN6SCc5T7TNkHLTtjP7oqYOclDfmGeVTF7APrmRx3iXasXTJzYd16np7JNwDcK1s
-	 aWo4Qd8gX7uGg==
-Message-ID: <sashiko-outbox-272961@kernel.org>
+	s=k20260515; t=1797439697;
+	bh=e9Q9P1rLkQsHWoRaMC3zOO8ihreWTOfE3m1oZz7MRsA=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=j2jY+sapubE2Gkg+GkuQxiafvQSItCRnrUBG7UL1Xxny/dRCm+9aTOqRJPXRyR9s6
+	 TNxtfUWyDWW9wge/QXm/jF7lE109FMqlxsQ5ul4JvffRGFE7bCsKAxfjYEM6VGUSdH
+	 tgfM237ZRH2OIxkQr62dKfB36dhHkAyZIXIWlLutvFS9abMOgtz19SNcGCNkIUZu5l
+	 N8GmAK8rn/0+2otd4SXHhxa/ZPSHDM13NxRaPtLBB8EMmY8xTnCZm7QHy0e+0P3knk
+	 4v4cSEA6gHA88qeAg1zRXYLg47YjbaQjbpjaVio4YXAX/Ioii5vZEPpklGZ74h0/MR
+	 abe42H0JwdLEw==
+Message-ID: <sashiko-outbox-273522@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH mptcp-next mptcp-net v5 10/12] mptcp: pm: userspace:
- drop delete_local_addr helper
+Subject: Re: [PATCH net 2/9] mptcp: process a DATA_FIN received with old
+ data
 Reply-To: sashiko-reviews@lists.linux.dev
-To: =?utf-8?b?TWF0dGhpZXUgQmFlcnRzIChOR0kwKQ==?= <matttbe@kernel.org>, "MPTCP
- Linux" <mptcp@lists.linux.dev>
-In-Reply-To: <20261216-mptcp-pm-userspace-id0-case-v5-10-df1a58dd66f9@kernel.org>
-References: <20261216-mptcp-pm-userspace-id0-case-v5-0-df1a58dd66f9@kernel.org>
- <20261216-mptcp-pm-userspace-id0-case-v5-10-df1a58dd66f9@kernel.org>
+To: =?utf-8?b?TWF0dGhpZXUgQmFlcnRzIChOR0kwKQ==?= <matttbe@kernel.org>
+Cc: mptcp@lists.linux.dev
+In-Reply-To: <20261215-net-mptcp-misc-fixes-7-5-rc0-v1-2-39063154cdfb@kernel.org>
+References: <20261215-net-mptcp-misc-fixes-7-5-rc0-v1-0-39063154cdfb@kernel.org>
+ <20261215-net-mptcp-misc-fixes-7-5-rc0-v1-2-39063154cdfb@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: mptcp@lists.linux.dev
@@ -61,65 +61,109 @@ List-Unsubscribe: <mailto:mptcp+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 11:59:58 +0000
+Date: Wed, 16 Dec 2026 16:48:16 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] mptcp: missing local address rollback on failed subflow
-  creation
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] mptcp: DATA_FIN scheduled before DSS mapping and csum checks
+  in get_mapping_status()
+- [Medium] mptcp: unconditional mptcp_schedule_work() on normal DATA_FIN
+  in get_mapping_status()
 --
 
-commit 88c3fcfb9df1d1af8dd3538eb88e9546b77717a2
-Author: Geliang Tang <geliang@kernel.org>
+commit 41da385b6b0967b882957107c46b8064c26dfac9
+Author: Matthieu Baerts (NGI0) <matttbe@kernel.org>
 
-mptcp: pm: userspace: drop delete_local_addr helper
+mptcp: process a DATA_FIN received with old data
 
-This commit drops mptcp_userspace_pm_delete_local_addr() and its calls in
-mptcp_pm_nl_subflow_create_doit() and mptcp_pm_nl_subflow_destroy_doit(),
-while decrementing msk->pm.local_addr_used in mptcp_pm_nl_remove_doit()
-for non-ID0 entries.
+This commit schedules mptcp_worker() in get_mapping_status() whenever a
+DATA_FIN is recorded with a data mapping or in the middle of an active
+mapping, so mptcp_check_data_fin() still processes it if the mapped data
+is old and discarded at the subflow level.
 
-> diff --git a/net/mptcp/pm_userspace.c b/net/mptcp/pm_userspace.c
-> index 1e20d3b1faab7..134588b38481f 100644
-> --- a/net/mptcp/pm_userspace.c
-> +++ b/net/mptcp/pm_userspace.c
-
-[ ... ]
-
-> @@ -410,14 +384,9 @@ int mptcp_pm_nl_subflow_create_doit(struct sk_buff *=
-skb, struct genl_info *info)
->  	err =3D __mptcp_subflow_connect(sk, &local, &addr_r);
->  	release_sock(sk);
+> diff --git a/net/mptcp/subflow.c b/net/mptcp/subflow.c
+> index 856bebda076b7..712e23d2d7a52 100644
+> --- a/net/mptcp/subflow.c
+> +++ b/net/mptcp/subflow.c
+> @@ -1248,6 +1248,10 @@ static enum mapping_status get_mapping_status(stru=
+ct sock *ssk,
+>  			bool updated =3D mptcp_update_rcv_data_fin(msk, mpext->data_seq,
+>  								 mpext->dsn64);
+>  			pr_debug("DATA_FIN with no payload seq=3D%llu\n", mpext->data_seq);
+> +			/* The current mapping, if any, can be old: not moved */
+> +			if (updated)
+> +				mptcp_schedule_work((struct sock *)msk);
+> +
+>  			if (subflow->map_valid) {
+>  				/* A DATA_FIN might arrive in a DSS
+>  				 * option before the previous mapping
+> @@ -1258,9 +1262,6 @@ static enum mapping_status get_mapping_status(struc=
+t sock *ssk,
+>  				return MAPPING_OK;
+>  			}
 > =20
-> -	if (err) {
-> +	if (err)
->  		GENL_SET_ERR_MSG_FMT(info, "connect error: %d", err);
-> =20
-> -		spin_lock_bh(&msk->pm.lock);
-> -		mptcp_userspace_pm_delete_local_addr(msk, &entry);
-> -		spin_unlock_bh(&msk->pm.lock);
-> -	}
+> -			if (updated)
+> -				mptcp_schedule_work((struct sock *)msk);
 > -
->   create_err:
->  	sock_put(sk);
->  	return err;
+>  			return MAPPING_DATA_FIN;
+>  		}
+> =20
+> @@ -1272,7 +1273,9 @@ static enum mapping_status get_mapping_status(struc=
+t sock *ssk,
+>  		if (!mpext->dsn64)
+>  			data_fin_seq &=3D GENMASK_ULL(31, 0);
+> =20
+> -		mptcp_update_rcv_data_fin(msk, data_fin_seq, mpext->dsn64);
+> +		/* The mapped data can be old, and then not moved to the msk */
+> +		if (mptcp_update_rcv_data_fin(msk, data_fin_seq, mpext->dsn64))
+> +			mptcp_schedule_work((struct sock *)msk);
+>  		pr_debug("DATA_FIN with mapping seq=3D%llu dsn64=3D%d\n",
+>  			 data_fin_seq, mpext->dsn64);
+> =20
 
 [Severity: Medium]
-Does dropping the error-path cleanup leave a newly appended entry on
-msk->pm.userspace_pm_local_addr_list when __mptcp_subflow_connect() fails?
+Can scheduling mptcp_worker() here process a DATA_FIN before the DSS mapping
+and checksum are validated?
 
-mptcp_userspace_pm_append_new_local_addr() inserts the entry, charges
-sk_omem_alloc, and increments msk->pm.local_addr_used before connect runs.
-If __mptcp_subflow_connect() fails (e.g. -EADDRNOTAVAIL), that entry stays
-on the list, inflating local_addr_used and blocking ID reuse (-EINVAL).
+For data_len > 1, get_mapping_status() calls mptcp_schedule_work() before
+skb_is_fully_mapped(), the map_csum_reqd !=3D csum_reqd check,
+validate_mapping(), and validate_data_csum().
 
-Calling subflow create with ID 0 before full establishment (-ENOTCONN) also
-leaves an ID 0 entry behind, so mptcp_pm_userspace_created() later appends
-a duplicate ID 0 entry.
+Because get_mapping_status() only holds the subflow lock, mptcp_worker() ->
+mptcp_check_data_fin() can run while validate_data_csum() still returns
+MAPPING_EMPTY for an incomplete segment, or ahead of fallback/MP_FAIL
+handling on MAPPING_INVALID or MAPPING_BAD_CSUM.
 
-Could the error path roll back only when a new entry was inserted, or defer
-insertion until __mptcp_subflow_connect() succeeds?
+If msk->ack_seq already matches data_fin_seq, mptcp_check_data_fin()
+advances msk->ack_seq, sets RCV_SHUTDOWN, transitions the socket state, and
+sends a DATA_ACK for an unvalidated or corrupted mapping.
+
+Recording rcv_data_fin and scheduling mptcp_worker() only after mapping and
+checksum validation succeed would avoid this.
+
+[Severity: Medium]
+Will calling mptcp_schedule_work() unconditionally here wake a kworker on
+every normal MPTCP connection close?
+
+Linux MPTCP senders piggyback DATA_FIN onto the final data mapping
+(data_len > 1) in mptcp_write_data_fin(), whereas old data is only discarded
+on the unlikely(before64(ack_seq, old_ack)) path in
+subflow_check_data_avail().
+
+Previously, an active reader holding lock_sock(sk) processed the DATA_FIN
+inline in __mptcp_move_skbs() with no workqueue wakeup.  Unconditionally
+scheduling msk->work here (and for data_len =3D=3D 1 with subflow->map_vali=
+d)
+adds a kworker wakeup and lock_sock(sk) contention on every normal close.
+
+When userspace does not own the socket, the early worker can also acquire
+lock_sock(sk) before mptcp_data_ready() runs, pushing the final segment onto
+the backlog_list slow path.
+
+Scheduling mptcp_worker() only when mptcp_pending_data_fin() is already
+true, or after discarding old data in subflow_check_data_avail(), would
+avoid regressing normal connection close.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216-mptcp-pm-u=
-serspace-id0-case-v5-0-df1a58dd66f9@kernel.org?part=3D10
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215-net-mptcp-=
+misc-fixes-7-5-rc0-v1-0-39063154cdfb@kernel.org?part=3D2
