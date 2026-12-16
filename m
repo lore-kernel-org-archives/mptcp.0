@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797417018;
-	b=EVU6fZO+0U36ecRE2a5EXA5hh11SuxHHMaDA2bjxQ2A/6r9QN2zwCUVy5df5e95OOmPf
-	 R2c4KJgQ4PpdWyOj7xmGuB7qvbgb3dm0ZoPqTSFnwP/QRgwRNuc40Vbdq9xyNPJAK1ZXb
-	 W9ydD7RcVmJ//i48s16KeCO+pb4wpPXewenBpw5md5gg+eLvb352cAcvPcZ10GXNr8ktr
-	 6EmUWNr+8NI4GsY19p4U7+CLyjufTRFnf0Su5C7OM1wuzjSue9MaiOD3dfdTByPZAC5sm
-	 X/pIvxv60+Qs1f76IpvIpzlim6gl8LmmCgYRXZ6Cdb9ueDa41jbEyMIauo4SA5u9Ebg==
+	t=1797417999;
+	b=SQJJup0uHHlj6oU/Zl7oIJUHTmtZujpEVnoaEZR13eF7Kqxqk/TF7ipuCtjGKpzbeaXP
+	 P59KSvrsemUpZGIZe62bmZUPSTZ7plTxeakdR0WyT0iTuwEn8y3X+VRqtqxePACMgG7Cz
+	 +AjGlmFEHCGsoxR5O32JKTPUcwRBvT9IhgufeQJ5BthgzeZVASZ/elJ/s3ceIqwhqsEy9
+	 7sZz64++oSGb8QFYGd4jY/SMZof3Gvo0eVECLxcWILS83P3TW46Lqxjbg584zIVOy0hK1
+	 EvicI4RquiRwipyVdbNlSyOOOi2urCS+a8Se9TbqI+36kh0HcVG1s0mesbjD6G/Za7A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797417018;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797417999;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:Content-Language:To:Cc:References:From:Autocrypt:Organization:
+	 Subject:Content-Language:To:References:From:Cc:Autocrypt:Organization:
 	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=OtbQVOdg3OPCpy9pwOyb9qxecdnlVyVqfQC7AyrYpkM=;
-	b=gKUrCpiPq4gAZ9ioi7ITuRsq+x0URAzU1bdEQ0ryhKw8rUjc5Y2IOlSQqQ7/TAuQUrNg
-	 zsF4vvloKwlW1d2Pfo5kG1ORBjR8SpPsuISeO79NtgNJQAeCCVtN7hq/AwY54UNa5mBhB
-	 I715Qgpdfx7L4f6hzKay2zCkTn2RNwPF3zm0S0Im6xTy68e+AlAmqAxWLy73X5pD6GLmh
-	 MT5icHG9hvUrIXsIoY2rOf5MufkmtiVYxErEDdo1a2idqdQr2Ru7bQyyRgNlCKm0n8DLb
-	 krKYKFh2GvDHRFp/oWb1Bjpq30TjbbD6mwxlvTWaApyGJTctrwPOL8iCy8myrUx1buw==
+	bh=clnG148OZoS/mEYh2husC0FTFniYFsKdHPvWt/44YwE=;
+	b=0KFvtI8w6lezrB3pPn1rdx13OccfJf9GhVXoVx0lPDW5u+7ArUkwsv70/z9FaUZxcKLO
+	 7UoIJgP7AXCX5UUc46UW77PQEkR4aTOO4kx8kRXW5HDIveGawRAvMUHzIm/0jPpqIeJ4d
+	 dd7E/spPLFHmegy8iCm7HR1kSLHEfnB63FFuhxCL1crGpvsfyJJiO80LOEUQ+zlPOO6s1
+	 cU1oP/BpWl0hPq/WZosZ5mJSeNdC0H1pxw9QFnYJ8D2v9z5xE8i0uX5Ujgqws0zR8VA5z
+	 pHpaa09OTj7tx6nFxSR8/0gaX6e2RVhzEt+tgCyqP4NqIkPbNV4uQDX1qk0Q4IlfFlQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J313nCxl;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gwE2rGBC;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E84CD606A32F
-	for <mptcp@lists.linux.dev>; Wed, 16 Dec 2026 10:30:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8CE3606A31F;
+	Wed, 16 Dec 2026 10:46:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J313nCxl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C17211F01565;
-	Wed, 16 Dec 2026 10:30:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gwE2rGBC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C54ED1F01568;
+	Wed, 16 Dec 2026 10:46:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797417017;
-	bh=OtbQVOdg3OPCpy9pwOyb9qxecdnlVyVqfQC7AyrYpkM=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=J313nCxlZCsZCEb9NAeOnKjjqwh3tDsvdZn0+uguY4NGpWGGBGZYLYtR3ywd1UHkx
-	 xdBRaRNYNEIeI/L3rtaRH0LtHzuOhTmdC40jfT6wUkkK0gpxaa4GzCumPCyiox85TA
-	 HAKXnHyaa8W72R/fP1ShInwps9SxHg31exNRjsqGiEIhfxf2OwCR7Qz2oK8KX5C13f
-	 54IKLQWhKy1eSVqzx892mBq5IrRsFco00WQMuMx3veUv5Rl/OaYld/z7jzeuzvEiPc
-	 KaZ65frJhN4hR8A3VyCGFJCo42EPQwGKha3ZKeKIVUUrmNjta00Ywn92Jpt3gK33Wm
-	 p/XlSqhWICQCA==
-Message-ID: <24dd0fbb-dc2a-4116-b4c2-0da4544fe154@kernel.org>
-Date: Wed, 16 Dec 2026 11:30:14 +0100
+	s=k20260515; t=1797417999;
+	bh=clnG148OZoS/mEYh2husC0FTFniYFsKdHPvWt/44YwE=;
+	h=Date:Subject:To:References:From:Cc:In-Reply-To;
+	b=gwE2rGBCMfeBXN17zCdEb9ehc7Z292YxsWTZToz4XRAF1zZAviutiXFBhQlTJ9Pey
+	 x08BScd7Paoe+Pb43XSMId/F1UeDfDdeJQGPbCjSmwtLgUg9r7uQMLd/TNSzewkcNe
+	 p8bLElyP0ykAM22qavBxM4eYfYoUn8S0gsd8S0hJC1y5J42tdiU4Oyq5sePBTvSEx6
+	 TqDlEmR6NV9eBOQNr8FC2KlQzNgVVlNs+S6Ndieh6ruRJ5+QmQytO1ESrKdmmD8AhZ
+	 gOTmsTvuQX0EZaF8U6ZZ4BQvOqZrtJoHggEJcv24fJdPTiQRqRdFpmlcLY4iL+yDjg
+	 sz/V/kffPC9qQ==
+Message-ID: <4f40bfb8-9c27-4a5f-afb1-6f537677cd9a@kernel.org>
+Date: Wed, 16 Dec 2026 11:46:37 +0100
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -52,17 +52,15 @@ List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird Beta
-Subject: Re: [PATCH mptcp-next v6 1/3] mptcp: pm: userspace: drop
- delete_local_addr helper
+Subject: Re: [PATCH mptcp-next v4 2/3] mptcp: options: track invalid
+ suboptions
 Content-Language: fr
-To: Geliang Tang <geliang@kernel.org>
-Cc: mptcp@lists.linux.dev, Geliang Tang <tanggeliang@kylinos.cn>
-References: <cover.1782513313.git.tanggeliang@kylinos.cn>
- <0d2025431ba1b2a34da3a1747880d7b23779cf76.1782513313.git.tanggeliang@kylinos.cn>
- <4da53292-aa11-45be-ac7f-11afcfb278a1@kernel.org>
- <154f5323-fbe1-4283-8b7a-04ab778013de@kernel.org>
- <0e52429885c42258fea0d81934f489c6d3f37acd.camel@kernel.org>
+To: sashiko-reviews@lists.linux.dev
+References: <20261215-mptcp-mib-inval-opt-v4-0-4ed301edbdd9@kernel.org>
+ <20261215-mptcp-mib-inval-opt-v4-2-4ed301edbdd9@kernel.org>
+ <sashiko-outbox-271231@kernel.org>
 From: Matthieu Baerts <matttbe@kernel.org>
+Cc: MPTCP Linux <mptcp@lists.linux.dev>
 Autocrypt: addr=matttbe@kernel.org; keydata=
  xsFNBFXj+ekBEADxVr99p2guPcqHFeI/JcFxls6KibzyZD5TQTyfuYlzEp7C7A9swoK5iCvf
  YBNdx5Xl74NLSgx6y/1NiMQGuKeu+2BmtnkiGxBNanfXcnl4L4Lzz+iXBvvbtCbynnnqDDqU
@@ -107,107 +105,45 @@ Autocrypt: addr=matttbe@kernel.org; keydata=
  JY6dglzGKnCi/zsmp2+1w559frz4+IC7j/igvJGX4KDDKUs0mlld8J2u2sBXv7CGxdzQoHaz
  lzVbFe7fduHbABmYz9cefQpO7wDE/Q==
 Organization: NGI0 Core
-In-Reply-To: <0e52429885c42258fea0d81934f489c6d3f37acd.camel@kernel.org>
+In-Reply-To: <sashiko-outbox-271231@kernel.org>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: 7bit
 
-Hi Geliang,
-
-On 29/07/2026 02:59, Geliang Tang wrote:
-> Hi Matt,
+On 15/12/2026 19:25, sashiko-bot@kernel.org wrote:
+>> @@ -343,11 +351,11 @@ static void mptcp_parse_option(const struct sk_buff *skb,
+>>  					    OPTION_MPTCP_DSS |
+>>  					    OPTION_MPTCP_ADD_ADDR |
+>>  					    OPTION_MPTCP_PRIO)) != 0)
+>> -			break;
+>> +			goto invalid;
+>>  
+>>  		if (opsize < TCPOLEN_MPTCP_RM_ADDR_BASE + 1 ||
+>>  		    opsize > TCPOLEN_MPTCP_RM_ADDR_BASE + MPTCP_RM_IDS_MAX)
+>> -			break;
+>> +			goto invalid;
 > 
-> On Mon, 2026-07-27 at 19:24 +0200, Matthieu Baerts wrote:
->> Hi Geliang,
->>
->> On 24/07/2026 20:48, Matthieu Baerts wrote:
->>> Hi Geliang,
->>>
->>> On 27/06/2026 00:45, Geliang Tang wrote:
->>>> From: Geliang Tang <tanggeliang@kylinos.cn>
->>>>
->>>> Address entries should not be removed from local_addr_list when a
->>>> subflow
->>>> is deleted by the userspace PM, should only be removed when
->>>> sending a
->>>> REMOVE_ADDR.
->>>>
->>>> So mptcp_userspace_pm_delete_local_addr() helper shouldn't be
->>>> called in
->>>> mptcp_pm_nl_subflow_create_doit() and
->>>> mptcp_pm_nl_subflow_destroy_doit().
->>>>
->>>> Since this helper is open-coding in mptcp_pm_nl_remove_doit(), it
->>>> can be
->>>> dropped now.
->>>>
->>>> Address entries are removed from local_addr_list when sending a
->>>> REMOVE_ADDR
->>>> by the userspace PM, the local_addr_used counter of PM should
->>>> also be
->>>> decremented accordingly.
->>>
->>> I was re-reviewing this series after having read the comments from
->>> Sashiko:
->>>
->>> https://sashiko.dev/#/patchset/cover.1782513313.git.tanggeliang@kylinos.cn
->>>
->>> I think the series is correct, but it feels like additional fixes
->>> are
->>> required:
->>>
->>> - msk->pm.userspace_pm_local_addr_list doesn't contain an entry for
->>> the
->>> ID0 when initialised
->>>   - That's probably fine, but then it means the ID0 case needs to
->>> be
->>> handled separately, like it is with the in-kernel PM.
->>>   - Or maybe easier to add it when the userspace PM is used, to
->>> avoid
->>> all these exceptions?
->>>     - If yes, then the remove_doit should no longer handle the ID0
->>> differently as well.
->>>     - same for announce_doit?
->>>     - maybe better to do that to avoid all these exceptions?
->>>
->>> - When creating a subflow with ID0, an entry can be added to the
->>> list
->>> (to be checked)
->>>   - If the ID0 is not added at init time, then an exception should
->>> be
->>> added there
->>>   - (also there is a check to avoid announcing ID0 → I think it is
->>> valid
->>> to re-announce the ID0 if this address is no longer used, an
->>> exception
->>> should be added there too, no?)
->>>
->>> - each time the list is traversed, it doesn't take into account the
->>> ID0
->>> case:
->>>   - If the ID0 is not added at init time, then an extra check
->>> should be
->>> added there
->>>
->>> WDYT?
->>>
->>> If yes, maybe this kind of patch can help? (not tested)
->>>
->>>   https://github.com/matttbe/mptcp_net-next/commit/e03ee2728e98
->>
->> I just sent this: WDYT?
->>
->> https://lore.kernel.org/mptcp/20260727-mptcp-pm-userspace-id0-case-v1-0-9877f02a9bae@kernel.org/
->>
->> Would it be compatible with your series?
+> [Severity: Medium]
+> Should an RM_ADDR option with more than MPTCP_RM_IDS_MAX (8) Address IDs
+> increment MPTCP_MIB_OPTINVALID?
+
+Indeed, I will fix that in a v5.
+
+>> @@ -465,7 +479,8 @@ void mptcp_get_options(const struct sk_buff *skb,
+>>  			if (opsize > length)
+>>  				return;	/* don't parse partial options */
+>>  			if (opcode == TCPOPT_MPTCP)
+>> -				mptcp_parse_option(skb, ptr, opsize, mp_opt);
+>> +				mptcp_parse_option(sk, skb, ptr, opsize,
+>> +						   mp_opt);
+>>  			ptr += opsize - 2;
+>>  			length -= opsize;
+>>  		}
 > 
-> Thank you for your patch. I will rebase my patch soon and review yours.
+> [Severity: Low]
+> Does mptcp_get_options() miss incrementing MPTCP_MIB_OPTINVALID for
+> truncated or silly TCPOPT_MPTCP options?
 
-My branch is still not ready to be merged. Because I need to send a new
-version, I suggest including your patches in this future version, if
-that's OK for you.
-
-I just slightly reworded the commit messages, and fix a conflict in
-patch 1: no more ID0 exceptions there, after my patches.
+No: these options are malformed at the TCP level: handled as TCP does.
 
 Cheers,
 Matt
