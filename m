@@ -1,49 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797421208;
-	b=1PccDkQaniYGBrvELlAaKYAW22OIqQGLwfl+VATTd7ZMRaFQEy941ev42BNPdTTxiQbE
-	 Iq2/PDkIhGJQrqGrrU8EVoHHatVc3qk5gsZUu12vmkDgbZIyJZDgkq4JCEqvFFzG/hSM6
-	 6XtJxMZm4GZB0ZxxwM5rGU3xGRrqwed9TwA3GCvlN9lWFWjzY2yvttpHK0swO1x5GwK9Q
-	 Jw6UbKN1zqmFxMrc+lDL8TBl9Z7GYisDSADdR1ZgbtfZcXMcqhLqsWKFR02oWFbnX6yGh
-	 EJzL5bRNgXKHz7W47G6xQZum2KlZx+eey4AwyQvpZKfp1jT6iw22JJ3HkilCdXUQ+mg==
+	t=1797421694;
+	b=l+LdvGjjo3uDYDuxFHMdXFZH9mIfNrhNb184z1ck0RlbPOWfZkv/KhvhzFHXyq+E1zxd
+	 OAlYLXdthRsCUdGGCgXB+7bXTE8N2/aueh0VTNs6umOomHYbEkeQlnhgDj6/fTPoEsE+F
+	 v1oFWik1YBog8WEEWLN289PzYjOZ9mWIYi1NAVbP4KCTNGaWMW/ytGe6nFipyV5gTyTCu
+	 fClCiWExEm1yyBxO7DGMWFO5Xv1FfbEJqU4fVUTB7lJwMJBbaGMl9zcB9+wjmnn3uPN0r
+	 5CsTI/JhnysrV0Kl61VI/61meiTQVmoYeuFWDzNYvYqv7BlAl1RzNplYmIgr8qHeXqg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797421208;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=WD7gFIyPLWiek9QeFU/EqlGwsBkBmd+uVbVvj8HywKw=;
-	b=kQa3SlqvJbOcTe8abs85jqE+nAiuUSs/GhfoIwFqJCgXpBOoUQJaa1h0bQpch7EkOJke
-	 Je1UqHbWy1vZOZ59AjTWA7XdunFPPXCzMOg//4dXEACKbuujX57lTogr/Wkvo2EjgXKnV
-	 MQ8GQ6Oxxf+Z85YgI2w7CAEPTJ1MBuZ+QLD3uBKbpj/6g4oCKXHwoY+ECi+hs4W0QqDQX
-	 +cDMfSOqvxjfHQol/o5YTBCQcBNE1/yQ8IpO7tBJYxYy+u4bO7N+lUYPHngI6hbyWOdTu
-	 XJoccsNllsu1PcKkgFgp5EL8T1cE7Xswj+GsmmVGGPPvOIWUKa/kSodb2P6862Bi10g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797421694;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=9S71G2tE1yrnkGUweFN5+lARLrI1MB+2Ve6Guc+FNgU=;
+	b=NHp2uqdfBMkFa6SDowoYvB3CgQWhjA9gR+sJcWZyEGBYcMaB2W4kNs4jpEtSAPY+F5fF
+	 J8ELZay9/+6n+6yjyewkrd8iTyfGs9AevPheOBbtdiBTUyyuYlrf1y3wLSKJysj1DY3wS
+	 ZhZ5t7/b96TUMlcH80ImwSs+WtNL1R1IDwxfeO/TDBRmm9bxj+LB2Btzk1xEysi6ttCYC
+	 hqdknmhrYUftciKpKqZkjnT0aZKWbYAX1XIGjTuNJsDv1OLz5ygevx1hDwx2W0m/DSVyJ
+	 oc+VisYoe0Y5JvIxUEdb2g/jTb0f1m+tt6NDP7mo3NmqGf4B0HauDenAugBrUeIW13g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a5+7+Nvl;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J8B5AN07;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78CB6606A320
-	for <mptcp@lists.linux.dev>; Wed, 16 Dec 2026 11:40:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0452606A320
+	for <mptcp@lists.linux.dev>; Wed, 16 Dec 2026 11:48:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a5+7+Nvl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BCF1F1F01566;
-	Wed, 16 Dec 2026 11:40:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J8B5AN07
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 413A91F00936;
+	Wed, 16 Dec 2026 11:48:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797421208;
-	bh=WD7gFIyPLWiek9QeFU/EqlGwsBkBmd+uVbVvj8HywKw=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=a5+7+NvlNXENDLW4lE40yUMMq/zPcGfogpGmKDVN/o7LkPZOC5I0IqXXg30kpO8IX
-	 W8dp9zVfHV7mfcHG2utMP88o5w8Ej4oerwat2YLPPl5IfaI9c6zgPzM3CT5za553uE
-	 bHTlESp192mFAvHSDrd2Faj758Ad12zdtRXmA9vHBIvNRd8nUE1UVUefDSOFd0fyeq
-	 ATyCYmNugOHr2Lt5ZfENhMTI+c/vzRiLh9l/VWRLdzioIIZHm9MTc+60WRXb857vHG
-	 oKeTNGbLzJ1Q2ejjiTSsPJ45R4jbxB4L1WaG7UJdMUB5MX/JOqC1KqRPbpLef3Nrvf
-	 gKcsU+dKnrGuw==
-From: "Matthieu Baerts (NGI0)" <matttbe@kernel.org>
-Date: Wed, 16 Dec 2026 12:39:50 +0100
-Subject: [PATCH mptcp-next mptcp-net v5 12/12] selftests: mptcp: userspace:
- send RM_ADDR between server and client
+	s=k20260515; t=1797421694;
+	bh=9S71G2tE1yrnkGUweFN5+lARLrI1MB+2Ve6Guc+FNgU=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=J8B5AN07OPpt6DRlYZmT4h3k/Kzl9z5E64TfZ7QDDI2q2Qmt3hAGMbULYBz4ydlNP
+	 TJ4I6DGJRb7fdaTh0nEbRkfFGV8ueGrSsZyNJm9mEdBpV9UA/YuolH8bLATy5Fdqjx
+	 6RxuoChkrlTxD5+Echw2H+HjkYGlUvS8xV96+UPLbNAISdTodgLY/Ng5Qh5GQKti3f
+	 e8sZPJl6iCDM6bwSKXezLUpNcBEqpNuPv7tddI0RVF+XoYdCDHUPJ5jLRkyDB48bik
+	 7ifNpSj3a++yIV6Wg61rQqwV1b7TBwyS9qmu9CyMkygND5kBbOoJJBD5BO36aElVpT
+	 PDxs+Z032O10w==
+Message-ID: <sashiko-outbox-272925@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH mptcp-next mptcp-net v5 08/12] selftests: mptcp: join:
+ fix userspace_pm_rm_addr helper
+Reply-To: sashiko-reviews@lists.linux.dev
+To: =?utf-8?b?TWF0dGhpZXUgQmFlcnRzIChOR0kwKQ==?= <matttbe@kernel.org>, "MPTCP
+ Linux" <mptcp@lists.linux.dev>
+In-Reply-To: <20261216-mptcp-pm-userspace-id0-case-v5-8-df1a58dd66f9@kernel.org>
+References: <20261216-mptcp-pm-userspace-id0-case-v5-0-df1a58dd66f9@kernel.org>
+ <20261216-mptcp-pm-userspace-id0-case-v5-8-df1a58dd66f9@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -53,116 +61,81 @@ List-Unsubscribe: <mailto:mptcp+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261216-mptcp-pm-userspace-id0-case-v5-12-df1a58dd66f9@kernel.org>
-References: <20261216-mptcp-pm-userspace-id0-case-v5-0-df1a58dd66f9@kernel.org>
-In-Reply-To: <20261216-mptcp-pm-userspace-id0-case-v5-0-df1a58dd66f9@kernel.org>
-To: MPTCP Linux <mptcp@lists.linux.dev>
-Cc: "Matthieu Baerts (NGI0)" <matttbe@kernel.org>, 
- Geliang Tang <geliang@kernel.org>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3934; i=matttbe@kernel.org;
- h=from:subject:message-id; bh=UUrukywAYfQ7ESQYxbChKFP3eUw7YieS78IRZ73IdEo=;
- b=owGbwMvMwCVWo/Th0Gd3rumMp9WSGLKVKno4QjSX9c5Yy71YPWGWTIrgNL/7i4/1bn/HdW2Pr
- cuBY1xHOkpZGMS4GGTFFFmk2yLzZz6v4i3x8rOAmcPKBDKEgYtTACaiF8TI8PbtLeN/bu41e5+F
- 31nU6Nq10mX9AweN6Annau5U7ysPlmZk+OW0uOpKktg3pv6YhC8XaiYzH60WWSa7carTjIi3t8J
- mcgMA
-X-Developer-Key: i=matttbe@kernel.org; a=openpgp;
- fpr=E8CB85F76877057A6E27F77AF6B7824F4269A073
+Date: Wed, 16 Dec 2026 11:48:13 +0000
 
-From: Geliang Tang <tanggeliang@kylinos.cn>
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] selftests: mptcp: race after peer RmAddr wait in
+  userspace_pm_rm_addr()
+--
 
-Now that the address entries are only removed from the local address
-list when a REMOVE_ADDR is sent by the userspace PM, they are no longer
-removed when a subflow is deleted.
+commit d14a0d9eeeec73165b2150a899b72aa566a5d116
+Author: Matthieu Baerts (NGI0) <matttbe@kernel.org>
 
-To make the userspace PM selftests pass, explicitly send RM_ADDR after
-each subflow subtest in test_subflows(): remove the local ID 23 on the
-server side, and the corresponding address IDs on the client side. Also
-remove the ID 23 on the client side in test_subflows_v4_v6_mix(). This
-properly clears the address entries, and avoids interferences between
-the tests.
+selftests: mptcp: join: fix userspace_pm_rm_addr helper
 
-Reviewed-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
-Signed-off-by: Geliang Tang <tanggeliang@kylinos.cn>
-Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
----
-v5: new, Geliang's patch from
-    https://patch.msgid.link/14518c91935dd1dab033fc9a86d3f7ebfacfbe09.1782513313.git.tanggeliang@kylinos.cn
-    commit message reworded.
----
- tools/testing/selftests/net/mptcp/userspace_pm.sh | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
+This commit changes userspace_pm_rm_addr() to poll the MPTcpExtRmAddr
+counter on the peer namespace instead of the sender namespace.
 
-diff --git a/tools/testing/selftests/net/mptcp/userspace_pm.sh b/tools/testing/selftests/net/mptcp/userspace_pm.sh
-index 30a809752d1b..4b4b3d5283fa 100755
---- a/tools/testing/selftests/net/mptcp/userspace_pm.sh
-+++ b/tools/testing/selftests/net/mptcp/userspace_pm.sh
-@@ -603,6 +603,8 @@ test_subflows()
- 	verify_subflow_events "$server_evts" "$SUB_CLOSED" "$server4_token" "$AF_INET" "10.0.2.1"\
- 			      "10.0.2.2" "$client4_port" "23" "$client_addr_id" "ns1" "ns2"
- 
-+	# RM_ADDR from server to client machine
-+	ip netns exec "$ns1" ./pm_nl_ctl rem id 23 token "$server4_token"
- 	# RM_ADDR from client to server machine
- 	ip netns exec "$ns2" ./pm_nl_ctl rem id $client_addr_id token\
- 	   "$client4_token"
-@@ -642,6 +644,8 @@ test_subflows()
- 			      "dead:beef:2::1" "dead:beef:2::2" "$client6_port" "23"\
- 			      "$client_addr_id" "ns1" "ns2"
- 
-+	# RM_ADDR from server to client machine
-+	ip netns exec "$ns1" ./pm_nl_ctl rem id 23 token "$server6_token"
- 	# RM_ADDR from client to server machine
- 	ip netns exec "$ns2" ./pm_nl_ctl rem id $client_addr_id token\
- 	   "$client6_token"
-@@ -680,6 +684,8 @@ test_subflows()
- 	verify_subflow_events "$server_evts" "$SUB_CLOSED" "$server4_token" "$AF_INET" "10.0.2.1"\
- 			      "10.0.2.2" "$new4_port" "23" "$client_addr_id" "ns1" "ns2"
- 
-+	# RM_ADDR from server to client machine
-+	ip netns exec "$ns1" ./pm_nl_ctl rem id 23 token "$server4_token"
- 	# RM_ADDR from client to server machine
- 	ip netns exec "$ns2" ./pm_nl_ctl rem id $client_addr_id token\
- 	   "$client4_token"
-@@ -721,6 +727,8 @@ test_subflows()
- 	# RM_ADDR from server to client machine
- 	ip netns exec "$ns1" ./pm_nl_ctl rem id $server_addr_id token\
- 	   "$server4_token"
-+	# RM_ADDR from client to server machine
-+	ip netns exec "$ns2" ./pm_nl_ctl rem id 23 token "$client4_token"
- 	sleep 0.5
- 
- 	# Attempt to add a listener at dead:beef:2::1:<subflow-port>
-@@ -760,6 +768,8 @@ test_subflows()
- 	# RM_ADDR6 from server to client machine
- 	ip netns exec "$ns1" ./pm_nl_ctl rem id $server_addr_id token\
- 	   "$server6_token"
-+	# RM_ADDR6 from client to server machine
-+	ip netns exec "$ns2" ./pm_nl_ctl rem id 23 token "$client6_token"
- 	sleep 0.5
- 
- 	# Attempt to add a listener at 10.0.2.1:<new-port>
-@@ -797,6 +807,8 @@ test_subflows()
- 	# RM_ADDR from server to client machine
- 	ip netns exec "$ns1" ./pm_nl_ctl rem id $server_addr_id token\
- 	   "$server4_token"
-+	# RM_ADDR from client to server machine
-+	ip netns exec "$ns2" ./pm_nl_ctl rem id 23 token "$client4_token"
- }
- 
- test_subflows_v4_v6_mix()
-@@ -844,6 +856,8 @@ test_subflows_v4_v6_mix()
- 	# RM_ADDR from server to client machine
- 	ip netns exec "$ns1" ./pm_nl_ctl rem id $server_addr_id token\
- 	   "$server6_token"
-+	# RM_ADDR from client to server machine
-+	ip netns exec "$ns2" ./pm_nl_ctl rem id 23 token "$client6_token"
- 	sleep 0.5
- }
- 
+> diff --git a/tools/testing/selftests/net/mptcp/mptcp_join.sh b/tools/test=
+ing/selftests/net/mptcp/mptcp_join.sh
+> index 165265b628f7b..938a899858f61 100755
+> --- a/tools/testing/selftests/net/mptcp/mptcp_join.sh
+> +++ b/tools/testing/selftests/net/mptcp/mptcp_join.sh
+> @@ -3870,15 +3870,19 @@ userspace_pm_add_addr()
+>  userspace_pm_rm_addr()
+>  {
+>  	local evts=3D$evts_ns1
+> +	local peer=3D$ns2
+>  	local tk
+>  	local cnt
+> =20
+> -	[ "$1" =3D=3D "$ns2" ] && evts=3D$evts_ns2
+> +	if [ "$1" =3D=3D "$ns2" ]; then
+> +		evts=3D$evts_ns2
+> +		peer=3D$ns1
+> +	fi
+>  	tk=3D$(mptcp_lib_evts_get_info token "$evts")
+> =20
+> -	cnt=3D$(rm_addr_count ${1})
+> +	cnt=3D$(rm_addr_count ${peer})
+>  	ip netns exec $1 ./pm_nl_ctl rem token $tk id $2
+> -	wait_rm_addr $1 "${cnt}"
+> +	wait_rm_addr ${peer} "${cnt}"
 
--- 
-2.55.0
+[Severity: Low]
+Can returning as soon as the peer increments MPTcpExtRmAddr expose a race
+with sender-side subflow teardown in userspace_tests()?
 
+Previously, wait_rm_addr polled the sender namespace and always slept for
+the full 1-second timeout, hiding teardown latency on ns1.  With this
+change, mptcp_pm_rm_addr_or_subflow() on ns2 increments MPTCP_MIB_RMADDR
+immediately after queuing the subflow FIN, before ns1 receives the FIN and
+completes asynchronous cleanup in mptcp_worker():
+
+test script / ns2                     ns1
+-----------------                     ---
+userspace_pm_rm_addr $ns1 20
+  pm_nl_ctl rem ...
+  mptcp_pm_rm_addr_or_subflow()
+    mptcp_close_ssk() (queues FIN)
+    __MPTCP_INC_STATS(MPTCP_MIB_RMADDR)
+  wait_rm_addr $ns2 -> returns
+chk_mptcp_info subflows 0 ...         <-- reads stale subflows=3D1 on ns1
+                                      receives FIN -> TCP_CLOSE_WAIT
+                                      subflow_sched_work_if_closed()
+                                      mptcp_worker()
+                                        mptcp_close_ssk()
+                                          mptcp_pm_subflow_check_next()
+                                            extra_subflows--
+
+Callers in userspace_tests() immediately run single-shot ss checks via
+chk_mptcp_info and chk_subflows_total on both namespaces, so under load or
+on slower debug kernels they can observe stale subflows or subflows_total
+counts on ns1 and fail intermittently.  Waiting for
+MPTCP_LIB_EVENT_SUB_CLOSED on the sender namespace after
+userspace_pm_rm_addr() would close the window.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216-mptcp-pm-u=
+serspace-id0-case-v5-0-df1a58dd66f9@kernel.org?part=3D8
