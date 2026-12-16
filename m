@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797422039;
-	b=XsyAntsZPxnPOiEXa3JKt+SdsGMz3YKnNP6BWIevyLpMNJFTFWmjMkEhPKlinKn4dcNl
-	 5tz0VaJ8hkJLCf7rFSDfOEmYA7MxxXcAjG4RyVtM8ZKlFl7JGAZMzTElekHxerEHlW81w
-	 CQy4FpLPNMKPXzFz9NfaZpslPy0BMNS1THjxqvpAS3C4kQPjqQ93GCdfoH3u2t/nSaAzq
-	 sKZnqNufSV1/zscwWVlCqq6/2oNMNhFQyMVjnGBzIGplfqTwo+jLWkLC5wxVdvvoQ926t
-	 ehZwlAIRQRxX/06VWj34CmNTMn2qAC8uftbjciGdu5SztqcHpBsubHQ1u7nQRg3HSkA==
+	t=1797422125;
+	b=f/7TIoiHi9Plzl7ubt4w6TehS6Ld+XoRHQURskY6ki6IEQYw2vC/QjaQL3STMD77sxKs
+	 q/HYpE2qj4qDxjyGciXScTtVNjsyNTg5oLk0nWtd5rIcBVBItAM/3PMh6gnGnRcQ8KfIH
+	 4dnFefvy1Cr0+9qZez/Zyy0mN33qL6uDieuVkVFQ3AHSRV57bGwBDi6qKX5dgJxkuNyCs
+	 Gy8rxQ+aVTZlA7jGZhSw2VldjlCWKAA2/az+D/Oq1Pp2MxoGhkgDSq0b8vZdgD4Nbuo7u
+	 S2Lp20yIJpZV0mon/I5n+ijkFUwl5CWZ7i6dqp5IlYARp7v4zAlMIksB5al5WLrUWEQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797422039;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797422125;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=qV/s8xs3LwT0odXNUt+nU1OSBdbp0ggU4FBFdLRaVmo=;
-	b=zqHA/JhVJeypSkNGIE/mxpXPzoreOqMFrYJCxHyGZLyxs+pSNSKZoGY7/VOC8PJAwGr8
-	 cixHFBYQVUcmdR9zjI2H8ewP77NfHD19l0j9QI8kcgrn0vHpk6pt2LHcUi3ZsQ1GdM58p
-	 GjuBMmvUuIMJZ1YyYMoc5Fn+B8m7TO+cJM2qlb9gqVdHGDu3Z/BDn8HiqyjNt1GZSdQjs
-	 WqvUYMlspK7lZGca9gCCbaNnLuLHJxzDE2e2AYNrp3RNR5yghyvo3Y02GJacXKFDMP3c7
-	 cHWWjRLvlsv6PEX7bpZZRg3tXDkUQJ4n25TmqyPEocBIHFzFi7rfOtMj16D27dRl7Fg==
+	bh=pAxkSuY3aF5NA4RZ+A8BzR+dVex7mPlu1eaL10kATF8=;
+	b=qKsh77HG71ET1ZlRx6F68gTkND0IsiTSOCP7kMU7q38IPRsFd+hd99qVtBAk+GV9btR/
+	 27W4opjmr0y1WpzxkVLTE0jFEzci0Hm+iE1M79IGIgpd5Y45UV58E1AHSjz37LQ4/4DJF
+	 LZLO/fsBz7oCDldPLwZHO9Q8zvCoMtfm6PNBB44OJ1J0LrtQog2Y2PgC602z+Lc95y+dC
+	 rIhhxcyQdWZ9iiGZPBOOLuM+TopvBCDG8KEkd8lL+vFpd4IMMPd2roNJMPy5wGH5sBP1T
+	 hEyqhvFkbmcs7Z3hmukprDA/SYyzC+rgQCUCBtcub2yKDB/YoJPWzLbxh1dv32dbE0w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mHc6ZIrf;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hnDZlK2t;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1166E606A31D
-	for <mptcp@lists.linux.dev>; Wed, 16 Dec 2026 11:53:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11936606A31D
+	for <mptcp@lists.linux.dev>; Wed, 16 Dec 2026 11:55:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mHc6ZIrf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CCF611F00936;
-	Wed, 16 Dec 2026 11:53:58 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hnDZlK2t
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D14531F01566;
+	Wed, 16 Dec 2026 11:55:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797422038;
-	bh=qV/s8xs3LwT0odXNUt+nU1OSBdbp0ggU4FBFdLRaVmo=;
+	s=k20260515; t=1797422124;
+	bh=pAxkSuY3aF5NA4RZ+A8BzR+dVex7mPlu1eaL10kATF8=;
 	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=mHc6ZIrfaY75v639Nop2sxqd4GSmJUI2cyVoc+kaEasYR090xR9lC1+4pZQYCV/D+
-	 a75DJfAv8UbDcnlquUQnfYjEss0fHlupxhSNbUyDoXkRtVKAYq0IeUhLUtC/qm4+ff
-	 GRschro0G/A1JN+TFTL2UsBHzXjlSoRGdZXZd0X1GpX7d0OIp1QfyWmQiF18GrunZN
-	 JQ72KciWuOY4L7ZvllUSRr0ovwEXEucNlrk8Gfm5W7PjqKVpOdyenfkIBBhvsLnsal
-	 ksGuhTQ4TOsRpoig6vN952s4kg0q3yctMBSug/so9LD4gTA/zVSMaKpoLUp2Q7W2st
-	 10dOXfaXyygaA==
-Message-ID: <sashiko-outbox-272948@kernel.org>
+	b=hnDZlK2tBlUTaUYppmpns9UgMqwn1CklGT9OoElrGa2rsA14i2FNx5Z8AeaEp5xU3
+	 0d7s9aauecwPTP/skGq0L3mNl5DL2HY6czd+ABeUcMtz1rCSa/lJLG/0CtXrww8nug
+	 RZCM2yxKP/IYF4mfPaB2bfvdUJ8Tu15YWwvAjU3ny0BrzTEOc7w3F0MmNrd9G7xLxo
+	 dAVHDlsFM2ct2pEfGab7BVCWq5j/ki78xbgdjkVSels9VabXmDySYKd18v8kGKTOke
+	 0T/1Kg4YHJtNWPQywxj21APnuk0nx4uStWn8rdH+/laWcqB36a96JWhl8KDCUzGmwL
+	 g6uC28SogALDA==
+Message-ID: <sashiko-outbox-272951@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH mptcp-net v5 02/12] mptcp: pm: userspace: properly
- handle the ID0 case
+Subject: Re: [PATCH mptcp-net v5 07/12] mptcp: pm: userspace: allow
+ announcing ID0 addr
 Reply-To: sashiko-reviews@lists.linux.dev
 To: =?utf-8?b?TWF0dGhpZXUgQmFlcnRzIChOR0kwKQ==?= <matttbe@kernel.org>, "MPTCP
  Linux" <mptcp@lists.linux.dev>
-In-Reply-To: <20261216-mptcp-pm-userspace-id0-case-v5-2-df1a58dd66f9@kernel.org>
+In-Reply-To: <20261216-mptcp-pm-userspace-id0-case-v5-7-df1a58dd66f9@kernel.org>
 References: <20261216-mptcp-pm-userspace-id0-case-v5-0-df1a58dd66f9@kernel.org>
- <20261216-mptcp-pm-userspace-id0-case-v5-2-df1a58dd66f9@kernel.org>
+ <20261216-mptcp-pm-userspace-id0-case-v5-7-df1a58dd66f9@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: mptcp@lists.linux.dev
@@ -61,71 +61,113 @@ List-Unsubscribe: <mailto:mptcp+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 11:53:58 +0000
+Date: Wed, 16 Dec 2026 11:55:24 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] mptcp: port 0 ID0 entry breaks explicit port matching on
-  initial IP
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] mptcp: announcing initial ID 0 silently drops flags and
+  ifindex
+- [Medium] mptcp: mptcp_pm_get_local_id() collides on ID 0 after ID 0 IP
+  replacement
+- [Low] mptcp: duplicate ID 0 entry race between announce_doit and
+  userspace_created
 --
 
-commit 1f1bc9f25765331d008c2560f8ef4508eb0cbe8d
+commit cb94b556982a21a652119f3d22c3977771afed2e
 Author: Matthieu Baerts (NGI0) <matttbe@kernel.org>
 
-mptcp: pm: userspace: properly handle the ID0 case
+mptcp: pm: userspace: allow announcing ID0 addr
 
-This commit adds the initial subflow's local address (ID 0) to the userspace
-PM's local address list when a connection is created, and updates local
-address insertion and deletion to handle that pre-populated entry.
+This commit removes the check rejecting addr.id =3D=3D 0 in
+mptcp_pm_nl_announce_doit(), allowing the userspace path manager to
+announce an address with ID 0.
+
+Link: https://datatracker.ietf.org/doc/html/rfc8684#section-3.4.1-13 [1]
 
 > diff --git a/net/mptcp/pm_userspace.c b/net/mptcp/pm_userspace.c
-> index f335eef1d2c98..0a61b18507eb3 100644
+> index caaba143f8e40..1e20d3b1faab7 100644
 > --- a/net/mptcp/pm_userspace.c
 > +++ b/net/mptcp/pm_userspace.c
-
-[ ... ]
-
-> @@ -713,6 +723,26 @@ int mptcp_userspace_pm_get_addr(u8 id, struct mptcp_=
-pm_addr_entry *addr,
->  	return ret;
->  }
+> @@ -241,12 +241,6 @@ int mptcp_pm_nl_announce_doit(struct sk_buff *skb, s=
+truct genl_info *info)
+>  	if (err < 0)
+>  		goto announce_err;
 > =20
-> +/* Add the initial local address (ID0) to the local list: easier that wa=
-y */
-> +void mptcp_pm_userspace_created(struct mptcp_sock *msk, const struct soc=
-k *ssk)
-> +{
-> +	struct mptcp_pm_addr_entry *entry;
-> +
-> +	entry =3D sock_kmalloc((struct sock *)msk, sizeof(*entry), GFP_ATOMIC);
-> +	/* Fine not to handle the ID0 case in memory pressure */
-> +	if (!entry)
-> +		return;
-> +
-> +	memset(entry, 0, sizeof(*entry));
-> +	mptcp_local_address((struct sock_common *)ssk, &entry->addr);
-> +	entry->addr.port =3D 0; /* msk port */
+> -	if (addr_val.addr.id =3D=3D 0) {
+> -		NL_SET_ERR_MSG_ATTR(info->extack, addr, "invalid addr id");
+> -		err =3D -EINVAL;
+> -		goto announce_err;
+> -	}
+> -
+>  	if (!(addr_val.flags & MPTCP_PM_ADDR_FLAG_SIGNAL)) {
+>  		NL_SET_ERR_MSG_ATTR(info->extack, addr, "invalid addr flags");
+>  		err =3D -EINVAL;
 
 [Severity: Medium]
-Does forcing entry->addr.port to 0 here break Netlink commands that pass an
-explicit local port for the initial address?
+Does announcing the initial ID 0 address silently drop its flags and
+ifindex?
 
-Unlike mptcp_pm_userspace_get_local_id(), mptcp_pm_nl_subflow_create_doit()
-passes the user-supplied port directly to
-mptcp_userspace_pm_append_new_local_addr(), which compares ports strictly
-via mptcp_addresses_equal(..., true).
+mptcp_pm_userspace_created() pre-populates the initial ID 0 entry in
+userspace_pm_local_addr_list with flags =3D 0 and ifindex =3D 0.  When
+MPTCP_PM_CMD_ANNOUNCE is called for that address without removing ID 0
+first, mptcp_userspace_pm_append_new_local_addr() hits the existing
+entry branch (addr_match && id_match) and returns 0 without updating
+e->flags or e->ifindex.
 
-When userspace creates a subflow with ID 0, the initial IP, and an explicit
-non-zero local port (including the initial socket's port), addr_match is
-false while id_match is true.  This regression causes the command to fail
-with -EINVAL where it previously succeeded.
+As a result, MPTCP_PM_ADDR_FLAG_BACKUP is ignored by
+mptcp_pm_userspace_get_priority() on incoming MP_JOIN requests, and
+MPTCP_PM_CMD_GET_ADDR continues to report flags =3D 0 and ifindex =3D 0.
 
-Conversely, announcing or creating a subflow with the initial IP, the initi=
-al
-socket's port, and a non-zero ID inserts a second entry that shadows ID 0 in
-mptcp_userspace_pm_lookup_addr(), since exact port matches take precedence
-over port 0.
+[Severity: Medium]
+Can reassigning ID 0 to a different IP address cause two local IPs to
+share Address ID 0?
+
+After removing ID 0 (IP A) and announcing IP B under ID 0, an incoming
+MP_JOIN on IP B resolves through mptcp_pm_userspace_get_local_id() to
+local_id =3D 0.  However, mptcp_pm_get_local_id() unconditionally returns
+0 for msk's original local IP before consulting the PM ops:
+
+net/mptcp/pm.c:mptcp_pm_get_local_id() {
+    ...
+	mptcp_local_address((struct sock_common *)msk, &msk_local);
+	mptcp_local_address((struct sock_common *)skc, &skc_local.addr);
+	if (mptcp_addresses_equal(&msk_local, &skc_local.addr, false))
+		return 0;
+    ...
+}
+
+If an MP_JOIN later arrives on IP A (even after IP A is re-announced
+under a non-zero ID), subflow_token_join_request() still assigns
+local_id =3D 0, leaving both IP A and IP B mapped to Address ID 0 on the
+same connection.
+
+[Severity: Low]
+Could mptcp_pm_nl_announce_doit() race with mptcp_pm_userspace_created()
+and leave two ID 0 entries in userspace_pm_local_addr_list?
+
+Once mptcp_token_new_connect() publishes the token (or
+mptcp_token_accept() on the passive side), a daemon can announce ID 0
+before MPTCP_EVENT_CREATED is emitted:
+
+CPU0 (userspace PM)                 CPU1 (connect / softirq)
+                                    mptcp_connect()
+                                      mptcp_token_new_connect()
+mptcp_pm_nl_announce_doit()
+  ...append_new_local_addr(id=3D0)
+    list_add_tail_rcu(id=3D0)
+                                    <softirq>
+                                    mptcp_finish_connect()
+                                      mptcp_pm_userspace_created()
+                                        list_add_tail_rcu(id=3D0)
+                                          <-- duplicate ID 0 entry
+
+Because mptcp_pm_userspace_created() unconditionally appends via
+list_add_tail_rcu() without checking whether ID 0 is already present,
+the list ends up with two ID 0 entries.  Lookups in
+mptcp_userspace_pm_lookup_addr_by_id() then only return the first entry,
+and a single MPTCP_PM_CMD_REMOVE leaves the second entry behind until
+another removal or socket teardown.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216-mptcp-pm-u=
-serspace-id0-case-v5-0-df1a58dd66f9@kernel.org?part=3D2
+serspace-id0-case-v5-0-df1a58dd66f9@kernel.org?part=3D7
