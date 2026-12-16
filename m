@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797439697;
-	b=SbD7tmILiR3cQFJiudDvj3zqhc2pQ9Tqze+s74N8UstzP2FuVAOCcM2mLJ1nZzoRJIPS
-	 ic8Y2nfX5I4S26R+LYuKsCQccQQPNIzRoWrOQV4vLjCRaMYYtOYA97+B+ED//AgdDXH6h
-	 qx34G/nMOUrhVbvRgwhIVkdAjZU0M+rX/oMmFsC95SZQtgj6WoE7bwQdyv9KNyYkoZzm8
-	 keMwAgXa7BfXTr5JuUFwd7QtFbMl1kc32v/mASeuq54/p0M8R3zjvKJ+VX377bKFyMe0f
-	 D5v+vaDYT9FpZGORl0WIaGZ9ypq5FnHFhcUZ7EpE1T4LKvylz3hKwv3aQDMsFFHalWg==
+	t=1797439698;
+	b=YrSZHBMfs4zqQHRQvPweT65PJnHT4QxBuXdRJPMlqeMeMs8KP7Rpm77pu/43GTt3+oTz
+	 Fr0p+BARpc7/d3+ycKK/kiRFQU8X9Fc6cqux9jp9dNZPSWciyopYBVj7PRZq9DytDAli+
+	 X1XNGZ2qAweLceRsPs8ojt6FYuuYMLQH3mrRWiAF+vEmnTrxy6n+QEA9D9aFjZsTMDQU7
+	 U487TUg43dqqMOwdXTdPFvf7HquDEjTxXsoVylyRW0HTw63sziHJ3oCcCiE8AsfX0Y461
+	 Raq8EV9z3+NGo/mkCZ2tVmH8uUc/PVVoeeT/BmhkOsV9n3udElDHPVMSfaihPhW4pOA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797439697;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797439698;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=e9Q9P1rLkQsHWoRaMC3zOO8ihreWTOfE3m1oZz7MRsA=;
-	b=vWu4e0Fbf+UkIpYYz54p60pMc/bT03R5Dl2buQxjGUr6uHHCvqZvC/bRKCJgf1ROsXfP
-	 jZptkywqWjSSeSD6reO4aLIflUsjmLZ+1I7I1OQi1uhWbOUtpKmQqa9NvAWb///A6lGbY
-	 ypqLGfZyhZN9lmNnQBIAFG315ONApgYYt9VA7NWeYjoHkkwkBzzSiK+G0rMKe1J0MzTd3
-	 Yua1yfzOwXIISHzB9KFAFYV9WGdDBK97eZNU/uczF0n4Ag5EnA57NuJo0JvcHeIEkgMtL
-	 NCiYMdrOlxxXeogF4pjDoiWmsWmF9vtjfswcZk7fOlsak30Oc+ZUewUxwE/48xoveGA==
+	bh=aorm9CkBrbc0VH2Q8iGm6bhjNs4V54/5pHxAFCt78u4=;
+	b=vcvImsiOH8BmhBx3YV9ZoqSC8UY+m4S+r44rQbtn5xVpR5WWeEa1Vv1iyq/PiuviBpjG
+	 xqDUAMN4oYj8C6TAJa09tr4loz6zoNST+v9R0gsN7sPUMGnAf0CCXU+dNCjkIdO0WMF9Y
+	 r2oq74WRZhsK7Ghu4lLVuvYoicoDjf6tZbOzvuXq1m7K1OyHVxETUWSDYOD2Q6P/eu0Ta
+	 RozHhce1yCrkaB2JOjVV3qKbVY9QG8DRefGJSuyFe8i8u97rb88ScAqaurncjUxm3dtnR
+	 MZh7Pn7iW2x768km3s50crrmpfz9Q2hzQ8wM8IRH2XN4StK7KKYQluOnCiqvsVb585w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j2jY+sap;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RPrZ82JD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66502606A329
-	for <mptcp@lists.linux.dev>; Wed, 16 Dec 2026 16:48:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 190A1606A337
+	for <mptcp@lists.linux.dev>; Wed, 16 Dec 2026 16:48:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j2jY+sap
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2FDCF1F0156B;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RPrZ82JD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BDDCA1F0156C;
 	Wed, 16 Dec 2026 16:48:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797439697;
-	bh=e9Q9P1rLkQsHWoRaMC3zOO8ihreWTOfE3m1oZz7MRsA=;
+	bh=aorm9CkBrbc0VH2Q8iGm6bhjNs4V54/5pHxAFCt78u4=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=j2jY+sapubE2Gkg+GkuQxiafvQSItCRnrUBG7UL1Xxny/dRCm+9aTOqRJPXRyR9s6
-	 TNxtfUWyDWW9wge/QXm/jF7lE109FMqlxsQ5ul4JvffRGFE7bCsKAxfjYEM6VGUSdH
-	 tgfM237ZRH2OIxkQr62dKfB36dhHkAyZIXIWlLutvFS9abMOgtz19SNcGCNkIUZu5l
-	 N8GmAK8rn/0+2otd4SXHhxa/ZPSHDM13NxRaPtLBB8EMmY8xTnCZm7QHy0e+0P3knk
-	 4v4cSEA6gHA88qeAg1zRXYLg47YjbaQjbpjaVio4YXAX/Ioii5vZEPpklGZ74h0/MR
-	 abe42H0JwdLEw==
-Message-ID: <sashiko-outbox-273522@kernel.org>
+	b=RPrZ82JDWAJQtku0Gy2gI/dh4415LEDZitPIku88X8Vczk7h47AgSoL/UNQuRkNPj
+	 kzzx9VFs2Ko7LVPAISSQvZ5cWqKVpzfjwMck7qC9QHAVzLyuw5J3778uj3aWiwM1sV
+	 VGzLKgPd1q2dmZGJ9bIm4UCj9dQDcUZ7NyBgskIRoLmaW/sQGHa1leSFAEr/m+wwkL
+	 o+AWo4Uz91DmeMTpGEf35vDfNR1F0PjBs6AQsjMFIwCHizhMXZO5r2CYhzWsY/h5aY
+	 jF/L4NVIrWOPJJVK/t8X7zdA4EvQcptJfDH0ItHUftFEZW0CBftMI08E0A+EgKpKb+
+	 w7DDwBbc8wjiw==
+Message-ID: <sashiko-outbox-273526@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net 2/9] mptcp: process a DATA_FIN received with old
- data
+Subject: Re: [PATCH net 6/9] mptcp: let TCP send orphan data after fallback
 Reply-To: sashiko-reviews@lists.linux.dev
 To: =?utf-8?b?TWF0dGhpZXUgQmFlcnRzIChOR0kwKQ==?= <matttbe@kernel.org>
 Cc: mptcp@lists.linux.dev
-In-Reply-To: <20261215-net-mptcp-misc-fixes-7-5-rc0-v1-2-39063154cdfb@kernel.org>
+In-Reply-To: <20261215-net-mptcp-misc-fixes-7-5-rc0-v1-6-39063154cdfb@kernel.org>
 References: <20261215-net-mptcp-misc-fixes-7-5-rc0-v1-0-39063154cdfb@kernel.org>
- <20261215-net-mptcp-misc-fixes-7-5-rc0-v1-2-39063154cdfb@kernel.org>
+ <20261215-net-mptcp-misc-fixes-7-5-rc0-v1-6-39063154cdfb@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: mptcp@lists.linux.dev
@@ -61,109 +60,91 @@ List-Unsubscribe: <mailto:mptcp+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 16:48:16 +0000
+Date: Wed, 16 Dec 2026 16:48:17 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] mptcp: DATA_FIN scheduled before DSS mapping and csum checks
-  in get_mapping_status()
-- [Medium] mptcp: unconditional mptcp_schedule_work() on normal DATA_FIN
-  in get_mapping_status()
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] mptcp: mptcp_orphan_handover() doubles FIN_WAIT2 lifetime on
+  fallback
 --
 
-commit 41da385b6b0967b882957107c46b8064c26dfac9
+commit a91e0b45fbe65500553998b4bb9abac8b67eba90
 Author: Matthieu Baerts (NGI0) <matttbe@kernel.org>
 
-mptcp: process a DATA_FIN received with old data
+mptcp: let TCP send orphan data after fallback
 
-This commit schedules mptcp_worker() in get_mapping_status() whenever a
-DATA_FIN is recorded with a data mapping or in the middle of an active
-mapping, so mptcp_check_data_fin() still processes it if the mapped data
-is old and discarded at the subflow level.
+When an orphaned MPTCP socket has fallen back to TCP and passed all its
+data and FIN to the subflow, this commit closes the MPTCP socket without
+sending a reset on close timeout so TCP can finish transmitting any
+remaining data.
 
-> diff --git a/net/mptcp/subflow.c b/net/mptcp/subflow.c
-> index 856bebda076b7..712e23d2d7a52 100644
-> --- a/net/mptcp/subflow.c
-> +++ b/net/mptcp/subflow.c
-> @@ -1248,6 +1248,10 @@ static enum mapping_status get_mapping_status(stru=
-ct sock *ssk,
->  			bool updated =3D mptcp_update_rcv_data_fin(msk, mpext->data_seq,
->  								 mpext->dsn64);
->  			pr_debug("DATA_FIN with no payload seq=3D%llu\n", mpext->data_seq);
-> +			/* The current mapping, if any, can be old: not moved */
-> +			if (updated)
-> +				mptcp_schedule_work((struct sock *)msk);
+Link: https://github.com/multipath-tcp/mptcp_net-next/issues/647
+
+> diff --git a/net/mptcp/protocol.c b/net/mptcp/protocol.c
+> index 2ac132ea84cdc..98467231dbf39 100644
+> --- a/net/mptcp/protocol.c
+> +++ b/net/mptcp/protocol.c
+> @@ -2957,6 +2957,30 @@ static bool mptcp_orphan_keep(struct sock *sk)
+>  	return false;
+>  }
+> =20
+> +/* On fallback, TCP can send what an orphan gave to the subflow. As in
+> + * __mptcp_close(), unread data requires a reset, also in the backlog: s=
+top
+> + * passing data to the msk first, TCP resets on what is received later.
+> + */
+> +static bool mptcp_orphan_handover(struct sock *sk)
+> +{
+> +	struct mptcp_sock *msk =3D mptcp_sk(sk);
+> +	struct mptcp_subflow_context *subflow;
 > +
->  			if (subflow->map_valid) {
->  				/* A DATA_FIN might arrive in a DSS
->  				 * option before the previous mapping
-> @@ -1258,9 +1262,6 @@ static enum mapping_status get_mapping_status(struc=
-t sock *ssk,
->  				return MAPPING_OK;
->  			}
+> +	if (!sock_flag(sk, SOCK_DEAD) || !__mptcp_check_fallback(msk) ||
+> +	    msk->snd_nxt !=3D msk->write_seq)
+> +		return false;
+> +
+> +	mptcp_for_each_subflow(msk, subflow) {
+> +		struct sock *ssk =3D mptcp_subflow_tcp_sock(subflow);
+> +
+> +		lock_sock(ssk);
+> +		subflow->closing =3D 1;
+> +		release_sock(ssk);
+> +	}
+> +
+> +	return !mptcp_data_avail(msk) && !READ_ONCE(msk->backlog_len);
+> +}
+> +
+>  static void mptcp_check_fastclose(struct mptcp_sock *msk)
+>  {
+>  	struct mptcp_subflow_context *subflow, *tmp;
+> @@ -3301,6 +3325,10 @@ static void mptcp_worker(struct work_struct *work)
+>  		__mptcp_push_pending(sk, 0);
+>  	}
 > =20
-> -			if (updated)
-> -				mptcp_schedule_work((struct sock *)msk);
-> -
->  			return MAPPING_DATA_FIN;
->  		}
-> =20
-> @@ -1272,7 +1273,9 @@ static enum mapping_status get_mapping_status(struc=
-t sock *ssk,
->  		if (!mpext->dsn64)
->  			data_fin_seq &=3D GENMASK_ULL(31, 0);
-> =20
-> -		mptcp_update_rcv_data_fin(msk, data_fin_seq, mpext->dsn64);
-> +		/* The mapped data can be old, and then not moved to the msk */
-> +		if (mptcp_update_rcv_data_fin(msk, data_fin_seq, mpext->dsn64))
-> +			mptcp_schedule_work((struct sock *)msk);
->  		pr_debug("DATA_FIN with mapping seq=3D%llu dsn64=3D%d\n",
->  			 data_fin_seq, mpext->dsn64);
+> +	/* TCP will close the subflow, as with its own orphans */
+> +	if (mptcp_close_tout_expired(sk) && mptcp_orphan_handover(sk))
+> +		mptcp_set_state(sk, TCP_CLOSE);
+> +
+>  	if (mptcp_close_tout_expired(sk)) {
+>  		struct mptcp_subflow_context *subflow, *tmp;
 > =20
 
 [Severity: Medium]
-Can scheduling mptcp_worker() here process a DATA_FIN before the DSS mapping
-and checksum are validated?
+Can mptcp_orphan_handover() double the FIN_WAIT2 lifetime when the peer
+has already acked all data and the FIN?
 
-For data_len > 1, get_mapping_status() calls mptcp_schedule_work() before
-skb_is_fully_mapped(), the map_csum_reqd !=3D csum_reqd check,
-validate_mapping(), and validate_data_csum().
+__mptcp_close() orphans msk for TCP_TIMEWAIT_LEN (60s) without marking
+ssk SOCK_DEAD, so tcp_rcv_state_process() moves ssk to TCP_FIN_WAIT2
+without starting a TCP timer.  If the peer never sends a FIN, after 60s
+mptcp_orphan_handover() still returns true with nothing left to send.
 
-Because get_mapping_status() only holds the subflow lock, mptcp_worker() ->
-mptcp_check_data_fin() can run while validate_data_csum() still returns
-MAPPING_EMPTY for an incomplete segment, or ahead of fallback/MP_FAIL
-handling on MAPPING_INVALID or MAPPING_BAD_CSUM.
+__mptcp_destroy_sock() then calls __tcp_close(ssk, 0), which sees
+TCP_FIN_WAIT2 and arms a fresh tcp_fin_time() timer (another 60s by
+default).  That holds the 4-tuple and timewait bucket for 120s, or keeps
+the full tcp_sock and mptcp_sock alive longer when tcp_fin_time() > 60s.
 
-If msk->ack_seq already matches data_fin_seq, mptcp_check_data_fin()
-advances msk->ack_seq, sets RCV_SHUTDOWN, transitions the socket state, and
-sends a DATA_ACK for an unvalidated or corrupted mapping.
-
-Recording rcv_data_fin and scheduling mptcp_worker() only after mapping and
-checksum validation succeed would avoid this.
-
-[Severity: Medium]
-Will calling mptcp_schedule_work() unconditionally here wake a kworker on
-every normal MPTCP connection close?
-
-Linux MPTCP senders piggyback DATA_FIN onto the final data mapping
-(data_len > 1) in mptcp_write_data_fin(), whereas old data is only discarded
-on the unlikely(before64(ack_seq, old_ack)) path in
-subflow_check_data_avail().
-
-Previously, an active reader holding lock_sock(sk) processed the DATA_FIN
-inline in __mptcp_move_skbs() with no workqueue wakeup.  Unconditionally
-scheduling msk->work here (and for data_len =3D=3D 1 with subflow->map_vali=
-d)
-adds a kworker wakeup and lock_sock(sk) contention on every normal close.
-
-When userspace does not own the socket, the early worker can also acquire
-lock_sock(sk) before mptcp_data_ready() runs, pushing the final segment onto
-the backlog_list slow path.
-
-Scheduling mptcp_worker() only when mptcp_pending_data_fin() is already
-true, or after discarding old data in subflow_check_data_avail(), would
-avoid regressing normal connection close.
+Should mptcp_orphan_handover() return false when the subflow is already
+in TCP_FIN_WAIT2?
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215-net-mptcp-=
-misc-fixes-7-5-rc0-v1-0-39063154cdfb@kernel.org?part=3D2
+misc-fixes-7-5-rc0-v1-0-39063154cdfb@kernel.org?part=3D6
