@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797413013;
-	b=WANWOgYBF9O8lNfjeLbIWGKEmhK7qm2X8cW65Yf7fLDC24UfhV4XlfJjsb1sX1I5XBGD
-	 G9TfdpGgxNhgnZQUyO/0RKz2R3qR+L7rgWH0FkfHZglF7XlvkxpmSgqGvViJLj8QUn6T0
-	 UCyfx6fDXvSGIrQV2E43BVRXDNL7eOKHZvGdpNW/NalTZLq/b1qt8b0KTTqDhzNE70zd5
-	 mNGwz4sCtlRJ5vDh14Jjdfuot0fYQdM6yu+l8mli4y4zuqRQS8qkzQDN/kIsuz4Nik37f
-	 8jSt5FPi11ikLdbrT8MKeJO0iCry178S2/WUA0A0B49AkOyEpNfYFbhtV4DFbKww+wQ==
+	t=1797414084;
+	b=i9/eeYGMxGRm71/oGnOE95rOq9VgXSZv87mfcvTOkUPCbMykQRzFV+v3KxBoDnBV/Acn
+	 Qh7lWeYnejWn9lR2409vPVAGp+y2AlucNIcHl4vTh9PwHO8P5xe7xHsKBOZjWevA3oK3Q
+	 eVtIhp4FFna337h3xDEHmB+KBf7qNAgf7CZ/CofM9MVa+A/syoQGdgTHBNhI0M0CoCD7R
+	 OnvBCKKKBDxTb2foiD9smpM6uXLgHWDUKPoSDyS/8rc3dBSDomB9KCsimOvsnA7HGKkQx
+	 Lwor/ZZ0InHj0GDqtoW/C2TVbgNsl/6iwOODpkghdhuE2I5bg0DgB6ugw9QP96v4EKw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797413013;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797414084;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:Content-Language:To:References:From:Autocrypt:Organization:
+	 Subject:Content-Language:To:Cc:References:From:Autocrypt:Organization:
 	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=KzIpeqCm+WRUkYBl0p4TvXKoKyMqDe2X1PkynZ6MR4o=;
-	b=BFXcEKXzybsFoYQ6R9ILOMh039a40YOPGj7iq8JTogY91ii4l7XEdA9ml4/ygm7zZUf3
-	 ij4YgkOInKwvDoO6JJSAoyj78LdcIP+2vM+vq967PbG2C+84867/zmLCkH+rMu9L+EEI5
-	 9yu8ZmI+jerJuVAEJnGh2STOvjC36EN50wEODX6L53k60/pTF29q0XKELtcmzHUHEQilS
-	 UO3F+5I+9Vf5aZXN9wypxGF7vT98Lu+jWyjIR9/oYl0fxQNuu91ywumRdc15BS8XlxrL7
-	 qlowHm8iPuQgTVuqTrAfjyc2tdUVF1e87OlR2tKO1VG90WZfL0/5Ch8YTxZwEK96r7A==
+	bh=bPMHKbtkttmULB7bNYxb33OD0uzsZRNibxkkIFpzPdU=;
+	b=jSHaVgmBP+WTSO7KZNGd0EyHNwnDEoVJkiw39u44sQC0fssj6veS39i1rRP5IGp//jyA
+	 omBklLLgDuNPvPyBkYy/UrY2ctSUbj/BTuf4cViL6LBt9wKOfFolLeN927/2FceGocF9Y
+	 zXM9oF/8n/Nt2bAimBb97GFDdNwslfxE0cYnauHIJRtfpo+PgwZ2Aqn3xhq2uS3VSK9xo
+	 AkCcy3Is0+ILiGvLt9J443pc5ouCJahzo8eY9zGdOveCcLlLgp8UZFBAGvI0Bu8U4QM+m
+	 Nw+jwc8rc7XvVR2N/H3KB2VYjKM4NWMOskfoWXMqIhRmehmGzHLnk5QRmz3dGJd9OwQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dKkhg+9I;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J8L0ePdI;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41FA8606A321
-	for <mptcp@lists.linux.dev>; Wed, 16 Dec 2026 09:23:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF717606A321
+	for <mptcp@lists.linux.dev>; Wed, 16 Dec 2026 09:41:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dKkhg+9I
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 682CD1F01565
-	for <mptcp@lists.linux.dev>; Wed, 16 Dec 2026 09:23:32 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J8L0ePdI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 634141F00936;
+	Wed, 16 Dec 2026 09:41:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797413012;
-	bh=KzIpeqCm+WRUkYBl0p4TvXKoKyMqDe2X1PkynZ6MR4o=;
-	h=Date:Subject:To:References:From:In-Reply-To;
-	b=dKkhg+9IVbhf3pd8nZHc1oqbOZDzOaXwY4uLMLxMiL769zO8zHbV1w5uXfcCkDYJw
-	 xj5E6mBqTLVwiSuh7ZjOhBsnGqqM8kkOBZGrLoffAYNHuxJIvjjdtR6P5Rlj0R+FTp
-	 vY2cV+w+WZuISqHzm0RYtl3HAlFKstAQCx2HkJGyMxNIiL3rk8xUyQfdju5qn37Oq6
-	 Yhe+oeJ4LYvjI/Q8QybbMBqIsAeAdatONItkxF6XLNB5yH7BnyobBPhR1uGO3Qwrhx
-	 wSQ8/o5NMQPtJj986LsYDJiwRHauILZFEqGO+R6c8IeqCj8w0KfK5CFhN818ey+HWV
-	 2tEOufSHdDGaQ==
-Message-ID: <8e5875b6-43e4-4d58-9de4-9de21a02e0ca@kernel.org>
-Date: Wed, 16 Dec 2026 10:23:30 +0100
+	s=k20260515; t=1797414084;
+	bh=bPMHKbtkttmULB7bNYxb33OD0uzsZRNibxkkIFpzPdU=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=J8L0ePdIoD2fHwGv9GP3mbPxQQNlajcD08f62iOWMPefhOT44n/c0G8EnAxVVXx8s
+	 F4t5fxXPtLgB6vgCg58lR57YgpUgMrulER6xRGDc5eZQyQsE+wvJBg6nYlt8SqSlN3
+	 8QdOYPAoSzOjxPj/UQV+XVBklYMWNkc9IzBFhHs/KGD35sDtMqb1sgz5oRt+WVWQv1
+	 vyeo2GW+k7+XXm2ARPU7PQak2C+3z411FUybN2TFCTIR6tyrjKhgZ7y/wSwFDIkk3g
+	 5UrVF+Q8+kiTAlaQ/1E+PYSOXoSHA4i8p9gMeayd/od5Up0OjOe3YUX4+JDy00x0/W
+	 PsvbUFabmaPAQ==
+Message-ID: <8ec36f93-afdc-4ae0-b2b9-b0f209d95967@kernel.org>
+Date: Wed, 16 Dec 2026 10:41:21 +0100
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -52,12 +52,13 @@ List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird Beta
-Subject: Re: [PATCH mptcp-next v4 0/3] mptcp: options: MIB for invalid & drop
- suboptions
+Subject: Re: [PATCH mptcp-next 0/3] mptcp: pm: guard the lockless MP_JOIN path
+ against a NULL pm.ops
 Content-Language: fr
-To: mptcp@lists.linux.dev
-References: <20261215-mptcp-mib-inval-opt-v4-0-4ed301edbdd9@kernel.org>
- <d5064e44-c230-1342-c4fc-236e8bc9148f@gmail.com>
+To: Shardul Bankar <shardul.b@mpiricsoftware.com>
+Cc: mptcp@lists.linux.dev, Kalpan Jani <kalpan.jani@mpiricsoftware.com>,
+ Janak Patel <janak@mpiric.us>, shardulsb08@gmail.com
+References: <20260711-mptcp_pm_ops_null_deref_join-v1-0-843ebd7ac0cf@mpiricsoftware.com>
 From: Matthieu Baerts <matttbe@kernel.org>
 Autocrypt: addr=matttbe@kernel.org; keydata=
  xsFNBFXj+ekBEADxVr99p2guPcqHFeI/JcFxls6KibzyZD5TQTyfuYlzEp7C7A9swoK5iCvf
@@ -103,21 +104,36 @@ Autocrypt: addr=matttbe@kernel.org; keydata=
  JY6dglzGKnCi/zsmp2+1w559frz4+IC7j/igvJGX4KDDKUs0mlld8J2u2sBXv7CGxdzQoHaz
  lzVbFe7fduHbABmYz9cefQpO7wDE/Q==
 Organization: NGI0 Core
-In-Reply-To: <d5064e44-c230-1342-c4fc-236e8bc9148f@gmail.com>
+In-Reply-To: <20260711-mptcp_pm_ops_null_deref_join-v1-0-843ebd7ac0cf@mpiricsoftware.com>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: 7bit
 
-Hello,
+Hi Shardul,
 
-On 15/12/2026 20:27, MPTCP CI wrote:> Our CI did some validations and
-here is its report:
+On 11/07/2026 10:39, Shardul Bankar wrote:
+> The pluggable path-manager series converts mptcp_pm_get_local_id() and
+> mptcp_pm_is_backup() to dereference msk->pm.ops. Both are reached from
+> subflow_token_join_request() on an inbound MP_JOIN, in softirq and holding
+> only a reference to the target msk (from mptcp_token_get_sock()), without the
+> socket lock. A concurrent close()/disconnect() can clear pm.ops via
+> mptcp_pm_ops_release() in between, so the join path dereferences a NULL
+> pm.ops (a KASAN null-ptr-deref of ->get_priority in softirq).
 > 
-> - KVM Validation: normal (except selftest_mptcp_join): Success! ✅
-> - KVM Validation: normal (only selftest_mptcp_join): Success! ✅
-> - KVM Validation: debug (except selftest_mptcp_join): Unstable: 1 failed test(s): selftest_diag ⚠️ 
+> Found by an MPTCP protocol-flow harness extending BRF (arXiv:2305.08782),
+> which drives inbound MP_JOINs against a connection under teardown.
+> 
+> Guard both readers with READ_ONCE() and bail out when pm.ops is NULL, paired
+> with WRITE_ONCE() in mptcp_pm_ops_release(). The affected commits are still in
+> the export tree, so this is three squash-to fixups, one per introducing commit.
 
-I have a separated fix for that, but that's a pre-existing issue, not
-linked to this series.
+Thank you for these patches, and sorry for the delay!
+
+They look good to me, and I will include them in my future v5 of the
+"mptcp: misc fixes" series with minor modifications: WRITE_ONCE() when
+setting the PM ops, shorter comments and dropped Assisted-by tags after
+the recent modification in the commit guidelines.
+
+By doing that, I will get reviews from Clashiko before applying them.
 
 Cheers,
 Matt
