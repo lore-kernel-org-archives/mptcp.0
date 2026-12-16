@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797421891;
-	b=Sv4VPcEaxOFEbFU7W0WM4vt6dnNuDz8TjFZdo72T0l2c7xHiUt/kpeYfOuJxabwU1WXL
-	 PIVZNyrrVt1JWZOgRJLz4WYSWYAt7hV3AB/k7U0NaBmgHrpEKaebzJnYftcKWYbJC2fan
-	 muC/zdAw6DaAgRnjGGsT6oVv6BNkwrTZwajNr1ufrHN7DuaGjelhDecIwTFQjjrP16odm
-	 p3R3GWQlEVTrBaqvZ3Q1C+pn1pY9eQ0gaHieRgJQNjT6t4yBUq5qvTEmFeaVdjfJgdp9C
-	 lzOZ7QkwvYuXoPU5JHBbAqxy+sPhXnuZeg79d9obHC3/0m/rMyq5SehLkub7PtjNyig==
+	t=1797422039;
+	b=XsyAntsZPxnPOiEXa3JKt+SdsGMz3YKnNP6BWIevyLpMNJFTFWmjMkEhPKlinKn4dcNl
+	 5tz0VaJ8hkJLCf7rFSDfOEmYA7MxxXcAjG4RyVtM8ZKlFl7JGAZMzTElekHxerEHlW81w
+	 CQy4FpLPNMKPXzFz9NfaZpslPy0BMNS1THjxqvpAS3C4kQPjqQ93GCdfoH3u2t/nSaAzq
+	 sKZnqNufSV1/zscwWVlCqq6/2oNMNhFQyMVjnGBzIGplfqTwo+jLWkLC5wxVdvvoQ926t
+	 ehZwlAIRQRxX/06VWj34CmNTMn2qAC8uftbjciGdu5SztqcHpBsubHQ1u7nQRg3HSkA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797421891;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797422039;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=KWVncgLrUIE0qT7NduJ15yGwm8YZrBBC3Xyrc1a1Ojo=;
-	b=dpGf0YkDbODjibCjvry/2LU8xy9d7hxt1kNSxlJnKf0hpxaY1mtkcElKM6JI0WxjZFEF
-	 syGOlc+VtY3XtSJHQA/c4UX01Rj19wSXym8ZJTlr9SFYfC0a+/SGSbK9YKRBRsLcZwoFr
-	 WtC/zoLcXsZcPY/s2aXjVKQPB6k2MKLuc1iok9KHmvsIhQkPM+Rc5VFee8VTXgngIE6v9
-	 NqUCHrDVCgp0kQFQa8rvGqDJG0EFfnAxdH0qZhWMiDGerVkoVhZH7gI9RLAb6evublAw6
-	 GkgHG0wA2640KHeH6cMPtt0CNR6Kjdxvj5fbxJxYKlMmXUYSgXAWtAQ6wT7cM2mAMww==
+	bh=qV/s8xs3LwT0odXNUt+nU1OSBdbp0ggU4FBFdLRaVmo=;
+	b=zqHA/JhVJeypSkNGIE/mxpXPzoreOqMFrYJCxHyGZLyxs+pSNSKZoGY7/VOC8PJAwGr8
+	 cixHFBYQVUcmdR9zjI2H8ewP77NfHD19l0j9QI8kcgrn0vHpk6pt2LHcUi3ZsQ1GdM58p
+	 GjuBMmvUuIMJZ1YyYMoc5Fn+B8m7TO+cJM2qlb9gqVdHGDu3Z/BDn8HiqyjNt1GZSdQjs
+	 WqvUYMlspK7lZGca9gCCbaNnLuLHJxzDE2e2AYNrp3RNR5yghyvo3Y02GJacXKFDMP3c7
+	 cHWWjRLvlsv6PEX7bpZZRg3tXDkUQJ4n25TmqyPEocBIHFzFi7rfOtMj16D27dRl7Fg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EgsJsmSS;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mHc6ZIrf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9271E606A31D
-	for <mptcp@lists.linux.dev>; Wed, 16 Dec 2026 11:51:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1166E606A31D
+	for <mptcp@lists.linux.dev>; Wed, 16 Dec 2026 11:53:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EgsJsmSS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1D8351F00936;
-	Wed, 16 Dec 2026 11:51:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mHc6ZIrf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CCF611F00936;
+	Wed, 16 Dec 2026 11:53:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797421891;
-	bh=KWVncgLrUIE0qT7NduJ15yGwm8YZrBBC3Xyrc1a1Ojo=;
+	s=k20260515; t=1797422038;
+	bh=qV/s8xs3LwT0odXNUt+nU1OSBdbp0ggU4FBFdLRaVmo=;
 	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=EgsJsmSSqZzhAcfCAoflWWa2EqJE0C19NsviLGbxGjbxkm++krCogucbC56x08ghX
-	 XNpRx+xfxHxFepzrb5YLwgJsKX323WEo3l28Le6Bi6KIE4R6ai0ikx/ZNo30wm7Xhb
-	 ygxvzGqT923lwgqomEJejjh2kPJMKAHcKIK251K5rVUDT/syudO7ZbXAOfE+D39Ffx
-	 GSDVS1DJBgsbW/M5aLLeO2jROpLju/qhZwhcDkmYrTVZzR5rRS6VcGN88S6E9MspXf
-	 w1WiolIMsQU5uFdgx6nkLs0k7xUgIl7VFI5TAUvfPScUlOzoq1gE9+UFmOK3pjWjja
-	 TBx3GYS0uZVFg==
-Message-ID: <sashiko-outbox-272946@kernel.org>
+	b=mHc6ZIrfaY75v639Nop2sxqd4GSmJUI2cyVoc+kaEasYR090xR9lC1+4pZQYCV/D+
+	 a75DJfAv8UbDcnlquUQnfYjEss0fHlupxhSNbUyDoXkRtVKAYq0IeUhLUtC/qm4+ff
+	 GRschro0G/A1JN+TFTL2UsBHzXjlSoRGdZXZd0X1GpX7d0OIp1QfyWmQiF18GrunZN
+	 JQ72KciWuOY4L7ZvllUSRr0ovwEXEucNlrk8Gfm5W7PjqKVpOdyenfkIBBhvsLnsal
+	 ksGuhTQ4TOsRpoig6vN952s4kg0q3yctMBSug/so9LD4gTA/zVSMaKpoLUp2Q7W2st
+	 10dOXfaXyygaA==
+Message-ID: <sashiko-outbox-272948@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH mptcp-net v5 05/12] mptcp: pm: userspace: ID0 is not
- part of local_addr_used
+Subject: Re: [PATCH mptcp-net v5 02/12] mptcp: pm: userspace: properly
+ handle the ID0 case
 Reply-To: sashiko-reviews@lists.linux.dev
 To: =?utf-8?b?TWF0dGhpZXUgQmFlcnRzIChOR0kwKQ==?= <matttbe@kernel.org>, "MPTCP
  Linux" <mptcp@lists.linux.dev>
-In-Reply-To: <20261216-mptcp-pm-userspace-id0-case-v5-5-df1a58dd66f9@kernel.org>
+In-Reply-To: <20261216-mptcp-pm-userspace-id0-case-v5-2-df1a58dd66f9@kernel.org>
 References: <20261216-mptcp-pm-userspace-id0-case-v5-0-df1a58dd66f9@kernel.org>
- <20261216-mptcp-pm-userspace-id0-case-v5-5-df1a58dd66f9@kernel.org>
+ <20261216-mptcp-pm-userspace-id0-case-v5-2-df1a58dd66f9@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: mptcp@lists.linux.dev
@@ -61,73 +61,71 @@ List-Unsubscribe: <mailto:mptcp+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 11:51:30 +0000
+Date: Wed, 16 Dec 2026 11:53:58 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] mptcp: mptcp_pm_userspace_created() can insert duplicate ID0
-  address entry
+- [Medium] mptcp: port 0 ID0 entry breaks explicit port matching on
+  initial IP
 --
 
-commit eb956288c7da713d2a522f85e658ed2d5d74e764
+commit 1f1bc9f25765331d008c2560f8ef4508eb0cbe8d
 Author: Matthieu Baerts (NGI0) <matttbe@kernel.org>
 
-mptcp: pm: userspace: ID0 is not part of local_addr_used
+mptcp: pm: userspace: properly handle the ID0 case
 
-This commit skips incrementing msk->pm.local_addr_used in
-mptcp_userspace_pm_append_new_local_addr() when appending an initial ID0
-entry, matching the in-kernel PM.
+This commit adds the initial subflow's local address (ID 0) to the userspace
+PM's local address list when a connection is created, and updates local
+address insertion and deletion to handle that pre-populated entry.
 
 > diff --git a/net/mptcp/pm_userspace.c b/net/mptcp/pm_userspace.c
-> index 109e3df2eca3f..4811de67b3b13 100644
+> index f335eef1d2c98..0a61b18507eb3 100644
 > --- a/net/mptcp/pm_userspace.c
 > +++ b/net/mptcp/pm_userspace.c
-> @@ -105,7 +105,9 @@ static int mptcp_userspace_pm_append_new_local_addr(s=
-truct mptcp_sock *msk,
+
+[ ... ]
+
+> @@ -713,6 +723,26 @@ int mptcp_userspace_pm_get_addr(u8 id, struct mptcp_=
+pm_addr_entry *addr,
+>  	return ret;
+>  }
 > =20
->  		e->addr.id =3D id;
->  		list_add_tail_rcu(&e->list, &msk->pm.userspace_pm_local_addr_list);
-> -		msk->pm.local_addr_used++;
-> +		/* ID0 is not counted, like with the in-kernel PM */
-> +		if (!is_init_id0(e))
-> +			msk->pm.local_addr_used++;
->  		ret =3D e->addr.id;
->  	} else if (addr_match && id_match) {
->  		ret =3D entry->addr.id;
+> +/* Add the initial local address (ID0) to the local list: easier that wa=
+y */
+> +void mptcp_pm_userspace_created(struct mptcp_sock *msk, const struct soc=
+k *ssk)
+> +{
+> +	struct mptcp_pm_addr_entry *entry;
+> +
+> +	entry =3D sock_kmalloc((struct sock *)msk, sizeof(*entry), GFP_ATOMIC);
+> +	/* Fine not to handle the ID0 case in memory pressure */
+> +	if (!entry)
+> +		return;
+> +
+> +	memset(entry, 0, sizeof(*entry));
+> +	mptcp_local_address((struct sock_common *)ssk, &entry->addr);
+> +	entry->addr.port =3D 0; /* msk port */
 
 [Severity: Medium]
-Can mptcp_pm_userspace_created() insert a duplicate ID0 entry into
-msk->pm.userspace_pm_local_addr_list?
+Does forcing entry->addr.port to 0 here break Netlink commands that pass an
+explicit local port for the initial address?
 
-In mptcp_connect(), mptcp_token_new_connect() publishes msk->token while
-the socket is still in TCP_SYN_SENT, before SYN-ACK triggers
-mptcp_pm_userspace_created().
+Unlike mptcp_pm_userspace_get_local_id(), mptcp_pm_nl_subflow_create_doit()
+passes the user-supplied port directly to
+mptcp_userspace_pm_append_new_local_addr(), which compares ports strictly
+via mptcp_addresses_equal(..., true).
 
-If userspace sends MPTCP_PM_CMD_SUBFLOW_CREATE with id =3D=3D 0 and port =
-=3D=3D 0
-in that window, mptcp_pm_nl_subflow_create_doit() appends the entry before
-__mptcp_subflow_connect() fails with -ENOTCONN.  Rollback via
-mptcp_userspace_pm_delete_local_addr() then skips it due to is_init_id0().
+When userspace creates a subflow with ID 0, the initial IP, and an explicit
+non-zero local port (including the initial socket's port), addr_match is
+false while id_match is true.  This regression causes the command to fail
+with -EINVAL where it previously succeeded.
 
-When the SYN-ACK arrives, mptcp_pm_userspace_created() appends another ID0
-entry without checking whether one is already present:
-
-net/mptcp/pm_userspace.c:mptcp_pm_userspace_created() {
-    ...
-	spin_lock_bh(&msk->pm.lock);
-	list_add_tail_rcu(&entry->list, &msk->pm.userspace_pm_local_addr_list);
-	/* The initial address ID doesn't increment local_addr_used */
-	spin_unlock_bh(&msk->pm.lock);
-}
-
-The earlier ID0 entry at the front of the list then shadows the real
-initial ID0 entry in mptcp_userspace_pm_lookup_addr_by_id() and leaves a
-lingering ID0 entry after MPTCP_PM_CMD_REMOVE.
-
-Checking for an existing ID0 entry under msk->pm.lock in
-mptcp_pm_userspace_created() (or reusing
-mptcp_userspace_pm_append_new_local_addr()) would prevent the duplicate.
+Conversely, announcing or creating a subflow with the initial IP, the initi=
+al
+socket's port, and a non-zero ID inserts a second entry that shadows ID 0 in
+mptcp_userspace_pm_lookup_addr(), since exact port matches take precedence
+over port 0.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216-mptcp-pm-u=
-serspace-id0-case-v5-0-df1a58dd66f9@kernel.org?part=3D5
+serspace-id0-case-v5-0-df1a58dd66f9@kernel.org?part=3D2
