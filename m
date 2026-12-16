@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797416082;
-	b=VPnh8nYpaagFvATBi9PblwSvkHgMlWk1HJbfCbbjtZI4g4Hy5iupQFABqhROnU/H9SGB
-	 3pmeRr3lI3H51qfm/4STnJCBf+p+JC5yfb3RL9109Qt5s2MLMFlnotm9Ktf0LiLqT5jpm
-	 2xGgir+9G0Lgcu4POLW0d23u0hBi+HDxk0qZZ3QOT9tQrlHyS92FXlMNCRdZEQOX7C0+y
-	 fMMRfS5v9zcDKpR26cYsx079PJbJ7xgtgNjjilvrAGLxr7Mh9zqnHINr5p8epi35wApH7
-	 yEwkkrgqNb9Fj28rjEccFfhlxcslDoYenHJImkCZszrnWogADQW/jMmpddmhlBahPrA==
+	t=1797417016;
+	b=dqeEUG6OjZKcRbe7Oi9z6Hb7MpKFOWxFIKIVjxqnsQhRVvfWZXVMsLQjfjdvZnf88YuE
+	 7qGT5F4L8GQrBcbf7MmGtVtrxXHEVzb5ZpFCbx6z5ak1rVr4KNhtpJihNBgCD0NmWfptW
+	 SEMwMItEN0tYqciFGUkVlFzUnsywMfYT9IM+8r3IztPrlM9K6Pj9mBurW2SlWpYU7nWZM
+	 UNVG68gO+qxdqPAoqI8Eumeju9a0VKJ8mfDLiaPP+KXevHiyW2ZpZW3k1BY4mx7xHAOL9
+	 /7DXUKN1wCP9OpprtAF6M+vFxB1pNsFql4msQjcbywHMJ8yNda9ASAOswNGd4i9874Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797416082;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:Content-Language:To:Cc:References:From:Autocrypt:Organization:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797417016;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:From:
+	 Subject:To:Cc:References:Content-Language:Autocrypt:Organization:
 	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=rRDMhBmDuykC2+hOnZs/LFPTCTGaRsT5eghuDns9Jzc=;
-	b=sFWmB52wJ4MHKtHMPlzMAZn5MRuVGZTE1IM0zeiAl2UwSZfSDa9e3ipVWxieWej0IAF4
-	 q1cMVn9cPI38S207dwfAC1z/jrwCUMGU+zRBf1KQq+g94oaZnoezrkiviNPWHEgwcT1MT
-	 ZTpeYBbDUZqWDiK2cGfz9j/MbTvPlHEm84aQiS9jB1+lSu9l/UtzChrPSOyZFaCf2FkHs
-	 WiE3s+ROyPTelYwVTue6cXFFAE+Lfwr/vnHu2HkLfCFUchmbeZxgDPEI7HRFQjoEZz3sA
-	 rcywycP7OUYIWM6Er25X44WRd7xmlzlWreT9Q45FwrMkgywu97D8f3Surwa/fHCnZvg==
+	bh=6qGaJAwb+8p9zK/60qCvY9cD/QGubax90H0u7uPT7jM=;
+	b=kWEWPyCnJU0V7uyPMbf6FoQU3kXX0qpRmPT/1tHXtQwYQd/221A2VIMXRshtchLbtkFR
+	 OD5wXB1cKF+iSSKmmeBuKzm6GcJkpAlLzOneGKEUoo29ec/ZiDjgYpOKDWEalDf7c3lYn
+	 zUjj4HEZS5wELf+BKFc51ZB6WBAFgyZNqsqphdRAFJz8NTa6WE/8HhkZiZhraNjip51oE
+	 0qwzI1wYqPIERlcH9rk5mTdihpzL3mwt3G0Elk/srL8sTt3sU9qSuKY+O0OmX6m7yQfw6
+	 lyq2STQzqsKrwRIcwvpiREIrFW+yBdr1sAbxZu26453rBkpWZ6f8SNev93fS0xcaxIg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MxxK+27K;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TdHxAXkg;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CD22606A68F
-	for <mptcp@lists.linux.dev>; Wed, 16 Dec 2026 10:14:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF607606A324
+	for <mptcp@lists.linux.dev>; Wed, 16 Dec 2026 10:30:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MxxK+27K
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 502641F00936;
-	Wed, 16 Dec 2026 10:14:41 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TdHxAXkg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 877CB1F01562;
+	Wed, 16 Dec 2026 10:30:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797416082;
-	bh=rRDMhBmDuykC2+hOnZs/LFPTCTGaRsT5eghuDns9Jzc=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=MxxK+27KaI0p93QQ/NUpIyVT3X+/5tOEGEqcVUhkI86GnMtV4MsN+4sq0FAcBrBtb
-	 tBA74U81YYAzafbe29T5+Wql/8FYCDI5ZeRl8LTxF/Ke0+stvLEUgcf16kwPJ9nm9F
-	 7+/Dcmxmgi1+pEsKgC9OnSmoLQYh+j/w9xvmOV/BRi+2hnWKlrDllAkwiNpvZhnkoL
-	 zANLBTmDvYD6IiKtwJisD7hrml96WcMS0t0n0jiw7RzMI1dcKZ+5+UYbN9jpJtx0Fi
-	 moWRuSt1Wteus7YQaG5cQ6nrt+RSZdOqvs1cWFNGk/HzWwL6MSrip5QAClI3wHUxxo
-	 ZZQsWRPAzgpxA==
-Message-ID: <d5e04d79-10b5-44d5-8266-0e5e3bedba1f@kernel.org>
-Date: Wed, 16 Dec 2026 11:14:39 +0100
+	s=k20260515; t=1797417016;
+	bh=6qGaJAwb+8p9zK/60qCvY9cD/QGubax90H0u7uPT7jM=;
+	h=Date:From:Subject:To:Cc:References:In-Reply-To;
+	b=TdHxAXkg0I8PaIqO5giR73VbyAa4OGyrApZPxl5qLnA7xMzHVZWbX/s6GNf0XBIeX
+	 e8FUZjJR3d+OefmG/wZQgwb0t93IJGrH7c02K7zIgnOvAfnYOCc3PVESTZVppoSyvT
+	 Sce57GetBTZ67s5fYh4Pi+U/0B6cvh/+GmCV4av5PTtVUXb4pajR6E6J3m+zXbF4+p
+	 T//Gvn9F51e3K5pFDeyr3rzikZslElHYEmyaRhGXx7Ar/1UnO5WhpEv3eCk38UCwUz
+	 t92z5p+zhcbf0qN4iQx1hQ1gbt3cBoeJq/RPyAXhLan37ebnN2rGJh6yBCbO9Q4imp
+	 88QLYjZws1plA==
+Message-ID: <9cca8a68-fdcd-478c-b64c-ab6e79223e7e@kernel.org>
+Date: Wed, 16 Dec 2026 11:24:18 +0100
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -52,14 +52,17 @@ List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird Beta
-Subject: Re: [PATCH mptcp-net v10 0/2] mptcp: pm: in-kernel: fullmesh: re-add
- of the initial subflow endp
-Content-Language: fr
-To: Abdul Wasey <w453y.me@gmail.com>
-Cc: mptcp@lists.linux.dev, "Mohit P. Tahiliani" <tahiliani@nitk.edu.in>,
- Gang Yan <gang.yan@linux.dev>
-References: <20261127213756.4154872-1-w453y.me@gmail.com>
 From: Matthieu Baerts <matttbe@kernel.org>
+Subject: Re: [PATCH mptcp-next v5 0/4] mptcp: sched: penalise a slow subflow
+To: Shardul Bankar <shardul.b@mpiricsoftware.com>
+Cc: mptcp@lists.linux.dev, Janak Patel <janak@mpiric.us>,
+ Kalpan Jani <kalpan.jani@mpiricsoftware.com>,
+ Abdul Wasey <w453y.me@gmail.com>
+References: <20261028-mptcp_penalise_send_v2-v5-0-32fb379ce117@mpiricsoftware.com>
+ <7da5435c-bddf-4134-8fa7-1df661fa1046@kernel.org>
+ <81edb1804fcc5a5ebc1432e73740546fcb4af431.camel@mpiricsoftware.com>
+ <5790389f-3542-4f4f-9085-70d219e4cfbf@kernel.org>
+Content-Language: fr, en-GB
 Autocrypt: addr=matttbe@kernel.org; keydata=
  xsFNBFXj+ekBEADxVr99p2guPcqHFeI/JcFxls6KibzyZD5TQTyfuYlzEp7C7A9swoK5iCvf
  YBNdx5Xl74NLSgx6y/1NiMQGuKeu+2BmtnkiGxBNanfXcnl4L4Lzz+iXBvvbtCbynnnqDDqU
@@ -104,43 +107,133 @@ Autocrypt: addr=matttbe@kernel.org; keydata=
  JY6dglzGKnCi/zsmp2+1w559frz4+IC7j/igvJGX4KDDKUs0mlld8J2u2sBXv7CGxdzQoHaz
  lzVbFe7fduHbABmYz9cefQpO7wDE/Q==
 Organization: NGI0 Core
-In-Reply-To: <20261127213756.4154872-1-w453y.me@gmail.com>
+In-Reply-To: <5790389f-3542-4f4f-9085-70d219e4cfbf@kernel.org>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-Hi Abdul,
+Hi Shardul,
 
-On 27/11/2026 22:37, Abdul Wasey wrote:
-> With fullmesh endpoints, removing and re-adding the endpoint used by the
-> initial subflow never creates a new subflow from it: the closed initial
-> subflow stays in the conn_list, and makes the PM think the remote ID 0
-> is already used, or picks its reset remote address. If the initial
-> subflow was the only one, no address is left for the remote ID 0 at all.
+On 04/11/2026 12:46, Matthieu Baerts wrote:
+> On 04/11/2026 11:08, Shardul Bankar wrote:
+>> On Mon, 2026-11-02 at 19:37 +0100, Matthieu Baerts wrote:
+>>> Hi Shardul,
+>>>
+>>> On 28/10/2026 12:15, Shardul Bankar wrote:
+>>>> A subflow that is slow relative to the others can soak up
+>>>> connection
+>>>> resources and cause head-of-line blocking of the aggregate stream.
+>>>> This
+>>>> series lets the packet scheduler send less than such a subflow's
+>>>> congestion window by halving it, and leaves the congestion control
+>>>> to
+>>>> raise it again. It implements issue #345 [1]. This is a
+>>>> deliberately
+>>>> simple first form.
+>>>>
+>>>> - Patch 1: a prerequisite fix. The scheduler truncates the pacing
+>>>> rate to a
+>>>>   u32, which skews subflow selection on fast paths (Fixes).
+>>>> - Patch 2: penalise a slow subflow by halving its cwnd, triggered
+>>>> on its
+>>>>   pacing rate and gated on the fast path being cwnd-limited.
+>>>> - Patch 3: skip the penalty when the transfer is receive-window-
+>>>> limited,
+>>>>   where it would otherwise slow the transfer.
+>>>> - Patch 4: MPTcpExt counters and a dedicated mptcp_subflow_penalise
+>>>>   tracepoint for observability.
+>>>>
+>>>> Validation, baseline versus this series (test helper, its
+>>>> run_matrix.sh
+>>>> base-vs-patch driver, and run steps are in [2]):
+>>>> - No regression in the mptcp selftests.
+>>>> - No regression versus baseline across the buffer-limited transfers
+>>>>   (send-buffer, receive-window, both, sndbuf>rcvbuf): the two-path
+>>>> completion
+>>>>   time with the penalty enabled matches the unpatched kernel. Where
+>>>> the
+>>>>   slow subflow is beneficial (send-buffer-limited), the two-path
+>>>> transfer
+>>>>   stays faster than the fast path alone.
+>>>> - Patch 3's gate keeps the penalty from firing when receive-window-
+>>>> limited,
+>>>>   where halving cwnd would slow the transfer.
+>>>> - With a bufferbloated slow path, the penalty roughly halves the
+>>>> slow path's
+>>>>   queueing latency (subflow srtt), with the transfer time
+>>>> unchanged. It does
+>>>>   not reduce the aggregate out-of-order volume or move data off the
+>>>> slow
+>>>>   path; that is the role of issue #332 [3], and the two are
+>>>> complementary.
+>>>> - The conditions above do not catch one case: with the buffers left
+>>>> to
+>>>>   autotuning and a subflow that is slow because of latency rather
+>>>> than limited
+>>>>   bandwidth, penalising it costs throughput, and the cost grows as
+>>>> the added
+>>>>   delay grows.
+>>>>
+>>>> Used LLM for design, review, coding assistance.
+>>>>
+>>>> [1] https://github.com/multipath-tcp/mptcp_net-next/issues/345
+>>>> [2]
+>>>> https://github.com/shardulsdk-mpiric/linux/blob/e0f78406d921/tools/testing/selftests/net/mptcp/mptcp_sched_penalise.sh
+>>>>     (run_matrix.sh + runs.conf are alongside it in the same
+>>>> directory)
+>>>> [3] https://github.com/multipath-tcp/mptcp_net-next/issues/332
+>>>>
+>>>> Changes in v5:
+>>>> - Rebased on the current export; no code change.
+>>>> - Dropped the Assisted-by tags, which the kernel docs no longer
+>>>> describe;
+>>>>   tool use is noted in this cover letter instead.
+>>>> - Collected Abdul Wasey's Tested-by, thanks:
+>>>>  
+>>>> https://lore.kernel.org/all/20261025192320.1831707-1-w453y.me@gmail.com/
+>>>> - Link to v4:
+>>>> https://patch.msgid.link/20260911-mptcp_penalise_send_v2-v4-0-820f2be4a8fe@mpiricsoftware.com
+>>>
+>>> Thank you for the new version!
+>>>
+>>> I just noticed that Abdul's v2 series that I recently sent [1] didn't
+>>> get reviewed by Clashiko because it doesn't support dependences yet
+>>> (Sashiko does) [2]. Just to avoid both working on the same thing: are
+>>> you already working on a new version addressing / rejecting the last
+>>> review comments sent here? No rush at all, but if you didn't start
+>>> yet,
+>>> and you prefer me to look at it, I can try to do that this week. I
+>>> would
+>>> then send a version including your patches with fixes (if I can) and
+>>> the
+>>> ones I recently sent. Otherwise, there is no urgency, and I can wait.
+>>>
+>>
+>> Hi Matt,
+>>
+>> Thank you for the offer. I have not started on a new version yet, so
+>> please go ahead and include my patches in your series, with the fixes
+>> you think are needed. Feel free to reach out if I can help with
+>> anything.
+> 
+> OK, I will do that when I can while I still have my lab setup and a
+> "fresh" context.
 
-Thank you for the new version and your patience!
+While working on the new version I mentioned (in parallel with tons of
+fixes, hence being even slowlier here...), I found out a technique that
+seems simpler, and more efficient. In very short, allocating the same
+time to send for each subflow. By doing that, we no longer need to
+penalise slow subflows, which is a bit more complex, and only work with
+some TCP CC, but not all.
 
-This series looks good to me:
-
-Reviewed-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
-
-Now in our tree:
-
-New patches for t/upstream-net and t/upstream:
-- 8fb0ca3bd116: mptcp: pm: in-kernel: fullmesh: skip closed subflows
-- 309c46498380: selftests: mptcp: join: re-add the initial subflow endp
-with fullmesh
-- Results: d2e8807883c1..8a825008ba00 (export-net)
-- Results: 11d97c055e05..8c5c7756e450 (export)
-
-Tests are now in progress:
-
-- export-net:
-https://github.com/multipath-tcp/mptcp_net-next/commit/d4254dfeaf86f3054dccc3105499428737193708/checks
-- export:
-https://github.com/multipath-tcp/mptcp_net-next/commit/2db5771b809e04de91aa8219ec024092860b4ad5/checks
+What I suggest is quite a different approach from the penalisation, but
+I don't think I would have gone into that direction without your series.
+So I added your co-dev-by + SoB tags on my (single) patch. Is it OK?
+(You can still object when I will send it). I also kept your
+prerequisite fix with you as author, only addressing Clashiko's reports.
 
 Cheers,
 Matt
 -- 
 Sponsored by the NGI0 Core fund.
+
 
