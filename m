@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797417016;
-	b=dqeEUG6OjZKcRbe7Oi9z6Hb7MpKFOWxFIKIVjxqnsQhRVvfWZXVMsLQjfjdvZnf88YuE
-	 7qGT5F4L8GQrBcbf7MmGtVtrxXHEVzb5ZpFCbx6z5ak1rVr4KNhtpJihNBgCD0NmWfptW
-	 SEMwMItEN0tYqciFGUkVlFzUnsywMfYT9IM+8r3IztPrlM9K6Pj9mBurW2SlWpYU7nWZM
-	 UNVG68gO+qxdqPAoqI8Eumeju9a0VKJ8mfDLiaPP+KXevHiyW2ZpZW3k1BY4mx7xHAOL9
-	 /7DXUKN1wCP9OpprtAF6M+vFxB1pNsFql4msQjcbywHMJ8yNda9ASAOswNGd4i9874Q==
+	t=1797417018;
+	b=EVU6fZO+0U36ecRE2a5EXA5hh11SuxHHMaDA2bjxQ2A/6r9QN2zwCUVy5df5e95OOmPf
+	 R2c4KJgQ4PpdWyOj7xmGuB7qvbgb3dm0ZoPqTSFnwP/QRgwRNuc40Vbdq9xyNPJAK1ZXb
+	 W9ydD7RcVmJ//i48s16KeCO+pb4wpPXewenBpw5md5gg+eLvb352cAcvPcZ10GXNr8ktr
+	 6EmUWNr+8NI4GsY19p4U7+CLyjufTRFnf0Su5C7OM1wuzjSue9MaiOD3dfdTByPZAC5sm
+	 X/pIvxv60+Qs1f76IpvIpzlim6gl8LmmCgYRXZ6Cdb9ueDa41jbEyMIauo4SA5u9Ebg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797417016;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:From:
-	 Subject:To:Cc:References:Content-Language:Autocrypt:Organization:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797417018;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:Content-Language:To:Cc:References:From:Autocrypt:Organization:
 	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=6qGaJAwb+8p9zK/60qCvY9cD/QGubax90H0u7uPT7jM=;
-	b=kWEWPyCnJU0V7uyPMbf6FoQU3kXX0qpRmPT/1tHXtQwYQd/221A2VIMXRshtchLbtkFR
-	 OD5wXB1cKF+iSSKmmeBuKzm6GcJkpAlLzOneGKEUoo29ec/ZiDjgYpOKDWEalDf7c3lYn
-	 zUjj4HEZS5wELf+BKFc51ZB6WBAFgyZNqsqphdRAFJz8NTa6WE/8HhkZiZhraNjip51oE
-	 0qwzI1wYqPIERlcH9rk5mTdihpzL3mwt3G0Elk/srL8sTt3sU9qSuKY+O0OmX6m7yQfw6
-	 lyq2STQzqsKrwRIcwvpiREIrFW+yBdr1sAbxZu26453rBkpWZ6f8SNev93fS0xcaxIg==
+	bh=OtbQVOdg3OPCpy9pwOyb9qxecdnlVyVqfQC7AyrYpkM=;
+	b=gKUrCpiPq4gAZ9ioi7ITuRsq+x0URAzU1bdEQ0ryhKw8rUjc5Y2IOlSQqQ7/TAuQUrNg
+	 zsF4vvloKwlW1d2Pfo5kG1ORBjR8SpPsuISeO79NtgNJQAeCCVtN7hq/AwY54UNa5mBhB
+	 I715Qgpdfx7L4f6hzKay2zCkTn2RNwPF3zm0S0Im6xTy68e+AlAmqAxWLy73X5pD6GLmh
+	 MT5icHG9hvUrIXsIoY2rOf5MufkmtiVYxErEDdo1a2idqdQr2Ru7bQyyRgNlCKm0n8DLb
+	 krKYKFh2GvDHRFp/oWb1Bjpq30TjbbD6mwxlvTWaApyGJTctrwPOL8iCy8myrUx1buw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TdHxAXkg;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J313nCxl;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF607606A324
-	for <mptcp@lists.linux.dev>; Wed, 16 Dec 2026 10:30:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E84CD606A32F
+	for <mptcp@lists.linux.dev>; Wed, 16 Dec 2026 10:30:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TdHxAXkg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 877CB1F01562;
-	Wed, 16 Dec 2026 10:30:13 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J313nCxl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C17211F01565;
+	Wed, 16 Dec 2026 10:30:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797417016;
-	bh=6qGaJAwb+8p9zK/60qCvY9cD/QGubax90H0u7uPT7jM=;
-	h=Date:From:Subject:To:Cc:References:In-Reply-To;
-	b=TdHxAXkg0I8PaIqO5giR73VbyAa4OGyrApZPxl5qLnA7xMzHVZWbX/s6GNf0XBIeX
-	 e8FUZjJR3d+OefmG/wZQgwb0t93IJGrH7c02K7zIgnOvAfnYOCc3PVESTZVppoSyvT
-	 Sce57GetBTZ67s5fYh4Pi+U/0B6cvh/+GmCV4av5PTtVUXb4pajR6E6J3m+zXbF4+p
-	 T//Gvn9F51e3K5pFDeyr3rzikZslElHYEmyaRhGXx7Ar/1UnO5WhpEv3eCk38UCwUz
-	 t92z5p+zhcbf0qN4iQx1hQ1gbt3cBoeJq/RPyAXhLan37ebnN2rGJh6yBCbO9Q4imp
-	 88QLYjZws1plA==
-Message-ID: <9cca8a68-fdcd-478c-b64c-ab6e79223e7e@kernel.org>
-Date: Wed, 16 Dec 2026 11:24:18 +0100
+	s=k20260515; t=1797417017;
+	bh=OtbQVOdg3OPCpy9pwOyb9qxecdnlVyVqfQC7AyrYpkM=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=J313nCxlZCsZCEb9NAeOnKjjqwh3tDsvdZn0+uguY4NGpWGGBGZYLYtR3ywd1UHkx
+	 xdBRaRNYNEIeI/L3rtaRH0LtHzuOhTmdC40jfT6wUkkK0gpxaa4GzCumPCyiox85TA
+	 HAKXnHyaa8W72R/fP1ShInwps9SxHg31exNRjsqGiEIhfxf2OwCR7Qz2oK8KX5C13f
+	 54IKLQWhKy1eSVqzx892mBq5IrRsFco00WQMuMx3veUv5Rl/OaYld/z7jzeuzvEiPc
+	 KaZ65frJhN4hR8A3VyCGFJCo42EPQwGKha3ZKeKIVUUrmNjta00Ywn92Jpt3gK33Wm
+	 p/XlSqhWICQCA==
+Message-ID: <24dd0fbb-dc2a-4116-b4c2-0da4544fe154@kernel.org>
+Date: Wed, 16 Dec 2026 11:30:14 +0100
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -52,17 +52,17 @@ List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird Beta
+Subject: Re: [PATCH mptcp-next v6 1/3] mptcp: pm: userspace: drop
+ delete_local_addr helper
+Content-Language: fr
+To: Geliang Tang <geliang@kernel.org>
+Cc: mptcp@lists.linux.dev, Geliang Tang <tanggeliang@kylinos.cn>
+References: <cover.1782513313.git.tanggeliang@kylinos.cn>
+ <0d2025431ba1b2a34da3a1747880d7b23779cf76.1782513313.git.tanggeliang@kylinos.cn>
+ <4da53292-aa11-45be-ac7f-11afcfb278a1@kernel.org>
+ <154f5323-fbe1-4283-8b7a-04ab778013de@kernel.org>
+ <0e52429885c42258fea0d81934f489c6d3f37acd.camel@kernel.org>
 From: Matthieu Baerts <matttbe@kernel.org>
-Subject: Re: [PATCH mptcp-next v5 0/4] mptcp: sched: penalise a slow subflow
-To: Shardul Bankar <shardul.b@mpiricsoftware.com>
-Cc: mptcp@lists.linux.dev, Janak Patel <janak@mpiric.us>,
- Kalpan Jani <kalpan.jani@mpiricsoftware.com>,
- Abdul Wasey <w453y.me@gmail.com>
-References: <20261028-mptcp_penalise_send_v2-v5-0-32fb379ce117@mpiricsoftware.com>
- <7da5435c-bddf-4134-8fa7-1df661fa1046@kernel.org>
- <81edb1804fcc5a5ebc1432e73740546fcb4af431.camel@mpiricsoftware.com>
- <5790389f-3542-4f4f-9085-70d219e4cfbf@kernel.org>
-Content-Language: fr, en-GB
 Autocrypt: addr=matttbe@kernel.org; keydata=
  xsFNBFXj+ekBEADxVr99p2guPcqHFeI/JcFxls6KibzyZD5TQTyfuYlzEp7C7A9swoK5iCvf
  YBNdx5Xl74NLSgx6y/1NiMQGuKeu+2BmtnkiGxBNanfXcnl4L4Lzz+iXBvvbtCbynnnqDDqU
@@ -107,133 +107,110 @@ Autocrypt: addr=matttbe@kernel.org; keydata=
  JY6dglzGKnCi/zsmp2+1w559frz4+IC7j/igvJGX4KDDKUs0mlld8J2u2sBXv7CGxdzQoHaz
  lzVbFe7fduHbABmYz9cefQpO7wDE/Q==
 Organization: NGI0 Core
-In-Reply-To: <5790389f-3542-4f4f-9085-70d219e4cfbf@kernel.org>
+In-Reply-To: <0e52429885c42258fea0d81934f489c6d3f37acd.camel@kernel.org>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi Shardul,
+Hi Geliang,
 
-On 04/11/2026 12:46, Matthieu Baerts wrote:
-> On 04/11/2026 11:08, Shardul Bankar wrote:
->> On Mon, 2026-11-02 at 19:37 +0100, Matthieu Baerts wrote:
->>> Hi Shardul,
->>>
->>> On 28/10/2026 12:15, Shardul Bankar wrote:
->>>> A subflow that is slow relative to the others can soak up
->>>> connection
->>>> resources and cause head-of-line blocking of the aggregate stream.
->>>> This
->>>> series lets the packet scheduler send less than such a subflow's
->>>> congestion window by halving it, and leaves the congestion control
->>>> to
->>>> raise it again. It implements issue #345 [1]. This is a
->>>> deliberately
->>>> simple first form.
->>>>
->>>> - Patch 1: a prerequisite fix. The scheduler truncates the pacing
->>>> rate to a
->>>>   u32, which skews subflow selection on fast paths (Fixes).
->>>> - Patch 2: penalise a slow subflow by halving its cwnd, triggered
->>>> on its
->>>>   pacing rate and gated on the fast path being cwnd-limited.
->>>> - Patch 3: skip the penalty when the transfer is receive-window-
->>>> limited,
->>>>   where it would otherwise slow the transfer.
->>>> - Patch 4: MPTcpExt counters and a dedicated mptcp_subflow_penalise
->>>>   tracepoint for observability.
->>>>
->>>> Validation, baseline versus this series (test helper, its
->>>> run_matrix.sh
->>>> base-vs-patch driver, and run steps are in [2]):
->>>> - No regression in the mptcp selftests.
->>>> - No regression versus baseline across the buffer-limited transfers
->>>>   (send-buffer, receive-window, both, sndbuf>rcvbuf): the two-path
->>>> completion
->>>>   time with the penalty enabled matches the unpatched kernel. Where
->>>> the
->>>>   slow subflow is beneficial (send-buffer-limited), the two-path
->>>> transfer
->>>>   stays faster than the fast path alone.
->>>> - Patch 3's gate keeps the penalty from firing when receive-window-
->>>> limited,
->>>>   where halving cwnd would slow the transfer.
->>>> - With a bufferbloated slow path, the penalty roughly halves the
->>>> slow path's
->>>>   queueing latency (subflow srtt), with the transfer time
->>>> unchanged. It does
->>>>   not reduce the aggregate out-of-order volume or move data off the
->>>> slow
->>>>   path; that is the role of issue #332 [3], and the two are
->>>> complementary.
->>>> - The conditions above do not catch one case: with the buffers left
->>>> to
->>>>   autotuning and a subflow that is slow because of latency rather
->>>> than limited
->>>>   bandwidth, penalising it costs throughput, and the cost grows as
->>>> the added
->>>>   delay grows.
->>>>
->>>> Used LLM for design, review, coding assistance.
->>>>
->>>> [1] https://github.com/multipath-tcp/mptcp_net-next/issues/345
->>>> [2]
->>>> https://github.com/shardulsdk-mpiric/linux/blob/e0f78406d921/tools/testing/selftests/net/mptcp/mptcp_sched_penalise.sh
->>>>     (run_matrix.sh + runs.conf are alongside it in the same
->>>> directory)
->>>> [3] https://github.com/multipath-tcp/mptcp_net-next/issues/332
->>>>
->>>> Changes in v5:
->>>> - Rebased on the current export; no code change.
->>>> - Dropped the Assisted-by tags, which the kernel docs no longer
->>>> describe;
->>>>   tool use is noted in this cover letter instead.
->>>> - Collected Abdul Wasey's Tested-by, thanks:
->>>>  
->>>> https://lore.kernel.org/all/20261025192320.1831707-1-w453y.me@gmail.com/
->>>> - Link to v4:
->>>> https://patch.msgid.link/20260911-mptcp_penalise_send_v2-v4-0-820f2be4a8fe@mpiricsoftware.com
->>>
->>> Thank you for the new version!
->>>
->>> I just noticed that Abdul's v2 series that I recently sent [1] didn't
->>> get reviewed by Clashiko because it doesn't support dependences yet
->>> (Sashiko does) [2]. Just to avoid both working on the same thing: are
->>> you already working on a new version addressing / rejecting the last
->>> review comments sent here? No rush at all, but if you didn't start
->>> yet,
->>> and you prefer me to look at it, I can try to do that this week. I
->>> would
->>> then send a version including your patches with fixes (if I can) and
->>> the
->>> ones I recently sent. Otherwise, there is no urgency, and I can wait.
->>>
->>
->> Hi Matt,
->>
->> Thank you for the offer. I have not started on a new version yet, so
->> please go ahead and include my patches in your series, with the fixes
->> you think are needed. Feel free to reach out if I can help with
->> anything.
+On 29/07/2026 02:59, Geliang Tang wrote:
+> Hi Matt,
 > 
-> OK, I will do that when I can while I still have my lab setup and a
-> "fresh" context.
+> On Mon, 2026-07-27 at 19:24 +0200, Matthieu Baerts wrote:
+>> Hi Geliang,
+>>
+>> On 24/07/2026 20:48, Matthieu Baerts wrote:
+>>> Hi Geliang,
+>>>
+>>> On 27/06/2026 00:45, Geliang Tang wrote:
+>>>> From: Geliang Tang <tanggeliang@kylinos.cn>
+>>>>
+>>>> Address entries should not be removed from local_addr_list when a
+>>>> subflow
+>>>> is deleted by the userspace PM, should only be removed when
+>>>> sending a
+>>>> REMOVE_ADDR.
+>>>>
+>>>> So mptcp_userspace_pm_delete_local_addr() helper shouldn't be
+>>>> called in
+>>>> mptcp_pm_nl_subflow_create_doit() and
+>>>> mptcp_pm_nl_subflow_destroy_doit().
+>>>>
+>>>> Since this helper is open-coding in mptcp_pm_nl_remove_doit(), it
+>>>> can be
+>>>> dropped now.
+>>>>
+>>>> Address entries are removed from local_addr_list when sending a
+>>>> REMOVE_ADDR
+>>>> by the userspace PM, the local_addr_used counter of PM should
+>>>> also be
+>>>> decremented accordingly.
+>>>
+>>> I was re-reviewing this series after having read the comments from
+>>> Sashiko:
+>>>
+>>> https://sashiko.dev/#/patchset/cover.1782513313.git.tanggeliang@kylinos.cn
+>>>
+>>> I think the series is correct, but it feels like additional fixes
+>>> are
+>>> required:
+>>>
+>>> - msk->pm.userspace_pm_local_addr_list doesn't contain an entry for
+>>> the
+>>> ID0 when initialised
+>>>   - That's probably fine, but then it means the ID0 case needs to
+>>> be
+>>> handled separately, like it is with the in-kernel PM.
+>>>   - Or maybe easier to add it when the userspace PM is used, to
+>>> avoid
+>>> all these exceptions?
+>>>     - If yes, then the remove_doit should no longer handle the ID0
+>>> differently as well.
+>>>     - same for announce_doit?
+>>>     - maybe better to do that to avoid all these exceptions?
+>>>
+>>> - When creating a subflow with ID0, an entry can be added to the
+>>> list
+>>> (to be checked)
+>>>   - If the ID0 is not added at init time, then an exception should
+>>> be
+>>> added there
+>>>   - (also there is a check to avoid announcing ID0 → I think it is
+>>> valid
+>>> to re-announce the ID0 if this address is no longer used, an
+>>> exception
+>>> should be added there too, no?)
+>>>
+>>> - each time the list is traversed, it doesn't take into account the
+>>> ID0
+>>> case:
+>>>   - If the ID0 is not added at init time, then an extra check
+>>> should be
+>>> added there
+>>>
+>>> WDYT?
+>>>
+>>> If yes, maybe this kind of patch can help? (not tested)
+>>>
+>>>   https://github.com/matttbe/mptcp_net-next/commit/e03ee2728e98
+>>
+>> I just sent this: WDYT?
+>>
+>> https://lore.kernel.org/mptcp/20260727-mptcp-pm-userspace-id0-case-v1-0-9877f02a9bae@kernel.org/
+>>
+>> Would it be compatible with your series?
+> 
+> Thank you for your patch. I will rebase my patch soon and review yours.
 
-While working on the new version I mentioned (in parallel with tons of
-fixes, hence being even slowlier here...), I found out a technique that
-seems simpler, and more efficient. In very short, allocating the same
-time to send for each subflow. By doing that, we no longer need to
-penalise slow subflows, which is a bit more complex, and only work with
-some TCP CC, but not all.
+My branch is still not ready to be merged. Because I need to send a new
+version, I suggest including your patches in this future version, if
+that's OK for you.
 
-What I suggest is quite a different approach from the penalisation, but
-I don't think I would have gone into that direction without your series.
-So I added your co-dev-by + SoB tags on my (single) patch. Is it OK?
-(You can still object when I will send it). I also kept your
-prerequisite fix with you as author, only addressing Clashiko's reports.
+I just slightly reworded the commit messages, and fix a conflict in
+patch 1: no more ID0 exceptions there, after my patches.
 
 Cheers,
 Matt
 -- 
 Sponsored by the NGI0 Core fund.
-
 
