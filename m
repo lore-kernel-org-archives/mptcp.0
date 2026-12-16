@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797421205;
-	b=rU9VkEFyenrFP6j6FRMo/oH1epW76kgnl3V7QYU4JvmUFpEyAq30KDLelslzLfgXNwEM
-	 50mhEmoWhds2wu2bZU5ywJL8Vakzzg+kMp3uOcfA8xL0+Rv00DsC7GSmwjtwXcbAjSfMW
-	 8D/wP8Mi2Ttz+TUtubDiDEt+Zug9MBLPHYgAEGukZoXxRWn2zKpULwr00DNFAsxDSINiK
-	 Ef4g4JqI76PPwlY0kXF3EkyP86YaqkLtyaJhQiPpp35RWX2kj+i4DB+cGG8jSViiA6sBs
-	 VFyc3wy1kHanunU0aVdtkyQbXBHSiv0W5HGU2CcJeB0bQyVBe//co02AS4aUqPBGVxw==
+	b=tzjAPbwxw4nk36AMPr7H9STB6jEMOS9/4SyEE3TXWt8vrCSxxSel80ZTV4TA8RWT0KU/
+	 lkgnquTOyCnl+X58kSAdVLfyzv1JvD6uFJtFbu/xWmVWoLXMC6pXKRCcUxr5M6xdrphYy
+	 HW2BYVqO4R4Lab+21HYP4+0Huw/nQxh6sinOPeqPDpGSWh5VExFX5dxhaXUSiXGlX2cjf
+	 IHuMlVXVLhJT9WQzjcNmm0T3/jYwZUzbD38et0UhkFT1JHwQ+efdINJ3VE2KRMEsvuExY
+	 eIBN58TLLtpSsGFoQt2NQqra658JzW3FDEsO1vFhXnZfmDgv2aA3ccv1jIfozAt0vRQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797421205;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=B+9mkJaofkcoOa6ha/VsN+a/LApRZ22NPK7TAsphYvU=;
-	b=Nr4iKIPGcejKKBX0ViqbPvnHndoPX/nhurQ0Kr6h50bPgePnsO4Wq3EWkYZrNsbu3lWW
-	 qxeN4cTdBPnH+HZFS8+/xA5Rh0RUm0OybZiXgAPpxuxz5RVPZoYJlARvaSUnlQsa/X3JE
-	 B7z34989ToiRQqLtCyrqbwMZOJhRLT52+utllWhJJonI70VXCI95wSK0QK+uvlj9kuYyX
-	 vN5IJF2i+GrEnSIcbgZXjLPyRdUvoq3FkpO2ugxmsqS/YUet9Gstmc4d/iGYiEHTAezWS
-	 HdyW4PPyUZIBcV3KTo600rP+igJLqGb87QfZmUr4c0/zpoh6ArzVAV/gtFzObwijGCg==
+	bh=+i/ARyFDF5Y/rr2L8ryzemZFd6M7rtWpZzNmfxH3avk=;
+	b=3BUUHDfImgaSnqLy3UABZ3WUMhzKH4En8kDPw/RfJomWD7W4ki1aeydow5bie65WWvH1
+	 7CjAwbu7WfLoq/PeYyhhDkgyffqaujrVWJaxO7tOFLd1sLvbEAWia8VdMJFNf/PHzGCig
+	 jEQRV1D9LJDHnawNQBY2hBV46fD5gLYnvdI/RVUhS857ozg/YJT3k8jSQkRvmOteG5xMz
+	 XdnW3+oO7//r7QLPYRiPCpj71/G6EzeM4DjzkMX9PZGFnVJU43oOxeMbZW/h/CA9HDxzU
+	 6vl122MrJ+N0dWXamIpkUemNqNuzMdhZyWzOxvaj5n2+35LzfrUCDQ9SIY3cSplSZ/w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e0Di1wXY;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=duUZ16sQ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14979606A320
-	for <mptcp@lists.linux.dev>; Wed, 16 Dec 2026 11:40:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6077606A320
+	for <mptcp@lists.linux.dev>; Wed, 16 Dec 2026 11:40:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e0Di1wXY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2EBFB1F01562;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=duUZ16sQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 01AEA1F01568;
 	Wed, 16 Dec 2026 11:40:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797421204;
-	bh=B+9mkJaofkcoOa6ha/VsN+a/LApRZ22NPK7TAsphYvU=;
+	s=k20260515; t=1797421205;
+	bh=+i/ARyFDF5Y/rr2L8ryzemZFd6M7rtWpZzNmfxH3avk=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=e0Di1wXYsVv+c5A4spN79c3mCFbK+InZCvm/lR7QtC6uw+ximEkg6Cv7On7xl/53d
-	 SyPEkoXgyxYNdDyOIus6O8AIly/my+MYfWuRstdJaVtT0X55loFhgd98L7iISJJZwO
-	 AdC9embpQPTL6RC18b0TA8OCAjhO5zQW8Wzvdy+f73q4qxqb3xl9yBXWRwxQpLHjO8
-	 dWMOHi0VzypHscVvmmMZ76xlrudg26kVR+PcsonrQMTwR0Lgfgsn0aOMvQgItoCHko
-	 X2YV4RqXnbnS5rNB6CGb5+IQR8vEiZenL/6JnIVyQMAfgE41hWNd0d+XGsIlHHZJJX
-	 x2KDuEr214Y3A==
+	b=duUZ16sQObSrlb1k07mhhbq3JqDN3LzTXJjBpJoUycUSp2X/Vb1Hutz4JQVaDcXuA
+	 swBK1FBG3Kkq4vEQTrBJXOF/GYSWv0AgIBa3n+z0jjKKhvrvcVBUcIZLb2DBaVZ/g5
+	 bB+GWOXYjvDSklEYG68KO7ooiQjZhQQZbfCzwJb3AfgrSkgGNJxPVNY/WEdkdt31HN
+	 AFgSCHRF/F5A8OPpu1XuX/5d7w/ip/n4PQcp9VzAKJq9QE9laGh8fnCMmCIk8qAuMH
+	 vLTO1AMGNEbm3THNYVneoo5blF3nYp+8HfsJ9vhcvcKxJleUbBBxHCpbQ+jOfWwCsl
+	 9FKgWP7k4qzVA==
 From: "Matthieu Baerts (NGI0)" <matttbe@kernel.org>
-Date: Wed, 16 Dec 2026 12:39:46 +0100
-Subject: [PATCH mptcp-next mptcp-net v5 08/12] selftests: mptcp: join: fix
- userspace_pm_rm_addr helper
+Date: Wed, 16 Dec 2026 12:39:47 +0100
+Subject: [PATCH mptcp-next mptcp-net v5 09/12] mptcp: pm: restrict
+ in-kernel worker actions to this PM
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -55,70 +55,51 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261216-mptcp-pm-userspace-id0-case-v5-8-df1a58dd66f9@kernel.org>
+Message-Id: <20261216-mptcp-pm-userspace-id0-case-v5-9-df1a58dd66f9@kernel.org>
 References: <20261216-mptcp-pm-userspace-id0-case-v5-0-df1a58dd66f9@kernel.org>
 In-Reply-To: <20261216-mptcp-pm-userspace-id0-case-v5-0-df1a58dd66f9@kernel.org>
 To: MPTCP Linux <mptcp@lists.linux.dev>
 Cc: "Matthieu Baerts (NGI0)" <matttbe@kernel.org>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1813; i=matttbe@kernel.org;
- h=from:subject:message-id; bh=SfKVhuXuXzDaHCBpGd6JN4adiESxO7//gfgdb9TWMzk=;
- b=owGbwMvMwCVWo/Th0Gd3rumMp9WSGLKVKrrmSHUYbr8foOf0QZ9hjrfPjffVc0L9T6sXrMxSO
- ndDJLu2o5SFQYyLQVZMkUW6LTJ/5vMq3hIvPwuYOaxMIEMYuDgFYCKzwhgZNhxSLj3xoWDj2VuO
- /+5d51wxnf+84O214o9XcnyvO/Hjug8jQ2cG36eFm9rlokzkyg0Zv/bP3jvh7cmakj7LwiVXJcU
- f8gAA
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1085; i=matttbe@kernel.org;
+ h=from:subject:message-id; bh=QiaDOE8inBA/bQ6+sWdEAy/XbnPj3LxLhgCqs1bKXRk=;
+ b=owGbwMvMwCVWo/Th0Gd3rumMp9WSGLKVKrrN/Zo6ZoVfm7R+zS9PNYevLnNOxUjZOUuavv17P
+ lHt09VjHaUsDGJcDLJiiizSbZH5M59X8ZZ4+VnAzGFlAhnCwMUpABNZq8TI0PktujDV4nKfYnO/
+ wfMm3+fCEbXJEe8bqq9OT+PUC+g+ysgw+2Xzgv+yUv+i5zyY6nZ8k8JKq3cWSx5mBTz9mVpqvaS
+ QDwA=
 X-Developer-Key: i=matttbe@kernel.org; a=openpgp;
  fpr=E8CB85F76877057A6E27F77AF6B7824F4269A073
 
-After having sent the RM_ADDR, this helper waits for the RmAddr counter
-to be incremented, but on the sender side, while this counter is only
-incremented on the receiver side. Each call then waits for the whole
-timeout, more than one second, without checking that the RM_ADDR has
-been received.
+The in-kernel PM worker actions are only scheduled by the in-kernel PM:
+no need to check them for the userspace PM.
 
-Instead, check the counter on the other side, as done in do_transfer().
-The wrong side has been checked since the introduction of this wait,
-which was simply skipped before commit 9168ea02b898 ("selftests: mptcp:
-fix wait_rm_addr/sf parameters").
-
-This issue has been found by an AI code review agent (Sashiko), while
-reviewing a patch adding new calls of this helper.
-
-Fixes: 4369c198e599 ("selftests: mptcp: test userspace pm out of transfer")
 Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
 ---
-v5: new, for an issue found by Sashiko. For mptcp-next: not urgent.
+Not handled: a mismatch between pm_type and the path_manager, if their
+sysctl are modified while a connection is being created: pre-existing,
+needs root, and only for this connection.
+v3: use !mptcp_pm_is_userspace(), to handle WIP BPF MPTCP PM
+v5: for mptcp-next, without Fixes tag: these bits are never set with the
+    userspace PM, so not a fix. (Clashiko)
 ---
- tools/testing/selftests/net/mptcp/mptcp_join.sh | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+ net/mptcp/pm.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/tools/testing/selftests/net/mptcp/mptcp_join.sh b/tools/testing/selftests/net/mptcp/mptcp_join.sh
-index 165265b628f7..938a899858f6 100755
---- a/tools/testing/selftests/net/mptcp/mptcp_join.sh
-+++ b/tools/testing/selftests/net/mptcp/mptcp_join.sh
-@@ -3870,15 +3870,19 @@ userspace_pm_add_addr()
- userspace_pm_rm_addr()
- {
- 	local evts=$evts_ns1
-+	local peer=$ns2
- 	local tk
- 	local cnt
+diff --git a/net/mptcp/pm.c b/net/mptcp/pm.c
+index da92e8add689..a2597a101db1 100644
+--- a/net/mptcp/pm.c
++++ b/net/mptcp/pm.c
+@@ -1174,7 +1174,9 @@ void mptcp_pm_worker(struct mptcp_sock *msk)
+ 		pm->status &= ~BIT(MPTCP_PM_RM_ADDR_RECEIVED);
+ 		mptcp_pm_rm_addr_recv(msk);
+ 	}
+-	__mptcp_pm_kernel_worker(msk);
++
++	if (!mptcp_pm_is_userspace(msk))
++		__mptcp_pm_kernel_worker(msk);
  
--	[ "$1" == "$ns2" ] && evts=$evts_ns2
-+	if [ "$1" == "$ns2" ]; then
-+		evts=$evts_ns2
-+		peer=$ns1
-+	fi
- 	tk=$(mptcp_lib_evts_get_info token "$evts")
- 
--	cnt=$(rm_addr_count ${1})
-+	cnt=$(rm_addr_count ${peer})
- 	ip netns exec $1 ./pm_nl_ctl rem token $tk id $2
--	wait_rm_addr $1 "${cnt}"
-+	wait_rm_addr ${peer} "${cnt}"
+ 	spin_unlock_bh(&msk->pm.lock);
  }
- 
- # $1: ns ; $2: addr ; $3: id
 
 -- 
 2.55.0
