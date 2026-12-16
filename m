@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797418132;
-	b=hbqPaQwngJLKRzbkNJr15kfefkUUoFDQ83QkNaAh/w7h+gxBycU8yCn4inWCwmD1q41R
-	 Sn6An0LfRXy6nCyBAAYoK40aShk7YwYz2fhs6Wkhs1FcxZLItfZV70ZHHOQl3fMaIGI/E
-	 9IIIwhkS6lwZczvP39hNgczRcGthcyTV9vWmbDyGPy+CDnbdfzlFD5tQcGptTX6oK4eYc
-	 +IGY58lKeraqXtEyyx0YFDOu+suOxHlrkUtkSxU69Z9+8BN/rG8/msbdYPUPKYYtT30qx
-	 O4nmCw57Qrf1iJcLONobUnHkTxYebtnEvtYRpvrylT6myVg71qjlTj1H2Lcl9CaB5qA==
+	t=1797418227;
+	b=KhGEEoRDugKAAeGmbDqvQ4lfovX5Ub+BWsNh79yivxQUR480EO5EU/gIRr895M+7jojD
+	 C58wpYc3QWgEkkt5Bp3RN181ldSUgCfYh7U92Yrn1htf514fnFI6p9Ta6INgJF9C72b2W
+	 v35BNaWB1czfqh/zVGYkTjyRc3t99UPqRmX21F18wjd5lUo4JCMMRdYhe0JMlM06FItmP
+	 yFZTutWS4thqPHJX77GLjoeLIyQ7HMuOlWkRWu2+dFNDLsxeElmQR/IOfZiFyMog/oHrS
+	 piETJF+l/lFoZrDuBrpy3m7jVOtF8O2sv3P3Yivn4Q73eNcZclv6ZK5wKKCKDfDhpwQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797418132;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797418227;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:Content-Language:To:References:From:Cc:Autocrypt:Organization:
 	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=CdizC9KX5aKYwFWAqLCaQfYnX8awun8nW4RGKN/5fR4=;
-	b=ZdUgVqiW/R6lwstpCmHSYgw/J9OBNIiYa8XF5Wzqf4oAkOvIS7KtscRkaN4aS1kYP6An
-	 ZbJiaJnYMWFw98mGKVIKDqRrMX9OWz8i4j80n4+mh58RYZCIo7Eb6yYCgfCPDgYHYx29X
-	 l36X5SkLJRFF+c41o2X/7F/YTb22LOaL4Ac+2JqIiRPNFwyo8IlhP/tGEuGFa14oUIZ0u
-	 wW535lU11B40Gc7eleDnjdkQgIOM592/7YINIkrrJR14RhAEvvKzh8bhVrdKgmZ7Md5qI
-	 7FwlRQUTYm8Y6avDD8ExAlmWmKoxgYcTFAVYqJ1HmtAMe6oku5YtKKl9e5QpUTKVFcQ==
+	bh=b6YttK4aVbGEKH3P6e+kBpOz9IcGq4oaujtGZLKZXoM=;
+	b=HhTGLd9aTLD4bdaof3cYym2CV65qxN+Pt7z3ubNSYOpd2aqzhE7pY6q2FYyLcUrV7rKH
+	 Pzyy/Ka811fbXmhFdUSq9/jjepNeMfGdKIy/KEHk4URAo1u9Jiyf0JmAhgFYeSzx8AMMx
+	 lMijZDTbTJewZNjcal2HhbShk+ZD2GG3XMFzRPqGh0lMu3bLJKzbmBpJCDFBff0BSxLIs
+	 +105PLFG7MhDBfqtSaEAXUlhOoIa8MfqXKw5caY40qhI4GmrahK1X50dWTqoQfEoKKjBy
+	 wuZy7gCh2/EBszZEuqItzTRBR1rA13cXtc/JYLU6PNiv4rtDBWigQnpyocE/dUjXa7g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mgI0rex3;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mPeV21S5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88604606A321;
-	Wed, 16 Dec 2026 10:48:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 264BC606A320;
+	Wed, 16 Dec 2026 10:50:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mgI0rex3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 888BB1F01565;
-	Wed, 16 Dec 2026 10:48:51 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mPeV21S5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2132F1F00936;
+	Wed, 16 Dec 2026 10:50:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797418132;
-	bh=CdizC9KX5aKYwFWAqLCaQfYnX8awun8nW4RGKN/5fR4=;
+	s=k20260515; t=1797418226;
+	bh=b6YttK4aVbGEKH3P6e+kBpOz9IcGq4oaujtGZLKZXoM=;
 	h=Date:Subject:To:References:From:Cc:In-Reply-To;
-	b=mgI0rex3C0ab8+vdQO5yXKVN8HjhmseSNfPXaXOo0doiLH5FmFrvmEWfWmzO94cGN
-	 ShGK2T0bsKkGeeXFzUrUFpspcrhQ2hs9fgC3NYn/VGAFU4ozG8Cq12p2mX55W337KI
-	 Ead7X4dWlLYPau/zwDEX3hcPiXgmM7rXYdKszjF1NCDr8eZIy3U0BYJl2kefgb1BUW
-	 ZmXw2qt0U7Du4D5L3J5R3r+xC1HhMiBy5pISnMpp7SQ8IjU3wn8OsteS+TCR5PElm8
-	 IawfEM3JRooh+Bx0TU6eSV78pPHFiLTMALRH2TxFC1yJZ9XAWGAdbN+ftZsDA+C8mh
-	 9Pm5vOD5zfUgA==
-Message-ID: <863ea083-1f31-4a4a-afc3-42d9f1a1210a@kernel.org>
-Date: Wed, 16 Dec 2026 11:48:49 +0100
+	b=mPeV21S57OyWf4kjd+MNnOoakY9ZDR6K3XH8nwLvx/WmLpOki91VX7rwG2isWWca4
+	 +sX33VleavViA3L6zCvW8BPDHIqWyqOJAGDyDnMKZw/91w+/hTpfK24Z7e0Ufv5SJw
+	 yVUIgjuulpF26Wz6D5taLkKeHE6R3R5aVpchEk+v33odzSAkf/+zENNNul6YlGLvT8
+	 EiAb3OnNzhGlE2p6vhKdY9c+W1WihFSqPt2yhfRbklv+GoW66BnTo/XdHXqdSF/hww
+	 J+RSHt56L9IgMKNsYik23dEVz7HDXH9tM30TuU9VXvviC0U2B0pRVvLFVJPFAyeh7y
+	 0nAyefvRQvHeA==
+Message-ID: <ecd411a4-6822-4dcf-92f4-59aac3698577@kernel.org>
+Date: Wed, 16 Dec 2026 11:50:24 +0100
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -52,13 +52,12 @@ List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird Beta
-Subject: Re: [PATCH mptcp-next v4 3/3] mptcp: options: reset parsing in case
- of invalidity
+Subject: Re: [PATCH mptcp-next v3 2/5] mptcp: reject MP_JOIN earlier
 Content-Language: fr
 To: sashiko-reviews@lists.linux.dev
-References: <20261215-mptcp-mib-inval-opt-v4-0-4ed301edbdd9@kernel.org>
- <20261215-mptcp-mib-inval-opt-v4-3-4ed301edbdd9@kernel.org>
- <sashiko-outbox-271233@kernel.org>
+References: <20261215-mptcp-reset-mpj-early-v3-0-51bcb67cec7f@kernel.org>
+ <20261215-mptcp-reset-mpj-early-v3-2-51bcb67cec7f@kernel.org>
+ <sashiko-outbox-271223@kernel.org>
 From: Matthieu Baerts <matttbe@kernel.org>
 Cc: MPTCP Linux <mptcp@lists.linux.dev>
 Autocrypt: addr=matttbe@kernel.org; keydata=
@@ -105,40 +104,50 @@ Autocrypt: addr=matttbe@kernel.org; keydata=
  JY6dglzGKnCi/zsmp2+1w559frz4+IC7j/igvJGX4KDDKUs0mlld8J2u2sBXv7CGxdzQoHaz
  lzVbFe7fduHbABmYz9cefQpO7wDE/Q==
 Organization: NGI0 Core
-In-Reply-To: <sashiko-outbox-271233@kernel.org>
+In-Reply-To: <sashiko-outbox-271223@kernel.org>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 15/12/2026 19:25, sashiko-bot@kernel.org wrote:
-
->> @@ -478,9 +473,12 @@ void mptcp_get_options(const struct sock *sk, const struct sk_buff *skb,
->>  				return;
->>  			if (opsize > length)
->>  				return;	/* don't parse partial options */
-> 
-> [Severity: Low]
-> Should these early returns (and the length < 2 check above) also clear
-> mp_opt->status and increment MPTCP_MIB_OPTINVALID when opcode ==
-> TCPOPT_MPTCP?
-
-No, same as TCP: the options parsed before are kept. Not changed.
-
->> -			if (opcode == TCPOPT_MPTCP)
->> -				mptcp_parse_option(sk, skb, ptr, opsize,
->> -						   mp_opt);
->> +			if (opcode == TCPOPT_MPTCP &&
->> +			    !mptcp_parse_option(sk, skb, ptr, opsize, mp_opt)) {
->> +				/* invalid option, drop previously parsed opt */
->> +				*(u32 *)&mp_opt->status = 0;
->> +				return;
->> +			}
+On 15/12/2026 19:21, sashiko-bot@kernel.org wrote:
+>> @@ -1613,6 +1615,22 @@ chk_join_nr()
+>>  	fi
+>>  
+>>  	with_cookie=$(ip netns exec $ns2 sysctl -n net.ipv4.tcp_syncookies)
+>> +
+>> +	# The early reject is racy: if missed, the join is rejected after the
+>> +	# SYN+ACK, as on old kernels without this counter, except with cookies.
+>> +	if [ "${disallowed}" -gt 0 ]; then
+>> +		count=$(mptcp_lib_get_counter ${ns1} "MPTcpExtMPJoinDisallowed")
+>> +		if [ -z "${count}" ]; then
+>> +			syn_rej=$((syn_rej + disallowed))
+>> +			[ "${with_cookie}" = 2 ] ||
+>> +				syn_ack_nr=$((syn_ack_nr + disallowed))
+>> +		elif [ "${count}" -lt "${disallowed}" ]; then
+>> +			syn_rej=$((syn_rej + disallowed - count))
+>> +			syn_ack_nr=$((syn_ack_nr + disallowed - count))
+>> +			disallowed=${count}
+>> +		fi
+>> +	fi
 > 
 > [Severity: Medium]
-> Can clearing mp_opt->status on every goto invalid break valid RFC 8684
-> option combinations that mptcp_parse_option() cannot represent at once?
+> Can this elif branch mask a broken early MP_JOIN rejection path across
+> all join_disallowed tests?
+> 
+> When ack_nr is 0 (for example, "single subflow, limited by server" in
+> subflows_tests(), where pm->accept_subflow is initialized to false), no
+> other subflow is completing a handshake in parallel, so early rejection
+> cannot race.
+> 
+> If subflow_token_join_request() ever regresses to post-SYN+ACK rejection
+> while MPTcpExtMPJoinDisallowed still exists and reports 0, count <
+> disallowed rewrites the expected counters to match late rejection and
+> every join_disallowed test silently passes.
+> 
+> Gating the elif branch on [ "${ack_nr}" -gt 0 ] would keep the race
+> tolerance for multi-subflow tests while requiring early rejection when
+> ack_nr is 0.
 
-The RFC doesn't say how to handle two options of the same type in one
-packet, and Linux never sends that: considered as invalid. Not changed.
+Yes, I can do that in a v4.
 
 Cheers,
 Matt
