@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797526227;
-	b=d/48VPEUqlLZSlh4KoWwlHjVNfpK0uKmTxj4X65rNgZRS5Nw7xq8GH4nITqWAcb8bZO2
-	 wTnn6SBy0FmEJ+pAaEcye5ItUjWLPAGA89dyYDqfQDe13X+m+9dcGVSyjnv6XQuIitGsP
-	 wCtFZSrBX6ZCxK0QgIaY566dl2cB8rt9ZkJVuUSf+ixTTKwd/Cns3etGbcgvqTpCfyC+2
-	 SzZhyp8HSC35lXCKm3w4uFiD4wO/I/bzZzbC1XXfXg97TJoRF0vbGezQbYi6ieutXPiff
-	 mfrefvmZS4oBGq07Ou3jpfPKqa15bvQSLuq4OsgirAnX8wXqATKko0gFET4g3HcxcjA==
+	t=1797534873;
+	b=swlIy4XL/cA77vNFAIsRWTIH5VSa2Nt59SGyK3nLir+mVRLMyzKD6wMQgc6oP4TABbJm
+	 DN88eWIKw3N2V4VoERiCkGnrMwGFMszEQzPMALCTuSenXz3vCMxmDulnXzs35tI4E//h6
+	 ZEFhAYTE4rumj/vEW+CmB0nXiHTXRYTrrOl1yfPad8AzvWGLCfFfB19B2wPORP2lYoydq
+	 23QtARXyzqo86BEf2HarJoCM4MqZL2VSoAPwWwDBBdloA0XFVsbGGPXrQFp2s6bA5QM45
+	 Imx3sbXONIkRJKv/iaMjlWjhE4LtIW/tt2VHWLwQIHGejgQBQTE2++sU85XfFtUtYEw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797526227;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797534873;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:Content-Language:To:Cc:References:From:Autocrypt:Organization:
 	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=T95E1da5d2RJhdqBmt+pAsr6E+2n/z13cJqDBj9dZp0=;
-	b=ZzJKI2hhMCJD6EzfsSExNTS52m96I1vMW2CcKJdBC4PZ/fepoW8en8ngD9O+l/faq5dc
-	 5ypLDyts9oyrMRU9s1BLtkFNEuA23cblsLms7ELxe9QELMNrCVAzmOgrW7squ8e9JoDmH
-	 Y+zFsyUp1/E2J765ZHf3zfOAmuPnjF6igk8NtlpuZg5MW3X1XBEkBjwiJ9gFcr/bKKJN7
-	 VhU65QkruKwumpFxXR9D1c9AprTEPlCyPQeW2VJOwnCctPR2bo3CXXd4pin6iTwcMf0Wr
-	 eGjY1MNJyflqML9ILDGrkOvW3+TuNx/5WhA7n3DplCbW1JTfE11tdWAPoc2oLC0FKvQ==
+	bh=h8rIUTVL1LJr81q45cIX6fPVq/verzcyTtUm0v9AwSU=;
+	b=2kexdAhbTUrcL8EY2YdcxOcDYJX33efaKoWcXKcE7/00GXzlYoK1bHbBPMAgUBxoeys5
+	 k9HlAXDfh3t0ulb7mt6bafTgQrXW5vvU1felIdmGe2AcKuHAeAXRxgfj4VtzzDMrZtLDR
+	 vX/D+uvqAZAepj9H8Kw8yqkOV0Tn0hyFHgt+0OlkgYG/SRLoCTm7bf8B1FB45ShLAlfyT
+	 D0fRnkGd7ZGtMK/uJ/9eQL7zZGrMvMiTA+i0RBRr7xzAEdJoCl2OZ8GOwzkAvrOkm3ave
+	 hEL8BQAeZ8oqF0AgRrngnxmHgs6q0sy8vt8n0Bor618Uc918e91ijM9uc9CgHxD8gIg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wy97C6Pm;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QiuSQnW2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3D09606A6B4
-	for <mptcp@lists.linux.dev>; Thu, 17 Dec 2026 16:50:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D74F606A332;
+	Thu, 17 Dec 2026 19:14:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wy97C6Pm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0ED0F1F000D9;
-	Thu, 17 Dec 2026 16:50:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QiuSQnW2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 965E21F000D9;
+	Thu, 17 Dec 2026 19:14:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797526227;
-	bh=T95E1da5d2RJhdqBmt+pAsr6E+2n/z13cJqDBj9dZp0=;
+	s=k20260515; t=1797534873;
+	bh=h8rIUTVL1LJr81q45cIX6fPVq/verzcyTtUm0v9AwSU=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=Wy97C6PmHM1cyz6M/DQWJ+wlNovi6tyAuDgkH1ecKmITeldiSvDSNiDWKVsvct8yb
-	 7WCp1CsiS6kcw3UFKLgbF4zsWZ228jiN/RVgU7Pd92aEK40TrptCKnUYoB3Zz45Mas
-	 5np9WvTz7hdnYtRoPiN9E00xugLzi8J7iTXwRhCch2TnZ1FqvgR/gBbmiDDxTr7MpR
-	 FEvPaPR9nxkw5C1WFARd6Nr/dJjkSNHpsVW1At0PJDr2ueZhy8PjFZaYq2mAt9AMi2
-	 80rSeZwKCOJUxhyPW+9O3BCrWtw8nmU+T+SZHYlx6H16RusWV5BomUsmAtPD0RLnXW
-	 Hvij/MlWfS++Q==
-Message-ID: <481f69d3-dcbd-4428-8ed2-9ae10de47f3d@kernel.org>
-Date: Thu, 17 Dec 2026 17:50:25 +0100
+	b=QiuSQnW2Kk3fRaq3U26Ve1fIXS7bXtjldzn1cEVcVqQSRoocVc2xvDC18mvg9N/cq
+	 fSHDmog9j1tpamdqawi3VyiOnUprZAnRq1xtrLRVDoriSqNQQg8nQAlk2Q15hOyZyl
+	 4zy7M/WiI3bEVll31eHtb7OQEpKP5YPm4GfI08dTa7CQ0Mftfzpr0VZbMOlk1sCSpR
+	 k9jEtHiz+H9LyorOy5ixB9EIQs7k4hoysXY93hvHTi5wtWmFovFxlt+nygFTwU5pwp
+	 qL8aPMZNP6jXpvBqefyHp5RHnZxQbLh4RSROLALu8vlLsev2M+yXNKhOidbltW/4xM
+	 67ilpI8zMAtiQ==
+Message-ID: <2b91e113-b251-4e6f-96f9-056b4f9af28c@kernel.org>
+Date: Thu, 17 Dec 2026 20:14:27 +0100
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -52,12 +52,15 @@ List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird Beta
-Subject: Re: [PATCH net v5 0/3] mptcp token hash ordering and token 0 lookups
+Subject: Re: [PATCH net-next 04/13] mptcp: fastopen: keep listeners and
+ connections
 Content-Language: fr
-To: Hang Nan <2122295973@qq.com>
-Cc: mptcp@lists.linux.dev
-References: <20261116145829.96849-1-2122295973@qq.com>
- <tencent_F83D2E71F8533412D7D7477A7ED9F6459B06@qq.com>
+To: netdev-bot+sashiko@kernel.org
+Cc: martineau@kernel.org, geliang@kernel.org, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
+ horms@kernel.org, fw@strlen.de, netdev@vger.kernel.org, mptcp@lists.linux.dev
+References: <20261214-net-next-mptcp-misc-non-urgent-fixes-7-5-v1-4-93da7d8d2e37@kernel.org>
+ <179749012496.3147.16366683047493818101@kernel.org>
 From: Matthieu Baerts <matttbe@kernel.org>
 Autocrypt: addr=matttbe@kernel.org; keydata=
  xsFNBFXj+ekBEADxVr99p2guPcqHFeI/JcFxls6KibzyZD5TQTyfuYlzEp7C7A9swoK5iCvf
@@ -103,19 +106,49 @@ Autocrypt: addr=matttbe@kernel.org; keydata=
  JY6dglzGKnCi/zsmp2+1w559frz4+IC7j/igvJGX4KDDKUs0mlld8J2u2sBXv7CGxdzQoHaz
  lzVbFe7fduHbABmYz9cefQpO7wDE/Q==
 Organization: NGI0 Core
-In-Reply-To: <tencent_F83D2E71F8533412D7D7477A7ED9F6459B06@qq.com>
+In-Reply-To: <179749012496.3147.16366683047493818101@kernel.org>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-Hi Hang Nan,
+Hello,
 
-(-Cc all except MPTCP ML)
+On 17/12/2026 07:48, netdev-bot+sashiko@kernel.org wrote:
 
-On 20/11/2026 13:17, Hang Nan wrote:
-> thanks, all points taken.  v6 is prepared but not sent: I will wait for
-> Netdev Sashiko to finish, as you asked.
+>> diff --git a/net/mptcp/protocol.c b/net/mptcp/protocol.c
+>> index 25d58e8a0e958..a98b0a4abc6fa 100644
+>> --- a/net/mptcp/protocol.c
+>> +++ b/net/mptcp/protocol.c
+>> @@ -1938,11 +1938,14 @@ static int mptcp_sendmsg_fastopen(struct sock *sk, struct msghdr *msg,
+>>  		 */
+>>  		if (ret && ret != -EINPROGRESS && ret != -ERESTARTSYS && ret != -EINTR)
+>>  			*copied_syn = 0;
+>> -	} else if (ret && ret != -EINPROGRESS) {
+>> +	} else if (ret && ret != -EINPROGRESS && sk->sk_state != TCP_LISTEN &&
+>> +		   sk->sk_socket->state != SS_CONNECTED) {
+> 
+> [Severity: High]
+> 
+> The commit message gives this reason for the skip:
+> "__inet_stream_connect() returned without trying to disconnect them".
+> The same is true for other socket states. With this 
 
-Regarding this v6: is it still needed? Do you still plan to send it?
+(...)
+
+> Could the retry be gated on whether a disconnect was actually tried and
+> failed? __inet_stream_connect() sets SS_DISCONNECTING exactly when its
+> disconnect fails:
+
+Yes, this is what is done in "mptcp: fastopen: no disconnect on early
+errors", a follow-up patch that will be sent later. The cases mentioned
+here are not regressions: before this patch, the disconnect was retried
+after any error. No need for a new version.
+
+(...)
+
+> If the socket is kept in the deferred case, does mptcp_sendmsg_fastopen()
+> also need to stop clearing DEFER_CONNECT on the msk every time?
+
+Yes, this is also done in this follow-up patch.
 
 Cheers,
 Matt
