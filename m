@@ -1,49 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797505727;
-	b=atiKJqta2w8N2sN3ghORjs0j0gfvmPGjhLRX1LjpPaqG8AXtmx+r/NB0lqk0c8N6fKga
-	 10U7CpdpTlccIOwmDiyao6dX2wRxLnsGgfVqMWQtF7M+z07EQ6Y8M9ErwsDrJcwaduWgl
-	 5ksfXyBC51DjUDYozDUMZiiJkWPurUnEoxHRHG3/Av9wNy+g+cTpwypGdg5isW5c16rFF
-	 KE2U/T9K6X0XjMuYgsusDH0jn90DX5L0HHVLYsdz52PeuN2zBoFhsgLONE4ifdvynPiCT
-	 GTiFZSnsze8Nqx2bS6UDpNowIby9DDMFtlkXjnSk8C2YaUApYpOCgZQA5CIymLcHKTQ==
+	t=1797506666;
+	b=cEmH+DcTMoBkKrbqCBUmukhj8xB3O0sDBZA0IfmgQKPQkTmJIRuYQos3/KsQmxDAOym9
+	 Gdb0vRzP1wl44u/7x/SgCrTR3lg6PktOvuAPZScSzNghBDqzhkcilJsdLPihBo7o9I/XA
+	 1SJt7pPTym1ve6gleetQTF5m7hmVcFkz2YtZLiq7JugQu3IKy1bHN0fBjJsFfOaj282MV
+	 N42AdAxY49Nyxsi7Ww6MjfBBGMMiXus0cm1cOf6zQfTO/1sFhrKUt3t7FcNHwdlXwE9Te
+	 QJtQerYHwMkj7KHWKWWIynEWUFzAg8tQgCzBoTCf7zOBS+RVmY5YpEGCaZuRvmlwbMg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797505727;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=z8llj4Xlkp/MKIBb4PDznFHYQ5D8dA3lnFgF37XxUIE=;
-	b=5SVgHLXYC8E9dyd1OVqbgv8GahP00o9GrKq+DQ372iEN1ycZo13VHH2Q5IDLD+nURduz
-	 QGPDIB04hgDGwS9qiyugS8voLwSFtSJCDwlZ3Kb0Nceo0fiAzYRM0SaDd5feDCwwAhrB5
-	 6XhbuEobIp+zf2neORyxIT8oXMavopgseM7rgJVEC/qGrWenknj9wAjspBrBR23sEb/Su
-	 z+FCMgaIa5FFtY+0Sijqdi6WnN+8SAJRHUx+UemFmQR6oxUuO2g3j13hgSoLeUSxi/TW4
-	 5rz1Tc9OSnR1dpiyCdWo19bMbSP3z5g/f0mdA9wqwMdGDkbWnxUcv6V39+GjZzqNwsA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797506666;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=Jqv9c4ihF8Dm3Vk1cIcSLAg4f7ewePT4/E/MYisICOk=;
+	b=L/yGSzmOScmimmZT3ipPg4JyIIa34f3euDt4eMotgU5OXaazii1TU76U3B/JdDAyyb6z
+	 hwNlAlGs91e49L6QZKvF3ysGX6Fq4gHbxZdtMaAiML4ajck/EKgo4of4kSfgmFkyqZl6L
+	 RbGGCa8GmE+HrmJCAtKe01G73MCrzfU/9r9AnnAVR3E5rhR8tY/esZFTw186uNRspcT40
+	 U11JWuFtHeoQ5uqklQ74NLUpQ+1uMUarmhif4GuyGIguX06NCl3BzREZdFOWHRyt5IO89
+	 iFXOwDGmiWWxmD+HnWnnxKVVLoQP64NgKZHqLGA9euHkIlM+gXopPqH35ZpaSWIwShg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J9YhR9VW;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oWyeO7bm;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C517606A32C
-	for <mptcp@lists.linux.dev>; Thu, 17 Dec 2026 11:08:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2EB9606A32D
+	for <mptcp@lists.linux.dev>; Thu, 17 Dec 2026 11:24:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J9YhR9VW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 19A2E1F00936;
-	Thu, 17 Dec 2026 11:08:45 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oWyeO7bm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9757A1F00936;
+	Thu, 17 Dec 2026 11:24:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797505726;
-	bh=z8llj4Xlkp/MKIBb4PDznFHYQ5D8dA3lnFgF37XxUIE=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=J9YhR9VWuR5IG9AtTVf0yjYjAQB1Wy1zJxO9+65p7fcmnYmuP2fFvnRkyiuUHbCBR
-	 dp4BUEi47rr6HIaa/Bvq7L2nudVOg121YvcaNURcoEOabH05Kz6oRBdb2oaTEIzuC7
-	 yXoYaI8sYiEyuhuB61G/N31WSwORfW8jEGFDOtMoMw1PzYLEuj8y51KeEdC2tXP3Om
-	 SMjG/YjfQg+b9TiptSNSeODxWDXONqjdv4k0zzGkCp36yhNmAdgbqFl3kznTZwQ8I1
-	 0p7yg6kc5/JdO2HVMzlhgEtxa09O2ezYR9TFy/BQ0ENEXT9yr5ZX9X7K6Daq7CZbm2
-	 UvsasLH578yCw==
-From: "Matthieu Baerts (NGI0)" <matttbe@kernel.org>
-Date: Thu, 17 Dec 2026 12:08:30 +0100
-Subject: [PATCH mptcp-next v4 6/6] mptcp: pm: kernel: avoid
- mptcp_pm_is_userspace checks
+	s=k20260515; t=1797506666;
+	bh=Jqv9c4ihF8Dm3Vk1cIcSLAg4f7ewePT4/E/MYisICOk=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=oWyeO7bmG6ARKgN7wMdlFeG0l5zGWXIC8SPSuLNPYcRzE3dE9KaBj1SMJHZHg2RxS
+	 xi4yUs3Uck5Dt3Ni12yzQKP8xeI4xfCwtAvwqWLF6Gdp0thH5Lg84gc0uQHR6FDDVa
+	 yfdWkQBQsWU4Qz0ZgAz5JRfj6W9i+3QPG0wjDmtSxWVG7RLuV/POh0VTiYCSD35+Lj
+	 j0MM9X7adymrVVaG6F3dZm5zN14/LPiK/EkFbI/5EOeMH2x2ioDFwtDM0x9n3ZwsdB
+	 J/v6NDvlarj+YpCIAXWZReV6eRQLL+HXP8L63d9StaRbZq2lCg6tre2tTR5ZtAKgWi
+	 0yRQLpjKa+K2A==
+Message-ID: <sashiko-outbox-275131@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH mptcp-next v4 1/6] mptcp: no longer fully_established
+ after a fallback
+Reply-To: sashiko-reviews@lists.linux.dev
+To: =?utf-8?b?TWF0dGhpZXUgQmFlcnRzIChOR0kwKQ==?= <matttbe@kernel.org>, "MPTCP
+ Linux" <mptcp@lists.linux.dev>
+In-Reply-To: <20261217-mptcp-reset-mpj-early-v4-1-a171e6dc2bfc@kernel.org>
+References: <20261217-mptcp-reset-mpj-early-v4-0-a171e6dc2bfc@kernel.org>
+ <20261217-mptcp-reset-mpj-early-v4-1-a171e6dc2bfc@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -53,85 +61,78 @@ List-Unsubscribe: <mailto:mptcp+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261217-mptcp-reset-mpj-early-v4-6-a171e6dc2bfc@kernel.org>
-References: <20261217-mptcp-reset-mpj-early-v4-0-a171e6dc2bfc@kernel.org>
-In-Reply-To: <20261217-mptcp-reset-mpj-early-v4-0-a171e6dc2bfc@kernel.org>
-To: MPTCP Linux <mptcp@lists.linux.dev>
-Cc: Chenguang Zhao <chenguang.zhao@linux.dev>, 
- Gang Yan <gang.yan@linux.dev>, 
- "Matthieu Baerts (NGI0)" <matttbe@kernel.org>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2017; i=matttbe@kernel.org;
- h=from:subject:message-id; bh=neWwBuHv4RMcJbjqCedm/rQ7nIgBRSG7HDMw53cTr1M=;
- b=owGbwMvMwCVWo/Th0Gd3rumMp9WSGLKVD237/jF0uSPz9A8ruwy5fO0O3Pz/5LjDnH3nwzaES
- 20rEpn0tqOUhUGMi0FWTJFFui0yf+bzKt4SLz8LmDmsTCBDGLg4BWAim5cxMtx7rmC7svvmmu+7
- kliUA3SN1p1jlblcutMv1uWRsFhwtAkjwyxPK731/5+5qZzNMznwsXXpsYDroX/dE78wV9lMuFB
- QzAMA
-X-Developer-Key: i=matttbe@kernel.org; a=openpgp;
- fpr=E8CB85F76877057A6E27F77AF6B7824F4269A073
+Date: Thu, 17 Dec 2026 11:24:26 +0000
 
-It is strange to see them in the kernel code, plus it is more logical
-that way: only do in-kernel PM specific for this PM.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] mptcp: write-write race on fully_established in
+  __mptcp_try_fallback()
+--
 
-Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
----
-v2: new
----
- net/mptcp/pm_kernel.c | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+commit da9762f46e2ccabe709fffc55c9b843fdc2824fb
+Author: Matthieu Baerts (NGI0) <matttbe@kernel.org>
 
-diff --git a/net/mptcp/pm_kernel.c b/net/mptcp/pm_kernel.c
-index 9002109f8235..0c88ef566884 100644
---- a/net/mptcp/pm_kernel.c
-+++ b/net/mptcp/pm_kernel.c
-@@ -982,7 +982,7 @@ static int mptcp_nl_add_subflow_or_signal_addr(struct net *net,
- 		struct mptcp_addr_info mpc_addr;
- 
- 		if (!READ_ONCE(msk->fully_established) ||
--		    mptcp_pm_is_userspace(msk))
-+		    !mptcp_pm_is_kernel(msk))
- 			goto next;
- 
- 		/* if the endp linked to the init sf is re-added with a != ID */
-@@ -1108,7 +1108,7 @@ static int mptcp_nl_remove_subflow_and_signal_addr(struct net *net,
- 		bool remove_subflow;
- 
- 		if (!READ_ONCE(msk->fully_established) ||
--		    mptcp_pm_is_userspace(msk))
-+		    !mptcp_pm_is_kernel(msk))
- 			goto next;
- 
- 		lock_sock(sk);
-@@ -1156,7 +1156,7 @@ static int mptcp_nl_remove_id_zero_address(struct net *net,
- 
- 		if (list_empty(&msk->conn_list) ||
- 		    !READ_ONCE(msk->fully_established) ||
--		    mptcp_pm_is_userspace(msk))
-+		    !mptcp_pm_is_kernel(msk))
- 			goto next;
- 
- 		mptcp_local_address((struct sock_common *)msk, &msk_local);
-@@ -1304,7 +1304,7 @@ static void mptcp_nl_flush_addrs_list(struct net *net,
- 		struct sock *sk = (struct sock *)msk;
- 
- 		if (READ_ONCE(msk->fully_established) &&
--		    !mptcp_pm_is_userspace(msk)) {
-+		    mptcp_pm_is_kernel(msk)) {
- 			lock_sock(sk);
- 			mptcp_pm_flush_addrs_and_subflows(msk, rm_list, NULL);
- 			release_sock(sk);
-@@ -1520,7 +1520,7 @@ static void mptcp_pm_nl_set_flags_all(struct net *net,
- 
- 		if (list_empty(&msk->conn_list) ||
- 		    !READ_ONCE(msk->fully_established) ||
--		    mptcp_pm_is_userspace(msk))
-+		    !mptcp_pm_is_kernel(msk))
- 			goto next;
- 
- 		lock_sock(sk);
+mptcp: no longer fully_established after a fallback
 
--- 
-2.55.0
+This patch clears msk->fully_established when __mptcp_try_fallback() falls
+back to TCP, and updates comments at mptcp_is_fully_established() call site=
+s.
 
+> diff --git a/net/mptcp/protocol.c b/net/mptcp/protocol.c
+> index 14fca55d46199..963e4b842cd69 100644
+> --- a/net/mptcp/protocol.c
+> +++ b/net/mptcp/protocol.c
+> @@ -94,6 +94,7 @@ bool __mptcp_try_fallback(struct mptcp_sock *msk, int f=
+b_mib)
+>  		return false;
+>  	}
+> =20
+> +	WRITE_ONCE(msk->fully_established, false);
+>  	msk->allow_subflows =3D false;
+>  	set_bit(MPTCP_FALLBACK_DONE, &msk->flags);
+>  	clear_bit(MPTCP_RTX_ENABLED, &msk->flags);
+
+[Severity: Low]
+Can this clear of msk->fully_established race with
+__mptcp_subflow_fully_established() and be permanently reverted to true?
+
+__mptcp_try_fallback() clears msk->fully_established under msk->fallback_lo=
+ck,
+whereas check_fully_established() calls __mptcp_subflow_fully_established()
+under mptcp_data_lock(sk) without taking msk->fallback_lock or re-checking
+__mptcp_check_fallback(msk).
+
+While an active MP_JOIN subflow ssk2 is in TCP_SYN_SENT,
+msk->allow_infinite_fallback is still true and remote_key_valid is already
+set with ssn_offset =3D=3D 0.  A RST|ACK on ssk2 with seq =3D=3D 1 and a DS=
+S option
+with A=3D1 can race with fallback on the initial subflow ssk1:
+
+CPU0 (ssk1)                     CPU1 (ssk2, TCP_SYN_SENT)
+                                tcp_rcv_synsent_state_process()
+                                  tcp_reset()
+                                    mptcp_incoming_options()
+                                      __mptcp_check_fallback() =3D=3D false
+                                      check_fully_established()
+__mptcp_try_fallback()
+  lock(&msk->fallback_lock)
+  msk->fully_established =3D false
+  set_bit(MPTCP_FALLBACK_DONE)
+  unlock(&msk->fallback_lock)
+                                      mptcp_data_lock(sk)
+                                      __mptcp_subflow_fully_established()
+                                        msk->fully_established =3D true
+                                          <-- overwrites false
+                                      mptcp_data_unlock(sk)
+
+Because the two writers hold disjoint locks, msk->fully_established stays
+true for the rest of the fallen-back connection, defeating the early-bail
+checks in mptcp_finish_join(), __mptcp_subflow_connect(), and later PM
+helpers that rely on mptcp_is_fully_established().
+
+Should __mptcp_subflow_fully_established() take msk->fallback_lock and skip
+setting msk->fully_established when __mptcp_check_fallback(msk) is true?
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217-mptcp-rese=
+t-mpj-early-v4-0-a171e6dc2bfc@kernel.org?part=3D1
