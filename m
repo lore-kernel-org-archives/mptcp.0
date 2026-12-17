@@ -1,84 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.241
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797484999;
-	b=gqt+6xdgSSxEO76U9Pdt0Bw7MsJPeXqk53AeUHj11AAhxBt0AVCph48YzhW9/dpv0KAg
-	 bycOd/XPPOaaYwzKO0fCdbxFEaEq9BifT/GpnXCbiuAEy2pd7zg5bia3LBrw4/NtSxFhF
-	 9lYhOp2Fh/Rh1yPuqkZ+S0XK87uEWs+pMq8A7HKAhOUm7I4gGOc7/X2NXSMD8tXPdo04s
-	 B/i1CBC6mM/EgyZalyYZ9faI2g+mmAWLN+Lg/GJPSwKgRjILGXDWwCUpRfTu8NHmI8Wkr
-	 KeEFo2FF+G8M5dTZbr8Sx1aDlNYe4M+GD+Rph3zDIuHnFcFVaBUqpLKmhrZ2jqJRSCA==
+	t=1797490126;
+	b=rmqA7QvjmGPRj5NtPuPYqESVyJAEsAkBBrxVxPS6r5KSCkr8bJI7XGI0nM8u8ExUs0uy
+	 RXeTsU69vZRSewaTxx0Lo7URmoWUwCMc4AFgNNAmPuoIY4DgwpgE0tuanDuOIrul3dv0x
+	 4PO1fp0GelM5Ss0Id6kF/nwic1D+T3Dla58GFDmbt4MC4p69aD7ZiLkpF05xlGyoYLUMe
+	 K2e+pFTEwjEa8+YEPQnh1tlH6iihv7vH/7frtvKVrlAUgrMxZPMZFlO+RJeX8TIhI0Ud7
+	 FeG3aERUCHnNSPVXBQrkFygeK1F5qVtaVYfYV5KHaa5KIk6v/AKH9si0Mnua6O+O1lg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797484999;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=b69raZGgBmFshKe28/YuHbSM6frSFOFrwMXPre3hzbk=;
-	b=UdwiljwkqjI2eamnz88IcJo6/tChNPEFZtix0NbKeqC4qJFR4XfaqurEJr4voyPFHz5K
-	 UVx24RAr6DhAuj/M5hUV0NbNNJwpyxulXAMeQlRi7ODdWsQmGf5Z0s14K4S2UL/eavtBY
-	 uO0MkIoto6wnhVYhhPI/xPMkjHLq+4dh8LXw18UboFNmn8SW0Y8Sbl/59puX3acHmm7/A
-	 RfP27+ghJVwO8R1/d7RrIqIElrZwy36x1ru+l1PghJbpq7uLeS7LXw3jMr47Trbl3EMC9
-	 slnS7NVqanWIv+nyT/r+pICNhxS4TxbL0xVUKbp65QcmFhw603V26IZNiP7bdBpA6cQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797490126;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=uWQJOprIMeElNJu+cdYNsNVCzx3AC1EbzFg2+IZmv9Q=;
+	b=Q7B8qKtF1x/ySd8UH6QyinF6KQzkzBg+oPz5TTFZW2/tpXU6Nc7ViWw3pf5gQe7Hw17O
+	 i8A0ZmhcqD8QNvFRGE7S2Z28lkPlSg9anSTxSMXSauT9HCfPUDPOpCOi0FSwSa8CBvzjz
+	 WHAvO73ohQgO7wuhlxy3MBTH3sD4rt+pIr04jyNhXSU2kum811sT9NSjX0NGH/qmFSuO5
+	 EVUXr6A9WvLtVY5yBGV8Wu4pbmjPLo0iq7U1EYiA//F3jzQ1wguIV8b9DmKoip193KLB/
+	 RqW6oUllO5a1f9cr7vwzXF7QrN60t139la7t2oL5vW4cW5VQL6dSAeC1GRnkG1DlS8A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=nLBgE5gr;
-	arc=none smtp.remote-ip=95.215.58.241
-Received: from mta1.migadu.com (out-241.mta1.migadu.com [95.215.58.241])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bgJs5bkf;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 061E5606A320
-	for <mptcp@lists.linux.dev>; Thu, 17 Dec 2026 05:23:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 061E5606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75930606A31D;
+	Thu, 17 Dec 2026 06:48:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=nLBgE5gr
-X-Envelope-To: mptcp@lists.linux.dev
-DKIM-Signature: a=rsa-sha256; bh=/unVOZWZeUaVMq0a5AFj4JIRX2VryFT9ZBuobFWbMaU=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797484994; v=1; x=1798089794;
- b=nLBgE5grtCnFhRz3g0hmKrLIWTHplEEd6XB+GpDP31V4OCA/dTtgGlHNJbsV0lU0nN1HYZx8
- FtWVC+OPrp9KQKdc4QS9PdEStBA45ugnenk2C9xHBVFhKcRgBj3Roo/RqwEXzwkyUarKfeACg6P
- JG8bziufiOvrWHLSMFlc5qwg=
-X-Envelope-To: mptcp@lists.linux.dev
-Received: by smtp.migadu.com with ESMTPS id 345a49fa360e370d;
-	Thu, 17 Dec 2026 05:23:14 +0000
-X-Mizu-Trace-ID: 345a49fa360e370d
-X-Migadu-Flow: FLOW_OUT
-From: Jiayuan Chen <jiayuan.chen@linux.dev>
-To: netdev@vger.kernel.org,
-	mptcp@lists.linux.dev,
-	kuniyu@google.com,
-	matttbe@kernel.org,
-	pabeni@redhat.com
-Cc: Jiayuan Chen <jiayuan.chen@linux.dev>,
-	Mat Martineau <martineau@kernel.org>,
-	Geliang Tang <geliang@kernel.org>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	John Fastabend <john.fastabend@gmail.com>,
-	Stanislav Fomichev <sdf@fomichev.me>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Song Liu <song@kernel.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	Neal Cardwell <ncardwell@google.com>,
-	bpf@vger.kernel.org
-Subject: [PATCH net-next v1] bpf: tcp: Support MPTCP listener fallback in bpf_sk_assign_tcp_reqsk()
-Date: Thu, 17 Dec 2026 13:22:53 +0800
-Message-ID: <20261217052255.182931-1-jiayuan.chen@linux.dev>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bgJs5bkf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6358D1F00936;
+	Thu, 17 Dec 2026 06:48:45 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797490126;
+	bh=uWQJOprIMeElNJu+cdYNsNVCzx3AC1EbzFg2+IZmv9Q=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=bgJs5bkfJwCgBPnCjbCvJ+VnMw5pwFiSZdmijKcncy20pg/xODJ3UqYmuPE0WRxiV
+	 DKmj6wmnHxcn0eeAhqZn/02RmF/k5mvoo3UAuXQXJAAjimFu9O1OusZ39OL1iQJfDp
+	 /Eh77S3QFBAguupJ/uHv2qKGsVN1gwS7cEkHg8EgXYaglp8iBXCDX40toZvycd6kVu
+	 zj3rXGXqvSTmhasU5sGvzV6y9nluB3th9vSmyFKzoSwWCBZMqNjhvwxydByhcizXq2
+	 l/rQo3+SDCO4wlrV8NRrqshNQ+oey3Rl9X4oqnBXCup9NE7N3dtPd1joxysIfpNyb9
+	 /xbwITsNU4Raw==
+Subject:
+ Re: [PATCH net-next 04/13] mptcp: fastopen: keep listeners and connections
+From: netdev-bot+sashiko@kernel.org
+To: matttbe@kernel.org
+Cc: martineau@kernel.org, geliang@kernel.org, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
+ horms@kernel.org, fw@strlen.de, netdev@vger.kernel.org, mptcp@lists.linux.dev
+Date: Thu, 17 Dec 2026 06:48:44 +0000
+Message-ID: <179749012496.3147.16366683047493818101@kernel.org>
+In-Reply-To: <20261214-net-next-mptcp-misc-non-urgent-fixes-7-5-v1-4-93da7d8d2e37@kernel.org>
+References: <20261214-net-next-mptcp-misc-non-urgent-fixes-7-5-v1-4-93da7d8d2e37@kernel.org>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -88,137 +63,143 @@ List-Unsubscribe: <mailto:mptcp+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-We are deploying BPF SYN Cookie.  The cookie in the ACK is validated
-and decoded by a BPF prog at tc, and the kernel creates the reqsk from
-what the prog passes to bpf_sk_assign_tcp_reqsk().
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-bpf_sk_assign_tcp_reqsk() returns -EINVAL for an MPTCP listener.
-Go uses MPTCP by default for ListenConfig on Linux since 1.24, and
-such a listener is expected to fall back to TCP when the client does
-not use MPTCP.  So these applications cannot work with BPF SYN Cookie.
+Critical: 0 · High: 1 · Medium: 0 · Low: 0
 
-With BPF SYN Cookie, SYN-ACK is not sent by the kernel and MPTCP is
-not negotiated, so the child should fall back to TCP.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-An MPTCP listener can already take a TCP reqsk with is_mptcp 0.
-subflow_syn_recv_sock() and subflow_ulp_clone() check is_mptcp first
-and fall back to TCP without reading the MPTCP part of the reqsk.
+- [High] In mptcp_sendmsg_fastopen() (net/mptcp/protocol.c), the new
+  condition decides whether to retry the disconnect with an exclusion…
 
-So allow an MPTCP listener in the kfunc and keep allocating a TCP
-reqsk.  In cookie_tcp_reqsk_init(), leave is_mptcp 0 for a BPF reqsk
-and do not call mptcp_subflow_init_cookie_req().
+--
 
-Commit 84050f6a6892 ("tcp: do not pass a BPF reqsk to an MPTCP
-listener") drops the ACK in cookie_bpf_check() if reuseport picks an
-MPTCP listener, because mptcp_subflow_init_cookie_req() would write
-past the TCP reqsk.  It is not called for a BPF reqsk now, so the drop
-is not needed.
+mptcp: fastopen: keep listeners and connections
 
-A listener created by the in-kernel PM is also an MPTCP listener, but
-it is only for MP_JOIN and BPF SYN Cookie should not be used with it.
-Add mptcp_subflow_pm_listener() and return -EINVAL for it in the
-kfunc.
+This commit changes mptcp_sendmsg_fastopen() so it no longer retries the
+disconnect when the msk is a listener or the socket is SS_CONNECTED. A
+failed sendmsg() with MSG_FASTOPEN then no longer closes a listener or
+drops data still to be read on a connection closed by both sides. The
+aim is to behave like plain TCP, which leaves these sockets alone.
 
-Another option was to allocate an MPTCP reqsk with mp_capable 0 in the
-kfunc, like a SYN without MP_CAPABLE.  It needs a new alloc helper
-that initialises the MPTCP part for the destructor, and a check for
-!CONFIG_MPTCP_IPV6, so the TCP reqsk is simpler.
+> diff --git a/net/mptcp/protocol.c b/net/mptcp/protocol.c
+> index 25d58e8a0e958..a98b0a4abc6fa 100644
+> --- a/net/mptcp/protocol.c
+> +++ b/net/mptcp/protocol.c
+> @@ -1938,11 +1938,14 @@ static int mptcp_sendmsg_fastopen(struct sock *sk, struct msghdr *msg,
+>  		 */
+>  		if (ret && ret != -EINPROGRESS && ret != -ERESTARTSYS && ret != -EINTR)
+>  			*copied_syn = 0;
+> -	} else if (ret && ret != -EINPROGRESS) {
+> +	} else if (ret && ret != -EINPROGRESS && sk->sk_state != TCP_LISTEN &&
+> +		   sk->sk_socket->state != SS_CONNECTED) {
 
-Note that the fallback is counted in MPCapableFallbackACK.
+[Severity: High]
 
-Signed-off-by: Jiayuan Chen <jiayuan.chen@linux.dev>
----
- include/net/mptcp.h   | 6 ++++++
- net/core/filter.c     | 7 +++++--
- net/ipv4/syncookies.c | 6 +++---
- net/mptcp/subflow.c   | 6 ++++++
- 4 files changed, 20 insertions(+), 5 deletions(-)
+The commit message gives this reason for the skip:
+"__inet_stream_connect() returned without trying to disconnect them".
+The same is true for other socket states. With this exclusion list,
+can those states still reach mptcp_disconnect()?
 
-diff --git a/include/net/mptcp.h b/include/net/mptcp.h
-index 53ec88673368..d9e1d1be50fb 100644
---- a/include/net/mptcp.h
-+++ b/include/net/mptcp.h
-@@ -226,6 +226,7 @@ int mptcp_subflow_init_cookie_req(struct request_sock *req,
- struct request_sock *mptcp_subflow_reqsk_alloc(const struct request_sock_ops *ops,
- 					       struct sock *sk_listener,
- 					       bool attach_listener);
-+bool mptcp_subflow_pm_listener(const struct sock *ssk);
- /* Caller must hold an RCU read-side lock. */
- void mptcp_subflow_reqsk_clone(struct request_sock *req,
- 			       struct request_sock *new_req);
-@@ -320,6 +321,11 @@ static inline struct request_sock *mptcp_subflow_reqsk_alloc(const struct reques
- 	return NULL;
- }
- 
-+static inline bool mptcp_subflow_pm_listener(const struct sock *ssk)
-+{
-+	return false;
-+}
-+
- /* Caller must hold an RCU read-side lock. */
- static inline void mptcp_subflow_reqsk_clone(struct request_sock *req,
- 					     struct request_sock *new_req)
-diff --git a/net/core/filter.c b/net/core/filter.c
-index 0b53d44f6f26..a12d51aba9f3 100644
---- a/net/core/filter.c
-+++ b/net/core/filter.c
-@@ -12710,8 +12710,11 @@ __bpf_kfunc int bpf_sk_assign_tcp_reqsk(struct __sk_buff *s, struct sock *sk,
- 		return -EINVAL;
- 	}
- 
--	if (sk->sk_type != SOCK_STREAM || sk->sk_state != TCP_LISTEN ||
--	    sk_is_mptcp(sk))
-+	if (sk->sk_type != SOCK_STREAM || sk->sk_state != TCP_LISTEN)
-+		return -EINVAL;
-+
-+	/* PM listener is only for MP_JOIN */
-+	if (sk_is_mptcp(sk) && mptcp_subflow_pm_listener(sk))
- 		return -EINVAL;
- 
- 	if (attrs->mss < min_mss)
-diff --git a/net/ipv4/syncookies.c b/net/ipv4/syncookies.c
-index f39600ee3f17..89a43d330dd8 100644
---- a/net/ipv4/syncookies.c
-+++ b/net/ipv4/syncookies.c
-@@ -296,7 +296,8 @@ static int cookie_tcp_reqsk_init(struct sock *sk, struct sk_buff *skb,
- 	treq->syn_ect_snt = 0;
- 
- #if IS_ENABLED(CONFIG_MPTCP)
--	treq->is_mptcp = sk_is_mptcp(sk);
-+	/* BPF reqsk is a TCP one and falls back to TCP */
-+	treq->is_mptcp = sk_is_mptcp(sk) && !req->syncookie;
- 	if (treq->is_mptcp)
- 		return mptcp_subflow_init_cookie_req(req, sk, skb);
- #endif
-@@ -312,8 +313,7 @@ struct request_sock *cookie_bpf_check(struct sock *sk, struct sk_buff *skb)
- 	skb->sk = NULL;
- 	skb->destructor = NULL;
- 
--	/* reuseport can pick an MPTCP listener: req is too small for it */
--	if (sk_is_mptcp(sk) || cookie_tcp_reqsk_init(sk, skb, req)) {
-+	if (cookie_tcp_reqsk_init(sk, skb, req)) {
- 		reqsk_free(req);
- 		req = NULL;
- 	}
-diff --git a/net/mptcp/subflow.c b/net/mptcp/subflow.c
-index 3c2aff563575..be2844db7e10 100644
---- a/net/mptcp/subflow.c
-+++ b/net/mptcp/subflow.c
-@@ -793,6 +793,12 @@ struct request_sock *mptcp_subflow_reqsk_alloc(const struct request_sock_ops *op
- }
- EXPORT_SYMBOL(mptcp_subflow_reqsk_alloc);
- 
-+/* A listener created by the in-kernel PM only accepts MP_JOIN */
-+bool mptcp_subflow_pm_listener(const struct sock *ssk)
-+{
-+	return READ_ONCE(mptcp_subflow_ctx(ssk)->pm_listener);
-+}
-+
- /* validate hmac received in third ACK */
- static bool subflow_hmac_valid(const struct mptcp_subflow_request_sock *subflow_req,
- 			       const struct mptcp_options_received *mp_opt)
+tcp_sendmsg_fastopen() can return early, before it calls
+__inet_stream_connect():
+
+net/ipv4/tcp.c:tcp_sendmsg_fastopen() {
+	...
+	    (uaddr && msg->msg_namelen >= sizeof(uaddr->sa_family) &&
+	     uaddr->sa_family == AF_UNSPEC))
+		return -EOPNOTSUPP;
+	if (tp->fastopen_req)
+		return -EALREADY; /* Another Fast Open is in progress */
+	...
+	if (unlikely(!tp->fastopen_req))
+		return -ENOBUFS;
+	...
+}
+
+__inet_stream_connect() can also return -EINVAL for msg_namelen < 2
+without calling disconnect. In the deferred case, tcp_connect() has
+already sent the SYN by then.
+
+The first case is a pending deferred TFO connect:
+
+- TCP_FASTOPEN_CONNECT is set on the first subflow and a cookie is
+  cached.
+- connect() leaves the msk in TCP_SYN_SENT, with DEFER_CONNECT copied
+  from the ssk in mptcp_connect(), and the socket in SS_CONNECTING.
+- A later sendto() to an AF_UNSPEC address fails early, as does a
+  -ENOBUFS allocation failure.
+
+The error passes all the new checks. msk->fastopening is 0 again, so
+mptcp_disconnect() succeeds:
+
+mptcp_sendmsg_fastopen()
+  tcp_sendmsg_fastopen(ssk) -> -EOPNOTSUPP
+  inet_clear_bit(DEFER_CONNECT, sk)
+  mptcp_disconnect(sk, 0)
+    msk -> TCP_CLOSE, subflows closed
+  sk->sk_socket->state = SS_UNCONNECTED
+
+Does the next write() then fail in sk_stream_wait_connect() with -EPIPE,
+and raise SIGPIPE without MSG_NOSIGNAL? Plain TCP returns the error
+through tcp_sendmsg_locked() and keeps SYN_SENT, SS_CONNECTING and
+DEFER_CONNECT, so the next write() works.
+
+The second case is a fresh socket (TCP_CLOSE, SS_UNCONNECTED) that calls
+sendto(MSG_FASTOPEN) with an AF_UNSPEC address, or with addrlen 0 or 1.
+mptcp_disconnect() is still called here.
+
+mptcp_ca_reset() then overwrites the msk->ca_name set through
+TCP_CONGESTION with the netns default, while the first subflow keeps
+the user's choice. The PM state and flags are reset too.
+
+Later patches in the series don't change mptcp_sendmsg_fastopen()
+again, so both cases still apply at the end of the series.
+
+Could the retry be gated on whether a disconnect was actually tried and
+failed? __inet_stream_connect() sets SS_DISCONNECTING exactly when its
+disconnect fails:
+
+net/ipv4/af_inet.c:__inet_stream_connect() {
+	...
+sock_error:
+	err = sock_error(sk) ? : -ECONNABORTED;
+	sock->state = SS_UNCONNECTED;
+	sk->sk_disconnects++;
+	if (sk->sk_prot->disconnect(sk, flags))
+		sock->state = SS_DISCONNECTING;
+	goto out;
+}
+
+Comparing sk->sk_disconnects before and after tcp_sendmsg_fastopen()
+would work too. Either check would cover the listener, connected and
+pending cases at once.
+
+If the socket is kept in the deferred case, does mptcp_sendmsg_fastopen()
+also need to stop clearing DEFER_CONNECT on the msk every time?
+
+	inet_clear_bit(DEFER_CONNECT, sk);
+
+Otherwise the msk loses the bit while the ssk keeps it. The next write()
+would then wait on a connection that never sent a SYN.
+
+>  		/* The disconnect() op called by tcp_sendmsg_fastopen()/
+>  		 * __inet_stream_connect() can fail, due to looking check,
+>  		 * see mptcp_disconnect().
+>  		 * Attempt it again outside the problematic scope.
+> +		 * A listener or a connected socket is not disconnected there,
+> +		 * as with TCP.
+>  		 */
+>  		if (!mptcp_disconnect(sk, 0)) {
+>  			sk->sk_disconnects++;
+
+[ ... ]
+
 -- 
-2.43.0
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261214-net-next-mptcp-misc-non-urgent-fixes-7-5-v1-0-93da7d8d2e37%40kernel.org
