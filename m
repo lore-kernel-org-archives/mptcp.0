@@ -1,47 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797507844;
-	b=ULc6QG+aNkDPNOc3HVBax/O20DaH/+A5z24v3JTeMCrkmIpaKpmxA60KfF0VDVsXSGMH
-	 dp/GNmWM8+NF+uDSwrHv+k5ZTuxY6L2/tCu/OHojomRfWaj9EBe5cGuF6X6aTDy0KRipc
-	 z/6CLly82ApGsHBgHQCH1+LFDVumD29llGaedSPER4s8FJTpibqp+Lcph5Xp4jnCTu0si
-	 myrzt2/gchpqXJXqKxciLc0lM5NukqD0idX4wOh2MXk6YXoXlUavPgle7Iwl6TVOAkwgJ
-	 HVIjkvTxKDLYYiXPGR/2ww2us3kTz07T6CuBSKbPsI/hVTxxfAY3/Q3p6h91I+zub8A==
+	t=1797507951;
+	b=qMqeB/9RdFoc8ZY1A/eQHarL1ycnK/BE+op8pG5Qzmh+2gSAmfoh1j1CU3SQRbwoFClm
+	 8mWfr1eHCqHvGvksd6Q32ywQR3aNN7/2kcFc7gJW/YCJcW9J4YH4qQviDWCs5Zgcxkp1j
+	 G9RMA2SBQCZH5B8IBzEtPrq4YB9ouR8Kw+iWzlqzL+doE8DANN/Apfr2Zo4KJ+UWRcFp+
+	 UXx1Yx3mQ52XKEMKHAgwUlQ0nO12VyIcH0oe+BwNXDmxvISdk2F0bXce1CdvQwmPiogrn
+	 5mBcX1G1r0Isg+eT9lAHb7vSVwwBHJKidMLXWV+q6oRJhB18KsuL4prjNzDRj7ZpwRQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797507844;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:Content-Language:To:Cc:References:From:Autocrypt:Organization:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=9LDvFJb/hMoUHiPh1I1yLvRcuLJhLu64wdyfRUt00IE=;
-	b=ShtcZdbKxitC50kMmPcLVfw30jnH5pFWVXPA8oddRbMPtKCAULTKugYI+AneQulWnnI5
-	 WUo1h/wujv4gORB9cIY1qj0i8ri5GNyErfnZr7YZWUVosiZeuVPO24n6+zGPZwh9VsX5e
-	 6PxAbX6qFIiDekDj5Iv09HFiN/SlxC2Wm+ilXuoHvx0aTAjbtlH1INsFna/p83jVQjM6w
-	 8qJZK5QegNWUi1ogcBEgOO/o9p6kOUpSTk6RqhQvq6G6VU7J+TUeekc8PYZSHifZHyjTs
-	 sM5eAgydQw2tmRu2b42RiNIXCTV/WvXhlWopiVVx58dFv4Cg/5vOuk04kYQSX79OlEA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797507951;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Reply-To:
+	 In-Reply-To:References:Subject:Message-ID:Content-Transfer-Encoding:
+	 Date:MIME-Version:Content-Type;
+	bh=M324QZTZq4eV37TWWlfZTeQifmvjNdWszLf1bDoN+OY=;
+	b=rGSt5hiNBu1YsUna14xYd4YhhLI2/+ATlkSpT2HA13of1GENNXn4AvQ3WXoRyC6neUUK
+	 4jPpu0mzuhnEtOaRKA7pcmcm3q53WaNHjZMjZOHmM9dImnoAqO+lyYJ8ZKHJdFbwLmMor
+	 yYE8T5BMdm6uKhh7T4c9iTY7F3VX2olP9lR3qD0rQDZBijxZxcbNp3mhFPXHLOmQcqDgs
+	 HwmhU886GQ6sECieuRyiSW4plAlLz6jbqV7uFX20jmnZX7FnJjUSW1GY/zPk3MLliXuyx
+	 1+gh3esPvYjxPXqvlgjhcdUqZZCjfWCrSc5sYGFuLbch92rwGamkyZqKc9//+OnqfWw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l9JT6T6B;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DKFiYWqy;
+	arc=none smtp.remote-ip=209.85.210.179
+Received: from mail-pf1-f179.google.com (mail-pf1-f179.google.com [209.85.210.179])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5B3C606A31D;
-	Thu, 17 Dec 2026 11:44:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 837F3606A32C
+	for <mptcp@lists.linux.dev>; Thu, 17 Dec 2026 11:45:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 837F3606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l9JT6T6B
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 50CE71F00936;
-	Thu, 17 Dec 2026 11:44:01 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797507844;
-	bh=9LDvFJb/hMoUHiPh1I1yLvRcuLJhLu64wdyfRUt00IE=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=l9JT6T6BODFsdMqlJCAfzjqAsR9xa+KwWFh+uSnQENXjVjguCh2IzSCtNtwv1eqwU
-	 fHkjPEkZUJackJ62yWZ/uYqhkq/I1wIphwXHSAJ5dfJ02z9HifsHpv/kHjYJ3F+l5v
-	 wUjoqLwmahx2sZYyWC0xaQje4QUuxiM3jKFOZbTnL/JFN2QAtlKSh35rXTP20ZG5bD
-	 DeT7MN1WIznnVVbGFXwRoUw2MjAykoVQp1W2FpNZ58C38uuFFlIvo+/KB5QuiXNiuc
-	 AFmqNt4m11LnTaRyKWkaR8B8A5CDj/PJn6fKZjZPSMzFA370MJ3JqiFegLadvBBRLd
-	 o5kDzEr0LqUMA==
-Message-ID: <559b12e6-5c3a-421b-8c04-4aefacf03c53@kernel.org>
-Date: Thu, 17 Dec 2026 12:43:57 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DKFiYWqy
+Received: by mail-pf1-f179.google.com with SMTP id d2e1a72fcca58-8d1aec63541so273764b3a.3
+        for <mptcp@lists.linux.dev>; Thu, 17 Dec 2026 03:45:51 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797507951; x=1798112751; darn=lists.linux.dev;
+        h=content-type:mime-version:date:content-transfer-encoding:message-id
+         :subject:references:in-reply-to:reply-to:cc:to:from:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=M324QZTZq4eV37TWWlfZTeQifmvjNdWszLf1bDoN+OY=;
+        b=DKFiYWqysQejyX7PzTXFJ3rK27Sq+yucOfn69qirV30FqQW3zZ0wO3WW8coTigPjsi
+         mH8aCbQDOnbGMEE+bMUdflWfDm4qc4MeYlEH4yOuwFxstBhJj1iubPYXIoVCHQqfduqE
+         8HKne8LxZt08i+gZ4fhqQgupsKNpm9PLBbKUfOapuBCJoAKrnKqYIRlVPCpDEcjg5C28
+         d2dCM5IyHj6uPOM3gK+zRLGptKMAR7fzdtuS1HFYZSeZuXYbqbSeR/ksPzHAzIGh0xsc
+         Zv17PyYKohsTnCbyf8PW2Ce0ncU8OGLMs0CKc356AnDBF8eaPz4WXoAzn4y0tgUG3ZyW
+         9eZw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797507951; x=1798112751;
+        h=content-type:mime-version:date:content-transfer-encoding:message-id
+         :subject:references:in-reply-to:reply-to:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=M324QZTZq4eV37TWWlfZTeQifmvjNdWszLf1bDoN+OY=;
+        b=kr4jsTWoENAn9pUBYm+K3dXa9c/1EUJU5WiN8pYm3Uc8zwYcipAHjxQj6kjiX6wW1J
+         mq+/khlbyjdG+uHNhpa70B+qXHJpyYpDl1i88kqYY1opvxCdPfvk9wQNVFf4McfEPONJ
+         lZrjqD/biNBW8YYMQHGh5oaOMKIgP/DK1D0XG02N7cpuzKdZS9o5AfElAXUnf+u3UvMm
+         kD4hPzvSxb+BWjOcWi/vjEHriTbMFP8Hlb3m1lqC4Y56oKPFsK8FXnQ5jRtkNGq9FM+9
+         411+SvoU7hNAIHOoofSO9yTd5jR17eqDYDCRVI8s2vd1j2Rb9mHvMtF1QiCdgbRIZWSw
+         f73Q==
+X-Gm-Message-State: AB4q+uHyvGDT5iTUmybi3/afDhflPeA70g/LwXKUKLoG4WF7v4jG7WhG
+	Nt0q+jdNwsbDjJ1d/glzqDlfWasOkmqcUPGf05w7m2SoKKEUNCYSnC+cLXaG
+X-Gm-Gg: AZFdTZdE7v4ECA4qyLEZJM+8weeB6w8zIHLf2b0jiFLwpu09ZybBGAJeEQvXMy9H6sb
+	ljyEzgzxQwbnDZ6VCDWTQa6eJoivNycjzI55woQdEuOKxlEUEfrjgNA0vm8yyVfZMG30EbGmTDw
+	joOSfSBERVf1wq4V8u5FGlRs+Jeyg9oAEmv8bvQT7j5wjrevLb19T0ek7z6g6Qqkt2kWpe/K5uo
+	sy8nEayOlHEIdhxfgHzZllOK95P/f9zGqqxvbSVMX822tAyZllZKJegdpk51+NAmhwCBvMS0RN/
+	cZkzfSYsB4+ZbY0YPRMzTPm0JdngqaJhQAvK9ZOrgrAho9PNmDFzubbUAPSGXHZxIj5utp3X89u
+	4PuaBE22vATV8JXvO7yq9HXz+EfeNT+JDfzY7MDAougS/rw+5eSg6K/eNAq0eriZkIpwAlBZiUB
+	NYq5URWyWN+EO6TKuJtJggTOnZSqDv9u0Kwn5dpTEs5dfPUbGJJ1kGGAC48m3PsnbGTiqGRgy7U
+	lDEfUrFhVmSHkzAlWqNBQ4rqBI8AicnX+hW4glH0OpfaXozcKDs6MHeU+Eo4jwY/DQfvPVqV6hu
+	J9HrT7/X+fB96htJy7XotLQnWA6yEuzAzc/UKQx69MC3rY5VUmiLZGKqHX3gtjPIgPuc5yI94qo
+	L0FxRRPktw30pTRpfyKBnjtIddmcen89KI51RsoFJ50vcsR36CFm9t8mw/Iw5
+X-Received: by 2002:a05:6a00:27a3:b0:8e1:cbec:c9cd with SMTP id d2e1a72fcca58-8f21062e219mr1242111b3a.42.1797507950678;
+        Thu, 17 Dec 2026 03:45:50 -0800 (PST)
+Received: from github.com (ec2-3-42-157-123.us-west-2.compute.amazonaws.com. [3.42.157.123])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef79703697sm8550874b3a.13.2026.12.17.03.45.50
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 03:45:50 -0800 (PST)
+From: MPTCP CI <wpasupplicant.patchew@gmail.com>
+To: Matthieu Baerts <matttbe@kernel.org>
+Cc: mptcp@lists.linux.dev
+Reply-To: mptcp@lists.linux.dev
+In-Reply-To: <20261217-mptcp-mib-inval-opt-v5-0-5a1cec2f9c9c@kernel.org>
+References: <20261217-mptcp-mib-inval-opt-v5-0-5a1cec2f9c9c@kernel.org>
+Subject: Re: [PATCH mptcp-next v5 0/3] mptcp: options: MIB for invalid &
+ drop suboptions
+Message-ID: <2f492589-62bd-ea6c-f84e-4a2dc938daf8@gmail.com>
+Content-Transfer-Encoding: quoted-printable
+Date: Thu, 17 Dec 2026 11:45:49 +0000
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -51,111 +99,60 @@ List-Unsubscribe: <mailto:mptcp+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird Beta
-Subject: Re: [PATCH mptcp-next] selftests: mptcp: sockopt: mask ECN bits when
- comparing IP_TOS
-Content-Language: fr
-To: Yuanhe Shu <xiangzao@linux.alibaba.com>
-Cc: Mat Martineau <martineau@kernel.org>, Geliang Tang <geliang@kernel.org>,
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>,
- Shuah Khan <shuah@kernel.org>, Florian Westphal <fw@strlen.de>,
- netdev@vger.kernel.org, mptcp@lists.linux.dev,
- linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261209075124.1872326-1-xiangzao@linux.alibaba.com>
-From: Matthieu Baerts <matttbe@kernel.org>
-Autocrypt: addr=matttbe@kernel.org; keydata=
- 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
- lzVbFe7fduHbABmYz9cefQpO7wDE/Q==
-Organization: NGI0 Core
-In-Reply-To: <20261209075124.1872326-1-xiangzao@linux.alibaba.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
 
-Hi Yuanhe Shu,
+Hi Matthieu,
 
-On 09/12/2026 08:51, Yuanhe Shu wrote:
-> test_ip_tos_sockopt() sets a random DSCP value (rand() & 0xfc) with
-> setsockopt(IP_TOS) and expects getsockopt(IP_TOS) to return the same
-> byte. For SOCK_STREAM sockets __ip_sock_set_tos() preserves the ECN
-> bits already held by the socket.
-> 
-> mptcp_init_sock() marks the meta socket ECT through mptcp_ca_reset()
-> -> tcp_assign_congestion_control() whenever the default congestion
-> control sets TCP_CONG_NEEDS_ECN. That path does not consult
-> net.ipv4.tcp_ecn. The returned TOS then carries ECN bits that were not
-> part of the input, and the full-byte comparison fails:
-> 
->   tos 5c != 5e socklen_t 1
-> 
-> Compare only the DSCP bits. Mask tos_out with 0xfc, the mask already
-> applied to tos_in at generation time.
-> 
-> Fixes: edb596e80cee ("selftests: mptcp: check IP_TOS in/out are the same")
-> Signed-off-by: Yuanhe Shu <xiangzao@linux.alibaba.com>
-> ---
-> 
-> Reproduced on 7.4.0-rc6 with net.ipv4.tcp_ecn left at its default
-> value of 2, by making DCTCP the default congestion control (needs
-> CONFIG_MPTCP and CONFIG_TCP_CONG_DCTCP):
+Thank you for your modifications, that's great!
 
-Thank you for this fix, it looks good to me:
+Our CI did some validations and here is its report:
 
-Reviewed-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
+- KVM Validation: normal (except selftest_mptcp_join): Success! =E2=9C=85
+- KVM Validation: normal (only selftest_mptcp_join): Success! =E2=9C=85
+- KVM Validation: debug (except selftest_mptcp_join): Success! =E2=9C=85
+- KVM Validation: debug (only selftest_mptcp_join): Success! =E2=9C=85
+- KVM Validation: btf-normal (only bpftest_all): Success! =E2=9C=85
+- KVM Validation: btf-debug (only bpftest_all): Success! =E2=9C=85
+- Perf: Unstable: regression:sched-baseline regression:sched-cpu-preempt(2)=
+ regression:sched-rr regression:sched-serverlim(4) validation:sched-loss(2)=
+ =E2=9A=A0=EF=B8=8F  (7 improvements, 78 new outliers to review)
+- Task: https://github.com/multipath-tcp/mptcp_net-next/actions/runs/500363=
+50405
+
+Initiator: Patchew Applier
+Commits: https://github.=
+com/multipath-tcp/mptcp_net-next/commits/0155f126cf5c
+Patchwork: https://patchwork.kernel.org/project/mptcp/list/?=
+series=3D1246537
 
 
-@net maintainers: if it is not too late, please apply this in net-next
-directly (non-urgent fix).
+If there are some issues, you can reproduce them using =
+the same environment as
+the one used by the CI thanks to a docker image, e.=
+g.:
+
+    $ cd [kernel source code]
+    $ docker run -v "${PWD}:${PWD}:rw" =
+-w "${PWD}" --privileged --rm -it \
+        --pull always =
+mptcp/mptcp-upstream-virtme-docker:latest \
+        auto-normal
+
+For more details:
+
+    https://github.com/multipath-tcp/mptcp-upstream-virt=
+me-docker
 
 
-@Yuanhe Shu: please next time use the 'net-next' (or 'net') prefix with
-the same people in cc. Or ;for more complex fixes or new features, keep
-the 'mptcp-*' prefix, but only send the patch to the MPTCP ML, without
-netdev@ and net maintainers in cc.
+Please note that despite all the efforts that have been already=
+ done to have a
+stable tests suite when executed on a public CI like here, =
+it is possible some
+reported issues are not due to your modifications. =
+Still, do not hesitate to
+help us improve that ;-)
 
 Cheers,
-Matt
--- 
-Sponsored by the NGI0 Core fund.
-
+MPTCP GH Action bot
+Bot operated by Matthieu Baerts (NGI0 =
+Core)
