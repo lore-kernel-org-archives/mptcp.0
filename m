@@ -1,95 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797507951;
-	b=qMqeB/9RdFoc8ZY1A/eQHarL1ycnK/BE+op8pG5Qzmh+2gSAmfoh1j1CU3SQRbwoFClm
-	 8mWfr1eHCqHvGvksd6Q32ywQR3aNN7/2kcFc7gJW/YCJcW9J4YH4qQviDWCs5Zgcxkp1j
-	 G9RMA2SBQCZH5B8IBzEtPrq4YB9ouR8Kw+iWzlqzL+doE8DANN/Apfr2Zo4KJ+UWRcFp+
-	 UXx1Yx3mQ52XKEMKHAgwUlQ0nO12VyIcH0oe+BwNXDmxvISdk2F0bXce1CdvQwmPiogrn
-	 5mBcX1G1r0Isg+eT9lAHb7vSVwwBHJKidMLXWV+q6oRJhB18KsuL4prjNzDRj7ZpwRQ==
+	t=1797510218;
+	b=2qU1ZiYBkCT5rcj+fD1+FhP7x2PdHlj3h2L1KtTjW2WTss6Vg0gWG36EcgZDyr1551hZ
+	 jFDa4SZtFu05Ds/o2L2rfcz32kYHY9d/VTzxT0SqSgHj6oSYL7Da8kCqndRVuOTMEtg2X
+	 3JNBGuHj1/WO+lMFxS+Tw+uOk8h+xyTuWx78EGp26UIYd9/nx5bJvWvVSpvxussfr8xWj
+	 mRCWnFF8kAXmGI4qqaKuEQDf9Q87QSdk82GrqBa7autM9HT/BEzr9zzvcMsMjEIiuXIOP
+	 4UTHy0lrqOTh7wQTaqS2nGM/DysFf2wVJoUs+k2mdEsfAY4nRAZerlWDDpNLsCwqnJw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797507951;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Reply-To:
-	 In-Reply-To:References:Subject:Message-ID:Content-Transfer-Encoding:
-	 Date:MIME-Version:Content-Type;
-	bh=M324QZTZq4eV37TWWlfZTeQifmvjNdWszLf1bDoN+OY=;
-	b=rGSt5hiNBu1YsUna14xYd4YhhLI2/+ATlkSpT2HA13of1GENNXn4AvQ3WXoRyC6neUUK
-	 4jPpu0mzuhnEtOaRKA7pcmcm3q53WaNHjZMjZOHmM9dImnoAqO+lyYJ8ZKHJdFbwLmMor
-	 yYE8T5BMdm6uKhh7T4c9iTY7F3VX2olP9lR3qD0rQDZBijxZxcbNp3mhFPXHLOmQcqDgs
-	 HwmhU886GQ6sECieuRyiSW4plAlLz6jbqV7uFX20jmnZX7FnJjUSW1GY/zPk3MLliXuyx
-	 1+gh3esPvYjxPXqvlgjhcdUqZZCjfWCrSc5sYGFuLbch92rwGamkyZqKc9//+OnqfWw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797510218;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:Content-Language:To:Cc:References:From:Autocrypt:Organization:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=MoSM2ILVxvzl1ZM/VCTjLzyJs+7u4hn0SLfNAA+P1d4=;
+	b=QuBocnUcml8RVQHi3K7Q8z+H4Lipz68TCw0LhzTzWac4WPBsZcd5IHK1tIDjDJFx6sb6
+	 N7KwFc2QdYev8oscpeak8y4/mG6an6r+Mp49ODcuHXgKpzt9xQWZAMPQOpC0EGRrsLap6
+	 6DvO1A3SIlPA5LiYPsBWMUD8EuzjtNK4zWHowMsLbVxVZUJ+TKn1+e+aAjHdpQ/N5Oe+C
+	 56V7x+4dVyfPhIN2x32c4C9tXXLeQiDB5nIEjFMURDh7DErLHTTS7Tx6K7iGmngVL8Y+C
+	 r4ttFzYZUysPn6gR4WHK967xOmwnLZnaR1kTWg1l9/+k9kuGUFk7aLnOFhmvmmiTUOg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DKFiYWqy;
-	arc=none smtp.remote-ip=209.85.210.179
-Received: from mail-pf1-f179.google.com (mail-pf1-f179.google.com [209.85.210.179])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lnmUdgf+;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 837F3606A32C
-	for <mptcp@lists.linux.dev>; Thu, 17 Dec 2026 11:45:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 837F3606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 559A4606A31D;
+	Thu, 17 Dec 2026 12:23:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DKFiYWqy
-Received: by mail-pf1-f179.google.com with SMTP id d2e1a72fcca58-8d1aec63541so273764b3a.3
-        for <mptcp@lists.linux.dev>; Thu, 17 Dec 2026 03:45:51 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797507951; x=1798112751; darn=lists.linux.dev;
-        h=content-type:mime-version:date:content-transfer-encoding:message-id
-         :subject:references:in-reply-to:reply-to:cc:to:from:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=M324QZTZq4eV37TWWlfZTeQifmvjNdWszLf1bDoN+OY=;
-        b=DKFiYWqysQejyX7PzTXFJ3rK27Sq+yucOfn69qirV30FqQW3zZ0wO3WW8coTigPjsi
-         mH8aCbQDOnbGMEE+bMUdflWfDm4qc4MeYlEH4yOuwFxstBhJj1iubPYXIoVCHQqfduqE
-         8HKne8LxZt08i+gZ4fhqQgupsKNpm9PLBbKUfOapuBCJoAKrnKqYIRlVPCpDEcjg5C28
-         d2dCM5IyHj6uPOM3gK+zRLGptKMAR7fzdtuS1HFYZSeZuXYbqbSeR/ksPzHAzIGh0xsc
-         Zv17PyYKohsTnCbyf8PW2Ce0ncU8OGLMs0CKc356AnDBF8eaPz4WXoAzn4y0tgUG3ZyW
-         9eZw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797507951; x=1798112751;
-        h=content-type:mime-version:date:content-transfer-encoding:message-id
-         :subject:references:in-reply-to:reply-to:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=M324QZTZq4eV37TWWlfZTeQifmvjNdWszLf1bDoN+OY=;
-        b=kr4jsTWoENAn9pUBYm+K3dXa9c/1EUJU5WiN8pYm3Uc8zwYcipAHjxQj6kjiX6wW1J
-         mq+/khlbyjdG+uHNhpa70B+qXHJpyYpDl1i88kqYY1opvxCdPfvk9wQNVFf4McfEPONJ
-         lZrjqD/biNBW8YYMQHGh5oaOMKIgP/DK1D0XG02N7cpuzKdZS9o5AfElAXUnf+u3UvMm
-         kD4hPzvSxb+BWjOcWi/vjEHriTbMFP8Hlb3m1lqC4Y56oKPFsK8FXnQ5jRtkNGq9FM+9
-         411+SvoU7hNAIHOoofSO9yTd5jR17eqDYDCRVI8s2vd1j2Rb9mHvMtF1QiCdgbRIZWSw
-         f73Q==
-X-Gm-Message-State: AB4q+uHyvGDT5iTUmybi3/afDhflPeA70g/LwXKUKLoG4WF7v4jG7WhG
-	Nt0q+jdNwsbDjJ1d/glzqDlfWasOkmqcUPGf05w7m2SoKKEUNCYSnC+cLXaG
-X-Gm-Gg: AZFdTZdE7v4ECA4qyLEZJM+8weeB6w8zIHLf2b0jiFLwpu09ZybBGAJeEQvXMy9H6sb
-	ljyEzgzxQwbnDZ6VCDWTQa6eJoivNycjzI55woQdEuOKxlEUEfrjgNA0vm8yyVfZMG30EbGmTDw
-	joOSfSBERVf1wq4V8u5FGlRs+Jeyg9oAEmv8bvQT7j5wjrevLb19T0ek7z6g6Qqkt2kWpe/K5uo
-	sy8nEayOlHEIdhxfgHzZllOK95P/f9zGqqxvbSVMX822tAyZllZKJegdpk51+NAmhwCBvMS0RN/
-	cZkzfSYsB4+ZbY0YPRMzTPm0JdngqaJhQAvK9ZOrgrAho9PNmDFzubbUAPSGXHZxIj5utp3X89u
-	4PuaBE22vATV8JXvO7yq9HXz+EfeNT+JDfzY7MDAougS/rw+5eSg6K/eNAq0eriZkIpwAlBZiUB
-	NYq5URWyWN+EO6TKuJtJggTOnZSqDv9u0Kwn5dpTEs5dfPUbGJJ1kGGAC48m3PsnbGTiqGRgy7U
-	lDEfUrFhVmSHkzAlWqNBQ4rqBI8AicnX+hW4glH0OpfaXozcKDs6MHeU+Eo4jwY/DQfvPVqV6hu
-	J9HrT7/X+fB96htJy7XotLQnWA6yEuzAzc/UKQx69MC3rY5VUmiLZGKqHX3gtjPIgPuc5yI94qo
-	L0FxRRPktw30pTRpfyKBnjtIddmcen89KI51RsoFJ50vcsR36CFm9t8mw/Iw5
-X-Received: by 2002:a05:6a00:27a3:b0:8e1:cbec:c9cd with SMTP id d2e1a72fcca58-8f21062e219mr1242111b3a.42.1797507950678;
-        Thu, 17 Dec 2026 03:45:50 -0800 (PST)
-Received: from github.com (ec2-3-42-157-123.us-west-2.compute.amazonaws.com. [3.42.157.123])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef79703697sm8550874b3a.13.2026.12.17.03.45.50
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 03:45:50 -0800 (PST)
-From: MPTCP CI <wpasupplicant.patchew@gmail.com>
-To: Matthieu Baerts <matttbe@kernel.org>
-Cc: mptcp@lists.linux.dev
-Reply-To: mptcp@lists.linux.dev
-In-Reply-To: <20261217-mptcp-mib-inval-opt-v5-0-5a1cec2f9c9c@kernel.org>
-References: <20261217-mptcp-mib-inval-opt-v5-0-5a1cec2f9c9c@kernel.org>
-Subject: Re: [PATCH mptcp-next v5 0/3] mptcp: options: MIB for invalid &
- drop suboptions
-Message-ID: <2f492589-62bd-ea6c-f84e-4a2dc938daf8@gmail.com>
-Content-Transfer-Encoding: quoted-printable
-Date: Thu, 17 Dec 2026 11:45:49 +0000
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lnmUdgf+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 59FD81F00936;
+	Thu, 17 Dec 2026 12:23:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797510217;
+	bh=MoSM2ILVxvzl1ZM/VCTjLzyJs+7u4hn0SLfNAA+P1d4=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=lnmUdgf+uyCFm99H1iwCH0dcIPRv3vOyRM+3hrODZqlrcD7XGRdzDuI27nOwlKQyc
+	 +8sTTzZdot83W5rp0zAR68qCpNa6ee2s6wHUgWVrROZNSm4CeOJ6ZzFIYiyKOgGHqF
+	 3vlByHBDei1gnSulk9yMc2ZRMhdmt6ku7xYAsPN+ObESfSynrF+7zQW7th5QPKcokh
+	 GNDwAOzOuVMS1AK77jzGhOL+ZIXerd7m9gpu/9tbu15bnV8SBo/xq81QOjlFafBUw6
+	 UvREcS/XJNMU4wBQ3ApYC9ff7/CNbWMmgsqEuZ1FMpHGkKO8ItVQHfvjfAyeslkT2o
+	 wkO9lkZIsm8mg==
+Message-ID: <355afc91-f067-4c5c-be65-117b173619d0@kernel.org>
+Date: Thu, 17 Dec 2026 13:23:27 +0100
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -99,60 +51,157 @@ List-Unsubscribe: <mailto:mptcp+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+User-Agent: Mozilla Thunderbird Beta
+Subject: Re: [PATCH net-next v1] bpf: tcp: Support MPTCP listener fallback in
+ bpf_sk_assign_tcp_reqsk()
+Content-Language: fr
+To: Jiayuan Chen <jiayuan.chen@linux.dev>
+Cc: netdev@vger.kernel.org, mptcp@lists.linux.dev, kuniyu@google.com,
+ pabeni@redhat.com, Mat Martineau <martineau@kernel.org>,
+ Geliang Tang <geliang@kernel.org>, "David S. Miller" <davem@davemloft.net>,
+ Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+ Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>,
+ Daniel Borkmann <daniel@iogearbox.net>,
+ John Fastabend <john.fastabend@gmail.com>,
+ Stanislav Fomichev <sdf@fomichev.me>, Martin KaFai Lau
+ <martin.lau@linux.dev>, Alexei Starovoitov <ast@kernel.org>,
+ Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>,
+ Kumar Kartikeya Dwivedi <memxor@gmail.com>, Song Liu <song@kernel.org>,
+ Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>,
+ Emil Tsalapatis <emil@etsalapatis.com>,
+ Ihor Solodrai <ihor.solodrai@linux.dev>, Neal Cardwell
+ <ncardwell@google.com>, bpf@vger.kernel.org
+References: <20261217052255.182931-1-jiayuan.chen@linux.dev>
+From: Matthieu Baerts <matttbe@kernel.org>
+Autocrypt: addr=matttbe@kernel.org; keydata=
+ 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
+ lzVbFe7fduHbABmYz9cefQpO7wDE/Q==
+Organization: NGI0 Core
+In-Reply-To: <20261217052255.182931-1-jiayuan.chen@linux.dev>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Hi Matthieu,
+Hi Jiayuan,
 
-Thank you for your modifications, that's great!
+On 17/12/2026 06:22, Jiayuan Chen wrote:
+> We are deploying BPF SYN Cookie.  The cookie in the ACK is validated
+> and decoded by a BPF prog at tc, and the kernel creates the reqsk from
+> what the prog passes to bpf_sk_assign_tcp_reqsk().
+> 
+> bpf_sk_assign_tcp_reqsk() returns -EINVAL for an MPTCP listener.
+> Go uses MPTCP by default for ListenConfig on Linux since 1.24, and
+> such a listener is expected to fall back to TCP when the client does
+> not use MPTCP.  So these applications cannot work with BPF SYN Cookie.
+> 
+> With BPF SYN Cookie, SYN-ACK is not sent by the kernel and MPTCP is
+> not negotiated, so the child should fall back to TCP.
+> 
+> An MPTCP listener can already take a TCP reqsk with is_mptcp 0.
+> subflow_syn_recv_sock() and subflow_ulp_clone() check is_mptcp first
+> and fall back to TCP without reading the MPTCP part of the reqsk.
+> 
+> So allow an MPTCP listener in the kfunc and keep allocating a TCP
+> reqsk.  In cookie_tcp_reqsk_init(), leave is_mptcp 0 for a BPF reqsk
+> and do not call mptcp_subflow_init_cookie_req().
+> 
+> Commit 84050f6a6892 ("tcp: do not pass a BPF reqsk to an MPTCP
+> listener") drops the ACK in cookie_bpf_check() if reuseport picks an
+> MPTCP listener, because mptcp_subflow_init_cookie_req() would write
+> past the TCP reqsk.  It is not called for a BPF reqsk now, so the drop
+> is not needed.
+> 
+> A listener created by the in-kernel PM is also an MPTCP listener, but
+> it is only for MP_JOIN and BPF SYN Cookie should not be used with it.
+> Add mptcp_subflow_pm_listener() and return -EINVAL for it in the
+> kfunc.
+> 
+> Another option was to allocate an MPTCP reqsk with mp_capable 0 in the
+> kfunc, like a SYN without MP_CAPABLE.  It needs a new alloc helper
+> that initialises the MPTCP part for the destructor, and a check for
+> !CONFIG_MPTCP_IPV6, so the TCP reqsk is simpler.
 
-Our CI did some validations and here is its report:
+Thank you for working on this! This looks good to me for the MPTCP part:
 
-- KVM Validation: normal (except selftest_mptcp_join): Success! =E2=9C=85
-- KVM Validation: normal (only selftest_mptcp_join): Success! =E2=9C=85
-- KVM Validation: debug (except selftest_mptcp_join): Success! =E2=9C=85
-- KVM Validation: debug (only selftest_mptcp_join): Success! =E2=9C=85
-- KVM Validation: btf-normal (only bpftest_all): Success! =E2=9C=85
-- KVM Validation: btf-debug (only bpftest_all): Success! =E2=9C=85
-- Perf: Unstable: regression:sched-baseline regression:sched-cpu-preempt(2)=
- regression:sched-rr regression:sched-serverlim(4) validation:sched-loss(2)=
- =E2=9A=A0=EF=B8=8F  (7 improvements, 78 new outliers to review)
-- Task: https://github.com/multipath-tcp/mptcp_net-next/actions/runs/500363=
-50405
-
-Initiator: Patchew Applier
-Commits: https://github.=
-com/multipath-tcp/mptcp_net-next/commits/0155f126cf5c
-Patchwork: https://patchwork.kernel.org/project/mptcp/list/?=
-series=3D1246537
+Acked-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
 
 
-If there are some issues, you can reproduce them using =
-the same environment as
-the one used by the CI thanks to a docker image, e.=
-g.:
+I just have a possible pre-existing issue: if it is correct, this can
+then be addressed in a later patch, not blocking this one.
 
-    $ cd [kernel source code]
-    $ docker run -v "${PWD}:${PWD}:rw" =
--w "${PWD}" --privileged --rm -it \
-        --pull always =
-mptcp/mptcp-upstream-virtme-docker:latest \
-        auto-normal
+> diff --git a/net/core/filter.c b/net/core/filter.c
+> index 0b53d44f6f26..a12d51aba9f3 100644
+> --- a/net/core/filter.c
+> +++ b/net/core/filter.c
+> @@ -12710,8 +12710,11 @@ __bpf_kfunc int bpf_sk_assign_tcp_reqsk(struct __sk_buff *s, struct sock *sk,
+>  		return -EINVAL;
+>  	}
+>  
+> -	if (sk->sk_type != SOCK_STREAM || sk->sk_state != TCP_LISTEN ||
+> -	    sk_is_mptcp(sk))
 
-For more details:
+We need to be careful with sk_is_mptcp(): it assumes 'sk' is a TCP
+socket (tp). Potentially here, sk->sk_protocol couldn't be IPPROTO_TCP,
+no? If yes, then we should either check the protocol, or use
+"sk_is_tcp()" instead of only checking the type.
 
-    https://github.com/multipath-tcp/mptcp-upstream-virt=
-me-docker
+BTW I don't like this sk_is_mptcp()'s name, it should be renamed
+tp_is_mptcp() I think, but it is used in a few places in TCP...
+
+> +	if (sk->sk_type != SOCK_STREAM || sk->sk_state != TCP_LISTEN)
+> +		return -EINVAL;
+> +
+> +	/* PM listener is only for MP_JOIN */
+> +	if (sk_is_mptcp(sk) && mptcp_subflow_pm_listener(sk))
+
+(eventually, as a follow-up, it might be good to cover this case in
+prog_tests/tcp_custom_syncookie.c, no?)
 
 
-Please note that despite all the efforts that have been already=
- done to have a
-stable tests suite when executed on a public CI like here, =
-it is possible some
-reported issues are not due to your modifications. =
-Still, do not hesitate to
-help us improve that ;-)
+Again, these comments are blocking this patch, only for possible
+follow-up one.
 
 Cheers,
-MPTCP GH Action bot
-Bot operated by Matthieu Baerts (NGI0 =
-Core)
+Matt
+-- 
+Sponsored by the NGI0 Core fund.
+
