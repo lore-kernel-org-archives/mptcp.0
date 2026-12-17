@@ -1,57 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797506939;
-	b=bDghDV3Ap7EmZoge9w/nxGHgBlpqXlkFztZp7C9y2vjv3U76IjyZmmGNEl/qus4P/BO0
-	 TzcWbQYZKkOyGA1oeHRvVNd23xgfaxonWH/tDU9LroQ4aYppZZ953tgmXbe1xTR4FQ5hj
-	 jzzh8q24/meWJI/B0MpSy53yoXSLEqDNa7omOrBvU+kGSn7l5L3JeSjOb6DXwD7wt8Bvf
-	 NBZgQTjbZCTEbLwAU4+F4jP0RutyCCITTeXwPFYfQiiFG0vPranea0QlOeKU/8apCY2v8
-	 xWWqEBV4gqaQOJiANTrpo3eMKWEjuzyaym6z+Z3q1V2seUtN/o8L0bH6MMfZJKlW9UQ==
+	t=1797507844;
+	b=ULc6QG+aNkDPNOc3HVBax/O20DaH/+A5z24v3JTeMCrkmIpaKpmxA60KfF0VDVsXSGMH
+	 dp/GNmWM8+NF+uDSwrHv+k5ZTuxY6L2/tCu/OHojomRfWaj9EBe5cGuF6X6aTDy0KRipc
+	 z/6CLly82ApGsHBgHQCH1+LFDVumD29llGaedSPER4s8FJTpibqp+Lcph5Xp4jnCTu0si
+	 myrzt2/gchpqXJXqKxciLc0lM5NukqD0idX4wOh2MXk6YXoXlUavPgle7Iwl6TVOAkwgJ
+	 HVIjkvTxKDLYYiXPGR/2ww2us3kTz07T6CuBSKbPsI/hVTxxfAY3/Q3p6h91I+zub8A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797506939;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=pWBtbFAesg0+YlylSSFmU0tpzAeuJw3NtjUBqtd8mu0=;
-	b=U2RWf9KeGJh5oc7PUTtMOfq2CzJH9QBhhGlj80Lvn+6zSslsGoP49xx8VOozZll0G6qO
-	 h0xxFmg774ctZ4rZyBftORKmgf3ca5Pd6bZqPpe7k94G2aC/Ho6LEx13zCN1g00r4zVdT
-	 ymR8a7mYu4vWzAvjp7yIkGQ20rwzSTMNAfjBPT+jUODViZMgxTuv0y97ZqP6PakH0leDI
-	 Zcm3q287XbQ9251u0DVy/MuUineYcEjHQw6it68OOtObLiTcFw4sRxpoFKc7StmurWz5k
-	 uHkm9TObPPEbNOOAQU1K8hEoilvdk6w5nT6viu27c0DxeefN/7iEgKC481Oi/fLguWA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797507844;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:Content-Language:To:Cc:References:From:Autocrypt:Organization:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=9LDvFJb/hMoUHiPh1I1yLvRcuLJhLu64wdyfRUt00IE=;
+	b=ShtcZdbKxitC50kMmPcLVfw30jnH5pFWVXPA8oddRbMPtKCAULTKugYI+AneQulWnnI5
+	 WUo1h/wujv4gORB9cIY1qj0i8ri5GNyErfnZr7YZWUVosiZeuVPO24n6+zGPZwh9VsX5e
+	 6PxAbX6qFIiDekDj5Iv09HFiN/SlxC2Wm+ilXuoHvx0aTAjbtlH1INsFna/p83jVQjM6w
+	 8qJZK5QegNWUi1ogcBEgOO/o9p6kOUpSTk6RqhQvq6G6VU7J+TUeekc8PYZSHifZHyjTs
+	 sM5eAgydQw2tmRu2b42RiNIXCTV/WvXhlWopiVVx58dFv4Cg/5vOuk04kYQSX79OlEA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LBG7P19Q;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l9JT6T6B;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9609F606A31D
-	for <mptcp@lists.linux.dev>; Thu, 17 Dec 2026 11:28:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5B3C606A31D;
+	Thu, 17 Dec 2026 11:44:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LBG7P19Q
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 27D601F00936;
-	Thu, 17 Dec 2026 11:28:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l9JT6T6B
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 50CE71F00936;
+	Thu, 17 Dec 2026 11:44:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797506939;
-	bh=pWBtbFAesg0+YlylSSFmU0tpzAeuJw3NtjUBqtd8mu0=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=LBG7P19Qa77MbDYoadXLrb1HfWAeFm585pzaE11elbx5pgHq3IBD6F1TSvZS6Ksz/
-	 SCGhiVvbqc0buFIFMno+gdzYHK5cPvr52hq8zxWw9lACzNsyc1Yt8D+b/D8gszcTXw
-	 TyiLb0QY4FrvwX897AG+AvRJZaJL6Z+SiobnNsILQKKvpAIFHknRU8kVPcXp13AjbD
-	 7uk4lSQNU3jbiiCq38D89jfZ9N2fsrOMp+jgN/UdGDeputVaZc997VhTAdAiwLOwgn
-	 fSFrsSCzeDDQ6/+agnF5i8h+h8frnF4lQ4sbTlZify61FINsSGcWq9likY0Lrbr3ZB
-	 Hn2r25pR/lwnA==
-Message-ID: <sashiko-outbox-275136@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH mptcp-next v4 5/6] mptcp: pm: kernel: skip not fully
- established msk
-Reply-To: sashiko-reviews@lists.linux.dev
-To: =?utf-8?b?TWF0dGhpZXUgQmFlcnRzIChOR0kwKQ==?= <matttbe@kernel.org>, "MPTCP
- Linux" <mptcp@lists.linux.dev>
-In-Reply-To: <20261217-mptcp-reset-mpj-early-v4-5-a171e6dc2bfc@kernel.org>
-References: <20261217-mptcp-reset-mpj-early-v4-0-a171e6dc2bfc@kernel.org>
- <20261217-mptcp-reset-mpj-early-v4-5-a171e6dc2bfc@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797507844;
+	bh=9LDvFJb/hMoUHiPh1I1yLvRcuLJhLu64wdyfRUt00IE=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=l9JT6T6BODFsdMqlJCAfzjqAsR9xa+KwWFh+uSnQENXjVjguCh2IzSCtNtwv1eqwU
+	 fHkjPEkZUJackJ62yWZ/uYqhkq/I1wIphwXHSAJ5dfJ02z9HifsHpv/kHjYJ3F+l5v
+	 wUjoqLwmahx2sZYyWC0xaQje4QUuxiM3jKFOZbTnL/JFN2QAtlKSh35rXTP20ZG5bD
+	 DeT7MN1WIznnVVbGFXwRoUw2MjAykoVQp1W2FpNZ58C38uuFFlIvo+/KB5QuiXNiuc
+	 AFmqNt4m11LnTaRyKWkaR8B8A5CDj/PJn6fKZjZPSMzFA370MJ3JqiFegLadvBBRLd
+	 o5kDzEr0LqUMA==
+Message-ID: <559b12e6-5c3a-421b-8c04-4aefacf03c53@kernel.org>
+Date: Thu, 17 Dec 2026 12:43:57 +0100
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -61,142 +51,111 @@ List-Unsubscribe: <mailto:mptcp+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 11:28:58 +0000
+User-Agent: Mozilla Thunderbird Beta
+Subject: Re: [PATCH mptcp-next] selftests: mptcp: sockopt: mask ECN bits when
+ comparing IP_TOS
+Content-Language: fr
+To: Yuanhe Shu <xiangzao@linux.alibaba.com>
+Cc: Mat Martineau <martineau@kernel.org>, Geliang Tang <geliang@kernel.org>,
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>,
+ Shuah Khan <shuah@kernel.org>, Florian Westphal <fw@strlen.de>,
+ netdev@vger.kernel.org, mptcp@lists.linux.dev,
+ linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261209075124.1872326-1-xiangzao@linux.alibaba.com>
+From: Matthieu Baerts <matttbe@kernel.org>
+Autocrypt: addr=matttbe@kernel.org; keydata=
+ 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
+ lzVbFe7fduHbABmYz9cefQpO7wDE/Q==
+Organization: NGI0 Core
+In-Reply-To: <20261209075124.1872326-1-xiangzao@linux.alibaba.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Low] mptcp: skipping !fully_established msk leaves stale PM state on
-  OoO ADD_ADDR
-- [Low] mptcp: skipping fallen-back msk leaves anno_list timers
-  uncleaned on del/flush
-- [Low] mptcp: missing smp_mb() before lockless fully_established check
---
+Hi Yuanhe Shu,
 
-commit 36295f5e7a3a731c25611f083e0b1ef846b8486d
-Author: Matthieu Baerts (NGI0) <matttbe@kernel.org>
+On 09/12/2026 08:51, Yuanhe Shu wrote:
+> test_ip_tos_sockopt() sets a random DSCP value (rand() & 0xfc) with
+> setsockopt(IP_TOS) and expects getsockopt(IP_TOS) to return the same
+> byte. For SOCK_STREAM sockets __ip_sock_set_tos() preserves the ECN
+> bits already held by the socket.
+> 
+> mptcp_init_sock() marks the meta socket ECT through mptcp_ca_reset()
+> -> tcp_assign_congestion_control() whenever the default congestion
+> control sets TCP_CONG_NEEDS_ECN. That path does not consult
+> net.ipv4.tcp_ecn. The returned TOS then carries ECN bits that were not
+> part of the input, and the full-byte comparison fails:
+> 
+>   tos 5c != 5e socklen_t 1
+> 
+> Compare only the DSCP bits. Mask tos_out with 0xfc, the mask already
+> applied to tos_in at generation time.
+> 
+> Fixes: edb596e80cee ("selftests: mptcp: check IP_TOS in/out are the same")
+> Signed-off-by: Yuanhe Shu <xiangzao@linux.alibaba.com>
+> ---
+> 
+> Reproduced on 7.4.0-rc6 with net.ipv4.tcp_ecn left at its default
+> value of 2, by making DCTCP the default congestion control (needs
+> CONFIG_MPTCP and CONFIG_TCP_CONG_DCTCP):
 
-mptcp: pm: kernel: skip not fully established msk
+Thank you for this fix, it looks good to me:
 
-This patch skips MPTCP sockets where msk->fully_established is false
-when iterating connections to remove endpoints, flush endpoints, or
-propagate endpoint flag changes in the in-kernel path manager.
+Reviewed-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
 
-> diff --git a/net/mptcp/pm_kernel.c b/net/mptcp/pm_kernel.c
-> index 47c6ccb0a29e4..9002109f82353 100644
-> --- a/net/mptcp/pm_kernel.c
-> +++ b/net/mptcp/pm_kernel.c
-> @@ -1107,7 +1107,8 @@ static int mptcp_nl_remove_subflow_and_signal_addr(=
-struct net *net,
->  		struct sock *sk =3D (struct sock *)msk;
->  		bool remove_subflow;
-> =20
-> -		if (mptcp_pm_is_userspace(msk))
-> +		if (!READ_ONCE(msk->fully_established) ||
-> +		    mptcp_pm_is_userspace(msk))
->  			goto next;
-> =20
->  		lock_sock(sk);
 
-[Severity: Low]
-Can skipping sockets with !msk->fully_established leave stale PM state on
-an active connection that receives an out-of-order ADD_ADDR?
+@net maintainers: if it is not too late, please apply this in net-next
+directly (non-urgent fix).
 
-Before the first in-sequence segment arrives, msk->fully_established is
-still false while local_key and remote_key are already populated.  If an
-out-of-order segment carrying ADD_ADDR arrives, check_fully_established()
-returns subflow->mp_capable without setting msk->fully_established, so
-mptcp_pm_nl_add_addr_received() still runs.
 
-mptcp_pm_nl_add_addr_received() calls mptcp_mpc_endpoint_setup() and
-fill_local_addresses_vec() before __mptcp_subflow_connect() fails with
--ENOTCONN and only rolls back extra_subflows.  This leaves
-msk->mpc_endpoint_id, MPTCP_PM_MPC_ENDPOINT_ACCOUNTED, id_avail_bitmap,
-and local_addr_used mutated.
+@Yuanhe Shu: please next time use the 'net-next' (or 'net') prefix with
+the same people in cc. Or ;for more complex fixes or new features, keep
+the 'mptcp-*' prefix, but only send the patch to the MPTCP ML, without
+netdev@ and net maintainers in cc.
 
-If an endpoint is then deleted, flushed, or has its BACKUP flag changed
-before the connection becomes fully established, this check (and the ones
-in mptcp_nl_flush_addrs_list() and mptcp_pm_nl_set_flags_all()) skips msk.
-Because MPTCP_PM_MPC_ENDPOINT_ACCOUNTED is already set, the stale
-mpc_endpoint_id, cleared id_avail_bitmap bits, and inflated local_addr_used
-remain even after the connection becomes fully established.
+Cheers,
+Matt
+-- 
+Sponsored by the NGI0 Core fund.
 
-Checking mptcp_is_fully_established(sk) at the start of
-mptcp_pm_nl_add_addr_received() would prevent mutating PM state before the
-connection is fully established.
-
-[ ... ]
-
-> @@ -1300,7 +1303,8 @@ static void mptcp_nl_flush_addrs_list(struct net *n=
-et,
->  	while ((msk =3D mptcp_token_iter_next(net, &s_slot, &s_num)) !=3D NULL)=
- {
->  		struct sock *sk =3D (struct sock *)msk;
-> =20
-> -		if (!mptcp_pm_is_userspace(msk)) {
-> +		if (READ_ONCE(msk->fully_established) &&
-> +		    !mptcp_pm_is_userspace(msk)) {
->  			lock_sock(sk);
->  			mptcp_pm_flush_addrs_and_subflows(msk, rm_list, NULL);
->  			release_sock(sk);
-
-[Severity: Low]
-Will skipping !msk->fully_established sockets leave anno_list entries and
-active ADD_ADDR timers running on connections that fell back to TCP?
-
-When a single-subflow connection announces a SIGNAL endpoint and later
-falls back to TCP before the peer echoes ADD_ADDR, __mptcp_try_fallback()
-clears msk->fully_established without removing entries from
-msk->pm.anno_list or stopping their retransmission timers.
-
-With this check here (and in mptcp_nl_remove_subflow_and_signal_addr() and
-mptcp_nl_remove_id_zero_address()), deleting or flushing endpoints no
-longer calls mptcp_pm_announced_remove() on fallen-back sockets, so those
-entries and timers remain active until socket close or disconnect.
-
-> @@ -1514,7 +1518,9 @@ static void mptcp_pm_nl_set_flags_all(struct net *n=
-et,
->  	while ((msk =3D mptcp_token_iter_next(net, &s_slot, &s_num)) !=3D NULL)=
- {
->  		struct sock *sk =3D (struct sock *)msk;
-> =20
-> -		if (list_empty(&msk->conn_list) || mptcp_pm_is_userspace(msk))
-> +		if (list_empty(&msk->conn_list) ||
-> +		    !READ_ONCE(msk->fully_established) ||
-> +		    mptcp_pm_is_userspace(msk))
->  			goto next;
-> =20
->  		lock_sock(sk);
-
-[Severity: Low]
-Is there a missing smp_mb() between updating pernet endpoint state and the
-lockless READ_ONCE(msk->fully_established) check here and in
-mptcp_nl_remove_subflow_and_signal_addr()?
-
-In mptcp_pm_nl_set_flags() and mptcp_pm_nl_del_addr_doit(), the store to
-entry->flags or list_del_rcu(&entry->list) is followed only by
-spin_unlock_bh(&pernet->lock) and mptcp_token_iter_next(), whose
-refcount_inc_not_zero() uses relaxed atomics.  On weakly ordered CPUs, the
-load of msk->fully_established can reorder ahead of that store:
-
-CPU0                               CPU1
-mptcp_pm_nl_del_addr_doit()        __mptcp_subflow_fully_established()
-  list_del_rcu(&entry->list)         WRITE_ONCE(msk->fully_established, tru=
-e)
-  spin_unlock_bh(&pernet->lock)      mptcp_pm_fully_established()
-  READ_ONCE(msk->fully_established)    mptcp_worker()
-    =3D=3D false  <-- skips msk              rcu_read_lock()
-                                         reads deleted entry
-
-CPU0 then skips msk while CPU1's PM worker still consumes the deleted
-endpoint (or stale flags in mptcp_pm_nl_set_flags()), leaving stale
-mpc_endpoint_id, cleared id_avail_bitmap bits, or missed BACKUP/FULLMESH
-updates with nothing later cleaning them up.
-
-Adding smp_mb() after spin_unlock_bh(&pernet->lock) (or calling
-synchronize_rcu() before mptcp_nl_remove_subflow_and_signal_addr(), as
-mptcp_pm_nl_flush_addrs_doit() does) would order the store before the
-lockless check.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217-mptcp-rese=
-t-mpj-early-v4-0-a171e6dc2bfc@kernel.org?part=3D5
