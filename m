@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797490127;
-	b=kKwmFiDCmh7h3CH6cVDtxtlLANcMhWEI9HZCVc+Jmj3Egx/RHVFT5fe5spNZWDCnBUKL
-	 n8NMVqC38FL9pfPIOfaZlWiyWU45IZDsqnES3UBJsft47kYGlGb6rIRUp5qkZHzQVYcTK
-	 fPRZDpszn2dF5nlJeI7tzsOU/utxdSm055maptIprq4RWRsbc+uG2JeFnU4EEl3EV/Omg
-	 pF7i9ZCuynouhkArKWCnmDwBgJAIPOCN15mS0xu8EckWxxdwFt9s8mXo12oum/6k/Dsda
-	 gkggdp4tcOgAUXQeo98/tRODQiv7Sl7Z+zLKoVk5C+phPGlUBO8t9bNZC60tIHbxRJQ==
+	t=1797490128;
+	b=QGWmze/1v3a1tpQawmnZJIYycaltu/jT+4Mog3NUR95nFxh80yRsjrGnBWmo/x3CcFfF
+	 +hTd368VPWPCfuK4glvSjOT1eyOh6ASMeRUgK9nDMAa3liXAdqVN2hvDNAa+xmSTiz/XT
+	 Hg9dnza5ffeZrdClQFuQMSOI7cnaQn1QfX8F1J4rfytuHWo+U0G8e8tHa9q7FLkVMKxGc
+	 EvsahO3uUEOzV43zG4ye+zMCmISgPpbLRiYjkTsT/4ruE9pUvCBGUYXBTsrB1IsjyQRF3
+	 P8Y0YJYkq0MjttynmM1kNaK536VuadRogLjUbLONd+9sWKleCt602RUNkU/m56fXNbQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797490127;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797490128;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=vnNQatvDEwoye5Ln2GpeiT+ZrBJu+3onDVBDYU5c9fc=;
-	b=I0FjlB6jiRfnBVqt3EB3ONROYcchS+bh66BgblyFVy+V/Fx1Afbh1xwnJ3Dvlq0HQ+KJ
-	 M95RLXeTFkpOi/exTlNOZ8LqYN38LsNQW1XLQmE7Uk5PDFNukOa5xZJsJ9P73oFPG3W0u
-	 GUQakuAf7WSt7/QlfcWZZbsrdQz66KM1CpjaJ3R+LzIjnVvj+lUI4+0MYjWXqku9O+xuP
-	 XX+4RPdyzUT+OYnvdEIiuHE5WXqD/6h+W3WREhb6lUdUaCK/0TNpM3hbIUJWzOqBJLK8E
-	 xzRCTrY4h+QZgjlsv7156ThxNNvvgZ9g6Pti1HYvla5sU/7voIZk50wqRMUoa71XzNQ==
+	bh=7sdvjF6iCKmz4R2/7rCYmdukjVUGCRXWEkRMK30BOOY=;
+	b=aiNOov85rDPb8u3NHKlXa59TItzMsy2ZvOF95yCNj6PGy8ldXl68w5zrjSFG4839eVT+
+	 zWpX2D4OxkkpXxG7c6OQoeyxAf/qw8BBEzjiaBYO0Wg4gCo2ElLgMUNwY5COnn+yQyzWI
+	 hJ1veqpphChewN9F4S38PRrp8+cCKYd8AdBLhZWJDSLgj2FYNwMe2cSdxFTwKrl+WWlJH
+	 +1yTwitIY5LBTBaoa+qZfvDy1KC3oVZYBF5TP6ExbhsEe3OOQzQCKybTgQ4WPGzmRkZ+U
+	 sxYv6u8iPK6af89+MerrgDmbWJ5m8qNLz3L4k2+drgx20C/aEFXXm7uSj8tapohijjg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fYyssSfA;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UcxWQWPa;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 987CD606A32C;
-	Thu, 17 Dec 2026 06:48:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C198F606A33B;
+	Thu, 17 Dec 2026 06:48:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fYyssSfA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A3FED1F00936;
-	Thu, 17 Dec 2026 06:48:46 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UcxWQWPa
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EF7B71F01568;
+	Thu, 17 Dec 2026 06:48:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797490127;
-	bh=vnNQatvDEwoye5Ln2GpeiT+ZrBJu+3onDVBDYU5c9fc=;
+	s=k20260515; t=1797490128;
+	bh=7sdvjF6iCKmz4R2/7rCYmdukjVUGCRXWEkRMK30BOOY=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=fYyssSfAagwoT6r4IXaClfqY0OBjeV7KebYZE88wHZlMgeJBKyZ1ydTiIvm1MhJhu
-	 UQzXo7862HcfJfdvQ0G0dugP6CPSLhzLGPFkd+pOIKS5GGVhvssd6JTBpH71dpuMkB
-	 DYKy/hq8E7FAFSYicQFirXkqnVbZXfmTjuP60hge3+yMdwe8YWG+F5dxw0KSAL9KQJ
-	 7smUPzkv98Di+A/0Mj61xv/4P7BbAKBNWu9hKZ7y3SNX5DVM2q8EszBQQIpDMsDhDy
-	 mNLndv5m02e5cJ5uNDjwI8k7ytCVpiRCAEzxnWhwNyQ5zHq0CEsLCDYbTShZY+7Um0
-	 dIqDslDEBdjXw==
-Subject: Re: [PATCH net-next 07/13] mptcp: don't charge a subflow twice when
- it joins during accept()
+	b=UcxWQWPatguwAPxCrShesRah4qUsGFZotRwD45oA01RTF5gFv8hplVPqmz2xWiiRc
+	 bzVbyQPzgy/Y9PspG3FpYKqYv/y9xJvSWIVNInFBtuXTlxK+gkSZbEAzqLqEymGBG8
+	 bN5ob9b0b9umSadMf9omYHaUiQMxTk6bzcu7ZjRYI/ne3nef6HUSt1H/9tReLj35zn
+	 /EojLLgm/+z1XVnDA9tRlC+hdV4yliC03rcNUIw61Dh2r4nKC7+sN6iE58KBMKFlFG
+	 l+/B5kN2t7HIsHrr0VWaJm+/kjFznv0iWkrYbh8r2Q6pOqwXl4MzrEgwPRCrQep6Qu
+	 AXoFrbtYw6Bsw==
+Subject: Re: [PATCH net-next 09/13] selftests: mptcp: join: check re-adding
+ signal+subflow ID 0 endp
 From: netdev-bot+sashiko@kernel.org
 To: matttbe@kernel.org
 Cc: martineau@kernel.org, geliang@kernel.org, davem@davemloft.net,
  edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
  horms@kernel.org, fw@strlen.de, netdev@vger.kernel.org, mptcp@lists.linux.dev
-Date: Thu, 17 Dec 2026 06:48:46 +0000
-Message-ID: <179749012621.3147.13454481293626752962@kernel.org>
-In-Reply-To: <20261214-net-next-mptcp-misc-non-urgent-fixes-7-5-v1-7-93da7d8d2e37@kernel.org>
-References: <20261214-net-next-mptcp-misc-non-urgent-fixes-7-5-v1-7-93da7d8d2e37@kernel.org>
-X-sashiko-severity: Medium
+Date: Thu, 17 Dec 2026 06:48:47 +0000
+Message-ID: <179749012750.3147.10838414537584302048@kernel.org>
+In-Reply-To: <20261214-net-next-mptcp-misc-non-urgent-fixes-7-5-v1-9-93da7d8d2e37@kernel.org>
+References: <20261214-net-next-mptcp-misc-non-urgent-fixes-7-5-v1-9-93da7d8d2e37@kernel.org>
+X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: mptcp@lists.linux.dev
@@ -64,107 +64,76 @@ List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 0
+Low priority / nit picks for your consideration:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] In net/mptcp/protocol.c, mptcp_graft_subflows() now skips
-  mptcp_charge_subflow() for any subflow whose ssk->sk_memcg is already…
+- [Low] selftests: mptcp: mark_as_skipped() exits without killing
+  tests_pid
 
 --
 
-mptcp: don't charge a subflow twice when it joins during accept()
-
-This patch makes mptcp_graft_subflows() skip subflows that already have a
-memory cgroup. Those subflows joined after __inet_accept() and got the
-memcg from mptcp_finish_join(). The goal is to stop mptcp_charge_subflow()
-from charging their socket memory a second time.
-
-> diff --git a/net/mptcp/protocol.c b/net/mptcp/protocol.c
-> index aa4472ff52136..394acacf2deca 100644
-> --- a/net/mptcp/protocol.c
-> +++ b/net/mptcp/protocol.c
-
-[ ... ]
-
-> @@ -4541,7 +4541,8 @@ static void mptcp_graft_subflows(struct sock *sk)
->  		if (!ssk->sk_socket)
->  			mptcp_sock_graft(ssk, sk->sk_socket);
+> diff --git a/tools/testing/selftests/net/mptcp/mptcp_join.sh b/tools/testing/selftests/net/mptcp/mptcp_join.sh
+> --- a/tools/testing/selftests/net/mptcp/mptcp_join.sh
+> +++ b/tools/testing/selftests/net/mptcp/mptcp_join.sh
+> @@ -4387,17 +4387,26 @@ endpoint_tests()
+>  		ip netns exec "${ns2}" nft insert rule ip filter OUTPUT \
+>  			ip saddr 10.0.1.2 meta l4proto tcp \
+>  			"${RM_ADDR_OFFSETS}" drop || nft=0
+> -		local i
+> +		# No ADD_ADDR to ns1: it could try to connect back to ns2's port
+> +		local i flags="subflow" signal="signal,subflow"
+> +		ip netns exec "${ns2}" sysctl -q net.mptcp.add_addr_timeout=0
+> +		if ! ip netns exec "${ns2}" nft insert rule ip filter OUTPUT \
+> +				meta l4proto tcp \
+> +				tcp option mptcp subtype add-addr drop; then
+> +			mark_as_skipped "unable to set the 'add addr' rule"
+> +			signal="subflow"
+> +		fi
+>  		for i in $(seq 3); do
+>  			pm_nl_del_endpoint $ns2 1 10.0.1.2
+>  			sleep 0.5
+>  			chk_subflow_nr "after delete id 0 ($i)" 2
+>  			chk_mptcp_info subflows 2 subflows 2 # only decr for additional sf
 >  
-> -		if (!mem_cgroup_sk_enabled(sk))
-> +		/* Got the memcg when joining: its memory is already charged */
-> +		if (!mem_cgroup_sk_enabled(sk) || mem_cgroup_from_sk(ssk))
->  			goto unlock;
+> -			pm_nl_add_endpoint $ns2 10.0.1.2 id 1 dev ns2eth1 flags subflow
+> +			pm_nl_add_endpoint $ns2 10.0.1.2 id 1 dev ns2eth1 flags "${flags}"
+>  			wait_mpj $((3 + i))
+>  			chk_subflow_nr "after re-add id 0 ($i)" 3
+>  			chk_mptcp_info subflows 3 subflows 3
+> +			flags="${signal}" # ID 0 not counted as used either
+>  		done
+>  		[ "${nft}" = 1 ] && ip netns exec "${ns2}" nft flush chain ip filter OUTPUT
 >  
->  		__mptcp_inherit_cgrp_data(sk, ssk);
+>
 
-[Severity: Medium]
-Does this skip also drop the kmem charge for the subflow's struct sock?
+[Severity: Low]
+If SELFTESTS_MPTCP_LIB_EXPECT_ALL_FEATURES=1 is set, mark_as_skipped()
+goes through mptcp_lib_fail_if_expected_feature(), which does an
+immediate exit ${KSFT_FAIL}. Everywhere else in mptcp_join.sh,
+mark_as_skipped() is reached from reset_*() or continue_if(), before
+any background job is running.
 
-mptcp_charge_subflow() does two things:
+Here it is called after start_events(), and after run_tests has been
+started in the background as tests_pid. The exit therefore bypasses
+mptcp_lib_kill_group_wait $tests_pid and kill_events_pids.
 
-net/mptcp/protocol.c:mptcp_charge_subflow() {
-    ...
-	mem_cgroup_sk_inherit(sk, ssk);
-	if (amt > 0)
-		mem_cgroup_sk_charge(ssk, amt, gfp);
-	kmem_cache_charge(ssk, gfp);
-    ...
-}
+The EXIT trap then runs cleanup_partial() and mptcp_lib_ns_exit().
+These only kill the processes inside ns1 and ns2 and remove the
+/tmp/${ns}.{nstat,out} files. The run_tests subshell lives in the
+root netns, so it survives.
 
-This patch is meant to remove the duplicate mem_cgroup_sk_charge().
-However, the skip also bypasses kmem_cache_charge(ssk, GFP_KERNEL |
-__GFP_NOFAIL).
+Once mptcp_connect is killed, do_transfer() carries on and
+mptcp_lib_nstat_get() recreates /tmp/${ns}.out after it has been
+removed. fail_test() and the stats dump are then printed after the
+script has already exited.
 
-The join-time path does not seem to make up for it. When accept() owns
-the msk, the joining subflow is handled in softirq:
-
-subflow_syn_recv_sock()
-  mptcp_finish_join()
-    mptcp_sock_check_graft()
-      __mptcp_inherit_memcg(sk, ssk, GFP_ATOMIC)
-        __sk_charge(ssk, gfp)
-          mem_cgroup_sk_charge()      <- uses ssk->sk_memcg
-          kmem_cache_charge(ssk, gfp)
-            memcg_slab_post_charge()
-              __memcg_slab_post_alloc_hook()
-
-__memcg_slab_post_alloc_hook() starts with:
-
-	objcg = current_obj_cgroup();
-	if (!objcg || obj_cgroup_is_root(objcg))
-		return true;
-
-Outside task context, current_obj_cgroup() only checks int_active_memcg.
-Nothing under net/ calls set_active_memcg(), so it returns the root
-objcg. Nothing gets charged and no objcg is recorded.
-
-The struct sock was allocated by sk_clone_lock() with GFP_ATOMIC in
-softirq, so it was not charged when it was allocated either.
-
-Before this patch, a subflow that joined between the end of
-__inet_accept() and mptcp_graft_subflows() still went through
-kmem_cache_charge() in the context of the task calling accept(). That
-charge was not a duplicate, because no objcg had been recorded yet.
-
-With this patch applied, does that subflow's struct sock ever get charged
-to the server's memcg?
-
-If not, the new comment ("its memory is already charged") is only true
-for socket buffer memory. kmem_cache_charge() ignores objects that are
-already charged. Could the skip path still call it, and skip only
-mem_cgroup_sk_charge()?
-
-Subflows that join after mptcp_graft_subflows() already missed this kmem
-charge before this patch. Should the join path itself charge kmem against
-ssk->sk_memcg, for example with set_active_memcg()?
+The final result is still KSFT_FAIL, so the impact is limited to
+stray files and confusing output. Could the add-addr rule be probed
+before run_tests is started in the background? Or could the skip be
+reported only once tests_pid and the events have been stopped?
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261214-net-next-mptcp-misc-non-urgent-fixes-7-5-v1-0-93da7d8d2e37%40kernel.org
