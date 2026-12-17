@@ -1,49 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797503539;
-	b=2ehDvTB1untrM0OqvNVLWp2OMyRMgafuvpks3f2a8M/UC/9Yjon4F7GukV2fUJ0amKB6
-	 72XO1YJW2NcohWNgaG/kM3OI9exkgMdMRStdf36tc8m4nqjyWNy54/4VLICvCYjD3H/jV
-	 aR1F9qqu0MhYB5sI3xbH7AK/SUjLU64NOedPzecACnj+2PBa34lR3dyd8PF2muNYuMe9X
-	 R3Eu9ExFmo1vqosx9Mdkerz485c/IjEX5tYM1p6KpumkzQwgiGOkToEOQe8VJY2f/Kjpm
-	 JgdeleBStpY86bS2tBhUmnWYTyzCyJx1cEcYSAt4y+qsDRaKdO5DgY8+1IcyGHYiQQw==
+	t=1797505720;
+	b=SgzDtC6h2/ZSO6YgfFBbSeBpdc4qdJOPh4JDAouzLUodI/k0kZrQcHCrrsTrorLhJfsc
+	 Uhd0tHkZ6RDgpAOdRDcQgefUHqE4VMrLNbwZwf4lLmNRawlX/Sq+REljvchmAIs6A6NKs
+	 IRoiovCaEeHUI2s1PW+7h3UZ4psi4IP23iqOtyf60eKoNFUMqpyxmNaKpFFOkT1GLuBR5
+	 ITUySMY1aHY0xt+4dDAXzm0UdF0zQBpVmA5JGkFpg+E0LtKAnMtpZlEhFo4viOcu+ZoQV
+	 S0eAt1BwlVvt1er3eSVnA9F0Nv3e/eCvBqq1t00xfiOpcIg2tSNuS82VFuw6FmFT+nw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797503539;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=Gxgw3i64BeArmT2/CWucvVuglYYfS04/pxwWJ1i5aH4=;
-	b=QT/EQ5oevlp4CkeTOkT9ep778OkDisqBKDcig1nR6AhgjIyEVdqC0Js5IUWg1VVZWGqz
-	 ll0vXhJEmluo8MVslTl++J4PJY80SJTjV1p0t0BJ5DFqNcZPZRiP6VeTpFFgxZ8veyAnf
-	 jjOPhyLC6khzcYl7aA+El1pJb4qHPpSrm2eVlIPdVQpOvxqYwVpfVfXRRA/P5d4JTjLnA
-	 /N0KFOB1HPhPf+g6+wmeS0LDmPWsOdZEuaP6F2MmVa+AxsEs+vX//b/nWYV6yyiQlITSj
-	 VRpmrU9byjLAJKpLeTbNMohrLkVPHypqzzpxFH7k+DyuwcZlQQfDbqBVDEM/WYZopvQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797505720;
+	h=Received:DKIM-Signature:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=CHhIxO1jjO/K5X91CXhXFyKAvTexpjlFuZEyemizv30=;
+	b=ag3nDLhIjFPG+yO5us9j5Nk74lr0g5+zOz+DyB3pkiQ8QgM8/AMdQKGvjbL6X9PFyR5x
+	 VmKi157m4d2w+yJn4YLymIGe/0z/en3CTMHYE3jZ7xvJn8SWND6QRQx1p7dfmiijIUHLv
+	 JXc3Va98tv8iEv0QAkTfOAEY+kOwC99JxwuPxGCGt4ULe2Fw+EfflWTEFg6fYMmu+gph7
+	 1JnJO7Snc2vJ1oszKrJf+XSjTsT5O6+xb77Kjg2bU5/wCTMloVuX0z6i4tSk2HFzE1gtx
+	 p+OS+14XgYEOCu1NG2s0xIEzPVHFDV4CqDeYp/XY1NI+9XWuByDi5EHpUmJASQO9XEw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="IkEDAu/U";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AMIPmWUU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D156606A32E
-	for <mptcp@lists.linux.dev>; Thu, 17 Dec 2026 10:32:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82A2D606A31D
+	for <mptcp@lists.linux.dev>; Thu, 17 Dec 2026 11:08:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IkEDAu/U
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 94C2E1F00936;
-	Thu, 17 Dec 2026 10:32:18 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AMIPmWUU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5829B1F00936;
+	Thu, 17 Dec 2026 11:08:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797503539;
-	bh=Gxgw3i64BeArmT2/CWucvVuglYYfS04/pxwWJ1i5aH4=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=IkEDAu/UdetYZNXuce3uLBA4ArxesRJxJnteDecGH2bihIFbatxR4VgeYVe8jJCg/
-	 1SkD9J1uULqiLA2LhXeghz+AKqAFZBPqmexgL3W29fzeo5VsNoQC5Kkb+88E6id5B+
-	 mq/p+KESmTTNiAgeeHedxGpbpuiPzJzjx3tOhfCSKXgBX9CYmrlu9OkIeCFIbGhAZ8
-	 gMjtHn/IgqtdePozUDY0E0yemYuwQgHZ6/Vx1kj0+iS4mXptQVXEkaSnQnOCBXnZju
-	 wk6MFNOILp7QEXM+ggLlUJ/BcGbeFGAL5nfzwrr0ku+Rd8gyhnhYIOdKUo6tOTZS5e
-	 /sBbUJcl5hlpg==
+	s=k20260515; t=1797505720;
+	bh=CHhIxO1jjO/K5X91CXhXFyKAvTexpjlFuZEyemizv30=;
+	h=From:Subject:Date:To:Cc;
+	b=AMIPmWUUhPivpUM94wKJKkbmWD9wPUvzaeKLB1hJwjUEeCNYwAkQO/L0tIeE6GSAq
+	 CoVATats4qF/93mhQ9I9BTmUTy4mGktn5+H5lsz34xJf8kuqop2k2/+9izJhdM21hx
+	 aOksdjeQqVi8lTLRd+3d49VxFhtP7Y6eg7WoIf7DxtanVrTIQ9LQZU9zi3MeqfASPO
+	 GYC8n0OpaVtR5QMnOgdDJQqFACNbuhNR2IzhD+ocFCrl0aHg7ArPdw1oOK68wM1IqR
+	 A87sdH3wnsJRQZ1GkAVd1zNfh+15ZtfggLTWpXXC2qIMg5IeZfbGoafAIAVIcAI4Jw
+	 hJj4bdkKS8BWw==
 From: "Matthieu Baerts (NGI0)" <matttbe@kernel.org>
-Date: Thu, 17 Dec 2026 11:32:08 +0100
-Subject: [PATCH mptcp-next v5 3/3] mptcp: options: reset parsing in case of
- invalidity
+Subject: [PATCH mptcp-next v4 0/6] mptcp: reset fully_estab after fallback
+ & reject MPJ earlier
+Date: Thu, 17 Dec 2026 12:08:24 +0100
+Message-Id: <20261217-mptcp-reset-mpj-early-v4-0-a171e6dc2bfc@kernel.org>
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -55,102 +56,86 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261217-mptcp-mib-inval-opt-v5-3-5a1cec2f9c9c@kernel.org>
-References: <20261217-mptcp-mib-inval-opt-v5-0-5a1cec2f9c9c@kernel.org>
-In-Reply-To: <20261217-mptcp-mib-inval-opt-v5-0-5a1cec2f9c9c@kernel.org>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/4XOzQ6CMAwH8FcxOzuzL8F58j2MB+g6HSqQbRKN4
+ d0dkGiMId7atP9f+yQBvcNAtosn8di54Jo6NWq5IHAq6iNSZ1JPBBMZ23BFr22ElnoMGFNdUSz
+ 85UENQG6U0cJYTVK29WjdfXT3ZIrUeI/kMM3CrawQ4gAP2ycXYuMf4xMdHzN/7nWcMiqhkGnLa
+ pWr3Rl9jZdV44/jkU68Gc4km2NEYjSznGuphcjkDyM/jODrOUYmZs1LKLMcEHL7xfR9/wKVubF
+ 1ZwEAAA==
+X-Change-ID: 20260814-mptcp-reset-mpj-early-dcc7d4d92df9
 To: MPTCP Linux <mptcp@lists.linux.dev>
-Cc: "Matthieu Baerts (NGI0)" <matttbe@kernel.org>
+Cc: Chenguang Zhao <chenguang.zhao@linux.dev>, 
+ Gang Yan <gang.yan@linux.dev>, 
+ "Matthieu Baerts (NGI0)" <matttbe@kernel.org>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3000; i=matttbe@kernel.org;
- h=from:subject:message-id; bh=d0CfLeueJ6sYGS7CnApL4lAjwhBJjZmGZJL23l6qlFM=;
- b=owGbwMvMwCVWo/Th0Gd3rumMp9WSGLKVd+nf/mum/zKlceNTGZ5pDod0VeTKTpi9tffXFvDqW
- /7l15+OjlIWBjEuBlkxRRbptsj8mc+reEu8/Cxg5rAygQxh4OIUgInkP2ZkWDhpxeJ+N36Oy5GR
- XPn8/47Mqgz/6xOhVX7ioX71nlvz1zIyPN6ly3KC/4rd8Z7nk8onHwlWd2urbfJoOS4aL7jeuOw
- TNwA=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2762; i=matttbe@kernel.org;
+ h=from:subject:message-id; bh=cGl91TKBgxpBp+E2JtP6HUHthBTgnn3bYVEFxQlAeEE=;
+ b=owGbwMvMwCVWo/Th0Gd3rumMp9WSGLKVD21KkQ3O0ThYfPb7t6iNN709o8015lsY3Z/Tw87w1
+ 2ZzcMHHjlIWBjEuBlkxRRbptsj8mc+reEu8/Cxg5rAygQxh4OIUgIncdWdkuFK/YP8S5SR/ubcl
+ ibE/rp3f5HZgainr/3ueS84onbvE18nwz8LPtFBOQujxCq6KNfJqj3zVz5Y/vTqnj8mCk20zp1M
+ fIwA=
 X-Developer-Key: i=matttbe@kernel.org; a=openpgp;
  fpr=E8CB85F76877057A6E27F77AF6B7824F4269A073
 
-When an invalid option is detected -- any unexpected suboptions
-combinations or use of invalid sizes -- the current behaviour is to
-ignore the currently parsed option.
+Bailing out early when we can: reset the fully established when a
+fallback is done, then reject the MPJ earlier, and finally stop
+processing connections early with the in-kernel PM. Plus two
+refactoring patches.
 
-Receiving such invalid options is suspicious: either this is coming from
-a buggy host, or an attacker. In these cases, it seems safer to drop any
-previously parsed MPTCP option from such packets. This will likely lead
-to a fallback to TCP or a subflow reject, which seems to be a good
-reaction in these situations.
+Maybe the first patch should be backported? Eventually the second,
+third and fifth ones if we find related issues? (That's why I put the
+refactoring patches after.)
 
 Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
 ---
-v5:
- - Note (Sashiko): two options of the same type in a packet, e.g. two
-   ADD_ADDR, are considered as invalid: the RFC doesn't say how to
-   handle them, and Linux never sends that. As with TCP, the options
-   parsed before a TCP option with an invalid length are kept.
-v2: break the while-loop, not the switch-case.
+Changes in v4:
+- Patch 1: commit msg: the visible effects, and updated comments.
+  (Clashiko)
+- Patch 2: the selftests are now in patch 3 (Geliang), and comments: the
+  checks done later, and the not fully established case. (Clashiko)
+- Patch 3: new, split from patch 2 (Geliang), and only tolerate joins
+  rejected after the SYN+ACK when other joins are accepted, the only
+  racy case. (Sashiko)
+- Patch 5: mention the ID 0 endpoint removal case (Paolo), and a note
+  for the other comments from Sashiko and Clashiko.
+- Link to v3: https://patch.msgid.link/20261215-mptcp-reset-mpj-early-v3-0-51bcb67cec7f@kernel.org
+
+Changes in v3:
+- Patch 2: selftests: support joins rejected after the SYN+ACK, the
+  early check being racy (Clashiko), and mention the not fully
+  established case (Sashiko).
+- Patch 3: keep the original order of the checks. (Clashiko)
+- Patch 4: no longer change the check when adding endpoints, and reword
+  the commit message. (Clashiko)
+- Link to v2: https://patch.msgid.link/20261030-mptcp-reset-mpj-early-v2-0-90f119392263@kernel.org
+
+Changes in v2:
+- patch 2: why the new racy check is OK, +ed, support old kernels & synC
+- patch 3: new
+- patch 4: safer approach
+- patch 5: new
+- Link to v1: https://patch.msgid.link/20260814-mptcp-reset-mpj-early-v1-0-3ca3260f9474@kernel.org
+
 ---
- net/mptcp/options.c | 22 ++++++++++------------
- 1 file changed, 10 insertions(+), 12 deletions(-)
+Matthieu Baerts (NGI0) (6):
+      mptcp: no longer fully_established after a fallback
+      mptcp: reject MP_JOIN earlier
+      selftests: mptcp: join: adapt to MPJ rejected earlier
+      mptcp: subflow: split subflow_check_req()
+      mptcp: pm: kernel: skip not fully established msk
+      mptcp: pm: kernel: avoid mptcp_pm_is_userspace checks
 
-diff --git a/net/mptcp/options.c b/net/mptcp/options.c
-index 530ee6e6e38a..ffe800d50071 100644
---- a/net/mptcp/options.c
-+++ b/net/mptcp/options.c
-@@ -20,7 +20,7 @@ static bool mptcp_cap_flag_sha256(u8 flags)
- 	return (flags & MPTCP_CAP_FLAG_MASK) == MPTCP_CAP_HMAC_SHA256;
- }
- 
--static void mptcp_parse_option(const struct sock *sk, const struct sk_buff *skb,
-+static bool mptcp_parse_option(const struct sock *sk, const struct sk_buff *skb,
- 			       const unsigned char *ptr, int opsize,
- 			       struct mptcp_options_received *mp_opt)
- {
-@@ -227,14 +227,8 @@ static void mptcp_parse_option(const struct sock *sk, const struct sk_buff *skb,
- 		 * RFC 8684 Section 3.3.0 checks later in subflow_data_ready
- 		 */
- 		if (opsize != expected_opsize &&
--		    opsize != expected_opsize + TCPOLEN_MPTCP_DSS_CHECKSUM) {
--			mp_opt->dsn64 = 0;
--			mp_opt->use_map = 0;
--			mp_opt->ack64 = 0;
--			mp_opt->use_ack = 0;
--			mp_opt->data_fin = 0;
-+		    opsize != expected_opsize + TCPOLEN_MPTCP_DSS_CHECKSUM)
- 			goto invalid;
--		}
- 
- 		mp_opt->suboptions |= OPTION_MPTCP_DSS;
- 		if (mp_opt->use_ack) {
-@@ -441,10 +435,11 @@ static void mptcp_parse_option(const struct sock *sk, const struct sk_buff *skb,
- 		break;
- 	}
- 
--	return;
-+	return true;
- 
- invalid:
- 	MPTCP_INC_STATS(sock_net(sk), MPTCP_MIB_OPTINVALID);
-+	return false;
- }
- 
- void mptcp_get_options(const struct sock *sk, const struct sk_buff *skb,
-@@ -481,9 +476,12 @@ void mptcp_get_options(const struct sock *sk, const struct sk_buff *skb,
- 				return;
- 			if (opsize > length)
- 				return;	/* don't parse partial options */
--			if (opcode == TCPOPT_MPTCP)
--				mptcp_parse_option(sk, skb, ptr, opsize,
--						   mp_opt);
-+			if (opcode == TCPOPT_MPTCP &&
-+			    !mptcp_parse_option(sk, skb, ptr, opsize, mp_opt)) {
-+				/* invalid option, drop previously parsed opt */
-+				*(u32 *)&mp_opt->status = 0;
-+				return;
-+			}
- 			ptr += opsize - 2;
- 			length -= opsize;
- 		}
+ net/mptcp/mib.c                                 |   1 +
+ net/mptcp/mib.h                                 |   1 +
+ net/mptcp/pm_kernel.c                           |  16 +-
+ net/mptcp/protocol.c                            |   3 +-
+ net/mptcp/subflow.c                             | 212 +++++++++++++-----------
+ tools/testing/selftests/net/mptcp/mptcp_join.sh |  44 ++++-
+ 6 files changed, 165 insertions(+), 112 deletions(-)
+---
+base-commit: df3733e1447184a403527cdca076d380193536c1
+change-id: 20260814-mptcp-reset-mpj-early-dcc7d4d92df9
 
--- 
-2.55.0
+Best regards,
+--  
+Matthieu Baerts (NGI0) <matttbe@kernel.org>
 
