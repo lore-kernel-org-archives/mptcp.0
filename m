@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797534873;
-	b=swlIy4XL/cA77vNFAIsRWTIH5VSa2Nt59SGyK3nLir+mVRLMyzKD6wMQgc6oP4TABbJm
-	 DN88eWIKw3N2V4VoERiCkGnrMwGFMszEQzPMALCTuSenXz3vCMxmDulnXzs35tI4E//h6
-	 ZEFhAYTE4rumj/vEW+CmB0nXiHTXRYTrrOl1yfPad8AzvWGLCfFfB19B2wPORP2lYoydq
-	 23QtARXyzqo86BEf2HarJoCM4MqZL2VSoAPwWwDBBdloA0XFVsbGGPXrQFp2s6bA5QM45
-	 Imx3sbXONIkRJKv/iaMjlWjhE4LtIW/tt2VHWLwQIHGejgQBQTE2++sU85XfFtUtYEw==
+	t=1797534884;
+	b=mTcvQm7MJbMxPU9Bdy++w7vuvYip+6LVWSuZUkXkkj3HRqiFBJbFJywpq69rBzEaG7Hx
+	 x5UsUZ9x2AjhQ8sGQ3+m7xfFX1Mx3r3tt60kNvmRumwgZKeXU0+Q5WnPuKg78TE6arfTX
+	 o/V1Wt+RvPJz1SF5Dg2UkR/maUNhQoOMexLpgsiXk0cn9z8rE3ErkcVcUyX90gT1HVIRp
+	 VD6LjD93VbMvcS0qZNGTgNNlimyQqt/c4Btv7uLfgUK/MFzQebL0QCPi+5NNm7rzn5CiQ
+	 JisRaJpz/imwkr+0phH5Y75ZukivBZL4tNURuwTFU2Wl0P3Qp8XheqLo5f5v9El7GcA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797534873;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797534884;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:Content-Language:To:Cc:References:From:Autocrypt:Organization:
 	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=h8rIUTVL1LJr81q45cIX6fPVq/verzcyTtUm0v9AwSU=;
-	b=2kexdAhbTUrcL8EY2YdcxOcDYJX33efaKoWcXKcE7/00GXzlYoK1bHbBPMAgUBxoeys5
-	 k9HlAXDfh3t0ulb7mt6bafTgQrXW5vvU1felIdmGe2AcKuHAeAXRxgfj4VtzzDMrZtLDR
-	 vX/D+uvqAZAepj9H8Kw8yqkOV0Tn0hyFHgt+0OlkgYG/SRLoCTm7bf8B1FB45ShLAlfyT
-	 D0fRnkGd7ZGtMK/uJ/9eQL7zZGrMvMiTA+i0RBRr7xzAEdJoCl2OZ8GOwzkAvrOkm3ave
-	 hEL8BQAeZ8oqF0AgRrngnxmHgs6q0sy8vt8n0Bor618Uc918e91ijM9uc9CgHxD8gIg==
+	bh=iiDeHLH3drIs/iPl5zCLmfVvPa8SG4fforDjH9A0Bkc=;
+	b=z++lEfWf8ta0tOMc9sLsGpsv9ChFVWvXhmp+s0QnSABmQ/pUj5rVkg4Iu2HQHmeWGkFd
+	 f5zWSAjvEEAHNmuds5c+tZ9S8gtd5T4BZrZk7MWqZs1cBOZu0aYNgiaWXmMljaFr7CztS
+	 krpOpqE0Rrit4AaE5ELn+c055NCEsaStLadmZhkZVzjPip0FsuvOgfApcimaycVpIzGmN
+	 +FRznX9zM9SKjf695KtnzwzQeK6MkRxUDTiG7uRT4DUdib05H78YuaP98ZYHtvlz2Fh74
+	 upDhtsbe0l/3sFHQ4IcN1YMsrYdDTUVtvucLpY5YTymmBQxeHo1FgbC9FhZH6R3szEw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QiuSQnW2;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Rfu1e/mI";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D74F606A332;
-	Thu, 17 Dec 2026 19:14:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19690606A6A1;
+	Thu, 17 Dec 2026 19:14:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QiuSQnW2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 965E21F000D9;
-	Thu, 17 Dec 2026 19:14:30 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rfu1e/mI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 748FC1F000DA;
+	Thu, 17 Dec 2026 19:14:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797534873;
-	bh=h8rIUTVL1LJr81q45cIX6fPVq/verzcyTtUm0v9AwSU=;
+	s=k20260515; t=1797534884;
+	bh=iiDeHLH3drIs/iPl5zCLmfVvPa8SG4fforDjH9A0Bkc=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=QiuSQnW2Kk3fRaq3U26Ve1fIXS7bXtjldzn1cEVcVqQSRoocVc2xvDC18mvg9N/cq
-	 fSHDmog9j1tpamdqawi3VyiOnUprZAnRq1xtrLRVDoriSqNQQg8nQAlk2Q15hOyZyl
-	 4zy7M/WiI3bEVll31eHtb7OQEpKP5YPm4GfI08dTa7CQ0Mftfzpr0VZbMOlk1sCSpR
-	 k9jEtHiz+H9LyorOy5ixB9EIQs7k4hoysXY93hvHTi5wtWmFovFxlt+nygFTwU5pwp
-	 qL8aPMZNP6jXpvBqefyHp5RHnZxQbLh4RSROLALu8vlLsev2M+yXNKhOidbltW/4xM
-	 67ilpI8zMAtiQ==
-Message-ID: <2b91e113-b251-4e6f-96f9-056b4f9af28c@kernel.org>
-Date: Thu, 17 Dec 2026 20:14:27 +0100
+	b=Rfu1e/mI4DjTpYjVGiOG5zTX3Bq8fU0Df6UhR5WCccIJ738ys2Ad5RNoTXfWuKYoq
+	 7dXkoIunHn3nFUWwaIcF66temN2xz10rys219mxsTYf/XJEPYftQ5TJpM9PftI9qak
+	 L81yVaeBMycgC9CJlOVxwUwA5mOLtwrZGSJF3wKjjePIGvY8OcoM3B6s0leiiI6r1F
+	 Qdy2hhcqFZBJmWLWUbmm/0R3GBM5dOdJT90ohBj5zsEOuqhuBMoB1OxEdz/P+bQyIB
+	 KKBDZttzWEOmy60tAfjDR/EKvhW2CkjEVMhqISHMo3OlmJIzXl/UerTYN0iy+79pbq
+	 CDaBc0oU7+H7g==
+Message-ID: <cbdcf056-9618-48c6-b1b0-093fc8fcdaab@kernel.org>
+Date: Thu, 17 Dec 2026 20:14:40 +0100
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -52,15 +52,15 @@ List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird Beta
-Subject: Re: [PATCH net-next 04/13] mptcp: fastopen: keep listeners and
- connections
+Subject: Re: [PATCH net-next 07/13] mptcp: don't charge a subflow twice when
+ it joins during accept()
 Content-Language: fr
 To: netdev-bot+sashiko@kernel.org
 Cc: martineau@kernel.org, geliang@kernel.org, davem@davemloft.net,
  edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
  horms@kernel.org, fw@strlen.de, netdev@vger.kernel.org, mptcp@lists.linux.dev
-References: <20261214-net-next-mptcp-misc-non-urgent-fixes-7-5-v1-4-93da7d8d2e37@kernel.org>
- <179749012496.3147.16366683047493818101@kernel.org>
+References: <20261214-net-next-mptcp-misc-non-urgent-fixes-7-5-v1-7-93da7d8d2e37@kernel.org>
+ <179749012621.3147.13454481293626752962@kernel.org>
 From: Matthieu Baerts <matttbe@kernel.org>
 Autocrypt: addr=matttbe@kernel.org; keydata=
  xsFNBFXj+ekBEADxVr99p2guPcqHFeI/JcFxls6KibzyZD5TQTyfuYlzEp7C7A9swoK5iCvf
@@ -106,7 +106,7 @@ Autocrypt: addr=matttbe@kernel.org; keydata=
  JY6dglzGKnCi/zsmp2+1w559frz4+IC7j/igvJGX4KDDKUs0mlld8J2u2sBXv7CGxdzQoHaz
  lzVbFe7fduHbABmYz9cefQpO7wDE/Q==
 Organization: NGI0 Core
-In-Reply-To: <179749012496.3147.16366683047493818101@kernel.org>
+In-Reply-To: <179749012621.3147.13454481293626752962@kernel.org>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
@@ -114,41 +114,29 @@ Hello,
 
 On 17/12/2026 07:48, netdev-bot+sashiko@kernel.org wrote:
 
->> diff --git a/net/mptcp/protocol.c b/net/mptcp/protocol.c
->> index 25d58e8a0e958..a98b0a4abc6fa 100644
->> --- a/net/mptcp/protocol.c
->> +++ b/net/mptcp/protocol.c
->> @@ -1938,11 +1938,14 @@ static int mptcp_sendmsg_fastopen(struct sock *sk, struct msghdr *msg,
->>  		 */
->>  		if (ret && ret != -EINPROGRESS && ret != -ERESTARTSYS && ret != -EINTR)
->>  			*copied_syn = 0;
->> -	} else if (ret && ret != -EINPROGRESS) {
->> +	} else if (ret && ret != -EINPROGRESS && sk->sk_state != TCP_LISTEN &&
->> +		   sk->sk_socket->state != SS_CONNECTED) {
-> 
-> [Severity: High]
-> 
-> The commit message gives this reason for the skip:
-> "__inet_stream_connect() returned without trying to disconnect them".
-> The same is true for other socket states. With this 
+> [Severity: Medium]
+> Does this skip also drop the kmem charge for the subflow's struct sock?
 
 (...)
 
-> Could the retry be gated on whether a disconnect was actually tried and
-> failed? __inet_stream_connect() sets SS_DISCONNECTING exactly when its
-> disconnect fails:
+> With this patch applied, does that subflow's struct sock ever get charged
+> to the server's memcg?
 
-Yes, this is what is done in "mptcp: fastopen: no disconnect on early
-errors", a follow-up patch that will be sent later. The cases mentioned
-here are not regressions: before this patch, the disconnect was retried
-after any error. No need for a new version.
+No, but only in this tiny window: a debug delay is needed to hit it. It
+was already the case for all the subflows joining after accept(). Not
+worth a new version to me, and a follow-up patch is more appropriated.
 
-(...)
+> If not, the new comment ("its memory is already charged") is only true
+> for socket buffer memory. kmem_cache_charge() ignores objects that are
+> already charged. Could the skip path still call it, and skip only
+> mem_cgroup_sk_charge()?
+> 
+> Subflows that join after mptcp_graft_subflows() already missed this kmem
+> charge before this patch. Should the join path itself charge kmem against
+> ssk->sk_memcg, for example with set_active_memcg()?
 
-> If the socket is kept in the deferred case, does mptcp_sendmsg_fastopen()
-> also need to stop clearing DEFER_CONNECT on the msk every time?
-
-Yes, this is also done in this follow-up patch.
+Yes, this has been reproduced, and will be done in a follow-up patch,
+covering both cases.
 
 Cheers,
 Matt
