@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797501780;
-	b=RcDDkx6GIspE3BXAUcw88JT5eVrEFUknNDZu3OcDyV9rR2Lot/hte8FzPs5ro0o2zH9x
-	 rZhC8OWwlEtTKd67/o+A72mrgQz9s38IyL9KTH37ZWntCXlUjm7T47rNCaTBCUMFa1SWh
-	 MwUd12VRB+4wFwTr15QMEFu92A5Y0fUtVLOplYyX1eFg8HMyqkMOxjgBejI5+aSU2WrUu
-	 U/sUz8F02xBysejYow18yG/Fu0tXD4QvHdo0YrLxFUIDLoVnsxgetmvOb/OlvcVRqOtPW
-	 66BKiZHpNpG8mGj6fjvutMLYHCY//vgmNTCLyM6JW5zexquJRA6L9UyeXm2Vt2lCX6g==
+	t=1797501784;
+	b=0Y+gFyuX/7qXjF8q3Nc2g8VmAAAr3eZZeYvkKs6wxdj6Phut7bG2nFtahQHDNcoWjf/s
+	 ZJCVdZ9ljL4fOowI+R8Pdk1yeBLDxKt8uDJT99VSGmTXNPlfPNVy9vr1HewaVgxLB3TXd
+	 WDlnnVNJKLITGL2mh3aKbTD4yt6D3WA8heRJEiYMcN3xq+PmYEoKtCeMzl3EeFu3/ZtWu
+	 Ex+MqKvLiN68A2btRxJbzIy25153RvsMTStSK5QZVP5Akg/+wZHl/8aIfDFAUtlc07Xvd
+	 8cU78UCcxJs/Q8FqSkXOHYwc7cGPv69tr8ZYpr+dO840C1NXHoGQxx2cnGw3XzlY24Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797501780;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797501784;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:Content-Language:To:Cc:References:From:Autocrypt:Organization:
 	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=ZnJ8qwG2sRG9682TEyVEebWErA3T2V/g0VfboOKF9kQ=;
-	b=u9EpCeGiNnmJfM+rQ3DLo+rtwXie7okdvrTYEmL4izJ4UMDckxB2tIC36AtCFMzC4/qM
-	 IMkB8aI2FpdMBsrOrNZYa2pszo5KtG8u08ABdhoZ64uXIoLaiuTlRCi6LvHPd5ulNxmj3
-	 lv1evujcjL7PHq29CkzxLNNi5fDHOSHEIe2F+jQz32LRTZYhN0/tMaevbPrV4dQG0CdgH
-	 fjpE7jKr18As5m5JmSxGAAR6yjJbFhhDgGHms/HzCWJb8GXoayEHhfRBhJZhozD5Hj5Xo
-	 WmmT/HF2FU5UV080iObRucjeYh3EyzoSnFLjUlLQ0Sc2cjK+32meEI/oIq9X89fk6Ig==
+	bh=Fu2flo9aJNGVj3e+zuaFb79V/qxzrHmX0Aw/PSxKK5A=;
+	b=nTXFxGeowOlJAbNkw73V+7NKsqjsh3gUTl4dKFmuKzMI8fPWo+7IcNET/J9SgMS7QEgc
+	 rsEZJIxqkhISSMlip9337W12u1tgqYeOgz25eRLoraho5L7q5on41014OMjNerbaIW9r9
+	 RrgzfgyzPPfbCdcvO91GK/783Oqx+zcxL+PmL2GnaVad80b637+5k4Xcc43XVhIcg2Dyf
+	 f7OIXiIQt6wScHQjxMfteWWmSUQBOHgst8tDGhwCe13p/fIIh4V0TPIGDtgyOmIhrYZ1q
+	 8d0VAX/hZGGZ7SygIeGFlBJCXuXBo0ALvwwOWTwCfVgvSw1YBQq9V4WEwTWZZEBogmw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OT2D3Z+x;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VOdTNkDr;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F7A8606A32C;
-	Thu, 17 Dec 2026 10:03:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEA55606A31D;
+	Thu, 17 Dec 2026 10:03:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OT2D3Z+x
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 671E51F01564;
-	Thu, 17 Dec 2026 10:02:56 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VOdTNkDr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9E6BF1F0156D;
+	Thu, 17 Dec 2026 10:03:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797501780;
-	bh=ZnJ8qwG2sRG9682TEyVEebWErA3T2V/g0VfboOKF9kQ=;
+	s=k20260515; t=1797501784;
+	bh=Fu2flo9aJNGVj3e+zuaFb79V/qxzrHmX0Aw/PSxKK5A=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=OT2D3Z+xa+YWztiaXko3Wh8En3bclbrcCYoJmWRSDO1ApTMvczAKiZIhkfpXbUI2/
-	 QHr6zWM7Ps8rLsezCBjUk2zIYMt9gmDd6zoxLRchN7PppuiO8MORZ4VmhorjDggpWy
-	 M/H9zC2Mgh1P5F73lHXf1C13yQyeH86FXnA1xRjE3PmwD2F7opyCYyTw+vvCnC/8lh
-	 9b3iDcUSYWrMjjtfuosf3CCUSZZTQTpVB+wjHcNCbX5cJFYCTTlMRw0pIKQhzBU6pL
-	 /vl2gl/WtgZRq53/FqU6xTCJ3fVDIySmQvmy1K4gDHUTTd8vh7URctd6xxLxwH2O9x
-	 9vEHJf0aTeQOQ==
-Message-ID: <12ea2591-7c58-4dbb-af95-a276f5c3454f@kernel.org>
-Date: Thu, 17 Dec 2026 11:02:44 +0100
+	b=VOdTNkDrOADaB1pxoksUT8UKNIJDu+rOC3ITcPaVYBpImKTxxZC3Cz4eQHD0GnTJW
+	 mfyAcMoltpD09sFuNe2pg1dKV1Jnj55F3oO6b+e+Rf2MdOdROSOTscFBA4CuCOIpuH
+	 jPVx/fBQnzRL34ZWkUEOJfpPKtP3q8iMjeUgvmq8lIr0QG4d7Cfq2ZSn3v/HmeCH9n
+	 yb2GxyMHGAqHSA9NgOmcth65/gP5EtHBcdNDJD+QPDAXizNTRIFyQIxIwABuKFQXgO
+	 mLgY0ZGpwogJTmx46G91XKfhwYaKOinIEgEo0MIYev687JRarXio7mAvc1zjaVg5lU
+	 GTPL4Vdb8n2gQ==
+Message-ID: <3f01621e-4b8e-4b2b-8e29-19d5ac0eff54@kernel.org>
+Date: Thu, 17 Dec 2026 11:02:50 +0100
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -52,16 +52,19 @@ List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird Beta
-Subject: Re: [PATCH net 9/9] mptcp: continue the last mapping after a fallback
+Subject: Re: [PATCH net 0/9] mptcp: misc fixes for v7.5-rc0
 Content-Language: fr
-To: netdev-bot+sashiko@kernel.org
-Cc: martineau@kernel.org, geliang@kernel.org, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
- horms@kernel.org, dcaratti@redhat.com, cpaasch@openai.com, fw@strlen.de,
- dmytro@shytyi.net, netdev@vger.kernel.org, mptcp@lists.linux.dev,
- mason@kernel.org, stable@vger.kernel.org
-References: <20261215-net-mptcp-misc-fixes-7-5-rc0-v1-9-39063154cdfb@kernel.org>
- <179744129009.3136.8002242400937033710@kernel.org>
+To: netdev@vger.kernel.org
+Cc: Geliang Tang <geliang@kernel.org>, "David S. Miller"
+ <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>,
+ Davide Caratti <dcaratti@redhat.com>, Christoph Paasch <cpaasch@openai.com>,
+ Florian Westphal <fw@strlen.de>, Dmytro Shytyi <dmytro@shytyi.net>,
+ mptcp@lists.linux.dev, stable@vger.kernel.org, Chris Mason
+ <mason@kernel.org>, Kyuwon Cho <kyuwoncho18@gmail.com>,
+ Mat Martineau <martineau@kernel.org>
+References: <20261215-net-mptcp-misc-fixes-7-5-rc0-v1-0-39063154cdfb@kernel.org>
 From: Matthieu Baerts <matttbe@kernel.org>
 Autocrypt: addr=matttbe@kernel.org; keydata=
  xsFNBFXj+ekBEADxVr99p2guPcqHFeI/JcFxls6KibzyZD5TQTyfuYlzEp7C7A9swoK5iCvf
@@ -107,36 +110,44 @@ Autocrypt: addr=matttbe@kernel.org; keydata=
  JY6dglzGKnCi/zsmp2+1w559frz4+IC7j/igvJGX4KDDKUs0mlld8J2u2sBXv7CGxdzQoHaz
  lzVbFe7fduHbABmYz9cefQpO7wDE/Q==
 Organization: NGI0 Core
-In-Reply-To: <179744129009.3136.8002242400937033710@kernel.org>
+In-Reply-To: <20261215-net-mptcp-misc-fixes-7-5-rc0-v1-0-39063154cdfb@kernel.org>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
 Hello,
 
-On 16/12/2026 18:14, netdev-bot+sashiko@kernel.org wrote:
-> [Severity: Medium]
+On 15/12/2026 17:47, Matthieu Baerts (NGI0) wrote:
+> Here are some unrelated fixes:
 > 
-> If only the receiver falls back, can this deliver resent data to the
-> application a second time, as new in-order data?
+> - Patch 1: avoid reading past truncated MPTCP options. A fix for v5.6.
+> 
+> - Patch 2: process a DATA_FIN received with old data: it might never be
+>   acked, and the reader never get the EOF. A fix for v5.9.
+> 
+> - Patch 3: force the charge for the first skb of an idle subflow, not to
+>   leave data unsent above the memory limit. A fix for v5.11.
+> 
+> - Patch 4: set SEND_SHUTDOWN when a subflow error closes the connection:
+>   a sender could stay blocked forever. A fix for v5.12.
+> 
+> - Patch 5: keep room for the infinite mapping after a fallback, not to
+>   stall the connection after an MP_FAIL. A fix for v5.19.
+> 
+> - Patch 6: let TCP send the data of an orphan after a fallback, instead
+>   of resetting it after the close timeout. A fix for v6.1.
+> 
+> - Patch 7: fix SIOCINQ reporting INT_MAX while the data from a TFO SYN
+>   is queued, also affecting the rcvbuf autotuning. A fix for v6.2.
+> 
+> - Patch 8: count port-based endpoint listeners as in use, and avoid a
+>   warning. A fix for a fix introduced in v6.4 and backported to v6.1.
+> 
+> - Patch 9: continue the last mapping after a fallback, not to stall
+>   after a probe or a reinjection. A fix for v6.19, backported to v6.6.
 
-Yes, but this is not new: without the probe from your example, the
-previous dummy mapping also put this resent data at ack_seq. This needs
-a reinjection queued before the receiver stopped sending DATA_ACKs, and
-a middlebox stripping its DSS. A patch for net-next, on the MPTCP ML,
-resets the subflow in this case, instead of falling back, as suggested
-by RFC 8684.
-
-(...)
-
-> A smaller point on the trailers: the commit message relies on 2bf5f1f400fa
-> for the Linux-to-Linux behavior, but the Cc: stable line has no
-> prerequisite note. 2bf5f1f400fa is already upstream and carries Cc: stable.
-> Its Fixes target, 119d51e225fe, is older than 2834f8edd74d, so stable trees
-> taking this patch should normally have it already. Would it still be worth
-> noting the dependency next to Cc: stable?
-
-No: I don't see the point if as mentioned, the stable trees taking this
-patch already have it...
+TL;DR regarding the AI reviews: pointing at pre-existing issues (plus
+asking me to add dependences that are already in stable...), some of
+them are already fixed.
 
 Cheers,
 Matt
