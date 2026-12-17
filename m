@@ -1,49 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797503537;
-	b=1rzALFTWW4x2mMyrBdlrfh/NocdFIPqGmTaCC9G3tfDk0IfnqwRbyXwQ10j7mYqLHZ24
-	 5849JVRb24rKcPL5Z4MboQZmKL4SVy8QMgZWe3Sk3MlJ83qcdwIZPCrr84yqfEbwyukBf
-	 7giOyakcXsmiWlQ8jdfMC1JPIf8/K6/zH9903jgTaZVoigM5uTwNSooRFVUyFDTkhYSCp
-	 eFRabDWJOqEgPlPZztWxYDz7r1YSHAcFt/N+pjrs6Ej9F6VCXOglKi0WaB09vXjM9C0Qs
-	 KZi9Ys50RUcZZ2584b2G86x15r+ACn6ncJl9cdD2wR364wbu6mQU9kCOUmwoEPZGHSw==
+	t=1797503538;
+	b=Nh7FvxS6ksGIlXGcrK3Rw31mrk7nn9pu0EcNVWPlJ9IxFrEJW7Y15WatE7ktq9D+FjHT
+	 BWn3QYzlXpr4WNafrX97XNMM8W9h2bs+ibXJKuoYrAIXVUgVGt/ag6SA7C7gHbs6u2Jp5
+	 9ZE7UliRVf2VJZU7eHzOqfDsqD2WD1PqSqDmknJiMqQQvGobHosFySl4XgNqmUhztM2TU
+	 ao7+96hhTu+faUqXN4kTaxhYKIAXtZrdaLldsjyKF7lFRYQ/9yjEMHxQ1S7ratf8+q+x6
+	 DnOaB43zpXEEy26EvAv62EALPrCxEsQbuN5tj896Tv46JkcSm3ljtyHs4ciAwZ+rCiw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797503537;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797503538;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=05FUQzPW3uoT+2rGVHXimNAI8DxJNGenZnHAAFpCKRc=;
-	b=2Bh+aoY1G9fgbpkcMaWSA/57sx6FV+WCfglmpEccVF5Y7ZeiqabbvNWVP24aEvFoPM2Z
-	 TBJrDtRzwC1D/kxwj/MU5EVVoXgjQyZrDf6O2JkJt9Z+ThEmJ4gK60rfTVkJjayevUOf7
-	 j3TehJQzXDBK19ycvWKWdE6YzKAiQHT3rNCVccq55koJgV4ZeKqzBsJQk9rEoBSG54HDM
-	 CBdw1gDiD/laJZmVR85ZzkMQ4cI+gCUvh9RlyWbe7ZHSfdqf5lqvZ155MYF9TbRkFxaW/
-	 ccxmeu8795G059aey47BHyCnCAhZHPvXjFCBhKPsfux4oKBh+Tle0BLYiuI1iXAs4Vw==
+	bh=zN6GMKCduCw87zREoMo18BxU9CrRfH60TYlFtRpsdXM=;
+	b=bZzeEymPp6CLY4XlfxUsyjiVGrIGdFaUG13dU+Q0AEJK48tw6g+g44lNC6vK9u0d73GQ
+	 0NXXNLnwfiXpRB5a0oR/Fdiya5IaUZ2tV8wPYwdzw0yOt4uywWcWSl8BDXis+kVD/iOKb
+	 ic8moCQkGgGbArzxuBq66DoE1GYIm7AkyUDCnA9uysZyG41YM1YKNnLQyt9XO5nf2a9Yc
+	 R2lr4FhuBKdnEZ7sVX4dZSgWfEWNKiJj6Tlwkt3cgm8af3Cz8k4rnZthGcCxp1U0LhUgK
+	 CLi9waxkxKjcqSEGNMxj/k741Y47Sr9CN0o9Zjezvf7tgm8pUfvuug1XuFrB6DdhBJw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k8IcqBuS;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JPVmedUz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87E87606A32E
-	for <mptcp@lists.linux.dev>; Thu, 17 Dec 2026 10:32:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DC76606A31D
+	for <mptcp@lists.linux.dev>; Thu, 17 Dec 2026 10:32:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k8IcqBuS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C8D0E1F01564;
-	Thu, 17 Dec 2026 10:32:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JPVmedUz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9C6A11F00936;
+	Thu, 17 Dec 2026 10:32:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797503537;
-	bh=05FUQzPW3uoT+2rGVHXimNAI8DxJNGenZnHAAFpCKRc=;
+	s=k20260515; t=1797503538;
+	bh=zN6GMKCduCw87zREoMo18BxU9CrRfH60TYlFtRpsdXM=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=k8IcqBuSGqgAm+sbKx5wFdDUCEjAPDhkyQcRj/ZILGXSo9HfW5OebzLkulBN0k8Zp
-	 aCa5mEg4higeN0n+SbVXRMg3iKxUPHvVxy+dJxqGOIJ61K8ao5XZCHmDHXWrfTbByt
-	 GRhCf3uTRQMLmraNg2KgirUV0GNNd6emmsiohpO+buftSbnM09Z/arKrhGI2PPOW0C
-	 pLb6W/LhRGQTkqpCvE70yOsOusgQQH55rQz0pPMhjbujtCpKZZBD77I5rU7xdLXseT
-	 XlXVpJl1imkwIrXyyM4KfZ41dcE2gb4Yh1Z6KfTnvPX6dbz5bKZg3ALUkFZ/9T5v7C
-	 DXEob23/xIQgQ==
+	b=JPVmedUzJtUzwFwWG8e/sG0+Ks2xd4lBIvKnuW4q5rKAXD4cR2kxs0hqxKHrQBC9N
+	 40TF/OsFZCUoYsEKgg4mWnft5DNAbmuTA7CnCHM+Z09FQ/KcG51yn+6SCkyOlyGexY
+	 hER6mAKv7CrTLXFgNHbjpA6UAyIt+B5e2ciq7/PFJJs6EYriVpu1RAt2BSuYWN5ACi
+	 HnhGAhuS+iGPFL/E4fFA37/S6w+ALpvD0E0xRB/wOK4rdI/ZoviNEhy7WuAE6mJzgo
+	 jb6/nbWOxCBONkcNP116L1BwPbB6jTIuuX6auC/NWkzlA6YQ1h75A20wc6tFn1Gyej
+	 dhhflEo8N+dng==
 From: "Matthieu Baerts (NGI0)" <matttbe@kernel.org>
-Date: Thu, 17 Dec 2026 11:32:06 +0100
-Subject: [PATCH mptcp-next v5 1/3] mptcp: options: use a dedicated bit for
- csum reqd
+Date: Thu, 17 Dec 2026 11:32:07 +0100
+Subject: [PATCH mptcp-next v5 2/3] mptcp: options: track invalid suboptions
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -55,190 +54,389 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261217-mptcp-mib-inval-opt-v5-1-5a1cec2f9c9c@kernel.org>
+Message-Id: <20261217-mptcp-mib-inval-opt-v5-2-5a1cec2f9c9c@kernel.org>
 References: <20261217-mptcp-mib-inval-opt-v5-0-5a1cec2f9c9c@kernel.org>
 In-Reply-To: <20261217-mptcp-mib-inval-opt-v5-0-5a1cec2f9c9c@kernel.org>
 To: MPTCP Linux <mptcp@lists.linux.dev>
-Cc: "Matthieu Baerts (NGI0)" <matttbe@kernel.org>
+Cc: "Matthieu Baerts (NGI0)" <matttbe@kernel.org>, 
+ Gang Yan <yangang@kylinos.cn>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=6329; i=matttbe@kernel.org;
- h=from:subject:message-id; bh=wkS7MEGrIJTWd+cVGYGQzGZUTiS9BLgfCLven9K9QmU=;
- b=owGbwMvMwCVWo/Th0Gd3rumMp9WSGLKVd+k96rJg6zvrnWbF863nuS93SHCj7JVNgmyZr0XFr
- plMEFjUUcrCIMbFICumyCLdFpk/83kVb4mXnwXMHFYmkCEMXJwCMJEZ9gz/M0pNZa8nlT3Zcuyw
- BZe+4Xff9X2qFz6/3ndcIvmgT/7yawz/82r57x7Y8ffN80MPzrG/XxHh7sl98f0J4Z8H50qf+hX
- exA4A
+X-Developer-Signature: v=1; a=openpgp-sha256; l=12658; i=matttbe@kernel.org;
+ h=from:subject:message-id; bh=rGbRxXSYGR5kR3Lbl20Sd3tXCrGioCk7IKI08Ck6NCo=;
+ b=owGbwMvMwCVWo/Th0Gd3rumMp9WSGLKVd+kZhZ3TvfVSWONkqfVz7h+Pp937eDxH0HpxX17wr
+ QNxAvoRHaUsDGJcDLJiiizSbZH5M59X8ZZ4+VnAzGFlAhnCwMUpABPJMWFkeOOXXyEVU6sgIsqm
+ +N/btHqiTe5ZExuHmm/5bbIahtMEGf5KFei/Ztpm8mNWHUdRdXTv2+OZE7e1rGNU/TpJWusDUxk
+ nAA==
 X-Developer-Key: i=matttbe@kernel.org; a=openpgp;
  fpr=E8CB85F76877057A6E27F77AF6B7824F4269A073
 
-Instead of mixing that with suboptions: that's the only non-suboptions
-that is present in the 'suboptions' field.
+Any unexpected suboptions combinations, use of invalid sizes, or
+MP_TCPRST outside a TCP RST are suspicious: either it is coming from a
+buggy host, or an attacker.
 
-This even cause a workaround with OPTIONS_MPTCP_DSS to exclude this
-non-suboptions when checking which other ones are set.
+Better to track that with a new MIB counter.
 
-Move it to a dedicated free bit, and adapt the corresponding code.
+Note that receiving unsupported versions, extensions, IPv6 addresses
+when IPv6 is not supported, or more IDs in an RM_ADDR than supported,
+can happen, so this part shouldn't be considered as invalid.
 
-This is clearer like that.
-
+Co-developed-by: Gang Yan <yangang@kylinos.cn>
+Signed-off-by: Gang Yan <yangang@kylinos.cn>
 Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
 ---
- net/mptcp/options.c  | 25 ++++++++++++-------------
- net/mptcp/protocol.c |  2 +-
- net/mptcp/protocol.h |  6 ++----
- net/mptcp/subflow.c  |  2 +-
- 4 files changed, 16 insertions(+), 19 deletions(-)
+v5:
+ - Don't count RM_ADDR with more than 8 IDs: valid, but not supported.
+   (Sashiko, Clashiko)
+ - Note (Sashiko): TCP options with an invalid length are not counted:
+   handled as TCP does, which stops the parsing there.
+ - Note (Sashiko): after the next patch, an invalid option on the 3rd
+   ACK is only counted once: the MP_CAPABLE or MP_JOIN option is then
+   ignored, causing a fallback or a reset, without parsing this packet
+   again.
+v4:
+ - Count options too short to contain the subtype, and MP_TCPRST outside
+   a TCP RST. (Sashiko, Geliang)
+ - Don't count other MP_CAPABLE versions, e.g. v0 SYN, nor IPv6 ADD_ADDR
+   when IPv6 is not supported. (Clashiko)
+ - Note: here, the same invalid option can be counted more than once,
+   e.g. on the 3rd ACK, but not after the next patch.
+---
+ net/mptcp/mib.c      |  1 +
+ net/mptcp/mib.h      |  1 +
+ net/mptcp/options.c  | 82 ++++++++++++++++++++++++++++++++--------------------
+ net/mptcp/protocol.h |  2 +-
+ net/mptcp/subflow.c  | 10 +++----
+ 5 files changed, 58 insertions(+), 38 deletions(-)
 
+diff --git a/net/mptcp/mib.c b/net/mptcp/mib.c
+index 608cb568897c..c54a20f19cf9 100644
+--- a/net/mptcp/mib.c
++++ b/net/mptcp/mib.c
+@@ -95,6 +95,7 @@ static const struct snmp_mib mptcp_snmp_list[] = {
+ 	SNMP_MIB_ITEM("BacklogDrop", MPTCP_MIB_BACKLOGDROP),
+ 	SNMP_MIB_ITEM("RcvPruned", MPTCP_MIB_RCVPRUNED),
+ 	SNMP_MIB_ITEM("OFOPruned", MPTCP_MIB_OFOPRUNED),
++	SNMP_MIB_ITEM("OptInvalid", MPTCP_MIB_OPTINVALID),
+ };
+ 
+ /* mptcp_mib_alloc - allocate percpu mib counters
+diff --git a/net/mptcp/mib.h b/net/mptcp/mib.h
+index 34a065b9e8dd..3df08ce01cd5 100644
+--- a/net/mptcp/mib.h
++++ b/net/mptcp/mib.h
+@@ -98,6 +98,7 @@ enum linux_mptcp_mib_field {
+ 	MPTCP_MIB_BACKLOGDROP,		/* Backlog over memory limit */
+ 	MPTCP_MIB_RCVPRUNED,		/* Dropped due to memory constraints */
+ 	MPTCP_MIB_OFOPRUNED,		/* MPTCP-level OoO queue pruned */
++	MPTCP_MIB_OPTINVALID,		/* Invalid MPTCP option */
+ 	__MPTCP_MIB_MAX
+ };
+ 
 diff --git a/net/mptcp/options.c b/net/mptcp/options.c
-index 9964e049a12f..69b6c421669e 100644
+index 69b6c421669e..530ee6e6e38a 100644
 --- a/net/mptcp/options.c
 +++ b/net/mptcp/options.c
-@@ -98,9 +98,8 @@ static void mptcp_parse_option(const struct sk_buff *skb,
- 		 * In other words, the only way for checksums not to be used
- 		 * is if both hosts in their SYNs set A=0."
+@@ -20,7 +20,7 @@ static bool mptcp_cap_flag_sha256(u8 flags)
+ 	return (flags & MPTCP_CAP_FLAG_MASK) == MPTCP_CAP_HMAC_SHA256;
+ }
+ 
+-static void mptcp_parse_option(const struct sk_buff *skb,
++static void mptcp_parse_option(const struct sock *sk, const struct sk_buff *skb,
+ 			       const unsigned char *ptr, int opsize,
+ 			       struct mptcp_options_received *mp_opt)
+ {
+@@ -33,7 +33,7 @@ static void mptcp_parse_option(const struct sk_buff *skb,
+ 
+ 	/* too short to contain the subtype */
+ 	if (opsize < 3)
+-		return;
++		goto invalid;
+ 
+ 	subtype = *ptr >> 4;
+ 	switch (subtype) {
+@@ -58,9 +58,9 @@ static void mptcp_parse_option(const struct sk_buff *skb,
+ 		/* Only the MPC + ACK can be used with a RM_ADDR */
+ 		if (subopt == OPTION_MPTCP_MPC_ACK) {
+ 			if ((mp_opt->suboptions & ~OPTION_MPTCP_RM_ADDR) != 0)
+-				break;
++				goto invalid;
+ 		} else if (mp_opt->suboptions != 0) {
+-			break;
++			goto invalid;
+ 		}
+ 
+ 		/* Cfr RFC 8684 Section 3.3.0:
+@@ -75,8 +75,13 @@ static void mptcp_parse_option(const struct sk_buff *skb,
  		 */
--		if ((flags & MPTCP_CAP_CHECKSUM_REQD) &&
--		    opsize < TCPOLEN_MPTCP_MPC_ACK_DATA)
--			mp_opt->suboptions |= OPTION_MPTCP_CSUMREQD;
-+		mp_opt->csum_reqd = (flags & MPTCP_CAP_CHECKSUM_REQD) &&
-+				    opsize < TCPOLEN_MPTCP_MPC_ACK_DATA;
+ 		if (opsize != expected_opsize &&
+ 		    (expected_opsize != TCPOLEN_MPTCP_MPC_ACK_DATA ||
+-		     opsize != TCPOLEN_MPTCP_MPC_ACK_DATA_CSUM))
+-			break;
++		     opsize != TCPOLEN_MPTCP_MPC_ACK_DATA_CSUM)) {
++			/* other versions can use other sizes */
++			if ((*ptr & MPTCP_VERSION_MASK) !=
++			    MPTCP_SUPPORTED_VERSION)
++				break;
++			goto invalid;
++		}
  
- 		mp_opt->deny_join_id0 = !!(flags & MPTCP_CAP_DENY_JOIN_ID0);
+ 		/* try to be gentle vs future versions on the initial syn */
+ 		version = *ptr++ & MPTCP_VERSION_MASK;
+@@ -141,7 +146,7 @@ static void mptcp_parse_option(const struct sk_buff *skb,
+ 		/* Can be used with a restricted number of other options */
+ 		if ((mp_opt->suboptions & ~(OPTION_MPTCP_RM_ADDR |
+ 					    OPTION_MPTCP_PRIO)) != 0)
+-			break;
++			goto invalid;
  
-@@ -127,7 +126,7 @@ static void mptcp_parse_option(const struct sk_buff *skb,
- 		}
- 		if (opsize == TCPOLEN_MPTCP_MPC_ACK_DATA_CSUM) {
- 			mp_opt->csum = get_unaligned((__force __sum16 *)ptr);
--			mp_opt->suboptions |= OPTION_MPTCP_CSUMREQD;
-+			mp_opt->csum_reqd = 1;
+ 		if (opsize == TCPOLEN_MPTCP_MPJ_SYN) {
+ 			mp_opt->suboptions |= OPTION_MPTCP_MPJ_SYN;
+@@ -170,6 +175,8 @@ static void mptcp_parse_option(const struct sk_buff *skb,
  			ptr += 2;
+ 			memcpy(mp_opt->hmac, ptr, MPTCPOPT_HMAC_LEN);
+ 			pr_debug("MP_JOIN hmac\n");
++		} else {
++			goto invalid;
  		}
- 		pr_debug("MP_CAPABLE version=%x, flags=%x, optlen=%d sndr=%llu, rcvr=%llu len=%d csum=%u\n",
-@@ -259,22 +258,22 @@ static void mptcp_parse_option(const struct sk_buff *skb,
- 			ptr += 2;
- 
- 			if (opsize == expected_opsize + TCPOLEN_MPTCP_DSS_CHECKSUM) {
--				mp_opt->suboptions |= OPTION_MPTCP_CSUMREQD;
- 				mp_opt->csum = get_unaligned((__force __sum16 *)ptr);
-+				mp_opt->csum_reqd = 1;
- 				ptr += 2;
- 			}
- 
- 			pr_debug("data_seq=%llu subflow_seq=%u data_len=%u csum=%d:%u\n",
- 				 mp_opt->data_seq, mp_opt->subflow_seq,
--				 mp_opt->data_len, !!(mp_opt->suboptions & OPTION_MPTCP_CSUMREQD),
--				 (mp_opt->suboptions & OPTION_MPTCP_CSUMREQD) ? mp_opt->csum : 0);
-+				 mp_opt->data_len, mp_opt->csum_reqd,
-+				 mp_opt->csum_reqd ? mp_opt->csum : 0);
- 		}
- 
  		break;
  
- 	case MPTCPOPT_ADD_ADDR:
- 		/* Can be used with a restricted number of other options */
--		if ((mp_opt->suboptions & ~(OPTIONS_MPTCP_DSS |
-+		if ((mp_opt->suboptions & ~(OPTION_MPTCP_DSS |
+@@ -180,10 +187,10 @@ static void mptcp_parse_option(const struct sk_buff *skb,
+ 					    OPTION_MPTCP_PRIO |
+ 					    OPTION_MPTCP_FASTCLOSE |
+ 					    OPTION_MPTCP_FAIL)) != 0)
+-			break;
++			goto invalid;
+ 
+ 		if (opsize < TCPOLEN_MPTCP_DSS_BASE)
+-			break;
++			goto invalid;
+ 
+ 		pr_debug("DSS\n");
+ 		ptr++;
+@@ -226,7 +233,7 @@ static void mptcp_parse_option(const struct sk_buff *skb,
+ 			mp_opt->ack64 = 0;
+ 			mp_opt->use_ack = 0;
+ 			mp_opt->data_fin = 0;
+-			break;
++			goto invalid;
+ 		}
+ 
+ 		mp_opt->suboptions |= OPTION_MPTCP_DSS;
+@@ -276,33 +283,34 @@ static void mptcp_parse_option(const struct sk_buff *skb,
+ 		if ((mp_opt->suboptions & ~(OPTION_MPTCP_DSS |
  					    OPTION_MPTCP_RM_ADDR |
  					    OPTION_MPTCP_PRIO)) != 0)
- 			break;
-@@ -341,7 +340,7 @@ static void mptcp_parse_option(const struct sk_buff *skb,
- 		/* Can be used with a restricted number of other options */
- 		if ((mp_opt->suboptions & ~(OPTION_MPTCP_MPC_ACK |
- 					    OPTIONS_MPTCP_MPJ |
--					    OPTIONS_MPTCP_DSS |
-+					    OPTION_MPTCP_DSS |
+-			break;
++			goto invalid;
+ 
+ 		mp_opt->echo = (*ptr++) & MPTCP_ADDR_ECHO;
+ 		if (!mp_opt->echo) {
+ 			if (opsize == TCPOLEN_MPTCP_ADD_ADDR ||
+ 			    opsize == TCPOLEN_MPTCP_ADD_ADDR_PORT)
+ 				mp_opt->addr.family = AF_INET;
+-#if IS_ENABLED(CONFIG_MPTCP_IPV6)
+ 			else if (opsize == TCPOLEN_MPTCP_ADD_ADDR6 ||
+ 				 opsize == TCPOLEN_MPTCP_ADD_ADDR6_PORT)
+ 				mp_opt->addr.family = AF_INET6;
+-#endif
+ 			else
+-				break;
++				goto invalid;
+ 		} else {
+ 			if (opsize == TCPOLEN_MPTCP_ADD_ADDR_BASE ||
+ 			    opsize == TCPOLEN_MPTCP_ADD_ADDR_BASE_PORT)
+ 				mp_opt->addr.family = AF_INET;
+-#if IS_ENABLED(CONFIG_MPTCP_IPV6)
+ 			else if (opsize == TCPOLEN_MPTCP_ADD_ADDR6_BASE ||
+ 				 opsize == TCPOLEN_MPTCP_ADD_ADDR6_BASE_PORT)
+ 				mp_opt->addr.family = AF_INET6;
+-#endif
+ 			else
+-				break;
++				goto invalid;
+ 		}
+ 
++		/* valid, but not supported */
++		if (!IS_ENABLED(CONFIG_MPTCP_IPV6) &&
++		    mp_opt->addr.family == AF_INET6)
++			break;
++
+ 		mp_opt->suboptions |= OPTION_MPTCP_ADD_ADDR;
+ 		mp_opt->addr.id = *ptr++;
+ 		mp_opt->addr.port = 0;
+@@ -343,10 +351,13 @@ static void mptcp_parse_option(const struct sk_buff *skb,
+ 					    OPTION_MPTCP_DSS |
  					    OPTION_MPTCP_ADD_ADDR |
  					    OPTION_MPTCP_PRIO)) != 0)
+-			break;
++			goto invalid;
+ 
+-		if (opsize < TCPOLEN_MPTCP_RM_ADDR_BASE + 1 ||
+-		    opsize > TCPOLEN_MPTCP_RM_ADDR_BASE + MPTCP_RM_IDS_MAX)
++		if (opsize < TCPOLEN_MPTCP_RM_ADDR_BASE + 1)
++			goto invalid;
++
++		/* valid, but not supported */
++		if (opsize > TCPOLEN_MPTCP_RM_ADDR_BASE + MPTCP_RM_IDS_MAX)
  			break;
-@@ -362,7 +361,7 @@ static void mptcp_parse_option(const struct sk_buff *skb,
- 	case MPTCPOPT_MP_PRIO:
- 		/* Can be used with a restricted number of other options */
- 		if ((mp_opt->suboptions & ~(OPTIONS_MPTCP_MPJ |
--					    OPTIONS_MPTCP_DSS |
-+					    OPTION_MPTCP_DSS |
+ 
+ 		ptr++;
+@@ -364,10 +375,10 @@ static void mptcp_parse_option(const struct sk_buff *skb,
+ 					    OPTION_MPTCP_DSS |
  					    OPTION_MPTCP_ADD_ADDR |
  					    OPTION_MPTCP_RM_ADDR)) != 0)
- 			break;
-@@ -377,7 +376,7 @@ static void mptcp_parse_option(const struct sk_buff *skb,
+-			break;
++			goto invalid;
  
- 	case MPTCPOPT_MP_FASTCLOSE:
+ 		if (opsize != TCPOLEN_MPTCP_PRIO)
+-			break;
++			goto invalid;
+ 
+ 		mp_opt->suboptions |= OPTION_MPTCP_PRIO;
+ 		mp_opt->backup = *ptr++ & MPTCP_PRIO_BKUP;
+@@ -378,10 +389,10 @@ static void mptcp_parse_option(const struct sk_buff *skb,
  		/* Can be used with a restricted number of other options */
--		if ((mp_opt->suboptions & ~(OPTIONS_MPTCP_DSS |
-+		if ((mp_opt->suboptions & ~(OPTION_MPTCP_DSS |
+ 		if ((mp_opt->suboptions & ~(OPTION_MPTCP_DSS |
  					    OPTION_MPTCP_RST)) != 0)
- 			break;
+-			break;
++			goto invalid;
  
-@@ -413,7 +412,7 @@ static void mptcp_parse_option(const struct sk_buff *skb,
+ 		if (opsize != TCPOLEN_MPTCP_FASTCLOSE)
+-			break;
++			goto invalid;
  
- 	case MPTCPOPT_MP_FAIL:
+ 		ptr += 2;
+ 		mp_opt->fc_recv_key = get_unaligned_be64(ptr);
+@@ -394,13 +405,13 @@ static void mptcp_parse_option(const struct sk_buff *skb,
  		/* Can be used with a restricted number of other options */
--		if ((mp_opt->suboptions & ~(OPTIONS_MPTCP_DSS |
-+		if ((mp_opt->suboptions & ~(OPTION_MPTCP_DSS |
- 					    OPTION_MPTCP_RST)) != 0)
- 			break;
+ 		if ((mp_opt->suboptions & ~(OPTION_MPTCP_FAIL |
+ 					    OPTION_MPTCP_FASTCLOSE)) != 0)
+-			break;
++			goto invalid;
  
-@@ -1407,7 +1406,7 @@ bool mptcp_incoming_options(struct sock *sk, struct sk_buff *skb)
+ 		if (opsize != TCPOLEN_MPTCP_RST)
+-			break;
++			goto invalid;
+ 
+ 		if (!(TCP_SKB_CB(skb)->tcp_flags & TCPHDR_RST))
+-			break;
++			goto invalid;
+ 
+ 		mp_opt->suboptions |= OPTION_MPTCP_RST;
+ 		flags = *ptr++;
+@@ -414,10 +425,10 @@ static void mptcp_parse_option(const struct sk_buff *skb,
+ 		/* Can be used with a restricted number of other options */
+ 		if ((mp_opt->suboptions & ~(OPTION_MPTCP_DSS |
+ 					    OPTION_MPTCP_RST)) != 0)
+-			break;
++			goto invalid;
+ 
+ 		if (opsize != TCPOLEN_MPTCP_FAIL)
+-			break;
++			goto invalid;
+ 
+ 		ptr += 2;
+ 		mp_opt->suboptions |= OPTION_MPTCP_FAIL;
+@@ -426,11 +437,17 @@ static void mptcp_parse_option(const struct sk_buff *skb,
+ 		break;
+ 
+ 	default:
++		/* Not invalid: maybe used for experimentations */
+ 		break;
+ 	}
++
++	return;
++
++invalid:
++	MPTCP_INC_STATS(sock_net(sk), MPTCP_MIB_OPTINVALID);
+ }
+ 
+-void mptcp_get_options(const struct sk_buff *skb,
++void mptcp_get_options(const struct sock *sk, const struct sk_buff *skb,
+ 		       struct mptcp_options_received *mp_opt)
+ {
+ 	const struct tcphdr *th = tcp_hdr(skb);
+@@ -465,7 +482,8 @@ void mptcp_get_options(const struct sk_buff *skb,
+ 			if (opsize > length)
+ 				return;	/* don't parse partial options */
+ 			if (opcode == TCPOPT_MPTCP)
+-				mptcp_parse_option(skb, ptr, opsize, mp_opt);
++				mptcp_parse_option(sk, skb, ptr, opsize,
++						   mp_opt);
+ 			ptr += opsize - 2;
+ 			length -= opsize;
  		}
- 		mpext->data_len = mp_opt.data_len;
- 		mpext->use_map = 1;
--		mpext->csum_reqd = !!(mp_opt.suboptions & OPTION_MPTCP_CSUMREQD);
-+		mpext->csum_reqd = mp_opt.csum_reqd;
+@@ -1291,7 +1309,7 @@ bool mptcp_incoming_options(struct sock *sk, struct sk_buff *skb)
+ 		return !mptcp_over_limit(subflow->conn, sk, skb);
+ 	}
  
- 		if (mpext->csum_reqd)
- 			mpext->csum = mp_opt.csum;
-diff --git a/net/mptcp/protocol.c b/net/mptcp/protocol.c
-index 14fca55d4619..b14ca47cc66f 100644
---- a/net/mptcp/protocol.c
-+++ b/net/mptcp/protocol.c
-@@ -4043,7 +4043,7 @@ struct sock *mptcp_sk_clone_init(const struct sock *sk,
- 	msk->in_accept_queue = 1;
- 	msk->fastopening = 0;
- 	WRITE_ONCE(msk->fully_established, false);
--	if (mp_opt->suboptions & OPTION_MPTCP_CSUMREQD)
-+	if (mp_opt->csum_reqd)
- 		WRITE_ONCE(msk->csum_enabled, true);
+-	mptcp_get_options(skb, &mp_opt);
++	mptcp_get_options(sk, skb, &mp_opt);
  
- 	WRITE_ONCE(msk->write_seq, subflow_req->idsn + 1);
+ 	/* The subflow can be in close state only if check_fully_established()
+ 	 * just sent a reset. If so, tell the caller to ignore the current packet.
 diff --git a/net/mptcp/protocol.h b/net/mptcp/protocol.h
-index 7cdd0a7e8296..708588092f4b 100644
+index 708588092f4b..000f0b5aaa22 100644
 --- a/net/mptcp/protocol.h
 +++ b/net/mptcp/protocol.h
-@@ -31,13 +31,10 @@
- #define OPTION_MPTCP_DSS	BIT(11)
- #define OPTION_MPTCP_FAIL	BIT(12)
+@@ -965,7 +965,7 @@ struct sock *mptcp_sk_clone_init(const struct sock *sk,
+ 				 const struct mptcp_options_received *mp_opt,
+ 				 struct sock *ssk,
+ 				 struct request_sock *req);
+-void mptcp_get_options(const struct sk_buff *skb,
++void mptcp_get_options(const struct sock *sk, const struct sk_buff *skb,
+ 		       struct mptcp_options_received *mp_opt);
  
--#define OPTION_MPTCP_CSUMREQD	BIT(13)
--
- #define OPTIONS_MPTCP_MPC	(OPTION_MPTCP_MPC_SYN | OPTION_MPTCP_MPC_SYNACK | \
- 				 OPTION_MPTCP_MPC_ACK)
- #define OPTIONS_MPTCP_MPJ	(OPTION_MPTCP_MPJ_SYN | OPTION_MPTCP_MPJ_SYNACK | \
- 				 OPTION_MPTCP_MPJ_ACK)
--#define OPTIONS_MPTCP_DSS	(OPTION_MPTCP_DSS | OPTION_MPTCP_CSUMREQD)
- 
- /* MPTCP option subtypes */
- #define MPTCPOPT_MP_CAPABLE	0
-@@ -167,7 +164,8 @@ struct mptcp_options_received {
- 		    echo:1,
- 		    backup:1,
- 		    deny_join_id0:1,
--		    __unused:2;
-+		    csum_reqd:1,
-+		    __unused:1;
- 	);
- 	struct mptcp_rm_list rm_list;
- 	/* Options below are mutually exclusive, see mptcp_parse_option() */
+ void mptcp_finish_connect(struct sock *sk);
 diff --git a/net/mptcp/subflow.c b/net/mptcp/subflow.c
-index 85695fe00cc3..affe78649598 100644
+index affe78649598..c6fdf420aba8 100644
 --- a/net/mptcp/subflow.c
 +++ b/net/mptcp/subflow.c
-@@ -607,7 +607,7 @@ static void subflow_finish_connect(struct sock *sk, const struct sk_buff *skb)
- 			goto fallback;
- 		}
+@@ -205,7 +205,7 @@ static int subflow_check_req(struct request_sock *req,
+ 	}
+ #endif
  
--		if (mp_opt.suboptions & OPTION_MPTCP_CSUMREQD)
-+		if (mp_opt.csum_reqd)
- 			WRITE_ONCE(msk->csum_enabled, true);
- 		if (mp_opt.deny_join_id0)
- 			WRITE_ONCE(msk->pm.remote_deny_join_id0, true);
+-	mptcp_get_options(skb, &mp_opt);
++	mptcp_get_options(sk_listener, skb, &mp_opt);
+ 
+ 	opt_mp_capable = !!(mp_opt.suboptions & OPTION_MPTCP_MPC_SYN);
+ 	opt_mp_join = !!(mp_opt.suboptions & OPTION_MPTCP_MPJ_SYN);
+@@ -311,7 +311,7 @@ int mptcp_subflow_init_cookie_req(struct request_sock *req,
+ 	int err;
+ 
+ 	subflow_init_req(req, sk_listener);
+-	mptcp_get_options(skb, &mp_opt);
++	mptcp_get_options(sk_listener, skb, &mp_opt);
+ 
+ 	opt_mp_capable = !!(mp_opt.suboptions & OPTION_MPTCP_MPC_ACK);
+ 	opt_mp_join = !!(mp_opt.suboptions & OPTION_MPTCP_MPJ_ACK);
+@@ -594,7 +594,7 @@ static void subflow_finish_connect(struct sock *sk, const struct sk_buff *skb)
+ 	subflow->ssn_offset = TCP_SKB_CB(skb)->seq;
+ 	pr_debug("subflow=%p synack seq=%x\n", subflow, subflow->ssn_offset);
+ 
+-	mptcp_get_options(skb, &mp_opt);
++	mptcp_get_options(sk, skb, &mp_opt);
+ 	if (subflow->request_mptcp) {
+ 		if (!(mp_opt.suboptions & OPTION_MPTCP_MPC_SYNACK)) {
+ 			if (!mptcp_try_fallback(sk,
+@@ -912,7 +912,7 @@ static struct sock *subflow_syn_recv_sock(const struct sock *sk,
+ 		 * reordered MPC will cause fallback, but we don't have other
+ 		 * options.
+ 		 */
+-		mptcp_get_options(skb, &mp_opt);
++		mptcp_get_options(sk, skb, &mp_opt);
+ 		if (!(mp_opt.suboptions &
+ 		      (OPTION_MPTCP_MPC_SYN | OPTION_MPTCP_MPC_ACK)))
+ 			fallback = true;
+@@ -925,7 +925,7 @@ static struct sock *subflow_syn_recv_sock(const struct sock *sk,
+ 		    TCPHDR_SYN)
+ 			return NULL;
+ 
+-		mptcp_get_options(skb, &mp_opt);
++		mptcp_get_options(sk, skb, &mp_opt);
+ 		if (!(mp_opt.suboptions & OPTION_MPTCP_MPJ_ACK))
+ 			fallback = true;
+ 	}
 
 -- 
 2.55.0
