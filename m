@@ -1,47 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.34
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797584624;
-	b=aEFjbQScVUCmWyfCu+ROFnwA8tI1dfgmfyohdovClInW+fy3CKMp0W+semNkm9qIEsS3
-	 cwu7nLDfp5sPHDIBKhKjDlrXJevq/Hc+mPYHK+mUGJkhG8yJJD0s5EYg6FvtVZzOYUL1S
-	 j7OEI6Q2OvtDXS9nSqwagX4bae4+rVAB8u1EzB08KSH9Z0yXA2O+PveM+z1zHkJu2ku+z
-	 6PU08hK5DMMDXSsp2deZzzDKS6af/dLUKRitg6GJ6h1XZOiNE7dnuJ2TzA8Piecwl8u/K
-	 HGON5dCV7z+aFkKAwOlX9Xe3cwFRlVX1ihfMtbTtZZBS0TOIMpo6fh27QH8HFqLCfhA==
+	t=1797589088;
+	b=4QN/QEY1Q9q6yrnOwzExiRkAibbHhh/GNP0CLGDKPWV5U54PFM/8JKZ1/Iq+8zfQNki2
+	 t/QjPHC+XXdEpNiT7U2oPtTK/BAm0flZ2Vx/eqRYuXtTsHpZVVdoWHg9Rj0jDeeuOMTxB
+	 jU9Jk5xi55VQBdQ6xb8AINr0d/HwkyyEPDydNJ07s6hiKg9MIugAXvAHreHN1Cjm1BfoV
+	 MsgWECBlAsOxCy7WHALzAcNzvJ/oWp+Zh6qXDKa4h2ohqiouCXJgrRr0Cws7O8yWcYfLF
+	 LKHfHAW5oc3JDK//mLqSS9GIgWU3AQ7GC7mnMqx+hWkFZbkffjfJoSZnvA7pdNOy2mQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797584624;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:Content-Language:To:Cc:References:From:Autocrypt:Organization:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=ARCb2h1QBSfDP8EEgHGfsyD9QnT9kkoN5TZEQig3eZA=;
-	b=ldtWXTpd4QtWGCAa/5aAt52gXror8pwWRUjHPUIpqk2lWdtGk6TAAjjW7VXbe4ilJQv6
-	 /jSyAvzVdRzdf+s9/20YoiPkBWP/00Q0KSScpYj1UcnF9Rs0Ia/DRiXfHyn+6O2ORAb2+
-	 vNYvD9JK/LO5xym2yZSszbSpJ/WDBtfLPr0jxOlG5f+1CgS08mn9eWEf6yvYqgSFMKbhS
-	 90lcsyNL0jCAH08fW6npWfnoRvHHgIQTLwlMoDXV/kqaIdr+kR9jcwV0/BWUZ1WsJHYsg
-	 k+m6jZ1XyU15QKbm+o8qTHamkWsRpUWos2KXKNUT0wZZqr/9Z5YA8smwzAysfX6c78A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797589088;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:MIME-Version:Date:Content-Type:
+	 Content-Transfer-Encoding:From:Message-ID:TLS-Required:Subject:To:Cc:
+	 In-Reply-To:References;
+	bh=8n9TKQRnpsMJOipgWCOf3q3EkMbP9b0aW+jiPGyYkwY=;
+	b=qgdrXnhNwMZFR6qZzAlvn6uSMwRJbmUBb5wW06wAvJNTWzrMq5olfS5po8mVcpH0C3Ba
+	 1zwVrtTGtlJkZBlRbp7Wga+rAMjlCuGRY5qkgjf29OpOh0HZcei+9TBpFvc1QLvgEHfgg
+	 BSrxvyOoRnPAgpZngUotNC4s6iq3x7KmKuWu++ec0dOKRRK+ldOATtU32oXnlv9tB+bCz
+	 jTNkXBYoWmVRjr+4VydvpXj20loj84HffZ5Pmu+Yp+tMN11pJbnO37FVi1zB3atZEg0Lk
+	 9If8JktV384k8xL3ZjNtvROt2NzktWERsz9KyYLWvR61tNFnRugba38lPPtJE00QDRQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PZvCq8KY;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=xiJRmMV5;
+	arc=none smtp.remote-ip=91.218.175.34
+Received: from mta0.migadu.com (out-34.mta0.migadu.com [91.218.175.34])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 800CF606A32D;
-	Fri, 18 Dec 2026 09:03:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28DE9606A32D
+	for <mptcp@lists.linux.dev>; Fri, 18 Dec 2026 10:18:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 28DE9606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PZvCq8KY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3B08D1F000D9;
-	Fri, 18 Dec 2026 09:03:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797584624;
-	bh=ARCb2h1QBSfDP8EEgHGfsyD9QnT9kkoN5TZEQig3eZA=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=PZvCq8KY/nSeNc4yu9iZTL0EcXDVBcZvMGziewMpHkg/ZFq+lhAj+UVUOiOMzQrBz
-	 ZtGhxG0QLGp8YtGZpg76PmzH5c1fqoooCnlG2jGrkaxNRG3YQ5UcdaoeWwBT+BZgy6
-	 SxaZyoLHA35s/u1ZZX9x2X4rXmLr7DMmNOa+Stf3BU7lu5qwpe4jWQSCno/C46aBV+
-	 cyv8xCiqO4QgrafOL1pY/70AyCd0mfyURg+414IACoVkBCctLY1tWw7vrn0zpOZBl1
-	 7ipdRX+rANCcZuNCeOUoLpZ1KSG0Dq9/BZaEQACVjgR+s5Q1qiuMHou9ZlKHISlUOO
-	 /qGEAbFnlaQ5Q==
-Message-ID: <3005c1c3-b7f4-4ff8-a065-f7ed8a314ef1@kernel.org>
-Date: Fri, 18 Dec 2026 10:03:37 +0100
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=xiJRmMV5
+X-Envelope-To: mptcp@lists.linux.dev
+DKIM-Signature: a=rsa-sha256; bh=oKMUkV5TmhiSpZcIz6/NSEe3Mpl5SNMprNveVGfdfQ0=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797589085; v=1; x=1798193885;
+ b=xiJRmMV5musOHAXPPEu6ZCgloy8PxERwGaK9dMfRqu17baquX5L/rtfRYiMEDA3z0y5RFzSI
+ WErS40FgWbGt0ZBzlXiuAj7Ce9C/xswdG6aLhVNchRHHzlivvaa7Nwp5uJjF2MumopAN55lf2an
+ MF1NF0mJtUD058Ce4bHARA+o=
+X-Envelope-To: mptcp@lists.linux.dev
+Received: by smtp.migadu.com with ESMTPS id 90c0eeaf364c82ed;
+	Fri, 18 Dec 2026 10:18:04 +0000
+X-Mizu-Trace-ID: 90c0eeaf364c82ed
+X-Migadu-Flow: FLOW_OUT
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -51,143 +56,141 @@ List-Unsubscribe: <mailto:mptcp+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird Beta
-Subject: Re: [PATCH net] mptcp: fix 32-bit jiffies wraparound in
- mptcp_reset_tout_timer()
-Content-Language: fr
-To: Ian Rogers <irogers@google.com>
-Cc: Mat Martineau <martineau@kernel.org>,
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Geliang Tang <geliang@kernel.org>, Simon Horman <horms@kernel.org>,
- Nathan Chancellor <nathan@kernel.org>, llvm@lists.linux.dev,
- netdev@vger.kernel.org, mptcp@lists.linux.dev, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org
-References: <20261214181332.532193-1-irogers@google.com>
-From: Matthieu Baerts <matttbe@kernel.org>
-Autocrypt: addr=matttbe@kernel.org; keydata=
- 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
- lzVbFe7fduHbABmYz9cefQpO7wDE/Q==
-Organization: NGI0 Core
-In-Reply-To: <20261214181332.532193-1-irogers@google.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Date: Fri, 18 Dec 2026 10:18:04 +0000
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+From: gang.yan@linux.dev
+Message-ID: <1d9748e7e8a44c365de16234972b28698aaea143@linux.dev>
+TLS-Required: No
+Subject: Re: [PATCH mptcp-net] mptcp: diag: do not dump a released subflow
+ context
+To: "Matthew McKeever" <matthewmckeever767@gmail.com>
+Cc: mptcp@lists.linux.dev
+In-Reply-To: <20261217194500.1004935-1-matthewmckeever767@gmail.com>
+References: <20261217194500.1004935-1-matthewmckeever767@gmail.com>
 
-Hi Ian,
+December 18, 2026 at 3:45 AM, "Matthew McKeever" <matthewmckeever767@gmai=
+l.com mailto:matthewmckeever767@gmail.com?to=3D%22Matthew%20McKeever%22%2=
+0%3Cmatthewmckeever767%40gmail.com%3E > wrote:
 
-On 14/12/2026 19:13, Ian Rogers wrote:
-> In mptcp_reset_tout_timer(), `icsk_mtup.probe_timestamp` stores a 32-bit
-> `tcp_jiffies32` timestamp (often in the past, e.g. set via
-> `tcp_jiffies32 - (mptcp_close_timeout(sk) + 1)`). Commit b169e76ebad2
-> ("mptcp: fix possible integer overflow in mptcp_reset_tout_timer") added
-> an `(unsigned long)` cast to fix the non-wrapping case on 64-bit kernels:
-> 
->   close_timeout = (unsigned long)inet_csk(sk)->icsk_mtup.probe_timestamp -
->                   tcp_jiffies32;
->   close_timeout += jiffies + mptcp_close_timeout(sk);
-> 
-> However, promoting `probe_timestamp` to `unsigned long` before
-> subtracting `tcp_jiffies32` still breaks whenever `probe_timestamp` and
-> `tcp_jiffies32` straddle a 32-bit jiffies wraparound (which first
-> happens 5 minutes after boot due to `INITIAL_JIFFIES`, and every ~49.7
-> days thereafter at HZ=1000). When `probe_timestamp` is just below 2^32
-> and `tcp_jiffies32` has wrapped past 0,
-> `(unsigned long)probe_timestamp - tcp_jiffies32` evaluates to a positive
-> value near 2^32 instead of a small negative delta, arming
-> `mptcp_tout_timer` ~49.7 days in the future.
-> 
-> Read `jiffies` once into `now` inside the `probe_ts` branch, compute the
-> signed 32-bit difference `(s32)(probe_ts - (u32)now)`, and sign-extend
-> it to `long` before adding to `now + mptcp_close_timeout(sk)`. This also
-> avoids two separate volatile reads of `jiffies` and skips reading
-> `jiffies` and calling mptcp_close_timeout() when `probe_timestamp` is 0.
 
-Thank you for fixing this! It looks good to me, just a small note.
+>=20
+>=20inet_diag holds a reference on the subflow socket and fills its reply
+> outside the hash lock. tcp_diag_get_aux() samples icsk_ulp_ops, then
+> calls subflow_get_info(), which looks the subflow context up through
+> icsk_ulp_data under RCU.
+>=20
+>=20The subflow can be closed in between. tcp_cleanup_ulp() then calls
+> subflow_ulp_release(), which releases the context with kfree_rcu() but
+> leaves icsk_ulp_data pointing to it. If a grace period elapses before
+> subflow_get_info() takes the RCU read lock, it reads the freed context
+> and copies its content to the diag reply:
+>=20
+>=20 BUG: KASAN: slab-use-after-free in subflow_get_info+0x5ff/0x860
+>  Read of size 1 at addr ffff888003cc9864 by task poc_mptcp_diag/84
+>  Call Trace:
+>  subflow_get_info+0x5ff/0x860
+>  tcp_diag_get_aux+0x194/0x6e0
+>  inet_sk_diag_fill+0xa65/0x16c0
+>  sk_diag_fill+0xb8/0xf70
+>  tcp_diag_dump+0x120e/0x19b0
+>  __inet_diag_dump+0x15b/0x290
+>  netlink_dump+0x491/0x11a0
+>  Freed by task 0:
+>  rcu_free_sheaf+0x1a/0xf0
+>  rcu_core+0x549/0x17d0
+>  Last potentially related work creation:
+>  kvfree_call_rcu+0x1dc/0x390
+>  subflow_ulp_release+0x2a8/0x330
+>  tcp_cleanup_ulp+0x6f/0x130
+>  tcp_v4_destroy_sock+0x10b/0x440
+>  inet_csk_destroy_sock+0x15c/0x320
+>  __tcp_close+0x9d2/0xdc0
+>  __mptcp_close_ssk+0x372/0x1540
+>=20
+>=20icsk_ulp_data cannot simply be cleared when the context is released:
+> the context of a listener is also used by the receive path under RCU,
+> without the socket lock and without a NULL check.
+>=20
+>=20tcp_cleanup_ulp() resets icsk_ulp_ops right after having called
+> ->release(), with the subflow socket lock held, and the other paths
+> releasing the context either clear icsk_ulp_data or run after
+> icsk_ulp_ops has been reset. subflow_get_info() already takes this
+> lock, so check icsk_ulp_ops there: once the lock is held, a NULL
+> icsk_ulp_ops means the context has been released and must not be
+> dumped.
+>=20
+>=20Fixes: 5147dfb50832 ("mptcp: allow dumping subflow context to userspa=
+ce")
+> Cc: stable@vger.kernel.org
+> Suggested-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
+> Signed-off-by: Matthew McKeever <matthewmckeever767@gmail.com>
+> ---
+> Notes:
+>  - Based on v7.4-rc7 (db76e4b3b62c).
+>  - A previous version, sent privately, cleared icsk_ulp_data in the
+>  release paths; it crashed in subflow_data_ready() when a listener
+>  was closed. This version only touches the diag code.
+>  - Tested with KASAN on rc7. To make the window observable, an
+>  msleep(50) was added in tcp_diag_get_aux() between reading
+>  icsk_ulp_ops and calling tcp_diag_put_ulp(), for the test only:
+>  rc7 + msleep, 20s: 649 KASAN reports
+>  rc7 + msleep + patch: 0 reports
+>  rc7 + patch, no msleep: 0 reports, subflow info still dumped
+>  rc7 + patch, listeners closed right after accept() while the
+>  client adds subflows, with parallel diag dumps, 120s: no crash
+>  (1.3M connections, 830k MP_JOIN SYN received)
+>  - mptcp-upstream-virtme-docker, auto-normal, rc7 + patch: the MPTCP
+>  selftests and KUnit tests pass.
+>=20
+>=20 net/mptcp/diag.c | 5 ++++-
+>  1 file changed, 4 insertions(+), 1 deletion(-)
+>=20
+>=20diff --git a/net/mptcp/diag.c b/net/mptcp/diag.c
+> index 70cf9ebce833..8edcaac0a680 100644
+> --- a/net/mptcp/diag.c
+> +++ b/net/mptcp/diag.c
+> @@ -30,7 +30,10 @@ static int subflow_get_info(struct sock *sk, struct =
+sk_buff *skb, bool net_admin
+>  slow =3D lock_sock_fast(sk);
+>  rcu_read_lock();
+>  sf =3D rcu_dereference(inet_csk(sk)->icsk_ulp_data);
+> - if (!sf) {
+> + /* icsk_ulp_data is not always cleared when the context is released,
+> + * but icsk_ulp_ops is, with the subflow lock held.
+> + */
 
-Reviewed-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
+Hi, Matthew
 
-(...)
+Thanks for your patch.
 
-> diff --git a/net/mptcp/protocol.c b/net/mptcp/protocol.c
-> index cef861ea026e..12ef18ac4734 100644
-> --- a/net/mptcp/protocol.c
-> +++ b/net/mptcp/protocol.c
-> @@ -3123,19 +3123,23 @@ clear_scheduled:
->  void mptcp_reset_tout_timer(struct mptcp_sock *msk, unsigned long fail_tout)
->  {
->  	struct sock *sk = (struct sock *)msk;
-> -	unsigned long timeout, close_timeout;
-> +	u32 probe_ts = READ_ONCE(inet_csk(sk)->icsk_mtup.probe_timestamp);
-> +	unsigned long timeout;
+I initially wondered whether this was a workaround, since it uses
+icsk_ulp_ops to detect that the subflow context is no longer valid while
+icsk_ulp_data may still point to it.
 
-Sorry for this picky note, but in net, variables are declared by
-following the reversed Xmas tree order:
+However, I found that clearing icsk_ulp_data directly is not
+straightforward, because it is accessed by multiple MPTCP callback and
+protocol paths, not all of which use the same RCU synchronization and
+some of which assume that the context is always present.
 
-  https://docs.kernel.org/process/maintainer-netdev.html
+Maybe a more general fix might require coordinating callback teardown, so=
+cket
+and BH locking, and context reclamation, I guess. And this would result i=
+n
+broader lifecycle changes and could be difficult to backport to stable.=
+=20
 
-So it should be:
+Is=20my understanding is correct, or have you already tried this?
 
-  struct sock *sk = (struct sock *)msk;
-  unsigned long timeout;
-  u32 probe_ts;
+Thanks
+Gang
 
-  probe_ts = READ_ONCE(inet_csk(sk)->icsk_mtup.probe_timestamp);
 
-  if (!fail_tout && !probe_ts)
-          return;
 
-TBH, I would be fine to let this pass, but on the other hand, I guess we
-will get annoying patches trying to fix this later...
-
-Do you mind fixing this in a v2, please?
-
-If you send a v2, Clashiko has a small note about the commit message not
-mentioning why probe_timestamp is now read with READ_ONCE():
-
-https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261214181332.532193-1-irogers%40google.com
-
-Cheers,
-Matt
--- 
-Sponsored by the NGI0 Core fund.
-
+> + if (!sf || !inet_csk(sk)->icsk_ulp_ops) {
+>  err =3D 0;
+>  goto nla_failure;
+>  }
+> --=20
+>=202.43.0
+>
