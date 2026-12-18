@@ -1,65 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797572252;
-	b=CrY/4Z6kzUhdqaBxeTI15WS5h/bQ39o7im50+99Y1ChfLN+NKotfe5dGsEv1CmD3mUq7
-	 Mx9zw1RTx3KmNVSYRWI5H0MeuztEaQtRTncocAFjoM9/v9wE/QP+/9T3X6r9C6dezgGwk
-	 H744zOhZ1j8Tyy+aRb57w3TG4mUrWvb72v3hOff6f+98XOsfWmVUN7PWANtMm1rdTZKUc
-	 FTfGq6o7PfTSdWujntAjelcHY6xHWOPQnanEz/o53nQSWmpxWqNoyRk2ih3KeMLxapJJS
-	 Jw7cYJztLgd0Ad1HzazR1YGoRydITrxaF7IMea8xcvqj3v3v/ZEEMuJea1QbbsnooxA==
+	t=1797572372;
+	b=YJuriA1PWpmTkR85/Cuo1SpcYQ7WUyHxfbgcCkXK7lNvSD1kaYXu+mMwHeYQhQEcwehW
+	 YY4vlzuMbFLHrkWsTU4Kf7+FNK0C60Wja/++SXC/9fkxrqtrHjrcxuu2PhpE/tZYVMkns
+	 m+hu7CeeIL6hoNX1IzQL4J4DDZPRAfco/JVz3a8mTSXpMs7ZcI/nHwdP/pQgcSAQiPEHC
+	 Q5axPxfxo7whTqp+oIEsDrh36cI9tNBTmYTKUldxdHJNQ9URE4KnYue8UDXwxA2d7QWHe
+	 DSW7U7BsO55sKlb0unAT/GdCy7iK/A3W7P0TWSMqXOQ89QlncIjW1AS5Zzu9JZ9DzCg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797572252;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=l+a8CI8oDkKgavymoFpyYePblevfpeUN9mUYsKPlPV8=;
-	b=q2JsQjMFW3whU5O2GW/LfivTO8e9AE/cv8YurRQQj/LnzqVMFy3yrigmhM7z6RdISR3S
-	 f9MfnARJsn04QqCPnQTdFzTK/KgiOqdfZYdtefJAc2CtRjLPlvgifxxTrR9ccj0NtZYTK
-	 RtFQ9PvX0qIWYD+jURr1BuJv7BKLsCAZc+zw6JUXiqz2j1TTX8ViaezqFX9HUIY+COwK+
-	 eZgYnZcZXPJWh2TpF9qMIGDgJILX53WlxtoiIAcvswnU4v7bDQDpLDh7QY2LOPvFeXikH
-	 9bRjuwe8ZUKW3HvsjSRo+jTDTU+e7fLpTK0nCO3oSE6PjDlvsy9F7vpLZEzo02cgASg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797572372;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Reply-To:
+	 In-Reply-To:References:Subject:Message-ID:Content-Transfer-Encoding:
+	 Date:MIME-Version:Content-Type;
+	bh=cUb2pbuYO9xlZrozM/QIHM9D+igv4/kZ/s/Gv9htORE=;
+	b=A5eSDjjCMK2v7PJbQj3ONDcYU+jcdkc4u8ih5tsH2Ip1NLW6uFYc0H6LJrbNKWn02WMX
+	 lBoBgD2gHif6355PzOhwf+CJhxJEHId8lECLG8o85DdgMO6gCD6qI5zmU0HhRq5xrp4i5
+	 8AXMbiIbbMHaoWMmhG4Vs3VFFgRiigUdpuqshCmnyw7fiIuMbiYMOJUjIVFfu08aZVJ/8
+	 owb8p9fLYXGKWS8t6Ok7qu6DUhPwtKjjweUJY0HLy/rKggmRZPfmmUb+65E3ogJk7MdZ5
+	 mXysZ/Zs0SPJBce+9/aQgExdG5BFSuWFK5shBiiuCLIG6jWbN15tFgs5gDmcEjjQC1Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZMMAticF;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eRygkN7H;
+	arc=none smtp.remote-ip=209.85.161.46
+Received: from mail-oo1-f46.google.com (mail-oo1-f46.google.com [209.85.161.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51B41606A31D;
-	Fri, 18 Dec 2026 05:37:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4724606A32C
+	for <mptcp@lists.linux.dev>; Fri, 18 Dec 2026 05:39:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4724606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZMMAticF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 76C0A1F000D9;
-	Fri, 18 Dec 2026 05:37:30 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797572252;
-	bh=l+a8CI8oDkKgavymoFpyYePblevfpeUN9mUYsKPlPV8=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=ZMMAticFa0A04XkBcD7++UXzRJgmVOA9XPX1rRb2rb5ic1gxz176NtLjaf0cWlgWn
-	 tVYjPnZKEYHEz3Hxmxcg75LaHkA6JyKf0AaXwrQsUi2xMjIqadXGe/USmMM+Kz8JGF
-	 uBAx6RthvhEM5XiR1tyE/Q5R5nj8pZWwZdEMt+9rmnKsM4MCfsh7tFZOdhX9Mj5y71
-	 2lVz6WPreTyJXuVgfiyC1SAnWqm5JpvkDM/x8w5T7LiG8JPUHMpsNH9jkoIRZyBJVH
-	 Sw/hpX6vymCVxVtUdpo6SV765wfC83GiOawPRcwH747CJm9ldCMR7huOWuSwuVTGd1
-	 LguNM2cH1EI2A==
-Subject: Re: [PATCH net-next v1] bpf: tcp: Support MPTCP listener fallback in
- bpf_sk_assign_tcp_reqsk()
-From: netdev-bot+sashiko@kernel.org
-To: jiayuan.chen@linux.dev
-Cc: netdev@vger.kernel.org, mptcp@lists.linux.dev, kuniyu@google.com,
- matttbe@kernel.org, pabeni@redhat.com, martineau@kernel.org,
- geliang@kernel.org, davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
- willemb@google.com, horms@kernel.org, daniel@iogearbox.net,
- john.fastabend@gmail.com, sdf@fomichev.me, martin.lau@linux.dev,
- ast@kernel.org, andrii@kernel.org, eddyz87@gmail.com, memxor@gmail.com,
- song@kernel.org, yonghong.song@linux.dev, jolsa@kernel.org,
- emil@etsalapatis.com, ihor.solodrai@linux.dev, ncardwell@google.com,
- bpf@vger.kernel.org
-Date: Fri, 18 Dec 2026 05:37:29 +0000
-Message-ID: <179757224991.3147.12855490869561495199@kernel.org>
-In-Reply-To: <20261217052255.182931-1-jiayuan.chen@linux.dev>
-References: <20261217052255.182931-1-jiayuan.chen@linux.dev>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eRygkN7H
+Received: by mail-oo1-f46.google.com with SMTP id 006d021491bc7-70b875f6f13so1191213eaf.0
+        for <mptcp@lists.linux.dev>; Thu, 17 Dec 2026 21:39:31 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797572371; x=1798177171; darn=lists.linux.dev;
+        h=content-type:mime-version:date:content-transfer-encoding:message-id
+         :subject:references:in-reply-to:reply-to:cc:to:from:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=cUb2pbuYO9xlZrozM/QIHM9D+igv4/kZ/s/Gv9htORE=;
+        b=eRygkN7HdSZSV0gg/nG7xTppjqj7+rmrS2DuB5v+qAOqH+KvIN2T9w+wUsCYqxeS6u
+         Nk583Hv1rxJBScBCfafCWFQPpuDqnhODz3bgYx7yERRilgzqvOnbNm6FKzrLgzLdc7EF
+         jWNtontlGSCIQTbLGytsdemKYfjkkKZiabMbfRUE08++9bGEznWjU7RC/kUgWQkWWTab
+         oeOS2TJVXNO2KTgD9fiAJaoe72C5HyEMwKtA8oIAbz+vdRL1V5HNpWutef+J5du63YHg
+         KDtGGGmZFoqUQOZmIrps8VS7hwbrNyeMXlopsmmbomLsegdacfzx6bb5mMDAb/HhdwCJ
+         MGVQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797572371; x=1798177171;
+        h=content-type:mime-version:date:content-transfer-encoding:message-id
+         :subject:references:in-reply-to:reply-to:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=cUb2pbuYO9xlZrozM/QIHM9D+igv4/kZ/s/Gv9htORE=;
+        b=AIObQ1WPbfxzpIswvVdEQ8kRKyLDW7Fu8b6Cwvce6UKi/vRE2SJriQXZHDx0EfumQ+
+         68g3cRNBIWXzBJc/5V48GwEO6k/ztNHlfR1gPLrVeje8unGIzq5kZBNYETPOCXbUlyym
+         ans7B2QxKtuscS7MpraqQVHZ3W40yh0eJW/Ji7uu9hj7XorbYjQqpo9RAhW5rLKe4i7o
+         ErW/yYN/Mx2uIzI0WoQDum2QitpOJTThTgPp3oqzCZFmkUtH0QE31Eu1yLosjEs/UlZU
+         hiychl1NsM5i5o9QjQw+IYhPoO6GZkN7SegQEK7ofF9iO7ba15S0CPWpQo5TYVUws18B
+         U0gA==
+X-Gm-Message-State: AB4q+uG25szqWQGBPBRoyJ4LBTjEptrQo3BwbU841nmchbqhHJbleYoZ
+	KYKWALYjwrj2QP0ASGko5CyPRJV46PSdMOwhRi+y7P9CShTmYCJUHG+cq/qNsps=
+X-Gm-Gg: AZFdTZe4CAefWckeWvIcw6ldf7QcG3o9lLPGw43C6+Oq/MyPjy3zLHxOHEgyMNXV8VU
+	cUsle8HEOvzjXFn6m4QShg7xBK4JXfs5zkG4T4GRpK5LJw+476442rq5Fnr3iXzrQwOPgCBXJVv
+	Zq1U+MyTueFz5DF8qZbxPfKGgLeiwQPVbm2sBb1vH/U09KwZMblej3CYom1xv6AeyNxLBhUA+S1
+	aKdIKheuob5cqvecFjpqHoa3AtKEpJ1fcJk93kcDXRj77ZJKuUzamqB6RWfStngz6R2VnZgUscB
+	GIlyabpXy+9PbLA8HPlw6QZbDI6UYiflQgEr3XoCP6cW506jTDjS/82ePkfQbMyiyYOTOapzkF9
+	VtYRhdQp7A4SlpUPbg7aetAji8O8/tOigM5JbCcwJFgSj91rl35l4H+Lop5+dx65it4ThiFsXyL
+	L+QFCI1WhdqNt2tBXozSbSYKQdVfQf5Z2ngc7hBoM8zXIV7sb6/ezlJaZTfk+CIVNMwWKFT9afu
+	XsTnxRVbnc5O9y7Xy7+9zTqhndprQnCCCAOG6+H2rIN4hPG8PliVlRpNeJthhxipRYRKXW9hS2D
+	J8qK6/hETTrH5p6d/Yg82VOiefAz4asTG18kbAYaiPw16loEn7bNR6ODZIM3Or4=
+X-Received: by 2002:a05:6820:2910:b0:6f8:22d8:6549 with SMTP id 006d021491bc7-72a21c4fabcmr772847eaf.9.1797572370702;
+        Thu, 17 Dec 2026 21:39:30 -0800 (PST)
+Received: from github.com ([20.59.237.136])
+        by smtp.gmail.com with ESMTPSA id 006d021491bc7-71dfa271841sm10140759eaf.4.2026.12.17.21.39.28
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 21:39:29 -0800 (PST)
+From: MPTCP CI <wpasupplicant.patchew@gmail.com>
+To: Gang Yan <yangang@kylinos.cn>
+Cc: mptcp@lists.linux.dev
+Reply-To: mptcp@lists.linux.dev
+In-Reply-To: <20261218043516.56272-1-gang.yan@linux.dev>
+References: <20261218043516.56272-1-gang.yan@linux.dev>
+Subject: Re: [PATCH mptcp-next] mailmap: add entry for Gang Yan
+Message-ID: <6fd122a9-a042-dc23-7974-959082350f3b@gmail.com>
+Content-Transfer-Encoding: quoted-printable
+Date: Fri, 18 Dec 2026 05:39:28 +0000
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -69,91 +97,57 @@ List-Unsubscribe: <mailto:mptcp+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+Hi Gang,
 
-Critical: 0 · High: 1 · Medium: 0 · Low: 0
+Thank you for your modifications, that's great!
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Our CI did some validations and here is its report:
 
-- [High] bpf_sk_assign_tcp_reqsk() in net/core/filter.c checks only
-  `sk->sk_type != SOCK_STREAM || sk->sk_state != TCP_LISTEN`.
+- KVM Validation: normal (except selftest_mptcp_join): Success! =E2=9C=85
+- KVM Validation: normal (only selftest_mptcp_join): Success! =E2=9C=85
+- KVM Validation: debug (except selftest_mptcp_join): Success! =E2=9C=85
+- KVM Validation: debug (only selftest_mptcp_join): Success! =E2=9C=85
+- KVM Validation: btf-normal (only bpftest_all): Success! =E2=9C=85
+- KVM Validation: btf-debug (only bpftest_all): Success! =E2=9C=85
+- Perf: Unstable: regression:sched-mem-pressure regression:sched-serverlim(=
+2) regression:sched-weak-secondary validation:sched-loss =E2=9A=A0=EF=B8=8F=
+  (5 improvements, 75 new outliers to review)
+- Task: https://github.=
+com/multipath-tcp/mptcp_net-next/actions/runs/50228587484
 
---
+Initiator: Patchew Applier
+Commits: https://github.com/multipath-tcp/mptcp_=
+net-next/commits/f0ba5cd9ee5b
+Patchwork: https://patchwork.kernel.=
+org/project/mptcp/list/?series=3D1247484
 
-bpf: tcp: Support MPTCP listener fallback in bpf_sk_assign_tcp_reqsk()
 
-This patch lets bpf_sk_assign_tcp_reqsk() accept MPTCP listeners, but not
-listeners created by the in-kernel PM, and it still allocates a plain TCP
-reqsk. For a BPF reqsk, cookie_tcp_reqsk_init() now leaves is_mptcp at 0,
-so the child falls back to TCP. The patch also removes the MPTCP listener
-drop in cookie_bpf_check().
+If there are some issues, you =
+can reproduce them using the same environment as
+the one used by the CI =
+thanks to a docker image, e.g.:
 
-> diff --git a/net/core/filter.c b/net/core/filter.c
-> index 0b53d44f6f26d..a12d51aba9f34 100644
-> --- a/net/core/filter.c
-> +++ b/net/core/filter.c
-> @@ -12710,8 +12710,11 @@ __bpf_kfunc int bpf_sk_assign_tcp_reqsk(struct __sk_buff *s, struct sock *sk,
->  		return -EINVAL;
->  	}
->  
-> -	if (sk->sk_type != SOCK_STREAM || sk->sk_state != TCP_LISTEN ||
-> -	    sk_is_mptcp(sk))
-> +	if (sk->sk_type != SOCK_STREAM || sk->sk_state != TCP_LISTEN)
-> +		return -EINVAL;
-> +
-> +	/* PM listener is only for MP_JOIN */
-> +	if (sk_is_mptcp(sk) && mptcp_subflow_pm_listener(sk))
+    $ cd [kernel source code]
+    $ docker run -v "${PWD}:${PWD}:rw" -w "${PWD}" --privileged --rm -it \
+        --pull always mptcp/mptcp-upstream-virtme-docker:latest \
+        auto-normal
 
-[Severity: High]
+For more details:
 
-Can a SCHED_CLS program pass the listening msk here instead of the
-listener subflow?
+    https://github.=
+com/multipath-tcp/mptcp-upstream-virtme-docker
 
-The kfunc only checks sk_type and sk_state, and a listening mptcp_sock
-passes both. mptcp_listen() calls mptcp_set_state(sk, TCP_LISTEN), and
-the socket is SOCK_STREAM.
 
-A tc program could get the msk like this:
+Please note that despite =
+all the efforts that have been already done to have a
+stable tests suite when executed on a public CI like here, it is possible =
+some
+reported issues are not due to your modifications. Still, do not =
+hesitate to
+help us improve that ;-)
 
-  bpf_skc_lookup_tcp()            /* listener subflow, acquired ref */
-  bpf_skc_to_mptcp_sock()
-    bpf_mptcp_sock_from_subflow()
-      return mptcp_sk(mptcp_subflow_ctx(sk)->conn);
-  bpf_sk_assign_tcp_reqsk(skb, msk, ...)
-
-bpf_skc_to_mptcp_sock() is listed in is_ptr_cast_function(), so its
-result inherits the reference and is treated as trusted. The non-strict
-btf_struct_ids_match() walks mptcp_sock -> inet_connection_sock ->
-inet_sock -> sock, so the verifier accepts the msk as a struct sock *.
-
-For the msk, sk_is_mptcp() reads tcp_sk(msk)->is_mptcp. The mptcp_sock
-does not own that byte, and for a v4 msk it can lie past the end of the
-object.
-
-Before this patch, a non-zero byte there only made the kfunc return
--EINVAL. Now it leads into the new helper:
-
-net/mptcp/subflow.c:mptcp_subflow_pm_listener() {
-	return READ_ONCE(mptcp_subflow_ctx(ssk)->pm_listener);
-}
-
-An msk never attaches a ULP, so inet_csk(msk)->icsk_ulp_data is NULL.
-Would this dereference a NULL pointer in tc ingress softirq context?
-
-Would rejecting !sk_is_tcp(sk) before the sk_is_mptcp() check be enough
-to tell a subflow listener apart from an msk?
-
->  		return -EINVAL;
->  
->  	if (attrs->mss < min_mss)
-
-[ ... ]
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261217052255.182931-1-jiayuan.chen%40linux.dev
+Cheers,
+MPTCP GH Action bot
+Bot operated by Matthieu Baerts (NGI0 Core)
