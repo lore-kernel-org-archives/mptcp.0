@@ -1,57 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.191
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797555452;
-	b=fKacMer+Is3gc2ftBTevGR+xFqsvE+GbPPvKIphPTgd1vDGGvXPN/cHm488vpAslw45R
-	 l9YrDZdNxWY2UHnKNT++PVoLgmuXvP+l1LuE4IniQm2Dn73bZLfiCsbRc/ElMUuYFli2u
-	 oc94NHRWyuusHcoUusi7uPu3eF/Eb4Qti6o+cwy1yIy+1IyI+22kpI043YIaQnb2Un8ff
-	 lzxSvQKmnagWMBfdbyfzCo6HxKAV94MWR+Vji+hSUBQUSR9QxrQ9UWuxM88Q5otp2MJ4i
-	 DOxPAaQtO8aLG4+v8AsaPUparTJWJxv2bubRPfVy+w+IdsCVKO/igiBmxvIuS1QgzJw==
+	t=1797562090;
+	b=b3LfhLatIbNgzK3ox1x5ZYSPe5cSwxQReA1edWjXI+Hz45QU1WP4xd6hAELpFuFoJgYh
+	 vqNRyF8vs+L40hRt2J15gGmTxIfRvtE3AAcCVMRgHU2v0tBI3X2TnULAaTK1YQ1+eHNod
+	 /Amk3lE3Mf1NvGT4jJphoRvaJvqfiVRrG+0Wu5JeUYo4+LQxTumDrKg+L80U5lBD5aKZ8
+	 uj5PCGMwaP+++FcXiA9yL/G4gzLpfj1EZEKFFPbxOTh7LSHmTojar4lzvOt+SmncTKS7F
+	 AEZyevCxLZ2gQfpFQmYLsgWXUfD/WmhUkT/DSYixe1FGI9TFQ79cgP37CaTsPEBHIpg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797555452;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=IPM5IuYa3rZOLt0gEq1qUEccr+dxv6KX2CCYrrPRZZE=;
-	b=etDJV+u9Ry3fL8MFnj4q4t87KonUtCdNJa3+wKp0gzHmvXgGeQYQiGdppN0RLVXi4DRY
-	 tIWD9WqS9FHeWMaKsJtvuEL759IPbipcjEXS4w0qPNMX6aCrVJWXCxq3YxrU6m6wrZGuL
-	 g9bsVp1QS2apNoPzuV7TMDa49teHcGSrhFs0FmB6h1Un/EoSJAWEnQr4IY/J0CplF4e7m
-	 XAzHROZW8vPcAME3fcTAjCnunojGZQF/caY2IxMwXN4cC8yU8pCYM8ixbWlz6tC3d0EGa
-	 1Axgtk6Qk+BCqgJQSCawwCCsfazsE1RujFtTnUz4MHSvykv1FNElrtHiaH5OZ3cIdxw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797562090;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:MIME-Version:Date:Content-Type:
+	 Content-Transfer-Encoding:From:Message-ID:TLS-Required:Subject:To:Cc:
+	 In-Reply-To:References;
+	bh=MCw68SPtPLpBHkG54dWLcEQDT8gvo96+fqNB/Rg76Wg=;
+	b=cyMj4EVlpS1qwxMpK+KthjMo5KOEw8mQXC00mjo7kUR+ln5kXjGzY1tv+HWThmeTyaIC
+	 xQsBoleaBAjPCO0SoRsEXoKEvDUN04LTEhZxufE4PQD7SNtw1LVtjf0eTMfVtABGd7+Nx
+	 SjUSW1cf6oo5StI1WwgAcVIx4FiwCWXBNORMNeONMYkFEAMFWmwDwsNWmUYv5NX3Ocoel
+	 XKt32pjGWc8MiJqy3rr/qgYwu2wGsBvKPpccjsv9hpielPdw83u9A2PQ1AYCNdZDFFfA5
+	 YZ4YSjDDN6yNVw4dKI0c2HDxaW7LrmKqc4lD30eTWkB0VMMVSDifs61wZoSwWOsw18g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PnaQhZ0r;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=DMN0409E;
+	arc=none smtp.remote-ip=91.218.175.191
+Received: from mta0.migadu.com (out-191.mta0.migadu.com [91.218.175.191])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C54D606A31D
-	for <mptcp@lists.linux.dev>; Fri, 18 Dec 2026 00:57:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2597606A31D
+	for <mptcp@lists.linux.dev>; Fri, 18 Dec 2026 02:48:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A2597606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PnaQhZ0r
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DBD351F008B5;
-	Fri, 18 Dec 2026 00:57:31 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797555452;
-	bh=IPM5IuYa3rZOLt0gEq1qUEccr+dxv6KX2CCYrrPRZZE=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=PnaQhZ0rA8KNsYMtuAKhJZrO1XQXm7oQuSe3G0XL6l7V3euPP6AQZlxFNxvjbxH0V
-	 GphOMoXoVxaeDCHlBVBiTsWZeyEUuWtJYEHsVACcaPKQjIhoosqLgQE+uSp87wW/98
-	 VRNxnRjCtD2BJ/5ZXHi4LLLFU7DwcXxE4Aa+VTbYAbu57qHkNjlNIZ3NkggQV7UUh8
-	 6a+oaI9p+89vZPtsm0gXMFh20Yxu9YK3JJoBDeBWEvWYKdkdw7P1aSXzUfiIMA3ZHo
-	 t03vKnfZ3RfWjgzlj2baLhyohSJ4CTQzxT0VWMpiLQ+39fUkg2BBJlTz0h10zSVLgl
-	 xRI8KkpJuzqFg==
-Subject: Re: [PATCH mptcp-next mptcp-net v5 12/12] selftests: mptcp:
- userspace: send RM_ADDR between server and client
-From: netdev-bot+sashiko@kernel.org
-To: matttbe@kernel.org
-Cc: mptcp@lists.linux.dev, geliang@kernel.org, kuba@kernel.org
-Date: Fri, 18 Dec 2026 00:57:31 +0000
-Message-ID: <179755545143.3145.6148146755306491254@kernel.org>
-In-Reply-To: <20261216-mptcp-pm-userspace-id0-case-v5-12-df1a58dd66f9@kernel.org>
-References: <20261216-mptcp-pm-userspace-id0-case-v5-12-df1a58dd66f9@kernel.org>
-X-sashiko-severity: Low
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=DMN0409E
+X-Envelope-To: mptcp@lists.linux.dev
+DKIM-Signature: a=rsa-sha256; bh=MCw68SPtPLpBHkG54dWLcEQDT8gvo96+fqNB/Rg76Wg=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797562087; v=1; x=1798166887;
+ b=DMN0409EB1y13nFppWguUCXqGOoNJSCHndHVTOA5+LG5lT1XsbT1vaZZkD9jzQOS80x5pjmV
+ PY2sbrHNzuewdlOOjlboeG8bendPx2BstZSTNhl7jxplgqZrAbebc5Xnq7u9hMjbyc/96HTrkgM
+ zhlgDwTguVvxWd7VTZqdB1U0=
+X-Envelope-To: mptcp@lists.linux.dev
+Received: by smtp.migadu.com with ESMTPS id 4777143d7f158fbb;
+	Fri, 18 Dec 2026 02:48:07 +0000
+X-Mizu-Trace-ID: 4777143d7f158fbb
+X-Migadu-Flow: FLOW_OUT
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -61,84 +56,60 @@ List-Unsubscribe: <mailto:mptcp+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Date: Fri, 18 Dec 2026 02:48:07 +0000
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+From: gang.yan@linux.dev
+Message-ID: <6c565efd65e6d3affb643d40f889604906312b4c@linux.dev>
+TLS-Required: No
+Subject: Re: [PATCH mptcp-net v10 1/2] mptcp: pm: in-kernel: fullmesh: skip
+ closed subflows
+To: "Matthieu Baerts" <matttbe@kernel.org>
+Cc: "Abdul Wasey" <w453y.me@gmail.com>, mptcp@lists.linux.dev, "Mohit P.
+ Tahiliani" <tahiliani@nitk.edu.in>
+In-Reply-To: <f8aff736-8d38-4889-b244-d5f9cb99589a@kernel.org>
+References: <20261127213756.4154872-1-w453y.me@gmail.com>
+ <20261127213756.4154872-2-w453y.me@gmail.com>
+ <46df7273bf182ac9e1666c706d3f56d3af8d0b59@linux.dev>
+ <f8aff736-8d38-4889-b244-d5f9cb99589a@kernel.org>
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+December 16, 2026 at 6:14 PM, "Matthieu Baerts" <matttbe@kernel.org mailt=
+o:matttbe@kernel.org?to=3D%22Matthieu%20Baerts%22%20%3Cmatttbe%40kernel.o=
+rg%3E > wrote:
 
-Low priority / nit picks for your consideration:
 
-- [Low] The subject, the body and the new comments say an RM_ADDR goes
-  out on the wire for each new `pm_nl_ctl rem id 23` call.
+>=20
+>=20Hi Gang,
+>=20
+>=20On 28/11/2026 01:02, gang.yan@linux.dev wrote:
+>=20
+>=20>=20
+>=20> Reviewed-by: Gang Yan <yangang@kylinos.cn>
+> >=20
+>=20Thank you for the review. FYI, I'm not supposed to accept a tag for
+> another address than the one of the sender. Of course, here I know they
+> are the same, so I added them, but it might not work on other ML.
+>=20
+Hi=20Matt,
 
---
+Thanks for the suggestion and sorry for the late reply.
 
-selftests: mptcp: userspace: send RM_ADDR between server and client
+I checked with Hangbin, and he uses a .mailmap entry to identify the
+two email addresses as belonging to the same person.
 
-This commit adds pm_nl_ctl rem id 23 calls after each subflow subtest in
-test_subflows() and test_subflows_v4_v6_mix(). The goal is to clear the
-userspace PM local address entries, which are no longer removed when a
-subflow is deleted.
+I will add my entry the same way, and would be grateful if you could
+review it when you have time.
 
-> diff --git a/tools/testing/selftests/net/mptcp/userspace_pm.sh b/tools/testing/selftests/net/mptcp/userspace_pm.sh
-> index 30a809752d1bb..4b4b3d5283fa2 100755
-> --- a/tools/testing/selftests/net/mptcp/userspace_pm.sh
-> +++ b/tools/testing/selftests/net/mptcp/userspace_pm.sh
-> @@ -603,6 +603,8 @@ test_subflows()
->  	verify_subflow_events "$server_evts" "$SUB_CLOSED" "$server4_token" "$AF_INET" "10.0.2.1"\
->  			      "10.0.2.2" "$client4_port" "23" "$client_addr_id" "ns1" "ns2"
->  
-> +	# RM_ADDR from server to client machine
-> +	ip netns exec "$ns1" ./pm_nl_ctl rem id 23 token "$server4_token"
+Thanks
+Gang
 
-[Severity: Low]
-Is an RM_ADDR actually sent here?
-
-The subject says "send RM_ADDR between server and client". The body says
-"explicitly send RM_ADDR after each subflow subtest". Each new call has one
-of these comments:
-
-  "# RM_ADDR from server to client machine"
-  "# RM_ADDR from client to server machine"
-  "# RM_ADDR6 from client to server machine"
-
-In mptcp_userspace_pm_remove_addr_entry() in net/mptcp/pm_userspace.c, the
-peer only gets a signal if the entry is still announced or is still the
-source address of a subflow:
-
-	/* only delete if either announced or matching a subflow */
-	if (mptcp_pm_announced_remove(msk, &entry->addr))
-		anno_nr++;
-	else if (!mptcp_pm_has_subflow_saddr(msk, &entry->addr))
-		return;
-
-Every ID 23 entry here was created with csf ... lid 23 and was never
-announced with ann. Its only subflow was already closed by dsf.
-mptcp_close_ssk()->__mptcp_close_ssk() removes that subflow from the
-conn_list synchronously:
-
-	list_del(&subflow->node);
-
-The 10.0.2.x and dead:beef:2::x addresses announced in test_announce() were
-already withdrawn in test_remove(). The initial subflows use 10.0.1.x and
-dead:beef:1::x.
-
-So wouldn't each added rem id 23 call take the early return above? It
-would free the local entry but send no RM_ADDR, and the peer would see no
-REMOVED event.
-
-The previous commit in this series, "selftests: mptcp: join: explicitly
-remove userspace pm addresses", says the same thing: "No RM_ADDR is sent
-for an address that is no longer used, and not announced".
-
-The body's description "remove the local ID 23 on the server side, and the
-corresponding address IDs on the client side" also seems loose. In the
-later subtests, the added client-side calls remove ID 23. The
-server_addr_id removals there were already present before this patch.
-
-The same applies to the other added calls in test_subflows() and
-test_subflows_v4_v6_mix(). Could the subject, body and comments say that
-these calls only clear the local userspace PM address entries?
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261216-mptcp-pm-userspace-id0-case-v5-0-df1a58dd66f9%40kernel.org
+> (I don't know if adding an entry in .mailmap would help, ideally you
+> should send such email with your @kylinos email address I suppose. Mayb=
+e
+> check with Hangbin to see what he does.)
+>=20
+>=20Cheers,
+> Matt
+> --=20
+>=20Sponsored by the NGI0 Core fund.
+>
