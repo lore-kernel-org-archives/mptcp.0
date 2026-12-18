@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797616788;
-	b=zbhZpyzeEfmA8cWI+YuQe4dxz7fWKAZb8NARJJUSHVijDYC8SUJZgB8dJmFMaupYD9lj
-	 Fszris5Zs1WjbFNID32WAGVRd5vdKI+AizgAbq8OJEhksZAuA62tsTPFlW0vWtAgSUT5l
-	 dBY0mxqfnBQoi87XLEC/QmDdt9iok0+z6QlxDqW7qEk4R1spQeQg3Lro6BeRucxExikph
-	 9p+CDf/p9YggSqLYTvHT0xytT0NDvN6PP0TicQLsV5HDVlpoZXI94U+vF/bLWqxru4/MH
-	 InYZ8Y9/Z83OCa0LlmWGXSA/1ubWLu6ncmU4CN7nlqiXfrb1fF8/sAEB1qjkE/E40Fw==
+	t=1797616789;
+	b=ABBKukC9snRSNpedP8nObxE1Jd3XZSw8D+0UG9sv0PrEIsb93f8YsXSYmJ/XMBx4BjBZ
+	 jwFJkH6YR17ilryVUd35iEyhF8465moYhRyi8ePKvkOiO+dejlfcz02/j+T+6msnDzQla
+	 76tXuf+X6ZUWG1euTy8Wy1LlQMgLdBc9uFHGPmaAx3z9R1mjTvoLPr+uy9MlWIf0DnQ8k
+	 /8H/Do/pDHTgtT7yHuSvACfhhEeGbfuI10mc4N40WE2xoEpHLwLmf7u3Lr5Glk4lss/zP
+	 jwxmEfIx5RQ3aMm8vmnMRJAR2UglpuwlNSHMmK5PJGhqLYkq+phs9phVXleyB5PCStA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797616788;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797616789;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=peY4sobmwVDM5qymOkhhaF7C7m3pirgypLTtisQYbKs=;
-	b=X2LsAy6h2/uk8ky+IFS0PWdt1u6KwPaDsfgVUbTzCO/tWJalOXPJfyf/fH3FBuKhSw/c
-	 MmevlJ9gwF7Igot8E+JUaVVSJ/+ezhzj8EzF0oN+6upl7cZaCLHb1nbkEzgV7ouDE9t83
-	 8OGgxC5Q1InkesEarJd8Blox+FEsOxPu1d/llK/Pn6lx2N1Q4jRumyg6rctPz2S2Bk1qZ
-	 pZBKp7vY0EKdvmBzUWe+TJjBrflGaPVLK79r4lnRJPflHHwEDAQyWNXYXv3M4vIRMBtI2
-	 lkzjMlG883yZtp7UikyhAlcAjiGXcznjk4CRjyBaOj+k4LWEJszJ0osc9sgmT4kCOkA==
+	bh=7nWU1LpkRyz0oSDLGGpvBHbRC9WN0d0xUZ0cOUGzqgU=;
+	b=T7OFBgi1vWPMk+d2BGLp8T091yiOgHW0/+TG0853ysnUYREy1l3ReQDd4eFHGGfwGvDq
+	 cVMjkZDPq3fQFUQ/P5yluWAz4OdDJr3Ii/uPAD/bwi0SS92aqCPRP0fvyYaUNwRKK5vHb
+	 wFyjaNqNpZwf+I76Bez7BLdbv47c7fbFusi7ub2mTFMZ0PCMHEU6hbX5KZHbdt8n7rw8H
+	 E6k1CnPI89dADjPb6atmn/5WyBPSjkFpfGZejpvSrRBvDPcMdxC3aQvXifUMZJvvzHpaC
+	 xCbj59/4Q9uBGlR5rCTOhM71WRdK0dDkkMyazdGjDt6TBKliSFzrywgoKiiicFdU+sQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jz90VgLa;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bTw6yXDG;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 012EA606A332
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF0C7606A32E
 	for <mptcp@lists.linux.dev>; Fri, 18 Dec 2026 17:59:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jz90VgLa
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6DAC91F000D9;
-	Fri, 18 Dec 2026 17:59:47 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bTw6yXDG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 408921F000DA;
+	Fri, 18 Dec 2026 17:59:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797616787;
-	bh=peY4sobmwVDM5qymOkhhaF7C7m3pirgypLTtisQYbKs=;
+	s=k20260515; t=1797616788;
+	bh=7nWU1LpkRyz0oSDLGGpvBHbRC9WN0d0xUZ0cOUGzqgU=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=Jz90VgLafGLQ0kz7PiJTOSbVEx4FlkwFbZaXVFSk0VCVxshs9fAOlZKxzHuWEdhsG
-	 b2vNehTm8vyUGsC6Mx2Y7H4eIO1F5PLl2ma5RJ3MvIW0aD8KU58W2wFSQ4yosow+2Z
-	 gB9clz0eneN3rupY6OmIxSlANXEjYr1JpCaI+I6VRrEyjYKlf+4FskovBa3TLfILAY
-	 +dTeYlhI46+9vs2N6z/K3GeSr5tXW7PyRV7wXW1oS8vj3+7bw+S3Z0m4xooTh8H7Ci
-	 B6YViPZMmR6XIL0D7geIB6pPu5zXfPBvibrxzSd7s+IFyVNwvTbM4BNmWxpQczhaER
-	 ApANDUNS0iV9Q==
+	b=bTw6yXDGmQcv06mN0+Y7zS2lelTvM/Gu89Yec9q10Bna8QEsgEYNO5bzdlehQnkx4
+	 9+hafWO/PGfqKYKxbLM8+3sl/0hBUUHR63Hdgw7KtXbi3BpFXQSsHT766E7pCF7VE5
+	 hLr1ymtRvvAenpo+xYxfbW5kgPpfOs+dRF/aKFADEHTMVGZvKDZEURkn7L38LEiefs
+	 RvE2fHSHmtnaRuXeoh/7Wx3lIn+iGs3wUvLwZff+hqH18HX6b9yK39qwMkHt/wPbRg
+	 NtkP7PVM7s++VWDsu2Xah6/sI5Qf179+PyiEiZ5ya43wFj87So20lmaGBASUNemF0W
+	 9M9dxxM7f1CMQ==
 From: "Matthieu Baerts (NGI0)" <matttbe@kernel.org>
-Date: Fri, 18 Dec 2026 18:58:25 +0100
-Subject: [PATCH mptcp-next mptcp-net v6 12/15] mptcp: pm: restrict
- in-kernel worker actions to this PM
+Date: Fri, 18 Dec 2026 18:58:26 +0100
+Subject: [PATCH mptcp-next mptcp-net v6 13/15] mptcp: pm: userspace: keep
+ addr on subflow destroy
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -55,52 +55,100 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261218-mptcp-pm-userspace-id0-case-v6-12-97023dab5c3e@kernel.org>
+Message-Id: <20261218-mptcp-pm-userspace-id0-case-v6-13-97023dab5c3e@kernel.org>
 References: <20261218-mptcp-pm-userspace-id0-case-v6-0-97023dab5c3e@kernel.org>
 In-Reply-To: <20261218-mptcp-pm-userspace-id0-case-v6-0-97023dab5c3e@kernel.org>
 To: MPTCP Linux <mptcp@lists.linux.dev>
-Cc: "Matthieu Baerts (NGI0)" <matttbe@kernel.org>
+Cc: "Matthieu Baerts (NGI0)" <matttbe@kernel.org>, 
+ Geliang Tang <geliang@kernel.org>
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1149; i=matttbe@kernel.org;
- h=from:subject:message-id; bh=diNgDksfHlCHj12ucqFDhh6xZe8QmzCAYKr19nk5au0=;
- b=owGbwMvMwCVWo/Th0Gd3rumMp9WSGLJVS1qz1v6QSaps79x7/46p2USf6XV25yJv9W4NfaYYl
- Mkgn5jZUcrCIMbFICumyCLdFpk/83kVb4mXnwXMHFYmkCEMXJwCMJGKKQx/pUo6xCzqxIIzNdS3
- 5O0s4VHlvtG/rndi0fk72iVXVVimMjJ8CC2YVnXAlF1U9POPHWVRzhN65cJnf8m7/XPKs6WP7C6
- wAQA=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3221; i=matttbe@kernel.org;
+ h=from:subject:message-id; bh=a3oGICxyJY+dApZ9BEPQTCXSpMCET4Ll/G6OrxJZPyM=;
+ b=owGbwMvMwCVWo/Th0Gd3rumMp9WSGLJVS1q/2PjuOX43a4epQEnElwJf81lcr/ua+QU4bhv57
+ r6x3sqvo5SFQYyLQVZMkUW6LTJ/5vMq3hIvPwuYOaxMIEMYuDgFYCJf/RkZ7h874nra9F/Qlf+c
+ Fr59ExuOTJ3QLyhXFLgt+iDPTaPwFkaGq6K6C+7GMAeG/as2n9zz8YX9XWkLifjZ/rP8lhin+Dz
+ jAgA=
 X-Developer-Key: i=matttbe@kernel.org; a=openpgp;
  fpr=E8CB85F76877057A6E27F77AF6B7824F4269A073
 
-The in-kernel PM worker actions are only scheduled by the in-kernel PM:
-no need to check them for the userspace PM.
+From: Geliang Tang <tanggeliang@kylinos.cn>
 
+With the userspace PM, the address entries should not be removed from
+the local address list when a subflow is deleted, but only when a
+REMOVE_ADDR is sent.
+
+So mptcp_userspace_pm_delete_local_addr() should not be called from
+mptcp_pm_nl_subflow_destroy_doit(). This helper is now only used for new
+entries, when a subflow cannot be created: no need to keep an exception
+for the initial ID0 entry, nor to add a refcount.
+
+Note that the selftests expecting the previous behaviour are adapted in
+the next patches.
+
+Closes: https://github.com/multipath-tcp/mptcp_net-next/issues/403
+Signed-off-by: Geliang Tang <tanggeliang@kylinos.cn>
+Co-developed-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
 Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
 ---
-Not handled: a mismatch between pm_type and the path_manager, if their
-sysctl are modified while a connection is being created: pre-existing,
-needs root, and only for this connection, where the worker would then
-only take the PM lock for nothing.
-v3: use !mptcp_pm_is_userspace(), to handle WIP BPF MPTCP PM
-v5: for mptcp-next, without Fixes tag: these bits are never set with the
-    userspace PM, so not a fix. (Clashiko)
+v5: new, Geliang's patch from
+    https://patch.msgid.link/0d2025431ba1b2a34da3a1747880d7b23779cf76.1782513313.git.tanggeliang@kylinos.cn
+    rebased on top of the previous patches: no ID0 exception to keep in
+    the dropped helper, and no decrement for the initial ID0 entry, not
+    counted. Commit message reworded.
+v6:
+ - Keep the helper, to remove new entries after an error. (Clashiko)
+ - The counter is now decremented in a dedicated patch. (Clashiko)
+ - Add a note about the selftests, and change the title. (Clashiko)
 ---
- net/mptcp/pm.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ net/mptcp/pm_userspace.c | 19 ++++---------------
+ 1 file changed, 4 insertions(+), 15 deletions(-)
 
-diff --git a/net/mptcp/pm.c b/net/mptcp/pm.c
-index da92e8add689..a2597a101db1 100644
---- a/net/mptcp/pm.c
-+++ b/net/mptcp/pm.c
-@@ -1174,7 +1174,9 @@ void mptcp_pm_worker(struct mptcp_sock *msk)
- 		pm->status &= ~BIT(MPTCP_PM_RM_ADDR_RECEIVED);
- 		mptcp_pm_rm_addr_recv(msk);
- 	}
--	__mptcp_pm_kernel_worker(msk);
-+
-+	if (!mptcp_pm_is_userspace(msk))
-+		__mptcp_pm_kernel_worker(msk);
- 
- 	spin_unlock_bh(&msk->pm.lock);
+diff --git a/net/mptcp/pm_userspace.c b/net/mptcp/pm_userspace.c
+index a12ccdaee1cc..c8cf1dc8a233 100644
+--- a/net/mptcp/pm_userspace.c
++++ b/net/mptcp/pm_userspace.c
+@@ -120,10 +120,8 @@ static int mptcp_userspace_pm_append_new_local_addr(struct mptcp_sock *msk,
+ 	return ret;
  }
+ 
+-/* If the subflow is closed from the other peer (not via a
+- * subflow destroy command then), we want to keep the entry
+- * not to assign the same ID to another address and to be
+- * able to send RM_ADDR after the removal of the subflow.
++/* Only for new entries, after an error: the other ones are kept until a RM_ADDR
++ * is sent, even without subflows, as the address might still be available.
+  */
+ static int mptcp_userspace_pm_delete_local_addr(struct mptcp_sock *msk,
+ 						struct mptcp_pm_addr_entry *addr)
+@@ -135,16 +133,10 @@ static int mptcp_userspace_pm_delete_local_addr(struct mptcp_sock *msk,
+ 	if (!entry)
+ 		return -EINVAL;
+ 
+-	/* Linked to the initial subflow: only removed with RM_ADDR */
+-	if (is_init_id0(entry))
+-		return 0;
+-
+-	/* TODO: a refcount is needed because the entry can
+-	 * be used multiple times (e.g. fullmesh mode).
+-	 */
+ 	list_del_rcu(&entry->list);
++	if (!is_init_id0(entry))
++		msk->pm.local_addr_used--;
+ 	sock_kfree_s(sk, entry, sizeof(*entry));
+-	msk->pm.local_addr_used--;
+ 	return 0;
+ }
+ 
+@@ -547,9 +539,6 @@ int mptcp_pm_nl_subflow_destroy_doit(struct sk_buff *skb, struct genl_info *info
+ 		goto release_sock;
+ 	}
+ 
+-	spin_lock_bh(&msk->pm.lock);
+-	mptcp_userspace_pm_delete_local_addr(msk, &addr_l);
+-	spin_unlock_bh(&msk->pm.lock);
+ 	mptcp_subflow_shutdown(sk, ssk, RCV_SHUTDOWN | SEND_SHUTDOWN);
+ 	mptcp_close_ssk(sk, ssk, mptcp_subflow_ctx(ssk));
+ 	MPTCP_INC_STATS(sock_net(sk), MPTCP_MIB_RMSUBFLOW);
 
 -- 
 2.55.0
