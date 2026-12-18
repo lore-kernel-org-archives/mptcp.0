@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797555446;
-	b=yg/rPeV1zqX2oF1WCZh2bpcqLZTlcct0UXZm8N7bKNYIVtXkDFUP2WZr39QmmpcAyLmc
-	 Odt9ZExprPywJWS6ftU0vJDK2JUqFU2RsMTUO7tbWYyHDiVQRdwW7OdSNsyPpPsNA88fc
-	 or9Aswupi/gt9qEsI0Q7M8uReNVjaVyYgeYBnmwqMWHr8+SSyoJibpeZ6nu7u3SrGOAmv
-	 To341pvKiXfxougjqH0Ls+J343BOKlze94Tm0DsAAy/bGeWvM+mClTK5ATyWEzDZIn74C
-	 6XPcYTiZuDytFj588KbcSfXGuXxlHZf131CgCfDyLQPUGeLeJXh7iiUlJALv9TuSwUA==
+	b=wKpUmGJmHdoLRo26XdDD05fcklsGqgZy9o4D6R/gr31BZoRNEijU1NbDjljZDPgBiGum
+	 8UQ4KxMlSsy3eYnuFy/zuFngz3Kr1Uk2fHTqahYd7jT6Ia4Tcfko8SwaEY2f3/e2Ixzt6
+	 yx2js9p+1oCCGj5Q62NMK3MbIyy/+/2mg2deeVe3RTIHspsZeHALTOcjaR+TgjoDzLlBX
+	 HajLZ5IT/NaKMIJGpGYVfZlkxGw9pTZy+9EDr/9NL6MsUtss0owbI/YF6mOIIzzqrw76n
+	 e51KOmD6G6UiKkwYIUMSgS0BUAPDjg91kfkAxYbdlx2D1BcNNkRJQNPKddmzodNC9Hg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797555446;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=3MfzRVBy1jPbP+Th5SJ52lUdIDxAhIL5lBU/mZBwQb8=;
-	b=rpJYj6PP5YMFOpDEFVcbEDJFX+01aQStX1hW5MYdqoIXrChuBkPIxCBFXGHLoRqOiDUu
-	 hgeUISXhzycczALtDaErCB8qLhraZ/V2UAPH843G5ZCxdVEymzaK4+ifXLdQfruPS56gJ
-	 UghTeAw7ghNJ5OwQa5U9oYzKNE08gqaLaNFj6v9Fcw8CCMeKc54Q4uUi/l1ptGr5temA/
-	 w0PFfsrH974EvFD16LJVpSqkGb/SSOsW4eGhEO/L4YBvI3X2vF5g57Kq1NBGRFMoFQKvp
-	 iAlHdShUAGN905P9lOlQdYmeZOuknBM1SXyOgG3irQ5VPNVDBDAkulDXSGqeaHmmxNA==
+	bh=JQkGURi1d0wLh4OHzcMtPrCU04iBKqO4egXWSOXJYeI=;
+	b=Igznr8FK1jAmMVkwtjzLJK9xGq2fiTBCs3SP0nLexV9kLnwmhjX+OSXd2uy2F6QNGXPG
+	 j2z3jaYYMBYTTPO7aswKmwzBwkzhwe8vznWoZH7fRXlbZ6C8wDE5lB2/4WbzpQYiBAH5d
+	 wpsNecP8DQaodGdgIgYR5s0oYSN+eHCUMuVlPf2eEXebUsa8arBaESFLU21lB8J9U/Rj3
+	 zPF4egVjewb2XriOtIbtkmWs8jaLQgSAwIX9pIzK9gAhqnv/z1t+lrj46yUzmNLTcZLU7
+	 7Fvl8DrFTDYwzvFF2TcJ/tub6Pxwv3qOqXdW7y1spnoGyVf4E+S0hxGeoWIWkXl3CkQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N4DkjKug;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EfCgi66x;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F16E9606A31D
-	for <mptcp@lists.linux.dev>; Fri, 18 Dec 2026 00:57:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AAEA0606A31D
+	for <mptcp@lists.linux.dev>; Fri, 18 Dec 2026 00:57:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N4DkjKug
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4C2141F000DC;
-	Fri, 18 Dec 2026 00:57:25 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EfCgi66x
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 25E681F000D9;
+	Fri, 18 Dec 2026 00:57:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797555445;
-	bh=3MfzRVBy1jPbP+Th5SJ52lUdIDxAhIL5lBU/mZBwQb8=;
+	s=k20260515; t=1797555446;
+	bh=JQkGURi1d0wLh4OHzcMtPrCU04iBKqO4egXWSOXJYeI=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=N4DkjKug8UXOmjMOHYHZTwz8UWoHjIpkGT4+9vJGYeF2563hhSqEYjncPdeFRNSop
-	 4AAZ5JHiLdQkbX9KK+H/Zqb0ygZ+H/smGJHf41wcXbNXGESdJ560C+gisNHbPcXFQP
-	 TYaT8r7lhyKG+uJbXi1DDwEGbtQqsYxqNY61ho1f7ohLJeuk5SNGSxAAgzZD4ygJ9r
-	 KRw4ubtEeZVIFH6yE30VkixZOi43IUtn5BRwThyMUHdXmlVA1f89zHZr54ui/MW/Cz
-	 Gl3UmnamVYA9BOCBxGvbAv40N22itHUYdUUsYfMLR/U98C2w74J9L89wZJ813wxeH/
-	 sIWaMBU826rbw==
-Subject: Re: [PATCH mptcp-net v5 04/12] selftests: mptcp: join: new ID0
- subflow from the right IP
+	b=EfCgi66x2yF1fkPlfq8AuACKJOI0u/XAlqL+nIbBJ4ZwSxjlPiSFMXrcZhAOTvgI2
+	 TE8IUw1WCXFNIwzErsHDeMHQaISiUIUeabrEJVEZcnEtv25maTzKuJvTpgoRJW9vnl
+	 TNxX6dc+fIjFlaIHvoD8QxEZzOAf/xDq8FJhjIA5GiLXzsMYBGSxzdqgnGrQduXEOd
+	 HlEPjBP3NPJGh+9c03ERQUqUtP7sFWBowlq1P9rrb4Vi232auSfXpEjVOhstSjboQS
+	 5L2qXz9Xloi9TBcE403hIbjvb8IU+OAmugT/+6taGi8cPm2wc1OsKu9l/HXvSHFvf0
+	 Vc9/1GYOos7xQ==
+Subject: Re: [PATCH mptcp-net v5 05/12] mptcp: pm: userspace: ID0 is not part
+ of local_addr_used
 From: netdev-bot+sashiko@kernel.org
 To: matttbe@kernel.org
 Cc: mptcp@lists.linux.dev, geliang@kernel.org, kuba@kernel.org
-Date: Fri, 18 Dec 2026 00:57:24 +0000
-Message-ID: <179755544484.3145.7624561173617993506@kernel.org>
-In-Reply-To: <20261216-mptcp-pm-userspace-id0-case-v5-4-df1a58dd66f9@kernel.org>
-References: <20261216-mptcp-pm-userspace-id0-case-v5-4-df1a58dd66f9@kernel.org>
+Date: Fri, 18 Dec 2026 00:57:25 +0000
+Message-ID: <179755544570.3145.3830719836574369515@kernel.org>
+In-Reply-To: <20261216-mptcp-pm-userspace-id0-case-v5-5-df1a58dd66f9@kernel.org>
+References: <20261216-mptcp-pm-userspace-id0-case-v5-5-df1a58dd66f9@kernel.org>
 X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -68,73 +68,82 @@ you want to address the nit picks below when you respin.
 
 Low priority / nit picks for your consideration:
 
-- [Low] The concern: the new negative check in userspace_tests()
-  (mptcp_join.sh:4218-4223, ID0 subflow from 10.0.3.2 must fail) and the…
+- [Low] The new comment in mptcp_userspace_pm_append_new_local_addr()
+  (net/mptcp/pm_userspace.c:108) says "ID0 is not counted, like with the…
 
 --
 
-selftests: mptcp: join: new ID0 subflow from the right IP
+mptcp: pm: userspace: ID0 is not part of local_addr_used
 
-This patch updates the "userspace pm create id 0 subflow" test in
-mptcp_join.sh. It now checks that creating an ID0 subflow from 10.0.3.2,
-which is not the initial address, fails. It then creates the subflow
-from the initial address 10.0.1.2 and expects the initial address not
-to appear in the dump.
+With this patch, the userspace PM no longer counts ID0 entries in
+msk->pm.local_addr_used, in line with the in-kernel PM. The initial ID0
+entry was already not counted. Now an ID0 entry that is added later, for
+example by a subflow creation when the initial entry is missing, does not
+increment the counter either.
 
-> diff --git a/tools/testing/selftests/net/mptcp/mptcp_join.sh b/tools/testing/selftests/net/mptcp/mptcp_join.sh
-> index 4c045532f1370..165265b628f7b 100755
-> --- a/tools/testing/selftests/net/mptcp/mptcp_join.sh
-> +++ b/tools/testing/selftests/net/mptcp/mptcp_join.sh
-> @@ -4214,10 +4214,16 @@ userspace_tests()
->  		wait_event ns2 MPTCP_LIB_EVENT_ESTABLISHED 1
->  		chk_mptcp_info subflows 0 subflows 0
->  		chk_subflows_total 1 1
-> -		userspace_pm_add_sf $ns2 10.0.3.2 0
-> +		# from an IP not linked to ID0: failure expected, no new MPJ
-> +		print_check "id 0 subflow from another IP"
-> +		if userspace_pm_add_sf $ns2 10.0.3.2 0 2>/dev/null; then
-> +			fail_test "unexpected success"
-> +		else
-> +			print_ok
-> +		fi
-> +		userspace_pm_add_sf $ns2 10.0.1.2 0
->  		wait_event ns2 MPTCP_LIB_EVENT_SUB_ESTABLISHED 1
-> -		userspace_pm_chk_dump_addr "${ns2}" \
-> -			"id 0 flags subflow 10.0.3.2" "id 0 subflow"
-> +		userspace_pm_chk_dump_addr "${ns2}" "" "id 0 subflow"
+> diff --git a/net/mptcp/pm_userspace.c b/net/mptcp/pm_userspace.c
+> index 109e3df2eca3f..4811de67b3b13 100644
+> --- a/net/mptcp/pm_userspace.c
+> +++ b/net/mptcp/pm_userspace.c
+> @@ -105,7 +105,9 @@ static int mptcp_userspace_pm_append_new_local_addr(struct mptcp_sock *msk,
+>  
+>  		e->addr.id = id;
+>  		list_add_tail_rcu(&e->list, &msk->pm.userspace_pm_local_addr_list);
+> -		msk->pm.local_addr_used++;
+> +		/* ID0 is not counted, like with the in-kernel PM */
+> +		if (!is_init_id0(e))
+> +			msk->pm.local_addr_used++;
 
 [Severity: Low]
+Is the new comment, and the matching sentence in the commit message,
+broader than what the code does?
 
-Suppose this runs on a kernel without "mptcp: pm: userspace: properly
-handle the ID0 case". Would the new check in userspace_tests() then
-report "unexpected success" as a hard failure, not a skip?
+is_init_id0() also checks the port:
 
-On such a kernel, mptcp_userspace_pm_append_new_local_addr() starts with
-an empty list. It would accept (10.0.3.2, id 0).
+net/mptcp/pm_userspace.c:is_init_id0() {
+	return entry->addr.id == 0 && entry->addr.port == 0;
+}
 
-The empty dump expectation has the same dependency. The guard in
-userspace_pm_chk_dump_addr() only checks that the dump feature exists:
+So an entry with id 0 and a non-zero local port still increments
+msk->pm.local_addr_used.
 
-    if mptcp_lib_kallsyms_has "mptcp_userspace_pm_dump_addr$"; then
+The in-kernel PM, which the comment cites, skips ID 0 based on the ID
+alone:
 
-That symbol is older than the new ID0 behaviour.
+net/mptcp/pm_kernel.c:
+		/* local_addr_used is not decr for ID 0 */
+		if (local.addr.id)
+			msk->pm.local_addr_used++;
 
-This may be intended. Bug-fix checks in this file are usually not gated.
-One example is the extra_subflows underflow check a few lines above, in
-"userspace pm create destroy subflow":
+and in __mark_subflow_endp_available():
 
-    # check counters are not affected by errors at creation time
-    userspace_pm_add_sf $ns2 10.0.12.2 10 2>/dev/null
+	    id && !WARN_ON_ONCE(msk->pm.local_addr_used == 0))
+		msk->pm.local_addr_used--;
 
-This patch also has a Fixes: tag, so it should be backported together
-with the kernel fix. If a guard is wanted for older kernels, could these
-two checks depend on something like
-mptcp_lib_kallsyms_has "mptcp_pm_userspace_created$"? That symbol is new
-in this series.
+This can happen when the initial ID0 entry is missing. At this commit,
+that is the case if the GFP_ATOMIC allocation in
+mptcp_pm_userspace_created() fails. Later in the series it is also the
+case after MPTCP_PM_CMD_REMOVE with id 0.
 
->  		chk_join_nr 1 1 1
->  		chk_mptcp_info subflows 1 subflows 1
->  		chk_subflows_total 2 2
+After that, MPTCP_PM_CMD_SUBFLOW_CREATE with id 0 and an explicit
+MPTCP_PM_ADDR_ATTR_PORT, which mptcp_pm_parse_entry() parses, adds an
+{id 0, port P} entry that is counted. MPTCP_PM_CMD_ANNOUNCE does the same
+once "mptcp: pm: userspace: allow announcing ID0 addr" is applied. The
+value is then reported to userspace as mptcpi_local_addr_used.
+
+The counter itself stays balanced. mptcp_userspace_pm_delete_local_addr()
+returns early for is_init_id0() entries before it decrements. Also, the
+earlier patch "mptcp: pm: userspace: don't dump initial ID0" deliberately
+treats only ID0 entries without a port as the initial address.
+
+So this looks like a wording mismatch more than a leak, and it is still
+present at the end of the series. Should the comment and commit message
+say that only the initial ID0 entry (id 0 without a specific port) is
+excluded?
+
+>  		ret = e->addr.id;
+>  	} else if (addr_match && id_match) {
+>  		ret = entry->addr.id;
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261216-mptcp-pm-userspace-id0-case-v5-0-df1a58dd66f9%40kernel.org
