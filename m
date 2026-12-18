@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797616780;
-	b=XNAi2AJdWCwE0nIHUdNtM3RQVJkOwfrdcW1q6urDrIqrFURfSeNF9WgPbXm5opbfg/U4
-	 Z05i5I5z7uJa3Nag/k+xeQQdPpwGqqQ4e4WcW3qV0pMoGvMRneSnE9LxeUScG7XIQ0xyg
-	 GoYUQjeqSg6CAjlFKYWI1P9fJascswPa5KyxnzhXxZ23JSsPdYS4SVOOiGen8U1UhMG+0
-	 JvG7zrw6k6LxLIM1mP84y6RcP/8uKAEm0lSa/N0QKSTviaexuiRi3JS2vXAUdlnLOUx51
-	 ggxXuGxaikycRYZfWCA327ZXkdT/wr+w6SmP/6uwmpAJP6XYlf7xNTPU3wRkDK6Mbqg==
+	t=1797616781;
+	b=QphBSRMg6vcF9ANw1jOBQFhvdHaEWp8iuN3RBQoWX9E3i0U/Y1iUVb3/DJwOAaE30a5j
+	 fWuF6VCytRn5ACmTdE63dl9kUfhO/WjarhTo/Er0v+3A9vKreYaa9c7bkNcPrtss4FlV/
+	 oyxonj1O/A+QaCXBo8pk8MDGxzvadMJfY/jcEfmNN6uBKhfYnxPZUPhu7WA60JYkPx3gN
+	 H5UYQtW9wZKJlCclEvg5FpqqIOXT4QmN5g11hckUJJwjHhN/7JTY0oVi5fTYqw6d3DXSP
+	 YYsSb46jqMbdZO8D+onj56yEIh0kFlW4nZzbjZqbeiP/jk1hV7ta9K7qXRT0jKR6JHA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797616780;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797616781;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=HmDtyAHJ/xdhVo+ueS38oZ+7Ojw2kvSqkYWG9E6atHQ=;
-	b=FpMHrsZbUmoUJ75WlwctHnXyY+r7HQLQMB6Z9PS2t0tgKUHFIxodQ3ZaMTaNjLF7Gygw
-	 jDMuJpfR4gTJg51PUidA780WNpD238DhoFQKkPERuDpQub7VwmGB6M89aqf0VPggS4a91
-	 DpkuqJFdOXO3jtyKnncYaFzbtpxtcutfXfksPMZ1j0tgBF4gkJqRY6GL8adbUt5CH9APS
-	 AOCrK4+dHYwZ0Jrzixm9dxjmrdz8mnuObP8mZ6WEBI3s7c0kmgPqAE+CEkY/y5TpJZbUY
-	 f01XN1dyvMmqq18VOeTz9uiNOA649HcuWuOAAeUJ7zKJKfj/GjgqEikkKDwcmI8/Q0g==
+	bh=K9EPu913gC3ZhkSR7+RLxs1FU9gDxLL7XkYPhpnVijs=;
+	b=vpx4lM+9z0lpPOu5niVzW4bbcKeV4MBw0Zy0YuuYUjWH9uBeeqMvsOeP1NME86j3+wXh
+	 ZeLw2TuMljOuAJXn2k/S/JvcZ4mEwAkfM7w8CDEJgL9yo8Skzzw3EpMBk2sIVtCBBSZ3z
+	 DSlMXH3PxfscXUQlDtsfZNVKqOzJDYMJjW0gkVTcMarfaiJG4jAGFYNu9BE9oaHUlqavE
+	 PiTelH7F981pl7/oHzFtnkcMKii72huuJ8IkekVDCdJbZgtrcflByToSWj89XZzu/1NtI
+	 N6c1/j4Sr47aZPxt88HZjmy+S4nQZl+G6lF5ptdp9VgFB4lT8jXRqg3w2QEjIIRstkw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CoL4kCCM;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DF6kAQn5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0C9E606A332
-	for <mptcp@lists.linux.dev>; Fri, 18 Dec 2026 17:59:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 645F8606A332
+	for <mptcp@lists.linux.dev>; Fri, 18 Dec 2026 17:59:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CoL4kCCM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E3DC41F000DE;
-	Fri, 18 Dec 2026 17:59:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DF6kAQn5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B80241F000DD;
+	Fri, 18 Dec 2026 17:59:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797616780;
-	bh=HmDtyAHJ/xdhVo+ueS38oZ+7Ojw2kvSqkYWG9E6atHQ=;
+	s=k20260515; t=1797616781;
+	bh=K9EPu913gC3ZhkSR7+RLxs1FU9gDxLL7XkYPhpnVijs=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=CoL4kCCMEzXG/IlvBO1DXj++o/cA4J5t119vyphAHh/Irc8qMTUPfvj9Oxp9m2hCV
-	 rH18lE2RTh7/INtJ2Ip5cgOPl9FymOQWto8GBYAgOexcxaBZ6IqdEoKExTb35cvspY
-	 b7Kxy1fMoWIT3fWb/As0KE0DRggbMZl9K4KDIhEC0oQjv2XjSVnrjMLCqWufumTjqO
-	 8y8JYla2H80UV1AIcPI7YWs6ErfyPfRrfptRc4RXNR8ZU0hLQeXRIPJtJHjz4+KspJ
-	 Byoc7xzfev+OynBkb57eBENfUfuCvM9+gCanM3ymETYkJ5QDgYRoYYw9tcusBfXpfy
-	 YwhtX7hwxQhSQ==
+	b=DF6kAQn5kzjA1UP4enMrQmY867DbLlyoiCdQyGbmFvfxlynFs3PLwdSj31vTv+wkb
+	 C27dpLB/b9gtkk0OEdT1YW+4BS+Pjr4r5Ks9BTMbZ+VOUQkLv7Qu4+SltXzTfFClk1
+	 cDRrbOylHMx++ao2kY2X+EIWK1I47XPiFv33eUGBEsRQaLtjuYd0Od2wZE+GK8S0h4
+	 L/etLKf1aNCVI4+vtDvYSLXOYLQhSTR/T/rdR8/cLGSNJFQ1bEpNOYuv9/6625aHk3
+	 +Ccdn+k8xw/Wm29zhFV2UL0OOqHc9l4ul5bTnKq78GjiiIzDHpjrFZl+j4NTTkRi5C
+	 t4kz4hj4VwsKw==
 From: "Matthieu Baerts (NGI0)" <matttbe@kernel.org>
-Date: Fri, 18 Dec 2026 18:58:16 +0100
-Subject: [PATCH mptcp-net v6 03/15] mptcp: pm: userspace: don't dump
- initial ID0
+Date: Fri, 18 Dec 2026 18:58:17 +0100
+Subject: [PATCH mptcp-net v6 04/15] selftests: mptcp: join: new ID0 subflow
+ from the right IP
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -55,59 +55,76 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261218-mptcp-pm-userspace-id0-case-v6-3-97023dab5c3e@kernel.org>
+Message-Id: <20261218-mptcp-pm-userspace-id0-case-v6-4-97023dab5c3e@kernel.org>
 References: <20261218-mptcp-pm-userspace-id0-case-v6-0-97023dab5c3e@kernel.org>
 In-Reply-To: <20261218-mptcp-pm-userspace-id0-case-v6-0-97023dab5c3e@kernel.org>
 To: MPTCP Linux <mptcp@lists.linux.dev>
 Cc: "Matthieu Baerts (NGI0)" <matttbe@kernel.org>
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1701; i=matttbe@kernel.org;
- h=from:subject:message-id; bh=H9h5r23UrgXYVa6gUHJCJit0cSIa1S6yidX3A+B8l6g=;
- b=kA0DAAoWfCLwwvNHCpcByyZiAGsldH+j2nMUUyN+GqMqCLDzXhOZus+9sbmGOg3ECRzXD89dW
- Yh1BAAWCgAdFiEEG4ZZb5nneg10Sk44fCLwwvNHCpcFAmsldH8ACgkQfCLwwvNHCpdMoAD/QCU1
- 2k6KHyjsCDE3lICJUvyX9iTI3kXsTMf8oh7LTvMA/3qzcdNpB0DGPFWbUJGkOJ9v0TQ//7hLJ9O
- Ma2o7GjUH
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2488; i=matttbe@kernel.org;
+ h=from:subject:message-id; bh=AEk38cGfhQENzYIfSLmrl3+AroDSHwTpDfW/vVrcQFQ=;
+ b=owGbwMvMwCVWo/Th0Gd3rumMp9WSGLJVS+ov3D5cymnU0G+2/rjVIoV1/3jLQ1ViLGP1Lfo88
+ 5r+fLrTUcrCIMbFICumyCLdFpk/83kVb4mXnwXMHFYmkCEMXJwCMBHZbIZ/iqKmFSkWv3KunZhk
+ JytdGyKz5YrUIu3Ljp7xmxqY/BL9Gf4Xd/eciGnU0ZzL+e70NccJdzljrBomtm37Y/H7lU715gA
+ GAA==
 X-Developer-Key: i=matttbe@kernel.org; a=openpgp;
  fpr=E8CB85F76877057A6E27F77AF6B7824F4269A073
 
-With the commit "mptcp: pm: userspace: properly handle the ID0 case",
-the initial ID0 address is present in the local addr list when the
-connection has been created. Not to change the previous behaviour, but
-also to have a similar behaviour than what is done with the in-kernel
-PM, the initial ID0 address is not dumped with the rest.
+In MPTCP, the local address and port used by the initial subflow has the
+ID "0". It means that when this address and port are used for some
+operations -- e.g. creating a new subflow -- they should be linked to
+the ID0, and no other addresses and ports can get this special ID while
+the initial IP address and port is used.
 
-All ID0 entries without a specific port are linked to the initial
-address and port: they are not dumped either, even if they have been
-(re-)created by the userspace daemon, e.g. with a new subflow using the
-ID0, which was dumped before. Such entry can still be retrieved by
-asking for the ID 0 explicitly.
+Hence, this is not correct here to try to create a subflow with the ID
+"0", but from a different IP address. With the commit "mptcp: pm:
+userspace: properly handle the ID0 case", this action now returns an
+error.
 
-Fixes: 34e74a5cf3b7 ("mptcp: implement mptcp_userspace_pm_dump_addr")
+Instead of simply using the right IP address, continue to also use the
+wrong one to check that the kernel is correctly not allowing the
+creation of an ID0 subflow with the wrong IP address.
+
+While at it, fix the dumped address: the initial address is not supposed
+to be dumped, similar to what is being done with the in-kernel PM. So no
+"extra" addresses should be printed there.
+
+Fixes: b2e2248f365a ("selftests: mptcp: userspace pm create id 0 subflow")
 Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
 ---
-v3:
- - use is_init_id0() helper, to check the port and not the flags
-   (prev workaround, but doesn't work if modified later)
+A failure with kernels not having the fix is on purpose, like with the
+other tests validating a fix.
 v5:
- - Moved after the patch adding the ID0 entry, for the bisection.
- - Clarify which ID0 entries are not dumped, and the "get". (Clashiko)
+ - Check that the creation with the wrong IP fails. (Clashiko)
+ - Moved after the patches it depends on, for the bisection.
 ---
- net/mptcp/pm_userspace.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ tools/testing/selftests/net/mptcp/mptcp_join.sh | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
 
-diff --git a/net/mptcp/pm_userspace.c b/net/mptcp/pm_userspace.c
-index a3711f3a7143..bf7814149fe4 100644
---- a/net/mptcp/pm_userspace.c
-+++ b/net/mptcp/pm_userspace.c
-@@ -683,7 +683,7 @@ int mptcp_userspace_pm_dump_addr(struct sk_buff *msg,
- 	lock_sock(sk);
- 	spin_lock_bh(&msk->pm.lock);
- 	mptcp_for_each_userspace_pm_addr(msk, entry) {
--		if (test_bit(entry->addr.id, bitmap->map))
-+		if (is_init_id0(entry) || test_bit(entry->addr.id, bitmap->map))
- 			continue;
- 
- 		if (mptcp_pm_genl_fill_addr(msg, cb, entry) < 0)
+diff --git a/tools/testing/selftests/net/mptcp/mptcp_join.sh b/tools/testing/selftests/net/mptcp/mptcp_join.sh
+index 4c045532f137..165265b628f7 100755
+--- a/tools/testing/selftests/net/mptcp/mptcp_join.sh
++++ b/tools/testing/selftests/net/mptcp/mptcp_join.sh
+@@ -4214,10 +4214,16 @@ userspace_tests()
+ 		wait_event ns2 MPTCP_LIB_EVENT_ESTABLISHED 1
+ 		chk_mptcp_info subflows 0 subflows 0
+ 		chk_subflows_total 1 1
+-		userspace_pm_add_sf $ns2 10.0.3.2 0
++		# from an IP not linked to ID0: failure expected, no new MPJ
++		print_check "id 0 subflow from another IP"
++		if userspace_pm_add_sf $ns2 10.0.3.2 0 2>/dev/null; then
++			fail_test "unexpected success"
++		else
++			print_ok
++		fi
++		userspace_pm_add_sf $ns2 10.0.1.2 0
+ 		wait_event ns2 MPTCP_LIB_EVENT_SUB_ESTABLISHED 1
+-		userspace_pm_chk_dump_addr "${ns2}" \
+-			"id 0 flags subflow 10.0.3.2" "id 0 subflow"
++		userspace_pm_chk_dump_addr "${ns2}" "" "id 0 subflow"
+ 		chk_join_nr 1 1 1
+ 		chk_mptcp_info subflows 1 subflows 1
+ 		chk_subflows_total 2 2
 
 -- 
 2.55.0
