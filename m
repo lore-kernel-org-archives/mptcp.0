@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797555449;
-	b=R82cyvidbVu4VT3lKMjH6RVUPEjDsQo2OxSelSHYgmHtocO/OwVzdO4UNWvSHH4TxaSZ
-	 IaMs/qnhvLHK9PBrtKx6HfVG1vof18K2NJkvEc9xMGS/f4T+DnY1WkwNdzrVnOGQAXV5k
-	 BQoPAtQJ5ba9biJJomEIUTlmMrWwaKfsaTQzXMjoYf+TvAWRi7je1oaaMIMvJRGW7ACVU
-	 Wc7oV/9NLbs0No4eIezYjOx12+tK1ZafwqUQ6YriIJ7WOiwa1fjifuHupGFz/43YZR1+F
-	 znHocVD616FX0NQd6EgcqSfUc6qnkOUqGhpP/p5+BCf3v+e2UZUV/4K6ANj8GLPTf4A==
+	t=1797555450;
+	b=mzyq10ArCrwfoY42eVmNcbwgQDs8g1pkaCvBERqvAADIkSNnEHY8/lezAJihrnXRPBia
+	 xf8o1Yut7d9qqmULRKDaPKxhw7erJ9Xon2cpuRx62bcOKHmaxfjMhx7obl4+102sKkGgc
+	 mKY7AMUYkD8F+nrmbvo0sU4EFNCnIov7GGcKkXJzIfwc1A0opxTlW3gwn9FtxWo7vR4tw
+	 Hx4sj1xfQS+lyEmVQzHEsjXOrTTAf3+er3OlfdrWDpXIGIp+p+7zharEMwIuJYrN+Iv3B
+	 2k8S468pswml9IXBt/VPJZvWSRQSqj6EHPd1vbBiD97zjLaj0LBzsN3G008vsorgm2Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797555449;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797555450;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=RAr4RUVHPVorYof7/aHno/BGdybUWyGCyQ/5flnWsjE=;
-	b=XsADfkLVmvr9SX6eseIknVY3vognJjwOKLVcH7+GBxoPVnHdDgXFlCgQ0YCw6We6+aph
-	 Zy3tHZU1+v7Q9yMLJjfzZ28kEyBx6EfD7KzE7yhP9aOArhdRwCc5Gb94inO47K0ZpyZxy
-	 qbN1zd05Iez4fOsbAuEATyP4UCX5zeCSGYbK8+sDmXf1K3c685HYJllWkGSFWxDZY83yV
-	 DH3bUj5BoiUCjfXp1jQJEMvcqC3K8BT8/g8lH9j/+NTI+soGhYCc0VKvDXHuh73bLNiu0
-	 59mBlsfaDexOoqY4tWgMm3S+qWY2/NOIzOlUNZ1Sa1sVlUQHA1jDJf+tW+7qdXMsgrw==
+	bh=88xEhdL6eKexApFS1pJz57gFiPiKZK6o/y8Dy+aEmPo=;
+	b=td/ESNg3w9cTvewn4r5IdjCi6Hzp5ArxzHtOivQcyZmQkKaZ8NMY7pgif8TLwfQcDsFf
+	 oH8Fzt44O40BfXUhgWVyEc0hkMKVl7jof4zLqJqytiJlU0zeBwITnH3ylGIzJuovqUbPv
+	 +iVIIbY6F+VEaS3W4YnjpoNxNOGrHp3juHXAniMydvaBKquNYWpjLFsjl7IRcjyeSxsyQ
+	 B/qrfTU8utRJhEJ1lecT3iL4OD1/vH9VGEB+1DuZ8fgCCrlZzTLjmMOUoULtxKVXu9PLd
+	 iNZuMz67SRDYgYra24+ZhMQdiA8eewwfMi5W4sVtXBsuWIeO1uMf8OmJBVQivsDpJBw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jqzr66Xh;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BvRuvzBB;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0EA5606A31D
-	for <mptcp@lists.linux.dev>; Fri, 18 Dec 2026 00:57:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 234D8606A31D
+	for <mptcp@lists.linux.dev>; Fri, 18 Dec 2026 00:57:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jqzr66Xh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9756B1F000D9;
-	Fri, 18 Dec 2026 00:57:28 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BvRuvzBB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 736031F00AC4;
+	Fri, 18 Dec 2026 00:57:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797555448;
-	bh=RAr4RUVHPVorYof7/aHno/BGdybUWyGCyQ/5flnWsjE=;
+	s=k20260515; t=1797555449;
+	bh=88xEhdL6eKexApFS1pJz57gFiPiKZK6o/y8Dy+aEmPo=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=jqzr66XhMaGyYkyyoUsa49yVvGnIJlRBpSoVMcjoy0VH8ome3RsnNB/AKF4fcC/yX
-	 H7Fiv7sZgrphtTHj55u73hPwx1dwUyhu/Urs9DVQzDak3lC9u6H/vUfX5kFKtb0fwh
-	 VFqOhXzq0waPR0nWc44T/a6BOQ6rtiPbLtdeQJNWidXgxmeL7zuhg9HbcbJy3/E7W0
-	 W4XEK1kuMltlS7/EnRi5oa0ZNLam150llK0YRteJ5Xtu5hfP2d2zuN16jaxND4C8QA
-	 udM+TupJYZo0Zx1qw2lqgCnyGPwTKU7ZEYvtyMYnIkgmvJMo2ziWumSWetynYWVZH0
-	 I5ywWA6uur3fw==
-Subject: Re: [PATCH mptcp-next mptcp-net v5 08/12] selftests: mptcp: join: fix
- userspace_pm_rm_addr helper
+	b=BvRuvzBBCtXzJh45+x30bXDyZAVYFLXV+MKkn/8o4Dxiity4WDzNo36X6NF2RhTj8
+	 thpLWY3stZw7pKbwJfoeS99Ji0JnQmVimOR9wboLQLmLFytQRHGiJQXkopnv8g9KIg
+	 ve52gJYtPqlH1jCBYnn5A3kUNEfvnENoSSCLdFOYkK46O5ejiBEbvhH2LZBYWAAcis
+	 qfH/rWe/qlL1ILbwsjRdgGnI+0dg/s1VkZcY2T1Q2bTpEQV7+NJViCBsSWhPTlfhuj
+	 E2Uok3JeZkr4HbqolCAHsqfk9MDQcVdaOyexaH6LQ3TAz5GuY4fy5ucaQ3D7qsoohT
+	 5cqcnpZ8hUVGQ==
+Subject: Re: [PATCH mptcp-next mptcp-net v5 09/12] mptcp: pm: restrict
+ in-kernel worker actions to this PM
 From: netdev-bot+sashiko@kernel.org
 To: matttbe@kernel.org
 Cc: mptcp@lists.linux.dev, geliang@kernel.org, kuba@kernel.org
-Date: Fri, 18 Dec 2026 00:57:28 +0000
-Message-ID: <179755544817.3145.12268269759212057650@kernel.org>
-In-Reply-To: <20261216-mptcp-pm-userspace-id0-case-v5-8-df1a58dd66f9@kernel.org>
-References: <20261216-mptcp-pm-userspace-id0-case-v5-8-df1a58dd66f9@kernel.org>
+Date: Fri, 18 Dec 2026 00:57:29 +0000
+Message-ID: <179755544900.3145.11413829444887883729@kernel.org>
+In-Reply-To: <20261216-mptcp-pm-userspace-id0-case-v5-9-df1a58dd66f9@kernel.org>
+References: <20261216-mptcp-pm-userspace-id0-case-v5-9-df1a58dd66f9@kernel.org>
 X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -68,65 +68,101 @@ you want to address the nit picks below when you respin.
 
 Low priority / nit picks for your consideration:
 
-- [Low] selftests: mptcp: race after peer RmAddr wait in
-  userspace_pm_rm_addr()
+- [Low] After this patch, the code that sets the in-kernel PM worker bits
+  and the code that clears them check different conditions.
 
 --
 
-> diff --git a/tools/testing/selftests/net/mptcp/mptcp_join.sh b/tools/testing/selftests/net/mptcp/mptcp_join.sh
-> --- a/tools/testing/selftests/net/mptcp/mptcp_join.sh
-> +++ b/tools/testing/selftests/net/mptcp/mptcp_join.sh
-> @@ -3870,15 +3870,19 @@ userspace_pm_add_addr()
->  userspace_pm_rm_addr()
->  {
->  	local evts=$evts_ns1
-> +	local peer=$ns2
->  	local tk
->  	local cnt
->  
-> -	[ "$1" == "$ns2" ] && evts=$evts_ns2
-> +	if [ "$1" == "$ns2" ]; then
-> +		evts=$evts_ns2
-> +		peer=$ns1
-> +	fi
->  	tk=$(mptcp_lib_evts_get_info token "$evts")
->  
-> -	cnt=$(rm_addr_count ${1})
-> +	cnt=$(rm_addr_count ${peer})
->  	ip netns exec $1 ./pm_nl_ctl rem token $tk id $2
-> -	wait_rm_addr $1 "${cnt}"
-> +	wait_rm_addr ${peer} "${cnt}"
->  }
->  
->  # $1: ns ; $2: addr ; $3: id
->
+mptcp: pm: restrict in-kernel worker actions to this PM
+
+This commit makes mptcp_pm_worker() call __mptcp_pm_kernel_worker() only
+when the msk's pm_type is not the userspace PM. The reasoning is that the
+in-kernel PM worker actions are only ever scheduled by the in-kernel PM.
+
+> diff --git a/net/mptcp/pm.c b/net/mptcp/pm.c
+> index da92e8add6898..a2597a101db11 100644
+> --- a/net/mptcp/pm.c
+> +++ b/net/mptcp/pm.c
+> @@ -1174,7 +1174,9 @@ void mptcp_pm_worker(struct mptcp_sock *msk)
+>  		pm->status &= ~BIT(MPTCP_PM_RM_ADDR_RECEIVED);
+>  		mptcp_pm_rm_addr_recv(msk);
+>  	}
+> -	__mptcp_pm_kernel_worker(msk);
+> +
+> +	if (!mptcp_pm_is_userspace(msk))
+> +		__mptcp_pm_kernel_worker(msk);
 
 [Severity: Low]
-Checking the counter on the peer is the right fix. A side effect is
-that this helper now returns as soon as MPTcpExtRmAddr is bumped on
-the peer. Before, the wait always timed out, which added about one
-second of delay after every RM_ADDR. Did anything rely on that delay?
+After this change, the code that sets these status bits and the code that
+clears them check different conditions. Is that intended?
 
-On the peer, mptcp_pm_rm_addr_or_subflow() increments
-MPTCP_MIB_RMADDR right after mptcp_close_ssk(). At that point the FIN
-has only been queued towards the sender. The sender then tears the
-subflow down asynchronously: subflow_sched_work_if_closed() schedules
-mptcp_worker, and msk->pm.extra_subflows is only decremented later in
-mptcp_pm_subflow_check_next(). For the ID 0 case,
-__mptcp_has_initial_subflow() keeps counting the initial subflow in
-mptcp_diag_fill_info() until msk->first leaves TCP_ESTABLISHED.
+The bits are set based only on work_pending, for example in
+mptcp_pm_fully_established():
 
-Both callers in userspace_tests() run chk_mptcp_info and
-chk_subflows_total right after userspace_pm_rm_addr(). These are
-"userspace pm add & remove address" and "userspace pm send RM_ADDR
-for ID 0". Both checks are single-shot ss reads on the two
-namespaces. Could they now see stale values on the sender side, such
-as subflows=1 or subflows_total=2, on a loaded or debug kernel?
+	if (READ_ONCE(pm->work_pending) &&
+	    !(pm->status & BIT(MPTCP_PM_ALREADY_ESTABLISHED)))
+		mptcp_pm_schedule_work(msk, MPTCP_PM_ESTABLISHED);
 
-Should this helper also wait for the sender side to finish, either
-for the SUB_CLOSED event or for the subflow count to drop? The
-alternative would be to make those checks poll. This is only a
-possible source of flaky selftest runs, not a kernel issue.
+mptcp_pm_subflow_established() and mptcp_pm_add_addr_echoed() do the same
+for MPTCP_PM_SUBFLOW_ESTABLISHED. work_pending is set by the init callback
+of the selected pm->ops, i.e. mptcp_pm_kernel_init(). Only
+__mptcp_pm_kernel_worker() clears these bits, and it is now gated on
+pm->pm_type instead.
+
+pm_type and ops are not selected from one snapshot in
+mptcp_pm_data_reset():
+
+	const char *pm_name = mptcp_get_path_manager(net);
+	u8 pm_type = mptcp_get_pm_type(net);
+	...
+	WRITE_ONCE(pm->pm_type, pm_type);
+
+	rcu_read_lock();
+	mptcp_pm_ops_init(msk, pm_name);
+
+The sysctl handlers also update the two pernet values with separate
+stores:
+
+- proc_pm_type() writes pm_type first, then calls
+  mptcp_set_path_manager().
+- proc_path_manager() copies the name first, then writes pm_type.
+
+So a connection created during that window could get
+pm_type == MPTCP_PM_TYPE_USERSPACE but ops == &mptcp_pm_kernel. If the
+name lookup fails, mptcp_pm_ops_init() also falls back to
+&mptcp_pm_kernel. In that case mptcp_pm_kernel_init() sets work_pending
+to true when kernel endpoints are configured. That goes against its own
+comment:
+
+	/* pm->work_pending must be only be set to 'true' when
+	 * pm->pm_type is set to MPTCP_PM_TYPE_KERNEL
+	 */
+
+and nothing enforces it.
+
+In that state, could MPTCP_PM_ESTABLISHED and
+MPTCP_PM_SUBFLOW_ESTABLISHED be set but never cleared until
+mptcp_disconnect() resets msk->pm.status? If so, the early return here:
+
+	if (!(pm->status & MPTCP_PM_WORK_MASK))
+		return;
+
+would never trigger. Every mptcp_worker() run would then take pm.lock
+with nothing to do. This also contradicts the MPTCP_PM_WORK_MASK comment
+in protocol.h: "Status bits below MPTCP_PM_ALREADY_ESTABLISHED need pm
+worker actions".
+
+The commit notes already mention the pm_type/path_manager mismatch.
+Before this patch, though, the worker always cleared these bits.
+
+Would it be more consistent to gate this on the same condition the
+producers use, such as pm->ops == &mptcp_pm_kernel or work_pending? The
+other option is to derive pm_type and ops from one consistent snapshot
+in mptcp_pm_data_reset().
+
+>  
+>  	spin_unlock_bh(&msk->pm.lock);
+>  }
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261216-mptcp-pm-userspace-id0-case-v5-0-df1a58dd66f9%40kernel.org
