@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797766742;
-	b=Ova1mgqRr/D0N9mRyp++f390ixj+f7JpZ62oCCdbc+fJ1TVY+eCV5aDPSA37PIvT2RQJ
-	 Fl8ejuw069jgDV/7GlIm/rfjxbqc43OpYuop9NhD4eZRzlWmzE3CbVkTqmDdO6bl7sAi5
-	 s+DGPo5ffo1dBTXRDYmkhHcyrqJMjYJEpH+LFrQvTunxu1qJASDFDlNZqtkuZrAv6mrov
-	 joy/rnS35DIn89iTO0Up7DEQjZyeNnm1Vja0MzR2FLoBCim4z5sork67Ko22ymES0nGfl
-	 etgWqJCoRdpODJhPC+k/4xFBOO5VCOnx+lP3WbSRp4j8Fa045uPTaukFjdgMGqGLgzg==
+	t=1797766743;
+	b=NpZBvGXZ3gvljK+mP5QbQqJ+NgK8MTpeMiwmJSGYFzuIz0AOSaEMYxWBpxTTWql4AqwH
+	 GlM2onACC3flnaml83uhxBSm/+kkcmdwltUI9taZV1lK9aibseDoIBTq6vgJD76R/YrgW
+	 ZywSdmy/l6PhppLcj2odEZhyFGFD4f3hOP3QV7+RQo5Hx512eshEidaz8mJMTMgHT/7Gw
+	 bJmz5zdrl5hqtMu847Jn0DkylZ/4dwJuVH+F6o2PJxSPFXnHy2EVFxmWXpxzg5Trm8LW7
+	 OdSq+82vrbfsHRNDn5bH4RsQPp8O7pZLVCqRl5KzzhGND+ZapG885w3FiZmWswgINpg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797766742;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797766743;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=mNSL46AMoOkL97R93HWlYFwpiibIEJB6yrBDjMfyPN0=;
-	b=rl0oM4pJjZBTQYqBtZuicC8hI8wLqrXNxdjGEYQbHND2mkCwMYLwZTWkBl6eJdM8oriY
-	 r+7+bsjIEbqQcx0jm54oXkSzZsDmum2OuRO6gklx8NbgUujUDYkzu657N1XX607SfGHUS
-	 YRFwsgbjNt1p6loYF8l9lyhmpbANToz4Qsm3RVVt9ulHovrP1rlTKENm4QrrKk3q+1IHf
-	 jyI0LsELxreiW0lZDf2apg6yXjKtIbmweLQsX6xgavBqDyPHHOiGsHGcRuCl/HV+XN8vh
-	 EqLGCJzgn9Ro6Z9Y/lFOS4vArHFTiFx7GFuNniuOjr0forEk7j5JoDQn5hZ5I5t6/bA==
+	bh=PzPhfjW0UU0Uy6E7X1vpkPVnKMtOq1T0jMTCTsCj+Xk=;
+	b=cplpRwTudtBYEuM3JomfrCT+2mYJUabB9RDqJRZuvXSn/H3bdqdAIzddqTND/m6y0s+R
+	 tYWQ+Uk+7Ncp9EOYXivEMmKZQz64TSMn6z5nGbw3ifoVUS6iKOkSwrV/0nF4WRq6G2Hec
+	 D6Nanpd57a9LP6mhamZ1kudoeDKgTilIug0ACBsFSWaopJNceLS7qgzWQEOWVQ7Ye/AAE
+	 uI1aIWE/IDB0ZnzKyXknQkNvQhZbcnSelWDdwnBQmscZFPBdazkoWPF2EbPZUWI/mQYhR
+	 eiLQqmdu9CF905l7BXDpJ1io4S593sb/3oAMP1OTSHqQQf2kk4s8vn5xi3g3ny0CBEg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Sw8H66nZ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZsHytoaS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95DB9606A31A
-	for <mptcp@lists.linux.dev>; Sun, 20 Dec 2026 11:39:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E05E606A31A
+	for <mptcp@lists.linux.dev>; Sun, 20 Dec 2026 11:39:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Sw8H66nZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3B2F11F000E4;
-	Sun, 20 Dec 2026 11:39:02 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZsHytoaS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0E9B81F000E4;
+	Sun, 20 Dec 2026 11:39:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797766742;
-	bh=mNSL46AMoOkL97R93HWlYFwpiibIEJB6yrBDjMfyPN0=;
+	s=k20260515; t=1797766743;
+	bh=PzPhfjW0UU0Uy6E7X1vpkPVnKMtOq1T0jMTCTsCj+Xk=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=Sw8H66nZKH8/pZegvyho5XdLZUgxkdWLh/PP5wOQFiF/amNuHNPfprjMm0Z2mty2r
-	 vuJB8ox0tZeuki+mMzksu4/3FranBq5lveJcX+9s7VHjwVPc1Ww5p6JSyeHUS1GfLB
-	 lAxVi7JZCkSj3tkdcy7AyVHdyCBdLpuWJGL04pEiHRvaAKgqGSJz4NgWTxm+BjSkAj
-	 9PYq+wh2TFChyHMH5tmloPJxx3Ou4tETpmOLgNVAR/+1OZu3HQ7MLH2RoAJZMLdEd3
-	 tPphn67WDbcawo9uO+y3sGPkwBAGB0EDBK5hDFZbJa2DPEVINc6Pg8SVj5LcXsWhYV
-	 eN6RRvugQ5tbQ==
-Subject: Re: [PATCH mptcp-net v6 07/15] mptcp: pm: userspace: allow announcing
- ID0 addr
+	b=ZsHytoaSOy0LwZhKoXy82Ornc1TeKwMv3cG2FjW9DhsAMj3QL/GcxyFAjpwPnBxET
+	 JQhr2tInwvH1EDsx5gOz/HF4AGQKFHapdmpoLpE7/mH5Sqb0OId0+zOPFdA2FdIzCw
+	 fZUSVUuGMeCxk+4lSzO85Zvb0qLbVkG0V8xCr7WOEqeMYJU6fRMhnYKbASO6SY3yJP
+	 y0zGW2GNZ1GSKO6ELGTUhzfKAk67BECKthgGLZV4IczIoXGt29j5Yk6+kL/cjyY931
+	 G11X2zkTeSQ4/DbuatReVHPnhql41jYgQrgk7vLirH3Zt1nRpujWvuqe8Sd5pN/pBS
+	 5v5Nbz9GdlR7w==
+Subject: Re: [PATCH mptcp-next mptcp-net v6 08/15] selftests: mptcp: join: fix
+ userspace_pm_rm_addr helper
 From: netdev-bot+sashiko@kernel.org
 To: matttbe@kernel.org
 Cc: mptcp@lists.linux.dev, geliang@kernel.org, kuba@kernel.org
-Date: Sun, 20 Dec 2026 11:39:01 +0000
-Message-ID: <179776674177.3145.6179600044361428925@kernel.org>
-In-Reply-To: <20261218-mptcp-pm-userspace-id0-case-v6-7-97023dab5c3e@kernel.org>
-References: <20261218-mptcp-pm-userspace-id0-case-v6-7-97023dab5c3e@kernel.org>
+Date: Sun, 20 Dec 2026 11:39:02 +0000
+Message-ID: <179776674263.3145.9193473117480746946@kernel.org>
+In-Reply-To: <20261218-mptcp-pm-userspace-id0-case-v6-8-97023dab5c3e@kernel.org>
+References: <20261218-mptcp-pm-userspace-id0-case-v6-8-97023dab5c3e@kernel.org>
 X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -68,93 +68,103 @@ you want to address the nit picks below when you respin.
 
 Low priority / nit picks for your consideration:
 
-- [Low] This patch removes the `addr_val.addr.id == 0` rejection from
-  mptcp_pm_nl_announce_doit(), so MPTCP_PM_CMD_ANNOUNCE can now add an…
+- [Low] In tools/testing/selftests/net/mptcp/mptcp_join.sh,
+  userspace_pm_rm_addr() now calls wait_rm_addr() on the peer, which is…
 
 --
 
-mptcp: pm: userspace: allow announcing ID0 addr
+selftests: mptcp: join: fix userspace_pm_rm_addr helper
 
-This patch removes the check that rejected ID 0 in
-mptcp_pm_nl_announce_doit(). With it gone, a userspace PM daemon can
-announce an address with ID 0, for example to re-announce the initial
-address after it was deleted. It relies on the initial ID0 entry being in
-the local address list, which an earlier patch in the series adds.
+After sending an RM_ADDR, userspace_pm_rm_addr() waited for the RmAddr
+counter to increase on the sender, but that counter is only incremented
+on the receiver. So each call sat through the whole timeout. This patch
+makes the helper read and wait on the peer's counter instead, as
+do_transfer() already does.
 
-Link: https://datatracker.ietf.org/doc/html/rfc8684#section-3.4.1-13
+> diff --git a/tools/testing/selftests/net/mptcp/mptcp_join.sh b/tools/testing/selftests/net/mptcp/mptcp_join.sh
+> index 165265b628f7b..938a899858f61 100755
+> --- a/tools/testing/selftests/net/mptcp/mptcp_join.sh
+> +++ b/tools/testing/selftests/net/mptcp/mptcp_join.sh
+> @@ -3870,15 +3870,19 @@ userspace_pm_add_addr()
 
-> diff --git a/net/mptcp/pm_userspace.c b/net/mptcp/pm_userspace.c
-> index 927b7605c81d0..fa9ceecd0b3af 100644
-> --- a/net/mptcp/pm_userspace.c
-> +++ b/net/mptcp/pm_userspace.c
-> @@ -241,12 +241,6 @@ int mptcp_pm_nl_announce_doit(struct sk_buff *skb, struct genl_info *info)
->  	if (err < 0)
->  		goto announce_err;
->
-> -	if (addr_val.addr.id == 0) {
-> -		NL_SET_ERR_MSG_ATTR(info->extack, addr, "invalid addr id");
-> -		err = -EINVAL;
-> -		goto announce_err;
-> -	}
-> -
+[ ... ]
+
+>  	tk=$(mptcp_lib_evts_get_info token "$evts")
+>  
+> -	cnt=$(rm_addr_count ${1})
+> +	cnt=$(rm_addr_count ${peer})
+>  	ip netns exec $1 ./pm_nl_ctl rem token $tk id $2
+> -	wait_rm_addr $1 "${cnt}"
+> +	wait_rm_addr ${peer} "${cnt}"
 
 [Severity: Low]
-Can this leave two ID 0 entries in userspace_pm_local_addr_list when the
-daemon sends ANNOUNCE before the "created" event?
+Waiting on the peer is the right fix. Could it make the later sender-side
+checks racy, though?
 
-On the client side, the token is in the token hash from mptcp_connect().
-User space can already read it through MPTCP_INFO or diag. The ID0 entry
-is only added later, when mptcp_finish_connect() calls
-mptcp_pm_new_connection() and then mptcp_pm_userspace_created().
+Before this patch, wait_rm_addr() polled a counter that never changed.
+It always ran the full loop, about one second:
 
-In that window, mptcp_userspace_pm_append_new_local_addr() called with
-needs_id=false finds no ID 0 entry. It takes the !addr_match && !id_match
-branch and stores the announced address B with id 0:
+wait_rm_addr() {
+	...
+	for _ in $(seq 10); do
+		cnt=$(rm_addr_count ${ns})
+		[ "$cnt" = "${old_cnt}" ] || break
+		sleep 0.1
+	done
+}
 
-		} else {
-			id = entry->addr.id;
-		}
+Now it returns as soon as the peer's MPTcpExtRmAddr goes up. On the
+receiver, mptcp_pm_rm_addr_or_subflow() in net/mptcp/pm.c bumps
+MPTCP_MIB_RMADDR only after closing its own subflows. So the wait proves
+that ns2 is done, but not ns1.
+
+ns1 still has to receive the FIN and move its subflow to CLOSE_WAIT. Its
+msk worker then has to run this chain before pm->extra_subflows is
+decremented:
+
+__mptcp_close_subflow()->mptcp_close_ssk()->mptcp_pm_subflow_check_next()
+
+All of that runs asynchronously to the script.
+
+In the "userspace pm add & remove address" test, ns1's state is read with
+ss right after the call:
+
+		userspace_pm_rm_addr $ns1 20
+		userspace_pm_chk_dump_addr "${ns1}" "" "after rm_addr 20"
+		chk_rm_nr 1 1 invert
+		chk_mptcp_info subflows 0 subflows 0
+		chk_subflows_total 1 1
+
+chk_mptcp_info() takes one sample with no retry and fails right away on a
+mismatch.
+
+The "userspace pm send RM_ADDR for ID 0" test follows the same pattern:
+
+		userspace_pm_rm_addr $ns1 0
 		...
-		list_add_tail_rcu(&e->list, &msk->pm.userspace_pm_local_addr_list);
+		chk_mptcp_info subflows 1 subflows 1
+		chk_subflows_total 1 1
 
-Then mptcp_pm_userspace_created() adds the initial address A without
-looking for an existing ID 0 entry:
+Here ns1's subflows_total depends on its initial subflow leaving
+ESTABLISHED after it gets ns2's FIN.
 
-	spin_lock_bh(&msk->pm.lock);
-	list_add_tail_rcu(&entry->list, &msk->pm.userspace_pm_local_addr_list);
+The margin before these checks has dropped from over a second to the
+time it takes to spawn a few processes. On a loaded CI host, a debug or
+KASAN kernel, or under emulation, ns1's FIN processing or worker could be
+delayed past that window.
 
-The list then holds both (B, 0) and (A, 0).
+The notes below the commit message say this was considered, and no
+failures were seen. A later patch in the series, "selftests: mptcp: join:
+explicitly remove userspace pm addresses", adds another
+"userspace_pm_rm_addr $ns1 10" call followed by a local_addr_used check,
+also with no sender-side wait.
 
-As far as I can tell, this has these effects:
+Would it be worth retrying in these checks, or waiting for the sender's
+subflow to close, so they don't fail intermittently?
 
-mptcp_userspace_pm_lookup_addr_by_id(msk, 0) returns the first match, B.
-So MPTCP_PM_CMD_GET_ADDR for id 0 reports B, and MPTCP_PM_CMD_REMOVE for
-id 0 removes only B.
-
-A later SUBFLOW_CREATE or ANNOUNCE with id 0 from the real initial
-address A matches (B, 0) by id first. It exits the loop with addr_match
-false and fails with -EINVAL "did not match address and id".
-
-Both entries pass is_init_id0(), so neither shows up in the dump and
-neither is counted in local_addr_used.
-
-The commit message says:
-
-    The same applies when there is no ID0 entry yet, because the daemon did
-    not wait for the "created" event, or when its allocation failed, in
-    memory pressure: the kernel cannot tell the difference with an entry
-    that has been removed.
-
-That holds when the ANNOUNCE is processed. It doesn't mention that the
-"created" handler then adds a second, conflicting ID 0 entry, which can't
-happen in the removed-entry case.
-
-Could mptcp_pm_userspace_created() skip adding its entry, or replace the
-existing one, when an ID 0 entry is already in the list?
-
->  	if (!(addr_val.flags & MPTCP_PM_ADDR_FLAG_SIGNAL)) {
->  		NL_SET_ERR_MSG_ATTR(info->extack, addr, "invalid addr flags");
->  		err = -EINVAL;
+>  }
+>  
+>  # $1: ns ; $2: addr ; $3: id
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261218-mptcp-pm-userspace-id0-case-v6-0-97023dab5c3e%40kernel.org
