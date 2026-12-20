@@ -1,93 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797732825;
-	b=43HvFCCQAF6mhMXwbepLywigmqja/+dxuI7pIW3rdwoRB3Qi3WS+jBhsfaliYGJAaK2d
-	 XEEJady3CeiWJKWx4wdyunBlKzDwekKDkU/OXTWnmeuM3DHRXO2Yh5Qv4l+r2fz4Os8Vg
-	 nIRefIpsAWyS8KSvpNoiyGW6ciwndSdbvF8657zu1gAYgNW3yaeSuC1SCnJ7GBVytrigF
-	 +YEVJYMJ+RQEXfpIJ8Vvture7tpjlehOvwxINBVIade/+Z1TnhJ5FQ0PK4JoToXnVRk6j
-	 dkCU8qHGDmp56XnXFqe44Wq+cnpq42W0rjZ4lnzEFOfTORb2VT8u2VP2D9tQ2cez7Iw==
+	t=1797764010;
+	b=QD60FC2URLxdJD9oj5rNy9t0BuVAO7XncgLS8AAKJGlTs7YCk0xRdvvDD0Kl7qFBcZ9/
+	 7UjvIzF9e3VCubeLXeI3HO+s/WZvPfYvQHwv7chgTy1eVJjWUWNKjQFVkYJUggAIY49RD
+	 +RhiznqdYTeqyrcY5wkAfqMLdobKnoC4sgGy7Djn1CMP4VwUBkxRTU7g5iINvoelZDz85
+	 3M9BZ5ifOtpdxWPCggqRnRM9gIMnwW4iDP6eSBTTg6swypcWDSuX03RhFMvlWAuJiW3Su
+	 gluFhJ5QVT2MGGJQhhvrfxIPVt0ABP13/1RKFsJCBzJFtrzM1lxEDqjHEmsOJTH4kOw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797732825;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Reply-To:
-	 In-Reply-To:References:Subject:Message-ID:Content-Transfer-Encoding:
-	 Date:MIME-Version:Content-Type;
-	bh=UVIsg4OyegMTTtT9bgA+443sAixHUfJt9SjmJtauCNU=;
-	b=DiOpE4YGw0O7NdjpCzjn7W8va/025m3ulA9zzHahykWWkwAudMsnxqtJXd903S8D2Ae3
-	 pn9pmS/TCDq0nePygxrkSs1C9JyX8tbFaS1+tSEw7g/XmyBeHPR1YGjWfgOP1CcoS34pT
-	 9EL3Y2g87HjiwAsN2XDwrZkz7ARqDCTtG1W8LaUANwzLtpIpqfFAk31p/VXJncnYii/L3
-	 lScdr90v/4nCUbnII9af4fuETsUb4e9ux0YaXz+rbZC5Past3PE7juwEJ7+xKEWEbjVvL
-	 Ik9IpGwMalXdDhIh1cZdTQ+9c7weVMEdIg8zKN1gwp+VTuzHA7x0yl/JK6lhTj5ZIKA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797764010;
+	h=Received:DKIM-Signature:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=N3PvodSUiOu6exx/saGx+Du4E9BrUQVrbduvMh/N9IY=;
+	b=1KQJ6OpqvhGgfqtaXVSyJWG8PlQ9lVzbO921mrzdoW7XzSJ4VFyyetgEO8KDoQ7h91sI
+	 3hqhG7OEu39ISA55S7KIkVD+qYK9yfEQoMRtHYa1NaJrJuQh09CcA5he8BmJ4IOXibXkH
+	 5Ai3XllYUCu596/HMnnk8MTXO4W364Dr96/PVQip6PI531eVihRoV+tsasMDg7maNrZfF
+	 iqZacHFYaFvO2RrIL9DkMUgFeMyCUuTPih+YpK93CHsYXWs0AuBPZGMruiQpabi16ZY9p
+	 UMaaIJh18gF0sM0U9VOzQjoqbclpSEihunjTbAr5vOOmeExAIWB8rYxPYzv9nWp5lnw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=U4asJNZR;
-	arc=none smtp.remote-ip=209.85.160.173
-Received: from mail-qt1-f173.google.com (mail-qt1-f173.google.com [209.85.160.173])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lBAsCH+S;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14B3A606A32F
-	for <mptcp@lists.linux.dev>; Sun, 20 Dec 2026 02:13:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 14B3A606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5406E606A31A
+	for <mptcp@lists.linux.dev>; Sun, 20 Dec 2026 10:53:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=U4asJNZR
-Received: by mail-qt1-f173.google.com with SMTP id d75a77b69052e-56077e73778so1087331cf.2
-        for <mptcp@lists.linux.dev>; Sat, 19 Dec 2026 18:13:44 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797732824; x=1798337624; darn=lists.linux.dev;
-        h=content-type:mime-version:date:content-transfer-encoding:message-id
-         :subject:references:in-reply-to:reply-to:cc:to:from:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=UVIsg4OyegMTTtT9bgA+443sAixHUfJt9SjmJtauCNU=;
-        b=U4asJNZRG/iQz7l/g+pTKdvQx7IEJQkPQ4Sb2XFNpnh8V1E//Ge4VxKIeWmjrwuZop
-         Uiy+/cd8o1heuhRxCvEaHHURrWbUMxb/bxl+PFDfTGJLMLwpgrb6dP4KDKXiS3WJt80P
-         3GAJ3QTzf1tEXQMdUde0F3XZ1KisRqote8ypvfiVzS3ZwsZ1WtWaXrSCp1rUT0+cfC8p
-         alVYz62Z2VFUvuIBIa7b34KNdoOmT5BmgS8GIZx8QDCLvNPtliEjNrzCeKgidenhTSOJ
-         NEYBX7N/yrlcZABaYDn9oy4KeqQAWPrttg/JRXriSYxo/S+cOi5F//Sd8mPxZX2uBbFx
-         +zyA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797732824; x=1798337624;
-        h=content-type:mime-version:date:content-transfer-encoding:message-id
-         :subject:references:in-reply-to:reply-to:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=UVIsg4OyegMTTtT9bgA+443sAixHUfJt9SjmJtauCNU=;
-        b=rAP1SNbuGpTg87zX+b4uReWyV7kz/Xno6iwbFNWojrCzco+EDgJ9nkql7m9mLKw5/d
-         l4KwVUzSj3IBg026HtkmzztCAV70LI3zGP8J2rTjWzQ/BYHp1SecraTqbaqnCCsM/h0R
-         WJPUy69a/NB3aG9/MI/f+RABnFNZeUWBMqKHk7hJ1ix8y5yHGkN/z1caWgsnfT72FJEm
-         8hdjfikSF1pQiSSum5W1vyZIiGUMTdpwBjBUuYaQIWUIDAZL+xhsOC2/aWiacBWoMz8B
-         9XSIYnxQMBAAMPgSyINT1STNdPskuTEAhc74UkVDpaP2VHS/VdJ+43FFuSUxtYiCUjB0
-         J3EQ==
-X-Gm-Message-State: AB4q+uHgDj2MXe78xyHmeSrcQMNhJQ85hK1xpuupdyQYe03eIqb1BUhU
-	A5ZlGKYRj+J7Em6eJ6JUI4LUKZ9bn8k2XKrWv7qKfbyEVy0LJ/4OmM1WmAps
-X-Gm-Gg: AZFdTZdqy11wuJkv1T70zggHtkQPvV2B6qCrdns4KskHUDSf8KHo3tVQzKmQC8Az2S6
-	BIkhDcYRDn4h8WOP+/nMYbYOYo4yaCPXLu1OvgL6syfAriKzHktdbGITOUr2Hr8XOACcNjzRROZ
-	0dRqrD/qWsLvJgQxEKkbdEVfsGNYNziUY6/JeW3QvWBoA5Tka4LSJ8cCiffo/mlJcsVLmMCEv4h
-	JtQihTSmI9gD8xxD/FgGHhVh+74aQkky0e1MsW1hXW3bcBizCjKwevXYN9Du7h8MUcKb5Uk9iv9
-	21jgzxOLGxjlieMC2TveYKUScG1FGBIH8RihMGsq3STNRGmTEUP7aWK3PdxiSSDDmgLI8i9FpDP
-	c1Twfq8NFBQVwSa0/mHBltY9N3g9Ob+BiUdJn9WYRD+X1/8VdHAHOc456u27rYX5FL3b+0pXwE7
-	cgjb9d5EXqpGO6RbNbgK6HGQbxbfBAostDN4uSi0VQ9Qm11JxplreCALvyTpvKL8CvXfBY1yAWj
-	RuhDDMivRLcf2NT06aeqYTCBsz8KMVxdeLJOXLb3mRBiyhxu9RY8j08Y77zmt65CvYOsqX2rb9E
-	CKNUWpWb6qPn9l4jVm+TlQmmoXWDqA5kNeKBr9FSaPIQRVUIkcv1qZFddspf7hlc
-X-Received: by 2002:ac8:5e4a:0:b0:55f:e4d8:5b1a with SMTP id d75a77b69052e-5606a518e99mr56589271cf.28.1797732823901;
-        Sat, 19 Dec 2026 18:13:43 -0800 (PST)
-Received: from github.com ([172.172.206.37])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9247dfd3d7fsm12926056d6.2.2026.12.19.18.13.43
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 19 Dec 2026 18:13:43 -0800 (PST)
-From: MPTCP CI <wpasupplicant.patchew@gmail.com>
-To: Geliang Tang <tanggeliang@kylinos.cn>
-Cc: mptcp@lists.linux.dev
-Reply-To: mptcp@lists.linux.dev
-In-Reply-To: <cover.1797725557.git.geliang@kernel.org>
-References: <cover.1797725557.git.geliang@kernel.org>
-Subject: Re: [PATCH v17 0/6] mptcp: add MSG_ZEROCOPY support
-Message-ID: <45da5e9a-56c7-4e53-93a7-b8c14386a062@gmail.com>
-Content-Transfer-Encoding: quoted-printable
-Date: Sun, 20 Dec 2026 02:13:42 +0000
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lBAsCH+S
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 426A41F000D9;
+	Sun, 20 Dec 2026 10:53:29 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797764010;
+	bh=N3PvodSUiOu6exx/saGx+Du4E9BrUQVrbduvMh/N9IY=;
+	h=From:Subject:Date:To:Cc;
+	b=lBAsCH+S8tfBWGPIZdK0tqnjgl7nNgMCrTNzQjp1IxQk/n7S1eN90XpxsT2FgXecI
+	 oyjtdLxegUnO9UmkO6nbcfRRCso0VEv4qwnG+NRb4T6ZeMu12bEy9FZ3bANCEjnlDD
+	 y6wEhRipLclTTLDtQvgFmqNC4GUyoaAeDVpOMo46q1Eb46ti0YFmBNrdBYZd2XHV64
+	 qDaUz6Wkpw3SUc6+kNj1Rra8JdBVi3Z4Kphx522lr81PH4f373TNkVW1Yk1Zp71m98
+	 z3uqjVEA++97kn/sejKjRQkK0fXxyPOPNbJvhduOH6NbtV9Xy4S4VAKGEz4DHzQCVt
+	 ArJhWGWjOVhxg==
+From: "Matthieu Baerts (NGI0)" <matttbe@kernel.org>
+Subject: [PATCH mptcp-next v6 0/3] mptcp: options: MIB for invalid & drop
+ suboptions
+Date: Sun, 20 Dec 2026 11:53:20 +0100
+Message-Id: <20261220-mptcp-mib-inval-opt-v6-0-3237397e8bf6@kernel.org>
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -97,64 +54,84 @@ List-Unsubscribe: <mailto:mptcp+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/3XPwW6DMAwG4Fepcl4mx4mh9LT3mHYIiWmztYACi
+ zpVvPsClbZOsKMV/9/v3MTAMfAgDrubiJzCELo2D8XTTriTbY8sg8+zQMACSqzkpR9dLy+hlqF
+ N9iy7fpTWqQIIEFQJIif7yE24LuqruAdavo7i7f42fNbv7MaZnbdPYRi7+LWckNSSWdoq0JttS
+ UmQe2OJtCPCunj54Njy+bmLx6Ui4SNithHMiC0RQHtnDNIK0T+Ign/+nXRGDO4bg1ZTUZoVYn4
+ RVLSNmBlhr0Gxr72vVgg9IuU2Qhkhqxw7bCpXuT/INE3fNnoeQOkBAAA=
+X-Change-ID: 20260729-mptcp-mib-inval-opt-ac1605020170
+To: MPTCP Linux <mptcp@lists.linux.dev>
+Cc: "Matthieu Baerts (NGI0)" <matttbe@kernel.org>, 
+ Geliang Tang <geliang@kernel.org>, Gang Yan <yangang@kylinos.cn>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2427; i=matttbe@kernel.org;
+ h=from:subject:message-id; bh=U8JwkFJnH3uKVFrqCnVMInDHsCMqZ4qtOlfwo4qkVTo=;
+ b=owGbwMvMwCVWo/Th0Gd3rumMp9WSGLLVNy+Vbza9ZMw/+8vu+X9vffpRF6644UOeXaSrhfarg
+ 7uNv17b1lHKwiDGxSArpsgi3RaZP/N5FW+Jl58FzBxWJpAhDFycAjAR022MDGvrJBaYhF3aNO20
+ U0uAnIK4tPi5jIRrE469PyuQtm7rVnuGf4obsv1C6m8qZu5lzp8q2/L68cw/u2/LH1jR7/qX+9H
+ fq+wA
+X-Developer-Key: i=matttbe@kernel.org; a=openpgp;
+ fpr=E8CB85F76877057A6E27F77AF6B7824F4269A073
 
-Hi Geliang,
+Here are a few improvements linked to the parsing of the MPTCP options:
 
-Thank you for your modifications, that's great!
+- Patch 1: Move the only non-suboptions from the 'suboptions' field.
 
-Our CI did some validations and here is its report:
+- Patch 2: Track invalid suboptions: unexpected suboptions combinations
+  or invalid sizes.
 
-- KVM Validation: normal (except selftest_mptcp_join): Unstable: 1 failed =
-test(s): packetdrill_regressions =E2=9A=A0=EF=B8=8F=20
-- KVM Validation: normal (only selftest_mptcp_join): Success! =E2=9C=85
-- KVM Validation: debug (except selftest_mptcp_join): Unstable: 2 failed =
-test(s): packetdrill_regressions selftest_diag =E2=9A=A0=EF=B8=8F=20
-- KVM Validation: debug (only selftest_mptcp_join): Success! =E2=9C=85
-- KVM Validation: btf-normal (only bpftest_all): Success! =E2=9C=85
-- KVM Validation: btf-debug (only bpftest_all): Success! =E2=9C=85
-- Perf: Unstable: error:sched-mem-pressure regression:sched-baseline(4) =
-regression:sched-loss regression:sched-rmem regression:sched-rr =
-regression:sched-serverlim validation:sched-loss(2) =
-validation:sched-weak-secondary =E2=9A=A0=EF=B8=8F  (1 improvements, 137 =
-new outliers to review)
-- Task: https://github.com/multipath-tcp/mptcp_net-=
-next/actions/runs/50561650850
+- Patch 3: drop any previously parsed suboptions in case of invalidity.
 
-Initiator: Patchew Applier
-Commits: https://github.com/multipath-tcp/mptcp_net-next/commits/7b937f534f=
-2f
-Patchwork: https://patchwork.kernel.org/project/mptcp/list/?=
-series=3D1249134
+Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
+---
+Changes in v6:
+- Patches 1 and 3: add Geliang's Reviewed-by tags, given on v3.
+- Patch 2: a DSS next to the MP_CAPABLE in the 3rd ACK, as sent by the
+  multipath-tcp.org kernel, is not invalid. (Clashiko)
+- Patch 3: commit message: clarify which options are dropped, or kept,
+  and who can send such invalid options. (Clashiko)
+- Link to v5: https://patch.msgid.link/20261217-mptcp-mib-inval-opt-v5-0-5a1cec2f9c9c@kernel.org
 
+Changes in v5:
+- Patch 2: don't count RM_ADDR with more than 8 IDs: valid, but not
+  supported. (Sashiko, Clashiko)
+- Patches 2-3: notes for the other comments from Sashiko.
+- Link to v4: https://patch.msgid.link/20261215-mptcp-mib-inval-opt-v4-0-4ed301edbdd9@kernel.org
 
-If there are some issues, you can reproduce them using =
-the same environment as
-the one used by the CI thanks to a docker image, e.=
-g.:
+Changes in v4:
+- Patch 2: count too short options and MP_TCPRST outside a TCP RST
+  (Sashiko, Geliang), but not other MP_CAPABLE versions, nor IPv6
+  ADD_ADDR when IPv6 is not supported (Clashiko).
+- Link to v3: https://patch.msgid.link/20261029-mptcp-mib-inval-opt-v3-0-428f42a35674@kernel.org
 
-    $ cd [kernel source code]
-    $ docker run -v "${PWD}:${PWD}:rw" =
--w "${PWD}" --privileged --rm -it \
-        --pull always =
-mptcp/mptcp-upstream-virtme-docker:latest \
-        auto-normal
+Changes in v3:
+- No changes, just a rebase with a simple conflict resolution.
+- Link to v2: https://patch.msgid.link/20260904-mptcp-mib-inval-opt-v2-0-a72003dc4425@kernel.org
 
-For more details:
+Changes in v2:
+- Patch 3: break the while-loop, not the switch-case.
+- Link to v1: https://patch.msgid.link/20260903-mptcp-mib-inval-opt-v1-0-84a553c552b6@kernel.org
 
-    https://github.com/multipath-tcp/mptcp-upstream-virt=
-me-docker
+---
+Matthieu Baerts (NGI0) (3):
+      mptcp: options: use a dedicated bit for csum reqd
+      mptcp: options: track invalid suboptions
+      mptcp: options: reset parsing in case of invalidity
 
+ net/mptcp/mib.c      |   1 +
+ net/mptcp/mib.h      |   1 +
+ net/mptcp/options.c  | 125 +++++++++++++++++++++++++++++----------------------
+ net/mptcp/protocol.c |   2 +-
+ net/mptcp/protocol.h |   8 ++--
+ net/mptcp/subflow.c  |  12 ++---
+ 6 files changed, 84 insertions(+), 65 deletions(-)
+---
+base-commit: df3733e1447184a403527cdca076d380193536c1
+change-id: 20260729-mptcp-mib-inval-opt-ac1605020170
 
-Please note that despite all the efforts that have been already=
- done to have a
-stable tests suite when executed on a public CI like here, =
-it is possible some
-reported issues are not due to your modifications. =
-Still, do not hesitate to
-help us improve that ;-)
+Best regards,
+--  
+Matthieu Baerts (NGI0) <matttbe@kernel.org>
 
-Cheers,
-MPTCP GH Action bot
-Bot operated by Matthieu Baerts (NGI0 =
-Core)
