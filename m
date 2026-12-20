@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797725762;
-	b=44TevcgFZJ07VbI5+oe4t5r7Q0pQ0UfbWDCOGmr3M+VRcmJCwQwoJeh41PuR5LFCFWZv
-	 Efo5pfNQwI57hl6yQoXWY1t/EGK0Xbd2E94gMQcEF2MngfZul3lZO77BFKIGzNE02YKU7
-	 zhq5ToT+t58mhay2NqWjwIzV4MV2KETsGgTO7oTaLQ08oQi7uPCztVomZNJHE7i92/Jz1
-	 l2UgVltAVSu5xNau1hBdwj+oDtodat6rzp8yBaABhHlj7qpvTd4T7maKjAr0UWay1J/TF
-	 j82J0N82qwYODt32w+Ai7aLjDC+pl/ijwljcXukaQBLb5yBF3lHXauutANJX8wTD+ig==
+	t=1797725763;
+	b=HpASWPT8/fTQ3AUaflGOhSwYgruS1bShfb/t+nMJVJzhCFnA2sEAwi5K38Lz/rpVY6hL
+	 VHWrq/pdG/NnX6j9+1GEkx/jURPOiYiduKwiWznpYX33XK8lBX2UKmfu89zwMoZZtuoSl
+	 wfiHrfXNgOgCgIPHuSzInjXKE23QNxOIHcBxO8HwliLX/VQUocY21RDePgopU8pXbC8QD
+	 EuK3rTphsbgJKQrKXYa6AFkdhcCT5miiae1Q9kIvYxs/pfrGGXa7TSPWA5WicNJSp/OA0
+	 U6kEwCnHO9BJ5RUmIAsCDALwv0/UIse3nkcMVGjgrocLCetv5UMPkdqyQirbMnuPXZg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797725762;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797725763;
 	h=Received:DKIM-Signature:From:To:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=OgQrf0jAZiCUAdrFnXlh3ukHN/W++HDKzqQ7GRv9MrU=;
-	b=lgp3NVrj7rtsAe84O9WsoW1mynP645wTsKbZjMZ5D5wHoFgv3oF+fe3APd6UqhN6XRkJ
-	 h12yHpvhxE2O0LuabKtS5pNiH9s513E1bjzn4xB3LTpg9vg8T1nHczMxVu8ObZe9EqvjQ
-	 neOr1pV/HIygVQD2ahXJwbAnvgvDxxKx/1dQtMDKL8PfmScgCC0+JMIrlX/dfL9/ztgA5
-	 Gno2swMsk0tCqK4+LHGYz7mtkxZMvevr4x7MGm6GBvKws39Eg6Jh8CXBjl5dBxD6K9f/C
-	 MswtN6tqDqLmsb6ShIeg8xrTOMPYCy57Mv+S1eWejVy53M1N3ebpfqNx5XmefrJjByg==
+	bh=Hzmj7rFMQF7ooe1cAi/4Eb0hPNx4IeUi1J76c4y5PZA=;
+	b=mbu7XhX8w3268TD7cw7+pPjWbn/LO1BbR+wbnaCm6rbhmA3vO7GnoQuDpJeSoXFxkl9m
+	 Mk0IGheVqt6ef4tvApebmkDHqqa2fw+4OGUY+42qvVko6K9TLGEebeZFTQwm+8dIaoiil
+	 wY9aLUXOtZPPyF8/1kqX9TJq6B6I3OacejShwwMJBBT5QRYhyprCpxsgcsXaIZS699ukh
+	 b40Vu3AsfN86kgyD9SYtsQGNR5WPtEUyA6Q5pyqYgCGFCOIXXD1Fhb6IRMxQGdB5AfMaD
+	 X6nekVcJlG+OQzyWXhbWoH794hVDKM+J9kFwfD5FEVlgAWRq1QBJ4b2xDgzqoXp6e8w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S4IQiy9x;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iWZvjHxh;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17C93606A32F
-	for <mptcp@lists.linux.dev>; Sun, 20 Dec 2026 00:16:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB11F606A32F
+	for <mptcp@lists.linux.dev>; Sun, 20 Dec 2026 00:16:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S4IQiy9x
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 50E361F000DE
-	for <mptcp@lists.linux.dev>; Sun, 20 Dec 2026 00:16:01 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iWZvjHxh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6FBC81F00ACA
+	for <mptcp@lists.linux.dev>; Sun, 20 Dec 2026 00:16:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797725761;
-	bh=OgQrf0jAZiCUAdrFnXlh3ukHN/W++HDKzqQ7GRv9MrU=;
+	s=k20260515; t=1797725763;
+	bh=Hzmj7rFMQF7ooe1cAi/4Eb0hPNx4IeUi1J76c4y5PZA=;
 	h=From:To:Subject:Date:In-Reply-To:References;
-	b=S4IQiy9xzLWPSqz/sXEgV2EnwTpXhSAU2Xm34k8/0pMvy/TmXRlYPYVrr5l0x5aaq
-	 PH7AEiHC4dU1DQfLT4GhS7x7RnM5+nmZ1AGM3aRD+cSW9fpFpz/e4HU5123Bkj2xGu
-	 Pkn92pAib01eh6Vxk5F0k1551cish9O/GFo6KnEo3adyzPTsPJPStt5nZ1tpmWAkKJ
-	 vt/lpjVwrKRdicRRat7Hua3shX3qDXJ53azEubhFAnpF10lgk8/nYuvEoDAvOGi+A9
-	 gkfAqhFTemjeK4fkuvRfSFGz79su/k4cspVVXd1LSUlNzdd80nurK/a1vICKGNpRlb
-	 8S/26HnA0dVRA==
+	b=iWZvjHxhBFp431xd6VHyjF/UsDUT40Klou3a2VV4ae8QQiqs39mGoDcujoL5jitLA
+	 3mVAN7gRUp4vVTJMz/QoOIzEpOcK3AGSVRKV1fdBeM8giOKsjgmJCq4e/eHncQ0Dh8
+	 XsDR9mMEI9m4cvIKGOZLHCpNUBBZ37xSoW0lpJjcWD4YdpbRO6BHKGQZSJZM6V2Plc
+	 y4YWMNoHztyKSC+pqs+knHuy+ocibfnpUoFg2cizmVsv86MxRgVZ9140hirZqgjp6f
+	 kwPl4JpoKBeQRj6fP6B7LHp4YW3BLCIOQNB73O/dyD/BDThZoapTIsJcPFJnceht6A
+	 Xj7o7mja2Zubg==
 From: Geliang Tang <geliang@kernel.org>
 To: mptcp@lists.linux.dev
-Subject: [PATCH v17 4/6] mptcp: handle SO_ZEROCOPY in setsockopt
-Date: Sun, 20 Dec 2026 08:15:26 +0800
-Message-ID: <c366cf0275901f8b07239184df05139f0f3c0400.1797725557.git.geliang@kernel.org>
+Subject: [PATCH v17 5/6] selftests: net: msg_zerocopy: add MPTCP support
+Date: Sun, 20 Dec 2026 08:15:27 +0800
+Message-ID: <6af8191fee4eb6f2395eeb354160abfbc4ca42ca.1797725557.git.geliang@kernel.org>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <cover.1797725557.git.geliang@kernel.org>
 References: <cover.1797725557.git.geliang@kernel.org>
@@ -60,107 +60,189 @@ Content-Transfer-Encoding: 8bit
 
 From: Geliang Tang <tanggeliang@kylinos.cn>
 
-SO_ZEROCOPY is currently rejected by MPTCP setsockopt with -EOPNOTSUPP,
-even though the matching MSG_ZEROCOPY path in mptcp_sendmsg() is wired
-up. As a result MSG_ZEROCOPY silently falls back to a copy on MPTCP
-sockets because the opt-in flag is never set.
+Add a "mptcp" test mode to run the msg_zerocopy test over MPTCP
+sockets, with a fallback definition of IPPROTO_MPTCP for old headers.
+Add a "check" mode to probe MPTCP socket creation and SO_ZEROCOPY
+setsockopt support. The probe exits with KSFT_SKIP only for
+unsupported-feature errnos, saving errno before close(); any other
+error exits 1 so real failures are not masked as skips.
 
-Expose SO_ZEROCOPY through the SOL_SOCKET setsockopt dispatcher. The
-new mptcp_setsockopt_sol_socket_zerocopy() helper validates that val is
-0 or 1 (matching standard TCP sk_setsockopt), toggles SOCK_ZEROCOPY on
-the msk, and propagates it to all subflows. Annotate the setsockopt_seq
-write with WRITE_ONCE and the lockless read in subflow_syn_recv_sock()
-with READ_ONCE. sync_socket_options() also synchronizes the flag to keep
-subflows consistent.
+msg_zerocopy.sh runs the IPv4 and IPv6 MPTCP tests in the default
+suite. The probe runs inside the test namespace, so it does not
+depend on net.mptcp.enabled in the caller namespace. The default
+suite treats exit 4 as a skip and any other failure as an error.
+
+Like TCP, MPTCP can not do the unconnected tx-only test, so it is
+skipped. After the normal rounds, TCP and MPTCP run an extra zerocopy
+round with SG turned off on the veth pair to cover the non-SG fallback
+path. This round is skipped with a printed reason if ethtool fails.
 
 Signed-off-by: Geliang Tang <tanggeliang@kylinos.cn>
 ---
- net/mptcp/sockopt.c | 30 +++++++++++++++++++++++++++++-
- net/mptcp/subflow.c |  2 +-
- 2 files changed, 30 insertions(+), 2 deletions(-)
+ tools/testing/selftests/net/msg_zerocopy.c  | 37 ++++++++++++++++
+ tools/testing/selftests/net/msg_zerocopy.sh | 48 +++++++++++++++++++--
+ 2 files changed, 82 insertions(+), 3 deletions(-)
 
-diff --git a/net/mptcp/sockopt.c b/net/mptcp/sockopt.c
-index 922f6ae5c80c..641d0e789796 100644
---- a/net/mptcp/sockopt.c
-+++ b/net/mptcp/sockopt.c
-@@ -184,6 +184,31 @@ static int mptcp_setsockopt_sol_socket_tstamp(struct mptcp_sock *msk, int optnam
- 	return 0;
+diff --git a/tools/testing/selftests/net/msg_zerocopy.c b/tools/testing/selftests/net/msg_zerocopy.c
+index 1d5d3c4e7e87..49e864765754 100644
+--- a/tools/testing/selftests/net/msg_zerocopy.c
++++ b/tools/testing/selftests/net/msg_zerocopy.c
+@@ -5,6 +5,7 @@
+  *
+  * PF_INET/PF_INET6
+  * - SOCK_STREAM
++ * - SOCK_STREAM with IPPROTO_MPTCP
+  * - SOCK_DGRAM
+  * - SOCK_DGRAM with UDP_CORK
+  * - SOCK_RAW
+@@ -58,6 +59,8 @@
+ #include <unistd.h>
+ #include <linux/rds.h>
+ 
++#include "../kselftest.h"
++
+ #ifndef SO_EE_ORIGIN_ZEROCOPY
+ #define SO_EE_ORIGIN_ZEROCOPY		5
+ #endif
+@@ -74,6 +77,10 @@
+ #define MSG_ZEROCOPY	0x4000000
+ #endif
+ 
++#ifndef IPPROTO_MPTCP
++#define IPPROTO_MPTCP	262
++#endif
++
+ static int  cfg_cork;
+ static bool cfg_cork_mixed;
+ static int  cfg_cpu		= -1;		/* default: pin to last cpu */
+@@ -798,6 +805,32 @@ static void parse_opts(int argc, char **argv)
+ 		usage(argv[0]);
  }
  
-+static int mptcp_setsockopt_sol_socket_zerocopy(struct mptcp_sock *msk, int val)
++static void check_mptcp_support(int family, bool zerocopy)
 +{
-+	struct mptcp_subflow_context *subflow;
-+	struct sock *sk = (struct sock *)msk;
++	int fd = socket(family, SOCK_STREAM, IPPROTO_MPTCP);
++	int val = 1;
++	int err;
 +
-+	if (val != 0 && val != 1)
-+		return -EINVAL;
-+
-+	lock_sock(sk);
-+	sock_valbool_flag(sk, SOCK_ZEROCOPY, val);
-+	sockopt_seq_inc(msk);
-+
-+	mptcp_for_each_subflow(msk, subflow) {
-+		struct sock *ssk = mptcp_subflow_tcp_sock(subflow);
-+		bool slow = lock_sock_fast(ssk);
-+
-+		sock_valbool_flag(ssk, SOCK_ZEROCOPY, val);
-+		WRITE_ONCE(subflow->setsockopt_seq, msk->setsockopt_seq);
-+		unlock_sock_fast(ssk, slow);
++	if (fd == -1) {
++		if (errno == EPROTONOSUPPORT || errno == EAFNOSUPPORT ||
++		    errno == ENOPROTOOPT)
++			exit(KSFT_SKIP);
++		exit(1);
 +	}
-+
-+	release_sock(sk);
-+	return 0;
++	if (zerocopy) {
++		if (setsockopt(fd, SOL_SOCKET, SO_ZEROCOPY,
++			       &val, sizeof(val))) {
++			err = errno;
++			close(fd);
++			if (err == EOPNOTSUPP || err == ENOPROTOOPT)
++				exit(KSFT_SKIP);
++			exit(1);
++		}
++	}
++	close(fd);
++	exit(0);
 +}
 +
- static int mptcp_setsockopt_sol_socket_int(struct mptcp_sock *msk, int optname,
- 					   sockptr_t optval,
- 					   unsigned int optlen)
-@@ -212,6 +237,8 @@ static int mptcp_setsockopt_sol_socket_int(struct mptcp_sock *msk, int optname,
- 	case SO_TIMESTAMPNS_OLD:
- 	case SO_TIMESTAMPNS_NEW:
- 		return mptcp_setsockopt_sol_socket_tstamp(msk, optname, val);
-+	case SO_ZEROCOPY:
-+		return mptcp_setsockopt_sol_socket_zerocopy(msk, val);
- 	}
+ int main(int argc, char **argv)
+ {
+ 	const char *cfg_test;
+@@ -820,6 +853,10 @@ int main(int argc, char **argv)
+ 		do_test(cfg_family, SOCK_DGRAM, 0);
+ 	else if (!strcmp(cfg_test, "rds"))
+ 		do_test(PF_RDS, SOCK_SEQPACKET, 0);
++	else if (!strcmp(cfg_test, "check"))
++		check_mptcp_support(cfg_family, cfg_zerocopy);
++	else if (!strcmp(cfg_test, "mptcp"))
++		do_test(cfg_family, SOCK_STREAM, IPPROTO_MPTCP);
+ 	else
+ 		error(1, 0, "unknown cfg_test %s", cfg_test);
  
- 	return -ENOPROTOOPT;
-@@ -351,6 +378,7 @@ static int mptcp_setsockopt_sol_socket(struct mptcp_sock *msk, int optname,
- 	case SO_TIMESTAMP_NEW:
- 	case SO_TIMESTAMPNS_OLD:
- 	case SO_TIMESTAMPNS_NEW:
-+	case SO_ZEROCOPY:
- 		return mptcp_setsockopt_sol_socket_int(msk, optname, optval,
- 						       optlen);
- 	case SO_TIMESTAMPING_OLD:
-@@ -396,7 +424,6 @@ static int mptcp_setsockopt_sol_socket(struct mptcp_sock *msk, int optname,
- 	 * SO_CNX_ADVICE is currently unsupported, could possibly be relevant,
- 	 * but likely needs careful design
- 	 *
--	 * SO_ZEROCOPY is currently unsupported, TODO in sndmsg
- 	 * SO_TXTIME is currently unsupported
- 	 */
+diff --git a/tools/testing/selftests/net/msg_zerocopy.sh b/tools/testing/selftests/net/msg_zerocopy.sh
+index 28178a38a4e7..7ad9ae177b7b 100755
+--- a/tools/testing/selftests/net/msg_zerocopy.sh
++++ b/tools/testing/selftests/net/msg_zerocopy.sh
+@@ -32,13 +32,21 @@ if [[ "$#" -eq "0" ]]; then
+ 	$0 4 udp -t 1 || ret=1
+ 	$0 6 udp -t 1 || ret=1
  
-@@ -1682,6 +1709,7 @@ static void sync_socket_options(struct mptcp_sock *msk, struct sock *ssk)
- 	}
++	rc=0
++	$0 4 mptcp -t 1 || rc=$?
++	[[ "${rc}" == "0" || "${rc}" == "4" ]] || ret=1
++
++	rc=0
++	$0 6 mptcp -t 1 || rc=$?
++	[[ "${rc}" == "0" || "${rc}" == "4" ]] || ret=1
++
+ 	[[ "$ret" == "0" ]] && echo "OK. All tests passed"
+ 	exit $ret
+ fi
  
- 	sock_valbool_flag(ssk, SOCK_DBG, sock_flag(sk, SOCK_DBG));
-+	sock_valbool_flag(ssk, SOCK_ZEROCOPY, sock_flag(sk, SOCK_ZEROCOPY));
+ # Argument parsing
+ if [[ "$#" -lt "2" ]]; then
+-	echo "Usage: $0 [4|6] [tcp|udp|raw|raw_hdrincl|packet|packet_dgram] <args>"
++	echo "Usage: $0 [4|6] [tcp|mptcp|udp|raw|raw_hdrincl|packet|packet_dgram] <args>"
+ 	exit 1
+ fi
  
- 	if (inet_csk(sk)->icsk_ca_ops != inet_csk(ssk)->icsk_ca_ops)
- 		tcp_set_congestion_control(ssk, msk->ca_name, false, true);
-diff --git a/net/mptcp/subflow.c b/net/mptcp/subflow.c
-index 0352a7ea8960..7c9e5a7cf600 100644
---- a/net/mptcp/subflow.c
-+++ b/net/mptcp/subflow.c
-@@ -963,7 +963,7 @@ static struct sock *subflow_syn_recv_sock(const struct sock *sk,
- 		}
+@@ -94,6 +102,30 @@ trap cleanup EXIT
+ ip netns add "${NS1}"
+ ip netns add "${NS2}"
  
- 		/* ssk inherits options of listener sk */
--		ctx->setsockopt_seq = listener->setsockopt_seq;
-+		ctx->setsockopt_seq = READ_ONCE(listener->setsockopt_seq);
++if [[ "${TXMODE}" == "mptcp" ]]; then
++	rc=0
++	ip netns exec "${NS1}" "${BIN}" "-${IP}" -t 1 check || rc=$?
++	if [[ "${rc}" == "4" ]]; then
++		echo "SKIP: MPTCP IPv${IP} tests (MPTCP not supported)"
++		exit 4
++	fi
++	if [[ "${rc}" != "0" ]]; then
++		echo "FAIL: MPTCP IPv${IP} probe error (${rc})"
++		exit 1
++	fi
++
++	rc=0
++	ip netns exec "${NS1}" "${BIN}" "-${IP}" -t 1 -z check || rc=$?
++	if [[ "${rc}" == "4" ]]; then
++		echo "SKIP: MPTCP IPv${IP} tests (SO_ZEROCOPY not supported)"
++		exit 4
++	fi
++	if [[ "${rc}" != "0" ]]; then
++		echo "FAIL: MPTCP IPv${IP} SO_ZEROCOPY probe error (${rc})"
++		exit 1
++	fi
++fi
++
+ # Configure system settings
+ ip netns exec "${NS1}" sysctl -w -q "${path_sysctl_mem}=1000000"
+ ip netns exec "${NS2}" sysctl -w -q "${path_sysctl_mem}=1000000"
+@@ -143,8 +175,8 @@ do_test() {
+ 		-S "${SADDR}" -D "${DADDR}" ${ARGS} "${TXMODE}" -Z 0 || ret=1
+ 	wait
  
- 		if (ctx->mp_capable) {
- 			ctx->conn = mptcp_sk_clone_init(listener->conn, &mp_opt, child, req);
+-	# next test is unconnected tx to dummy0, cannot exercise with tcp
+-	[[ "${TXMODE}" == "tcp" ]] && return
++	# next test is unconnected tx to dummy0, cannot exercise with tcp/mptcp
++	[[ "${TXMODE}" == "tcp" || "${TXMODE}" == "mptcp" ]] && return
+ 
+ 	# tx-only test: send out dummy0
+ 	# packets leaving the host are not copied,
+@@ -158,4 +190,14 @@ do_test() {
+ do_test "${EXTRA_ARGS}"
+ do_test "-z ${EXTRA_ARGS}"
+ 
++if [[ "${TXMODE}" == "tcp" || "${TXMODE}" == "mptcp" ]]; then
++	if ip netns exec "${NS1}" ethtool -K "${DEV}" sg off 2>/dev/null &&
++	   ip netns exec "${NS2}" ethtool -K "${DEV}" sg off 2>/dev/null; then
++		echo -e "\nipv${IP} ${TXMODE} sg off\n"
++		do_test "-z ${EXTRA_ARGS}"
++	else
++		echo "SKIP: sg off round (ethtool failed to disable SG)"
++	fi
++fi
++
+ [[ "$ret" == "0" ]] && echo "OK"
 -- 
 2.55.0
 
