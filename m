@@ -1,55 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797726871;
-	b=pwf3hP4ohM0Z1oYw3ilAhbiZ6Ycu6BND4ruF2BvBbEODwdpik+OQdveohSwjkQhVB7A/
-	 VGlDjylEmhG9pMi2fjjAAWieP/SMbpkf2GOuai4e1W5s+gbjhLQWzSt6+lS6rqKVF9B23
-	 LEeVx9iZ6s/+L1nQN0unSXzUa+X0dQIDM+BRYeHbIchT7KI+5v6DALIUErxhau6B/N/Nz
-	 hVl2aGQCUY5xn5mZK7AJweg3mhSDFZfYsK5KnkoL4wmXUw6ePfeXKnzY8wIX1PE0ewa2+
-	 qFkR+U/CZj9bG3d1mv8VIlvMZ2oXA99LO68BaIbGMqhhD3Xj8bq4hkkUMcm2XL1h/Rg==
+	t=1797732825;
+	b=43HvFCCQAF6mhMXwbepLywigmqja/+dxuI7pIW3rdwoRB3Qi3WS+jBhsfaliYGJAaK2d
+	 XEEJady3CeiWJKWx4wdyunBlKzDwekKDkU/OXTWnmeuM3DHRXO2Yh5Qv4l+r2fz4Os8Vg
+	 nIRefIpsAWyS8KSvpNoiyGW6ciwndSdbvF8657zu1gAYgNW3yaeSuC1SCnJ7GBVytrigF
+	 +YEVJYMJ+RQEXfpIJ8Vvture7tpjlehOvwxINBVIade/+Z1TnhJ5FQ0PK4JoToXnVRk6j
+	 dkCU8qHGDmp56XnXFqe44Wq+cnpq42W0rjZ4lnzEFOfTORb2VT8u2VP2D9tQ2cez7Iw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797726871;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=b1CYEmdQEiXb253aqZIRdmuy08LxWKQT8uN9GAY2JPM=;
-	b=Hilcud/dsp/ZZXmhu4++UX2vsO1FB3XOJTRioLHBDU+rOXd2meiw8PQ1W7XxkOlUV9OS
-	 //BVOeSUpG1s2uMVWO6r7ulCikqdCqFRA1YAXl4IaGcnf16GCcdAEisrd5GN3waxoyJn6
-	 nZWnK0Do28EZDjTJ22F5ivqejPI7Q/m93Vpiu5oxWfwkd1ucCVOps9qZXw2nVnPCBAOZP
-	 WU3N/dB15wkVwuJ0uVdfTjxYI2CIUPWkg6kPn7ONeuvLMho0knmPp9q9p3J01SE3QMIwZ
-	 jYaJ8TtTWiOYJwAUA0xySvr09Fg5DQolU1lrY06/RV0jU+L/LgRKgMCdDgJEAW97kPQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797732825;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Reply-To:
+	 In-Reply-To:References:Subject:Message-ID:Content-Transfer-Encoding:
+	 Date:MIME-Version:Content-Type;
+	bh=UVIsg4OyegMTTtT9bgA+443sAixHUfJt9SjmJtauCNU=;
+	b=DiOpE4YGw0O7NdjpCzjn7W8va/025m3ulA9zzHahykWWkwAudMsnxqtJXd903S8D2Ae3
+	 pn9pmS/TCDq0nePygxrkSs1C9JyX8tbFaS1+tSEw7g/XmyBeHPR1YGjWfgOP1CcoS34pT
+	 9EL3Y2g87HjiwAsN2XDwrZkz7ARqDCTtG1W8LaUANwzLtpIpqfFAk31p/VXJncnYii/L3
+	 lScdr90v/4nCUbnII9af4fuETsUb4e9ux0YaXz+rbZC5Past3PE7juwEJ7+xKEWEbjVvL
+	 Ik9IpGwMalXdDhIh1cZdTQ+9c7weVMEdIg8zKN1gwp+VTuzHA7x0yl/JK6lhTj5ZIKA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jVS8OUTQ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=U4asJNZR;
+	arc=none smtp.remote-ip=209.85.160.173
+Received: from mail-qt1-f173.google.com (mail-qt1-f173.google.com [209.85.160.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB394606A32F
-	for <mptcp@lists.linux.dev>; Sun, 20 Dec 2026 00:34:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14B3A606A32F
+	for <mptcp@lists.linux.dev>; Sun, 20 Dec 2026 02:13:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 14B3A606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jVS8OUTQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 324DD1F000D9;
-	Sun, 20 Dec 2026 00:34:31 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797726871;
-	bh=b1CYEmdQEiXb253aqZIRdmuy08LxWKQT8uN9GAY2JPM=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=jVS8OUTQpBMZXU4z5UBHDR9QITK1urAe6EF7RXnrjNXyDnv7iVqxdUwYvCJyn5Bwq
-	 VMx2DowDV+VRshqJiGZJnpQOV4Ytm0ahh04umvcgGjgq1Mb+fTgVUc0p3K9dD+Xt1A
-	 oQhEOF2W90W8rGzPzUmsfU+P9f+nn/O7qH4BOgMomZJgOXGuNVd1komwWc1tTCSw7a
-	 2i6XNKtpfcSR0GlfKMiBHy9XHkb2IFnptfIeRUUAIwX1UlZ0KshjBF9nkRlPIhTNre
-	 A+7OkLHJ1XO2TERAAThDI6EHDJ2hhXXEkD6E/dfdP4TElBgjmku9QkM1sY1upyTVvQ
-	 a7bSUii7YKsyQ==
-Message-ID: <sashiko-outbox-279963@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v17 3/6] mptcp: add MSG_ZEROCOPY support
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Geliang Tang" <geliang@kernel.org>, mptcp@lists.linux.dev
-In-Reply-To: <ad3a46f332986e48a0842c3f1036c620a98202cc.1797725557.git.geliang@kernel.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=U4asJNZR
+Received: by mail-qt1-f173.google.com with SMTP id d75a77b69052e-56077e73778so1087331cf.2
+        for <mptcp@lists.linux.dev>; Sat, 19 Dec 2026 18:13:44 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797732824; x=1798337624; darn=lists.linux.dev;
+        h=content-type:mime-version:date:content-transfer-encoding:message-id
+         :subject:references:in-reply-to:reply-to:cc:to:from:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=UVIsg4OyegMTTtT9bgA+443sAixHUfJt9SjmJtauCNU=;
+        b=U4asJNZRG/iQz7l/g+pTKdvQx7IEJQkPQ4Sb2XFNpnh8V1E//Ge4VxKIeWmjrwuZop
+         Uiy+/cd8o1heuhRxCvEaHHURrWbUMxb/bxl+PFDfTGJLMLwpgrb6dP4KDKXiS3WJt80P
+         3GAJ3QTzf1tEXQMdUde0F3XZ1KisRqote8ypvfiVzS3ZwsZ1WtWaXrSCp1rUT0+cfC8p
+         alVYz62Z2VFUvuIBIa7b34KNdoOmT5BmgS8GIZx8QDCLvNPtliEjNrzCeKgidenhTSOJ
+         NEYBX7N/yrlcZABaYDn9oy4KeqQAWPrttg/JRXriSYxo/S+cOi5F//Sd8mPxZX2uBbFx
+         +zyA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797732824; x=1798337624;
+        h=content-type:mime-version:date:content-transfer-encoding:message-id
+         :subject:references:in-reply-to:reply-to:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=UVIsg4OyegMTTtT9bgA+443sAixHUfJt9SjmJtauCNU=;
+        b=rAP1SNbuGpTg87zX+b4uReWyV7kz/Xno6iwbFNWojrCzco+EDgJ9nkql7m9mLKw5/d
+         l4KwVUzSj3IBg026HtkmzztCAV70LI3zGP8J2rTjWzQ/BYHp1SecraTqbaqnCCsM/h0R
+         WJPUy69a/NB3aG9/MI/f+RABnFNZeUWBMqKHk7hJ1ix8y5yHGkN/z1caWgsnfT72FJEm
+         8hdjfikSF1pQiSSum5W1vyZIiGUMTdpwBjBUuYaQIWUIDAZL+xhsOC2/aWiacBWoMz8B
+         9XSIYnxQMBAAMPgSyINT1STNdPskuTEAhc74UkVDpaP2VHS/VdJ+43FFuSUxtYiCUjB0
+         J3EQ==
+X-Gm-Message-State: AB4q+uHgDj2MXe78xyHmeSrcQMNhJQ85hK1xpuupdyQYe03eIqb1BUhU
+	A5ZlGKYRj+J7Em6eJ6JUI4LUKZ9bn8k2XKrWv7qKfbyEVy0LJ/4OmM1WmAps
+X-Gm-Gg: AZFdTZdqy11wuJkv1T70zggHtkQPvV2B6qCrdns4KskHUDSf8KHo3tVQzKmQC8Az2S6
+	BIkhDcYRDn4h8WOP+/nMYbYOYo4yaCPXLu1OvgL6syfAriKzHktdbGITOUr2Hr8XOACcNjzRROZ
+	0dRqrD/qWsLvJgQxEKkbdEVfsGNYNziUY6/JeW3QvWBoA5Tka4LSJ8cCiffo/mlJcsVLmMCEv4h
+	JtQihTSmI9gD8xxD/FgGHhVh+74aQkky0e1MsW1hXW3bcBizCjKwevXYN9Du7h8MUcKb5Uk9iv9
+	21jgzxOLGxjlieMC2TveYKUScG1FGBIH8RihMGsq3STNRGmTEUP7aWK3PdxiSSDDmgLI8i9FpDP
+	c1Twfq8NFBQVwSa0/mHBltY9N3g9Ob+BiUdJn9WYRD+X1/8VdHAHOc456u27rYX5FL3b+0pXwE7
+	cgjb9d5EXqpGO6RbNbgK6HGQbxbfBAostDN4uSi0VQ9Qm11JxplreCALvyTpvKL8CvXfBY1yAWj
+	RuhDDMivRLcf2NT06aeqYTCBsz8KMVxdeLJOXLb3mRBiyhxu9RY8j08Y77zmt65CvYOsqX2rb9E
+	CKNUWpWb6qPn9l4jVm+TlQmmoXWDqA5kNeKBr9FSaPIQRVUIkcv1qZFddspf7hlc
+X-Received: by 2002:ac8:5e4a:0:b0:55f:e4d8:5b1a with SMTP id d75a77b69052e-5606a518e99mr56589271cf.28.1797732823901;
+        Sat, 19 Dec 2026 18:13:43 -0800 (PST)
+Received: from github.com ([172.172.206.37])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9247dfd3d7fsm12926056d6.2.2026.12.19.18.13.43
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 19 Dec 2026 18:13:43 -0800 (PST)
+From: MPTCP CI <wpasupplicant.patchew@gmail.com>
+To: Geliang Tang <tanggeliang@kylinos.cn>
+Cc: mptcp@lists.linux.dev
+Reply-To: mptcp@lists.linux.dev
+In-Reply-To: <cover.1797725557.git.geliang@kernel.org>
 References: <cover.1797725557.git.geliang@kernel.org>
- <ad3a46f332986e48a0842c3f1036c620a98202cc.1797725557.git.geliang@kernel.org>
-Content-Type: text/plain; charset=utf-8
+Subject: Re: [PATCH v17 0/6] mptcp: add MSG_ZEROCOPY support
+Message-ID: <45da5e9a-56c7-4e53-93a7-b8c14386a062@gmail.com>
 Content-Transfer-Encoding: quoted-printable
+Date: Sun, 20 Dec 2026 02:13:42 +0000
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -59,154 +97,64 @@ List-Unsubscribe: <mailto:mptcp+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 20 Dec 2026 00:34:30 +0000
+Content-Type: text/plain; charset=utf-8
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] mptcp: race corrupting sk_zckey across blocking waits in
-  mptcp_sendmsg()
-- [Medium] mptcp: reusing transmitted rtx_queue tail ubuf delays
-  zerocopy notifications
-- [Low] mptcp: double memcg charge and ignored sk_allocation in
-  mptcp_zcopy_sendmsg()
---
+Hi Geliang,
 
-commit ccf9f1dbff75298f9b2cbedc9521af1d9c22f594
-Author: Geliang Tang <geliang@kernel.org>
+Thank you for your modifications, that's great!
 
-mptcp: add MSG_ZEROCOPY support
+Our CI did some validations and here is its report:
 
-This commit adds MSG_ZEROCOPY send support for MPTCP sockets by pinning
-user pages into a new struct mptcp_zcopy_frag on msk->rtx_queue, sharing
-ubuf_info references across subflow skbs, and updating the MSG_ZEROCOPY
-documentation.
+- KVM Validation: normal (except selftest_mptcp_join): Unstable: 1 failed =
+test(s): packetdrill_regressions =E2=9A=A0=EF=B8=8F=20
+- KVM Validation: normal (only selftest_mptcp_join): Success! =E2=9C=85
+- KVM Validation: debug (except selftest_mptcp_join): Unstable: 2 failed =
+test(s): packetdrill_regressions selftest_diag =E2=9A=A0=EF=B8=8F=20
+- KVM Validation: debug (only selftest_mptcp_join): Success! =E2=9C=85
+- KVM Validation: btf-normal (only bpftest_all): Success! =E2=9C=85
+- KVM Validation: btf-debug (only bpftest_all): Success! =E2=9C=85
+- Perf: Unstable: error:sched-mem-pressure regression:sched-baseline(4) =
+regression:sched-loss regression:sched-rmem regression:sched-rr =
+regression:sched-serverlim validation:sched-loss(2) =
+validation:sched-weak-secondary =E2=9A=A0=EF=B8=8F  (1 improvements, 137 =
+new outliers to review)
+- Task: https://github.com/multipath-tcp/mptcp_net-=
+next/actions/runs/50561650850
 
-> diff --git a/net/mptcp/protocol.c b/net/mptcp/protocol.c
-> index 99ac6a61284e6..0fab8e1cd5b2c 100644
-> --- a/net/mptcp/protocol.c
-> +++ b/net/mptcp/protocol.c
+Initiator: Patchew Applier
+Commits: https://github.com/multipath-tcp/mptcp_net-next/commits/7b937f534f=
+2f
+Patchwork: https://patchwork.kernel.org/project/mptcp/list/?=
+series=3D1249134
 
-[ ... ]
 
-> @@ -2113,28 +2257,152 @@ static void mptcp_rps_record_subflows(const stru=
-ct mptcp_sock *msk)
+If there are some issues, you can reproduce them using =
+the same environment as
+the one used by the CI thanks to a docker image, e.=
+g.:
 
-[ ... ]
+    $ cd [kernel source code]
+    $ docker run -v "${PWD}:${PWD}:rw" =
+-w "${PWD}" --privileged --rm -it \
+        --pull always =
+mptcp/mptcp-upstream-virtme-docker:latest \
+        auto-normal
 
-> +	if (!sk_wmem_schedule(sk, overhead))
-> +		return -ENOMEM;
-> +	zf =3D kzalloc(overhead, GFP_KERNEL_ACCOUNT);
-> +	if (!zf)
-> +		return -ENOMEM;
+For more details:
 
-[Severity: Low]
-Does kzalloc() with GFP_KERNEL_ACCOUNT double-charge this metadata to the
-memory cgroup?
+    https://github.com/multipath-tcp/mptcp-upstream-virt=
+me-docker
 
-sk_wmem_schedule() already charges overhead to the socket's memcg via
-mem_cgroup_sk_charge(), and GFP_KERNEL_ACCOUNT charges the same allocation
-again as slab memory while ignoring sk->sk_allocation.  Other MPTCP TX
-allocations such as mptcp_page_frag_refill() and mptcp_alloc_tx_skb() pass
-sk->sk_allocation instead.
 
-[ ... ]
+Please note that despite all the efforts that have been already=
+ done to have a
+stable tests suite when executed on a public CI like here, =
+it is possible some
+reported issues are not due to your modifications. =
+Still, do not hesitate to
+help us improve that ;-)
 
->  static int mptcp_sendmsg(struct sock *sk, struct msghdr *msg, size_t len)
->  {
->  	struct mptcp_sock *msk =3D mptcp_sk(sk);
-> +	struct ubuf_info *ubuf =3D NULL;
-> +	struct mptcp_data_frag *tail;
->  	struct page_frag *pfrag;
->  	size_t copied =3D 0;
-> +	bool zc =3D false;
->  	int ret =3D 0;
->  	long timeo;
-> =20
->  	/* silently ignore everything else */
->  	msg->msg_flags &=3D MSG_MORE | MSG_DONTWAIT | MSG_NOSIGNAL |
-> -			  MSG_FASTOPEN | MSG_EOR;
-> +			  MSG_FASTOPEN | MSG_EOR | MSG_ZEROCOPY;
-> =20
->  	lock_sock(sk);
-> =20
->  	mptcp_rps_record_subflows(msk);
-> =20
-> +	if (!sock_flag(sk, SOCK_ZEROCOPY))
-> +		msg->msg_flags &=3D ~MSG_ZEROCOPY;
-> +
-> +	if ((msg->msg_flags & MSG_ZEROCOPY) && len &&
-> +	    user_backed_iter(&msg->msg_iter)) {
-> +		tail =3D list_last_entry_or_null(&msk->rtx_queue,
-> +					       struct mptcp_data_frag, list);
-> +		ubuf =3D msg_zerocopy_realloc(sk, len, tail ? tail->ubuf : NULL,
-> +					    false);
-> +		if (!ubuf) {
-> +			ret =3D -ENOBUFS;
-> +			goto do_error;
-> +		}
-> +		zc =3D true;
-> +	}
-
-[Severity: Medium]
-Can reusing tail->ubuf from msk->rtx_queue delay zerocopy completion
-notifications for already-transmitted data?
-
-Unlike TCP's tcp_write_queue_tail(), msk->rtx_queue keeps unacknowledged
-dfrags after they have been transmitted on the wire.  Sending buffers
-under 512 KiB faster than once per RTT chains each sendmsg() onto the same
-ubuf up to msg_zerocopy_realloc()'s 512 KiB / 65534-send limit.
-
-Because __msg_zerocopy_callback() only unaccounts RLIMIT_MEMLOCK and
-queues SO_EE_ORIGIN_ZEROCOPY when ubuf's refcount hits zero, completions
-for already-ACKed sends stall until the whole chain is ACKed.  Should ubuf
-reuse be restricted to unsent tail entries such as mptcp_pending_tail()?
-
-[ ... ]
-
-> @@ -2252,6 +2538,10 @@ static int mptcp_sendmsg(struct sock *sk, struct m=
-sghdr *msg, size_t len)
->  	}
-> =20
->  	copied =3D sk_stream_error(sk, msg->msg_flags, ret);
-> +	if (ubuf) {
-> +		net_zcopy_put_abort(ubuf, true);
-> +		ubuf =3D NULL;
-> +	}
->  	goto out;
->  }
-
-[Severity: Medium]
-Can aborting ubuf here corrupt sk->sk_zckey when another thread sends
-concurrently while lock_sock(sk) is dropped?
-
-msg_zerocopy_realloc() increments sk->sk_zckey before
-mptcp_sendmsg_fastopen(), sk_stream_wait_connect(), and
-sk_stream_wait_memory(), all of which release lock_sock(sk) while waiting:
-
-CPU0                              CPU1
-mptcp_sendmsg()
-  lock_sock(sk)
-  msg_zerocopy_realloc()
-    /* ubuf1: id=3D0, sk_zckey=3D1 */
-  sk_stream_wait_memory()
-    release_sock(sk)
-                                  mptcp_sendmsg()
-                                    lock_sock(sk)
-                                    msg_zerocopy_realloc()
-                                      /* ubuf2: id=3D1, sk_zckey=3D2 */
-                                    /* queues data and returns */
-                                    release_sock(sk)
-    /* wakes with -ERESTARTSYS */
-    lock_sock(sk)
-  goto do_error; /* copied =3D=3D 0 */
-  net_zcopy_put_abort(ubuf1)
-    atomic_dec(&sk->sk_zckey)  <-- sk_zckey becomes 1
-
-ID 0 is then permanently skipped and the next MSG_ZEROCOPY send reuses ID
-1, colliding with ubuf2's notification and breaking userspace buffer
-tracking.  Deferring msg_zerocopy_realloc() until after the blocking waits
-avoids rolling back sk->sk_zckey across a dropped socket lock.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797725557.gi=
-t.geliang@kernel.org?part=3D3
+Cheers,
+MPTCP GH Action bot
+Bot operated by Matthieu Baerts (NGI0 =
+Core)
