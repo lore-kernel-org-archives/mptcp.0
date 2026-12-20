@@ -1,50 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797725753;
-	b=kYUMeee+VLNztW5e8jIftyCGdvkNlM9W3m44IFV5M62+QUgOxneT+LM1Y3cG2HwDbT/G
-	 2FvcgdqaYYFM6JPu//YVL5ZhZEXKXji3/ArDoLQHNseQ47cCkU5jhnpPAvTZpIWkISego
-	 hAavxAE7rLqXT5JhwbVy7kc4FtWZHTHIpGMuSKwgwrE3F9AGRuyIprre/ZS1aYn53Ypdp
-	 jSdqXt6v0DZtxMDTaImC/fL1yoOCUrOavdvlVpuId89p3RfAvRXhbdrfQkmHzkKZTvYH5
-	 hfCgZRq7mzovbpcgZWBiPm1T+2vsMFr23/stBJgTcZUP0stYGeF4uM/fUk+ENHk04PA==
+	t=1797725754;
+	b=hccHCEJK4mF0X3kgIGSkeHczOM+VOCNVLy94hUz95R88i8664O05KubTUbDIaoaqDEt3
+	 fwQOJfD530USIDKmgkyfv1wmv9HMOfmd3MlpP/Ra3ULNJ3PkPViVUkMVMBhgPCz2A3APz
+	 AAXaQUPx3AyDa+7Uh5xsEPaqsfB1RBeaz/HIpzuJ1sG6DTlmIrdVFnZ2gBCeMbYoSAU2j
+	 VMFF8IqPZpSLR8V3tzeMgMMEY/ON/2F2cWUmMhx9rOmS8DUf2hqiw4pxbOpeOKx/iEtR/
+	 JzW/UxrU/t5fesDHRk1zRQIKqfEKyP0Xnlnt0yKkpWekzMsUo7wSj7CaQUhOmpSlelg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797725753;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797725754;
 	h=Received:DKIM-Signature:From:To:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=88e2bTMcbEWjA5kLbW01VmIPT7RaXmyLkIFOu/ls95M=;
-	b=I8Xd+txwM2qlHsxU4p8x9/xWfe8cNElbWIOpnjMfUdSz01ghBE2wpnf6ZDMCrCoi70OA
-	 /jJV0zWRtJQl9xXP6tZnq3CYzRxkJ35yswfPvRPrm6/7Q7vhps4a+8XA9aSEVaZabLYKE
-	 6twbkSjyPHCMDzrYt2KMQvM5eissPIsuRLEo/VN5tlPRdZobjxW0UtRBSGYZ/UWgydufq
-	 HQ8lqiiY6mFdiMfw/mclBN0By8AiSXPPyrMjAgJtvZHG+hHTwebQar7uyGR5z69j/Zlsm
-	 aY9yJiDfIduVAgoBH3yZof/dd7fRbGzYIjyTYFkcbaMa3gXptoZiu/ltIs3XjKGUCYg==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=ISu2Y4gkx8lPRN2V2NsM2daHI8j+e9MYnDnDKLVUXBA=;
+	b=M2b+cgWCLYej6uJPDrM3crfC5q98elg5OqGDpVy13vVWOXyyoBobG5nFo6nLkAAq7LEF
+	 UK6DZQHKPMpAaREoVie+wie9SMey6uKCCra2Nr0pRQxlSs6g0stmUgvWczikjGAe8CYVu
+	 Q7vXern6SNzTDxBxir7YKdtKVNw8JT+b9wBttMfp572s8+19crZP4JQLD3AuSP3XSSx0h
+	 SMRnNekzd0jWGSxQCXHGKMrBBW932XNRfmDs6PrWpJZBIxjlyKivXawSOVGM/YaiXi1k+
+	 dL0S5aZOtvi72dbVh7v6fz8sYsbc87QXegUqS7zkdehHLt9rImVHfMgJoIClcj8nBZA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kfI1AXGM;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jQygOOVC;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85935606A32F
-	for <mptcp@lists.linux.dev>; Sun, 20 Dec 2026 00:15:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D87E8606A32F
+	for <mptcp@lists.linux.dev>; Sun, 20 Dec 2026 00:15:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kfI1AXGM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C6AD21F000DE
-	for <mptcp@lists.linux.dev>; Sun, 20 Dec 2026 00:15:51 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jQygOOVC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 868E21F000E4
+	for <mptcp@lists.linux.dev>; Sun, 20 Dec 2026 00:15:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797725753;
-	bh=88e2bTMcbEWjA5kLbW01VmIPT7RaXmyLkIFOu/ls95M=;
-	h=From:To:Subject:Date;
-	b=kfI1AXGMcZUt9dPnXGhAirVg4bih6qVqRLoMDs2sLLR0UHL0dPZuT4R14wYZgKLn0
-	 l4rEY+e6zQ8u5S9RxJGThM/eTGXHDBlYDyzDg5KHcVz7IGDt0Y177KXvIPpk/AHVna
-	 qSAGSjCr+1692yQornz00vHkgP4Ylr/fx/kP894+NRmcuJ4jyyE9YA3ajQOsRv++NE
-	 mvRU9w/rB7jJt2pm0O24x2+BZt+JCv2r5L0rlKrwuo/2CrFh7KvSsvnxg73leuEI82
-	 0GinM42N79Us8UdEibsHytwT4iOYDj9dIGPjayDzjJBaZhuVmFrgG2GwBozuYK3nqT
-	 eFswHrTk1A+IQ==
+	s=k20260515; t=1797725754;
+	bh=ISu2Y4gkx8lPRN2V2NsM2daHI8j+e9MYnDnDKLVUXBA=;
+	h=From:To:Subject:Date:In-Reply-To:References;
+	b=jQygOOVC4cGcicQaN4Xv23DHLvHFJviH7ej9qjZ/KxCJEeGcB9S7RITx2v49zEQuC
+	 Ysxu8Sa3auquRPZ07T3vy2SwjznsTfcYbtZE88E+Yw0xfLdDC3/pFgUDCnUC0JDYdP
+	 uaZU0ZHY7OAsHq1wrABAx7dyuCE2p6gkk1/Mbqb0EeRbWawciXDVwrppzCgTk0MKAi
+	 BEhaJH6yRpJBXbAkNB1Cenqa1TNaNwixT7+ykYrqSEZkqEgPuKGC7vNb7ouS4GkDZa
+	 z3JxuZMfgzCwL96ReUXxho9abamS/uHJyYIleklTRMraPsHKEm3Q8PMc53uFPGyacx
+	 RjnXBuKWKTqGA==
 From: Geliang Tang <geliang@kernel.org>
 To: mptcp@lists.linux.dev
-Subject: [PATCH v17 0/6] mptcp: add MSG_ZEROCOPY support
-Date: Sun, 20 Dec 2026 08:15:22 +0800
-Message-ID: <cover.1797725557.git.geliang@kernel.org>
+Subject: [PATCH v17 1/6] mptcp: use local variables tp and subflow in sendmsg_frag
+Date: Sun, 20 Dec 2026 08:15:23 +0800
+Message-ID: <10cd56cbb1b3fad6c1a80ce1b1f11b03b4dde053.1797725557.git.geliang@kernel.org>
 X-Mailer: git-send-email 2.55.0
+In-Reply-To: <cover.1797725557.git.geliang@kernel.org>
+References: <cover.1797725557.git.geliang@kernel.org>
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -56,322 +58,122 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-This series adds MSG_ZEROCOPY support for MPTCP sockets, allowing
-userspace to transmit data without intermediate kernel copies, and
-provides corresponding selftests to exercise the new path.
+From: Geliang Tang <tanggeliang@kylinos.cn>
 
-v17:
- - drop the "widen data frag fields to u32" patch: the zerocopy dfrag
-   size is now capped, the u16 fields suffice.
- - patch 3: rework the zerocopy dfrag layout. A new struct
-   mptcp_zcopy_frag embeds mptcp_data_frag and holds a variable-length
-   skb_frag_t vector. One dfrag covers a whole send burst across
-   folios and iovec segments, so a burst needs one allocation and one
-   ubuf reference instead of one per folio run.
- - patch 3: cap a zerocopy dfrag by MAX_SKB_FRAGS pages,
-   MPTCP_SEND_BURST_SIZE bytes and the remaining send buffer, keeping
-   at least one page for progress.
- - patch 3: partial acks walk the frag vector (mptcp_zcopy_trim) to
-   release the acked page references and the send-buffer charge,
-   instead of recomputing the charge from dfrag->offset.
- - patch 3: append the frag vector to the subflow skb in one pass
-   (mptcp_zcopy_append); copied data keeps skb_can_coalesce().
- - patch 3: report the copy fallback with net_zcopy_complete()
-   instead of clearing uarg->zerocopy by hand.
- - Remove the RECVERR fixes, ICMP error forwarding and the sockopt
-   errqueue selftest (v16 patches 8-12) from this series.
+In mptcp_sendmsg_frag(), tcp_sk(ssk) is called multiple times. Introduce
+a local variable 'tp' to hold the tcp_sock pointer and use it throughout
+the function.
 
-v16:
- - merge the two cleanup patches into one.
- - drop the skbuff patch: the zerocopy flag race is avoided in MPTCP
-   instead.
- - patch 4, address the AI review comments:
-   - charge the pages a zerocopy dfrag spans to the msk send budget,
-     so small writes can not pin far more pages than sk_sndbuf allows.
-   - fall back to copy for folios larger than 4 GiB and for non
-     user-backed iterators.
-   - use skb_fill_page_desc_noacc() for zerocopy frags, no pfmemalloc
-     sensing on user pages.
-   - clear uarg->zerocopy only when the ubuf is not shared with an
-     earlier send, avoiding the race with in-flight completions.
- - patch 5: annotate the setsockopt_seq write with WRITE_ONCE and the
-   lockless read in subflow_syn_recv_sock() with READ_ONCE.
- - https://patchwork.kernel.org/project/mptcp/cover/cover.1796884991.git.tanggeliang@kylinos.cn/
+Also the local variable 'subflow' is already defined in it, but some
+places still use mptcp_subflow_ctx(ssk) to get the subflow context. Use
+'subflow' instead to avoid the repeated calls.
 
-v15:
- - patch 4 replaced: drop the skbuff factor-out, the coalesce helper
-   is now private (mptcp_skb_can_coalesce, patch 6). The new patch 4
-   avoids the RMW on uarg->zerocopy in msg_zerocopy_complete(), so a
-   concurrent COPIED clear can not be lost.
- - patch 6, address the AI review comments:
-   - charge all base pages spanned by a new zerocopy frag, so
-     truesize never falls below the data length.
-   - normalize page pinning errors to -EFAULT.
-   - look up the tail ubuf from the rtx_queue, not first_pending,
-     so reuse works after the dfrags are pushed.
-   - clear uarg->zerocopy only when data was actually copied, so a
-     failed send does not taint a reused ubuf.
- - patch 8: the probe saves errno before close() and uses KSFT_SKIP
-   from kselftest.h.
- - new patches 10-11: fix RECVERR disable racing with the errqueue
-   splice, and keep RECVERR setsockopt on the msk path during
-   fallback.
- - new patch 14: check the RECVERR errqueue in mptcp_sockopt, with
-   an nft rule rejecting SYNs with ICMP.
- - https://patchwork.kernel.org/project/mptcp/cover/cover.1796872674.git.tanggeliang@kylinos.cn/
+This improves code readability, with no functional change.
 
-v14:
- - new patch 5: widen data frag fields to u32. v13 patches 5-10
-   become 6-11.
- - patch 6:
-   - batch GUP, one dfrag per folio run, folio_put_refs().
-   - drop the U16_MAX clamp and the large-page downgrade.
-   - charge only overhead to protocol memory, reduce sk_wmem_queued
-     on partial acks.
-   - refuse skb reuse when pure state disagrees with NETIF_F_SG.
-   - drop the send-side zerocopy clear, the stack reports COPIED.
-   - reuse the tail dfrag's ubuf across sendmsg calls.
- - patch 8: probe exits 4 only for missing features, other errors
-   fail. Run the sg off round for TCP too.
- - patch 9: drop kallsyms/caller-ns probes, check ip tool, cd to the
-   script dir, run TCP before MPTCP, per-run TAP output.
- - patch 11: read RECVERR from the subflow. MP_JOIN errors are
-   dropped, not kept.
- - https://patchwork.kernel.org/project/mptcp/cover/cover.1796808587.git.tanggeliang@kylinos.cn/
+Suggested-by: Paolo Abeni <pabeni@redhat.com>
+Signed-off-by: Geliang Tang <tanggeliang@kylinos.cn>
+---
+ net/mptcp/protocol.c | 25 ++++++++++++-------------
+ 1 file changed, 12 insertions(+), 13 deletions(-)
 
-v13:
- - new patches 2, 9, 10.
- - patch 5, address the AI review comments:
-   - check NETIF_F_SG in zc: non-SG subflows schedule memory and
-     report SO_EE_CODE_ZEROCOPY_COPIED.
-   - compare skb_zcopy(skb) with dfrag->ubuf in the reuse check.
-   - use __skb_can_coalesce_netmem() (patch 4) to coalesce
-     contiguous zerocopy slices.
-   - pair sk_wmem_schedule() with sk_mem_charge(), uncharge in
-     dfrag_clear().
-   - simplify the fastopen check, drop the unused ubuf parameter.
-   - commit message: add downgrade cases, U16_MAX clamp and
-     accounting rules.
- - patches 7-8 update selftests.
- - https://patchwork.kernel.org/project/mptcp/cover/cover.1796798997.git.tanggeliang@kylinos.cn/
-
-v12:
- - patch 3:
-   Add 'truesize' variable to unify skb memory accounting - use PAGE_SIZE
-   only for new zerocopy frags, otherwise use copy length.
-   Moved tcp_wmem_schedule() inside 'if (!dfrag->ubuf)' block, eliminating
-   the zerocopy fallback clearing path.
-   Changed skb_zcopy_set() to unconditional call; PURE_ZEROCOPY flag and
-   zc set only when NETIF_F_SG is supported.
-   Added sk_wmem_schedule() check in mptcp_sendmsg_zerocopy_iter() to
-   prevent memory limit bypass.
-   Extended MSG_FASTOPEN condition with inet_test_bit(DEFER_CONNECT) to
-   cover deferred connect path.
- - patch 6:
-   Split MPTCP capability probe into separate IPv4 and IPv6 checks with
-   individual SKIP messages.
- - patch 7:
-   Simplified msg_zerocopy.sh wrapper by removing local capability check.
- - https://patchwork.kernel.org/project/mptcp/cover/cover.1796019473.git.tanggeliang@kylinos.cn/
-
-v11:
-- patch 3:
-  Simplified tcp_wmem_schedule handling by calling it only for non-zerocopy
-  dfrags, eliminating the NETIF_F_SG fallback path that cleared zerocopy
-  via uarg_to_msgzc()->zerocopy = 0.
-  Pass zc ? ubuf : NULL to mptcp_sendmsg_fastopen instead of always passing
-  ubuf.
-- patch 7:
-  Added MPTCP zerocopy support check to msg_zerocopy.sh wrapper script
-  before executing the net selftest.
-  Added ../msg_zerocopy.sh to TEST_INCLUDES for out-of-tree builds.
-  Added CONFIG_DUMMY=y to config file.
-- https://patchwork.kernel.org/project/mptcp/cover/cover.1795783388.git.tanggeliang@kylinos.cn/
-
-v10:
-- patch 3:
-  Refactored tcp_wmem_schedule error handling to eliminate duplicate
-  tcp_remove_empty_skb() calls by consolidating the error path.
-  Added NETIF_F_SG capability check to disable zerocopy when scatter-gather
-  is not supported.
-  Added PAGE_SIZE > U16_MAX + 1 check to disable zerocopy on large-page
-  architectures.
-  Changed memory accounting to use a local zc flag instead of calling
-  skb_zcopy_pure() directly.
-  Removed sk_wmem_schedule check for zerocopy dfrag allocation path.
-- patch 5:
-  Added MPTCP mentions in additional documentation sections (error format
-  and loopback implementation).
-- patch 6:
-  Added check_mptcp_support() helper to probe MPTCP and zerocopy support
-  before running tests.
-  Added "check" test option for capability detection.
-  Improved shell script to conditionally run MPTCP tests based on support
-  detection.
-  Reordered protocol list in usage message.
-- patch 7:
-  Changed msg_zerocopy.sh from a symlink to a proper script that sources
-  mptcp_lib.sh and calls mptcp_lib_check_mptcp before executing the net
-  selftest.
-  Added CONFIG_DUMMY=y to config file.
-  Changed Makefile to use $(LINK.c) instead of $(CC) for proper linking.
-- https://patchwork.kernel.org/project/mptcp/cover/cover.1795753727.git.tanggeliang@kylinos.cn/
-
-v9:
-- drop "ipv4: fix uninitialized memory in zerocopy cmsg".
-- patch 3:
-  The dfrag memory accounting now uses PAGE_SIZE for zerocopy dfrags
-  instead of the actual data length, and sk_wmem_schedule checks are
-  skipped for zerocopy paths.
-  A page reference leak was fixed when iov_iter_get_pages2 returns zero.
-  mptcp_sendmsg_fastopen helper now accepts and forwards the ubuf
-  parameter.
-  Error handling has been improved by using uarg_to_msgzc()->zerocopy = 0
-  instead of net_zcopy_put_abort, and the success path now checks ubuf
-  directly rather than the zc flag.
-  Additionally, MSG_FASTOPEN flag clearing is handled separately from the
-  SOCK_ZEROCOPY check.
-- patch 4:
-  mptcp_setsockopt_sol_socket_zerocopy helper now increments the setsockopt
-  sequence counter and iterates through all subflows, setting SOCK_ZEROCOPY
-  on each one and updating their setsockopt_seq values.
-  Additionally, sync_socket_options has been updated to synchronize the
-  SOCK_ZEROCOPY flag to keep subflows consistent with the msk.
-- patch 5:
-  Documentation has been updated to reflect MPTCP support in the
-  msg_zerocopy guide.
-- patch 6:
-  add mptcp support for selftests msg_zerocopy.c.
-- https://patchwork.kernel.org/project/mptcp/cover/cover.1795591278.git.tanggeliang@kylinos.cn/
-
-v8:
-- Add pg_off + pg_len overflow check in mptcp_sendmsg_zerocopy_iter() to
-  cap the sum at U16_MAX, preventing silent wraparound in dfrag->offset
-  during partial ACK processing.
-- Reorder kzalloc_obj() before sk_wmem_schedule() to eliminate erroneous
-  sk_forward_alloc_add() on allocation failure path.
-- Update caller to handle -EAGAIN/-ENOMEM by jumping to wait_for_memory,
-  preserving blocking socket semantics.
-- Refactor wait_for_completions_zc() to use clock_gettime(CLOCK_MONOTONIC)
-  instead of loop counter, preventing premature exit when poll() returns
-  immediately after shut_wr().
-- Add retry loop in do_sendmsg_zc() to handle short writes from
-  sendmsg(MSG_ZEROCOPY).
-- Skip wait_for_completions_zc() when size is 0 to avoid 5-second stall on
-  MPTFO transfers.
-- https://patchwork.kernel.org/project/mptcp/cover/cover.1795421388.git.tanggeliang@kylinos.cn/
-
-v7:
-- Add the pg_len / pg_off defensive truncation directly inside
-  mptcp_sendmsg_zerocopy_iter() (the new helper in patch 5). When
-  iov_iter_get_pages2() returns more than U16_MAX bytes, the excess
-  is reverted from the iov_iter so the next iteration picks it up
-  cleanly. When the page offset exceeds U16_MAX (on 256KB-page
-  kernels like PowerPC and Hexagon), the call returns -EFAULT
-  instead of silently truncating. The non-zerocopy path is left
-  untouched.
-- Refactor mptcp_sendmsg_zerocopy_iter() to return the per-iteration
-  byte count as ssize_t so the caller can simply accumulate via
-  copied += ret; this drops a ssize_t *copied out-parameter.
-- Clean up and fix the zerocopy completion path in mptcp_connect.c
-- https://patchwork.kernel.org/project/mptcp/cover/cover.1784260668.git.tanggeliang@kylinos.cn/
-
-v6:
-- Add patch 2 to widen offset field in struct mptcp_data_frag from u16 to
-  u32 to support page sizes up to 4GB on architectures with large page
-  sizes (256KB on PowerPC and Hexagon). This prevents offset wrap-around
-  when page fragment offset exceeds 65535.
-- Add patch 5 to fix uninitialized memory leak in IPv4 error queue
-  handling for zerocopy completion notifications. Add early check for
-  SO_EE_ORIGIN_ZEROCOPY in ipv4_datagram_support_cmsg() to prevent
-  reading uninitialized memory from ip_hdr(skb)->saddr.
-- Refactor zerocopy completion notification draining logic in selftests.
-  Extract process_zc_cmsg() helper to process individual control messages.
-  Extract drain_errqueue() helper to handle error queue draining.
-  Simplify wait_for_zc_completions() main loop from 6 levels to 3 levels.
-  Move variables to their actual usage scope for better maintainability.
-- Use batched polling (200ms intervals with 5s total timeout) to drain
-  completion notifications for large transfers that may generate multiple
-  completion events.
-- Parse error queue messages to verify all sent data has been ACKed before
-  breaking the completion loop.
-- Reset msg_controllen each iteration of the inner reap loop to prevent
-  truncation of control messages.
-- Use >= instead of > in the MPTFO size adjustment so file_size reaches 0
-  when the whole file is sent via fast open.
-- https://patchwork.kernel.org/project/mptcp/cover/cover.1784188064.git.tanggeliang@kylinos.cn/
-
-v5:
-- A new patch to align struct mptcp_data_frag to 8 bytes on 32-bit.
-- Prevent coalescing of dfrags with different ubuf instances into the same
-  subflow skb to avoid premature completion notifications.
-- Return -EFAULT instead of -EAGAIN when iov_iter_get_pages2() returns 0
-  to properly signal iterator exhaustion.
-- Account for dfrag metadata overhead in sk_wmem_queued_add() to prevent
-  bypassing socket memory limits.
-- Widen data_len field from u16 to u32 to prevent truncation on 64KB-page
-  kernels (ARM64, PPC64).
-- In selftests, use batched polling (200ms intervals with 5s total timeout)
-  to drain completion notifications for large transfers that may generate
-  multiple completion events.
-- https://patchwork.kernel.org/project/mptcp/cover/cover.1784113088.git.tanggeliang@kylinos.cn/
-
-v4:
-- two more cleanups, patch 2 and patch 7.
-- net/mptcp/protocol.c, mptcp_sendmsg_frag(): pull the type-mismatch
-  check out of the if (can_coalesce) block and use the standard
-  skb_zcopy_pure() helper; mptcp_sendmsg_zerocopy_iter() now
-  calls iov_iter_revert() before put_page() in the kzalloc failure
-  path so a retry starts from the same iterator offset.
-- tools/testing/selftests/net/mptcp/mptcp_connect.c, copyfd_io_zc():
-  reset msg_controllen each iteration of the inner reap loop using a
-  do {} while block; use >= instead of > in the MPTFO size
-  adjustment so file_size reaches 0 when the whole file is sent via
-  fast open.
-- https://patchwork.kernel.org/project/mptcp/cover/cover.1783992745.git.tanggeliang@kylinos.cn/
-
-v3:
-- Force fresh skb when mixing zerocopy and kernel-copy fragments.
-- Simplify zero-copy availability check by using SOCK_ZEROCOPY flag
-  directly.
-- Validate SO_ZEROCOPY value in setsockopt and avoid affecting
-  fallback subflow.
-- In selftests, drain MPTFO partial data, use poll+recvmsg for completion
-  notifications with timeout, and verify getsockopt round-trip.
-- https://patchwork.kernel.org/project/mptcp/cover/cover.1783913332.git.tanggeliang@kylinos.cn/
-
-v2:
-- patch 2, never mix PURE_ZEROCOPY frags with kernel-copy frags in the
-  same skb; handle fallback, return values.
-- patch 3, a new patch to handle SO_ZEROCOPY in setsockopt.
-- patch 4, set SO_ZEROCOPY, handle listen_mode, error queue.
-- https://patchwork.kernel.org/project/mptcp/cover/cover.1783821830.git.tanggeliang@kylinos.cn/
-
-v1:
-- https://patchwork.kernel.org/project/mptcp/cover/cover.1783774784.git.tanggeliang@kylinos.cn/
-
-Geliang Tang (6):
-  mptcp: use local variables tp and subflow in sendmsg_frag
-  mptcp: remove redundant orig_offset in carve_data_frag
-  mptcp: add MSG_ZEROCOPY support
-  mptcp: handle SO_ZEROCOPY in setsockopt
-  selftests: net: msg_zerocopy: add MPTCP support
-  selftests: mptcp: cover msg_zerocopy test
-
- Documentation/networking/msg_zerocopy.rst     |   8 +-
- net/mptcp/protocol.c                          | 353 ++++++++++++++++--
- net/mptcp/protocol.h                          |   1 +
- net/mptcp/sockopt.c                           |  30 +-
- net/mptcp/subflow.c                           |   2 +-
- tools/testing/selftests/net/mptcp/.gitignore  |   1 +
- tools/testing/selftests/net/mptcp/Makefile    |   7 +-
- tools/testing/selftests/net/mptcp/config      |   1 +
- .../selftests/net/mptcp/msg_zerocopy.sh       |  35 ++
- tools/testing/selftests/net/msg_zerocopy.c    |  37 ++
- tools/testing/selftests/net/msg_zerocopy.sh   |  48 ++-
- 11 files changed, 481 insertions(+), 42 deletions(-)
- create mode 100755 tools/testing/selftests/net/mptcp/msg_zerocopy.sh
-
+diff --git a/net/mptcp/protocol.c b/net/mptcp/protocol.c
+index 14fca55d4619..fbc0b1700206 100644
+--- a/net/mptcp/protocol.c
++++ b/net/mptcp/protocol.c
+@@ -1458,6 +1458,7 @@ static int mptcp_sendmsg_frag(struct sock *sk, struct sock *ssk,
+ 	u64 data_seq = dfrag->data_seq + info->sent;
+ 	int offset = dfrag->offset + info->sent;
+ 	struct mptcp_sock *msk = mptcp_sk(sk);
++	struct tcp_sock *tp = tcp_sk(ssk);
+ 	bool zero_window_probe = false;
+ 	struct mptcp_ext *mpext = NULL;
+ 	bool can_coalesce = false;
+@@ -1486,8 +1487,7 @@ static int mptcp_sendmsg_frag(struct sock *sk, struct sock *ssk,
+ 	/* Once the infinite mapping is sent, the MSS no longer includes its DSS
+ 	 * option: send it in a single segment.
+ 	 */
+-	if (unlikely(mptcp_subflow_ctx(ssk)->send_infinite_map &&
+-		     !mptcp_subflow_ctx(ssk)->old_data_pending))
++	if (unlikely(subflow->send_infinite_map && !subflow->old_data_pending))
+ 		copy = info->mss_now;
+ 
+ 	/* after a fallback, the subflow got all data below snd_nxt already */
+@@ -1507,14 +1507,14 @@ static int mptcp_sendmsg_frag(struct sock *sk, struct sock *ssk,
+ 		mpext = mptcp_get_ext(skb);
+ 		if (!mptcp_skb_can_collapse_to(data_seq, skb, mpext)) {
+ 			TCP_SKB_CB(skb)->eor = 1;
+-			tcp_mark_push(tcp_sk(ssk), skb);
++			tcp_mark_push(tp, skb);
+ 			goto alloc_skb;
+ 		}
+ 
+ 		i = skb_shinfo(skb)->nr_frags;
+ 		can_coalesce = skb_can_coalesce(skb, i, dfrag->page, offset);
+ 		if (!can_coalesce && i >= READ_ONCE(net_hotdata.sysctl_max_skb_frags)) {
+-			tcp_mark_push(tcp_sk(ssk), skb);
++			tcp_mark_push(tp, skb);
+ 			goto alloc_skb;
+ 		}
+ 
+@@ -1561,7 +1561,7 @@ static int mptcp_sendmsg_frag(struct sock *sk, struct sock *ssk,
+ 	 */
+ 	if (unlikely(before64(data_seq, msk->snd_nxt) &&
+ 		     !test_bit(MPTCP_JOINED, &msk->flags) &&
+-		     after(tcp_sk(ssk)->snd_una, subflow->opt_ack_seq))) {
++		     after(tp->snd_una, subflow->opt_ack_seq))) {
+ 		tcp_remove_empty_skb(ssk);
+ 		MPTCP_INC_STATS(sock_net(ssk), MPTCP_MIB_FALLBACKFAILED);
+ 		subflow->reset_transient = 0;
+@@ -1592,14 +1592,14 @@ static int mptcp_sendmsg_frag(struct sock *sk, struct sock *ssk,
+ 	skb->truesize += copy;
+ 	sk_wmem_queued_add(ssk, copy);
+ 	sk_mem_charge(ssk, copy);
+-	WRITE_ONCE(tcp_sk(ssk)->write_seq, tcp_sk(ssk)->write_seq + copy);
++	WRITE_ONCE(tp->write_seq, tp->write_seq + copy);
+ 	TCP_SKB_CB(skb)->end_seq += copy;
+ 	tcp_skb_pcount_set(skb, 0);
+ 
+ 	/* old data mapped again: no fallback until acked with MPTCP opts */
+ 	if (unlikely(before64(data_seq, msk->snd_nxt))) {
+-		mptcp_subflow_ctx(ssk)->old_data_end = tcp_sk(ssk)->write_seq;
+-		mptcp_subflow_ctx(ssk)->old_data_pending = 1;
++		subflow->old_data_end = tp->write_seq;
++		subflow->old_data_pending = 1;
+ 	}
+ 
+ 	/* on skb reuse we just need to update the DSS len */
+@@ -1611,7 +1611,7 @@ static int mptcp_sendmsg_frag(struct sock *sk, struct sock *ssk,
+ 
+ 	memset(mpext, 0, sizeof(*mpext));
+ 	mpext->data_seq = data_seq;
+-	mpext->subflow_seq = mptcp_subflow_ctx(ssk)->rel_write_seq;
++	mpext->subflow_seq = subflow->rel_write_seq;
+ 	mpext->data_len = copy;
+ 	mpext->use_map = 1;
+ 	mpext->dsn64 = 1;
+@@ -1622,7 +1622,7 @@ static int mptcp_sendmsg_frag(struct sock *sk, struct sock *ssk,
+ 
+ 	if (zero_window_probe) {
+ 		MPTCP_INC_STATS(sock_net(ssk), MPTCP_MIB_WINPROBE);
+-		mptcp_subflow_ctx(ssk)->rel_write_seq += copy;
++		subflow->rel_write_seq += copy;
+ 		mpext->frozen = 1;
+ 		if (READ_ONCE(msk->csum_enabled))
+ 			mptcp_update_data_checksum(skb, copy);
+@@ -1634,11 +1634,10 @@ static int mptcp_sendmsg_frag(struct sock *sk, struct sock *ssk,
+ 		mptcp_update_data_checksum(skb, copy);
+ 
+ 	/* the infinite map implies a fallback: wait for old data acks */
+-	if (mptcp_subflow_ctx(ssk)->send_infinite_map &&
+-	    !mptcp_subflow_ctx(ssk)->old_data_pending)
++	if (subflow->send_infinite_map && !subflow->old_data_pending)
+ 		mptcp_update_infinite_map(msk, ssk, mpext);
+ 	trace_mptcp_sendmsg_frag(mpext);
+-	mptcp_subflow_ctx(ssk)->rel_write_seq += copy;
++	subflow->rel_write_seq += copy;
+ 
+ 	/* if this is the last chunk of a dfrag with MSG_EOR set,
+ 	 * mark the skb to prevent coalescing with subsequent data.
 -- 
 2.55.0
 
