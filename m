@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797764790;
-	b=kXAxBcsM3t44g9cwr2QAO2trv2/E48pu3jeOwrRi/n6CNGDULOt/f4S749J5CQcbwmga
-	 m0W6/OK//Gnwy92M2lRjXLup588PAaxfJLj68rZACqSm3ldwdzhRlO/fsa1R54TyAakOi
-	 nvP/Ij8fKlk6FqcI7zWIK633FF2rO7vigRK0lWE4T8qTDhv/pDgHWCyP7ea/VB7QRG1DN
-	 zIxbXl315GyJ1a2fp2dgtKKBt0EotJNAZ1XGXR6r6deR6l/rgtFKajRjOzkakbMvTNq8X
-	 sUtmLmalrn4sVz3y/EHtq1Yx+yYorTpumCOeVx/XWvaUUo62IitCrF/AzmyVCeo4Lxg==
+	t=1797765446;
+	b=tc3msyt5HXoNYVGeLhDIFwadSfooVfjNLEEl+sqcp1hyBsXXv+yBo1dz8pZ5EsEE8/jU
+	 30lleeGIijJcQeh+P8/I17IFqLBLTP0tljRN1jhcLG47WlySGriKiwktFRpBE+xJtZEsF
+	 asOyZE++d9aROGcxkitt6x28hVbDTAs0lrd5pREFHV0iRFnNYI/Q2FSYQK5H7QAo9n5H2
+	 zY67uB0BuiSVUy4ot770jZS5kRpLajpbuxyKo+1xOCaGi+JMeBzypTaG4NwzXN4tHITkU
+	 S8Thkgqq2uoNfVXSstmoOM/5hwVUCJ88681eZSylIxqGKq49pbGJVR2h76jskR0v3Cw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797764790;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797765446;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=TyTCYfPcihKaMDQg4C73aq2+DYVfpK9FWFq8Vc9S+Jo=;
-	b=jt21ruxxNsNFOEYmKdHnyTREwSi0Ny0/lC6GaWUk3psVZhLjItah6ISOl14QY6OKoCcT
-	 XwxA1UdSUlXSLjJ0XwBwgWxd+1FDq0IX6SRzRbnaZXn9CDRJjUR1JYiY7KYacI8v1l5EF
-	 7TLILBliewJvlxZoQR30ka70pgcmSStsTm/C4wahcQXCItT1m+d8zFm0eIwDbzt5X9HkM
-	 EjkTx5rkifRkhNKMpsTflgJho4rqOp8mW8O3SWOPN3ohEw1b83ZwYodWqNMFHYnNH30dv
-	 G5XphdLWSg2NDWSZbuBoXtgzWF73JQnTtmFkD1ZIqhiTzFnk9B+UCF8Dc5M+O/owJog==
+	bh=WjKdHuJZ32CQwMM6njp6smqkLiCcyZnScJxqlNiP1+I=;
+	b=YdIVfe6OJ2kMltyphDOCc9nOdKCIptCMKPG0qLew9ADiFW9NnD4vGiYFYyNgRAYGgEsh
+	 jjE/eeW8UUfc4hxYgHc+hdmAG427ijwdf9mpe7iIRW9mq3z21uD5KpJYQFd3LbbnNiLSD
+	 MMMrHqHx+Tw+d50zSVHWYTW49dH+IIS7iRqE2rk26YnANXEKW+VRgl6elD4LTtzVRmHd0
+	 OdJv8WENw5v1PU+BOUKPTfyt/fTUCJiuh71tSe/YyfpT+hekuVkLhwxLXyF/Xg3YR8hDc
+	 WqKP98LI21RtyhxPU1IquTflmfJXeDLLF/Z7xvEAgGmcUay/jGAiK+MB3CQ91EMH1oQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m7J5HDED;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="TNv/4dXH";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9264606A325
-	for <mptcp@lists.linux.dev>; Sun, 20 Dec 2026 11:06:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE478606A31A
+	for <mptcp@lists.linux.dev>; Sun, 20 Dec 2026 11:17:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m7J5HDED
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 260BE1F000D9;
-	Sun, 20 Dec 2026 11:06:30 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TNv/4dXH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3BE3C1F000D9;
+	Sun, 20 Dec 2026 11:17:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797764790;
-	bh=TyTCYfPcihKaMDQg4C73aq2+DYVfpK9FWFq8Vc9S+Jo=;
+	s=k20260515; t=1797765446;
+	bh=WjKdHuJZ32CQwMM6njp6smqkLiCcyZnScJxqlNiP1+I=;
 	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=m7J5HDEDf8KCy5W/Ao7cEshnlU3CBQFv1RA08qs9LrA5HnKaMMXQXRvUD9kSozcFM
-	 sTOwQRztPJTOMlKxqS4vgJwI3glxzbaJE3PQX6S5OBTqZFEkJn3ExMB/QymhXYLK3k
-	 km8Q9Jl+wUXDGMF02P/whxWQLPV1fyCF1eAqDgNF3VaYLfd19nFAGWzbdyhWLsA2F7
-	 ptbp4k3J7b5QBIntemgB2tdVG8uOBdtcETF+2H2TpXbERFWO4xNdcqqSuoWDOrPXNn
-	 sjxgMqg8Or8+oUJXlNTTi/dR7GXIQXDsx3iF73NY80xCDbG5dEJRKAjcmV4aW0KFbM
-	 azyl7uRXPBD+A==
-Message-ID: <sashiko-outbox-280281@kernel.org>
+	b=TNv/4dXH25CNBIL8AaPNLbgFEQgZu23uwRb0QuqET4dtvlmBb3Q4NQDeKgYyz1lYB
+	 qj/Jpg9zrOEEJPR8ZGN/xF+UClMtv3jAfPIoC5iCdXZF6Sjog3z4SJ8Azy2vMOaNtj
+	 QibyXVwlj+vfrZV/4Oia9HAGmOXTZKTu5rHmoXpg7G7Uhii6T+T+QCmF+lbP3bBIfB
+	 dfDaBv1Es3YitzcFQN079OjaMVmNmn5CEDYxNnnHm8dyQf+M75BrAJ3loaXFN8yD/Y
+	 52IIFd94nlg0l5wrckViSTXmvdSrzY5trdj/2Tvtb5XVkFpt+CoA49G81xd/GXeB1M
+	 VNgj+n6olgWcA==
+Message-ID: <sashiko-outbox-280298@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH mptcp-next v6 3/3] mptcp: options: reset parsing in case
- of invalidity
+Subject: Re: [PATCH mptcp-net mptcp-next v5 1/7] mptcp: pm: kernel: no endp
+ used before fully estab
 Reply-To: sashiko-reviews@lists.linux.dev
 To: =?utf-8?b?TWF0dGhpZXUgQmFlcnRzIChOR0kwKQ==?= <matttbe@kernel.org>, "MPTCP
  Linux" <mptcp@lists.linux.dev>
-In-Reply-To: <20261220-mptcp-mib-inval-opt-v6-3-3237397e8bf6@kernel.org>
-References: <20261220-mptcp-mib-inval-opt-v6-0-3237397e8bf6@kernel.org>
- <20261220-mptcp-mib-inval-opt-v6-3-3237397e8bf6@kernel.org>
+In-Reply-To: <20261220-mptcp-reset-mpj-early-v5-1-cfe29618da22@kernel.org>
+References: <20261220-mptcp-reset-mpj-early-v5-0-cfe29618da22@kernel.org>
+ <20261220-mptcp-reset-mpj-early-v5-1-cfe29618da22@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: mptcp@lists.linux.dev
@@ -61,75 +61,69 @@ List-Unsubscribe: <mailto:mptcp+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 20 Dec 2026 11:06:29 +0000
+Date: Sun, 20 Dec 2026 11:17:25 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] mptcp: options: unvalidated and order-dependent DSS with
-  MP_CAPABLE ACK
+- [Medium] mptcp: use mptcp_is_fully_established() in
+  mptcp_pm_nl_add_addr_received()
 --
 
-commit 5e81bdd1403770094b81a14c1dd29fbc36b3c17d
+commit bf8e68077d18f160ef84345bbb86474740ac313b
 Author: Matthieu Baerts (NGI0) <matttbe@kernel.org>
 
-mptcp: options: reset parsing in case of invalidity
+mptcp: pm: kernel: no endp used before fully estab
 
-This commit changes mptcp_parse_option() to return false on invalid MPTCP
-options and resets mp_opt->status in mptcp_get_options() to drop any
-previously parsed options from the same packet.
+This commit adds an early return in mptcp_pm_nl_add_addr_received() when
+msk->fully_established is not set, so endpoints are not marked as used
+before subflows can be created.
 
-> diff --git a/net/mptcp/options.c b/net/mptcp/options.c
-> index 0243586c541f2..2d7fb820938f7 100644
-> --- a/net/mptcp/options.c
-> +++ b/net/mptcp/options.c
+> diff --git a/net/mptcp/pm_kernel.c b/net/mptcp/pm_kernel.c
+> index 47c6ccb0a29e4..95810e835b6fb 100644
+> --- a/net/mptcp/pm_kernel.c
+> +++ b/net/mptcp/pm_kernel.c
+> @@ -675,6 +675,11 @@ static void mptcp_pm_nl_add_addr_received(struct mpt=
+cp_sock *msk)
+>  	remote =3D msk->pm.remote;
+>  	mptcp_pm_announce_addr(msk, &remote, true);
+>  	mptcp_pm_addr_send_ack(msk);
+> +
+> +	/* No subflows can be created yet: don't mark endpoints as used */
+> +	if (!READ_ONCE(msk->fully_established))
+> +		return;
 
-[ ... ]
+[Severity: Medium]
+Should this check mptcp_is_fully_established(sk) instead of
+READ_ONCE(msk->fully_established)?
 
-> @@ -485,9 +480,12 @@ void mptcp_get_options(const struct sock *sk, const =
-struct sk_buff *skb,
->  				return;
->  			if (opsize > length)
->  				return;	/* don't parse partial options */
-> -			if (opcode =3D=3D TCPOPT_MPTCP)
-> -				mptcp_parse_option(sk, skb, ptr, opsize,
-> -						   mp_opt);
-> +			if (opcode =3D=3D TCPOPT_MPTCP &&
-> +			    !mptcp_parse_option(sk, skb, ptr, opsize, mp_opt)) {
-> +				/* invalid option, drop previously parsed opt */
-> +				*(u32 *)&mp_opt->status =3D 0;
-> +				return;
-> +			}
->  			ptr +=3D opsize - 2;
->  			length -=3D opsize;
->  		}
+__mptcp_subflow_connect() gates subflow creation on
+mptcp_is_fully_established(sk), which also requires
+inet_sk_state_load(sk) =3D=3D TCP_ESTABLISHED (the same check used in
+mptcp_pm_create_subflow_or_signal_addr()).
 
-[Severity: Low]
-Can a malformed DSS option placed after an MP_CAPABLE ACK still bypass the
-status reset here?
+When msk->fully_established is true while sk->sk_state is not
+TCP_ESTABLISHED, fill_local_addresses_vec() still clears bits in
+msk->pm.id_avail_bitmap and increments msk->pm.local_addr_used, and
+__mptcp_subflow_connect() then fails with -ENOTCONN without restoring them:
 
-In mptcp_parse_option(), the MPTCPOPT_DSS case breaks and returns true
-immediately when OPTION_MPTCP_MPC_ACK is already set:
+mptcp_worker()                    softirq
+lock_sock(sk)  /* TCP_SYN_SENT */
+                                  subflow_finish_connect()
+                                    mptcp_propagate_state()
+                                      set MPTCP_SYNC_STATE
+                                  check_fully_established()
+                                    msk->fully_established =3D true
+                                    queue ADD_ADDR_RECEIVED
+mptcp_pm_nl_add_addr_received()
+  fill_local_addresses_vec()
+  __mptcp_subflow_connect()  <-- -ENOTCONN (still TCP_SYN_SENT)
+release_sock(sk)
+  __mptcp_sync_state(..., TCP_ESTABLISHED)
 
-net/mptcp/options.c:mptcp_parse_option() {
-    ...
-	case MPTCPOPT_DSS:
-		/* valid, but ignored: e.g. 3rd ACK from multipath-tcp.org */
-		if (mp_opt->suboptions & OPTION_MPTCP_MPC_ACK)
-			break;
-    ...
-}
-
-Because that early break happens before the opsize checks against
-TCPOLEN_MPTCP_DSS_BASE and expected_opsize, a truncated or size-mismatched
-DSS after an MP_CAPABLE ACK skips MPTCP_MIB_OPTINVALID accounting and leaves
-the MP_CAPABLE ACK accepted in mp_opt->status.
-
-In the reverse order (a valid DSS before an MP_CAPABLE ACK), the
-MPTCPOPT_MP_CAPABLE case rejects OPTION_MPTCP_DSS because it only allows
-OPTION_MPTCP_RM_ADDR, which increments MPTCP_MIB_OPTINVALID and wipes
-mp_opt->status, causing fallback to plain TCP even though MP_CAPABLE ACK
-followed by DSS is accepted.
+Those endpoints remain permanently unavailable once the connection reaches
+TCP_ESTABLISHED.  The same mismatch also occurs in half-closed or closing
+states where msk->fully_established stays true.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261220-mptcp-mib-=
-inval-opt-v6-0-3237397e8bf6@kernel.org?part=3D3
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261220-mptcp-rese=
+t-mpj-early-v5-0-cfe29618da22@kernel.org?part=3D1
