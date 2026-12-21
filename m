@@ -1,56 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797860328;
-	b=rlXsg0T+Ukro41vMd+jSSuWF2DYTcozYZklErJapxgn5nB1LS0WIUbpD5tC+fecdDM6E
-	 Gd9QOFBbkyiZI2rUSM6+e88IQm6LigUQ3y4FMdKI70TZiUbzbHCglqnOat+TEWDA6exph
-	 Aijvw4gFrZS/0dzbwFvfE+JVCU+cBKkspizk3BMq82rBINjZSNpw/ryWO1FZDEcE7iGLR
-	 dVR58XN6HMVfy+/v0/tYm0MgvvtcbnahuxW8XT33OISLEsgKmVho1IRDTp5IFc+TM1Q+j
-	 8lYUkMR9+7uKouz1pTI99obzU1BzHj7iQVF9l4u6YEQw3939+WF9aSl3SYkbw7AlD0g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797860328;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=FPF3KHE/mn9qHfleWF9DLPEr+TU+HLpppOvTKec8x38=;
-	b=dKVA5vLL4kzykT3sfRuy4MJ8H24ca6bOTnAT8oGR4u+mWy8Vp2xZ8j3o2cmlb+yIGX/d
-	 sYwCstOnUvW/O+TyrZXHMALiLrfBzhg9mRLBXL75nNk9bWE/9vt5JMh0+RY25RJYFfZoS
-	 pibUhtfDVofSzfY9LlBQgC+Suh14S1Y6A4RnfwsHLxJx8lvxkmadakyADzCwLaJGI4/uq
-	 NiYiK9MSZTcmjucVkT9aV4rqTsUayODrby+pLXjLRScRzoXORoYRXHzjgwpqE1Izo2qDJ
-	 /7vRP/UqMMCtwTYO+FAYllkHEW7kqlN9xaM8/vgoAWmj9Yj6H71NrAnXga3/sA9OsPA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WQ6Sba7C;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797871338;
+	b=sQUsFEztNyiZtdtt4aHIkUsZNFLzajsdHDBFZrwVPzwxAlfE7dijH7THec+Y513w28BV
+	 NoTKphBBjfYaGJOd4XvzUIBu8mz9cBnj0Liis3rNjNWg+SnRPgx2muUuJWaQI/fi7K/ea
+	 iL2Hv2aSvRrsL3+FFbsdfZ1XAAHoWgmsnohr7bV2iG1wBTbTh2rm/jX/uhXUVgsHs6jGB
+	 0FPD+CXgcNiU4zfH4+gtu7PG3EpE8FaFUSBCl75IMbwSgGvmpX16aZFjaX8rdcfZIwBlN
+	 LYV342w0oxYrhrwEJvqtYzWyN0J4mPiU2cHXVWp+N1BHOaz0knKhiTxmBmY07WggJeQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797871338;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=Yo/rNz75BKXmZ62MA9V4G48+1dfj342TxLpNg0tnLzo=;
+	b=oJQfYo0UShtWj8I4XGRuZtPSAyjBIHBneawdipOX0mqWX1syKF1jrjavVrVIAERlIE0G
+	 1RNwcRG+MiK5OVCecKYZQto35euvQLNUpEflyxZ8K6Wx2RS9MebxoPPjy8pu8fNddrgvG
+	 hVff0JAYJDXm2esxv6mLyuusSTQ/qRCehgJ1fDCoN1UYD9kbcF9KEkYCf1PQod10SPuJX
+	 z8CTQGWSe9VtaqK1IY4xTDQt7fVL4uU6C9zZjIB2I6IFKzIz5iLQw1jP1xF57xxygONT+
+	 tZjz0jEKGgROSPiRcF73WFZMRaYDIWkECIPtn1By2LfhD/1DIubHqWhcUTpCt6qcuVQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cE+RRpg7;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72EDA606A6B0
-	for <mptcp@lists.linux.dev>; Mon, 21 Dec 2026 13:38:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4610B606A330
+	for <mptcp@lists.linux.dev>; Mon, 21 Dec 2026 16:42:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WQ6Sba7C
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F39C31F000DA;
-	Mon, 21 Dec 2026 13:38:47 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cE+RRpg7
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797871337;
+	b=rihaK7t7XQGOqmrY835mW6+ki0ecfeQATIhzZMpQ4A03IVC0x8rkb/ChNRU11Rj2KJJ5
+	 o1lm0UghcwvUmlth2z1pjsQQUnGbUQsGia1aEVqUg6bN1oCaX70JhVxTSgGiYDf8sdYb6
+	 PKNQRTS+nX/RxcyUsJIDIB8LVMc3QZkPwBIhfm7soHvUE4wuTxH06DCUSTKgDM9gf2y5r
+	 xc6PKdmX6yS1tRB25u61C+ufEUHF0zpYOZjMCcMC0jilQlbFQTjb4M/f01vP6X/pXFaqi
+	 Izh1K8Xfrnla0G8IhdtOaOqZ4moyT38z9KK7n/kevUrms8W3X+UqF5T75CHvf9bW9sg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797871337;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=Yo/rNz75BKXmZ62MA9V4G48+1dfj342TxLpNg0tnLzo=;
+	b=ZDlXGbbLtcwcDbzXxKS10xiHUmv9/MBHVTxaC+SvJH2xAIdtBpF3EL4kRySchl4ihV18
+	 MdauqSDjvevEyS3QhyXQ6zAfQz43dMvuhGLL2Rck/evMzhw/2d3FUtVUrbV6j0dq/In3j
+	 0Yhqflg+kqQGecxyEHmeRJTniZaFHUYUFMvJoYm3fyui2pl60UN7aLZ9dmpuVVOlPqgu3
+	 NOupSXCnR/WUXRSXyAvOLeDjRXM4maii2u19ANjUvFPESD//2T03U/luoItq9F0DeMl3F
+	 aJHV4Z2cSikZZqm5KV2bzSoOuQARan+tHtgfnHQRqsqD4jipx1CrQ7OpAo0APgoZm5w==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 589C81F000DA
+	for <mptcp@lists.linux.dev>; Mon, 21 Dec 2026 16:42:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797860328;
-	bh=FPF3KHE/mn9qHfleWF9DLPEr+TU+HLpppOvTKec8x38=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=WQ6Sba7C3Wgw/T+Jg9ckhQ2V7zsIkE8pmrZ5/xv/NwvDvaDKqI6l0al3BSG3VnmE6
-	 VEfLYBRc0/IupHC+Z9vFUl2lKs5b+eKJ9oGRl7GN4G62+ZTNWnALyvLCNRtUeYKo1s
-	 WnagH9wpLzWQ/AfjV3PJshIWa8fJ66zmkWexeYqdgphreuqt84p50mkewWmfXAQSCn
-	 YJPOw+HYO9Kcjq2+JkARA8T8Z5UoH0xv2tmmy8ncCiessFykyhQaEkDHQ4Wj5Yo+0h
-	 RmiAQpZiFpqtInbK7gL9DAdN3GuXYkcuvcHXR8TI4bq/ANAwePR86HF093Z1lg9Au4
-	 gJSOqYAj0uCdA==
-Subject: Re: [PATCH v17 6/6] selftests: mptcp: cover msg_zerocopy test
-From: netdev-bot+sashiko@kernel.org
-To: geliang@kernel.org
-Cc: mptcp@lists.linux.dev, kuba@kernel.org
-Date: Mon, 21 Dec 2026 13:38:47 +0000
-Message-ID: <179786032757.3145.15296729346769412513@kernel.org>
-In-Reply-To: <718c01f21c9254dea9a03e54dcd6936b1147cf83.1797725557.git.geliang@kernel.org>
-References: <718c01f21c9254dea9a03e54dcd6936b1147cf83.1797725557.git.geliang@kernel.org>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	s=k20260515; t=1797871337;
+	bh=Yo/rNz75BKXmZ62MA9V4G48+1dfj342TxLpNg0tnLzo=;
+	h=From:Date:Subject:To:Reply-To;
+	b=cE+RRpg7JIG9yTobuUqkM/VE5mhPPhE3CJZJda8cHKZg7+ss3a+CMh87+bSF7GsZW
+	 taCm4RHRsP0zB0HsPZhle2SugO9kxEoNLzF9nH5jLDXrwe7uZ9eyq/3sxc5fDynmy/
+	 upc/qMoDSTbeoBUupWr8cn4d5+3PzGsjXSvSw6jInjbvoZ7MRhAqEG8HDgj7MK7qhb
+	 oO5EFJVHlcR8Z/nqVUOOvDXV08gNWGSnyLFTxiIVyc/4OtsE2Z1NlvwkuZJqCjjA6B
+	 WXqHQknbULSJqqC3u+DAX0+uUvIblWHLUmIjB6I4KiWPZleuoNwX/eEjSJA2zIR50S
+	 ilHclztqex4cw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id E3CA156343
+	for <mptcp@lists.linux.dev>; Mon, 21 Dec 2026 16:42:16 +0000 (UTC)
+From: Sergio via B4 Relay <devnull+alb.metnir.com@kernel.org>
+Date: Mon, 21 Dec 2026 17:42:16 +0100
+Subject: [PATCH mptcp-net] mptcp: pm: fix ADD_ADDR timer marked done while
+ re-armed
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -60,173 +83,134 @@ List-Unsubscribe: <mailto:mptcp+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261221-mptcp-pm-add-addr-timer-done-v1-1-bdf5072c3267@metnir.com>
+X-B4-Tracking: v=1; b=H4sIAOdWKWsC/yWMzQrCMBAGX6Xs2YUmUIu+injIz6fdQ9KwCVIof
+ fdGPcxhDjM7Vaig0n3YSfGRKmvuYi4DhcXlN1hid7KjvRprDafSQuGS2MX4RblJgnJcM9jdvDd
+ +DH6eQH1RFC/ZfvsH/cuMRs/jOAGCpBEaeQAAAA==
+X-Change-ID: 20261221-mptcp-pm-add-addr-timer-done-a9bb1b0cb75e
+To: MPTCP Linux <mptcp@lists.linux.dev>
+X-Mailer: b4 0.14.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797871336; l=4232;
+ i=alb@metnir.com; s=20261221; h=from:subject:message-id;
+ bh=4hGBpM4fh6puCA6XiTWFc95wVe2tABZErwzCzv78X/8=;
+ b=z6G5UMCLduWLa3zHlsfevkPjrmZGVSCNuhmjjY+WrO6RHPbowVSjZF9N7biaUu43NMgahdA7b
+ Sb9QFsXZ8SrChJHJ4mmKWCscNMXSwHJkfHVmYuePooKrOy8Rt3wlu4f
+X-Developer-Key: i=alb@metnir.com; a=ed25519;
+ pk=dXizx3Wsse1mcDLbGQg73Tc0SyLFq2vvVdxXfCLxtKg=
+X-Endpoint-Received: by B4 Relay for alb@metnir.com/20261221 with
+ auth_id=1948
+X-Original-From: Sergio <alb@metnir.com>
+Reply-To: alb@metnir.com
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issue(s) to consider.
+From: Sergio <alb@metnir.com>
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 2
+The ADD_ADDR retransmission timer handler sets entry->timer_done when
+it does not reschedule the timer, so that
+mptcp_pm_free_announced_list() can skip sk_stop_timer_sync() for it.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+With the userspace PM, mptcp_pm_announced_alloc() can re-arm the timer
+of an address that is already announced: under pm.lock, it clears
+timer_done and calls sk_reset_timer(). The handler sets timer_done
+without pm.lock, so nothing orders its store against that re-arm. The
+re-arm can run after the timer was dequeued and before the handler
+takes the socket lock, or, for a msk in TCP_CLOSE, while the handler
+runs, since that path does not look at sock_owned_by_user(). In both
+cases the timer ends up queued with timer_done set, and
+mptcp_pm_free_announced_list() frees the entry without stopping it:
 
-- [Medium] The new wrapper
-  tools/testing/selftests/net/mptcp/msg_zerocopy.sh records 'ok…
-- [Low] The extra SG-off round can be skipped without anyone noticing,
-  even when SELFTESTS_MPTCP_LIB_EXPECT_ALL_FEATURES=1.
-- [Low] selftests: mptcp: msg_zerocopy build rule omits LOCAL_HDRS and
-  quiet wrappers
+  BUG: KASAN: slab-use-after-free in __run_timers+0x820/0x880
+  Write of size 8 at addr ffff888003fd9738 by task poc/103
 
---
+  Allocated by task 105:
+   mptcp_pm_announced_alloc
+   mptcp_pm_nl_announce_doit
+   genl_family_rcv_msg_doit
 
-selftests: mptcp: cover msg_zerocopy test
+  Last potentially related work creation:
+   kvfree_call_rcu
+   mptcp_pm_destroy
+   mptcp_destroy
+   __mptcp_destroy_sock
+   __mptcp_close
 
-This adds an MPTCP selftest wrapper. For IPv4 and IPv6, the wrapper runs
-../msg_zerocopy.sh in tcp mode and then in mptcp mode, and reports each
-run as TAP output. The patch also builds msg_zerocopy from
-../msg_zerocopy.c, installs the net script via TEST_INCLUDES, and enables
-CONFIG_DUMMY.
+  The buggy address is located 56 bytes inside of
+   freed 128-byte region [ffff888003fd9700, ffff888003fd9780)
 
-> diff --git a/tools/testing/selftests/net/mptcp/msg_zerocopy.sh b/tools/testing/selftests/net/mptcp/msg_zerocopy.sh
-> new file mode 100755
-> index 0000000000000..6ed81993c00bc
-> --- /dev/null
-> +++ b/tools/testing/selftests/net/mptcp/msg_zerocopy.sh
-> @@ -0,0 +1,35 @@
-> +#!/bin/bash
-> +# SPDX-License-Identifier: GPL-2.0
-> +
-> +. "$(dirname "${0}")/mptcp_lib.sh"
-> +
-> +mptcp_lib_check_mptcp
-> +mptcp_lib_check_tools ip
+Set timer_done under pm.lock, and only when the timer is not pending.
+The handler and the re-arm are then serialised: either the handler
+marks the timer as done before the re-arm clears the flag, or it finds
+the timer pending and leaves the flag alone. Checking
+sock_owned_by_user() before the TCP_CLOSE test would not be enough,
+because the re-arm can complete before the handler takes the socket
+lock.
 
-[Severity: Low]
-This only checks for ip. In tcp and mptcp modes, ../msg_zerocopy.sh also
-runs an extra sg off round, and that round needs ethtool. If ethtool is
-missing, or cannot disable SG on the device, the round is skipped and a
-message is printed:
+This issue was found with an LLM-based code research harness. The
+reproducer and this fix were written with its assistance, and the fix
+was tested with the reproducer on a KASAN kernel.
 
-tools/testing/selftests/net/msg_zerocopy.sh:
-if [[ "${TXMODE}" == "tcp" || "${TXMODE}" == "mptcp" ]]; then
-	if ip netns exec "${NS1}" ethtool -K "${DEV}" sg off 2>/dev/null &&
-	   ip netns exec "${NS2}" ethtool -K "${DEV}" sg off 2>/dev/null; then
-		echo -e "\nipv${IP} ${TXMODE} sg off\n"
-		do_test "-z ${EXTRA_ARGS}"
-	else
-		echo "SKIP: sg off round (ethtool failed to disable SG)"
-	fi
-fi
+Fixes: b7b9a4615697 ("mptcp: pm: ADD_ADDR rtx: free sk if last")
+Cc: stable@vger.kernel.org
+Signed-off-by: Sergio <alb@metnir.com>
+---
+Tested on 64d0b2eb8742, x86_64, under QEMU TCG. With KASAN, the
+reproducer no longer triggers the report (2731 attempts in 200 s; it
+did within 300 before). With PROVE_LOCKING, DEBUG_ATOMIC_SLEEP,
+DEBUG_OBJECTS_TIMERS and DEBUG_OBJECTS_FREE, and a test-only mdelay()
+before bh_lock_sock() in the handler to place the re-arm there: without
+the fix debugobjects reports "free active object ... timer_list" for
+the entry in each round, with it nothing is reported and
+userspace_pm.sh passes. mptcp_join.sh was not run.
 
-ret is left unchanged, so the net script still exits 0. The wrapper then
-records that as KSFT_PASS. mptcp_lib_fail_if_expected_feature() is only
-called on the KSFT_SKIP path.
+Two things I was not sure about:
 
-That round is the only coverage of the non-SG MPTCP zerocopy path. Can
-that path go untested while TAP still reports "ok msg_zerocopy mptcp
-IPv4", even with SELFTESTS_MPTCP_LIB_EXPECT_ALL_FEATURES=1? This also
-seems to contradict the commit message's statement that "a regression
-can not pass silently".
+- mptcp_pm_free_announced_list() still reads timer_done without
+  pm.lock. I think it is safe once the entry is off anno_list, but KCSAN
+  may report it. I left it alone to keep the fix small: tell me if you
+  want READ_ONCE()/WRITE_ONCE() in this patch.
 
-Could the wrapper check for ethtool too? mptcp_lib_check_tools() has no
-ethtool case today. Alternatively, the net script could report the
-partial skip in its exit code.
+- I could not find how the handler's final sock_put() can end up in
+  mptcp_pm_free_announced_list() on mainline: I only see it called from
+  mptcp_destroy() and mptcp_disconnect(). If it cannot, would you rather
+  drop timer_done and always stop the timer synchronously there?
 
-> +
-> +cd "$(dirname "${0}")" || exit ${KSFT_FAIL}
-> +
-> +ret=${KSFT_SKIP}
-> +
-> +for fam in 4 6; do
-> +	for proto in tcp mptcp; do
-> +		rc=0
-> +		../msg_zerocopy.sh "${fam}" "${proto}" -t 1 || rc=$?
-> +		case "${rc}" in
-> +		"${KSFT_PASS}")
-> +			mptcp_lib_result_code "${KSFT_PASS}" "msg_zerocopy ${proto} IPv${fam}"
+I have not prepared backports for the stable trees.
+---
+ net/mptcp/pm.c | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
 
-[Severity: Medium]
-Can a 0 exit status from ../msg_zerocopy.sh detect missing zerocopy
-completions for MPTCP?
+diff --git a/net/mptcp/pm.c b/net/mptcp/pm.c
+index 1d114e3b3284dddadc00e51dd47f074f713a9089..860ac277a15211a725b5850e1b72cb6d38d28564 100644
+--- a/net/mptcp/pm.c
++++ b/net/mptcp/pm.c
+@@ -425,11 +425,16 @@ static void mptcp_pm_add_addr_timer(struct timer_list *timer)
+ 		mptcp_pm_subflow_established(msk);
+ 
+ out:
+-	if (timeout)
++	if (timeout) {
+ 		sk_reset_timer(sk, timer, jiffies + timeout);
+-	else
++	} else {
+ 		/* if sock_put calls sk_free: avoid waiting for this timer */
+-		entry->timer_done = true;
++		spin_lock_bh(&msk->pm.lock);
++		/* the userspace PM can re-arm the timer under pm.lock */
++		if (!timer_pending(timer))
++			entry->timer_done = true;
++		spin_unlock_bh(&msk->pm.lock);
++	}
+ 	bh_unlock_sock(sk);
+ 	sock_put(sk);
+ }
 
-In msg_zerocopy.c, do_recv_remaining_completions() only prints a message
-when notifications are missing:
+---
+base-commit: 7c657fa227573077d60ca007b67e6f68fdac426e
+change-id: 20261221-mptcp-pm-add-addr-timer-done-a9bb1b0cb75e
 
-	if (completions < expected_completions)
-		fprintf(stderr, "missing notifications: %lu < %lu\n",
-			completions, expected_completions);
-
-exitcode is only set in do_recv_completion(), when a notification
-arrives with an unexpected ee_code. If no notification arrives at all,
-exitcode stays 0 and main() returns 0.
-
-In do_test() in msg_zerocopy.sh, the receiver runs in the background.
-It is collected with a bare wait, so its exit status is dropped:
-
-	ip netns exec "${NS2}" "${BIN}" "-${IP}" -i "${DEV}" -t 2 -C 2 \
-		-S "${SADDR}" -D "${DADDR}" ${ARGS} -r "${RXMODE}" &
-	sleep 0.2
-	ip netns exec "${NS1}" "${BIN}" "-${IP}" -i "${DEV}" -t 1 -C 3 \
-		-S "${SADDR}" -D "${DADDR}" ${ARGS} "${TXMODE}" -Z 0 || ret=1
-	wait
-
-Suppose the new MPTCP MSG_ZEROCOPY code leaked a ubuf_info reference,
-so the completion is never reported. Or suppose SO_ZEROCOPY propagation
-broke and MSG_ZEROCOPY was quietly ignored on the MPTCP socket. Wouldn't
-the wrapper still record "ok msg_zerocopy mptcp IPv4" and "ok
-msg_zerocopy mptcp IPv6" in both cases?
-
-These weak checks in msg_zerocopy.c and msg_zerocopy.sh predate this
-series and affect TCP too. However, this wrapper relies on them as its
-only regression detection for the new feature, and the commit message
-says "a regression can not pass silently".
-
-> +			[[ "${ret}" == "${KSFT_FAIL}" ]] || ret=${KSFT_PASS}
-> +			;;
-
-[ ... ]
-
-> diff --git a/tools/testing/selftests/net/mptcp/Makefile b/tools/testing/selftests/net/mptcp/Makefile
-> --- a/tools/testing/selftests/net/mptcp/Makefile
-> +++ b/tools/testing/selftests/net/mptcp/Makefile
-> @@ -32,8 +34,11 @@ TEST_FILES := \
->  	settings \
->  # end of TEST_FILES
->  
-> -TEST_INCLUDES := ../lib.sh $(wildcard ../lib/sh/*.sh)
-> +TEST_INCLUDES := ../lib.sh ../msg_zerocopy.sh $(wildcard ../lib/sh/*.sh)
->  
->  EXTRA_CLEAN := *.pcap
->  
->  include ../../lib.mk
-> +
-> +$(OUTPUT)/msg_zerocopy: ../msg_zerocopy.c
-> +	$(LINK.c) $^ $(LDLIBS) -o $@
-
-[Severity: Low]
-This explicit rule replaces the generic $(OUTPUT)/%:%.c rule from
-lib.mk for msg_zerocopy, and it drops two things that rule provides.
-
-First, the only prerequisite is ../msg_zerocopy.c. The generic rule
-also depends on $(LOCAL_HDRS), which lib.mk fills with
-$(selfdir)/kselftest.h and $(selfdir)/kselftest_harness.h.
-msg_zerocopy.c includes ../kselftest.h. After that header changes, an
-incremental build of the mptcp directory keeps the old msg_zerocopy
-binary, while the copy built from net/ is rebuilt.
-
-Second, the recipe has no $(call msg,CC,,$@) and no $(Q) prefix. A
-default V=0 build prints the full compiler command line for this
-target, while every other binary in the directory only prints the
-short CC line.
-
-This is build hygiene only, with no runtime impact. Would something
-like the following work, matching what lib.mk does?
-
-$(OUTPUT)/msg_zerocopy: ../msg_zerocopy.c $(LOCAL_HDRS)
-	$(call msg,CC,,$@)
-	$(Q)$(LINK.c) $(filter-out $(LOCAL_HDRS),$^) $(LDLIBS) -o $@
-
+Best regards,
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/cover.1797725557.git.geliang%40kernel.org
+Sergio <alb@metnir.com>
+
+
