@@ -1,60 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797883337;
-	b=0J/Oi+ZK6X0/U0Y5QhiN6HaNFDM4p0G7FJAMHtutaDKT5ICBG1ax0MSbf89wMXhQJBwX
-	 KPqNerMqeLud9oGohzSbaOZMjeDu8hupV13X0hsqPGxZp908oQYLrkFkiZwlzs+HJ3h+F
-	 BXVpoEsGTg1hMZoPasREfcgju0xbP+5+TA5lRa5ULfbIwJPO0Zv0t0ojN5H7VeoznMrd8
-	 d71jf088NHUhQVhSpsNkD7eK+btj1FsGQQ6OQkgDDwpIYbMS8S4AkjyPWXMBFzBefVmgm
-	 BxS6pMyECSjm8AO476ouUqfJORykqK2uie9L1iEmg2yLj+Uum0PyhqafNz+QPP3gnJA==
+	t=1797886688;
+	b=GzsTD7v8wrH64LT034L/5/enQ5cp7zt6IO/lV1SgbHiqEKW3ASru0hJDY6gWYXRJpaob
+	 G7Yq+k+XN4oMIbzl9mn5S3CCm4ugTr8yFjW8qXtOKY0Xqqd8MeWkuYU2RCFfdPr6mjP8I
+	 PgjGsQLWmStkwAQF4CVemPnA+24DyKcFZ2MTBPlorCg+KzxuvS5tgq7QgjACZB0bIP7Ze
+	 d0jbU3pOaRO7+T7rjhzprNXlUFztXP1y5HMCM0HzGmA9pOu3hz7iLQIJhX18I3qsh75Wu
+	 fEyua/BWEBzfv0tUQSEUIgX23sW8O9FjvgHzi4bfJnDl2PKV8JnbNKynHoxClxRGOUg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797883337;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=0wgApcz0FVlFgh/Q7Pa8Z+PJmwmWLldQjYNJjYC9TjU=;
-	b=Vtxz/gxjozZtmlw+ccWTFMDUA1zMRq84PTTLeTPYW72x4kxAVCFnYaw0W/DQ4EznJxyW
-	 6o1nxW8ygusrvtFJIqV0TZSDXqTF0zQPw/DWhCLFspU5m2crc5IlioNRUbHcip+EBDamh
-	 F3/rXsFkrsPgeggG2Y+vVr6qBXmD221Kf4mASqH3y2A7OlVronnZsdRuzFsONq+y0KvoH
-	 6C5VuKffFOt1efjIS67sRw5FdwO868Ywd2YD1qPfnYgoC/L7zxhe0M+KxHDYk9GXNGBe5
-	 qRpVUsbTZ6KwpqZocRLrvg91KFvjxmJaiJBSJSeNSJoOJX15CvKNC8wMmQFW65HVjMQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797886688;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=pfbOSlx9YwsLDtYMOojcHOjAd5tADIo2QT+vHN0OARg=;
+	b=BpmRaS4hSGw/XmQKygb5ezQCQtSLoWGhYkIf2rIVcQYDU00pjt8GeJ3YscrzElxD76Jp
+	 fE5yg9f0Zhs1SWNbHFtdFUH76EErFTdCd6/haezptKSam08glTb8ht9iCG6k7p9Q/8hhO
+	 u4/On3RzsWsLiiZBzqCRKfV/QOS9xdraX1GKgAJHbLOS5RB+qmszTg+zfiFrSi1/bPsZ/
+	 DYZpU2rDyU43rECnM+DC6jl+XVbZk/KNSQ9/Q1SX8yGgAO/8IvVe4tIpZOSGdx5+6eCnh
+	 s/3yX/nsxBxEWt65KKF7/95WNG10Kg9jbpyTadhbp+ir+aATXpUcA11pBqTFG0YOfLA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KrHB60vR;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PcS78BWP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B311606A33E;
-	Mon, 21 Dec 2026 20:02:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 157F0606A336
+	for <mptcp@lists.linux.dev>; Mon, 21 Dec 2026 20:58:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KrHB60vR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2EB341F000DA;
-	Mon, 21 Dec 2026 20:02:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PcS78BWP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 86C7D1F000D9;
+	Mon, 21 Dec 2026 20:58:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797883337;
-	bh=0wgApcz0FVlFgh/Q7Pa8Z+PJmwmWLldQjYNJjYC9TjU=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=KrHB60vRosydx6Z5csMZQpEnCmhmNznrNp9XIuFtFZqRNH+pmFCVuJ6v3GZCqQDSH
-	 BKwHAhP82Jeptkcqxwi8jYHAjy33X5ruHU8qIftcax5leJIweeOn4/FvgODahKqpkd
-	 S9Yq17oR9g82af62p2BCcCwVvlyUXE+Co4sNI9m/cXMrCVDWVdmCsusJ/mP0nmC7rt
-	 7DEX3OCqQYrYzQC5GWCeJHdB0TQrlTSI3ERURfdgoC+tYztAtrjzEaamSOtdjlh4RS
-	 BzkOIgXuaGvZMbFxdo07znEIqhtilniy3pxeIGwVB7hGv7wfpuk44CMwDUGI4xQpWS
-	 FIZMwSbFjEAyw==
-Subject:
- Re: [PATCH mptcp-net] mptcp: diag: do not dump a released subflow context
-From: netdev-bot+sashiko@kernel.org
-To: matthewmckeever767@gmail.com
-Cc: matttbe@kernel.org, martineau@kernel.org, geliang@kernel.org,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- willemb@google.com, horms@kernel.org, dcaratti@redhat.com,
- netdev@vger.kernel.org, mptcp@lists.linux.dev
-Date: Mon, 21 Dec 2026 20:02:15 +0000
-Message-ID: <179788333568.3133.10360915352910642841@kernel.org>
-In-Reply-To: <20261217194500.1004935-1-matthewmckeever767@gmail.com>
-References: <20261217194500.1004935-1-matthewmckeever767@gmail.com>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	s=k20260515; t=1797886687;
+	bh=pfbOSlx9YwsLDtYMOojcHOjAd5tADIo2QT+vHN0OARg=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=PcS78BWP3sQWuUlrPFumnLw2BuWQVNuziMx+85+KsaXUjTFz/SutYnn04JcQEpoHI
+	 qJRO58kRvP8RMmFaBjcxHT4CTg/kiJUyYY/tTKsFS5EP1HKYXSx66MMx8Duttqnbyr
+	 SAm1YxBYDELZ4HjmQ116pfJABpk/feAOWZ9C6vgN6iImw4Srps0nAORf7J5/Lo+y4i
+	 6vyhHOMC4QwgcXfyQjHF1DX+bX6ftAEO7r0WW+28HEn3eF/h0Z9PHn1IKNsmo2VRuW
+	 MIIYClM0bOitK7mQa2/LicaozaCNK71X3EYHyiofXCUaL+ydV0Sol98s4rCzyfE4lW
+	 IlRJzbFpRxrpw==
+Message-ID: <sashiko-outbox-283314@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH mptcp-next v6 6/8] mptcp: pm: kernel: skip not fully
+ established msk
+Reply-To: sashiko-reviews@lists.linux.dev
+To: =?utf-8?b?TWF0dGhpZXUgQmFlcnRzIChOR0kwKQ==?= <matttbe@kernel.org>, "MPTCP
+ Linux" <mptcp@lists.linux.dev>
+In-Reply-To: <20261221-mptcp-reset-mpj-early-v6-6-da404548d8e1@kernel.org>
+References: <20261221-mptcp-reset-mpj-early-v6-0-da404548d8e1@kernel.org>
+ <20261221-mptcp-reset-mpj-early-v6-6-da404548d8e1@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -64,109 +61,122 @@ List-Unsubscribe: <mailto:mptcp+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Date: Mon, 21 Dec 2026 20:58:07 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
-
-Critical: 0 · High: 1 · Medium: 0 · Low: 0
-
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [High] The new check in subflow_get_info() (net/mptcp/diag.c) only
-  tests whether some ULP is still attached.
-
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Low] mptcp: skipping non-fully-established msk drops BACKUP MP_PRIO
+  updates
+- [Low] mptcp: skipping fallback msk leaves ADD_ADDR timers re-arming on
+  del/flush
+- [Low] mptcp: missing StoreLoad barrier before lockless
+  fully_established check
 --
 
-mptcp: diag: do not dump a released subflow context
+commit ef67d57a3c959a912fc54280b34c20307d428a9b
+Author: Matthieu Baerts (NGI0) <matttbe@kernel.org>
 
-This commit adds a check of icsk_ulp_ops in subflow_get_info(), done with
-the subflow socket lock held. The goal is to avoid dumping a subflow
-context that tcp_cleanup_ulp()->subflow_ulp_release() freed while a diag
-dump was running.
+mptcp: pm: kernel: skip not fully established msk
 
-> diff --git a/net/mptcp/diag.c b/net/mptcp/diag.c
-> index 70cf9ebce8338..8edcaac0a6805 100644
-> --- a/net/mptcp/diag.c
-> +++ b/net/mptcp/diag.c
-> @@ -30,7 +30,10 @@ static int subflow_get_info(struct sock *sk, struct sk_buff *skb, bool net_admin
->  	slow = lock_sock_fast(sk);
->  	rcu_read_lock();
->  	sf = rcu_dereference(inet_csk(sk)->icsk_ulp_data);
-> -	if (!sf) {
-> +	/* icsk_ulp_data is not always cleared when the context is released,
-> +	 * but icsk_ulp_ops is, with the subflow lock held.
-> +	 */
-> +	if (!sf || !inet_csk(sk)->icsk_ulp_ops) {
+This commit adds a lockless READ_ONCE(msk->fully_established) check to
+skip MPTCP sockets that are not yet fully established or have fallen
+back to TCP when removing, flushing, or updating flags on kernel PM
+endpoints.
 
-[Severity: High]
-Does a non-NULL icsk_ulp_ops show that sf is still an MPTCP subflow
-context? The check only tests that some ULP is attached. It does not
-test that the ULP is still MPTCP.
+> diff --git a/net/mptcp/pm_kernel.c b/net/mptcp/pm_kernel.c
+> index 1a323659bb8a7..2d430f89a2f71 100644
+> --- a/net/mptcp/pm_kernel.c
+> +++ b/net/mptcp/pm_kernel.c
+> @@ -1112,7 +1112,8 @@ static int mptcp_nl_remove_subflow_and_signal_addr(=
+struct net *net,
+>  		struct sock *sk =3D (struct sock *)msk;
+>  		bool remove_subflow;
+> =20
+> -		if (mptcp_pm_is_userspace(msk))
+> +		if (!READ_ONCE(msk->fully_established) ||
+> +		    mptcp_pm_is_userspace(msk))
+>  			goto next;
+> =20
+>  		lock_sock(sk);
 
-tcp_diag_get_aux() reads the ops without the socket lock and later calls
-get_info() through that saved pointer:
+[Severity: Low]
+Does skipping fallen-back sockets here (and in
+mptcp_nl_remove_id_zero_address() and mptcp_nl_flush_addrs_list()) leave
+pending ADD_ADDR timers re-arming indefinitely until socket close?
 
-net/ipv4/tcp_diag.c:tcp_diag_get_aux() {
-    ...
-	ulp_ops = icsk->icsk_ulp_ops;
-	if (ulp_ops) {
-		err = tcp_diag_put_ulp(skb, sk, ulp_ops, net_admin);
-    ...
-}
+If a single-subflow connection announces a SIGNAL endpoint and then falls
+back to TCP before ADD_ADDR_ECHO arrives, __mptcp_try_fallback() clears
+msk->fully_established without cancelling anno_list timers.  After
+fallback, mptcp_established_options() returns early before clearing
+MPTCP_ADD_ADDR_SIGNAL.
 
-On the passive side, a peer can send an MP_CAPABLE SYN and then a third
-ACK without the MPC option. The child is already in ehash with
-subflow_ulp_ops at that point, so diag can read those ops. Then:
+Once that bit is set, mptcp_pm_add_addr_timer() sees
+mptcp_pm_should_add_signal_addr(msk) is true and jumps straight to out:
+without incrementing retrans_times, re-arming the timer every RTO and
+pinning the anno_list entry and socket reference until TCP_CLOSE.
+Checking __mptcp_check_fallback(msk) in mptcp_pm_add_addr_timer() or
+cancelling anno_list timers on fallback would stop it cleanly.
 
-subflow_syn_recv_sock()
-  fallback:
-    mptcp_subflow_drop_ctx(child)
-      subflow_ulp_fallback()
-        icsk->icsk_ulp_ops = NULL;
-        rcu_assign_pointer(icsk->icsk_ulp_data, NULL);
-        tcp_sk(sk)->is_mptcp = 0;
+[Severity: Low]
+Can StoreLoad reordering on weakly ordered architectures cause this
+lockless check to skip a socket whose worker still sees the deleted
+endpoint?
 
-mptcp_stream_accept() then takes the tcpfallback branch and gives the
-application a plain TCP socket. A kTLS server would then call
-setsockopt(TCP_ULP, "tls"). __tcp_set_ulp() allows this because
-icsk_ulp_ops is NULL:
+CPU0                                 CPU1
+mptcp_pm_nl_del_addr_doit()          __mptcp_subflow_fully_established()
+  list_del_rcu(&entry->list)           WRITE_ONCE(msk->fully_established,
+  spin_unlock_bh(&pernet->lock)                   true)
+  READ_ONCE(msk->fully_established)  mptcp_worker()
+    -> sees false, skips msk           rcu_read_lock()
+                                       reads deleted entry <-- stale state
 
-__tcp_set_ulp()
-  tls_init()
-    tls_ctx_create()
-      rcu_assign_pointer(icsk->icsk_ulp_data, ctx);
-  icsk->icsk_ulp_ops = ulp_ops;
+spin_unlock_bh(&pernet->lock) has release-only semantics, and
+refcount_inc_not_zero() in mptcp_token_iter_next() is relaxed, while
+synchronize_rcu() in mptcp_pm_nl_del_addr_doit() runs only after this
+loop.  CPU0's load of msk->fully_established can reorder ahead of
+list_del_rcu(), leaving stale per-connection PM state such as
+msk->mpc_endpoint_id or a cleared id_avail_bitmap bit.
 
-Suppose the delayed diag thread resumes in subflow_get_info() after this.
-sf then points to a struct tls_context, and icsk_ulp_ops holds the TLS
-ops, so the new check passes.
+The same applies to mptcp_pm_nl_set_flags() -> mptcp_pm_nl_set_flags_all(),
+where a BACKUP or FULLMESH flag update can be missed.  Moving
+synchronize_rcu() ahead of mptcp_nl_remove_subflow_and_signal_addr() (as
+in mptcp_pm_nl_flush_addrs_doit()) or adding smp_mb() after
+spin_unlock_bh(&pernet->lock) closes this without an extra lock.
 
-The tls_context is then read as a struct mptcp_subflow_context. The bytes
-at the token, remote_token, flags, remote_id and local_id offsets go into
-the netlink reply. With net_admin set, map_seq, rel_write_seq,
-ssn_offset and the other seq fields go in too.
+[ ... ]
 
-At those offsets, tls_context holds kernel pointers: priv_ctx_tx/rx, the
-iv and rec_seq pointers, the tx_lock wait_list, sk_proto and sk.
-INET_DIAG_INFO dumps do not need CAP_NET_ADMIN, so an unprivileged reader
-could get parts of those pointers.
+> @@ -1519,7 +1523,9 @@ static void mptcp_pm_nl_set_flags_all(struct net *n=
+et,
+>  	while ((msk =3D mptcp_token_iter_next(net, &s_slot, &s_num)) !=3D NULL)=
+ {
+>  		struct sock *sk =3D (struct sock *)msk;
+> =20
+> -		if (list_empty(&msk->conn_list) || mptcp_pm_is_userspace(msk))
+> +		if (list_empty(&msk->conn_list) ||
+> +		    !READ_ONCE(msk->fully_established) ||
+> +		    mptcp_pm_is_userspace(msk))
+>  			goto next;
+> =20
+>  		lock_sock(sk);
 
-The same type confusion was possible before this patch, and it comes
-from the same stale icsk_ulp_ops read. This new re-check is meant to
-handle that stale read, though.
+[Severity: Low]
+Can skipping a not-yet-fully-established socket here permanently drop a
+BACKUP MP_PRIO update?
 
-Could the re-check test which ULP is attached instead of only testing for
-NULL? One option is to compare inet_csk(sk)->icsk_ulp_ops->get_info with
-subflow_get_info. Another is to also require sk_is_mptcp(sk), since
-subflow_ulp_fallback() clears is_mptcp.
+When no signal endpoints and no usable subflow endpoints are configured
+(for example, only a plain or laminar endpoint on the initial subflow
+address, or limit_extra_subflows =3D=3D 0), mptcp_pm_kernel_init() leaves
+msk->pm.work_pending false.  Before this patch, mptcp_pm_mp_prio_send_ack()
+set subflow->send_mp_prio and subflow->request_bkup, which
+mptcp_established_options_mp_prio() deferred until the connection became
+fully established and then transmitted.
 
->  		err = 0;
->  		goto nla_failure;
->  	}
+With this check, the socket is skipped during SET_FLAGS, and when it
+later becomes fully established, mptcp_pm_fully_established() does not
+schedule MPTCP_PM_ESTABLISHED because pm->work_pending is false.  The
+worker then never runs mptcp_mpc_endpoint_setup(), so MP_PRIO is never
+sent.
 
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261217194500.1004935-1-matthewmckeever767%40gmail.com
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221-mptcp-rese=
+t-mpj-early-v6-0-da404548d8e1@kernel.org?part=3D6
