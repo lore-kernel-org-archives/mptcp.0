@@ -1,57 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797852588;
-	b=vQInQr9IYxDUX7kxnH05U218OHV9E+U7LLLOh6n3Fukl7aKhbtRkB3IF88GYsLom+TQc
-	 rvrPZRJ7fZgAMLeT1lV5veaV4lZKKu2VTzbnyNtb3F7iM6Mraem+TTIrkk3q6jxm4aO9Q
-	 EFZ7Qw1uG68KZC1uVwgzAoMPp+qhRCY1iCsNL/m0KTlozStIyfhuUOG7gMz3ngCz2djGY
-	 skHdO+wTM8hx5moT4kcdDY3H+tlXpKPF0g3aVmDhWXKxo+To9mYgVZMlNlL9hDxJVII5X
-	 kboZRV4bm0QVgyLHaLzIBFHbS02EHcRHrKn/6ka1//+QT9h72QpEvF5ub3S6kvBmLlA==
+	t=1797854972;
+	b=u6WE47POwbJ0i3h/x6awYmUNTbK2NzeaemAb2JTUxBy/VSG9l1UdDgE4jrruVLWhIzH0
+	 ebt2JFYs/I2Kr1rQi2f8gT/GP5t9NTUYyf/dXtoFwCRvj8tPY0mV4mH3xBZ2TS0KLMieS
+	 dz7X9yNHhaG/WOWey+VR1YzywdiWpeju3dRmYOhjtuuaovrCRNpUNfxv21fVcKDTXuUmp
+	 h1m9sZ85k6swGVPGQ24cbqQ9Nzy94osN5DqD8g+0NKzwf1wkpeGRZFnoeI9daKPkzACH2
+	 c3LTCufLnApkVMkiCuWux1GmcmSuJ0qLwbDkPrx3pD6J11toulMnmTYcCz9thXrHIzw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797852588;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=yuc+N+BXPzFtCoiq0Itblu4BCtpwahAzmNZI1WPxaN4=;
-	b=PQazqUXzC63GWEMEJnNRHePPTe34C7SPSendKAUAG3SuqRR31DrsR2EGCu/Hd60Zz7dF
-	 J1hVqx9XZYAciUEgr58A1vjeneY6tSK60AGbDvYuBeROtdKXnJnBfzM6DDDmUnBKEZ+it
-	 tUxdJZGK6R3vpbGebwe7L9in47Ev0E7Q5Y9wEV3g5tAZv9wMu1D72HkhSkXyaM+LoFzbZ
-	 VacHA02Fr6gLtYkIpKSEfezfCFbFdHknjAtF/Lh1hTphFfdNqlgOM6q3Nnvg7rSE/RMlJ
-	 KJmQ7ZWy+AM4TIPFfPSNSWja6Pf/LW0qtltD8dAa0ywWQTFnzA1cQ558EGSd1/VzFvQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797854972;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Reply-To:
+	 In-Reply-To:References:Subject:Message-ID:Content-Transfer-Encoding:
+	 Date:MIME-Version:Content-Type;
+	bh=v5y+dnUWxWkKBm5Q99v8JsfkmacB97ifa8aHzDoviXU=;
+	b=w8bGzS53bdDFHQbcAWeANwHAxubPNYfoO+WFLS3b+LMhsIT0s0Tx7JnIt7+CD0GadKM6
+	 nT8in/1kRA7Uimj73QXc5wKl2wvc1LnDyGmZw6v+38aXB/NDJKPXtMCyCpMGMXLxI1xaE
+	 MEqmNYpAibwulCj2t2OWsXTYJLHV0V0GMOBMqws+zrp8wsrqxQnKzvgjHocVqAxPxv9yJ
+	 Ftgbv7unPscc9r5ABFq9NgrBADz8qcM9Z2pqAbjc8mTQbOXXF/fHxyVgQ0q033lG2Dp86
+	 C9BGjcrEVzVZA7XzSh2NEStqU0YGPm3TTDZ23o5fdmXSru7rHRhXsOoIsIl3KrlCmFg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BjJ4Svhe;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nEOWCFR0;
+	arc=none smtp.remote-ip=209.85.161.52
+Received: from mail-oo1-f52.google.com (mail-oo1-f52.google.com [209.85.161.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E694606A338
-	for <mptcp@lists.linux.dev>; Mon, 21 Dec 2026 11:29:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18776606A31A
+	for <mptcp@lists.linux.dev>; Mon, 21 Dec 2026 12:09:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 18776606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BjJ4Svhe
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 118141F000DA;
-	Mon, 21 Dec 2026 11:29:48 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797852588;
-	bh=yuc+N+BXPzFtCoiq0Itblu4BCtpwahAzmNZI1WPxaN4=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=BjJ4Svhep1iJXrKyrI4ZiFga+MgG8RBBhH0RXB12C19xiRjkaqP88tKTOcl5BVtK2
-	 iHdqmyovP+GGZddvH7LC50ruSHhWxP0lXANkCzMSTeC0LTrm+PAd3K+gJbCUZveLye
-	 ZLfZdtzE6Jh9RnQU4t4Li8c1sQL7R8MClTd15o2ktvLKo5a6rVFCloQ1Qp0/omWX04
-	 664gqQ6jIvVW5BHzST414Ie7u0AE9OIm5trj83DNIzhcR1DZsAxQfE8HhmCNu7TQqm
-	 I1VcBGEujue+uxU6f0LjCz2bhwCuIvryJUlt/+OrMP0g/rOmdYqZWxRjs63Q8ByT4k
-	 AaHCNOg8uup1w==
-Message-ID: <sashiko-outbox-281549@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH mptcp-next mptcp-net v7 13/15] mptcp: pm: userspace:
- keep addr on subflow destroy
-Reply-To: sashiko-reviews@lists.linux.dev
-To: =?utf-8?b?TWF0dGhpZXUgQmFlcnRzIChOR0kwKQ==?= <matttbe@kernel.org>, "MPTCP
- Linux" <mptcp@lists.linux.dev>
-In-Reply-To: <20261221-mptcp-pm-userspace-id0-case-v7-13-afe925038cce@kernel.org>
-References: <20261221-mptcp-pm-userspace-id0-case-v7-0-afe925038cce@kernel.org>
- <20261221-mptcp-pm-userspace-id0-case-v7-13-afe925038cce@kernel.org>
-Content-Type: text/plain; charset=utf-8
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nEOWCFR0
+Received: by mail-oo1-f52.google.com with SMTP id 006d021491bc7-71e0105c82aso2135800eaf.0
+        for <mptcp@lists.linux.dev>; Mon, 21 Dec 2026 04:09:31 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797854971; x=1798459771; darn=lists.linux.dev;
+        h=content-type:mime-version:date:content-transfer-encoding:message-id
+         :subject:references:in-reply-to:reply-to:cc:to:from:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=v5y+dnUWxWkKBm5Q99v8JsfkmacB97ifa8aHzDoviXU=;
+        b=nEOWCFR0sdvaOM4tlXOalXD3rzL70BMZZi0q4ipWESDHbaR8sH80GWNGAKVF8/k2+v
+         DjESu7jmTacpUj/ejduUvYiq1xSB2R6qEJzwIgVHLCpVd4vu+dhqCKsgO0/ld9aogmq5
+         CaaVUl/SbxezhIHWnm66V7K4p+gMwE1am9VNYtY/F9y7wAKMACdcUy+LWcc7k0r3KYde
+         UJKD7a+nkxBETAvBLDNqJJGV+vJmgNvaRPpfG3z2FBZ7zA0QX+qs8SOTpPQRnbatE6s/
+         AYzQdb4p+CaamoVUKEJtNL5skL87ffanNQHYK1dA4nQtMXpdiRwNEHDfDJQonI9HY9KI
+         lWUg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797854971; x=1798459771;
+        h=content-type:mime-version:date:content-transfer-encoding:message-id
+         :subject:references:in-reply-to:reply-to:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=v5y+dnUWxWkKBm5Q99v8JsfkmacB97ifa8aHzDoviXU=;
+        b=l/0KsmL6lyZwVYLFLLIApT+/nJE+1vg9onCLfNh7qOEMYS4ZMtGfdaf3UD1uXQwLvr
+         n6PXOo7Nf/OpBcBTzo8QJPJXyays4AVPxXW1omba3GqOiPrtcZPaTVZ0o9s0eZubgsuN
+         wbwKmw3EYypX3a8sBENPBHKNrMCkfuGFOvtuaWUMcsD4peNoaEST+NMc2SHAhMPqrLwH
+         zr9vh14r29hGWaWPt+/ebsr388HwGiFyGsfBDJQlYON0GuxgVxv3vtn1FVZZTiHQNip0
+         3fz9d83JNIcTtYz8+t7rrcCnL8oFf+6O/HUY0vybbh/5bhF4Jpv8FimO60CdkgDQj6BI
+         qXkA==
+X-Gm-Message-State: AB4q+uEpjYaUevDw8N5eydTlonBGN0fkR30GQOUzNkG1CHrG9O3vbhEm
+	zzTcuHq/76hNVAfvUesMFnXg10W8UiXZgPkdrCRj6oxwJqRYb7vG3tyF4uwM
+X-Gm-Gg: AZFdTZfCLBmUBcZzcL43tHKhQBi0pbymQJrDh9cUP5ySkMq8Bf5qmNbJJtlLMTUAuB3
+	jqkWRQnAPEAnLSwoEwKk6l3Ii8jLMISaBCywEoZMFXF50OPOrHmgGrktheO18tu1WVIwYgQ9lst
+	PCvNzB/5y1oBXu5hnpSJaKrvcP5UcP5m0R02u5PXv4NzHHsgTvsGmCFPQbcyO90PqTpChv4SxXf
+	rjblkjsLkYur4xp2Ra39QoBagg48MtiKnF43dA1Ynx8qgicjHmoR0ERwzjEd0Cl6svQKhOPno2l
+	4Zw/ALl/41yx8eIwWvbBBDaIK3B6PgcMpozyyvnuhz4na9FbAiDIoAHtoLbweF7tfLa/st2W8bS
+	7cKK/zr0l1G1xeofMPI5oKL6QLHkJyDYRs2dNYxYi+ADsxTicu9vl+AV5d3bYWGa0cLmXa+7rQy
+	bpLIv3qBEw7Bk8ilfFuJ7nADL0HoXnVB3aPxQ6EuH24Zh1Am26bffzwHYUk+iUJugwxMXKFkTCq
+	OFo3Lteo3iLV+F2OJLau09OKBw3FSudHnNF3DhUcIRp/tAK/1jzqoayGSbT7FxKZV3OOyzaZCkR
+	1zCsSpaEvF7Cxx/9odPZ8h4JG39f0xNCCj/KRB5wF7lih3qnM42GMyw9y/25924=
+X-Received: by 2002:a05:6820:2911:b0:721:dc1:db4f with SMTP id 006d021491bc7-72ecd8aed9cmr4392503eaf.82.1797854970962;
+        Mon, 21 Dec 2026 04:09:30 -0800 (PST)
+Received: from github.com ([52.183.222.64])
+        by smtp.gmail.com with ESMTPSA id 006d021491bc7-72e6a89f9c8sm5470384eaf.12.2026.12.21.04.09.30
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 21 Dec 2026 04:09:30 -0800 (PST)
+From: MPTCP CI <wpasupplicant.patchew@gmail.com>
+To: Geliang Tang <tanggeliang@kylinos.cn>
+Cc: mptcp@lists.linux.dev
+Reply-To: mptcp@lists.linux.dev
+In-Reply-To:
+ <20261221-mptcp-pm-userspace-id0-case-v7-0-afe925038cce@kernel.org>
+References:
+ <20261221-mptcp-pm-userspace-id0-case-v7-0-afe925038cce@kernel.org>
+Subject: Re: [PATCH mptcp-net v7 00/15] mptcp: pm: userspace: properly deal
+ with the ID0 case
+Message-ID: <4e21f502-4add-b54c-d02e-d601d054cf0e@gmail.com>
 Content-Transfer-Encoding: quoted-printable
+Date: Mon, 21 Dec 2026 12:09:29 +0000
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -61,133 +100,58 @@ List-Unsubscribe: <mailto:mptcp+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 21 Dec 2026 11:29:47 +0000
+Content-Type: text/plain; charset=utf-8
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] mptcp: early ID0 subflow create error can delete initial ID0
-  entry
-- [Medium] mptcp: wildcard lookup in delete_local_addr() can delete new
-  ID0 entry
-- [Medium] mptcp: mptcp_userspace_pm_delete_local_addr() deletes ID0 on
-  non-genl race
---
+Hi Geliang,
 
-commit 5abdecf2da3dc948df810944693397f68b7ec7c7
-Author: Geliang Tang <geliang@kernel.org>
+Thank you for your modifications, that's great!
 
-mptcp: pm: userspace: keep addr on subflow destroy
+Our CI did some validations and here is its report:
 
-This commit stops removing local address entries when destroying a subflow
-in mptcp_pm_nl_subflow_destroy_doit(), leaving
-mptcp_userspace_pm_delete_local_addr() only for connect-error cleanup and
-dropping its early return for the initial ID0 entry.
+- KVM Validation: normal (except selftest_mptcp_join): Success! =E2=9C=85
+- KVM Validation: normal (only selftest_mptcp_join): Success! =E2=9C=85
+- KVM Validation: debug (except selftest_mptcp_join): Success! =E2=9C=85
+- KVM Validation: debug (only selftest_mptcp_join): Success! =E2=9C=85
+- KVM Validation: btf-normal (only bpftest_all): Success! =E2=9C=85
+- KVM Validation: btf-debug (only bpftest_all): Success! =E2=9C=85
+- Perf: Unstable: regression:sched-bbr(3) regression:sched-rmem =
+regression:sched-serverlim(4) regression:sched-weak-secondary(3) =
+validation:sched-loss validation:sched-weak-secondary =E2=9A=A0=EF=B8=8F  =
+(6 improvements, 137 new outliers to review)
+- Task: https://github.=
+com/multipath-tcp/mptcp_net-next/actions/runs/50789406538
 
-> diff --git a/net/mptcp/pm_userspace.c b/net/mptcp/pm_userspace.c
-> index 0abf85835771d..13296dd196aaf 100644
-> --- a/net/mptcp/pm_userspace.c
-> +++ b/net/mptcp/pm_userspace.c
+Initiator: Patchew Applier
+Commits: https://github.com/multipath-tcp/mptcp_=
+net-next/commits/045cfd703a05
+Patchwork: https://patchwork.kernel.=
+org/project/mptcp/list/?series=3D1250192
 
-[ ... ]
 
-> @@ -135,16 +133,10 @@ static int mptcp_userspace_pm_delete_local_addr(str=
-uct mptcp_sock *msk,
->  	if (!entry)
->  		return -EINVAL;
-> =20
-> -	/* Linked to the initial subflow: only removed with RM_ADDR */
-> -	if (is_init_id0(entry))
-> -		return 0;
+If there are some issues, you =
+can reproduce them using the same environment as
+the one used by the CI =
+thanks to a docker image, e.g.:
 
-[Severity: Medium]
-Can removing the is_init_id0() guard allow a failing early
-MPTCP_PM_CMD_SUBFLOW_CREATE for ID 0 to permanently delete the socket's
-initial ID0 entry?
+    $ cd [kernel source code]
+    $ docker run -v "${PWD}:${PWD}:rw" -w "${PWD}" --privileged --rm -it \
+        --pull always mptcp/mptcp-upstream-virtme-docker:latest \
+        auto-normal
 
-mptcp_connect() publishes the socket via mptcp_token_new_connect() before
-SYN+ACK triggers mptcp_finish_connect() -> mptcp_pm_userspace_created() in
-softirq (without genl_lock() or lock_sock()).  If userspace sends
-MPTCP_PM_CMD_SUBFLOW_CREATE with id =3D=3D 0 before mptcp_pm_userspace_crea=
-ted()
-runs, the following interleaving drops the only ID0 entry:
+For more details:
 
-CPU0                              CPU1 (<softirq>)
-mptcp_pm_nl_subflow_create_doit()
-  entry.addr.port =3D 0  (id =3D=3D 0)
-  append_new_local_addr(&is_new)
-    /* inserts ID0, is_new =3D true */
-                                  mptcp_finish_connect()
-                                    mptcp_pm_userspace_created()
-                                      lookup_addr_by_id(msk, 0)
-                                      return  /* sees ID0, skips add */
-  lock_sock(sk)
-  __mptcp_subflow_connect() -> -ENOTCONN
-  release_sock(sk)
-  delete_local_addr(msk, &entry)
-    list_del_rcu() + sock_kfree_s()  <-- initial ID0 entry lost
+    https://github.=
+com/multipath-tcp/mptcp-upstream-virtme-docker
 
-Because mptcp_pm_userspace_created() does not run again for this connection,
-subsequent MPTCP_PM_CMD_REMOVE or MPTCP_PM_CMD_GET_ADDR calls for ID 0 fail
-with -EINVAL, and ID 0 can later be bound to a different address.
 
-> -	/* TODO: a refcount is needed because the entry can
-> -	 * be used multiple times (e.g. fullmesh mode).
-> -	 */
->  	list_del_rcu(&entry->list);
-> +	if (!is_init_id0(entry))
-> +		msk->pm.local_addr_used--;
->  	sock_kfree_s(sk, entry, sizeof(*entry));
-> -	msk->pm.local_addr_used--;
->  	return 0;
->  }
+Please note that despite =
+all the efforts that have been already done to have a
+stable tests suite when executed on a public CI like here, it is possible =
+some
+reported issues are not due to your modifications. Still, do not =
+hesitate to
+help us improve that ;-)
 
-[Severity: Medium]
-Can mptcp_userspace_pm_lookup_addr() here match and delete a reconnected
-socket's new initial ID0 entry via port-0 wildcard fallback?
-
-mptcp_pm_nl_subflow_create_doit() appends the new entry before lock_sock(sk)
-and rolls it back after release_sock(sk).  Because mptcp_disconnect() and
-reconnect do not take genl_lock(), the socket can disconnect and reconnect
-on the same local IP while the error path is unwinding:
-
-CPU0 (subflow_create_doit)        CPU1 (socket owner / <softirq>)
-append_new_local_addr(&is_new)
-  /* inserts {id=3D1, ip=3DA, port=3DP} */
-                                  mptcp_disconnect()
-                                    mptcp_pm_destroy()
-                                      free_local_addr_list()
-                                    mptcp_pm_data_reset()
-                                  connect() + SYN+ACK
-                                    mptcp_pm_userspace_created()
-                                      /* inserts {id=3D0, ip=3DA, port=3D0}=
- */
-lock_sock(sk)
-__mptcp_subflow_connect() -> err
-release_sock(sk)
-delete_local_addr(msk, &entry)
-  lookup_addr(msk, &addr)         <-- wildcard matches ID0 entry
-  list_del_rcu() + sock_kfree_s() <-- deletes new connection's ID0
-
-Because mptcp_userspace_pm_lookup_addr() ignores addr->id and falls back to
-matching any entry with port 0 when the original entry is gone, removing the
-is_init_id0() check causes the rollback for id 1 to delete the new
-connection's ID0 entry, breaking later MPTCP_PM_CMD_REMOVE(0) with -EINVAL.
-
-[Severity: Medium]
-Should mptcp_userspace_pm_delete_local_addr() match by exact ID instead of
-using the wildcard mptcp_userspace_pm_lookup_addr(), and should
-mptcp_pm_nl_subflow_create_doit() hold lock_sock(sk) across the append and
-error-rollback sequence?
-
-Although genl_lock() serializes concurrent Netlink PM commands, non-genl
-paths such as mptcp_disconnect() and mptcp_pm_userspace_created() mutate
-userspace_pm_local_addr_list without genl_lock().  Once the initial ID0
-entry is mistakenly removed by a racing rollback, incoming MP_JOIN requests
-to the initial IP get assigned a new non-zero ID and ID 0 can be reused for
-another address.  Looking up with mptcp_userspace_pm_lookup_addr_by_id()
-(or exact ID, address, and port match) and serializing the create/rollback
-window under lock_sock(sk) would close these races.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221-mptcp-pm-u=
-serspace-id0-case-v7-0-afe925038cce@kernel.org?part=3D13
+Cheers,
+MPTCP GH Action bot
+Bot operated by Matthieu Baerts (NGI0 Core)
