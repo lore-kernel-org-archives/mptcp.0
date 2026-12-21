@@ -1,79 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797877222;
-	b=YV5DNTRDMBNooIKOsirrU/yoSfgv1Ut9x0NQKkUpCYU7oJxhLxfuM+UoB6mAqy2WghsP
-	 S4y2jtkJSOOSGjH2DTPzAVjGVA0N67zvgAzmzuc3s269vk0JvYyYrVfCeHRDfwViWM87A
-	 QWt6IaSec1pjqjZO+JCWbU93joNAq+1VCU8xbyQn9L1Ak+yI+tdmAir4qKOP9CDtT+S9b
-	 VWmavWIwM5WLn05lrwGN0qI4ZdbwOJ/W9NcgvyfayE34DGx/Yh7vC3gn79WLzSqwM9G0S
-	 RHA8+492CvYat6IxRozAgnFSgiMYYXujQrwv/LDRiH4267bcVkSKUWJICzvc4HUMFrw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797877222;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=WzjNTTPl2IAP9/hTcflRzlWrornK6S84FDavrhSxBp8=;
-	b=r6gSV5gwIpfop+Qo1+15N08oey2vzW2e8i6V78KZeV0jn6f7jkccSpaRf9ei+WNZMWR1
-	 1BZh+bPP3VAS0kSH5VXlmRR/nbugjh/M5VjOWnJIR6RX7RqOI0/Pbnc+w7unNpSYzxQsy
-	 thNpUZ7hBlmRsN6RPK7e5BHoTTisJYs+Cccx+rOqyR/0k+rSqUKkZeMsrltMVekw/jBlL
-	 p2GWFRajiieBVGtz9yzHN/S57u9gZl8dFGCrNimpzNbOxsjKIUm3dkICVH1Qy0MZxkOhM
-	 4ljOtwIw/K5iv4ljsp2wUWaWgKv17AzlgUW80F+mNWtVJkwmnJ4Ed2S3BsVjKR5fUng==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kWxdpXJ7;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797877425;
+	b=M1gViDIPOT19VSu6zg8W8pSnWkdalnHB5pFjaTMlTgoSLyV43cOpTLEVS+2UV35MxVxz
+	 uYxEppUeVCzC0SjRE7RZ/02qQmkt1TS1EvPo3gXTBYBDHJ3UKNjDyFM/ZV5OkqTolWga0
+	 LWqCohxJRh4UXMc7SCeKcZMxJGGDlG3X2DkclI1gPavy5PMjXXsUm99JtUFNwkDPdHKM/
+	 f757plM7MEm5kFfkXkS3vxEDJSWXkH5QtdT0J6C/kMY3t/HETIZ5OCPnAQe/JjALmVE55
+	 7yKC0W2HX/hLMqlFEloHO6h4woQ/arSL3LOORoZ19d485Lxj9/Sv0LFoaHXXcvTow1g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797877425;
+	h=Received:DKIM-Signature:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=pki+UT0wgoHb3HgPTpKRfcUS0GlAyOhK3vHZVqvBqAM=;
+	b=0btK8IaaaIyon+v+PBrjkvjVqWBB3QtKtNbbsBMAsEjUnxyiWf78g3kWU0y0BZyWB81z
+	 UONt2lIpqQW57O3GqmsSaZ8pYXvHZJvb1DwK/MF20nitMCtzOh6SAzghf56sC4CNhGQ6g
+	 yrkAqcDbwsuxNOEWPnEQyzTPB5+QbyD6ZcCSIU0Mc2PPd9WBrOvr0QsiGuNAvtrJXQX7y
+	 XxWy8+77zh8hc7S6bSh7656hqXpw1IYC7Yjcu3flH36b75YBBkOvqGDB1Luw2Rb/x4ABr
+	 7AUNW0rcTfDPgBG58pu0T87WkJ8vlfYHL8Iu30r2omwkjmcgXt+OcmFr6+iMxz0sqgw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WMJd1Gzx;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0962D606A608
-	for <mptcp@lists.linux.dev>; Mon, 21 Dec 2026 18:20:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9669C606B853
+	for <mptcp@lists.linux.dev>; Mon, 21 Dec 2026 18:23:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kWxdpXJ7
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797877221;
-	b=XdI1652OndjlDM7phZQVoJ97E9t/nfbucot1FxxKHqC4aSCQJgzzd7a7YM4A8xpL0p+J
-	 uPKqniRuAE56rs3c3VRBizGWEXAQDOGp/vwO+WQWgye+YW2fjM+38Ilvnb0vGa9Ia9vsm
-	 tH4kZYCYg0QJyKhh1DdtqBrwnUhiK3BktW5LUi+lMQof1j7vtdHziU436gwA2gRJzOqzC
-	 qZCCDCBMSWfPp5PgQO9lwYzrsTIAC2EX/Kn/x4nau99tjuPnFth4Bk2vL60zoZKI3i62A
-	 IV1MXEUIowsLpmlzsZW7DfmvC418B/I1MkckD30Rq95FTccj62GcR9niKfc3YPuxcWQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797877221;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=WzjNTTPl2IAP9/hTcflRzlWrornK6S84FDavrhSxBp8=;
-	b=pHKFhURQO3lBAnTWH4/wgPgmy/pt+JY6nCQHL4dEFUC0I8PuaY/bJ8LX6TSpPD71rrPR
-	 oY1/8CU1RWNMjBtvBT43cUqgMK2kCy+gu3Rz2iCPxqj6sRn4ZBBCgb12lpuCVqmPeOGc5
-	 sGpg8EwJqLEQ7wZ5C2i7tT0S5KzxJSS0fGtN5Sa+dN8XiLlYuI6sTbxq641VOnUJNfR3b
-	 HNyJNjoXXjnP6pbDxsNBIzi6k8QCgtrGlkz62EQvlPopujJ+Yxmhkz7aS+nk9Tf1P1dPB
-	 pmBbWPZQqrFTPyfmYn90XNSFB+Lr0V2W8gJHXx4zo8YRlO6iHePWxzAFORE+LbVt6aw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 1EF741F000D9
-	for <mptcp@lists.linux.dev>; Mon, 21 Dec 2026 18:20:21 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WMJd1Gzx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 70D621F000D9;
+	Mon, 21 Dec 2026 18:23:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797877221;
-	bh=WzjNTTPl2IAP9/hTcflRzlWrornK6S84FDavrhSxBp8=;
-	h=From:Date:Subject:To:Reply-To;
-	b=kWxdpXJ7dX3OjDVHZcBUlg/kGTKzy+EKAbLXn5G8cCRpvWIJ2EMTiFFgucn66/bxs
-	 +iSEHkj3IJEOdIjpOrR6jXdOA/f8gjXNP9eKUq/PSQui3MrIhuLuLdRJOjEkVpvZWy
-	 0aJsTiUY1N8lRWa1Wpat9fad7xL3BzuhjLaqxyVVfZ+9hQae7679kEUy3LZRTojx1q
-	 djCHgiJWrP1Xbct/KaRveFf5dS/xSPxCkmZRT6K728BE0eS2famBa+JCElpbkEq6aV
-	 N5M+JTfQnbUxYUQFDDTTwegQFTBq44EFif59B4Y6yQgk94BB64okqCY2RBSkcyt4qF
-	 L6w+lI9Y1aoog==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 74AE1563E1
-	for <mptcp@lists.linux.dev>; Mon, 21 Dec 2026 18:20:20 +0000 (UTC)
-From: Albert Ebbensgard via B4 Relay <devnull+alb.metnir.com@kernel.org>
-Date: Mon, 21 Dec 2026 19:20:19 +0100
-Subject: [PATCH mptcp-net v2] mptcp: pm: ADD_ADDR rtx: always stop the
- timer before freeing
+	s=k20260515; t=1797877425;
+	bh=pki+UT0wgoHb3HgPTpKRfcUS0GlAyOhK3vHZVqvBqAM=;
+	h=From:Subject:Date:To:Cc;
+	b=WMJd1Gzxg6auPg2x6dg1/oqf2fwzK8vaYzKI0LhGv5lkbBXfskqHA+rduducWFbmD
+	 V92R9esgn/8Qw8gdoSMg210CtDNsShDfpwkgD/2wcLWGd0qBCoc6a6Lx+yblhMvq/x
+	 FgRLBzXzRGetmmGHn9Ruxysdksf+TLySrz7T4Dnb64QhtgZVYiDsMsnXk6//Y6A6yi
+	 AbgVeTDw14Wsn4tGQy5wIGaaxDi+1kPrsmtqOtogm5rmYzwAykwI2/2wFwxO86T6/A
+	 6TUT2y8VGSH7wSc2RN9ehCwk53pUw484s59QlPMfTXFn2foBOpK7RsFclA6ipNFDb+
+	 gZEsol7KdylaQ==
+From: "Matthieu Baerts (NGI0)" <matttbe@kernel.org>
+Subject: [PATCH mptcp-net mptcp-next v6 0/8] mptcp: reset fully_estab after
+ fallback & reject MPJ earlier
+Date: Mon, 21 Dec 2026 19:23:28 +0100
+Message-Id: <20261221-mptcp-reset-mpj-early-v6-0-da404548d8e1@kernel.org>
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -84,158 +55,120 @@ List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261221-mptcp-pm-add-addr-timer-done-v2-1-bfd747eefb53@metnir.com>
-X-B4-Tracking: v=1; b=H4sIAOJtKWsC/42NzQ6CMBCEX4Xs2TV0DRA9+R6GA20X2UN/0jZEQ
- 3h3K76AhzlMZuabDTIn4Qy3ZoPEq2QJvho6NWCWyT8ZxVYP1FKviBS6WEzE6HCy9quERRwntME
- zTletlW6NHjqGioiJZ3kd+Af8lp4LjDVaJJeQ3sfxqo7Cfx+rQoXazl07kLlQP9wdFy/pbIKDc
- d/3Dyw9DTLUAAAA
-X-Change-ID: 20261221-mptcp-pm-add-addr-timer-done-a9bb1b0cb75e
-To: MPTCP Linux <mptcp@lists.linux.dev>
-X-Mailer: b4 0.14.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797877220; l=5350;
- i=alb@metnir.com; s=20261221; h=from:subject:message-id;
- bh=Ca/BDjhbB8gxpPf9useQg5A2VbhKOFGm+JOB/zd7dlM=;
- b=us/4zi0H0PNfMpUNPIinrquw/Fn5D5uBGI/Xx0bon9Ux5V2yMP0bkAyQ//gjuD1fmm2ptWd5w
- Ceod0nL64nvDY9y4klphjse6eTh1MrxYMDMScCON/sgwkyXwzcR3tGQ
-X-Developer-Key: i=alb@metnir.com; a=ed25519;
- pk=dXizx3Wsse1mcDLbGQg73Tc0SyLFq2vvVdxXfCLxtKg=
-X-Endpoint-Received: by B4 Relay for alb@metnir.com/20261221 with
- auth_id=1948
-X-Original-From: Albert Ebbensgard <alb@metnir.com>
-Reply-To: alb@metnir.com
 Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/4XPwW7DIAwG4FepOI8JDIGy095j2iExpqXrkgiyq
+ FWVdx9Npa1VFPVmy/4/w4VlSpEye9tcWKIx5ti1pTEvG4b7ut0Rj770DAQYsZWaf/cD9jxRpqH
+ UB051Op65R7Reewc+OFayfaIQT7P7wW6Rlk4D+7zN8k9zIByu8HV7H/PQpfP8iFHOmSf3RskFV
+ 1irshWctvr9i1JLx9cu7eYjI/wxUiixxkBhnAhSOuUAjFow6p8BWa0xqjCVbLAxFgltWDD6nrF
+ rjC5MLa0k4xGagAumumNg9VNVYTAQOCO3vgZ4YKZp+gV/wYwZ9QEAAA==
+X-Change-ID: 20260814-mptcp-reset-mpj-early-dcc7d4d92df9
+To: MPTCP Linux <mptcp@lists.linux.dev>
+Cc: Chenguang Zhao <chenguang.zhao@linux.dev>, 
+ Gang Yan <gang.yan@linux.dev>, 
+ "Matthieu Baerts (NGI0)" <matttbe@kernel.org>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=4445; i=matttbe@kernel.org;
+ h=from:subject:message-id; bh=Ao0fb+d1p9IJRGCdhgEjQfGPntMaM6d4Ck0w7UBWUL0=;
+ b=owGbwMvMwCVWo/Th0Gd3rumMp9WSGLI181b9XqCzSNglNHKF6I/t4m4f9ze96dFdy1TvGFWQ9
+ siRI12no5SFQYyLQVZMkUW6LTJ/5vMq3hIvPwuYOaxMIEMYuDgFYCIpzAx/Je+/mbOO30DDe7Oc
+ iGEE44FjCwrnqmlVWJprzVXf8lKUh+F/jBiv+JpNdSwL+FSS7lnPuKPwRUXZZR2H682HnbVJEjn
+ sAA==
+X-Developer-Key: i=matttbe@kernel.org; a=openpgp;
+ fpr=E8CB85F76877057A6E27F77AF6B7824F4269A073
 
-From: Albert Ebbensgard <alb@metnir.com>
+Bailing out early when we can: reset the fully established when a
+fallback is done, then reject the MPJ earlier, and finally stop
+processing connections early with the in-kernel PM. Plus two
+refactoring patches.
 
-mptcp_pm_free_announced_list() does not call sk_stop_timer_sync() for
-an entry whose timer handler has set entry->timer_done. The flag was
-added so that the handler's final sock_put() cannot end up waiting for
-its own timer.
+Patch 1 is a fix for -net, for an issue found while reviewing patch 6:
+endpoints could be marked as used when receiving an ADD_ADDR out of
+order, before being fully established. A fix for v6.18.
 
-With the userspace PM, mptcp_pm_announced_alloc() can re-arm the timer
-of an address that is already announced: under pm.lock, it clears
-timer_done and calls sk_reset_timer(). The handler sets timer_done
-without pm.lock, so nothing orders its store against that re-arm. The
-re-arm can run after the timer was dequeued and before the handler
-takes the socket lock, or, for a msk in TCP_CLOSE, while the handler
-runs, since that path does not look at sock_owned_by_user(). In both
-cases the timer ends up queued with timer_done set, and the entry is
-freed without stopping it:
+Patch 7 is a fix for a race found while reviewing patch 6, and based on
+it: when a socket is disconnected while an endpoint is being removed, an
+RM_ADDR could be sent with the next connection. A non-urgent fix for
+v5.17.
 
-  BUG: KASAN: slab-use-after-free in __run_timers+0x820/0x880
-  Write of size 8 at addr ffff888003fd9738 by task poc/103
+Maybe the second patch should be backported? Eventually the third,
+fourth and sixth ones if we find related issues? (That's why I put the
+refactoring patches after.)
 
-  Allocated by task 105:
-   mptcp_pm_announced_alloc
-   mptcp_pm_nl_announce_doit
-   genl_family_rcv_msg_doit
-
-  Last potentially related work creation:
-   kvfree_call_rcu
-   mptcp_pm_destroy
-   mptcp_destroy
-   __mptcp_destroy_sock
-   __mptcp_close
-
-  The buggy address is located 56 bytes inside of
-   freed 128-byte region [ffff888003fd9700, ffff888003fd9780)
-
-The flag is not needed here: sock_put() -> sk_free() -> __sk_destruct()
-only calls sk->sk_destruct(), MPTCP does not set one, and
-mptcp_pm_free_announced_list() is only reached through
-mptcp_destroy_common(), from mptcp_destroy() and mptcp_disconnect().
-The handler can then never end up waiting for its own timer. Remove
-timer_done, and always stop the timer before the entry is freed.
-
-5.15.y is different: mptcp_sock_destruct() still calls
-mptcp_destroy_common() there, so the flag has to stay. That tree has no
-userspace PM and is not affected by this issue.
-
-This issue was found with an LLM-based code research harness. The
-reproducer and this fix were written with its assistance. The fix was
-tested on a KASAN kernel with the reproducer, and with a test-only
-delay in the handler that forces the first ordering.
-
-Fixes: b7b9a4615697 ("mptcp: pm: ADD_ADDR rtx: free sk if last")
-Cc: stable@vger.kernel.org # v6.1+
-Signed-off-by: Albert Ebbensgard <alb@metnir.com>
+Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
 ---
-Tested on 64d0b2eb8742, x86_64, under QEMU TCG. With KASAN, the
-reproducer no longer triggers the report (3047 attempts in 200 s; it
-did within 300 before). With PROVE_LOCKING, DEBUG_ATOMIC_SLEEP,
-DEBUG_OBJECTS_TIMERS and DEBUG_OBJECTS_FREE, and a test-only mdelay()
-before bh_lock_sock() in the handler to place the re-arm there: without
-the fix debugobjects reports "free active object ... timer_list" for
-the entry in each round, with it nothing is reported and
-userspace_pm.sh passes (run with -w 900: under TCG the script outlasts
-its 300 s connections). mptcp_join.sh was not run.
+Changes in v6:
+- Patch 1: also skip half-closed connections. (Clashiko)
+- Patch 2: notes for the other comments. (Clashiko, Sashiko)
+- Patch 6: commit message: why the lockless check, without memory
+  barrier, is OK. (Clashiko)
+- Patch 7: new, for an issue spotted by Sashiko: an RM_ADDR sent with
+  the next connection after a disconnect.
+- Link to v5: https://patch.msgid.link/20261220-mptcp-reset-mpj-early-v5-0-cfe29618da22@kernel.org
 
-v1 kept timer_done and set it under pm.lock, only when the timer was
-not pending. If there is a reason to keep the flag here that I missed,
-I can go back to that.
+Changes in v5:
+- Patch 1: new, for -net, for an issue spotted by Clashiko: endpoints
+  marked as used when an ADD_ADDR is received before being fully
+  established.
+- Patch 3: commit message and MIB description: MPJoinRejected is now
+  only used after the SYN+ACK. (Clashiko)
+- Patch 6: commit message: no endpoints marked as used before being
+  fully established, the ID 0 removal is not done later, and the
+  pending ADD_ADDR after a fallback (Clashiko). Also mention that the
+  connection is no longer closed when removing the ID 0 endpoint after
+  a fallback.
+- Link to v4: https://patch.msgid.link/20261217-mptcp-reset-mpj-early-v4-0-a171e6dc2bfc@kernel.org
 
-By reading the code only: 6.1.y, 6.6.y and 6.12.y set no sk_destruct
-in protocol.c or subflow.c either, 5.15.y has mptcp_sock_destruct(). I
-have not prepared backports for the stable trees.
----
+Changes in v4:
+- Patch 1: commit msg: the visible effects, and updated comments.
+  (Clashiko)
+- Patch 2: the selftests are now in patch 3 (Geliang), and comments: the
+  checks done later, and the not fully established case. (Clashiko)
+- Patch 3: new, split from patch 2 (Geliang), and only tolerate joins
+  rejected after the SYN+ACK when other joins are accepted, the only
+  racy case. (Sashiko)
+- Patch 5: mention the ID 0 endpoint removal case (Paolo), and a note
+  for the other comments from Sashiko and Clashiko.
+- Link to v3: https://patch.msgid.link/20261215-mptcp-reset-mpj-early-v3-0-51bcb67cec7f@kernel.org
+
+Changes in v3:
+- Patch 2: selftests: support joins rejected after the SYN+ACK, the
+  early check being racy (Clashiko), and mention the not fully
+  established case (Sashiko).
+- Patch 3: keep the original order of the checks. (Clashiko)
+- Patch 4: no longer change the check when adding endpoints, and reword
+  the commit message. (Clashiko)
+- Link to v2: https://patch.msgid.link/20261030-mptcp-reset-mpj-early-v2-0-90f119392263@kernel.org
+
 Changes in v2:
-- Remove timer_done and always stop the timer before the entry is
-  freed, instead of setting the flag under pm.lock (Sashiko review, and
-  the second question in v1's notes).
-- New subject for that.
-- Author and Signed-off-by carry my name: v1 went out under an alias.
-- Link to v1: https://lore.kernel.org/r/20261221-mptcp-pm-add-addr-timer-done-v1-1-bdf5072c3267@metnir.com
----
- net/mptcp/pm.c | 8 +-------
- 1 file changed, 1 insertion(+), 7 deletions(-)
-
-diff --git a/net/mptcp/pm.c b/net/mptcp/pm.c
-index 1d114e3b3284dddadc00e51dd47f074f713a9089..077076a3db98d283b137d5eca584f45cc48aafff 100644
---- a/net/mptcp/pm.c
-+++ b/net/mptcp/pm.c
-@@ -16,7 +16,6 @@ struct mptcp_pm_add_addr {
- 	struct list_head	list;
- 	struct mptcp_addr_info	addr;
- 	u8			retrans_times;
--	bool			timer_done;
- 	struct timer_list	timer;
- 	struct mptcp_sock	*sock;
- 	struct rcu_head		rcu;
-@@ -427,9 +426,6 @@ static void mptcp_pm_add_addr_timer(struct timer_list *timer)
- out:
- 	if (timeout)
- 		sk_reset_timer(sk, timer, jiffies + timeout);
--	else
--		/* if sock_put calls sk_free: avoid waiting for this timer */
--		entry->timer_done = true;
- 	bh_unlock_sock(sk);
- 	sock_put(sk);
- }
-@@ -466,7 +462,6 @@ bool mptcp_pm_announced_alloc(struct mptcp_sock *msk,
- 	timer_setup(&add_entry->timer, mptcp_pm_add_addr_timer, 0);
- reset_timer:
- 	add_entry->retrans_times = 0;
--	add_entry->timer_done = false;
- 	timeout = mptcp_adjust_add_addr_timeout(msk);
- 	if (timeout)
- 		sk_reset_timer(sk, &add_entry->timer, jiffies + timeout);
-@@ -487,8 +482,7 @@ static void mptcp_pm_free_announced_list(struct mptcp_sock *msk)
- 	spin_unlock_bh(&msk->pm.lock);
- 
- 	list_for_each_entry_safe(entry, tmp, &free_list, list) {
--		if (!entry->timer_done)
--			sk_stop_timer_sync(sk, &entry->timer);
-+		sk_stop_timer_sync(sk, &entry->timer);
- 		kfree_rcu(entry, rcu);
- 	}
- }
+- patch 2: why the new racy check is OK, +ed, support old kernels & synC
+- patch 3: new
+- patch 4: safer approach
+- patch 5: new
+- Link to v1: https://patch.msgid.link/20260814-mptcp-reset-mpj-early-v1-0-3ca3260f9474@kernel.org
 
 ---
-base-commit: 7c657fa227573077d60ca007b67e6f68fdac426e
-change-id: 20261221-mptcp-pm-add-addr-timer-done-a9bb1b0cb75e
+Matthieu Baerts (NGI0) (8):
+      [mptcp-net] mptcp: pm: kernel: no endp used before fully estab
+      mptcp: no longer fully_established after a fallback
+      mptcp: reject MP_JOIN earlier
+      selftests: mptcp: join: adapt to MPJ rejected earlier
+      mptcp: subflow: split subflow_check_req()
+      mptcp: pm: kernel: skip not fully established msk
+      mptcp: pm: kernel: no RM_ADDR after a disconnect
+      mptcp: pm: kernel: avoid mptcp_pm_is_userspace checks
+
+ net/mptcp/mib.c                                 |   1 +
+ net/mptcp/mib.h                                 |   3 +-
+ net/mptcp/pm_kernel.c                           |  31 +++-
+ net/mptcp/protocol.c                            |   3 +-
+ net/mptcp/subflow.c                             | 212 +++++++++++++-----------
+ tools/testing/selftests/net/mptcp/mptcp_join.sh |  44 ++++-
+ 6 files changed, 181 insertions(+), 113 deletions(-)
+---
+base-commit: df3733e1447184a403527cdca076d380193536c1
+change-id: 20260814-mptcp-reset-mpj-early-dcc7d4d92df9
 
 Best regards,
--- 
-Albert Ebbensgard <alb@metnir.com>
-
+--  
+Matthieu Baerts (NGI0) <matttbe@kernel.org>
 
