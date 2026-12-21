@@ -1,66 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.109
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797874447;
-	b=Pi2sRkiDxD3ruMfNYeFAkqpcfb9S/yKXpLU3OcF7H3cgM/PvgEXiiySJw8GucbX+1mol
-	 F7F82EmkvHUYE4mBno8Hz0orcqDgjvnuK52/s++wAszSXMsYyoE9Gg1dC/1UQbVVo1Qqa
-	 5mEoDPGEMCBDvKyRC5xkeFe2z/1TN7DyBei0ToRF7hNdnM3+iFh6mmWAgW+vmD04Mm3BV
-	 21YwJJBoqD57TCixa/UC29BmbNr2A46v+D+cPgMR1kou2UCp+foDUs1kLDIzAnp8VvuMi
-	 GVmSZIgY86kXl6QA5722nXkFawbXYdAo/9YhAgsj3GIBy8BDYX3L65bIucFwLWNWrGQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874447;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
-	 Date:In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 User-Agent:MIME-Version:X-ZohoMailClient;
-	bh=ZfHkThJ+SeCUAocbflkrBZ4rfU4LMeLAt2460qpn+rU=;
-	b=5iukJzB3zcXgUKAGIb7KfCejoMdK2v8T7wwQuI0m5JPlSHiUvZho0XlGrg0inDY2eD+3
-	 gRP7voSA/WDwCnHHEdrZVfFCQU1fCpW7T7zoMJtWrG4QFIaKVmBIkAoIoUfhx8aTY9G71
-	 QGuzOoi4PRdUA3vQ4ruu6VduAs6Evsny/qjcVnFTkMk1OywzDp/H+ApI3eu7cS7wV2Zfx
-	 WCdC28InuGn0e4+BwbtTyvjiV1ElxTmggJqz3qM+IebDsKVZUO74wmA4rL4lnQSgd+Tpm
-	 9S+3URFPYA5YVbCt4zvOW+X2dRZUqEncouu3EYxU8dsmfZqKTsPrBL+W9dDS2cjtamw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mpiricsoftware.com;
-	spf=pass smtp.mailfrom=mpiricsoftware.com;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.109
-Received: from sender6-pp-e109.zoho.com (sender6-pp-e109.zoho.com [165.173.180.109])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797874719;
+	b=fWqTuqfQHqilYEjsV4x591S0cawwYzj3hTCILwUWhy5LZSjLuSuZmxNeZGBauA9JWvY9
+	 w40YOeSd2T7tsrefdNsO/Doq1c2wM2NAMsYt+caqcjisETOcZH180pgYtafi03lyM+HjR
+	 8Kqd+M6IRvEwgEp5WuDDEZK3p2uxlJoj4M3zSXLg+jOtjWHKTNU02PKxOuwsLJO7Mt37H
+	 2f5AFWR1eCf1bfxA94kfsYFw7siX1V6fZBbo1aLY6m61EkmjkzYY67olTyAvOfAfWdGxJ
+	 gu+qxB73E7lKx3NfDCM1DEuBK7H05SEh6Sazuo18oImnW6OhQ3zk6vaHIK2KSt7LJbQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874719;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=hLFCLRjvRzEf5FuqLNIV4TYUoIEDVthmU2vU8W/l5ns=;
+	b=JZI/tRVypIYIZZo9MK+JIcm+JJIw7wvCQnpaho4/P8t2ZpxE6CYc3ScnxlfjSK6KHOo7
+	 q5tlJ2yw3mGVK7SnAt97HxpomYFj4y6wW/bMD+ZoIG2w9DfsNHiLeGCr8Zogqb/0dYS7e
+	 aqO1klbJ1NZkI4C/aSzLsXBMnppoqTvzyb8jWq+wTBt6h/rX4AKGSmSzEIPZqh/gIe5jy
+	 2NhW3AZoewItH+Jm5Y3FEcMMFKnerhpRNXD2Fw6c9y/BOaCvN7wrVYf/ZpOVeVEoRKGAA
+	 +j8q3xAOpjV5j65vNsMYuBKddytOq+jnMW1qWj8Zpngh+DSd8ozJJ3WCk/lG2zxOJQA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HWU0aAyJ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56865606F156
-	for <mptcp@lists.linux.dev>; Mon, 21 Dec 2026 17:34:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 56865606F156
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mpiricsoftware.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mpiricsoftware.com
-ARC-Seal: i=1; a=rsa-sha256; t=1797874441; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=hW2V6YNTrevUoeOig7QEu7q0l3RynoAW+/GmZD0sBXP9hUnpR5KOy8KS2Ltn3PnCzIYE2OHFSajB+MZ+gc1ndVLt9jGWBDffygMK3e0g0EM9zAv6xjNfmVOV+ovPw7AYhmw5ZlzseKjuGTbUTYqBBrFduLtoh/2n+yQftrZ4C6s=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1797874441; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=ZfHkThJ+SeCUAocbflkrBZ4rfU4LMeLAt2460qpn+rU=; 
-	b=DxF4PSfvyxeX6mLSX4PocbyeLxv88xMgWjSlRLdBKGwXSTGH21LUuJzUYFJkLaAmzDJkF/yvVBNathschPwhEe5GfDPLQBGWx5omp3BQBbhtwt8C9wDqhkgjAU1oibjDYL/ipR0uJg25SRoVbrmvZjqYw4QRR6AAXmQCZabpkdQ=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=mpiricsoftware.com;
-	spf=pass  smtp.mailfrom=shardul.b@mpiricsoftware.com;
-	dmarc=pass header.from=<shardul.b@mpiricsoftware.com>
-DKIM-Signature: a=rsa-sha256; b=DWZS0X2t617pDg5niReGPyMKhqGQ5TSntXlRUoBAjuisLCTsZqB1a8t8T5UHq0T5JTnGLfNIDMsKUUQC4T9MKI6E6z6ZoMtuQRE0dCWEZkju9CUoIhSX2iWJyni9qgWEG4g9VbpjhPnTe/JCbaIjayJ28bKJpJ6hpII9hgC7UZQ=; c=relaxed/relaxed; s=mpiric; d=mpiricsoftware.com; v=1; bh=ZfHkThJ+SeCUAocbflkrBZ4rfU4LMeLAt2460qpn+rU=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:MIME-Version:Message-ID:Reply-To:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1797874440684292.5065445719066;
-	Mon, 21 Dec 2026 09:34:00 -0800 (PST)
-Message-ID: <d00b7e6ebe3b549b1a8dba86be81d2533036ada7.camel@mpiricsoftware.com>
-Subject: Re: [PATCH mptcp-next v5 0/4] mptcp: sched: penalise a slow subflow
-From: Shardul Bankar <shardul.b@mpiricsoftware.com>
-To: Matthieu Baerts <matttbe@kernel.org>
-Cc: mptcp@lists.linux.dev, Janak Patel <janak@mpiric.us>, Kalpan Jani
-	 <kalpan.jani@mpiricsoftware.com>, Abdul Wasey <w453y.me@gmail.com>
-Date: Mon, 21 Dec 2026 23:03:51 +0530
-In-Reply-To: <9cca8a68-fdcd-478c-b64c-ab6e79223e7e@kernel.org>
-References: 
-	<20261028-mptcp_penalise_send_v2-v5-0-32fb379ce117@mpiricsoftware.com>
-	 <7da5435c-bddf-4134-8fa7-1df661fa1046@kernel.org>
-	 <81edb1804fcc5a5ebc1432e73740546fcb4af431.camel@mpiricsoftware.com>
-	 <5790389f-3542-4f4f-9085-70d219e4cfbf@kernel.org>
-	 <9cca8a68-fdcd-478c-b64c-ab6e79223e7e@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA19A6081BB3
+	for <mptcp@lists.linux.dev>; Mon, 21 Dec 2026 17:38:39 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HWU0aAyJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 735A41F00AE7;
+	Mon, 21 Dec 2026 17:38:39 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797874719;
+	bh=hLFCLRjvRzEf5FuqLNIV4TYUoIEDVthmU2vU8W/l5ns=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=HWU0aAyJdFWx6kCMw4ywMTESAlvO2kcvo3H0zc2UMtEKx1cBYW2sRqA5K+UY1FR0O
+	 wBfZQvZ7thq8x3WLgXbDKVvg7ccbN9O/fI0wZ0MghCJoD5oK4SmOuxCe9YSq+X1sNZ
+	 8s3/tfiNPbEsWeNfKitkwkN+ldxRYgZyTwzB1HAv3v8Nvti1OmIFxhxzoVmnPNI17N
+	 aGXCO4sLoS5wXmeXqB0AY9bFeBIiVf7stLRAS7tqXAEr7DQ8ay5TxJsAfwvpFNLbpv
+	 4lKUdafbeyHMnCoHrbR7b3VJu6plRc5JWXao2NJqIcPt8Nvjf19S96CCpI6Epd9r0Q
+	 5jBPxM4+IiT/A==
+Message-ID: <sashiko-outbox-282149@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH mptcp-next v7 3/3] mptcp: options: reset parsing in case
+ of invalidity
+Reply-To: sashiko-reviews@lists.linux.dev
+To: =?utf-8?b?TWF0dGhpZXUgQmFlcnRzIChOR0kwKQ==?= <matttbe@kernel.org>, "MPTCP
+ Linux" <mptcp@lists.linux.dev>
+In-Reply-To: <20261221-mptcp-mib-inval-opt-v7-3-486072fc1958@kernel.org>
+References: <20261221-mptcp-mib-inval-opt-v7-0-486072fc1958@kernel.org>
+ <20261221-mptcp-mib-inval-opt-v7-3-486072fc1958@kernel.org>
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.44.4-0ubuntu2.1 
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -70,184 +61,77 @@ List-Unsubscribe: <mailto:mptcp+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-ZohoMailClient: External
+Date: Mon, 21 Dec 2026 17:38:39 +0000
 
-On Wed, 2026-12-16 at 11:24 +0100, Matthieu Baerts wrote:
-> Hi Shardul,
->=20
-> On 04/11/2026 12:46, Matthieu Baerts wrote:
-> > On 04/11/2026 11:08, Shardul Bankar wrote:
-> > > On Mon, 2026-11-02 at 19:37 +0100, Matthieu Baerts wrote:
-> > > > Hi Shardul,
-> > > >=20
-> > > > On 28/10/2026 12:15, Shardul Bankar wrote:
-> > > > > A subflow that is slow relative to the others can soak up
-> > > > > connection
-> > > > > resources and cause head-of-line blocking of the aggregate
-> > > > > stream.
-> > > > > This
-> > > > > series lets the packet scheduler send less than such a
-> > > > > subflow's
-> > > > > congestion window by halving it, and leaves the congestion
-> > > > > control
-> > > > > to
-> > > > > raise it again. It implements issue #345 [1]. This is a
-> > > > > deliberately
-> > > > > simple first form.
-> > > > >=20
-> > > > > - Patch 1: a prerequisite fix. The scheduler truncates the
-> > > > > pacing
-> > > > > rate to a
-> > > > > =C2=A0 u32, which skews subflow selection on fast paths (Fixes).
-> > > > > - Patch 2: penalise a slow subflow by halving its cwnd,
-> > > > > triggered
-> > > > > on its
-> > > > > =C2=A0 pacing rate and gated on the fast path being cwnd-limited.
-> > > > > - Patch 3: skip the penalty when the transfer is receive-
-> > > > > window-
-> > > > > limited,
-> > > > > =C2=A0 where it would otherwise slow the transfer.
-> > > > > - Patch 4: MPTcpExt counters and a dedicated
-> > > > > mptcp_subflow_penalise
-> > > > > =C2=A0 tracepoint for observability.
-> > > > >=20
-> > > > > Validation, baseline versus this series (test helper, its
-> > > > > run_matrix.sh
-> > > > > base-vs-patch driver, and run steps are in [2]):
-> > > > > - No regression in the mptcp selftests.
-> > > > > - No regression versus baseline across the buffer-limited
-> > > > > transfers
-> > > > > =C2=A0 (send-buffer, receive-window, both, sndbuf>rcvbuf): the
-> > > > > two-path
-> > > > > completion
-> > > > > =C2=A0 time with the penalty enabled matches the unpatched kernel=
-.
-> > > > > Where
-> > > > > the
-> > > > > =C2=A0 slow subflow is beneficial (send-buffer-limited), the two-
-> > > > > path
-> > > > > transfer
-> > > > > =C2=A0 stays faster than the fast path alone.
-> > > > > - Patch 3's gate keeps the penalty from firing when receive-
-> > > > > window-
-> > > > > limited,
-> > > > > =C2=A0 where halving cwnd would slow the transfer.
-> > > > > - With a bufferbloated slow path, the penalty roughly halves
-> > > > > the
-> > > > > slow path's
-> > > > > =C2=A0 queueing latency (subflow srtt), with the transfer time
-> > > > > unchanged. It does
-> > > > > =C2=A0 not reduce the aggregate out-of-order volume or move data
-> > > > > off the
-> > > > > slow
-> > > > > =C2=A0 path; that is the role of issue #332 [3], and the two are
-> > > > > complementary.
-> > > > > - The conditions above do not catch one case: with the
-> > > > > buffers left
-> > > > > to
-> > > > > =C2=A0 autotuning and a subflow that is slow because of latency
-> > > > > rather
-> > > > > than limited
-> > > > > =C2=A0 bandwidth, penalising it costs throughput, and the cost
-> > > > > grows as
-> > > > > the added
-> > > > > =C2=A0 delay grows.
-> > > > >=20
-> > > > > Used LLM for design, review, coding assistance.
-> > > > >=20
-> > > > > [1]
-> > > > > https://github.com/multipath-tcp/mptcp_net-next/issues/345
-> > > > > [2]
-> > > > > https://github.com/shardulsdk-mpiric/linux/blob/e0f78406d921/tool=
-s/testing/selftests/net/mptcp/mptcp_sched_penalise.sh
-> > > > > =C2=A0=C2=A0=C2=A0 (run_matrix.sh + runs.conf are alongside it in=
- the same
-> > > > > directory)
-> > > > > [3]
-> > > > > https://github.com/multipath-tcp/mptcp_net-next/issues/332
-> > > > >=20
-> > > > > Changes in v5:
-> > > > > - Rebased on the current export; no code change.
-> > > > > - Dropped the Assisted-by tags, which the kernel docs no
-> > > > > longer
-> > > > > describe;
-> > > > > =C2=A0 tool use is noted in this cover letter instead.
-> > > > > - Collected Abdul Wasey's Tested-by, thanks:
-> > > > > =C2=A0
-> > > > > https://lore.kernel.org/all/20261025192320.1831707-1-w453y.me@gma=
-il.com/
-> > > > > - Link to v4:
-> > > > > https://patch.msgid.link/20260911-mptcp_penalise_send_v2-v4-0-820=
-f2be4a8fe@mpiricsoftware.com
-> > > >=20
-> > > > Thank you for the new version!
-> > > >=20
-> > > > I just noticed that Abdul's v2 series that I recently sent [1]
-> > > > didn't
-> > > > get reviewed by Clashiko because it doesn't support dependences
-> > > > yet
-> > > > (Sashiko does) [2]. Just to avoid both working on the same
-> > > > thing: are
-> > > > you already working on a new version addressing / rejecting the
-> > > > last
-> > > > review comments sent here? No rush at all, but if you didn't
-> > > > start
-> > > > yet,
-> > > > and you prefer me to look at it, I can try to do that this
-> > > > week. I
-> > > > would
-> > > > then send a version including your patches with fixes (if I
-> > > > can) and
-> > > > the
-> > > > ones I recently sent. Otherwise, there is no urgency, and I can
-> > > > wait.
-> > > >=20
-> > >=20
-> > > Hi Matt,
-> > >=20
-> > > Thank you for the offer. I have not started on a new version yet,
-> > > so
-> > > please go ahead and include my patches in your series, with the
-> > > fixes
-> > > you think are needed. Feel free to reach out if I can help with
-> > > anything.
-> >=20
-> > OK, I will do that when I can while I still have my lab setup and a
-> > "fresh" context.
->=20
-> While working on the new version I mentioned (in parallel with tons
-> of
-> fixes, hence being even slowlier here...), I found out a technique
-> that
-> seems simpler, and more efficient. In very short, allocating the same
-> time to send for each subflow. By doing that, we no longer need to
-> penalise slow subflows, which is a bit more complex, and only work
-> with
-> some TCP CC, but not all.
->=20
-> What I suggest is quite a different approach from the penalisation,
-> but
-> I don't think I would have gone into that direction without your
-> series.
-> So I added your co-dev-by + SoB tags on my (single) patch. Is it OK?
-> (You can still object when I will send it). I also kept your
-> prerequisite fix with you as author, only addressing Clashiko's
-> reports.
->=20
-> Cheers,
-> Matt
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] mptcp: unvalidated and order-dependent DSS with MP_CAPABLE ACK
+--
 
-Hi Matt,
+commit 50ee06853d4009a90397f128630ca744af7aa7fa
+Author: Matthieu Baerts (NGI0) <matttbe@kernel.org>
 
-Yes, that is fine by me: please go ahead with the Co-developed-by and
-Signed-off-by tags. Thank you for the credit.
+mptcp: options: reset parsing in case of invalidity
 
-Allocating the same send time to each subflow sounds like a cleaner
-direction than penalising the cwnd, and I am glad the series was useful
-in getting there. Thanks also for carrying the prerequisite fix along
-with the fixes for the reports on it.
+This commit changes mptcp_parse_option() to return a boolean indicating
+whether an MPTCP option was valid, and updates mptcp_get_options() to clear
+mp_opt->status and stop parsing when an invalid option is found.
 
-Feel free to reach out if I can help with anything.
+> diff --git a/net/mptcp/options.c b/net/mptcp/options.c
+> index 0243586c541f2..2d7fb820938f7 100644
+> --- a/net/mptcp/options.c
+> +++ b/net/mptcp/options.c
 
-Cheers,
-Shardul
+[ ... ]
+
+> @@ -485,9 +480,12 @@ void mptcp_get_options(const struct sock *sk, const =
+struct sk_buff *skb,
+>  				return;
+>  			if (opsize > length)
+>  				return;	/* don't parse partial options */
+> -			if (opcode =3D=3D TCPOPT_MPTCP)
+> -				mptcp_parse_option(sk, skb, ptr, opsize,
+> -						   mp_opt);
+> +			if (opcode =3D=3D TCPOPT_MPTCP &&
+> +			    !mptcp_parse_option(sk, skb, ptr, opsize, mp_opt)) {
+> +				/* invalid option, drop previously parsed opt */
+> +				*(u32 *)&mp_opt->status =3D 0;
+> +				return;
+> +			}
+>  			ptr +=3D opsize - 2;
+>  			length -=3D opsize;
+>  		}
+
+[Severity: Low]
+Can a malformed DSS option placed after an MP_CAPABLE ACK bypass
+MPTCP_MIB_OPTINVALID and the mp_opt->status reset here?
+
+In mptcp_parse_option(), the MPTCPOPT_DSS case breaks early and returns true
+when OPTION_MPTCP_MPC_ACK is set, before validating opsize against
+TCPOLEN_MPTCP_DSS_BASE or expected_opsize:
+
+net/mptcp/options.c:mptcp_parse_option() {
+    ...
+	case MPTCPOPT_DSS:
+		/* valid, but ignored: e.g. 3rd ACK from multipath-tcp.org */
+		if (mp_opt->suboptions & OPTION_MPTCP_MPC_ACK)
+			break;
+    ...
+}
+
+A truncated or size-mismatched DSS option after MP_CAPABLE ACK therefore
+returns true without incrementing MPTCP_MIB_OPTINVALID or clearing
+mp_opt->status, leaving the MP_CAPABLE ACK accepted.
+
+In the reverse order, a valid DSS before MP_CAPABLE ACK fails the
+OPTION_MPTCP_MPC_ACK combination check in mptcp_parse_option().
+mptcp_get_options() then wipes mp_opt->status and drops both options,
+falling back to plain TCP even though the reverse order is accepted.
+
+Validating DSS length before ignoring it (as done for unsupported ADD_ADDR
+IPv6 and RM_ADDR options) and allowing OPTION_MPTCP_DSS alongside
+OPTION_MPTCP_MPC_ACK would avoid the bypass and the order dependence.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221-mptcp-mib-=
+inval-opt-v7-0-486072fc1958@kernel.org?part=3D3
