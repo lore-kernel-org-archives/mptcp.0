@@ -1,96 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.216
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797854972;
-	b=u6WE47POwbJ0i3h/x6awYmUNTbK2NzeaemAb2JTUxBy/VSG9l1UdDgE4jrruVLWhIzH0
-	 ebt2JFYs/I2Kr1rQi2f8gT/GP5t9NTUYyf/dXtoFwCRvj8tPY0mV4mH3xBZ2TS0KLMieS
-	 dz7X9yNHhaG/WOWey+VR1YzywdiWpeju3dRmYOhjtuuaovrCRNpUNfxv21fVcKDTXuUmp
-	 h1m9sZ85k6swGVPGQ24cbqQ9Nzy94osN5DqD8g+0NKzwf1wkpeGRZFnoeI9daKPkzACH2
-	 c3LTCufLnApkVMkiCuWux1GmcmSuJ0qLwbDkPrx3pD6J11toulMnmTYcCz9thXrHIzw==
+	t=1797856312;
+	b=T8B7TGVSctwGCIGNiu/mgkGO/APzFwrTs8xnTrEf7W0wT/NWjB84h9jBlmoCeqDthSpy
+	 eALpUbDK4In0U/HMinnDyF/mLmZMBinoKRuGZVOyWm941URR6reJavn5G4g73dRIFhz1q
+	 h9eABn4WP14Nrs3Z1rhPlLRSIBobp4RKZET+LI7t9FwO9HBCLXEoaRp0C3U8Y+89WT5o0
+	 q4EJZKYKvNZ4tEkGTvKSuew3fZAvYgMGxGpD6h+mIXNoJJEHF3yuJMNw0ssszFuuGuQ/i
+	 XmF4SjvZ3Im023Rn3ct58sjXfv4BkFo8eR2u4qVHoHWUPbp/UrdSHOrMJgqfDtOo05w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797854972;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Reply-To:
-	 In-Reply-To:References:Subject:Message-ID:Content-Transfer-Encoding:
-	 Date:MIME-Version:Content-Type;
-	bh=v5y+dnUWxWkKBm5Q99v8JsfkmacB97ifa8aHzDoviXU=;
-	b=w8bGzS53bdDFHQbcAWeANwHAxubPNYfoO+WFLS3b+LMhsIT0s0Tx7JnIt7+CD0GadKM6
-	 nT8in/1kRA7Uimj73QXc5wKl2wvc1LnDyGmZw6v+38aXB/NDJKPXtMCyCpMGMXLxI1xaE
-	 MEqmNYpAibwulCj2t2OWsXTYJLHV0V0GMOBMqws+zrp8wsrqxQnKzvgjHocVqAxPxv9yJ
-	 Ftgbv7unPscc9r5ABFq9NgrBADz8qcM9Z2pqAbjc8mTQbOXXF/fHxyVgQ0q033lG2Dp86
-	 C9BGjcrEVzVZA7XzSh2NEStqU0YGPm3TTDZ23o5fdmXSru7rHRhXsOoIsIl3KrlCmFg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797856312;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Mime-Version:Content-Transfer-Encoding:
+	 Content-Type:Message-Id:References:In-Reply-To:Subject:Cc:To:From:
+	 Date;
+	bh=TyfOqpzVkIHdUS4DUqnpqMpe6MSL3/HYNituri2/Lxg=;
+	b=h+g14MUGxMoOcpqR550xDI9VjGz3cYu62qUMNKncKtLBf8R41W2J4GgnlWv3mbgPyeIz
+	 oSk7ERKjnCpTdRUqwu9Ant3PuQBjs9Nrrqx7YM7ZXYzFFL6o++9kNECPYjKFWOFsfwX3R
+	 qGIJ80Nt/1/rYmPfvIyVQNCKLv5U1cjISxzFLp7u1bLnzWwLKhdkvQKLGaFnF5ZtC6nCt
+	 IfN1xZ8rC6Uxjk7Rr9JonR1IhCKQ4rgMJCl67St7fQX8imy3dDaBHA4d5s9i8YP7eW0NA
+	 GGJsbfK1txX5qxvSg8WyZlUyJ+G3LeZP6cYy3kyWGlMxJIksK3i4PTcZxoN0Jvh2KZw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nEOWCFR0;
-	arc=none smtp.remote-ip=209.85.161.52
-Received: from mail-oo1-f52.google.com (mail-oo1-f52.google.com [209.85.161.52])
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=CaaMZ20K;
+	arc=none smtp.remote-ip=91.218.175.216
+Received: from mta0.migadu.com (out-216.mta0.migadu.com [91.218.175.216])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18776606A31A
-	for <mptcp@lists.linux.dev>; Mon, 21 Dec 2026 12:09:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 18776606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53AF9606A31A
+	for <mptcp@lists.linux.dev>; Mon, 21 Dec 2026 12:31:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 53AF9606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nEOWCFR0
-Received: by mail-oo1-f52.google.com with SMTP id 006d021491bc7-71e0105c82aso2135800eaf.0
-        for <mptcp@lists.linux.dev>; Mon, 21 Dec 2026 04:09:31 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797854971; x=1798459771; darn=lists.linux.dev;
-        h=content-type:mime-version:date:content-transfer-encoding:message-id
-         :subject:references:in-reply-to:reply-to:cc:to:from:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=v5y+dnUWxWkKBm5Q99v8JsfkmacB97ifa8aHzDoviXU=;
-        b=nEOWCFR0sdvaOM4tlXOalXD3rzL70BMZZi0q4ipWESDHbaR8sH80GWNGAKVF8/k2+v
-         DjESu7jmTacpUj/ejduUvYiq1xSB2R6qEJzwIgVHLCpVd4vu+dhqCKsgO0/ld9aogmq5
-         CaaVUl/SbxezhIHWnm66V7K4p+gMwE1am9VNYtY/F9y7wAKMACdcUy+LWcc7k0r3KYde
-         UJKD7a+nkxBETAvBLDNqJJGV+vJmgNvaRPpfG3z2FBZ7zA0QX+qs8SOTpPQRnbatE6s/
-         AYzQdb4p+CaamoVUKEJtNL5skL87ffanNQHYK1dA4nQtMXpdiRwNEHDfDJQonI9HY9KI
-         lWUg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797854971; x=1798459771;
-        h=content-type:mime-version:date:content-transfer-encoding:message-id
-         :subject:references:in-reply-to:reply-to:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=v5y+dnUWxWkKBm5Q99v8JsfkmacB97ifa8aHzDoviXU=;
-        b=l/0KsmL6lyZwVYLFLLIApT+/nJE+1vg9onCLfNh7qOEMYS4ZMtGfdaf3UD1uXQwLvr
-         n6PXOo7Nf/OpBcBTzo8QJPJXyays4AVPxXW1omba3GqOiPrtcZPaTVZ0o9s0eZubgsuN
-         wbwKmw3EYypX3a8sBENPBHKNrMCkfuGFOvtuaWUMcsD4peNoaEST+NMc2SHAhMPqrLwH
-         zr9vh14r29hGWaWPt+/ebsr388HwGiFyGsfBDJQlYON0GuxgVxv3vtn1FVZZTiHQNip0
-         3fz9d83JNIcTtYz8+t7rrcCnL8oFf+6O/HUY0vybbh/5bhF4Jpv8FimO60CdkgDQj6BI
-         qXkA==
-X-Gm-Message-State: AB4q+uEpjYaUevDw8N5eydTlonBGN0fkR30GQOUzNkG1CHrG9O3vbhEm
-	zzTcuHq/76hNVAfvUesMFnXg10W8UiXZgPkdrCRj6oxwJqRYb7vG3tyF4uwM
-X-Gm-Gg: AZFdTZfCLBmUBcZzcL43tHKhQBi0pbymQJrDh9cUP5ySkMq8Bf5qmNbJJtlLMTUAuB3
-	jqkWRQnAPEAnLSwoEwKk6l3Ii8jLMISaBCywEoZMFXF50OPOrHmgGrktheO18tu1WVIwYgQ9lst
-	PCvNzB/5y1oBXu5hnpSJaKrvcP5UcP5m0R02u5PXv4NzHHsgTvsGmCFPQbcyO90PqTpChv4SxXf
-	rjblkjsLkYur4xp2Ra39QoBagg48MtiKnF43dA1Ynx8qgicjHmoR0ERwzjEd0Cl6svQKhOPno2l
-	4Zw/ALl/41yx8eIwWvbBBDaIK3B6PgcMpozyyvnuhz4na9FbAiDIoAHtoLbweF7tfLa/st2W8bS
-	7cKK/zr0l1G1xeofMPI5oKL6QLHkJyDYRs2dNYxYi+ADsxTicu9vl+AV5d3bYWGa0cLmXa+7rQy
-	bpLIv3qBEw7Bk8ilfFuJ7nADL0HoXnVB3aPxQ6EuH24Zh1Am26bffzwHYUk+iUJugwxMXKFkTCq
-	OFo3Lteo3iLV+F2OJLau09OKBw3FSudHnNF3DhUcIRp/tAK/1jzqoayGSbT7FxKZV3OOyzaZCkR
-	1zCsSpaEvF7Cxx/9odPZ8h4JG39f0xNCCj/KRB5wF7lih3qnM42GMyw9y/25924=
-X-Received: by 2002:a05:6820:2911:b0:721:dc1:db4f with SMTP id 006d021491bc7-72ecd8aed9cmr4392503eaf.82.1797854970962;
-        Mon, 21 Dec 2026 04:09:30 -0800 (PST)
-Received: from github.com ([52.183.222.64])
-        by smtp.gmail.com with ESMTPSA id 006d021491bc7-72e6a89f9c8sm5470384eaf.12.2026.12.21.04.09.30
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 04:09:30 -0800 (PST)
-From: MPTCP CI <wpasupplicant.patchew@gmail.com>
-To: Geliang Tang <tanggeliang@kylinos.cn>
-Cc: mptcp@lists.linux.dev
-Reply-To: mptcp@lists.linux.dev
-In-Reply-To:
- <20261221-mptcp-pm-userspace-id0-case-v7-0-afe925038cce@kernel.org>
-References:
- <20261221-mptcp-pm-userspace-id0-case-v7-0-afe925038cce@kernel.org>
-Subject: Re: [PATCH mptcp-net v7 00/15] mptcp: pm: userspace: properly deal
- with the ID0 case
-Message-ID: <4e21f502-4add-b54c-d02e-d601d054cf0e@gmail.com>
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 21 Dec 2026 12:09:29 +0000
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=CaaMZ20K
+X-Envelope-To: mptcp@lists.linux.dev
+DKIM-Signature: a=rsa-sha256; bh=5KrAV80I3LGcad8/dRqXo4z6/D/NAA4hMkEiHMKAamM=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797856308; v=1; x=1798461108;
+ b=CaaMZ20KUJhDiA56G522HGoUN+KFTpwnkgl3qjQdcxOOVxBerOKgBzidhViOPX+xZqXZHtmd
+ uI4Li+0rCtteNF7MERFMH4wtfoZ0DFOTOhGN3Le8v7rJ17o9X7s10ZQhHiOgWlV15BgtxoKfbCg
+ cUUYqlDKKUwOxO6nN/npyXRk=
+X-Envelope-To: mptcp@lists.linux.dev
+Received: by smtp.migadu.com with ESMTPS id 1b8229f67ac719ea;
+	Mon, 21 Dec 2026 12:31:48 +0000
+X-Mizu-Trace-ID: 1b8229f67ac719ea
+X-Migadu-Flow: FLOW_OUT
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -99,59 +55,58 @@ List-Subscribe: <mailto:mptcp+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:mptcp+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
 Content-Type: text/plain; charset=utf-8
-
-Hi Geliang,
-
-Thank you for your modifications, that's great!
-
-Our CI did some validations and here is its report:
-
-- KVM Validation: normal (except selftest_mptcp_join): Success! =E2=9C=85
-- KVM Validation: normal (only selftest_mptcp_join): Success! =E2=9C=85
-- KVM Validation: debug (except selftest_mptcp_join): Success! =E2=9C=85
-- KVM Validation: debug (only selftest_mptcp_join): Success! =E2=9C=85
-- KVM Validation: btf-normal (only bpftest_all): Success! =E2=9C=85
-- KVM Validation: btf-debug (only bpftest_all): Success! =E2=9C=85
-- Perf: Unstable: regression:sched-bbr(3) regression:sched-rmem =
-regression:sched-serverlim(4) regression:sched-weak-secondary(3) =
-validation:sched-loss validation:sched-weak-secondary =E2=9A=A0=EF=B8=8F  =
-(6 improvements, 137 new outliers to review)
-- Task: https://github.=
-com/multipath-tcp/mptcp_net-next/actions/runs/50789406538
-
-Initiator: Patchew Applier
-Commits: https://github.com/multipath-tcp/mptcp_=
-net-next/commits/045cfd703a05
-Patchwork: https://patchwork.kernel.=
-org/project/mptcp/list/?series=3D1250192
+Message-Id: <DNQEVCAY2D7X.1CU9JCRK9296O@alps0.migadu.com>
+References: <20261220-mptcp-mib-inval-opt-v6-2-3237397e8bf6@kernel.org>
+In-Reply-To: <20261220-mptcp-mib-inval-opt-v6-2-3237397e8bf6@kernel.org>
+Subject: Re: [PATCH mptcp-next v6 2/3] mptcp: options: track invalid
+ suboptions
+Cc: "Gang Yan" <yangang@kylinos.cn>
+To: "Matthieu Baerts (NGI0)" <matttbe@kernel.org>, "MPTCP Linux"
+ <mptcp@lists.linux.dev>
+From: <gang.yan@linux.dev>
+Date: Mon, 21 Dec 2026 12:31:44 +0000
 
 
-If there are some issues, you =
-can reproduce them using the same environment as
-the one used by the CI =
-thanks to a docker image, e.g.:
 
-    $ cd [kernel source code]
-    $ docker run -v "${PWD}:${PWD}:rw" -w "${PWD}" --privileged --rm -it \
-        --pull always mptcp/mptcp-upstream-virtme-docker:latest \
-        auto-normal
+On 2026/12/20 18:53, Matthieu Baerts (NGI0) wrote:
+> Any unexpected suboptions combinations, use of invalid sizes, or
+> MP_TCPRST outside a TCP RST are suspicious: either it is coming from a
+> buggy host, or an attacker.
+>=20
+> Better to track that with a new MIB counter.
+>=20
+> Note that receiving unsupported versions, extensions, IPv6 addresses
+> when IPv6 is not supported, more IDs in an RM_ADDR than supported, or a
+> DSS next to the MP_CAPABLE in the 3rd ACK, as sent by the
+> multipath-tcp.org kernel, can happen, so this part shouldn't be
+> considered as invalid.
+>=20
+> Co-developed-by: Gang Yan <yangang@kylinos.cn>
+> Signed-off-by: Gang Yan <yangang@kylinos.cn>
+> Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
+> ---
+> v6:
+>  - A DSS next to the MP_CAPABLE in the 3rd ACK is not invalid: sent by
+>    the multipath-tcp.org kernel with MPTCPv1. (Clashiko)
 
-For more details:
+Hi Matt,
 
-    https://github.=
-com/multipath-tcp/mptcp-upstream-virtme-docker
+Sorry for the long delay in following up on the packetdrill tests. I accide=
+ntally
+closed the original PR and unfortunately lost track of the discussion.
 
+I have now opened a new PR based on v6:
 
-Please note that despite =
-all the efforts that have been already done to have a
-stable tests suite when executed on a public CI like here, it is possible =
-some
-reported issues are not due to your modifications. Still, do not =
-hesitate to
-help us improve that ;-)
+https://github.com/multipath-tcp/packetdrill/pull/219
 
-Cheers,
-MPTCP GH Action bot
-Bot operated by Matthieu Baerts (NGI0 Core)
+I added MIB checks to the existing packetdrill tests. If additional packetd=
+rill
+tests are needed to cover new scenarios, I would be happy to add them.
+
+Best regards,
+Gang
+
+>=20
