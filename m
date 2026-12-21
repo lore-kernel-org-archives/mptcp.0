@@ -1,56 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.75
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797831400;
-	b=36sZS8AFzj0XHGy1ODkbUovz3AbVd5MFtB+a8bJYwz/Z48BpCceqcTGxYKKK3O3fLcRi
-	 Q4nVjDvV9wsPu07+dtlVc5zrFx/ig6CL4pc594HXJGi659Ri47F8EXWexC7znN7KxEY0g
-	 sghYisokWdeltQ1IDUDDNLgU1TZsqMghLkwXm3aImLoWZGsRInZRlYG87u0WfOc7YkW7r
-	 JYae5T53jkIR+4ylMjnjcZEa8hSmlx+QFSvYHdnjlOUT3T96/TKKVOiPDpkb894Ghgy7G
-	 Qk9cyIyfq0fk7AXz8fU+28fav4bRFSZR0PDpWTBiF+mQ65ufR9lrsv1byAVD4az1u1A==
+	t=1797838429;
+	b=ZEd9doKPHoxGcF1C7CRgxGNyx8NeHpL7FlJNJP1Ew2u6nKAWmCCZShyfdDJgRWszNVyg
+	 FX0jsqCWi5DaNDeYKcgkYupgCtv2rk+afuDq62goJ8yY2Iyg/TAOkvyPa665nIQ5I6+lo
+	 cDuHHTVMtsobb7JE9jOzW2kk2QGjHZEdKpixrwV0fVzMT3vhwTJCzX5tcFrCwoYyed7Mx
+	 leNRoo+TOT6DIkdoHDi65wMfsx4i2cjS4Xz/d3t4QTOiFs59kMySpULwLqG2yYQ2qcSem
+	 wZyXqUI9zHwrtQ91SAAT6OAe5Yd09LvVIvvEplqPpiprUG+BmUmSr5x/AjK9YvRhXVQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797831400;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=yCWTsxiE8QwpPQH/7mxLk7N2FvkYzEVRUcXsD62EBbI=;
-	b=E5rmxMqHmDPcokyMbrIA6k5WWOFpr9rcn9cB8W6J9QhCHh9zOTrKHhH313z8MW4wsDh4
-	 MUw8SzUN4bt5gqBaD+uOq5Hc15SbQCK62L4pjZEJaEE7bawRHcYeqSw5qsIwg+Qp8DoVX
-	 48fYlhF+jaBkFR6VO2VjPInuuyJ34PRrpw8TYMgFrVtq+ELvOWWWZyw0WMrVd3Z+j7kiQ
-	 zyF7i5RljiXOD/q7RGFUzM2O9BBs4F40/RGNnv4xMSARy8C9Lz894dzdq27Iz7jn8OBCB
-	 IDtdfzM1t+/s4wrv0RqHAv3L/QPZbxO4mqwCvdkidLlyluGAmq6ZBjPFi6l6luP6EZg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797838429;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Mime-Version:Content-Type:Message-Id:
+	 References:In-Reply-To:Subject:Cc:To:From:Date;
+	bh=VxXeD4tuGBCjojBi+OGGQk9M+DLjhSNHScn9HF3rz8M=;
+	b=Z0Jt0vB/ydU4LdfdDrHep5HN24biVvlSLO83edKia2ZIFrH7NjDkjS8XKfkDfF2tZh7D
+	 gX5YzntJBqgRzD5o3+umS62kdUOxQtfL720hvam6w3ymLSJA2DXvJYIC2Kh9t5WqPq6pY
+	 mpEZZdZS2Cf2VwU/oqPW2AbD6Ayh0ptjFwMQ1q9pyN2D6f9oVowWwCaJKlfL/E7CMM6ZQ
+	 S02apVmd404qFZTTy63uCxk/wKX0Mj+mFRsYmA3c+FbkQ94S4+31WYk3W+dqifa3k8vV5
+	 wdAMc29yiF2equv/iBH9NSiG8M8MxI1Up7cbMyxoHJjKDKjkVDSZ47lOd7jcrKZIKyg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ItViho0D;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="DfqEAZ/U";
+	arc=none smtp.remote-ip=95.215.58.75
+Received: from mta1.migadu.com (out-75.mta1.migadu.com [95.215.58.75])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE410606A31A
-	for <mptcp@lists.linux.dev>; Mon, 21 Dec 2026 05:36:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4132D606A31A
+	for <mptcp@lists.linux.dev>; Mon, 21 Dec 2026 07:33:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4132D606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ItViho0D
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 83EEA1F000D9;
-	Mon, 21 Dec 2026 05:36:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797831399;
-	bh=yCWTsxiE8QwpPQH/7mxLk7N2FvkYzEVRUcXsD62EBbI=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ItViho0DesaoGScVC52+5NfsbehTRq+gOXIoG66NEgBenpYqW2LsVK6tr0HZhUt6w
-	 CfVK92trk8W4xgV8iU+esfG2suHxGDCYc/EiIkUlUY4vtNBsOjZEfmeU5ArvJ36JNF
-	 NLWD297Z4q9GMVbKmkJSio3BXZRe46hIMRzAy9JE+HssCkOW1qmi8rRxewq3764eDQ
-	 MQxcnyBde580DrWjxKRF52R9NOrLbx6aJLFWJVA7sa+cnJbUQHemysgxBE8DKuHHjt
-	 uCvRBH0WZGdiQGZEfQjcGv3OPcdY/BfMlQBl/MaHfC4MZyYRqoGNWKkEB8wkBkZb6I
-	 uIvv9DdRNozBg==
-Message-ID: <sashiko-outbox-280979@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] mptcp: use refcount_inc_not_zero_acquire() in token
- lookups
-Reply-To: sashiko-reviews@lists.linux.dev
-To: wangyang <wangyang25@otcaix.iscas.ac.cn>
-Cc: mptcp@lists.linux.dev
-In-Reply-To: <179782946960.3834726.12831301698194498475@otcaix.iscas.ac.cn>
-References: <179782946960.3834726.12831301698194498475@otcaix.iscas.ac.cn>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=DfqEAZ/U
+X-Envelope-To: mptcp@lists.linux.dev
+DKIM-Signature: a=rsa-sha256; bh=2AinPea5n8cN+RzyW4ihtSMC1ouszQP4kfm40MJqR6Q=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797838427; v=1; x=1798443227;
+ b=DfqEAZ/U5TSUEWmkRFX5Aac+ScMvqlFD5EgN+wOyHizhiCtTBrqnMDcz+iFfryGTalk0OXSh
+ WO6G+z8NlBwH6YFVB+19dWsRnYYrNSJK1HQ2MsJgOQFhVZVw/q5LVLM2juANd759+qLfXqSSf26
+ XVk/t6XQKSIyTCCLG6aJwxyQ=
+X-Envelope-To: mptcp@lists.linux.dev
+Received: by smtp.migadu.com with ESMTPS id 8b677fff85b4e1ba;
+	Mon, 21 Dec 2026 07:33:47 +0000
+X-Mizu-Trace-ID: 8b677fff85b4e1ba
+X-Migadu-Flow: FLOW_OUT
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -59,73 +54,50 @@ List-Subscribe: <mailto:mptcp+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:mptcp+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Date: Mon, 21 Dec 2026 05:36:36 +0000
+Mime-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Message-Id: <DNQ8J7DKJC91.38DVO24GYG83B@alps0.migadu.com>
+References: <CAHemDTstqmj4yFaRPtNaHhr2wSFWnEATZBY8hSgHVyCw+k7B-w@mail.gmail.com>
+In-Reply-To: <CAHemDTstqmj4yFaRPtNaHhr2wSFWnEATZBY8hSgHVyCw+k7B-w@mail.gmail.com>
+Subject: Re: [PATCH mptcp-net] mptcp: diag: do not dump a released subflow
+ context
+Cc: <mptcp@lists.linux.dev>
+To: "Matt McKeever" <matthewmckeever767@gmail.com>
+From: <gang.yan@linux.dev>
+Date: Mon, 21 Dec 2026 07:33:46 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Low] mptcp: missing Fixes trailers for refcount_inc_not_zero() in
-  token lookups
-- [Low] mptcp: stale line numbers in commit message contradict
-  net/mptcp/token.c diff
---
 
-commit d844d92f6b95fb1bf3fae1ab3ce18a0eb257f595
-Author: wangyang <wangyang25@otcaix.iscas.ac.cn>
 
-> mptcp: use refcount_inc_not_zero_acquire() in token lookups
->
-> Replace `refcount_inc_not_zero(&sk->sk_refcnt)` with `refcount_inc_not_ze=
-ro_acquire(&sk->sk_refcnt)` in `mptcp_token_get_sock()` and `mptcp_token_it=
-er_next()` (`net/mptcp/token.c`).
->
-> Affected Location:
-> - Repository: `https://github.com/torvalds/linux` (`linux-v7.3-rc7`)
-> - File: `net/mptcp/token.c:263`
->
-> ```c
->         sk_nulls_for_each_rcu(sk, pos, &bucket->msk_chain) {
->                 msk =3D mptcp_sk(sk);
->                 if (READ_ONCE(msk->token) !=3D token ||
->                     !net_eq(sock_net(sk), net))
->                         continue;
->
->                 if (!refcount_inc_not_zero(&sk->sk_refcnt))
->                         goto not_found;
->
->                 if (READ_ONCE(msk->token) !=3D token ||
->                     !net_eq(sock_net(sk), net)) {
->                         sock_put(sk);
->                         goto again;
-> ```
->
-> Analysis:
-> `SLAB_TYPESAFE_BY_RCU` acquire-ordering defect in `net/mptcp/token.c:263,=
-324`.
+On 2026/12/19 18:52, Matt McKeever wrote:
+> On Fri, Dec 18, 2026 at 5:18 AM <gang.yan@linux.dev> wrote:
+> > However, I found that clearing icsk_ulp_data directly is not
+> > straightforward, because it is accessed by multiple MPTCP callback and
+> > protocol paths, not all of which use the same RCU synchronization and
+> > some of which assume that the context is always present.
+> 
+> Yes, that matches what happened. My first version, sent privately,
+> cleared icsk_ulp_data in the release paths. Matthieu found that it
+> crashed with a NULL dereference in subflow_data_ready() when a listener
+> was closed while the client was still adding subflows: the receive path
+> uses the listener's context under RCU, without the socket lock and
+> without a NULL check.
+> 
+> > Maybe a more general fix might require coordinating callback teardown, socket
+> > and BH locking, and context reclamation, I guess. And this would result in
+> > broader lifecycle changes and could be difficult to backport to stable.
+> 
+> Agreed. That is why this patch only touches the diag code.
+> icsk_ulp_ops is always reset, with the subflow lock held, before or at
+> the time the context is released, and subflow_get_info() already takes
+> that lock. So checking it there is enough for this reader and is simple
+> to backport. A general cleanup of the context lifetime would be a
+> separate and larger change.
+> 
 
-[Severity: Low]
-Are the file line references in Affected Location and Analysis stale?
-They do not point to the refcount_inc_not_zero() calls in
-mptcp_token_get_sock() and mptcp_token_iter_next() modified by this
-diff, so they should be updated or dropped along with the external
-repository tag.
+Thanks for the explanation.
 
->
-> Verification:
-> `herd7 7.58` AArch64 litmus verification: relaxed RMW pin (`LDXR`/`STXR`)=
- allows reading a stale identity field before secondary revalidation (`Some=
-times 1 7`), whereas acquire-ordered RMW (`LDAXR`/`STXR`, matching `refcoun=
-t_inc_not_zero_acquire`) yields `Never 0 6`.
->
-> Signed-off-by: wangyang <wangyang25@otcaix.iscas.ac.cn>
+Reviewed-by: Gang Yan <gang.yan@linux.dev>
 
-[Severity: Low]
-This fixes a memory-ordering bug in lockless token lookups.  Should this
-include:
-
-  Fixes: 2c5ebd001d4f ("mptcp: refactor token container")
-  Fixes: 96d890daad05 ("mptcp: add msk interations helper")
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/179782946960.383472=
-6.12831301698194498475@otcaix.iscas.ac.cn?part=3D1
+> Thanks for the review,
+> Matthew
+> 
