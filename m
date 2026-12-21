@@ -1,96 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.179
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875618;
-	b=piInU3gLYHzn2T1OvTBH8+c3vHgZpOkxgT4Mb4wsYzO3+9QOwW6n7ZFsB2biokGkS/Hp
-	 pX5MZ9xAb24SGLjg9cEVg8Uzu85AKekOtaCFkqfYh6r5SSfp2xZ4bJm4uzCItyoI0q1xZ
-	 7zckhLLRSvfgZhreC63e0lg6p9/yPHyd/i7l32VG4SVEhO+AKzKusF9uMEqJW8auo1vk0
-	 fIA/oIIyEa0HqpypqlAgX5s0RLlkW4yzsw+l7Ksd9cxZVUsMw83PSqy8iT0ULWn3fkLVt
-	 Cq/T/deEoXWTJ8I06oAELW4xB8B9bHpjUsgYW8070iXiX/9XiSixqfuTDw+CRKT8u0g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875618;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Reply-To:
-	 In-Reply-To:References:Subject:Message-ID:Content-Transfer-Encoding:
-	 Date:MIME-Version:Content-Type;
-	bh=Db82rLn3JjVQczGf03FicDjQUIGp5Yw09ZFpQkH1E3I=;
-	b=EQPIOSMLu/UR5arUKv5nuJ5xXcyI1YmnrWQJy+cOkJxA9GAfM1TF5pWfRp61cp23s/j4
-	 nCi18tc6BEgJtDEvMVtCsYFzBzuqGK/BXJGAyIz10zgH8Q2DJP4BNpugiNMAMfQf4Lr+Y
-	 eivC/xlCPbpXt7Fjp/EGv+3Q7Jdz9l++BbKlaYILhCEPe4/jJCFP9XR9o8oepKAw6RYjm
-	 nhsROA9xwebhiNDteVIGhQXPBErXXb6tz6A/IrapNT9wXX7lAA3iafSu1RK9GsnfdfG9h
-	 5WMFoGRZbcVuPj0gc0yDPwJvHZHvClgtEkjc1RHTrGM+fLkdZ+oiRcS1lc5Ykoc1Ijw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=F51s4G0f;
-	arc=none smtp.remote-ip=209.85.160.179
-Received: from mail-qt1-f179.google.com (mail-qt1-f179.google.com [209.85.160.179])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797877222;
+	b=YV5DNTRDMBNooIKOsirrU/yoSfgv1Ut9x0NQKkUpCYU7oJxhLxfuM+UoB6mAqy2WghsP
+	 S4y2jtkJSOOSGjH2DTPzAVjGVA0N67zvgAzmzuc3s269vk0JvYyYrVfCeHRDfwViWM87A
+	 QWt6IaSec1pjqjZO+JCWbU93joNAq+1VCU8xbyQn9L1Ak+yI+tdmAir4qKOP9CDtT+S9b
+	 VWmavWIwM5WLn05lrwGN0qI4ZdbwOJ/W9NcgvyfayE34DGx/Yh7vC3gn79WLzSqwM9G0S
+	 RHA8+492CvYat6IxRozAgnFSgiMYYXujQrwv/LDRiH4267bcVkSKUWJICzvc4HUMFrw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797877222;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=WzjNTTPl2IAP9/hTcflRzlWrornK6S84FDavrhSxBp8=;
+	b=r6gSV5gwIpfop+Qo1+15N08oey2vzW2e8i6V78KZeV0jn6f7jkccSpaRf9ei+WNZMWR1
+	 1BZh+bPP3VAS0kSH5VXlmRR/nbugjh/M5VjOWnJIR6RX7RqOI0/Pbnc+w7unNpSYzxQsy
+	 thNpUZ7hBlmRsN6RPK7e5BHoTTisJYs+Cccx+rOqyR/0k+rSqUKkZeMsrltMVekw/jBlL
+	 p2GWFRajiieBVGtz9yzHN/S57u9gZl8dFGCrNimpzNbOxsjKIUm3dkICVH1Qy0MZxkOhM
+	 4ljOtwIw/K5iv4ljsp2wUWaWgKv17AzlgUW80F+mNWtVJkwmnJ4Ed2S3BsVjKR5fUng==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kWxdpXJ7;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0962D606A608
+	for <mptcp@lists.linux.dev>; Mon, 21 Dec 2026 18:20:21 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kWxdpXJ7
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797877221;
+	b=XdI1652OndjlDM7phZQVoJ97E9t/nfbucot1FxxKHqC4aSCQJgzzd7a7YM4A8xpL0p+J
+	 uPKqniRuAE56rs3c3VRBizGWEXAQDOGp/vwO+WQWgye+YW2fjM+38Ilvnb0vGa9Ia9vsm
+	 tH4kZYCYg0QJyKhh1DdtqBrwnUhiK3BktW5LUi+lMQof1j7vtdHziU436gwA2gRJzOqzC
+	 qZCCDCBMSWfPp5PgQO9lwYzrsTIAC2EX/Kn/x4nau99tjuPnFth4Bk2vL60zoZKI3i62A
+	 IV1MXEUIowsLpmlzsZW7DfmvC418B/I1MkckD30Rq95FTccj62GcR9niKfc3YPuxcWQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797877221;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=WzjNTTPl2IAP9/hTcflRzlWrornK6S84FDavrhSxBp8=;
+	b=pHKFhURQO3lBAnTWH4/wgPgmy/pt+JY6nCQHL4dEFUC0I8PuaY/bJ8LX6TSpPD71rrPR
+	 oY1/8CU1RWNMjBtvBT43cUqgMK2kCy+gu3Rz2iCPxqj6sRn4ZBBCgb12lpuCVqmPeOGc5
+	 sGpg8EwJqLEQ7wZ5C2i7tT0S5KzxJSS0fGtN5Sa+dN8XiLlYuI6sTbxq641VOnUJNfR3b
+	 HNyJNjoXXjnP6pbDxsNBIzi6k8QCgtrGlkz62EQvlPopujJ+Yxmhkz7aS+nk9Tf1P1dPB
+	 pmBbWPZQqrFTPyfmYn90XNSFB+Lr0V2W8gJHXx4zo8YRlO6iHePWxzAFORE+LbVt6aw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A473606C890
-	for <mptcp@lists.linux.dev>; Mon, 21 Dec 2026 17:53:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8A473606C890
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=F51s4G0f
-Received: by mail-qt1-f179.google.com with SMTP id d75a77b69052e-55f5dd35dd8so44231971cf.2
-        for <mptcp@lists.linux.dev>; Mon, 21 Dec 2026 09:53:38 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797875617; x=1798480417; darn=lists.linux.dev;
-        h=content-type:mime-version:date:content-transfer-encoding:message-id
-         :subject:references:in-reply-to:reply-to:cc:to:from:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=Db82rLn3JjVQczGf03FicDjQUIGp5Yw09ZFpQkH1E3I=;
-        b=F51s4G0fTkZzoJ6uQZlOKAsr/HCsq6MvtmKCclrqeiwfsnVevl6FC1gguR/HNpoQ0G
-         pC+Nd0h20PvaUlV22+TNtxcqet9njUAuChsZthvaiCfg6RpR+/h9n9APp5wtge39Kruy
-         so94Ohsf2Gwq6rzjdxXAjKbvfGSJwR5sAj1p5aPHzvowoRE4vPmYmYxc2S/vleu/9TOx
-         X7LfkezKYe0Hcw+hw+G8KyUJHBXU/XJw8DXlyBMhDq35VMWFzB7CBelV/9TxmCbq++3m
-         FOZS9nYBAdtNW0jAuhSKRBwa4eBTYNlzWt1ismuTYCro3L2ck+4ulFrnrth+EaN9YYQu
-         5I7g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797875617; x=1798480417;
-        h=content-type:mime-version:date:content-transfer-encoding:message-id
-         :subject:references:in-reply-to:reply-to:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Db82rLn3JjVQczGf03FicDjQUIGp5Yw09ZFpQkH1E3I=;
-        b=myS0te5R4iGjbCVflC/TdIep8VFiEkzB1/rZtJjPmjSLGLMM3uXtaisR9EOfwCY/Jw
-         rRUUb9qBSCg3Oo+kDvKtAkMmEa4gRQLVwDFOmZi91EYdpc8JaXrQODJgeqcrsGHOpPjw
-         r8bIMveAgYSMBV7LjQbFX8L4bmijAhAf2UAIyDr3DuEXYLzfVkYN1BZ4WkloHPIAHMCJ
-         1wfw9ct3dcRgFuUvK8mdwVu87rzHINM++wuS8IfH5fMrKuWBPLJNbzzfo246aqyrDonm
-         5HfzTYDx5XowHvQkNn+scX1W9MOJEvRtF4K9q/jr4+a7M5tdHr6TLPoUSH0saRNPa3o2
-         8Alw==
-X-Gm-Message-State: AB4q+uHe7WokPJSAv6JktkuxgZHg8KE4/vyVyqfcXbEF6qYQ66urVBjG
-	HGeXV06wVzuLqHL/6/OOfWzVETJZEWGGtneNDdYh9Qw4b2ME6pjCyMw=
-X-Gm-Gg: AZFdTZc1qHRSYWeAozO4UY1arOWMT9l4AoXHkGv1SlVQ4bVn2cYAYGuaL4PkIt8s5U/
-	UK+PS0sEUj559Nf4ydIgzGbsIKuJkui9V0doBsmvGyNXkCvzlFvRCDDvw1iOArHt8lT9hlG3ySq
-	p4EXSxxJ5G+HSo26/hCFu6FTs6ehskD7WUKrb7UL5xUIad1G7GW41Sv6UHfsWFAFaGkM6Tp4aJH
-	pSjDw3YHbWIoAi+gbAaI1G4rqgN+T7P97VYdUSe9znZduOre6QxgwQSQhz8Xjxh0CEUYmlUHgod
-	1CpKxL4+Pfxs8aj9PM2PRej+aRQkX8XfndCdty205t14iCNwCAtwB86pUz9ILe3AhImNQFfq/KW
-	Y0oiD5vF0aBjGMQ2zbiw6xkHLzKnXZJNAWrtJJLqsrwEkhy4bEm14Nc2R2CuPfnEgHzMRJ8Q7wU
-	tUXcEVs9uvYJLgmk1yKwHWb4mW1A4BhuDJgdqipOJPOK0j8oGslPVHwZ3nW0SAu15ZvIXswK5Ai
-	8GDxToUFPgcBbhHRXKctM23fUlzsuPqrOT8ZM06euo8neX/mrgwlLEdBvAGjdPrcGBGarvcyoBp
-	1phIqKTxNEXVVHlhWZjWEiEnm7DwxXoKxtIfmtbrjKV+TfIGky3xQj0nzZwNgUAM2g==
-X-Received: by 2002:a05:622b:15a:b0:560:796f:52df with SMTP id d75a77b69052e-560796f54d0mr68423311cf.60.1797875617529;
-        Mon, 21 Dec 2026 09:53:37 -0800 (PST)
-Received: from github.com ([172.203.254.210])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-5606a42bb6csm68902001cf.0.2026.12.21.09.53.36
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 09:53:37 -0800 (PST)
-From: MPTCP CI <wpasupplicant.patchew@gmail.com>
-To: Sergio <alb@metnir.com>
-Cc: mptcp@lists.linux.dev
-Reply-To: mptcp@lists.linux.dev
-In-Reply-To:
- <20261221-mptcp-pm-add-addr-timer-done-v1-1-bdf5072c3267@metnir.com>
-References:
- <20261221-mptcp-pm-add-addr-timer-done-v1-1-bdf5072c3267@metnir.com>
-Subject: Re: [PATCH mptcp-net] mptcp: pm: fix ADD_ADDR timer marked done
- while re-armed
-Message-ID: <ef48fef7-9a76-eaff-1a0f-d22bcd358491@gmail.com>
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 21 Dec 2026 17:53:36 +0000
+	by smtp.kernel.org (Postfix) with ESMTPS id 1EF741F000D9
+	for <mptcp@lists.linux.dev>; Mon, 21 Dec 2026 18:20:21 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797877221;
+	bh=WzjNTTPl2IAP9/hTcflRzlWrornK6S84FDavrhSxBp8=;
+	h=From:Date:Subject:To:Reply-To;
+	b=kWxdpXJ7dX3OjDVHZcBUlg/kGTKzy+EKAbLXn5G8cCRpvWIJ2EMTiFFgucn66/bxs
+	 +iSEHkj3IJEOdIjpOrR6jXdOA/f8gjXNP9eKUq/PSQui3MrIhuLuLdRJOjEkVpvZWy
+	 0aJsTiUY1N8lRWa1Wpat9fad7xL3BzuhjLaqxyVVfZ+9hQae7679kEUy3LZRTojx1q
+	 djCHgiJWrP1Xbct/KaRveFf5dS/xSPxCkmZRT6K728BE0eS2famBa+JCElpbkEq6aV
+	 N5M+JTfQnbUxYUQFDDTTwegQFTBq44EFif59B4Y6yQgk94BB64okqCY2RBSkcyt4qF
+	 L6w+lI9Y1aoog==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 74AE1563E1
+	for <mptcp@lists.linux.dev>; Mon, 21 Dec 2026 18:20:20 +0000 (UTC)
+From: Albert Ebbensgard via B4 Relay <devnull+alb.metnir.com@kernel.org>
+Date: Mon, 21 Dec 2026 19:20:19 +0100
+Subject: [PATCH mptcp-net v2] mptcp: pm: ADD_ADDR rtx: always stop the
+ timer before freeing
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -100,61 +83,159 @@ List-Unsubscribe: <mailto:mptcp+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261221-mptcp-pm-add-addr-timer-done-v2-1-bfd747eefb53@metnir.com>
+X-B4-Tracking: v=1; b=H4sIAOJtKWsC/42NzQ6CMBCEX4Xs2TV0DRA9+R6GA20X2UN/0jZEQ
+ 3h3K76AhzlMZuabDTIn4Qy3ZoPEq2QJvho6NWCWyT8ZxVYP1FKviBS6WEzE6HCy9quERRwntME
+ zTletlW6NHjqGioiJZ3kd+Af8lp4LjDVaJJeQ3sfxqo7Cfx+rQoXazl07kLlQP9wdFy/pbIKDc
+ d/3Dyw9DTLUAAAA
+X-Change-ID: 20261221-mptcp-pm-add-addr-timer-done-a9bb1b0cb75e
+To: MPTCP Linux <mptcp@lists.linux.dev>
+X-Mailer: b4 0.14.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797877220; l=5350;
+ i=alb@metnir.com; s=20261221; h=from:subject:message-id;
+ bh=Ca/BDjhbB8gxpPf9useQg5A2VbhKOFGm+JOB/zd7dlM=;
+ b=us/4zi0H0PNfMpUNPIinrquw/Fn5D5uBGI/Xx0bon9Ux5V2yMP0bkAyQ//gjuD1fmm2ptWd5w
+ Ceod0nL64nvDY9y4klphjse6eTh1MrxYMDMScCON/sgwkyXwzcR3tGQ
+X-Developer-Key: i=alb@metnir.com; a=ed25519;
+ pk=dXizx3Wsse1mcDLbGQg73Tc0SyLFq2vvVdxXfCLxtKg=
+X-Endpoint-Received: by B4 Relay for alb@metnir.com/20261221 with
+ auth_id=1948
+X-Original-From: Albert Ebbensgard <alb@metnir.com>
+Reply-To: alb@metnir.com
+Content-Transfer-Encoding: 7bit
 
-Hi Sergio,
+From: Albert Ebbensgard <alb@metnir.com>
 
-Thank you for your modifications, that's great!
+mptcp_pm_free_announced_list() does not call sk_stop_timer_sync() for
+an entry whose timer handler has set entry->timer_done. The flag was
+added so that the handler's final sock_put() cannot end up waiting for
+its own timer.
 
-Our CI did some validations and here is its report:
+With the userspace PM, mptcp_pm_announced_alloc() can re-arm the timer
+of an address that is already announced: under pm.lock, it clears
+timer_done and calls sk_reset_timer(). The handler sets timer_done
+without pm.lock, so nothing orders its store against that re-arm. The
+re-arm can run after the timer was dequeued and before the handler
+takes the socket lock, or, for a msk in TCP_CLOSE, while the handler
+runs, since that path does not look at sock_owned_by_user(). In both
+cases the timer ends up queued with timer_done set, and the entry is
+freed without stopping it:
 
-- KVM Validation: normal (except selftest_mptcp_join): Success! =E2=9C=85
-- KVM Validation: normal (only selftest_mptcp_join): Success! =E2=9C=85
-- KVM Validation: debug (except selftest_mptcp_join): Success! =E2=9C=85
-- KVM Validation: debug (only selftest_mptcp_join): Success! =E2=9C=85
-- KVM Validation: btf-normal (only bpftest_all): Success! =E2=9C=85
-- KVM Validation: btf-debug (only bpftest_all): Success! =E2=9C=85
-- Perf: Unstable: regression:sched-baseline(5) regression:sched-bbr(4) =
-regression:sched-bidir(4) regression:sched-loss(5) regression:sched-serverl=
-im(3) validation:sched-loss(2) =E2=9A=A0=EF=B8=8F  (4 improvements, 113 new=
- outliers to review)
-- Task: https://github.com/multipath-tcp/mptcp_net-nex=
-t/actions/runs/50853267528
+  BUG: KASAN: slab-use-after-free in __run_timers+0x820/0x880
+  Write of size 8 at addr ffff888003fd9738 by task poc/103
 
-Initiator: Patchew Applier
-Commits: https://github.com/multipath-tcp/mptcp_net-next/commits/f108b471bb=
-43
-Patchwork: https://patchwork.kernel.org/project/mptcp/list/?=
-series=3D1250496
+  Allocated by task 105:
+   mptcp_pm_announced_alloc
+   mptcp_pm_nl_announce_doit
+   genl_family_rcv_msg_doit
+
+  Last potentially related work creation:
+   kvfree_call_rcu
+   mptcp_pm_destroy
+   mptcp_destroy
+   __mptcp_destroy_sock
+   __mptcp_close
+
+  The buggy address is located 56 bytes inside of
+   freed 128-byte region [ffff888003fd9700, ffff888003fd9780)
+
+The flag is not needed here: sock_put() -> sk_free() -> __sk_destruct()
+only calls sk->sk_destruct(), MPTCP does not set one, and
+mptcp_pm_free_announced_list() is only reached through
+mptcp_destroy_common(), from mptcp_destroy() and mptcp_disconnect().
+The handler can then never end up waiting for its own timer. Remove
+timer_done, and always stop the timer before the entry is freed.
+
+5.15.y is different: mptcp_sock_destruct() still calls
+mptcp_destroy_common() there, so the flag has to stay. That tree has no
+userspace PM and is not affected by this issue.
+
+This issue was found with an LLM-based code research harness. The
+reproducer and this fix were written with its assistance. The fix was
+tested on a KASAN kernel with the reproducer, and with a test-only
+delay in the handler that forces the first ordering.
+
+Fixes: b7b9a4615697 ("mptcp: pm: ADD_ADDR rtx: free sk if last")
+Cc: stable@vger.kernel.org # v6.1+
+Signed-off-by: Albert Ebbensgard <alb@metnir.com>
+---
+Tested on 64d0b2eb8742, x86_64, under QEMU TCG. With KASAN, the
+reproducer no longer triggers the report (3047 attempts in 200 s; it
+did within 300 before). With PROVE_LOCKING, DEBUG_ATOMIC_SLEEP,
+DEBUG_OBJECTS_TIMERS and DEBUG_OBJECTS_FREE, and a test-only mdelay()
+before bh_lock_sock() in the handler to place the re-arm there: without
+the fix debugobjects reports "free active object ... timer_list" for
+the entry in each round, with it nothing is reported and
+userspace_pm.sh passes (run with -w 900: under TCG the script outlasts
+its 300 s connections). mptcp_join.sh was not run.
+
+v1 kept timer_done and set it under pm.lock, only when the timer was
+not pending. If there is a reason to keep the flag here that I missed,
+I can go back to that.
+
+By reading the code only: 6.1.y, 6.6.y and 6.12.y set no sk_destruct
+in protocol.c or subflow.c either, 5.15.y has mptcp_sock_destruct(). I
+have not prepared backports for the stable trees.
+---
+Changes in v2:
+- Remove timer_done and always stop the timer before the entry is
+  freed, instead of setting the flag under pm.lock (Sashiko review, and
+  the second question in v1's notes).
+- New subject for that.
+- Author and Signed-off-by carry my name: v1 went out under an alias.
+- Link to v1: https://lore.kernel.org/r/20261221-mptcp-pm-add-addr-timer-done-v1-1-bdf5072c3267@metnir.com
+---
+ net/mptcp/pm.c | 8 +-------
+ 1 file changed, 1 insertion(+), 7 deletions(-)
+
+diff --git a/net/mptcp/pm.c b/net/mptcp/pm.c
+index 1d114e3b3284dddadc00e51dd47f074f713a9089..077076a3db98d283b137d5eca584f45cc48aafff 100644
+--- a/net/mptcp/pm.c
++++ b/net/mptcp/pm.c
+@@ -16,7 +16,6 @@ struct mptcp_pm_add_addr {
+ 	struct list_head	list;
+ 	struct mptcp_addr_info	addr;
+ 	u8			retrans_times;
+-	bool			timer_done;
+ 	struct timer_list	timer;
+ 	struct mptcp_sock	*sock;
+ 	struct rcu_head		rcu;
+@@ -427,9 +426,6 @@ static void mptcp_pm_add_addr_timer(struct timer_list *timer)
+ out:
+ 	if (timeout)
+ 		sk_reset_timer(sk, timer, jiffies + timeout);
+-	else
+-		/* if sock_put calls sk_free: avoid waiting for this timer */
+-		entry->timer_done = true;
+ 	bh_unlock_sock(sk);
+ 	sock_put(sk);
+ }
+@@ -466,7 +462,6 @@ bool mptcp_pm_announced_alloc(struct mptcp_sock *msk,
+ 	timer_setup(&add_entry->timer, mptcp_pm_add_addr_timer, 0);
+ reset_timer:
+ 	add_entry->retrans_times = 0;
+-	add_entry->timer_done = false;
+ 	timeout = mptcp_adjust_add_addr_timeout(msk);
+ 	if (timeout)
+ 		sk_reset_timer(sk, &add_entry->timer, jiffies + timeout);
+@@ -487,8 +482,7 @@ static void mptcp_pm_free_announced_list(struct mptcp_sock *msk)
+ 	spin_unlock_bh(&msk->pm.lock);
+ 
+ 	list_for_each_entry_safe(entry, tmp, &free_list, list) {
+-		if (!entry->timer_done)
+-			sk_stop_timer_sync(sk, &entry->timer);
++		sk_stop_timer_sync(sk, &entry->timer);
+ 		kfree_rcu(entry, rcu);
+ 	}
+ }
+
+---
+base-commit: 7c657fa227573077d60ca007b67e6f68fdac426e
+change-id: 20261221-mptcp-pm-add-addr-timer-done-a9bb1b0cb75e
+
+Best regards,
+-- 
+Albert Ebbensgard <alb@metnir.com>
 
 
-If there are some issues, you can reproduce them using =
-the same environment as
-the one used by the CI thanks to a docker image, e.=
-g.:
-
-    $ cd [kernel source code]
-    $ docker run -v "${PWD}:${PWD}:rw" =
--w "${PWD}" --privileged --rm -it \
-        --pull always =
-mptcp/mptcp-upstream-virtme-docker:latest \
-        auto-normal
-
-For more details:
-
-    https://github.com/multipath-tcp/mptcp-upstream-virt=
-me-docker
-
-
-Please note that despite all the efforts that have been already=
- done to have a
-stable tests suite when executed on a public CI like here, =
-it is possible some
-reported issues are not due to your modifications. =
-Still, do not hesitate to
-help us improve that ;-)
-
-Cheers,
-MPTCP GH Action bot
-Bot operated by Matthieu Baerts (NGI0 =
-Core)
