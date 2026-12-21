@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797860324;
-	b=ER0DXuB7Vynev810KnCbbm2fdrGr9qiephkbp668gtIL2Kq0na0t5FzZkc49BxZjBLWs
-	 hR8LWoCQ8HUqykBDfjPy9h+dbyOkBbuVJRuwI+YBin1P+01m2eSgRcF8WDUkPlFSC8oJl
-	 MnflU+UyX0PmMMbTrV//61Fx+IcWdm+AR9dW/CuSlGE6oASqps9DoBpaFKr265P3JGoTj
-	 pxUqAm4DVqvZ22WqVCjlyNW9CPeTq+hTZj+amuNO25duiJnE+KUeyFYtcEjQBTyiQ2Dcl
-	 Qh4y0+NscbQn7QcvnLHNTT9SUnzX0pfKQ5jcS4H5YC5uXKSDvkZsN3QJCQe6Gm8sDAQ==
+	t=1797860325;
+	b=SfDt8LEEAZSAfoJq04hD/vNdYs3PZLfsbnM3VI0NGb+aVKPAgdqiXlXpy8S02gwMntMH
+	 zP9cTtB5M0NhfEl7I2YN4ziP78Ygg2Enmrwha+SBHW2drcehGAP59/4tdNdaSNGmstz1n
+	 AefMSC1P3iBAixyI+jzNrnGQjw7WZnYHfnzeyJjcbRIlc0CaEgIFIlu27LyAWEFDGLK4L
+	 PxDr7q+NOFIs5+kDfloXcI1KW0sYhZV9MmnM/X6Ex6bRcNfqe5j7HI+K4eKoCPJVyvtKy
+	 ee5KSPghjJwq02fSB1ol+RPZ5nRT2InrNFaSYGWWQe78LpBQEMCluUSOFrtmIByChqA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797860324;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797860325;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=YCDkl207sYTWBZ5o/Pzguw+KhC3GVSF6De4VSzB4kDQ=;
-	b=F3juEjT8mW0rXTOBGZrFYAtlW9vV5Y4RGIKry+1rkqL3XV3TlukHlWoiP15/G/gb0R/R
-	 NJS6lMw9nhJR+0uSoi3IFqZ0sSv+o6SbucbVmpQETIHURAF0NU09bXt7hblzbDatyZRxm
-	 GKHzP+vwnP3fwP7k82wt+ZMHXdpHgfFfUycp0ImZ7FO4iWb95fibvXWPJLfmdrG38aGpE
-	 3TLekOUq2hDOjFZEeTzELXO8DSzj3fBFaZAFSRKj3FzXU/NeVzKp8ggOwX50u1p0vu7th
-	 T0V0SafNMQdQis+bnNY1ZWlsivGH+V/JLMOGIPPIpH+25cL2U+6v40yWyY/oKwTmxdA==
+	bh=i0+FNulzC6fiCQyw+8lNIYSy3WMlDx6EFc9Y1xDT0BQ=;
+	b=kqOmkTX3ukXLIkqEG8zdwdFnqXLCTWZHe9tDeqNBOvM9BiNVSNzEwWpwgDZHfDEL5k+/
+	 wFKL2No3xRV3lfYTHd0zT/KT9WP6fykN7gsUw2ZCpO3Uw6BqB2JP0FVkgYHrEzhIsJA1m
+	 A6H3MmNsArmlv+2mVk4r/5qWQcJ59NV4AaKmHiIQcPZdgtTEHtkidn5UHWLKObOaugLeI
+	 inHu2ehZ/t00Gcr/YOs/EpAc5rDX+7/WXgNm0fLrgJwP6a7BVeQirxUEe3uEhnI8RXWu/
+	 aSqcLoaKCD07cbIShqH8QWHSUCBav7F7IP9LYmXk1IZaCWWHbyR3jZXzi2gA9Padxng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X5iEz+IH;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D5b5XzUA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A510606A6AD
-	for <mptcp@lists.linux.dev>; Mon, 21 Dec 2026 13:38:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A7F2606A6AA
+	for <mptcp@lists.linux.dev>; Mon, 21 Dec 2026 13:38:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X5iEz+IH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1CB161F000D9;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D5b5XzUA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D7A471F000D9;
 	Mon, 21 Dec 2026 13:38:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797860324;
-	bh=YCDkl207sYTWBZ5o/Pzguw+KhC3GVSF6De4VSzB4kDQ=;
+	s=k20260515; t=1797860325;
+	bh=i0+FNulzC6fiCQyw+8lNIYSy3WMlDx6EFc9Y1xDT0BQ=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=X5iEz+IHcgUuyZkSxpEdptMFWJaP1WE1AQ0hujDoZj0fBQcwtN+CwvWX0r/xc/GtN
-	 3Y2mY69XrFnaEIWb38jOY8aA/6u1aYBT/FN4Ycy85NDyWxe7Nwx4iDAH6WzH6fM79A
-	 LJZNYbCUU/54KElkVgRFrmd640fdJzBqTtPWmEtodr2skl13kSUpbCpagLpWnlPxBr
-	 XaSve/jRQ6uh9AgGKWUgsdgoHMJ8/NdgbwLEtaUY0A9fP1IdJSnk1HFRRaPSMs4WXv
-	 suY3fHC/PoUB+Z/Cju1vTRXdJYmDcN/Ngc1uhuNfDWYYU3Et+X6VBE6wWDQ0ENdnUz
-	 mq8+W69KRZ9kw==
+	b=D5b5XzUAiVjQOxt+BlaOoGwAv5sIuoBdf2qU1BP5DYIO+dd1Gb8Drnx4R/iFTWpP9
+	 kHJLnTlJ3hE8DkGPN1CWEtUydv8MuU1w7UzOcCa4l4qmx9ERX0yqTMMiEGLIAhq7Oa
+	 cR9vS9UalS8V2TBolD1rL+5sg2VAGWardN859LzC6AOB9UXOW0rxPmSMSHLh0ZfWci
+	 8+BsMl1B7SerR55wyb8KdsDK3bD9FzrigBpRaasEIN7DphHgU+x+pfiBX4qcPRHUQf
+	 6LIiPyR7wzFxewzLb2LdZsIVcKuQ2l9SER4ECUhBCH7l94ub9cl79hG55MTbmAGYgq
+	 RnUM0pL95Arag==
 Subject:
- Re: [PATCH v17 1/6] mptcp: use local variables tp and subflow in sendmsg_frag
+ Re: [PATCH v17 2/6] mptcp: remove redundant orig_offset in carve_data_frag
 From: netdev-bot+sashiko@kernel.org
 To: geliang@kernel.org
 Cc: mptcp@lists.linux.dev, kuba@kernel.org
-Date: Mon, 21 Dec 2026 13:38:43 +0000
-Message-ID: <179786032366.3145.7530098260991646224@kernel.org>
-In-Reply-To: <10cd56cbb1b3fad6c1a80ce1b1f11b03b4dde053.1797725557.git.geliang@kernel.org>
-References: <10cd56cbb1b3fad6c1a80ce1b1f11b03b4dde053.1797725557.git.geliang@kernel.org>
+Date: Mon, 21 Dec 2026 13:38:44 +0000
+Message-ID: <179786032442.3145.3042507195700734012@kernel.org>
+In-Reply-To: <55ceee4bd01d39c4bc417aee24f4032eb47912fd.1797725557.git.geliang@kernel.org>
+References: <55ceee4bd01d39c4bc417aee24f4032eb47912fd.1797725557.git.geliang@kernel.org>
 X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -68,38 +68,36 @@ you want to address the nit picks below when you respin.
 
 Low priority / nit picks for your consideration:
 
-- [Low] The commit's author identity and its sign-off identity use
-  different email addresses.
+- [Low] The From and Signed-off-by addresses don't match.
 
 --
 
-mptcp: use local variables tp and subflow in sendmsg_frag
+mptcp: remove redundant orig_offset in carve_data_frag
 
-This commit adds a local tcp_sock pointer 'tp' in mptcp_sendmsg_frag()
-and uses it in place of the repeated tcp_sk(ssk) calls. It also uses the
-existing local 'subflow' in place of the remaining mptcp_subflow_ctx(ssk)
-calls. No functional change is intended.
+This commit drops the orig_offset parameter from mptcp_carve_data_frag() in
+net/mptcp/protocol.c. The function now reads pfrag->offset itself. Its only
+caller, mptcp_sendmsg(), is updated to match.
 
-> Suggested-by: Paolo Abeni <pabeni@redhat.com>
-> Signed-off-by: Geliang Tang <tanggeliang@kylinos.cn>
+> Author: Geliang Tang <geliang@kernel.org>
+
+[ ... ]
+
+>     Signed-off-by: Geliang Tang <tanggeliang@kylinos.cn>
 
 [Severity: Low]
-This isn't a bug, but the author and sign-off addresses don't match.
+This isn't a bug, but the author address and the Signed-off-by address are
+different. The author is geliang@kernel.org, and the only Signed-off-by uses
+tanggeliang@kylinos.cn.
 
-The commit author is:
+checkpatch.pl warns about this with "From:/Signed-off-by: email address
+mismatch".
 
-    Author: Geliang Tang <geliang@kernel.org>
+Could the same address be used in both places? Another option is a
+Signed-off-by with the author address, or an explicit From: line that
+matches the existing Signed-off-by.
 
-but the only sign-off is:
-
-    Signed-off-by: Geliang Tang <tanggeliang@kylinos.cn>
-
-The patch body has no in-body "From:" line, so checkpatch.pl reports
-FROM_SIGN_OFF_MISMATCH here.
-
-Could the patch either add "From: Geliang Tang <tanggeliang@kylinos.cn>"
-at the top of the body, or use the kernel.org address in the sign-off so
-the two match?
+The code change itself looks fine. mptcp_sendmsg() was already passing
+pfrag->offset as orig_offset, so behaviour is unchanged.
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/cover.1797725557.git.geliang%40kernel.org
