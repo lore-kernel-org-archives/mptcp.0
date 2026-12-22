@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797953630;
-	b=DD2T3Yf6EJEPG7jPTxFYQQJgEqWoRM39aO7o9etSEjhWLg53oZPglApP4CzDTs7fIpbf
-	 D+3BsNvEdz28RrpW6rBKy4ntLROLO6EMDIbVQRchC2FtTH0jEFnG93ZwB6Fqob4ge4DgQ
-	 ILIgjOswwZYjr1BPBdJque8xniZowi/O4WzoaSDfoC7RTxyUTw3O/VyEIlHls/Jxkfum1
-	 sl3LWIZrCJ8B7rwUBmstNanvzY1kJbmrjSulp3D721xCTpCd3HMoMU/kY8Tx3ao8RzIGo
-	 MiLwbaI0n4a1+w8uBbt1jms2O8z0VDPXJp2nWAI+mrsKCqMEskOT4te/m8C74mr4fuQ==
+	b=E9nX74arxY/5BGh4wP8HWqXiSf7VfGcLfFe4sOYlU45MFB8N04/eqOBe2SCnS5IEZOjY
+	 HpMEM1VTYcHsArjKS6js3Ukzj6xU+T/+C0/s0L48Zd1ZFDNiWKxcFvMMCOCOY7sWwipTS
+	 DBxbRNDlRo4CSRVB5Z9O6ZUaGHCWFSM4dGCbV0H2fWZLr0n3TVnHgGmbVqq2phqx0BgpN
+	 Hkqhsdv/t8CmyYpfrNHnq9dO7xljaC7rMa8LPBHFAJYzNLSz9msr34vT8BC3dEkCLUI0y
+	 gM7NcEqJ4yozdREzL6lNMsebb1rANbfAdl9D8ROYGXsjfqyqonQAzyC/8M7f4F/yBkw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797953630;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=G/SdYoJWI4hAclx8vylPoau0CzJAefcQlTOJ2RpvKUE=;
-	b=vB6pJ+vbaWDO/qFTQ7edGbAJS0Vin1uB/Tdl/Bz9Cji1L/vSYilyQM+aY767EoeHk5AI
-	 U8MzOn9/xzIQxi2uJKqbvHSKjVZvS6Ory8aZuhOUgOEbX5StPYFdCzSqgNRX2UYRu+oJG
-	 QhSLwROqAHPexETvR1C4hGtfpDWJqRLzZ895rz63c87+J6ZJeOArYTZdzTLc/dqSIKtRA
-	 SFjr9JU3Yxe/oDX651PciSIJ3XG5rrO7L2Up7qtvevpbT7fzErTzDYP2zolUXrtegj7Yd
-	 l0Xp+SjfqUp/l5cRkln0qjoVL1bOZdDnvFZyulNJNjTiPBfnsa4cL7goq7S9cHYPYkQ==
+	bh=CLQQupzspWNWr/x4a5uErf/iOjfCtZGEj3nN9tdVths=;
+	b=ngNNAgdzWR/CZ0GGpCcTak8bXblHumZsGUyLvp34VmIi0lPnjnqNAU0M1EHdS7xQrSe7
+	 TAMjOoYzKMD2C2lSOLcJrpJvKWW4FVaoXewx+M+oOi346fDWvioSBgToUts2/ydHcciP6
+	 Am2NgaVIonT1ArdGu+TI+xZI+1CS5zw7rM0zzsapxP7QsTGXFNnICWgrNqY7it8MBl2um
+	 yS8Jk1m2M9BXlodeQO3yeYxUb4iaEruGgqSyrLRL8CM//ZHvE4ruUmOwISBu88k/gEC4B
+	 HiVD7QEmzJ3HbdgUBaRS+87Mki+9+Rf5usPiClQdX1wXlD4MIAmqZZHqgSnzxWaMGDQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TCe2LmJi;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BcNg9tHo;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E430606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6F78606A334
 	for <mptcp@lists.linux.dev>; Tue, 22 Dec 2026 15:33:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TCe2LmJi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C31581F000DB;
-	Tue, 22 Dec 2026 15:33:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BcNg9tHo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8E9171F000DA;
+	Tue, 22 Dec 2026 15:33:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797953630;
-	bh=G/SdYoJWI4hAclx8vylPoau0CzJAefcQlTOJ2RpvKUE=;
+	bh=CLQQupzspWNWr/x4a5uErf/iOjfCtZGEj3nN9tdVths=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=TCe2LmJiAN41vYDR9deu3qyCQeYz6d/b3YY+hSope0uDEbu0LR8nEG9pKu4pLk8QM
-	 A24QN/IrHt5E9iHdh/REj1aB3jJxMGRMNykVwBgH5GOJdpap/EiWro6kuOYoOrHJpY
-	 W130MTQKZ4HqOeA+YFaPBGDpMGEmMENPQ3IczqdZNF551I+DeD6Ed4EtnXpF+JXOzL
-	 R8ohwaWYm2Szm6FrpTudb45Qa7W1YPr6PNjXOF/zgXE4/q1vqpi7AQEsuiMUJtBd3W
-	 L+SlfYM7JJMZjmOGdebxT56+EZMer6EmpDajeCPmWOvk1p8hhWm1oaJZYGDtoER0oS
-	 0oogk7J5405Qg==
-Subject:
- Re: [PATCH mptcp-next v18 5/7] mptcp: handle so_zerocopy in setsockopt
+	b=BcNg9tHoRz6otT5bv0MnUihiN8hPjqf5Zb8WD09z2xrLXgRK5PDrTQ8IwaY8nb+Y3
+	 gFwZZGlsV3t9LjS0NGitj5feGMd/0b+G8chinRqCx9YAjraf4Jb1k7+IZNEwj8imp3
+	 Lcl2XbzxU9TnwAA7kGZbD0k3TuW7VEUPW0kvJtUOg/pOmb1I7Txct291pEEuY6zF9q
+	 uOzo0Wb6YhbJbivrytgJWRs15n43iQgmFZlLpew9jC928Ou7MhAOcZAQW9/P8Axio8
+	 gObrO4tCFp+1iOk8dONSOZPZpx5HurqcrsYaRMxQHDQQDLgLjEzlE8ldSO+kOtNKFY
+	 6aq0GMpUoi9EQ==
+Subject: Re: [PATCH mptcp-next v18 6/7] selftests: net: msg_zerocopy: add
+ mptcp support
 From: netdev-bot+sashiko@kernel.org
 To: geliang@kernel.org
 Cc: mptcp@lists.linux.dev, kuba@kernel.org
-Date: Tue, 22 Dec 2026 15:33:49 +0000
-Message-ID: <179795362931.3131.11595231220828726844@kernel.org>
-In-Reply-To: <464998ff26e6f6425a3cc71209ecad0f2ce8ef35.1797818330.git.tanggeliang@kylinos.cn>
-References: <464998ff26e6f6425a3cc71209ecad0f2ce8ef35.1797818330.git.tanggeliang@kylinos.cn>
+Date: Tue, 22 Dec 2026 15:33:50 +0000
+Message-ID: <179795363015.3131.4868113626841244994@kernel.org>
+In-Reply-To: <b9fa11d7a5ec6c4fbf9031421f90be1b4a474624.1797818330.git.tanggeliang@kylinos.cn>
+References: <b9fa11d7a5ec6c4fbf9031421f90be1b4a474624.1797818330.git.tanggeliang@kylinos.cn>
 X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -68,102 +68,94 @@ you want to address the nit picks below when you respin.
 
 Low priority / nit picks for your consideration:
 
-- [Low] mptcp_setsockopt_sol_socket_zerocopy() (net/mptcp/sockopt.c) and
-  sync_socket_options() set SOCK_ZEROCOPY on every subflow, and…
-- [Low] The commit's author address and its Signed-off-by address differ.
+- [Low] When tools/testing/selftests/net/msg_zerocopy.sh is run with no
+  arguments, it now reports SKIP (exit 4) in cases where it used to…
+- [Low] The commit author is "Geliang Tang <geliang@kernel.org>", but the
+  only Signed-off-by is "Geliang Tang <tanggeliang@kylinos.cn>".
 
 --
 
-mptcp: handle so_zerocopy in setsockopt
+selftests: net: msg_zerocopy: add mptcp support
 
-This patch adds SO_ZEROCOPY handling to MPTCP setsockopt. The new handler
-sets SOCK_ZEROCOPY on the msk, bumps setsockopt_seq and propagates the
-flag to all subflows. sync_socket_options() is also extended to copy the
-flag to new subflows.
+This patch adds "mptcp" and "check" modes to msg_zerocopy.c. The "check"
+mode probes for MPTCP and MPTCP SO_ZEROCOPY support. The default run of
+msg_zerocopy.sh now also covers MPTCP over IPv4 and IPv6, merges the
+skip and fail results of the sub-runs, and adds an extra zerocopy round
+with SG disabled for TCP and MPTCP.
 
 > Signed-off-by: Geliang Tang <tanggeliang@kylinos.cn>
 
 [Severity: Low]
-This isn't a bug, but the Signed-off-by address doesn't match the author
-address (Geliang Tang <geliang@kernel.org>). checkpatch.pl reports this as
-"From:/Signed-off-by: email address mismatch".
+This isn't a bug, but the only Signed-off-by uses a different address from
+the author line (Geliang Tang <geliang@kernel.org>). checkpatch.pl reports
+this as FROM_SIGN_OFF_MISMATCH.
 
-Could the Signed-off-by be changed to match the author, or could an
-in-body From: be added? The same mismatch shows up on the other commits
-in this series, such as "mptcp: add msg_zerocopy support" and "selftests:
-mptcp: cover msg_zerocopy test".
+Could the author address (or an in-body From:) and the Signed-off-by be
+made to match? The other Geliang Tang patches in the series seem to have
+the same mismatch.
 
-> diff --git a/net/mptcp/sockopt.c b/net/mptcp/sockopt.c
-> index 76d87e5444a9a..cb9cc54f6a523 100644
-> --- a/net/mptcp/sockopt.c
-> +++ b/net/mptcp/sockopt.c
-> @@ -185,6 +185,31 @@ static int mptcp_setsockopt_sol_socket_tstamp(struct mptcp_sock *msk, int optnam
->  	return 0;
->  }
+> diff --git a/tools/testing/selftests/net/msg_zerocopy.sh b/tools/testing/selftests/net/msg_zerocopy.sh
+> index 28178a38a4e7b..ad7236e72da16 100755
+> --- a/tools/testing/selftests/net/msg_zerocopy.sh
+> +++ b/tools/testing/selftests/net/msg_zerocopy.sh
+
+[ ... ]
+
+> @@ -27,10 +30,17 @@ readonly path_sysctl_mem="net.core.optmem_max"
+>  if [[ "$#" -eq "0" ]]; then
+>  	ret=0
 >  
-> +static int mptcp_setsockopt_sol_socket_zerocopy(struct mptcp_sock *msk, int val)
-> +{
-> +	struct mptcp_subflow_context *subflow;
-> +	struct sock *sk = (struct sock *)msk;
-> +
-> +	if (val != 0 && val != 1)
-> +		return -EINVAL;
-> +
-> +	lock_sock(sk);
-> +	sock_valbool_flag(sk, SOCK_ZEROCOPY, val);
-> +	sockopt_seq_inc(msk);
-> +
-> +	mptcp_for_each_subflow(msk, subflow) {
-> +		struct sock *ssk = mptcp_subflow_tcp_sock(subflow);
-> +		bool slow = lock_sock_fast(ssk);
-> +
-> +		sock_valbool_flag(ssk, SOCK_ZEROCOPY, val);
-> +		WRITE_ONCE(subflow->setsockopt_seq, msk->setsockopt_seq);
-> +		unlock_sock_fast(ssk, slow);
-> +	}
+> -	$0 4 tcp -t 1 || ret=1
+> -	$0 6 tcp -t 1 || ret=1
+> -	$0 4 udp -t 1 || ret=1
+> -	$0 6 udp -t 1 || ret=1
+> +	for proto in tcp udp mptcp; do
+> +		for family in 4 6; do
+> +			"$0" "$family" "$proto" -t 1 && continue
+> +			rc=$?
+> +			if [[ "$rc" != "$ksft_skip" ]]; then
+> +				ret=$ksft_fail
+> +			elif [[ "$ret" == "$ksft_pass" ]]; then
+> +				ret=$ksft_skip
+> +			fi
+> +		done
+> +	done
 
 [Severity: Low]
-Does anything read SOCK_ZEROCOPY on a subflow?
+Does this turn the default suite result from PASS into SKIP, even when
+every tcp and udp sub-run passes?
 
-As far as I can tell, only the flag on the msk decides whether
-MSG_ZEROCOPY is honored:
+On a kernel built with CONFIG_MPTCP=n, check_mptcp_support() exits with
+KSFT_SKIP. The same happens on any kernel that predates "mptcp: handle
+so_zerocopy in setsockopt", because SO_ZEROCOPY on an MPTCP socket returns
+EOPNOTSUPP there:
 
-net/mptcp/protocol.c:mptcp_sendmsg() {
-    ...
-	if (!sock_flag(sk, SOCK_ZEROCOPY))
-		msg->msg_flags &= ~MSG_ZEROCOPY;
-    ...
-}
+    if (err == EOPNOTSUPP || err == ENOPROTOOPT)
+        exit(KSFT_SKIP);
 
-The ubuf is allocated and completed against the msk. Subflow skbs are
-built by mptcp_sendmsg_frag(), which attaches the ubuf with
-skb_zcopy_set(). That means tcp_sendmsg_locked() never runs on a subflow,
-and it is the only TCP code that reads SOCK_ZEROCOPY.
+The probe block in msg_zerocopy.sh then exits $ksft_skip for both mptcp
+sub-runs, and this loop sets ret to $ksft_skip. This would hit anyone
+running current selftests on stable kernels.
 
-getsockopt(SO_ZEROCOPY) also reads the msk. SO_ZEROCOPY is not in the BPF
-sockopt allow-list in net/core/filter.c either.
+The existing tcp sub-runs also depend on ethtool now. If ethtool is
+missing, or "ethtool -K veth0 sg off" fails (stderr is discarded), the tcp
+sub-run exits 4 even though its earlier rounds passed:
 
-If that's right, can the subflow loop and the sockopt_seq_inc() call be
-removed here, so that only the msk flag is set? The same question applies
-to the line added to sync_socket_options():
+    else
+        echo "SKIP: sg off round (ethtool failed to disable SG)"
+        [[ "$ret" == "$ksft_pass" ]] && exit "$ksft_skip"
+    fi
 
-	sock_valbool_flag(ssk, SOCK_ZEROCOPY, sock_flag(sk, SOCK_ZEROCOPY));
+The commit message says the SG-off round is "skipped if ethtool fails".
+That reads as if only the extra round is skipped, not the existing tcp
+sub-run and the whole suite.
 
-The other options that sync_socket_options() copies (SOCK_DBG,
-SOCK_KEEPOPEN, sk_mark) are all read by the TCP subflow. The function also
-skips the RECVERR6 bits on v4 subflows on purpose, so that it doesn't
-leave unused state on them.
+Failures still come through in both places. Only the PASS vs SKIP result
+changes.
 
-The commit message says the patch "propagates the flag and the new seq to
-all subflows" and that "sync_socket_options() also copies SOCK_ZEROCOPY to
-new subflows". It doesn't say why the subflows need the flag. If there is
-a reason to keep it, could the commit message explain it?
-
-> +
-> +	release_sock(sk);
-> +	return 0;
-> +}
-> +
+Could the commit message describe this change in the result? Or could the
+SG-off fallback skip just that round, so a passing tcp run is not reported
+as a skip?
 
 [ ... ]
 
