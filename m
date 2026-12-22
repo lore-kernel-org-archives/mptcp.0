@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797954203;
-	b=HHb7mJHwaqBuQxlSaN/B6TAnJYl5Zs34hTa60WKbjT7L12G9VQUV3tjFNuJRUmtMQXcE
-	 UW3CJ3LxLmGj8u36u61c0XPyc8IBU75IgkHRVxvZxwUuDUFEE9ioti9Yrz5rXfHaSa2nP
-	 mXGoumkjEdsOWO79+YLpN3XHFomcdDeR5cBMMPldmS0qIjWHLEZY7g+DNhZOK3+m7Z4Wl
-	 aG0MFawv4JOhS+kda65LOlYx1/u0hIvMcGFLhsrzx3tmahCG05Z7xcGn4j3YtvqufLGtY
-	 P1x4FDyapcntot2gDLhw9zrPtVKXju+4/1WBnynlQyGdSyp72QNb0S0nxw2B99nxp+Q==
+	t=1797955116;
+	b=0JU3sQ7oBXFVQaxR4/Gn8sgOibzhRRpKIShJloW+Vu1ADoNP+9udv0P/cZJaq92dI44i
+	 CPvMHsJHx6r7VO0/y2Pv/Uwb0Dabzy2eCYrSfm69fAVoh78+hk6+LNQYSBzmO6/DFZjls
+	 t9hnOi1qQPUeUkel8n8sfP+HZh0cd6cqATM/+O55e2emfygcs5Lhxc7SbukEY8txNjyDk
+	 pK4QGKSsnqCTupRsT7FvAnfOmv0BS/h2rB6YVsntcExbFZWBh19mlD8kZKoaMUa2+kclo
+	 H67ZPPOjJbhMPq5jb+kshkU1VkJ+Iz2ryuo6/2YwchDkQC7L9kiZkU8BzglJaPZI6dw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797954203;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797955116;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:Content-Language:From:To:Cc:References:Autocrypt:Organization:
 	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=MQimzlshVipFZdsvo/hwdP27IAFv6tTeuyCkJBLYXS0=;
-	b=Sa6JANf0Z/RZMTS++5P5V/6i8XGZ4B2CEYZwdf9Kw+dk7zZTv7xTi9kIbhm+EkNYxKz/
-	 XPNqDYT4Zrv2cqI1BCpTV+jI4xfYaC6TqVKv8iLMW9g8oPEbI1FAeV1U35G0NJFiZbF37
-	 G2KEzn5qfinj8yFMWZr0IwrmgCDxR7/NRG7RD0YgaR4ubMF6k6Lhbuzos6qm/vMLzw+Xw
-	 x0MU/HyoEU1rOcWFloVoYqZNbIGLwK5O6QG/Py2fAKP99cdKfGoHUHrb3LQ2WoGfl69tt
-	 c9uKzlH0K84pn0jq4yH8ACo0ZTLgML7EL3o6/0rJ8e+ney9rnokFoiAT7qF/U8KcNJQ==
+	bh=Rq2bh2CuKgYpLEH6uucpN5aa4BXWm2DJ/UsK8EtnQnY=;
+	b=z/JC6YIp48kJ+d20oB/6y5NmakDCqo911dYocqMUXU+PbeDS7yCGlpkbezcWsiPeTtZi
+	 z0Al2s3q7sK175wwJpm4ODuxOqCWAcxLm08TQaUGuwJkqd9HgAelf+gSuyv0GQqjZ0yVr
+	 Cn9habPi9NmbDu/w4Rd36OucXkgs4nwEvqXAaCmQJ6Rp7pAxMgRjHh8h2Mx20ZlJKsPFf
+	 p+URekqdLVpf8ydJHe0tl33gXzwzZtNzAcvvrQ2ZdfLIamdo1qm6RgZ4i/1JkC5SsIjPP
+	 ErVzXuR6IEE4h2psz/cU+YKlGmkPHXlTfwVrJCJUaYB8GsJk2W/rquR/IygCdY3N/UA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EtWVgRpz;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V6Cfk99C;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9267F606A31A;
-	Tue, 22 Dec 2026 15:43:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48B9B606A31A;
+	Tue, 22 Dec 2026 15:58:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EtWVgRpz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 289811F000D9;
-	Tue, 22 Dec 2026 15:43:21 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V6Cfk99C
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B36561F000DA;
+	Tue, 22 Dec 2026 15:58:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797954203;
-	bh=MQimzlshVipFZdsvo/hwdP27IAFv6tTeuyCkJBLYXS0=;
+	s=k20260515; t=1797955115;
+	bh=Rq2bh2CuKgYpLEH6uucpN5aa4BXWm2DJ/UsK8EtnQnY=;
 	h=Date:Subject:From:To:Cc:References:In-Reply-To;
-	b=EtWVgRpzeyHnok/kf+Y3DKd4sszC+Rg0hdLr5BSFjJNUdmMofUcQLaesoI2arzz3e
-	 +dl28EQc7o2hLZPl5Ta5trsDKHMG/9MH7ii9AbPmYk8O5y7SV1+bukcxcdC4VaG+zR
-	 ITUyj1AQ+ytXGDCJBadQF78moYv/PwIGGXon+AtSiCVgEWBKldkDWs1c2B3PzK4xu8
-	 UdUpUiBmxeQ9GWq8zIkqcST60GC+FeZUm4cLzum1vs1jZ/MSxZT7sBGMkWh7G9pIoQ
-	 fbb7Sgnx+INyih51A0fpCSbj53wAMCk3OECYG3G/sbQVuvr2f7S2CRSWXaN3AZImJ7
-	 6xjd4wWMWSDhg==
-Message-ID: <6c822e96-8878-4918-bc58-293f805022b4@kernel.org>
-Date: Tue, 22 Dec 2026 16:43:20 +0100
+	b=V6Cfk99CxiNW2TKHWa15ORtOk5Qie5nKLH6QBiCJFKOp2DK84Trdyzb7B10vrgob9
+	 i629DgCUNGTzT+iycLGvWveIp3uZGmyuVLNTcWRZGzoModPhMBbqOTZaDvuNzfbduC
+	 Ril4vNNhabIUOPpBsA79a1bczDB/376d95GSJXLaxbHX6bSgv3g5gRD0hbl2mpIQ5W
+	 d+HApbYU3tdaLTXyrdeEMHL6IapL7Bi8+u6wi8HrJpdQMyoMOo0zgOZjntP04jIcbF
+	 a/z4MPedRBREUgpj3AiZwwJ3YdZrIEWMmDBGlsQh7ADC8BFYtIHv5BeJltGSfQxltR
+	 4hOR92iGH/2WQ==
+Message-ID: <184d7e16-8941-4f45-bcbc-532e05c7a65a@kernel.org>
+Date: Tue, 22 Dec 2026 16:58:29 +0100
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -52,16 +52,20 @@ List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird Beta
-Subject: Re: [PATCH net v2] mptcp: use refcount_inc_not_zero_acquire() in
- token lookups
+Subject: Re: [PATCH net] mptcp: fix 32-bit jiffies wraparound in
+ mptcp_reset_tout_timer()
 Content-Language: fr
 From: Matthieu Baerts <matttbe@kernel.org>
-To: Yang Wang <wangyang25@otcaix.iscas.ac.cn>
-Cc: Mat Martineau <martineau@kernel.org>, Geliang Tang <geliang@kernel.org>,
- mptcp@lists.linux.dev, netdev@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <179782946960.3834726.12831301698194498475@otcaix.iscas.ac.cn>
- <179790806013.1290947.14951420235894334852@otcaix.iscas.ac.cn>
- <eacd0723-6b46-46e6-9395-f3165ee13bb3@kernel.org>
+To: Ian Rogers <irogers@google.com>
+Cc: Mat Martineau <martineau@kernel.org>,
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Geliang Tang <geliang@kernel.org>, Simon Horman <horms@kernel.org>,
+ Nathan Chancellor <nathan@kernel.org>, llvm@lists.linux.dev,
+ netdev@vger.kernel.org, mptcp@lists.linux.dev, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org
+References: <20261214181332.532193-1-irogers@google.com>
+ <3005c1c3-b7f4-4ff8-a065-f7ed8a314ef1@kernel.org>
 Autocrypt: addr=matttbe@kernel.org; keydata=
  xsFNBFXj+ekBEADxVr99p2guPcqHFeI/JcFxls6KibzyZD5TQTyfuYlzEp7C7A9swoK5iCvf
  YBNdx5Xl74NLSgx6y/1NiMQGuKeu+2BmtnkiGxBNanfXcnl4L4Lzz+iXBvvbtCbynnnqDDqU
@@ -106,52 +110,86 @@ Autocrypt: addr=matttbe@kernel.org; keydata=
  JY6dglzGKnCi/zsmp2+1w559frz4+IC7j/igvJGX4KDDKUs0mlld8J2u2sBXv7CGxdzQoHaz
  lzVbFe7fduHbABmYz9cefQpO7wDE/Q==
 Organization: NGI0 Core
-In-Reply-To: <eacd0723-6b46-46e6-9395-f3165ee13bb3@kernel.org>
+In-Reply-To: <3005c1c3-b7f4-4ff8-a065-f7ed8a314ef1@kernel.org>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
+Hi Ian,
 
-On 22/12/2026 16:40, Matthieu Baerts wrote:
-> On 22/12/2026 03:54, Yang Wang wrote:
->> mptcp_token_get_sock() and mptcp_token_iter_next() call
->> refcount_inc_not_zero() and immediately inspect socket fields such as
->> msk->token and sock_net(sk). Using refcount_inc_not_zero_acquire()
->> expresses the required acquire ordering before reading those fields.
+On 18/12/2026 10:03, Matthieu Baerts wrote:
+> Hi Ian,
 > 
-> Thank you for this fix, it looks good to me:
+> On 14/12/2026 19:13, Ian Rogers wrote:
+>> In mptcp_reset_tout_timer(), `icsk_mtup.probe_timestamp` stores a 32-bit
+>> `tcp_jiffies32` timestamp (often in the past, e.g. set via
+>> `tcp_jiffies32 - (mptcp_close_timeout(sk) + 1)`). Commit b169e76ebad2
+>> ("mptcp: fix possible integer overflow in mptcp_reset_tout_timer") added
+>> an `(unsigned long)` cast to fix the non-wrapping case on 64-bit kernels:
+>>
+>>   close_timeout = (unsigned long)inet_csk(sk)->icsk_mtup.probe_timestamp -
+>>                   tcp_jiffies32;
+>>   close_timeout += jiffies + mptcp_close_timeout(sk);
+>>
+>> However, promoting `probe_timestamp` to `unsigned long` before
+>> subtracting `tcp_jiffies32` still breaks whenever `probe_timestamp` and
+>> `tcp_jiffies32` straddle a 32-bit jiffies wraparound (which first
+>> happens 5 minutes after boot due to `INITIAL_JIFFIES`, and every ~49.7
+>> days thereafter at HZ=1000). When `probe_timestamp` is just below 2^32
+>> and `tcp_jiffies32` has wrapped past 0,
+>> `(unsigned long)probe_timestamp - tcp_jiffies32` evaluates to a positive
+>> value near 2^32 instead of a small negative delta, arming
+>> `mptcp_tout_timer` ~49.7 days in the future.
+>>
+>> Read `jiffies` once into `now` inside the `probe_ts` branch, compute the
+>> signed 32-bit difference `(s32)(probe_ts - (u32)now)`, and sign-extend
+>> it to `long` before adding to `now + mptcp_close_timeout(sk)`. This also
+>> avoids two separate volatile reads of `jiffies` and skips reading
+>> `jiffies` and calling mptcp_close_timeout() when `probe_timestamp` is 0.
+> 
+> Thank you for fixing this! It looks good to me, just a small note.
 > 
 > Reviewed-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
 > 
+> (...)
 > 
-> @net maintainers: this can be directly applied in net (or net-next, it
-> doesn't look urgent to me).
+>> diff --git a/net/mptcp/protocol.c b/net/mptcp/protocol.c
+>> index cef861ea026e..12ef18ac4734 100644
+>> --- a/net/mptcp/protocol.c
+>> +++ b/net/mptcp/protocol.c
+>> @@ -3123,19 +3123,23 @@ clear_scheduled:
+>>  void mptcp_reset_tout_timer(struct mptcp_sock *msk, unsigned long fail_tout)
+>>  {
+>>  	struct sock *sk = (struct sock *)msk;
+>> -	unsigned long timeout, close_timeout;
+>> +	u32 probe_ts = READ_ONCE(inet_csk(sk)->icsk_mtup.probe_timestamp);
+>> +	unsigned long timeout;
 > 
+> Sorry for this picky note, but in net, variables are declared by
+> following the reversed Xmas tree order:
 > 
-> @Yang: note that this fix has already been shared before, see:
+>   https://docs.kernel.org/process/maintainer-netdev.html
 > 
-> https://lore.kernel.org/tencent_BB8DA72524E32FD374B8B2950B247B62E207@qq.com
+> So it should be:
 > 
-> So it would have been good to add at least:
+>   struct sock *sk = (struct sock *)msk;
+>   unsigned long timeout;
+>   u32 probe_ts;
 > 
-> Reported-by: Hang Nan <2122295973@qq.com>
+>   probe_ts = READ_ONCE(inet_csk(sk)->icsk_mtup.probe_timestamp);
 > 
-> (Maybe the net maintainers can add it?)
+>   if (!fail_tout && !probe_ts)
+>           return;
 > 
+> TBH, I would be fine to let this pass, but on the other hand, I guess we
+> will get annoying patches trying to fix this later...
 > 
-> While at it, next time:
-> 
-> - Wait at least 24h before submissions, and ideally wait for Netdev
->   Sashiko review before sending a new version.
-> 
-> - Cc all the maintainers, see ./scripts/get_maintainer.pl or use 'b4'
->   with "b4 prep --auto-to-cc".
+> Do you mind fixing this in a v2, please?
 
- - And create a new email thread when sending a new version. IOW, read
-   those:
+Because of the period of the year, plus you are certainly busy with
+other things, I will apply this patch in the MPTCP tree with the two
+small fixes I mention, and send it later. So we don't forget about it :)
 
-     https://docs.kernel.org/process/maintainer-netdev.html
-
-     https://docs.kernel.org/process/submitting-patches.html
+pw-bot: cr
 
 Cheers,
 Matt
