@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797954055;
-	b=s2OiljW/x5uAM+Dfwtxj2M5I9dhhnwSJNMJJ49AWrJRirp4yr2BqsADFucViMU51MY7d
-	 HdG23lgT01V1HgOSTrRjJWq86TKa2mplvaQ3JnTA9U3W9XZsZbqnhuLYkBmby7Kfve2/Z
-	 u5zQtPRaR3WIJQmkpCYhmXaH0tu9l7T7vAhzfghIQfHPA/OnKI2fniRFS+4nW9fdqcesE
-	 Dx/CZv4KR1qzjZOPhM/kWwDqZ++teq1eddIfWtl5BojYoT7urZ1Q/KuE1E6Kb2QUW1Pba
-	 sT+6O+06yRMATbyCquK0sVeQTQhptlc9msYWhGohpd7fJ0kw0r809qmITEGOticeTfg==
+	t=1797954203;
+	b=HHb7mJHwaqBuQxlSaN/B6TAnJYl5Zs34hTa60WKbjT7L12G9VQUV3tjFNuJRUmtMQXcE
+	 UW3CJ3LxLmGj8u36u61c0XPyc8IBU75IgkHRVxvZxwUuDUFEE9ioti9Yrz5rXfHaSa2nP
+	 mXGoumkjEdsOWO79+YLpN3XHFomcdDeR5cBMMPldmS0qIjWHLEZY7g+DNhZOK3+m7Z4Wl
+	 aG0MFawv4JOhS+kda65LOlYx1/u0hIvMcGFLhsrzx3tmahCG05Z7xcGn4j3YtvqufLGtY
+	 P1x4FDyapcntot2gDLhw9zrPtVKXju+4/1WBnynlQyGdSyp72QNb0S0nxw2B99nxp+Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797954055;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797954203;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:Content-Language:To:Cc:References:From:Autocrypt:Organization:
+	 Subject:Content-Language:From:To:Cc:References:Autocrypt:Organization:
 	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=z3qi2JCldri9RZ488XcW2aeVFCc7hXRAJcpOyTXAFQQ=;
-	b=HAMuAhaFCuXXoJpPdN6qArE6MR8lBcV5jAyDBsyl7i+Jkk6P9R/9ysp3eJCKMB8NIcwW
-	 fJZVIcFA5WJVZZxE7V+iKYx2x8e9uX0RQgyG4TBqUEKG6LZNcTxIs4Sif87H+xnvwmwl9
-	 FVZpfOb6c+2Zx+Gczt5lpVyEGgisa3CAxmwuL863hAR9jN0MP3KmdzUr1zRFQhacMxMPB
-	 lU8feA5il9a0AaOW14cbT/hH9s1VKWCy4UM+lwrtahvmbyxo2JSkwp4XsZfWe9uH/Axsm
-	 Eh7lqfEB30dsjZZbDLEmfPEYqTpSEygNArs4mY0olxAMPDl8yahtlsiYAUtRTErqCgA==
+	bh=MQimzlshVipFZdsvo/hwdP27IAFv6tTeuyCkJBLYXS0=;
+	b=Sa6JANf0Z/RZMTS++5P5V/6i8XGZ4B2CEYZwdf9Kw+dk7zZTv7xTi9kIbhm+EkNYxKz/
+	 XPNqDYT4Zrv2cqI1BCpTV+jI4xfYaC6TqVKv8iLMW9g8oPEbI1FAeV1U35G0NJFiZbF37
+	 G2KEzn5qfinj8yFMWZr0IwrmgCDxR7/NRG7RD0YgaR4ubMF6k6Lhbuzos6qm/vMLzw+Xw
+	 x0MU/HyoEU1rOcWFloVoYqZNbIGLwK5O6QG/Py2fAKP99cdKfGoHUHrb3LQ2WoGfl69tt
+	 c9uKzlH0K84pn0jq4yH8ACo0ZTLgML7EL3o6/0rJ8e+ney9rnokFoiAT7qF/U8KcNJQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d0N9z64B;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EtWVgRpz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB01B606A334;
-	Tue, 22 Dec 2026 15:40:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9267F606A31A;
+	Tue, 22 Dec 2026 15:43:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d0N9z64B
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6FC3C1F000DA;
-	Tue, 22 Dec 2026 15:40:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EtWVgRpz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 289811F000D9;
+	Tue, 22 Dec 2026 15:43:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797954055;
-	bh=z3qi2JCldri9RZ488XcW2aeVFCc7hXRAJcpOyTXAFQQ=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=d0N9z64BVHYD5kLKyVDsBjNy1q2BmjuW7JCGzwR5g2AeUS245nwfKW03fOl+Gevdk
-	 Co6639vfSLlVp0cRWmod85etgHXauYWGbkrbZ5YfGUenIVd+ZtwV2I5znB/NLoP1lb
-	 5zYOoVd764xAd32m9UJSFt/I0fv89vkFk2TIRZARvre26aW5i42CuZ7cxCOEHqK/v7
-	 OYKAu+It09wZXQywE9s1+bklYEaFJulKcb3IGmm59d1X7uRUVuEPsDmiQU7uuzQ1Rk
-	 zYbmzTj4mikZp+2EMSQ4gJNJJotGe1rOO3tew6Q6q4olDNZR6ZpnJwci6wYXKMsdmW
-	 eFffrV6d4LR/g==
-Message-ID: <eacd0723-6b46-46e6-9395-f3165ee13bb3@kernel.org>
-Date: Tue, 22 Dec 2026 16:40:51 +0100
+	s=k20260515; t=1797954203;
+	bh=MQimzlshVipFZdsvo/hwdP27IAFv6tTeuyCkJBLYXS0=;
+	h=Date:Subject:From:To:Cc:References:In-Reply-To;
+	b=EtWVgRpzeyHnok/kf+Y3DKd4sszC+Rg0hdLr5BSFjJNUdmMofUcQLaesoI2arzz3e
+	 +dl28EQc7o2hLZPl5Ta5trsDKHMG/9MH7ii9AbPmYk8O5y7SV1+bukcxcdC4VaG+zR
+	 ITUyj1AQ+ytXGDCJBadQF78moYv/PwIGGXon+AtSiCVgEWBKldkDWs1c2B3PzK4xu8
+	 UdUpUiBmxeQ9GWq8zIkqcST60GC+FeZUm4cLzum1vs1jZ/MSxZT7sBGMkWh7G9pIoQ
+	 fbb7Sgnx+INyih51A0fpCSbj53wAMCk3OECYG3G/sbQVuvr2f7S2CRSWXaN3AZImJ7
+	 6xjd4wWMWSDhg==
+Message-ID: <6c822e96-8878-4918-bc58-293f805022b4@kernel.org>
+Date: Tue, 22 Dec 2026 16:43:20 +0100
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -55,12 +55,13 @@ User-Agent: Mozilla Thunderbird Beta
 Subject: Re: [PATCH net v2] mptcp: use refcount_inc_not_zero_acquire() in
  token lookups
 Content-Language: fr
+From: Matthieu Baerts <matttbe@kernel.org>
 To: Yang Wang <wangyang25@otcaix.iscas.ac.cn>
 Cc: Mat Martineau <martineau@kernel.org>, Geliang Tang <geliang@kernel.org>,
  mptcp@lists.linux.dev, netdev@vger.kernel.org, linux-kernel@vger.kernel.org
 References: <179782946960.3834726.12831301698194498475@otcaix.iscas.ac.cn>
  <179790806013.1290947.14951420235894334852@otcaix.iscas.ac.cn>
-From: Matthieu Baerts <matttbe@kernel.org>
+ <eacd0723-6b46-46e6-9395-f3165ee13bb3@kernel.org>
 Autocrypt: addr=matttbe@kernel.org; keydata=
  xsFNBFXj+ekBEADxVr99p2guPcqHFeI/JcFxls6KibzyZD5TQTyfuYlzEp7C7A9swoK5iCvf
  YBNdx5Xl74NLSgx6y/1NiMQGuKeu+2BmtnkiGxBNanfXcnl4L4Lzz+iXBvvbtCbynnnqDDqU
@@ -105,45 +106,52 @@ Autocrypt: addr=matttbe@kernel.org; keydata=
  JY6dglzGKnCi/zsmp2+1w559frz4+IC7j/igvJGX4KDDKUs0mlld8J2u2sBXv7CGxdzQoHaz
  lzVbFe7fduHbABmYz9cefQpO7wDE/Q==
 Organization: NGI0 Core
-In-Reply-To: <179790806013.1290947.14951420235894334852@otcaix.iscas.ac.cn>
+In-Reply-To: <eacd0723-6b46-46e6-9395-f3165ee13bb3@kernel.org>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-Hi Yang Wang,
 
-On 22/12/2026 03:54, Yang Wang wrote:
-> mptcp_token_get_sock() and mptcp_token_iter_next() call
-> refcount_inc_not_zero() and immediately inspect socket fields such as
-> msk->token and sock_net(sk). Using refcount_inc_not_zero_acquire()
-> expresses the required acquire ordering before reading those fields.
+On 22/12/2026 16:40, Matthieu Baerts wrote:
+> On 22/12/2026 03:54, Yang Wang wrote:
+>> mptcp_token_get_sock() and mptcp_token_iter_next() call
+>> refcount_inc_not_zero() and immediately inspect socket fields such as
+>> msk->token and sock_net(sk). Using refcount_inc_not_zero_acquire()
+>> expresses the required acquire ordering before reading those fields.
+> 
+> Thank you for this fix, it looks good to me:
+> 
+> Reviewed-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
+> 
+> 
+> @net maintainers: this can be directly applied in net (or net-next, it
+> doesn't look urgent to me).
+> 
+> 
+> @Yang: note that this fix has already been shared before, see:
+> 
+> https://lore.kernel.org/tencent_BB8DA72524E32FD374B8B2950B247B62E207@qq.com
+> 
+> So it would have been good to add at least:
+> 
+> Reported-by: Hang Nan <2122295973@qq.com>
+> 
+> (Maybe the net maintainers can add it?)
+> 
+> 
+> While at it, next time:
+> 
+> - Wait at least 24h before submissions, and ideally wait for Netdev
+>   Sashiko review before sending a new version.
+> 
+> - Cc all the maintainers, see ./scripts/get_maintainer.pl or use 'b4'
+>   with "b4 prep --auto-to-cc".
 
-Thank you for this fix, it looks good to me:
+ - And create a new email thread when sending a new version. IOW, read
+   those:
 
-Reviewed-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
+     https://docs.kernel.org/process/maintainer-netdev.html
 
-
-@net maintainers: this can be directly applied in net (or net-next, it
-doesn't look urgent to me).
-
-
-@Yang: note that this fix has already been shared before, see:
-
-https://lore.kernel.org/tencent_BB8DA72524E32FD374B8B2950B247B62E207@qq.com
-
-So it would have been good to add at least:
-
-Reported-by: Hang Nan <2122295973@qq.com>
-
-(Maybe the net maintainers can add it?)
-
-
-While at it, next time:
-
-- Wait at least 24h before submissions, and ideally wait for Netdev
-  Sashiko review before sending a new version.
-
-- Cc all the maintainers, see ./scripts/get_maintainer.pl or use 'b4'
-  with "b4 prep --auto-to-cc".
+     https://docs.kernel.org/process/submitting-patches.html
 
 Cheers,
 Matt
