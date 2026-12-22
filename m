@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797952474;
-	b=ZcbpCK1ueqvUOewKPRyNf63A+TAoc+fr3eEIj0JcqnxYpcXQUmjaTnowRd4AqQpxzYSm
-	 7KcrK9/J89cbchss1p6IadqeIlnU0Ltbp6DBD7hy9YAk6ZGfDYFBR3+mdLQAAiyLlCr33
-	 RQnUC0TLq9uli2ePLfdxS2vsNPHXX/dJKUboiOlivPETNcoNOvr8ujqvOx69sewjN9yhv
-	 oR4bEI3CaPh5Kzs2P9EmBGoI4akZKgi493W0VJ3AoP3BMqRBEcHbiDw8ugmtX4os+FaS4
-	 cKixL5yo/vf0IuMqx4vuHZSWJXl+kfTdGwv9HomzZZld90oVSJMaGUwfAT8qIrjawiA==
+	b=T3Kl/2GCPBYsRUL+X/YuEyGEhWEBB9+TSgHPAx51L8bugpN2Sy2wGpHFW+4EG1l0rgSp
+	 9TI6KNdeftnu4HeIhfF7EMmlG5jAGlaMUi24J0ugdG25Heb/vBkC7OcutZIasVHDU/isr
+	 vRMeV9GAilNiXdKiAvqXLfHg0qUvUe/+OcBQl3+Rtq+nMNgD0hQZ2H4+mFmQzeERcjFNQ
+	 ouEqK03uOS2/Fb6R/dcFwzy5CZvee4fEm22fe4Ll+pFKmmVYz75UgBv3yBRAhH9T+jkZU
+	 NKdqQwJPZMgSIjayrlBWM6loxwiUawP1VHf4FkA5GucyuoPdRurPhpXgx02QO4IByUQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797952474;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=SSwwpa6EeoJdtXO36DQ9TEbZ0NHkISvVCASxjc0lMXk=;
-	b=nZ37U6pRgI0B2JpDclsG0mk/EY0v17QfvRCpwir7iXLbIM4EU5BzZFQBiB2eJnXY26Bd
-	 RxvpDwtMsjDCYtCDCim0Glgjr8O21ptsR3lHRw3fAnhmXsRULz6cOA9X/LQSYaPtONCaE
-	 LfCitO5k5XDNd7hlFwFSSqo02SQ4kIUj7CdYog5rzgTbNSxVZvuk08mdFexOIz05XJStn
-	 GYDVIlHyRW0F/3vND3XmIpK8ruO5JuVBKnf1uYkUHmWZraYb5XmY+8wk/04Sx1qzy41nQ
-	 X1bLM6GoKSzOjpt8qQNoSXtcqhu2IoTCnNgrLuOMdVP1meNFM0JMW1hNwq4Rb94y2ww==
+	bh=675fGu8amE6f216ciPlO+XPV/N9MVVt/YeZmj8xey+s=;
+	b=nnopkJdQqd+UPTTF7/HCuiPaZdx50W6vF6EOK3L+0D4icvdEEbqu8Tish5oEKBcH1J7u
+	 LpY+BJyJCc9hZnymI48TspDmJoVU5mkGc7msaKzLqgABgjNThlnqubvj338MsBBnTQzpA
+	 0qMKaK5h2pY++YzbAEdtNt30UCeFBosGr/LKprRPqCC3fLMtOSWCcvwvPBsqNCrfEslFp
+	 bBng7RrqibwDaELkAuxW9WXXfPMkNqKs91TUM3rs7WRKum30dJceBn6cALAd+g+bB3TOI
+	 EpiSVHkYPD3tTu/K4xNNk09zN9YACxLPbfknzAqg8O3rDc2JlkgpFnlMKw32VvcPq9w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fqnd+EIb;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UYvaoKu2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDBCD606A333
-	for <mptcp@lists.linux.dev>; Tue, 22 Dec 2026 15:14:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1C11606A333
+	for <mptcp@lists.linux.dev>; Tue, 22 Dec 2026 15:14:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fqnd+EIb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 540851F000DA;
-	Tue, 22 Dec 2026 15:14:33 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UYvaoKu2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2709C1F000D9;
+	Tue, 22 Dec 2026 15:14:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797952473;
-	bh=SSwwpa6EeoJdtXO36DQ9TEbZ0NHkISvVCASxjc0lMXk=;
+	s=k20260515; t=1797952474;
+	bh=675fGu8amE6f216ciPlO+XPV/N9MVVt/YeZmj8xey+s=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=fqnd+EIbgXyKMVObfWyRYA/M/ky/JNQH7COHGo1r+2nsdkWfsNBzQ9lF5NVl8NkLe
-	 gnPZ74oK2o6t0JK2NPjlKOXFgaTf3+WjRthQ5FBptKVf962uagaFtW12ol76hDoZLp
-	 rhmgnOVpm15+nxp1wpdRGihQ8fXAiXUOD3GLHyKWwRieBkC1AGAZEn7gyZdJLrS7he
-	 NOXKsYMbzBQzcO7RwUxuJr/WzxpKPM1vZgZUrwqnEGts8XhBl40RN5f1v2gdVfb4P2
-	 Qy+/xAS3DGZnNh4wXKuwXPnnm3WdLNaMIkL5GIemIIiJoYWcL5hl3Ww+gquGyuYBoA
-	 OW1My9+hl2Wcw==
+	b=UYvaoKu2aS87Ak+MYKoHL/9YzWI3ERS4D5JQDFh1RTHD/3/2aqY/mv8bWUgw76K3j
+	 uqXXQQkQ8nF2tCQu333Mwe56YkLwgmSpaYFlfiLnBHDfPvc5SEZ1w6Y0XIypawzvvB
+	 mdrkvYQIDAr43YUoiIPVg/gnwmE05rh9IjcxGy9c0aGE39DeXeh7sIsWmRhAit20UQ
+	 mGqPSzwaE/PQQnKP/c/sd5vs7Y480hyZm+AIjYttsbNbfc2Upl/Bk1sLhqVAUQ3sxR
+	 y5iwOt9LT5ThpVEIfRs97D/Gaf9b6mJ6Jjzh3yy5Pwrr1+1zIellsFR+2CsUnzMf8h
+	 Dr+I0SZQobiRA==
 From: "Matthieu Baerts (NGI0)" <matttbe@kernel.org>
-Date: Tue, 22 Dec 2026 16:13:13 +0100
-Subject: [PATCH mptcp-next mptcp-net v8 12/16] selftests: mptcp: join:
- check userspace PM local addr
+Date: Tue, 22 Dec 2026 16:13:14 +0100
+Subject: [PATCH mptcp-next mptcp-net v8 13/16] mptcp: pm: restrict
+ in-kernel worker actions to this PM
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -55,97 +55,52 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261222-mptcp-pm-userspace-id0-case-v8-12-4fe2ae8655ec@kernel.org>
+Message-Id: <20261222-mptcp-pm-userspace-id0-case-v8-13-4fe2ae8655ec@kernel.org>
 References: <20261222-mptcp-pm-userspace-id0-case-v8-0-4fe2ae8655ec@kernel.org>
 In-Reply-To: <20261222-mptcp-pm-userspace-id0-case-v8-0-4fe2ae8655ec@kernel.org>
 To: MPTCP Linux <mptcp@lists.linux.dev>
 Cc: "Matthieu Baerts (NGI0)" <matttbe@kernel.org>
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3070; i=matttbe@kernel.org;
- h=from:subject:message-id; bh=OT7EZHV21LKOw4s2v1wYSxHLWv+ela9bcoRqr0CiaDo=;
- b=owGbwMvMwCVWo/Th0Gd3rumMp9WSGLK1Jp98Ue16XmvihU0eb5ZtYHN4bG30N6MiLMeYLz785
- 50PDNknOkpZGMS4GGTFFFmk2yLzZz6v4i3x8rOAmcPKBDKEgYtTACby9gkjw8xDPvk8vyerPjvG
- /ktH3LYyLH3JbfGnXHopa+RUF68sCGJk+LOWr2nesdU32AtWL+70ibf7EiW+WDNvKfvqm2uDorv
- X8wAA
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1149; i=matttbe@kernel.org;
+ h=from:subject:message-id; bh=6PtrxCm+0r7FboFdXQbPKaLVJBl56D8cbVc2YM3x+9c=;
+ b=owGbwMvMwCVWo/Th0Gd3rumMp9WSGLK1Jp/iTnd4EORY+v8wl2Oh2IYvxxi0Bb+GfX1y7pCJx
+ w3OOZvvdZSyMIhxMciKKbJIt0Xmz3xexVvi5WcBM4eVCWQIAxenAExk7w1Ghutzpj2w3Gb1PLrn
+ RsTT5VMsnjhmxnlHSO3K3C091WsCqwHDb5bgz1wX/mbLSLLNOKzAftfg0rcpd91TLtWsDPj6aOW
+ M9ywA
 X-Developer-Key: i=matttbe@kernel.org; a=openpgp;
  fpr=E8CB85F76877057A6E27F77AF6B7824F4269A073
 
-Extend two existing subtests to validate the two previous commits:
+The in-kernel PM worker actions are only scheduled by the in-kernel PM:
+no need to check them for the userspace PM.
 
-- "userspace pm add & remove address": the local_addr_used counter
-  should be back to 0 once all the addresses have been removed.
-
-- "userspace pm create destroy subflow": when a subflow cannot be
-  created, the entry linked to its local address should be kept if it
-  was already there before, and removed otherwise.
-
-Without them, these subtests fail with:
-
-  mptcp_info local_addr_used=0:0      [FAIL] got 1:0 local_addr_used:local_addr_used expected 0:0
-
-  get id 20 addr                      [FAIL] unexpected returned code for 'userspace_pm_get_addr ns2-4d0JAb 20', info:
-  netlink error -22 (Invalid argument)
-
-The 'Fixes' tag here below is the same as the one from the previous
-commit: this patch here is not fixing anything wrong in the selftests,
-but it validates the previous fix for an issue introduced by this commit
-ID.
-
-Fixes: 24430f8bf516 ("mptcp: add address into userspace pm list")
 Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
 ---
-v6: new.
+Not handled: a mismatch between pm_type and the path_manager, if their
+sysctl are modified while a connection is being created: pre-existing,
+needs root, and only for this connection, where the worker would then
+only take the PM lock for nothing.
+v3: use !mptcp_pm_is_userspace(), to handle WIP BPF MPTCP PM
+v5: for mptcp-next, without Fixes tag: these bits are never set with the
+    userspace PM, so not a fix. (Clashiko)
 ---
- tools/testing/selftests/net/mptcp/mptcp_join.sh | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ net/mptcp/pm.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/tools/testing/selftests/net/mptcp/mptcp_join.sh b/tools/testing/selftests/net/mptcp/mptcp_join.sh
-index ea1cf45f3682..375e495d0ab0 100755
---- a/tools/testing/selftests/net/mptcp/mptcp_join.sh
-+++ b/tools/testing/selftests/net/mptcp/mptcp_join.sh
-@@ -3885,7 +3885,7 @@ userspace_pm_rm_addr()
- 	wait_rm_addr ${peer} "${cnt}"
+diff --git a/net/mptcp/pm.c b/net/mptcp/pm.c
+index d94421739f56..41d2a4ab4708 100644
+--- a/net/mptcp/pm.c
++++ b/net/mptcp/pm.c
+@@ -1175,7 +1175,9 @@ void mptcp_pm_worker(struct mptcp_sock *msk)
+ 		pm->status &= ~BIT(MPTCP_PM_RM_ADDR_RECEIVED);
+ 		mptcp_pm_rm_addr_recv(msk);
+ 	}
+-	__mptcp_pm_kernel_worker(msk);
++
++	if (!mptcp_pm_is_userspace(msk))
++		__mptcp_pm_kernel_worker(msk);
+ 
+ 	spin_unlock_bh(&msk->pm.lock);
  }
- 
--# $1: ns ; $2: addr ; $3: id
-+# $1: ns ; $2: addr ; $3: id ; [ $4: remote addr ]
- userspace_pm_add_sf()
- {
- 	local evts=$evts_ns1
-@@ -3893,7 +3893,7 @@ userspace_pm_add_sf()
- 
- 	[ "$1" == "$ns2" ] && evts=$evts_ns2
- 	tk=$(mptcp_lib_evts_get_info token "$evts")
--	da=$(mptcp_lib_evts_get_info daddr4 "$evts")
-+	da=${4:-$(mptcp_lib_evts_get_info daddr4 "$evts")}
- 	dp=$(mptcp_lib_evts_get_info dport "$evts")
- 
- 	ip netns exec $1 ./pm_nl_ctl csf lip $2 lid $3 \
-@@ -4172,6 +4172,7 @@ userspace_tests()
- 		chk_rm_nr 1 1 invert
- 		chk_mptcp_info subflows 0 subflows 0
- 		chk_subflows_total 1 1
-+		chk_mptcp_info local_addr_used 0 local_addr_used 0
- 		kill_events_pids
- 		mptcp_lib_kill_group_wait $tests_pid
- 	fi
-@@ -4193,6 +4194,8 @@ userspace_tests()
- 		userspace_pm_chk_dump_addr "${ns2}" \
- 			"id 20 flags subflow 10.0.3.2" \
- 			"subflow"
-+		# check this address is not affected by errors at creation time
-+		userspace_pm_add_sf $ns2 10.0.3.2 20 224.0.0.1 2>/dev/null
- 		userspace_pm_chk_get_addr "${ns2}" "20" "id 20 flags subflow 10.0.3.2"
- 		userspace_pm_rm_sf $ns2 10.0.3.2 $MPTCP_LIB_EVENT_SUB_ESTABLISHED
- 		userspace_pm_chk_dump_addr "${ns2}" \
-@@ -4203,6 +4206,7 @@ userspace_tests()
- 		chk_subflows_total 1 1
- 		# check counters are not affected by errors at creation time
- 		userspace_pm_add_sf $ns2 10.0.12.2 10 2>/dev/null
-+		userspace_pm_chk_dump_addr "${ns2}" "" "after error"
- 		chk_mptcp_info subflows 0 subflows 0
- 		chk_subflows_total 1 1
- 		kill_events_pids
 
 -- 
 2.55.0
