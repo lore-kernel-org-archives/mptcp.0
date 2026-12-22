@@ -1,56 +1,46 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.226.251.25
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797902191;
-	b=JfhhhBkxvNaPU+tauX/kG8VR+nJmCKyjZ2VJqHvuHpc3Ut8QmWQE0s9RVhXu5DAEF/rk
-	 RHCbDLhKJ2/8HJaOxcf9HZks+B0HsVj8Ge3ZTgbc7YAQ/tBxGqfGcophiCG0c4Sw5py6q
-	 e/WgNCY7zRGWuDStiQAQDjXzfhUE5ipfsgiGeb1NnWFXVyw/7bw9oML9EyutoDuyBQe3C
-	 aXsvf7tcn5ignPfYdllgb/MJE3mwegvAtuTGse1xct0p8E9eLrkaIVx5kCzso0docz8Ek
-	 MpOu67lH0iw/npXEp7yGT3u3U/5bl7Z5RZgBPlT9D4oq6zIe2bZUUzrxDryrH1ARKUg==
+	t=1797908262;
+	b=HJEuJl/q5VVnpOcgYsHeX2wPLU8940ysxAoxcF69hb6UB9YKUgQANgQj4+e55LHWtSWa
+	 T4zhEBU111+BizUM+WyPVdL+u8wyW8C5g/9EGlkToLIAkw7JiiLSXl1mlrW7UXHE7FDjg
+	 b33MQzLHaX8au+1PBiY4DHIBfUqAeCbz/+X1rdmWraJGzoYmWP3+vAFOW3GAOp4BxF7XR
+	 Mi9LF3Kypl1n9+EfHy16x0jsbdkoO9QE+80+ob4En88gTYUK66S8d25AzbliNJLp/8IKF
+	 ZHZd/LYIlEp4CbK0uceulpYOWkephuqhY9pD2anDYJPj9eAd2Mr9B8B816hxV3NQJew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797902191;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=8wf7SmZ5hAbzNx6Ck2ime6/+IJJKsC1fpH5PdRjvml0=;
-	b=GdKNZWnVk6RTX1Sthi1Wv1Oy244FcfXoxFOo0Zx9ExBuT6uwip5O8GfeqmlcR0Ej76td
-	 EDRRN6+1ktpeWed8iDpur23mB5lGU2l3hfsKdsObO/voe8CooKRJHU0ihKyK+U02jrz2c
-	 srwweOZTn7JaPdi0h9/eSjZNFn9YddrLdcIlHxQW33CMXrQCmvOLPK2yvKqJWUrN/hHyN
-	 UIgkGjUoRx1UGjINq5fTn24/ikDCiK3qvAmtubVEtLje00YyNY8p6wF0tbZRkqvvF72yd
-	 TIhalT3w3znZlsCC15RigfIucpYLCDDQlV5JD3HBtKc8jrUcXWCSaELUlrXOloQz6Aw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797908262;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:In-Reply-To:
+	 References:Content-Type:Content-Transfer-Encoding:MIME-Version:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
+	bh=fF5FM7mG9+PkuuqkMlp1pFhjIAkRqV8TAGw4fIWsjxU=;
+	b=r1HJRb2dm3tJGMQYtMDpfK3LXBIIQ4GPtOR6w9fr9Krcrbr00q1DwI2SA6ZOIvri5bK3
+	 SOYI8vNTwp7B973rLBupVZ17zPOOQ050kPbn0Oj4+fSAfxjSAYiqypgKxe3Dt1k5JUQu/
+	 EkiGXREh+S6tdlEd8YsVpQSIc+hse2G3Dj78vfJvxSoWM5y6AETciXSXnDf+KI6f/Zv1z
+	 sj9Kk3/wbIbfOHrZTpJ3BrVWok3VBhwtLm2b8igGQxcUjR2cQKNT7oHJsvOF/sHLzFhTn
+	 Ly0j7QiLBud5NjRG7ARYfQdyEyyLVqrkU+GnnWok8G3iqPqyiLdQmaTS2eK329yw5Cg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j6oT3wlU;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=otcaix.iscas.ac.cn;
+	spf=pass smtp.mailfrom=otcaix.iscas.ac.cn;
+	arc=none smtp.remote-ip=159.226.251.25
+Received: from cstnet.cn (smtp25.cstnet.cn [159.226.251.25])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEB4C606A31A
-	for <mptcp@lists.linux.dev>; Tue, 22 Dec 2026 01:16:31 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j6oT3wlU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5909D1F000DA;
-	Tue, 22 Dec 2026 01:16:31 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797902191;
-	bh=8wf7SmZ5hAbzNx6Ck2ime6/+IJJKsC1fpH5PdRjvml0=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=j6oT3wlUPnOxwUiisZS4lIqqRoYOON5LroYqzds2Xw/uoMqSuCI2RxSM3Vzr6rv/Y
-	 sGRAMWnFJHC3iWOna+Fkb1WZ0pm79CjMOB5CaIyA2gRXFjbq6BSZDrg14zEEdQV3Pk
-	 awVM2tLp1t4E4NuCyArVv9Ld8+x9Odgp3FpG+iXQvOr1/izABjMhzkkYcxZHRDeqJT
-	 Tw0CdFkgSAiYjRD0zyhRrNXzEK0iUj3RmBP44dX9GHw3u+KZtB5z6K3WmphhWAYXrH
-	 I6qKAg9Wx3WE5ss+4xejNGk/fC9aUNYu+WFQMXrxsJZ2X4W/DcpfMHaVZclg0Stfbo
-	 B20c0z4oJuMIQ==
-Subject: Re: [PATCH mptcp-next v5 6/7] mptcp: pm: kernel: skip not fully
- established msk
-From: netdev-bot+sashiko@kernel.org
-To: matttbe@kernel.org
-Cc: mptcp@lists.linux.dev, chenguang.zhao@linux.dev, gang.yan@linux.dev,
- kuba@kernel.org
-Date: Tue, 22 Dec 2026 01:16:30 +0000
-Message-ID: <179790219091.3131.812340299054818904@kernel.org>
-In-Reply-To: <20261220-mptcp-reset-mpj-early-v5-6-cfe29618da22@kernel.org>
-References: <20261220-mptcp-reset-mpj-early-v5-6-cfe29618da22@kernel.org>
-X-sashiko-severity: Medium
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7213606A68C
+	for <mptcp@lists.linux.dev>; Tue, 22 Dec 2026 02:57:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A7213606A68C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=otcaix.iscas.ac.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=otcaix.iscas.ac.cn
+Received: from [127.0.1.1] (unknown [124.16.137.194])
+	by APP-05 (Coremail) with SMTP id zQCowADXN0EZ5ylr3nmSAA--.12527S11;
+	Tue, 22 Dec 2026 10:57:39 +0800 (CST)
+From: Yang Wang <wangyang25@otcaix.iscas.ac.cn>
+To: Mat Martineau <martineau@kernel.org>, Matthieu Baerts <matttbe@kernel.org>, Geliang Tang <geliang@kernel.org>
+Cc: mptcp@lists.linux.dev, netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: [PATCH net v2] mptcp: use refcount_inc_not_zero_acquire() in token lookups
+Date: Tue, 22 Dec 2026 02:54:20 +0000
+Message-ID: <179790806013.1290947.14951420235894334852@otcaix.iscas.ac.cn>
+In-Reply-To: <179782946960.3834726.12831301698194498475@otcaix.iscas.ac.cn>
+References: <179782946960.3834726.12831301698194498475@otcaix.iscas.ac.cn>
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: mptcp@lists.linux.dev
@@ -62,135 +52,62 @@ List-Unsubscribe: <mailto:mptcp+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+X-CM-TRANSID:zQCowADXN0EZ5ylr3nmSAA--.12527S11
+X-Coremail-Antispam: 1UD129KBjvJXoW7KrW8Jry3XrW8tF1DCF4UArb_yoW8Xr18pr
+	ZrCrW3Gr1Iyryakw4kAay8ZryrWrn8J3y8G34vkrySvanxWw1UA3y3KFy7Ca43CFs8trWk
+	ZrW5W39rt3ZrZaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUmIb7Iv0xC_tr1lb4IE77IF4wAFF20E14v26rWj6s0DM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28IrcIa0xkI8VA2jI
+	8067AKxVWUAVCq3wA2048vs2IY020Ec7CjxVAFwI0_Xr0E3s1l8cAvFVAK0II2c7xJM28C
+	jxkF64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVWUCVW8JwA2z4x0Y4vE2Ix0cI
+	8IcVCY1x0267AKxVW8JVWxJwA2z4x0Y4vEx4A2jsIE14v26r4j6F4UM28EF7xvwVC2z280
+	aVCY1x0267AKxVW8JVW8Jr1lnxkEFVAIw20F6cxK64vIFxWle2I262IYc4CY6c8Ij28IcV
+	AaY2xG8wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_Jr0_Jr4lYx0E
+	x4A2jsIE14v26r1j6r4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvEwIxGrwCY1x0262
+	kKe7AKxVWUAVWUtwCY02Avz4vE14v_Gr1l42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Y
+	z7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zV
+	AF1VAY17CE14v26r126r1DMIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_JFI_Gr1l
+	IxAIcVC0I7IYx2IY6xkF7I0E14v26r4j6F4UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCw
+	CI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r4UJbIYCTnI
+	WIevJa73UjIFyTuYvjxUcS_MUUUUU
+X-CM-SenderInfo: 5zdqw5xdqjjk46rwut1l0ox2xfdvhtffof0/
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+mptcp_token_get_sock() and mptcp_token_iter_next() call
+refcount_inc_not_zero() and immediately inspect socket fields such as
+msk->token and sock_net(sk). Using refcount_inc_not_zero_acquire()
+expresses the required acquire ordering before reading those fields.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 0
+Found by static analysis and manual code review. Not triggered at
+runtime and not tested on weakly ordered hardware.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Fixes: 2c5ebd001d4f ("mptcp: refactor token container")
+Fixes: 96d890daad05 ("mptcp: add msk interations helper")
+Signed-off-by: Yang Wang <wangyang25@otcaix.iscas.ac.cn>
+---
+Changes in v2:
+- Name both lookup functions and add Fixes tags.
+- Restore Geliang Tang in To and thread under v1.
 
-- [Medium] Removing or changing an endpoint can race with a connection
-  that is just becoming fully established.
+diff --git a/net/mptcp/token.c b/net/mptcp/token.c
+index e0f2823f9..3429b43a9 100644
+--- a/net/mptcp/token.c
++++ b/net/mptcp/token.c
+@@ -309,7 +309,7 @@ struct mptcp_sock *mptcp_token_get_sock(struct net *net, u32 token)
+ 		    !net_eq(sock_net(sk), net))
+ 			continue;
+ 
+-		if (!refcount_inc_not_zero(&sk->sk_refcnt))
++		if (!refcount_inc_not_zero_acquire(&sk->sk_refcnt))
+ 			goto not_found;
+ 
+ 		if (READ_ONCE(msk->token) != token ||
+@@ -370,7 +370,7 @@ struct mptcp_sock *mptcp_token_iter_next(const struct net *net, long *s_slot,
+ 			if (num <= *s_num)
+ 				continue;
+ 
+-			if (!refcount_inc_not_zero(&sk->sk_refcnt))
++			if (!refcount_inc_not_zero_acquire(&sk->sk_refcnt))
+ 				continue;
+ 
+ 			if (!net_eq(sock_net(sk), net)) {
 
---
-
-mptcp: pm: kernel: skip not fully established msk
-
-With this commit, the in-kernel PM skips connections that are not fully
-established when endpoints are removed or flushed, or when their flags
-change. The add path already does this. The check is a lockless
-READ_ONCE(msk->fully_established) done before lock_sock().
-
-> diff --git a/net/mptcp/pm_kernel.c b/net/mptcp/pm_kernel.c
-> index 95810e835b6fb..6fd645785d5c5 100644
-> --- a/net/mptcp/pm_kernel.c
-> +++ b/net/mptcp/pm_kernel.c
-> @@ -1112,7 +1112,8 @@ static int mptcp_nl_remove_subflow_and_signal_addr(struct net *net,
->  		struct sock *sk = (struct sock *)msk;
->  		bool remove_subflow;
->  
-> -		if (mptcp_pm_is_userspace(msk))
-> +		if (!READ_ONCE(msk->fully_established) ||
-> +		    mptcp_pm_is_userspace(msk))
->  			goto next;
->  
->  		lock_sock(sk);
-
-[Severity: Medium]
-
-Can this skip race with a connection that is just becoming fully
-established, so that the connection keeps using the deleted endpoint?
-
-Before this patch, lock_sock() was always taken here. That serialized this
-loop with mptcp_worker(), which walks pernet->endp_list while holding the
-msk socket lock. Now the msk can be skipped without taking the lock.
-
-On the delete side (CPU0), mptcp_pm_nl_del_addr_doit() does:
-
-	list_del_rcu(&entry->list);
-	__clear_bit(entry->addr.id, pernet->id_bitmap);
-	spin_unlock_bh(&pernet->lock);
-
-	mptcp_nl_remove_subflow_and_signal_addr(sock_net(skb->sk), entry);
-	synchronize_rcu();
-
-Between list_del_rcu() and the new READ_ONCE(), there is only:
-
-- the release in spin_unlock_bh()
-- rcu_read_lock() in mptcp_token_iter_next()
-- refcount_inc_not_zero() in mptcp_token_iter_next(), a relaxed cmpxchg
-
-mptcp_pm_nl_flush_addrs_doit() calls synchronize_rcu() before it iterates.
-Here, synchronize_rcu() only runs after the iteration.
-
-On the establishment side:
-
-CPU1
-__mptcp_subflow_fully_established()
-    WRITE_ONCE(msk->fully_established, true);
-mptcp_pm_fully_established()
-    schedules the PM worker
-
-CPU2
-mptcp_worker()
-    mptcp_pm_create_subflow_or_signal_addr()
-        mptcp_mpc_endpoint_setup()
-            entry = __lookup_addr(pernet, &mpc_addr);
-            if (entry) {
-                __clear_bit(entry->addr.id, msk->pm.id_avail_bitmap);
-                msk->mpc_endpoint_id = entry->addr.id;
-                backup = !!(entry->flags & MPTCP_PM_ADDR_FLAG_BACKUP);
-            }
-        select_signal_address() / select_local_address()
-
-This looks like a store-buffering pattern. CPU0 stores to the list and
-then loads fully_established. The other side stores fully_established and
-then loads the list.
-
-CPU0 has no full barrier here. On weakly ordered architectures (arm64,
-POWER, RISC-V), CPU0 could then read fully_established as false and skip
-the msk, while the worker still sees the deleted entry.
-
-The worker could then:
-
-- mark the deleted ID as used
-- set mpc_endpoint_id to the deleted ID
-- send an ADD_ADDR for the deleted address
-- create a subflow from it
-
-No RM_ADDR would be sent, and the counters would not be restored. If the
-ID is later reused by a new endpoint, mptcp_endp_get_local_id() would map
-it to ID 0 for this connection.
-
-The same seems to apply to the new check in mptcp_pm_nl_set_flags_all().
-entry->flags is updated under pernet->lock, with no barrier before the
-lockless check. mptcp_mpc_endpoint_setup() could read the old BACKUP flag
-while mptcp_pm_nl_set_flags_all() skips the msk. The MP_PRIO for the new
-state would then never be sent. For a FULLMESH change, the
-mptcp_pm_nl_fullmesh() call would be missed in the same way.
-
-The commit message says:
-
-    We can then safely skip those, as it was already done when adding new
-    endpoints
-
-On the add path, the worst case is a new endpoint that stays unused. Here,
-the worst case is stale use of a removed or changed endpoint.
-
-The same window seems to remain at the end of the series. The later
-"avoid mptcp_pm_is_userspace checks" change only replaces
-mptcp_pm_is_userspace() with !mptcp_pm_is_kernel().
-
-Would it be enough to add synchronize_rcu(), as the flush path does before
-mptcp_nl_flush_addrs_list(), or at least smp_mb()? It would go after
-list_del_rcu() or the flags update, and before the lockless iteration.
-
-[ ... ]
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261220-mptcp-reset-mpj-early-v5-0-cfe29618da22%40kernel.org
