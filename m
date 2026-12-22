@@ -1,96 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797947425;
-	b=o8GBrtIS+Af7jJkfjzxfgLdge3DMsKtt09yjwbSOc0Wtb+aWdYAhoTHz6ShoZcZ0lYvk
-	 ypqNVFhW9G3tosOA7Ghkb9K+26/NPBpvRo+PXI/2bShoCABf4D5g+HU73IBEUYv7BWAdf
-	 wcGcEFk0tfAptxgnWxPT+JO0DjIAarlbw+EXl2tTz2oUhPs6+HP/+9IP0v0HPqqFKC7W1
-	 C55tyY5FH7ja1g7oOCF4H5BJwCk+ge9nbXc8J6Paia8EyE2YqF3pDl/rCZl8ajxnYvkl5
-	 hERSxKlH5CrI7pxduSrQ37tlrPVDXA5hDeyyWLwnGZHgKlhMQ7dKIDGuglfwUrdl0Nw==
+	t=1797952464;
+	b=4QeP4uUyd9kuWWA8Npg2Ecw6dFbupjop0l01J0XnHINb4aaPRiEfDbKy2l4W8gvfOQ5L
+	 8nmPRge+7ucxEC0Fo2nrMwdTK7OwUoZaev/Z27XNBfBc0OdFdnItdEnlhPKzKqLx5XDF8
+	 cDn927dC/V7XytLlEEG+DCKUCqBS/jQA5taFD6TRnNgFqQ/lI2zfXg22PtFeJ7DJR1p5E
+	 LAHLa9xYdHZkrAg6E/VYsnPqmoN4Fin71TnvpM1642uBjsxIG0dGjfs3qw1+4Za+VdHwE
+	 Yl6+yCJKrDuoKLEs2m0HBvOFzdcynq/tTx68h5krQt+95dwHBggSD3NjKGl1ui6dT4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797947425;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Reply-To:
-	 In-Reply-To:References:Subject:Message-ID:Content-Transfer-Encoding:
-	 Date:MIME-Version:Content-Type;
-	bh=pEV6wi3pJYgpV55nVlcSdBEzicUVqVuQp/sZdde+GxU=;
-	b=yOmcTHEsx4tN32wLEZjTefTIunvCUeA5eMF8NxndQ+2FZz1mVqTPZScJ5oDsm0RLsvu5
-	 K3uq1PDqI3h1/ugi2Ja7WF70MitSdJzCFL+QhhQdeBvwT7diB/VaqVKdaSHA2rzovWXLC
-	 Ro9rmJE+q7IN/fQdUHXmLtD7whlAR9SKoIT/UgFUQvgIcROTzVhdXxDaIUVtltHbCZByV
-	 hGo2XOC6gLiOJeK5qxm1XATrlysxnmIWbBtA41RmmexUvNUMj6uXl9IsLTTVUdthcu5Vq
-	 jH5W6m1rWhIPhQuYizJseq+aLrVUIhAiFCpGttSBPWQ39UpBfck2c17IWzNhxaBDB3A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797952464;
+	h=Received:DKIM-Signature:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=gLgqMbfnqSxP9Pd1INlx1uPPz2H5bqaqIN//oRenisw=;
+	b=P2wqqEaEsopvtRSPh+EDfis+hYs5/5e7505H3tPoPoqeMy09oT2gGlz308GSB32YTFh6
+	 3Bc9vwl2WXyh/qqV7moBivfpGOU7etevlRbpxOO/1Dds4+hczfpOp5XPL3KIPHn8kkQ9H
+	 8+igd6lenpOn9zEWzjuu9kxHAM6Lh1L0a+f1VFti/bqRiNRiKyWEbSQ1Z0XfQyefLa6SP
+	 wVbdj74AjPn1Pkor9h20D8MpA3OWPrMFMLwDUwlOOxhmvmh/K9fqjJHW048uICSJqc2bl
+	 ArEOAuHY7Ygml63/CNkp4cNhVgduCTFarkIvki0+sInpqTgYpPp/5bf961ZczCoPrBg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oMF83ZIn;
-	arc=none smtp.remote-ip=209.85.215.175
-Received: from mail-pg1-f175.google.com (mail-pg1-f175.google.com [209.85.215.175])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fn97gBPl;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0D28606A31A
-	for <mptcp@lists.linux.dev>; Tue, 22 Dec 2026 13:50:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B0D28606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37832606A31A
+	for <mptcp@lists.linux.dev>; Tue, 22 Dec 2026 15:14:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oMF83ZIn
-Received: by mail-pg1-f175.google.com with SMTP id 41be03b00d2f7-ce23d98e37cso283913a12.0
-        for <mptcp@lists.linux.dev>; Tue, 22 Dec 2026 05:50:24 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797947424; x=1798552224; darn=lists.linux.dev;
-        h=content-type:mime-version:date:content-transfer-encoding:message-id
-         :subject:references:in-reply-to:reply-to:cc:to:from:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=pEV6wi3pJYgpV55nVlcSdBEzicUVqVuQp/sZdde+GxU=;
-        b=oMF83ZInNk+5Yzbjd9CLuS2m+4QEHVnuyuTXHufMQ9Dv8etbW07vr9Lkwr3LvTVlo0
-         JKW2jwIFp3gIL8g4FjR0w+wQdLH5qga8ni+EWfJePr0fL8OSHiI+Xysj18OFeVOZTVaZ
-         6biIgJaDKw8TlJBDU0Ff+EHFr7GpJ58Iv1cCGSiumPw0RErUmCumKUd+i8aB5zc7fflJ
-         8zze9wozWSAcR76vKGKWpXaTc8elI+3WOb18LT8RgYEiLB3gBrR036pnzrvjGjKO6gNH
-         +y5iZIDWJBFwZRszqBnPFnwYtkCxjMnLq1uAJfLvgCy9ZDQGnuz3R577/D51o83/Dbl1
-         CEpg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797947424; x=1798552224;
-        h=content-type:mime-version:date:content-transfer-encoding:message-id
-         :subject:references:in-reply-to:reply-to:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=pEV6wi3pJYgpV55nVlcSdBEzicUVqVuQp/sZdde+GxU=;
-        b=ckXAVyAQJqlUe7DjS+vbKTjPA6yAAxICxXyu6SD6WuuF6BvXgT2GGLLLJAWLr0PFnq
-         GcySrOuWprL+SChKw7JpsBdFfbKya/weGIM6WaKtoGMC2GHllj7+CorrVpaa8gnVB3HD
-         zG5U8QDzIyp31LRDlJii4AVGV3uAr8gp9LJf+urcQixYgcr3CWVLP1dfSDWY9qU87o72
-         6LS2IoaA5aXxZGwP6YxogRpqcSnWm73XaZ+1r8ivQXq1XexuR4e3JTIoMPsbTx7ES4HZ
-         SlXveKNMm3Mj+lSo22FxpyauxWuMM9fcrOMjBdFphPk8w00WHHM3jzdXpL1OKrpJ7jD1
-         rTIA==
-X-Gm-Message-State: AB4q+uEeA+ypc4f0W/1a1uqvyIHhUktaH5u9Iy4hvjIP/xYN6kg37YV0
-	kJ1ZHEveRvWcj8t/Byvmw0q5UBjiAp1acc2OPzeL9O2hxbuvxtAUxNo=
-X-Gm-Gg: AZFdTZdIeeFn6NlcS9KibJtIPmCKOSltTllGRRcKPwD8mUqAkWhvl7n5QSDXfPHlBhz
-	69npSEw+XWaqe6pMtUMkdpifnMvAtKTE1ZP/ckkoAQ89e91nAYBCatu6lvzOEUxE3tdbqdCkN2z
-	8Y6aSHj39OvFTUZY2n/SLIwJI/xaphQOdOzd+W9dCEmOK/EU8O1h+vsmA8DCsZIOUbuDT49P8mF
-	X8+qtpqN0ZEZvQOYcI8pZXCr2fMz0TXOr4NKcsXi1xiQzUyrqnByXTpaxt90ngn6gWw8jLbOH6R
-	3ImvU50hD0aRHEgo9Emiw64Q/VbzEitM1YWE1RFwOa3mUGFxiQwy/ZziMxjVbUMDcNjLW3FDqLh
-	C6i3rogfGziY/zek90PXqwxDg1o8hRCTJ6tuoG7jVw058LdpuZoDQJM7i1DyHujnjq2EMpohDpA
-	ZT8Bx4+i2DwRXgFPrQi8jpxN2gNYH9HT/s2vATHF86FLwAYN0UpNJ+5+P9cZlACB4HSQNk9kypI
-	TliJ6IBOuRmnXV0KTeHeVqF2q3ylF6OtAJmHnFJxs8hwY89sZws7enWmmEroBqqTyygMkSOzsii
-	Qgv2+lML9Tc8MwKGoNtq687cMB/V3vvjTWsyS0XSchTfsvLjt2DCVGywXtx6ERJJ33D3KBqBT1P
-	3mk4brQxYJw==
-X-Received: by 2002:a05:6a20:c902:b0:3e2:5d77:4bf3 with SMTP id adf61e73a8af0-430d7b5dc1emr2415661637.0.1797947423711;
-        Tue, 22 Dec 2026 05:50:23 -0800 (PST)
-Received: from github.com ([20.168.128.251])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce41d143acbsm8647563a12.11.2026.12.22.05.50.22
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 05:50:23 -0800 (PST)
-From: MPTCP CI <wpasupplicant.patchew@gmail.com>
-To: Quanye Yang <quanyeyang@proton.me>
-Cc: mptcp@lists.linux.dev
-Reply-To: mptcp@lists.linux.dev
-In-Reply-To:
- <20261222-mptcp-cmason-fixes-extract1-v1-0-1869f51c504b@kernel.org>
-References:
- <20261222-mptcp-cmason-fixes-extract1-v1-0-1869f51c504b@kernel.org>
-Subject: Re: [PATCH mptcp-net 00/13] mptcp: misc fixes: extract 1
-Message-ID: <e5d44425-d489-6d99-afd4-adea035ae92c@gmail.com>
-Content-Transfer-Encoding: quoted-printable
-Date: Tue, 22 Dec 2026 13:50:22 +0000
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fn97gBPl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 143031F000D9;
+	Tue, 22 Dec 2026 15:14:22 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797952463;
+	bh=gLgqMbfnqSxP9Pd1INlx1uPPz2H5bqaqIN//oRenisw=;
+	h=From:Subject:Date:To:Cc;
+	b=fn97gBPlBfBcQXn+cy2B+X4hcqpJO1PafBPLvBmZtdPYoaLAIKaoqZ0wAMrgi1Tig
+	 M+H154XPTdekB/ZXQkPDGC5Tn2HbAlatSK+cN96r+VPeIlZPpU+KkG43+gEUYVFunY
+	 TYVXqaJ0uDZ/i1e0xmmoDCUIDcMnt6JStVEt4EaJjSJkKKv6Uj/mOa5HhxzOC+rho+
+	 8nIjWiyPn/xwGoRonBDpL16RG1bfZFObwq94XqvCu0QvSvWOaHVGRgamgydN8Medud
+	 KFAKLrHDUQMM0+dgBnBnHMwCM0lC0hUbgaxpMbU7wuM+FdbdR7JxZXMCcmFUJTFubT
+	 mTFPBjpjfdI/w==
+From: "Matthieu Baerts (NGI0)" <matttbe@kernel.org>
+Subject: [PATCH mptcp-net v8 00/16] mptcp: pm: userspace: properly deal
+ with the ID0 case
+Date: Tue, 22 Dec 2026 16:13:01 +0100
+Message-Id: <20261222-mptcp-pm-userspace-id0-case-v8-0-4fe2ae8655ec@kernel.org>
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -100,63 +54,161 @@ List-Unsubscribe: <mailto:mptcp+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAISTKmsC/4XRzW6DMAwH8Fepcl4mx+Szp73HtEMITsu2AiIUb
+ ar67gt0WpmQ6NGK/z878oUl6mtKbL+7sJ7GOtVtkwv7tGPh6JsD8brKNUNADQYlP3VD6Hh34ue
+ cTJ0PUwfw4BPxCEZGLaXWwbIsdD3F+mvWX9kt2NDA3m5P6Vy+UxgmfWo+1mlo++95k1HMkd+hZ
+ nPoKDhwZ42JgN6Vnl4+qG/o87ntD/OoEe+YBb2NYcYieWHBkgjKrLBiiT3YrMhYRQ6sVdI5lCt
+ M/mEC0G1jMmNKKdA6eokOV5i6YygefFNNm0Xhla2qDLoVppeY3cb0dAADWFS+VKFYH8AsMBTbm
+ MmYj+RQQWFD+I9dr9cfQCt887ICAAA=
+X-Change-ID: 20260724-mptcp-pm-userspace-id0-case-f074f64466c8
+To: MPTCP Linux <mptcp@lists.linux.dev>
+Cc: "Matthieu Baerts (NGI0)" <matttbe@kernel.org>, 
+ Gang Yan <yangang@kylinos.cn>, Geliang Tang <geliang@kernel.org>
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=7033; i=matttbe@kernel.org;
+ h=from:subject:message-id; bh=6HVnTgfwb+Gl1eJ8h7bBOP/KG7v4uefUiO8XmaoPEq8=;
+ b=owGbwMvMwCVWo/Th0Gd3rumMp9WSGLK1Jh/irzaI/xD8zUvA705ykbHIolv3D8Ze278zh/WY3
+ LsfUu4bO0pZGMS4GGTFFFmk2yLzZz6v4i3x8rOAmcPKBDKEgYtTACYiFMHIsCTfR/XqWdbLz62q
+ A5Pm+ubPPaPvefWX+BvmvazzSyR/pjD8d9xU/PDyITWnV2tqk5QeSzfkGHvvqj17z8qj/4vK9vx
+ uPgA=
+X-Developer-Key: i=matttbe@kernel.org; a=openpgp;
+ fpr=E8CB85F76877057A6E27F77AF6B7824F4269A073
 
-Hi Quanye,
+In MPTCP, the local address and port used by the initial subflow has the
+ID "0". It means that when this address and port are used for some
+operations -- e.g. creating a new subflow -- they should be linked to
+the ID0, and no other addresses and ports can get this special ID while
+the initial IP address and port is used.
 
-Thank you for your modifications, that's great!
+Instead of dealing with the ID0 case as an exception, add it to the
+local addr list, and deal with it like the others, with minor
+exceptions. That way, it seems easier to maintain instead of adding new
+exceptions at a few places, at the cost of a few more bytes, which seems
+OK in this mode.
 
-Our CI did some validations and here is its report:
+The first patch fixes the lookup of local addresses with a specific
+port, before the next one adds the initial address to the list. The next
+ones adapt the dump and the selftests, and remove the exceptions. The
+last patches are for mptcp-next: fixes for a selftests helper, the
+local_addr_used and add_addr_signaled counters, and the address entries
+when a subflow cannot be created, a small cleanup, then Geliang's
+patches, only removing an address entry when the userspace daemon asks
+for it, and adapting the selftests accordingly.
 
-- KVM Validation: normal (except selftest_mptcp_join): Success! =E2=9C=85
-- KVM Validation: normal (only selftest_mptcp_join): Success! =E2=9C=85
-- KVM Validation: debug (except selftest_mptcp_join): Success! =E2=9C=85
-- KVM Validation: debug (only selftest_mptcp_join): Success! =E2=9C=85
-- KVM Validation: btf-normal (only bpftest_all): Success! =E2=9C=85
-- KVM Validation: btf-debug (only bpftest_all): Success! =E2=9C=85
-- Perf: Critical: no results from part(s) 4/4 - Unstable: =
-regression:sched-bbr(3) regression:sched-clientlim regression:sched-loss(5)=
- regression:sched-mem-pressure(3) regression:sched-rmem(4) =
-regression:sched-rr(3) regression:sched-serverlim(2) =
-regression:sched-weak-secondary(3) =E2=9D=8C (13 improvements, 56 new =
-outliers to review)
-- Task: https://github.com/multipath-tcp/mptcp_net-next=
-/actions/runs/51064311504
+Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
+---
+Changes in v8:
+- Patch 7: only accept the ID0 if it is explicitly set, and without a
+  port. (Clashiko, Sashiko)
+- Patch 8: also wait for the peer to close the destroyed subflow.
+  (Sashiko)
+- Patch 10: new, for mptcp-next: fix the add_addr_signaled counter when
+  an address is announced again.
+- Patch 14: only add a new entry if the connection is established, not
+  to remove the initial ID0 one after an error. (Clashiko, Sashiko)
+- Patch 15: don't exit while the test is still running in background.
+  (Clashiko, Sashiko)
+- Link to v7: https://patch.msgid.link/20261221-mptcp-pm-userspace-id0-case-v7-0-afe925038cce@kernel.org
 
-Initiator: Patchew Applier
-Commits: https://github.com/multipath-tcp/mptcp_net-next/commits/a7fb4eafe6=
-05
-Patchwork: https://patchwork.kernel.org/project/mptcp/list/?=
-series=3D1251302
+Changes in v7:
+- Patch 2: no second ID0 entry when the userspace daemon already added
+  one before the "created" event (Clashiko, Sashiko), and describe the
+  changes visible to this daemon.
+- Patches 4, 6-7, 9, 14: clarify the commit messages. (Clashiko)
+- Patch 8: also wait for the sender to close its subflow. (Clashiko,
+  Sashiko)
+- Patch 13: describe the issue and the change of behaviour. (Clashiko)
+- Patch 15: support older kernels. (Clashiko, Sashiko)
+- Link to v6: https://patch.msgid.link/20261218-mptcp-pm-userspace-id0-case-v6-0-97023dab5c3e@kernel.org
 
+Changes in v6:
+- Patch 2: accept a local port when creating a subflow with the ID0.
+  (Clashiko, Sashiko)
+- Patches 5-7: clarify a comment and the commit messages, including the
+  cases of a missing ID0 entry. (Clashiko, Sashiko)
+- Patch 9: new, for mptcp-next: Gang's fix for the local_addr_used
+  counter, with an exception for the ID0: (Clashiko)
+  https://patch.msgid.link/20260723-localaddr-v1-1-ce84b865594a@kylinos.cn
+- Patches 10-11: new, for mptcp-next: keep the known addresses when a
+  subflow cannot be created, and extend the selftests. (Clashiko)
+- Patch 13: keep the helper to remove a new entry after an error, and
+  new title. (Clashiko)
+- Patch 14: support older kernels. (Clashiko)
+- Patch 15: reworded, no RM_ADDR is sent, and new title. (Clashiko)
+- Link to v5: https://patch.msgid.link/20261216-mptcp-pm-userspace-id0-case-v5-0-df1a58dd66f9@kernel.org
 
-If there are some issues, you can reproduce them using =
-the same environment as
-the one used by the CI thanks to a docker image, e.=
-g.:
+Changes in v5:
+- Patch 1: moved first, for the bisection. (Sashiko)
+- Patch 2: restore the needs_id exception, and keep the ID0 entry when a
+  subflow is destroyed, or failed to be created. (Clashiko)
+- Patches 3-4: moved after patch 2 for the bisection, clarify the dump
+  behaviour, and check the failure in the selftest. (Clashiko)
+- Patch 5: only skip the increment: ID0 entries are no longer deleted.
+- Patches 6-7: RM_ADDR patch moved before the announce one, and name the
+  dependency in both. (Clashiko, Sashiko)
+- Patch 8: new, for mptcp-next: fix a selftests helper. (Sashiko)
+- Patch 9: for mptcp-next, without Fixes tag: a cleanup. (Clashiko)
+- Patches 10-12: new, Geliang's patches, with a conflict resolved in
+  patch 10, no wait for an RM_ADDR that is not sent in patch 11, and
+  reworded commit messages:
+  https://patch.msgid.link/cover.1782513313.git.tanggeliang@kylinos.cn
+- Link to v4: https://patch.msgid.link/20261029-mptcp-pm-userspace-id0-case-v4-0-555066fa4292@kernel.org
 
-    $ cd [kernel source code]
-    $ docker run -v "${PWD}:${PWD}:rw" =
--w "${PWD}" --privileged --rm -it \
-        --pull always =
-mptcp/mptcp-upstream-virtme-docker:latest \
-        auto-normal
+Changes in v4:
+- patch 2: avoid two iterations (Geliang)
+- patch 3: move the declaration of the new helper to one line (Geliang)
+- Link to v3: https://patch.msgid.link/20260807-mptcp-pm-userspace-id0-case-v3-0-de9088549924@kernel.org
 
-For more details:
+Changes in v3:
+- patch 1: split exceptions + set msk port to 0 like before this series
+- patches 2-3: new: from patch 1 + fix
+- patch 6: use new is_init_id0 helper
+- patch 8: avoid conflicts with WIP BPF MPTCP PM patches
+- Link to v2: https://patch.msgid.link/20260806-mptcp-pm-userspace-id0-case-v2-0-fea1808e1c57@kernel.org
 
-    https://github.com/multipath-tcp/mptcp-upstream-virt=
-me-docker
+Changes in v2:
+- patch 1: commit msg + local_addr_used and needs_id exceptions
+- patch 2: commit msg
+- Link to v1: https://patch.msgid.link/20260727-mptcp-pm-userspace-id0-case-v1-0-9877f02a9bae@kernel.org
 
+---
+Gang Yan (1):
+      [mptcp-next] mptcp: pm: userspace: decrement local_addr_used when remove
 
-Please note that despite all the efforts that have been already=
- done to have a
-stable tests suite when executed on a public CI like here, =
-it is possible some
-reported issues are not due to your modifications. =
-Still, do not hesitate to
-help us improve that ;-)
+Geliang Tang (3):
+      [mptcp-next] mptcp: pm: userspace: keep addr on subflow destroy
+      [mptcp-next] selftests: mptcp: join: explicitly remove userspace pm addresses
+      [mptcp-next] selftests: mptcp: userspace: clear local address entries
 
-Cheers,
-MPTCP GH Action bot
-Bot operated by Matthieu Baerts (NGI0 =
-Core)
+Matthieu Baerts (NGI0) (12):
+      mptcp: pm: userspace: lookup: match port in priority
+      mptcp: pm: userspace: properly handle the ID0 case
+      mptcp: pm: userspace: don't dump initial ID0
+      selftests: mptcp: join: new ID0 subflow from the right IP
+      mptcp: pm: userspace: ID0 is not part of local_addr_used
+      mptcp: pm: userspace: no ID0 exception for RM_ADDR
+      mptcp: pm: userspace: allow announcing ID0 addr
+      [mptcp-next] selftests: mptcp: join: fix userspace_pm_rm_addr helper
+      [mptcp-next] mptcp: pm: count re-announced addr only once
+      [mptcp-next] mptcp: pm: userspace: keep known addr on connect error
+      [mptcp-next] selftests: mptcp: join: check userspace PM local addr
+      [mptcp-next] mptcp: pm: restrict in-kernel worker actions to this PM
+
+ net/mptcp/pm.c                                    |   9 +-
+ net/mptcp/pm_kernel.c                             |   1 -
+ net/mptcp/pm_userspace.c                          | 166 ++++++++++++----------
+ net/mptcp/protocol.h                              |   1 +
+ tools/testing/selftests/net/mptcp/mptcp_join.sh   |  62 ++++++--
+ tools/testing/selftests/net/mptcp/userspace_pm.sh |  25 ++++
+ 6 files changed, 178 insertions(+), 86 deletions(-)
+---
+base-commit: 742c788d9c8141d6f0442f4513801179fb900132
+base-tree: https://github.com/multipath-tcp/mptcp_net-next.git t/upstream
+change-id: 20260724-mptcp-pm-userspace-id0-case-f074f64466c8
+
+Best regards,
+--  
+Matthieu Baerts (NGI0) <matttbe@kernel.org>
+
