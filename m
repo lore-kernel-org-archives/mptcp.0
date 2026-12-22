@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797943350;
-	b=bpB6fec4WegwdvnEZFMTLMv2eWzwVoIz+vYA+Vn8XiDS5tA5+MeBAsfYDXViuF/8ziC3
-	 kxOdLWE6vsRN+vjV1wWqrACjqBJH+wnPhV+zWPoSwHPBHIGOSG+6kGXsGNhj+8Ng6G0uC
-	 zKDy9900w4vZtHzLEyqitNNCvf9wM3EU31pgbzuMT70v/XQPjb1RuzcIneJrFnvY7MUiD
-	 2dbMlZh5tmWUmy5Vz7lCilCUOKvgJh5Di55LMmJizvQevp6BdB/9TXiQC9oUrPmWcLAcz
-	 yVXzhkaj0lbOt8jYIlGhlpyL3eOuFcYorcIAacEKiG7nLGtgRzIss/KwDZ0LrBW3ieA==
+	t=1797943351;
+	b=tKl8f207ObRvlare8AaQCA22ggR31EUBh/+ZYPDBkcDtmgWp7QExkr3qtB/XzLaKRcUU
+	 gHqmpYhk8PMwewNRrWrWEj17eWTbMcrBd6BF9WhslRHf1fONaHovdPyJ+cnsb7C/DjVsq
+	 wcyTgnoPP3BMzc16r1NDleHKzsFPmyzwWbEdsKLBrj136fQ3Qpj90RFSEedLCDZGxGVv7
+	 7C8F1BNYsXHQxVJbaNEDF6qzwp2kb+nh+/8NdFpJ+pmrvgsNVlL6k6wbf86+VhlIId6xt
+	 p3PUY7pV9XnHjUQPl+zSZHo17Il/FiD2/1iwAiCmfZK6Os4sxADaR0zijloz6E3fXQA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797943350;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797943351;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=huVBRhVJyANUkJQzs+c6PrffaXprYSv2BMK+BtFcg4Q=;
-	b=RmAMDz0Gnft8pbVRMd8AjafKzBr0TW34iKtL1xNATa40O5X6Fitfw+RiFr+hxOLdAUbS
-	 NUD/yi1JKMI9ANQ+GAqhfhCLPLhq/TVhiM/e2PeeBez/fFJW85Aj7no9MZYXzl8Lcz7sZ
-	 /ecZKSaVYtHUQBlYPZFXeSxo9RqqjdBuxpfeAZWO2ACNWU45nuGLwS04hd4FY9ysOvSip
-	 Mx0mGRdvj9YKoYgIT6envCOh0vTGXQyC0kvL7P5RU+oDxqoBadu60lbDH4O774q5XZ6If
-	 o/IGqoqA31ogxhJ0dwQliYhVtQRq/+qxSsqebDRhfIwEYP46H7RcvEW7b4kp4G2NCBg==
+	bh=PjYpAhGdus6MsDVqYYjlSgNAYV10W/uqeMf74AQgpHM=;
+	b=G57/FMglSJpsTwbvLtzjJPS19Pekd9yw+Ha/3e/B1dl533j99JBxMiULXGQVlXVgc6S8
+	 OS/wSIwgnQfpQTJWNPe24y6CPW/Yf0m3EICrJab0Kf+CwPt4TXcNTfmU7wqlKgSCP9c32
+	 U3ufVuNBnqs45giVcYq4G6Ynn2/zVFoTTLeGgoLbjG94secXRizfSunQ+bCQcta4ovEWW
+	 xb0vnfffLGxvNFKdjKaPXYw4GqZTpTH6f8LbmN1p0LrwrhEuQstp8Gn8+D0m81FX7cvJM
+	 M9W5FAXvNtZYV9CtKH9TePq0aZQ/zpgnYzaI5UchNODfINhyh2R1NybWsJ4ByTadlnA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B5qTv9mF;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LkmBl9Zf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C4D7606A31A
-	for <mptcp@lists.linux.dev>; Tue, 22 Dec 2026 12:42:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BACD7606A31A
+	for <mptcp@lists.linux.dev>; Tue, 22 Dec 2026 12:42:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B5qTv9mF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B66AE1F000DC;
-	Tue, 22 Dec 2026 12:42:29 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LkmBl9Zf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8B1751F000DC;
+	Tue, 22 Dec 2026 12:42:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797943350;
-	bh=huVBRhVJyANUkJQzs+c6PrffaXprYSv2BMK+BtFcg4Q=;
+	s=k20260515; t=1797943351;
+	bh=PjYpAhGdus6MsDVqYYjlSgNAYV10W/uqeMf74AQgpHM=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=B5qTv9mFWlPg9uPc0LCBRVStMtp649s1AGslPossVG8/ZvaFFo/E4MlGffFczZ9/e
-	 vwBw48ABVdMaSQOF5DjmuKVnBH0gEZyMlOgQIBzK3azoulF/DuZG8+TZkFPDhGnind
-	 xpwmL+mdtQjwcDrZmQl+38YLyzwxHlPKjuiU1Ybdyr+Xapi0aP5ez2hE+Q1P5kdJoe
-	 dSUJtYqr347fDH7PRei6gvcRGpYO/4VViORC+3jRESkzzwBrddJQCW/TM1rQK1vo7U
-	 4anonxlQ16jegVz62f179c5EPBNaS1e0ekIGPJXH2PmJXvtUL9OJYnqSvnl7LYboqq
-	 fruuUMbV3QFEQ==
+	b=LkmBl9Zfpf9n5TXZZyxQvgGMbAgRZKF7lShQEZGRE5UUXGBnjncG4bGRU8reozd8M
+	 hSNcJRiJW6+S3KpkSSTme4Wc2KBa6ShR4pIigcm1/+Qf10zBrKAY4Ir3nrzJC+wUYl
+	 uF3v7gLT6ke+4vc8Ofm1Uynmm1uupXFmub0mBN01yqPugisXQbZXFDHuVPMpBaXsgg
+	 nDh87ODGmqS5UunNkZB6G22XXGTCwXJpFuN4GnBs8gVejF3+ccj9dELyML2RBOC7Ib
+	 yVQT5gWhoEKb5qJpTDnpCdu91rqZuS5xTS/S83CQF/EXUfPGKTqLcortbe0q3PyLio
+	 dbmmzGxfYQQLw==
 From: "Matthieu Baerts (NGI0)" <matttbe@kernel.org>
-Date: Tue, 22 Dec 2026 13:41:37 +0100
-Subject: [PATCH mptcp-net 10/13] mptcp: don't pass unmapped data before a
- reset
+Date: Tue, 22 Dec 2026 13:41:38 +0100
+Subject: [PATCH mptcp-net 11/13] mptcp: pm: bound extra_subflows admission
+ on userspace PM
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -55,130 +55,69 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261222-mptcp-cmason-fixes-extract1-v1-10-1869f51c504b@kernel.org>
+Message-Id: <20261222-mptcp-cmason-fixes-extract1-v1-11-1869f51c504b@kernel.org>
 References: <20261222-mptcp-cmason-fixes-extract1-v1-0-1869f51c504b@kernel.org>
 In-Reply-To: <20261222-mptcp-cmason-fixes-extract1-v1-0-1869f51c504b@kernel.org>
 To: MPTCP Linux <mptcp@lists.linux.dev>
-Cc: "Matthieu Baerts (NGI0)" <matttbe@kernel.org>
+Cc: "Matthieu Baerts (NGI0)" <matttbe@kernel.org>, 
+ Tao Cui <cuitao@kylinos.cn>, Quanye Yang <quanyeyang@proton.me>
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=4216; i=matttbe@kernel.org;
- h=from:subject:message-id; bh=+N8ZfTWTGJf0XKi31N3PFBkODQEy2AM9zBW8hqBVMIg=;
- b=owGbwMvMwCVWo/Th0Gd3rumMp9WSGLK1CtQ3HYs+IH5N5t0d66NesdO3Fq3lqD9u9OfIb5mFM
- 2NvClVe6ihlYRDjYpAVU2SRbovMn/m8irfEy88CZg4rE8gQBi5OAZjIVQGGX0yTLkre9Nt9jWnj
- GYek3T08E7tfX8+ROvNnElN/etBZ5geMDJ9CXFunCESa8aaurbzRZz4huviUw5Juld/i3zncOAs
- n8AMA
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1772; i=matttbe@kernel.org;
+ h=from:subject:message-id; bh=IJO0W7WMbaoJlY7YR75zq3nnzHvcI4ZSx41XjDoRVD4=;
+ b=owGbwMvMwCVWo/Th0Gd3rumMp9WSGLK1CjQMUvdP5Fwuv8/medTq+zP7zq1i07EL0dDlnF5hP
+ Nvm3//mjlIWBjEuBlkxRRbptsj8mc+reEu8/Cxg5rAygQxh4OIUgIkEr2Zk+KTqbqba2nBGP6mj
+ bMWx8q0+705MXLFoV9rzEwc/eCkrtTH8lYrUEnq13/NFeGvPXcNJcWb5QleVxFYdf7Ut9IdM6ap
+ uNgA=
 X-Developer-Key: i=matttbe@kernel.org; a=openpgp;
  fpr=E8CB85F76877057A6E27F77AF6B7824F4269A073
 
-When received data goes past the end of its mapping, the connection
-falls back to TCP, or the subflow is reset when a fallback is not
-possible, e.g. on an MP_JOIN subflow. But this data has already been
-passed to the MPTCP socket before this reset: the unmapped part has been
-handled as if it was following the mapped one, and acked, while its data
-sequence number is not known.
+From: Tao Cui <cuitao@kylinos.cn>
 
-This can happen when a middlebox drops the MPTCP options of some
-segments: TCP can merge them with the previous one, e.g. while waiting
-for a missing segment, as a mapping can cover several segments. With
-several subflows, the data of the next segments is not always contiguous
-at the MPTCP level. The application then reads this data at the wrong
-place, and the right one is dropped as old data when it is received
-later, on another subflow.
+mptcp_pm_allow_new_subflow() increments the u8 extra_subflows counter
+for every accepted MP_JOIN on sockets using the userspace PM, without
+any limit. A peer establishing more than 255 live subflows wraps the
+counter back to 0, which then makes the underflow guards warn on the
+next subflow close, and corrupts mptcpi_subflows_total reported to
+userspace.
 
-To fix this, drop this data before a reset: as it is not acked at the
-MPTCP level, the peer sends it again on another subflow. The fallback is
-then tried before passing this data to the MPTCP socket. If this data is
-out of order at the MPTCP level, it is no longer in the queue checked to
-refuse the fallback, so refuse it as well. On older kernels, before
-v6.18, this data has to be removed from the subflow queue before the
-reset, which purges it.
+Refuse new MP_JOINs once the counter has reached U8_MAX, so that it
+cannot wrap anymore.
 
-This issue has been found by an AI code review agent (Clashiko), while
-reviewing a patch modifying this reset, and confirmed with a Packetdrill
-script: 1000 bytes are received on an MP_JOIN subflow, with a mapping
-only covering half of them. Without this patch, all of them could be
-read after the reset:
+This issue has been reported by Clashiko, while reviewing the patch
+adding the guards. It has been reproduced with 256 MP_JOIN subflows:
+the counter was then back to 0.
 
-  mpj_data_past_mapping_server.pkt:32: runtime error in read call: Expected result -1 but got 1000 with errno 22 (Invalid argument)
-
-Fixes: e32d262c89e2 ("mptcp: handle consistently DSS corruption")
+Fixes: e99c1ca89071 ("mptcp: pm: add WARN_ON_ONCE guards on extra_subflows underflow")
+Link: https://github.com/multipath-tcp/mptcp_net-next/issues/629
+Co-developed-by: Quanye Yang <quanyeyang@proton.me>
+Signed-off-by: Quanye Yang <quanyeyang@proton.me>
+Signed-off-by: Tao Cui <cuitao@kylinos.cn>
 Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
 ---
-Since v4: new, for an issue spotted by Clashiko
-
-Note: no Packetdrill test for that: it triggers the
-DEBUG_NET_WARN_ON_ONCE() in __mptcp_move_skbs_from_subflow().
-
-Note (Sashiko): the mapped part of this data is dropped too: the peer
-sends it again, except if the connection is closed because no subflow is
-left.
+Since v4: new, from https://patch.msgid.link/20260904051150.1196427-2-cui.tao@linux.dev
+    commit msg: how the issue has been found and reproduced.
 ---
- net/mptcp/protocol.c | 29 ++++++++++++++++++++---------
- 1 file changed, 20 insertions(+), 9 deletions(-)
+ net/mptcp/pm.c | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/net/mptcp/protocol.c b/net/mptcp/protocol.c
-index 92bd78e5575d..aeae6128811b 100644
---- a/net/mptcp/protocol.c
-+++ b/net/mptcp/protocol.c
-@@ -745,9 +745,10 @@ static void mptcp_check_data_fin(struct sock *sk)
- 	}
- }
- 
--static void mptcp_dss_corruption(struct mptcp_sock *msk, struct sock *ssk)
-+static void mptcp_dss_corruption(struct mptcp_sock *msk, struct sock *ssk,
-+				 bool ooo)
- {
--	if (!mptcp_try_fallback(ssk, MPTCP_MIB_DSSCORRUPTIONFALLBACK)) {
-+	if (ooo || !mptcp_try_fallback(ssk, MPTCP_MIB_DSSCORRUPTIONFALLBACK)) {
- 		MPTCP_INC_STATS(sock_net(ssk), MPTCP_MIB_DSSCORRUPTIONRESET);
- 		mptcp_subflow_reset(ssk);
- 	}
-@@ -843,6 +844,21 @@ static bool __mptcp_move_skbs_from_subflow(struct mptcp_sock *msk,
- 			size_t len = skb->len - offset;
- 
- 			mptcp_init_skb(ssk, skb, offset, len);
-+			seq += len;
-+
-+			if (unlikely(map_remaining < len)) {
-+				bool ooo = own_msk &&
-+					   after64(MPTCP_SKB_CB(skb)->map_seq,
-+						   msk->ack_seq);
-+
-+				DEBUG_NET_WARN_ON_ONCE(1);
-+				mptcp_dss_corruption(msk, ssk, ooo);
-+				/* reset: don't pass unmapped data */
-+				if (!__mptcp_check_fallback(msk)) {
-+					kfree_skb(skb);
-+					goto next;
-+				}
-+			}
- 
- 			if (own_msk) {
- 				mptcp_subflow_lend_fwdmem(subflow, skb);
-@@ -850,21 +866,16 @@ static bool __mptcp_move_skbs_from_subflow(struct mptcp_sock *msk,
- 			} else {
- 				__mptcp_add_backlog(sk, subflow, skb);
- 			}
--			seq += len;
--
--			if (unlikely(map_remaining < len)) {
--				DEBUG_NET_WARN_ON_ONCE(1);
--				mptcp_dss_corruption(msk, ssk);
--			}
- 		} else {
- 			sk_eat_skb(ssk, skb);
- 
- 			if (unlikely(!fin)) {
- 				DEBUG_NET_WARN_ON_ONCE(1);
--				mptcp_dss_corruption(msk, ssk);
-+				mptcp_dss_corruption(msk, ssk, false);
- 			}
+diff --git a/net/mptcp/pm.c b/net/mptcp/pm.c
+index ba4de4a7fd2b..3579c76909c8 100644
+--- a/net/mptcp/pm.c
++++ b/net/mptcp/pm.c
+@@ -563,9 +563,11 @@ bool mptcp_pm_allow_new_subflow(struct mptcp_sock *msk)
+ 	if (mptcp_pm_is_userspace(msk)) {
+ 		if (mptcp_userspace_pm_active(msk)) {
+ 			spin_lock_bh(&pm->lock);
+-			pm->extra_subflows++;
++			ret = pm->extra_subflows < U8_MAX;
++			if (ret)
++				pm->extra_subflows++;
+ 			spin_unlock_bh(&pm->lock);
+-			return true;
++			return ret;
  		}
- 
-+next:
- 		WRITE_ONCE(tp->copied_seq, seq);
- 		more_data_avail = mptcp_subflow_data_available(ssk);
- 
+ 		return false;
+ 	}
 
 -- 
 2.55.0
