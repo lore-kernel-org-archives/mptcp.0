@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797902190;
-	b=R2p8zOTg3Tm3WBftovum6E4uYfAT8qDXOOeXrEIaWq8c4JN0JWhBwelqXBHKFXQbp0IN
-	 2KbI5b4w+oN2pjlSyZj+cd1qkMTVmkl5Vzc2n30glAMut9IUpyw+1c2R+JqX6sXVvMSvI
-	 oOhqiyZGHJejiyLat1mh6vRR92NMjGuK1InTQqu+2y9tEqEOSd03ZqXGBh2Iizd7RpmO8
-	 iopytTx7vTDY/Gt3QvzUU2a475FiUfQuH9hjym2n8epF/D+7f0H6zBiINlsraLBWz2chf
-	 YofYtaOAJQLi8EqV6pGRf8n2ylbrNPih3LwVpFh0u1qOKmHHSpiJUN7ZzpAcrN+SmlA==
+	t=1797902191;
+	b=MbGWVJ3HbWnQ6qEE+3NBLDWH5rPV/TzVXJIIN1dagHFwWgwz3MIOefP6yjTkFqBDLTNe
+	 4PuIdWsNe0rbBE6a9A7EQ8H8SaVhnKMPK6X6TxPvR954y/5XXDkKHJ6zmszJzy06LCsqR
+	 +25bv6LJZI2M1jb+R9LRPjHmUeVjGuZgjNka7Ry79Pvk+W2zCh4MdoqJfwoi3aGuecbPu
+	 P/2rvpyKdQs7qpbqPiRKuJ7kJeFTclRoAouCFDuyX8XOG912bAEsZE1IcPazJWsRTeMVY
+	 7eWn8Xky+dh+hU00SZkgVmStpHlNC6Khen0pYJG7LnyGSk/eSvOzkCovGvHo6Kb04JQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797902190;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797902191;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=UGCmOvC9TDZrfj6SQ4p+H7O+Rn5tTRrc073F0gbkECI=;
-	b=rXAOV2SAo9KKRpPe+/lKBozUhhUZ4Pr9Da87p8XiHbcw7QanuP3ZGAuSzmCfE8/hWHmJ
-	 Ea4FQrGtkdMMTfzuXuOiHp1YaIcHQsdu2ocTk1c5cUeKpyj1b8TzylP7rdf3ynb8UDT6U
-	 dcR130WrKKK+1RtlpQeDwguEpR4b+Rcekf7qLISOBo0xd8O4IzfdsSLGN9OYf/K2LkEu4
-	 C0Nte2BVctExf9Bp1Iq2ybOrcISsDZDE0Rxbswvy3F60LbD5WF7SNPZOjlBqnUw6wi/uJ
-	 E/71Wv5wsn5SKaWerT8FSkFJFTP7stQccOi8GXviRbqBMTgjvacTgwymQhzDGXOiKfg==
+	bh=oLt1wDtj7JRr+M14gaCHfj45CTshDTrhVO6J/eBGS0U=;
+	b=vKqWuOk3pEVGAOg5f7wRj18MSleFf9f591Sp4Fbrxq5e21WOFId4OUSCNSPcewLQj6uB
+	 afQlm9x/7HY45kKjymBWehInraRKzjOPS4W49JMH71aYDgrWXsJNIVMQ3rWOJnyFMgEmW
+	 RaBRml2Q2uFzzvexgUDiRNMZOE5nn3uFs4fV0L4coePHNUv7sY2yGmmDTqn9pWPhwiqf7
+	 03vX0JALpTNNB8pirlUDk/gAkpg336c+huxW3TC550e5ViIqaweMKwganbNY4b8iSCo0O
+	 4aluICOC5g8gce5YdLBKf6ZVJp2b9I4sS7+zWcvNoGpFysP5DMNkIxx5Uwgm2W9g3+w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BNEf9X3y;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Iqe6m/7F";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0629606A31A
-	for <mptcp@lists.linux.dev>; Tue, 22 Dec 2026 01:16:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27FD1606A31A
+	for <mptcp@lists.linux.dev>; Tue, 22 Dec 2026 01:16:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BNEf9X3y
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8A5061F000D9;
-	Tue, 22 Dec 2026 01:16:29 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Iqe6m/7F
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 731851F000DA;
+	Tue, 22 Dec 2026 01:16:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797902189;
-	bh=UGCmOvC9TDZrfj6SQ4p+H7O+Rn5tTRrc073F0gbkECI=;
+	s=k20260515; t=1797902190;
+	bh=oLt1wDtj7JRr+M14gaCHfj45CTshDTrhVO6J/eBGS0U=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=BNEf9X3y9EzEKHvYk4BM1PVD4keuaN/LKUwWdGXkl71fkdYq+G0RRhZfjGVEkDMbQ
-	 +X+VHOtC/xaFGV+umKRWxMMxOh4t4SoJzwWC77d5Iaz9UZASzdka84/D8d2NHzhVnw
-	 jp/yG2chQO9vshT+evcjcx8ZeFYB8c4aVhypiji8xPcxpetlu4KFfrN7F432glJ3iq
-	 Zn8Vn5vsY/Up25ob3QoKYifBSmfCtv9ksR1IswtYzwEyFl9jYrpIcqc6bpzHc34qBq
-	 fW4a4PpVHNnda7XBNHScY/tZJhfeGWG+E/ByR3leWzAmoMoL4lTfBLsHBSN/gr+riR
-	 7LUiF77xYSUAw==
-Subject: Re: [PATCH mptcp-next v5 2/7] mptcp: no longer fully_established
- after a fallback
+	b=Iqe6m/7FNU3gbAZjHR4sM553nsPHJ5Wp8MXqMQ7z9RPnLE1c4jOUGf2bhJaRMcP+x
+	 JWhOS20eiPQxsxiLnxhupjrKe0LheI19l3XXpgv5U+II04g5/76JvKi5VfM53687TU
+	 boO8HDtuGx5XVI0C//swxiDY9w+aS+C6RhW28zY3d6N24IclXK4M2SR4DTSQDFHHw/
+	 EQzm3XRK195vDcHkZan6y72W8N6ur8XeVzQ0yudRjIkMazIbVqO6wrQMSjgXnUVujz
+	 anKKLR8Tld/gWL1FyeURxNQ7QY0fv/CVsFr1htBEA7DFQ5RdDIv0qqi9XlLHfqWAQt
+	 lTdmChTLVHkfA==
+Subject: Re: [PATCH mptcp-next v5 3/7] mptcp: reject MP_JOIN earlier
 From: netdev-bot+sashiko@kernel.org
 To: matttbe@kernel.org
 Cc: mptcp@lists.linux.dev, chenguang.zhao@linux.dev, gang.yan@linux.dev,
  kuba@kernel.org
-Date: Tue, 22 Dec 2026 01:16:29 +0000
-Message-ID: <179790218911.3131.17337501164722521229@kernel.org>
-In-Reply-To: <20261220-mptcp-reset-mpj-early-v5-2-cfe29618da22@kernel.org>
-References: <20261220-mptcp-reset-mpj-early-v5-2-cfe29618da22@kernel.org>
+Date: Tue, 22 Dec 2026 01:16:30 +0000
+Message-ID: <179790219000.3131.270981075755489405@kernel.org>
+In-Reply-To: <20261220-mptcp-reset-mpj-early-v5-3-cfe29618da22@kernel.org>
+References: <20261220-mptcp-reset-mpj-early-v5-3-cfe29618da22@kernel.org>
 X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -69,72 +68,70 @@ you want to address the nit picks below when you respin.
 
 Low priority / nit picks for your consideration:
 
-- [Low] A comment in mptcp_pm_nl_add_addr_received()
-  (net/mptcp/pm_kernel.c) is now inaccurate.
+- [Low] At this commit, tools/testing/selftests/net/mptcp/mptcp_join.sh
+  still expects late rejection: MPTcpExtMPJoinRejected == join_syn_rej…
 
 --
 
-mptcp: no longer fully_established after a fallback
+mptcp: reject MP_JOIN earlier
 
-After a fallback, __mptcp_try_fallback() now also clears
-msk->fully_established. Some operations can then bail out early, e.g. in
-the PM or when an MP_JOIN is received. The comments above the
-mptcp_is_fully_established() checks in mptcp_finish_join() and
-__mptcp_subflow_connect() are updated to mention the fallback case.
+This commit moves the mptcp_can_accept_new_subflow() check into
+subflow_token_join_request(), so a SYN + MP_JOIN is rejected before the
+SYN/ACK is sent. Early rejections are counted in a new MPJoinDisallowed
+MIB counter. MPJoinRejected is now only used for joins rejected after the
+SYN/ACK.
 
-> diff --git a/net/mptcp/protocol.c b/net/mptcp/protocol.c
-> index 14fca55d46199..963e4b842cd69 100644
-> --- a/net/mptcp/protocol.c
-> +++ b/net/mptcp/protocol.c
-> @@ -94,6 +94,7 @@ bool __mptcp_try_fallback(struct mptcp_sock *msk, int fb_mib)
->  		return false;
+> diff --git a/net/mptcp/subflow.c b/net/mptcp/subflow.c
+> index 12326aae75f88..af21d48a5c9fb 100644
+> --- a/net/mptcp/subflow.c
+> +++ b/net/mptcp/subflow.c
+
+[ ... ]
+
+> @@ -126,12 +127,24 @@ static struct mptcp_sock *subflow_token_join_request(struct request_sock *req)
+>  	msk = mptcp_token_get_sock(sock_net(req_to_sk(req)), subflow_req->token);
+>  	if (!msk) {
+>  		SUBFLOW_REQ_INC_STATS(req, MPTCP_MIB_JOINNOTOKEN);
+> +		*reason = MPTCP_RST_EMPTCP;
+> +		return NULL;
+> +	}
+> +
+> +	/* Racy check: done again when creating the subflow, then the PM and
+> +	 * the fallback are checked at finish_join time.
+> +	 */
+> +	if (!mptcp_can_accept_new_subflow(msk)) {
+> +		SUBFLOW_REQ_INC_STATS(req, MPTCP_MIB_MPJOINDISALLOWED);
+> +		*reason = MPTCP_RST_EPROHIBIT;
+> +		sock_put((struct sock *)msk);
+>  		return NULL;
 >  	}
->  
-> +	WRITE_ONCE(msk->fully_established, false);
 
 [Severity: Low]
-This isn't a bug, but should the comment in
-mptcp_pm_nl_add_addr_received() in net/mptcp/pm_kernel.c be updated as
-well? It still describes only the "too early" case:
+Will mptcp_join.sh fail if someone bisects to this commit?
 
-net/mptcp/pm_kernel.c:mptcp_pm_nl_add_addr_received() {
-    ...
-	/* No subflows can be created yet: don't mark endpoints as used */
-	if (!READ_ONCE(msk->fully_established))
-		return;
+At this commit, chk_join_nr() in
+tools/testing/selftests/net/mptcp/mptcp_join.sh still expects the old
+late rejection behaviour:
 
-	mptcp_mpc_endpoint_setup(msk);
-    ...
-}
+    count=$(mptcp_lib_get_counter ${ns1} "MPTcpExtMPJoinRejected")
 
-With this write, the check also fires after a fallback. Nothing sets
-fully_established back to true afterwards, so the "yet" here can now be
-permanent.
+It compares that counter with join_syn_rej, and it also expects a
+SYN/ACK + MP_JOIN to be received. That applies to the "limited by
+server", "w cookies" and userspace PM subtests.
 
-This patch updates the matching comments in mptcp_finish_join() and
-__mptcp_subflow_connect() to say "or after a fallback", but this third
-site was not changed. The comment comes from the earlier patch in this
-series, "mptcp: pm: kernel: no endp used before fully estab".
+With this change, those joins are rejected at SYN time in
+subflow_token_join_request() and are counted in MPJoinDisallowed. No
+SYN/ACK is sent, so those subtests would fail at this intermediate
+commit.
 
-A related observation: mptcp_pm_create_subflow_or_signal_addr() calls
-mptcp_mpc_endpoint_setup() before its fully established check:
+The commit message says the next patch, "selftests: mptcp: join: adapt
+to MPJ rejected earlier", fixes this. At the end of the series,
+chk_join_nr() takes a disallowed count, checks
+MPTcpExtMPJoinDisallowed, and falls back to MPJoinRejected on older
+kernels. So the final state is fine.
 
-net/mptcp/pm_kernel.c:mptcp_pm_create_subflow_or_signal_addr() {
-    ...
-	mptcp_mpc_endpoint_setup(msk);
-	if (!mptcp_is_fully_established(sk))
-		return;
-    ...
-}
-
-After a fallback, the two in-kernel PM paths therefore handle the MPC
-endpoint accounting differently. No new subflows can be created at that
-point anyway, so I could not find a visible effect from this. Is the
-difference intended?
-
->  	msk->allow_subflows = false;
->  	set_bit(MPTCP_FALLBACK_DONE, &msk->flags);
->  	clear_bit(MPTCP_RTX_ENABLED, &msk->flags);
+Would it be worth squashing the two patches, or reordering them, so the
+selftests pass at every commit in the series?
 
 [ ... ]
 
