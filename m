@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797953573;
-	b=By0uF+7QnXxotQLANDnRAqpOjxwput64HZ5cJlEjAdJX+Ve3MsDzj0Ix7Sji2IFEP/ib
-	 v/fUI4b5zHGzvsi1LhCnpDPJElmj6gPQfcDeUMgyi8uwNsubvr4NfX7bGvqJU4hnLeVF2
-	 puDkktXnD9K3F+/he9pbaepZgyIJSLrosog7Xc4kqfuNjXSp6tsPZyP7n8IM+3/xEK4Za
-	 znuP//+4JW7SQIggwofmk6PHWmVc0XIM6xFmQqr9+TM1zHf6jtCeA7p0y5/5MtbLujiai
-	 fRGeQj568HC9qLmT5IYrNy30+HPR2dqABJPc2L57Og+wdu5R1tZril2fJGKDb3LCUsg==
+	t=1797953627;
+	b=TvLL4T86hBPcuMtcHOH/Kkq0bBsuti7bqMP2KSn+inFIS9ssYUhfV3IXTq2zqMn+lQZG
+	 O8g65xnV4XXcrQ5tT0h/vemtjHc4c/MyOYlNuJg397B4skBEUJHtrE8CCOvJTGno0YT5Q
+	 6vzOAsZQRHajXQNux1k7ozlq5Z6bCpq5cPhf9iQJ9509dZrLdNGR6lkQbywG3+2E4yaJl
+	 ZoTs7R8WZMndrt225FzxYCRB/TC+41gc8L2TStpLgB8x7oDhl3KMx/jkK4mUaZurE3FdA
+	 iabgK7v/eDdkmHmVnAXdYKL34Kw1ZHIS2jhUFG5p4n8flk3wILSCnsk5w1gQNWzIvpA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797953573;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=gMoSLOng2Esg813ebiNhl9f9+ZM7IYZMR7gwsbjqWxY=;
-	b=CrTLkGwVzsSl/AZzCT9HshYN4Kz3qROMkqYaCyAN/OYtRQqGir6gdq+BptE4rbWPU/bE
-	 AuNIKpzbTSm1zL5mKLvVee38CWaNbskIXCbqaDqj3SFXSzls268tP+gryFdCFRUaVTEoq
-	 kAQD+Bm2mti8rmG+vzDmmU8HEPeRBKmnfoi9uAHEuAwTeph/Xc6gJFSlnPaAw79iyNG//
-	 28HgeZNc58FEHiMUWrjMmG8gau4XBkv28Aky0GKSbYrmoRMqyK+/eNU1aO1o16H8P2HdM
-	 YDpbodM/1XZFtqQvgqJ1fYvxZH5PN5SDihoWmGXsZuA5/x1O9XvoGtA3Y0J9+OpfFEw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797953627;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=FIz++9hjArZvu55dvZeLFiSmJspN1EzVX7UzggcvO8Q=;
+	b=oUv5VDRwtXmNGK6AMGe+Hbazj4c3xaGZj9yIq8uQCASuHYmf/Fnwb5QFNQeYlF3gSQl8
+	 a2zXoCVw6Hhl40khItBXx9Lc9YJzmN3VmLLZMsIOkN65XXezQ7RgwO1Wy+LdSok9W6Y5g
+	 QJNv+psHoU0CnQ3UjgMbPp7sGdVGxutB6Qs95T/Ddo6g3duppIdyNTRppQWvq7Z4jr2XR
+	 derEeYVTTsYzdNueJv8v0ocX0w0ofZn92br7Yn30sao1vSN1KZ0TODACVtBWHmx/h4yeh
+	 OJvZ1VnCOVSvgBswc7q248u2cBREDKGVTOmb+QkHZRDTJ8K+5GV8suhQoHiL+sqBVDQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="MDI/Zz75";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Am1GP01J;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E4AA606A31A
-	for <mptcp@lists.linux.dev>; Tue, 22 Dec 2026 15:32:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9B1F606A31A
+	for <mptcp@lists.linux.dev>; Tue, 22 Dec 2026 15:33:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MDI/Zz75
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BC7C11F000D9;
-	Tue, 22 Dec 2026 15:32:52 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Am1GP01J
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6FD111F000D9;
+	Tue, 22 Dec 2026 15:33:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797953572;
-	bh=gMoSLOng2Esg813ebiNhl9f9+ZM7IYZMR7gwsbjqWxY=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=MDI/Zz75O7OUIP1i7NjlBfS3oEGewOtPSnWFSM28cNGjE6NbFdormOM2Xa227FYax
-	 UO3mcm1qP/+nLCvzUrxTMlT/NoQHYA5O2RUk3SCAAQEE+5Ppchrm5bukqorazu2iXC
-	 NPo0C8D2w/lxInH+Y+s8p+Mu6KUf2a782jSLjmWCRNLc+NaAxDxxY6N05s/EdAZie6
-	 LLs+PpwIezzTXLSlwaEHjGz72EdMAThq+NTYgJMu5YXPA3lPaWkgpHSgXrEDU2oYjJ
-	 XOApfg07s74/xl4ljgY8ZzE7ALpWvJWZ1+2xGsMhGcSS8XnryXIOQrR8EMAUn79c/B
-	 IzmaZ+uc0t2NQ==
-Message-ID: <sashiko-outbox-284534@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH mptcp-next mptcp-net v8 14/16] mptcp: pm: userspace:
- keep addr on subflow destroy
-Reply-To: sashiko-reviews@lists.linux.dev
-To: =?utf-8?b?TWF0dGhpZXUgQmFlcnRzIChOR0kwKQ==?= <matttbe@kernel.org>, "MPTCP
- Linux" <mptcp@lists.linux.dev>
-In-Reply-To: <20261222-mptcp-pm-userspace-id0-case-v8-14-4fe2ae8655ec@kernel.org>
-References: <20261222-mptcp-pm-userspace-id0-case-v8-0-4fe2ae8655ec@kernel.org>
- <20261222-mptcp-pm-userspace-id0-case-v8-14-4fe2ae8655ec@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797953627;
+	bh=FIz++9hjArZvu55dvZeLFiSmJspN1EzVX7UzggcvO8Q=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=Am1GP01Jtij/0gQ2I6+wuSfZuhaBswdMOAd9T18Q6cTzUTbiXOa6j6/S9KwBBzmFn
+	 DC4rdKBRhVwW995a5SXrEHLqOac/s3rob+NsKnDTJvEs1RB5L3g4OVgZPI0RNa2elM
+	 hlqD64zX9VUPniqnvlL36YumJRxqzebfC9+7dYahFpWhEJ5tdogCdIpQXWRdzSD5WA
+	 ermpogzJe3CFWYl1ES7AcOK6mWB0a8p2CIlSpGNWH4jv/e71QSJt5lguRWbKqIEOgr
+	 TY+8QKKFqnbhFN0VL0WjT34Wba+aEG5iO2Mu9bPUPsToq/hh8DkAqiYA9FmQuRI5oc
+	 1j0nB4sjdO6Bg==
+Subject: Re: [PATCH mptcp-next v18 1/7] mptcp: use local variables tp and
+ subflow in sendmsg_frag
+From: netdev-bot+sashiko@kernel.org
+To: geliang@kernel.org
+Cc: mptcp@lists.linux.dev, kuba@kernel.org
+Date: Tue, 22 Dec 2026 15:33:46 +0000
+Message-ID: <179795362696.3131.13824507973903126538@kernel.org>
+In-Reply-To: <bd6f6c23d57f5f6974872812d5cc63cd877771a5.1797818330.git.tanggeliang@kylinos.cn>
+References: <bd6f6c23d57f5f6974872812d5cc63cd877771a5.1797818330.git.tanggeliang@kylinos.cn>
+X-sashiko-severity: Low
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -61,104 +61,49 @@ List-Unsubscribe: <mailto:mptcp+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 22 Dec 2026 15:32:52 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] mptcp: passive subflow create can race and delete initial ID0
-  entry
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
+
+Low priority / nit picks for your consideration:
+
+- [Low] The commit author and the Signed-off-by address do not match.
+
 --
 
-commit 51a623085ae65dbb213b19271fcb79d188363c45
-Author: Geliang Tang <geliang@kernel.org>
+mptcp: use local variables tp and subflow in sendmsg_frag
 
-mptcp: pm: userspace: keep addr on subflow destroy
+This commit adds a local tcp_sock pointer 'tp' in mptcp_sendmsg_frag()
+in net/mptcp/protocol.c and uses it in place of repeated tcp_sk(ssk)
+calls. It also replaces the remaining mptcp_subflow_ctx(ssk) calls with
+the existing local 'subflow' variable. There is no functional change.
 
-This commit stops removing local address entries when destroying a
-subflow with the userspace PM, drops the initial ID0 exception from
-mptcp_userspace_pm_delete_local_addr(), and rejects subflow creation
-before the connection is fully established.
-
-> diff --git a/net/mptcp/pm_userspace.c b/net/mptcp/pm_userspace.c
-> index 605682b1a2236..8a46b1698b3a8 100644
-> --- a/net/mptcp/pm_userspace.c
-> +++ b/net/mptcp/pm_userspace.c
+> Author: Geliang Tang <geliang@kernel.org>
 [ ... ]
-> @@ -135,16 +133,10 @@ static int mptcp_userspace_pm_delete_local_addr(str=
-uct mptcp_sock *msk,
->  	if (!entry)
->  		return -EINVAL;
-> =20
-> -	/* Linked to the initial subflow: only removed with RM_ADDR */
-> -	if (is_init_id0(entry))
-> -		return 0;
-> -
-> -	/* TODO: a refcount is needed because the entry can
-> -	 * be used multiple times (e.g. fullmesh mode).
-> -	 */
->  	list_del_rcu(&entry->list);
-> +	if (!is_init_id0(entry))
-> +		msk->pm.local_addr_used--;
->  	sock_kfree_s(sk, entry, sizeof(*entry));
-> -	msk->pm.local_addr_used--;
->  	return 0;
->  }
-> =20
-> @@ -413,22 +405,28 @@ int mptcp_pm_nl_subflow_create_doit(struct sk_buff =
-*skb, struct genl_info *info)
->  	if (!entry.addr.id)
->  		entry.addr.port =3D 0;
-> =20
-> +	lock_sock(sk);
-> +
-> +	/* Too early: the entry could be the one of the initial subflow */
-> +	if (!mptcp_is_fully_established(sk)) {
-> +		err =3D -ENOTCONN;
-> +		GENL_SET_ERR_MSG_FMT(info, "connect error: %d", err);
-> +		goto release_sock;
-> +	}
-> +
->  	err =3D mptcp_userspace_pm_append_new_local_addr(msk, &entry, false,
->  						       &is_new);
+> Signed-off-by: Geliang Tang <tanggeliang@kylinos.cn>
 
-[Severity: Medium]
-Can a passive connection still lose its initial ID0 entry if
-mptcp_pm_nl_subflow_create_doit() races with subflow_syn_recv_sock()?
+[Severity: Low]
+This isn't a bug, but the author address and the Signed-off-by address
+don't match. The author is geliang@kernel.org, while the only
+Signed-off-by is tanggeliang@kylinos.cn.
 
-On passive connections, subflow_syn_recv_sock() calls
-mptcp_sk_clone_init() before mptcp_pm_new_connection().  With
-OPTION_MPTCP_MPC_ACK, mptcp_sk_clone_init() exposes the token, marks the
-socket fully established, and unlocks it while nsk->sk_socket is NULL.
+For this case (same name, different address), scripts/checkpatch.pl
+prints:
 
-mptcp_pm_userspace_created() then runs without holding the socket lock:
+    WARN("FROM_SIGN_OFF_MISMATCH",
+         "From:/Signed-off-by: email address mismatch: $sob_msg\n");
 
-CPU0 (softirq)                    CPU1 (netlink)
-subflow_syn_recv_sock()
-  mptcp_sk_clone_init()
-    mptcp_token_accept()
-    __mptcp_subflow_fully_established()
-    bh_unlock_sock(nsk)
-                                  mptcp_pm_nl_subflow_create_doit()
-                                    lock_sock(sk)
-                                    mptcp_is_fully_established()
-                                    mptcp_userspace_pm_append_new_local_add=
-r()
-  mptcp_pm_new_connection()
-    mptcp_pm_userspace_created()
-      ID0 already present, returns
-                                    __mptcp_subflow_connect() -> -EINVAL
-                                    mptcp_userspace_pm_delete_local_addr()
-                                      <-- removes ID0 entry
+checkpatch doesn't read .mailmap, so the existing .mailmap entry that
+maps tanggeliang@kylinos.cn to geliang@kernel.org doesn't suppress the
+warning.
 
-Because mptcp_subflow_create_socket() returns -EINVAL when sk->sk_socket
-is NULL, the is_new rollback deletes the ID0 entry after
-mptcp_pm_userspace_created() skipped adding its own.
+The other patches in this series have the same mismatch, and no later
+patch in the series fixes it.
 
-The connection then permanently loses its initial ID0 entry, causing
-later MPTCP_PM_CMD_REMOVE or MPTCP_PM_CMD_GET_ADDR calls for ID 0 to
-fail with -EINVAL.  Creating the initial ID0 entry before
-mptcp_token_accept() exposes the socket would close this race.
+Could you either add an in-body "From: Geliang Tang
+<tanggeliang@kylinos.cn>" line, or change the Signed-off-by to use the
+author address?
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222-mptcp-pm-u=
-serspace-id0-case-v8-0-4fe2ae8655ec@kernel.org?part=3D14
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/cover.1797818330.git.tanggeliang%40kylinos.cn
