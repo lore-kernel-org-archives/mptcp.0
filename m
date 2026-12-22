@@ -1,57 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797953631;
-	b=PT70auwzvO+1p7oER8OFznWClWGlSMIe+aOiGYkYtbKEM+5wNSyWqyoMj4qHSAeapKXJ
-	 qla8fnMsxoxdTqASk2Xet55lIcwjn1E9VvAibB+nz7uJGbu9+lWEeWsOcq0ZKwQTiEbov
-	 8xYlAOVUKEEALuz27ZiOk3/M8sv+QEgEdzwAAzxpCBRjBfc4mzqJOzQV504QrAQ30f/RC
-	 hY0r9EKKXDNU4Nsv2VgVFPnrJ296VA9Q1dcdqv7vlMRD+zuQxbqjZjFzOUJw9y12NHaPh
-	 Nfa63jB2bFM+QaiXmo2IK/txthDJV80ZoNnLsd6e+FpQqG1hvpqD/fZAnQeIGaFD0Dw==
+	t=1797954055;
+	b=s2OiljW/x5uAM+Dfwtxj2M5I9dhhnwSJNMJJ49AWrJRirp4yr2BqsADFucViMU51MY7d
+	 HdG23lgT01V1HgOSTrRjJWq86TKa2mplvaQ3JnTA9U3W9XZsZbqnhuLYkBmby7Kfve2/Z
+	 u5zQtPRaR3WIJQmkpCYhmXaH0tu9l7T7vAhzfghIQfHPA/OnKI2fniRFS+4nW9fdqcesE
+	 Dx/CZv4KR1qzjZOPhM/kWwDqZ++teq1eddIfWtl5BojYoT7urZ1Q/KuE1E6Kb2QUW1Pba
+	 sT+6O+06yRMATbyCquK0sVeQTQhptlc9msYWhGohpd7fJ0kw0r809qmITEGOticeTfg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797953631;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=K/MLCTUQ9VI4eOeie83/bwidK8xm8J5CgDGmoux9flA=;
-	b=Y2CxFuQx5vjRJ2H4XgX+fF285DnbdX0hyGJrdunkpw4+P2uLGlY+uRfFkjfoRY+vvbYk
-	 dKcy499nXavF31nqDn/su70x4GzPdECwcQll+zx6ySicVjswE9rZuVCStJfgb5XzLkhMx
-	 huGKPgAhAPe4fsAR2UmytfrloytkxTagb0olxW3yMrOtGMSdH5koY2oqQxDkbrqjX4ebH
-	 GLf3wO9I9QP76ENDhUm1XtCqfq5oSLxp0VVZZ0uY2OcLczoHWHwu7DYgbeV626hm8VUtW
-	 cqPBuPytbmZESrdx55qEBDFODEuEConpiRv3w1YiXsNRMfAexAy7mZXu+rWMurv0pRg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797954055;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:Content-Language:To:Cc:References:From:Autocrypt:Organization:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=z3qi2JCldri9RZ488XcW2aeVFCc7hXRAJcpOyTXAFQQ=;
+	b=HAMuAhaFCuXXoJpPdN6qArE6MR8lBcV5jAyDBsyl7i+Jkk6P9R/9ysp3eJCKMB8NIcwW
+	 fJZVIcFA5WJVZZxE7V+iKYx2x8e9uX0RQgyG4TBqUEKG6LZNcTxIs4Sif87H+xnvwmwl9
+	 FVZpfOb6c+2Zx+Gczt5lpVyEGgisa3CAxmwuL863hAR9jN0MP3KmdzUr1zRFQhacMxMPB
+	 lU8feA5il9a0AaOW14cbT/hH9s1VKWCy4UM+lwrtahvmbyxo2JSkwp4XsZfWe9uH/Axsm
+	 Eh7lqfEB30dsjZZbDLEmfPEYqTpSEygNArs4mY0olxAMPDl8yahtlsiYAUtRTErqCgA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VdnjpyxS;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d0N9z64B;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D517F606A334
-	for <mptcp@lists.linux.dev>; Tue, 22 Dec 2026 15:33:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB01B606A334;
+	Tue, 22 Dec 2026 15:40:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VdnjpyxS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4E7C81F008B3;
-	Tue, 22 Dec 2026 15:33:51 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d0N9z64B
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6FC3C1F000DA;
+	Tue, 22 Dec 2026 15:40:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797953631;
-	bh=K/MLCTUQ9VI4eOeie83/bwidK8xm8J5CgDGmoux9flA=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=VdnjpyxSGQv9zm1s39qNR9+7hTAlGqUEX0+IsXtMprCoa9koe+Z7921mQU9upLff2
-	 xnfFv1WKbT8Cv9DWJlpFv0BUfddLtz9kaN8GxTzAd0KMJBMka109MgepkgHd6eVH6Q
-	 /ayd743/tmR6A87CGvpzgzKfI+s+6HPrrUXIvU82ZG1IKbFubr8oKrqIRsMsQMGnH9
-	 yDsThesY+7L6B2BiS4T8ZzZxTg/b2D3cNyU9EmvWZjy+q0NDYSg14hdjTe8Jdof+ir
-	 OQtMmy0z6KOUxa4gDkaC+rX8nn5jkct6OPSRQbeUjdG+tkzmI8tmMM00Kr1reWhzxs
-	 4aupbCTQ2JnQA==
-Subject:
- Re: [PATCH mptcp-next v18 7/7] selftests: mptcp: cover msg_zerocopy test
-From: netdev-bot+sashiko@kernel.org
-To: geliang@kernel.org
-Cc: mptcp@lists.linux.dev, kuba@kernel.org
-Date: Tue, 22 Dec 2026 15:33:50 +0000
-Message-ID: <179795363089.3131.2220632130846508347@kernel.org>
-In-Reply-To: <39c44b04129318466fb56577dba33f188c1a33bd.1797818330.git.tanggeliang@kylinos.cn>
-References: <39c44b04129318466fb56577dba33f188c1a33bd.1797818330.git.tanggeliang@kylinos.cn>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	s=k20260515; t=1797954055;
+	bh=z3qi2JCldri9RZ488XcW2aeVFCc7hXRAJcpOyTXAFQQ=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=d0N9z64BVHYD5kLKyVDsBjNy1q2BmjuW7JCGzwR5g2AeUS245nwfKW03fOl+Gevdk
+	 Co6639vfSLlVp0cRWmod85etgHXauYWGbkrbZ5YfGUenIVd+ZtwV2I5znB/NLoP1lb
+	 5zYOoVd764xAd32m9UJSFt/I0fv89vkFk2TIRZARvre26aW5i42CuZ7cxCOEHqK/v7
+	 OYKAu+It09wZXQywE9s1+bklYEaFJulKcb3IGmm59d1X7uRUVuEPsDmiQU7uuzQ1Rk
+	 zYbmzTj4mikZp+2EMSQ4gJNJJotGe1rOO3tew6Q6q4olDNZR6ZpnJwci6wYXKMsdmW
+	 eFffrV6d4LR/g==
+Message-ID: <eacd0723-6b46-46e6-9395-f3165ee13bb3@kernel.org>
+Date: Tue, 22 Dec 2026 16:40:51 +0100
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -61,109 +51,102 @@ List-Unsubscribe: <mailto:mptcp+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird Beta
+Subject: Re: [PATCH net v2] mptcp: use refcount_inc_not_zero_acquire() in
+ token lookups
+Content-Language: fr
+To: Yang Wang <wangyang25@otcaix.iscas.ac.cn>
+Cc: Mat Martineau <martineau@kernel.org>, Geliang Tang <geliang@kernel.org>,
+ mptcp@lists.linux.dev, netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <179782946960.3834726.12831301698194498475@otcaix.iscas.ac.cn>
+ <179790806013.1290947.14951420235894334852@otcaix.iscas.ac.cn>
+From: Matthieu Baerts <matttbe@kernel.org>
+Autocrypt: addr=matttbe@kernel.org; keydata=
+ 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
+ lzVbFe7fduHbABmYz9cefQpO7wDE/Q==
+Organization: NGI0 Core
+In-Reply-To: <179790806013.1290947.14951420235894334852@otcaix.iscas.ac.cn>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+Hi Yang Wang,
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 0
+On 22/12/2026 03:54, Yang Wang wrote:
+> mptcp_token_get_sock() and mptcp_token_iter_next() call
+> refcount_inc_not_zero() and immediately inspect socket fields such as
+> msk->token and sock_net(sk). Using refcount_inc_not_zero_acquire()
+> expresses the required acquire ordering before reading those fields.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Thank you for this fix, it looks good to me:
 
-- [Medium] In tools/testing/selftests/net/mptcp/msg_zerocopy.sh, every
-  SKIP returned by ../msg_zerocopy.sh is treated as a missing kernel…
+Reviewed-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
 
---
 
-selftests: mptcp: cover msg_zerocopy test
+@net maintainers: this can be directly applied in net (or net-next, it
+doesn't look urgent to me).
 
-This adds an mptcp/msg_zerocopy.sh wrapper. For IPv4 and IPv6 it runs
-../msg_zerocopy.sh in TCP mode and then in MPTCP mode, and records each
-run as a TAP result. It also builds msg_zerocopy from ../msg_zerocopy.c,
-installs the net script via TEST_INCLUDES, and enables CONFIG_DUMMY.
 
-> diff --git a/tools/testing/selftests/net/mptcp/msg_zerocopy.sh b/tools/testing/selftests/net/mptcp/msg_zerocopy.sh
-> new file mode 100755
-> index 0000000000000..06bc4f6eabcd8
-> --- /dev/null
-> +++ b/tools/testing/selftests/net/mptcp/msg_zerocopy.sh
-> @@ -0,0 +1,36 @@
-> +#!/bin/bash
-> +# SPDX-License-Identifier: GPL-2.0
-> +
-> +. "$(dirname "${0}")/mptcp_lib.sh"
-> +
-> +mptcp_lib_check_mptcp
-> +mptcp_lib_check_tools ip
-> +
-> +cd "$(dirname "${0}")" || exit ${KSFT_FAIL}
-> +
-> +ret=${KSFT_SKIP}
-> +
-> +for fam in 4 6; do
-> +	for proto in tcp mptcp; do
-> +		msg="msg_zerocopy ${proto} IPv${fam}"
-> +		rc=0
-> +		../msg_zerocopy.sh "${fam}" "${proto}" -t 1 || rc=$?
-> +		case "${rc}" in
-> +		"${KSFT_PASS}")
-> +			mptcp_lib_result_code "${KSFT_PASS}" "${msg}"
-> +			[[ "${ret}" == "${KSFT_FAIL}" ]] || ret=${KSFT_PASS}
-> +			;;
-> +		"${KSFT_SKIP}")
-> +			mptcp_lib_fail_if_expected_feature "${msg}"
-> +			mptcp_lib_result_code "${KSFT_SKIP}" "${msg}"
-> +			;;
+@Yang: note that this fix has already been shared before, see:
 
-[Severity: Medium]
-Is every SKIP from ../msg_zerocopy.sh really a missing kernel feature?
+https://lore.kernel.org/tencent_BB8DA72524E32FD374B8B2950B247B62E207@qq.com
 
-In the net script, the "check" probes only run for TXMODE=mptcp. In TCP
-mode that leaves one SKIP source: the sg off round. It runs after the
-zerocopy rounds have already passed:
+So it would have been good to add at least:
 
-tools/testing/selftests/net/msg_zerocopy.sh:
-	if ip netns exec "${NS1}" ethtool -K "${DEV}" sg off 2>/dev/null &&
-	   ip netns exec "${NS2}" ethtool -K "${DEV}" sg off 2>/dev/null; then
-		echo -e "\nipv${IP} ${TXMODE} sg off\n"
-		do_test "-z ${EXTRA_ARGS}"
-	else
-		echo "SKIP: sg off round (ethtool failed to disable SG)"
-		[[ "$ret" == "$ksft_pass" ]] && exit "$ksft_skip"
-	fi
+Reported-by: Hang Nan <2122295973@qq.com>
 
-The wrapper only calls "mptcp_lib_check_tools ip", so ethtool is never
-checked. mptcp_lib_check_tools() has no ethtool case either.
+(Maybe the net maintainers can add it?)
 
-Suppose ethtool is missing or fails and
-SELFTESTS_MPTCP_LIB_EXPECT_ALL_FEATURES is set. The first run,
-"msg_zerocopy tcp IPv4", then goes through
-mptcp_lib_fail_if_expected_feature(). That prints "ERROR: missing
-feature: msg_zerocopy tcp IPv4" and exits with KSFT_FAIL. None of the
-MPTCP runs would start, even though the TCP zerocopy rounds passed.
 
-Without expect-all-features mode, runs whose zerocopy rounds passed,
-MPTCP ones included, are still reported as SKIP. The overall result is
-then SKIP.
+While at it, next time:
 
-This also differs from mptcp_lib_check_tools(), which reports a missing
-tool as a plain KSFT_SKIP without calling
-mptcp_lib_fail_if_expected_feature().
+- Wait at least 24h before submissions, and ideally wait for Netdev
+  Sashiko review before sending a new version.
 
-Could ethtool be checked up front, or added to mptcp_lib_check_tools()?
-mptcp_lib_fail_if_expected_feature() could then be called only for MPTCP
-feature skips. Another option is for the net script to report the sg off
-round on its own, rather than turning a passed run into a SKIP.
+- Cc all the maintainers, see ./scripts/get_maintainer.pl or use 'b4'
+  with "b4 prep --auto-to-cc".
 
-> +		*)
-> +			mptcp_lib_result_code "${KSFT_FAIL}" "${msg}"
-> +			ret=${KSFT_FAIL}
-> +			;;
-
-[ ... ]
-
+Cheers,
+Matt
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/cover.1797818330.git.tanggeliang%40kylinos.cn
+Sponsored by the NGI0 Core fund.
+
