@@ -1,57 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.210
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797998922;
-	b=EL5m+cpnaepNpSspt8ztnOR9/iwLDZk/WpP7F2u0y+C3VRC3jkXfXOMRx+jESWSGi0wI
-	 BVeC1hQPkiY/EK6u+NXhJQFGdal86cPzCHv3xCUl0sMA1dLVwIckJXv96AG71lFFDtgAn
-	 41TBE5wYtrHxzc362XX2zX8U0I5ALBDYrwM+ESCKlzoakoDRa+JdjXr7A1j2UF/tEtrSX
-	 XL6PCCQ2j9KfujJzwRZXzT4u34jjmyzrj6U69IOx1e2fqF54cX70d9A/wm/wXdhsLsnev
-	 j2MTWNOT1/dFuwvlm4wqPN67eXue15F5ucRVe9K5WJuoRzruRg85fMIXmU+/MKqDX+A==
+	t=1798012547;
+	b=pVrUe+dECG9OAXsJG/2X0nKxb/Zy5KeepbnE0LRCqeoU9Pb1H/Vyslzo3e0DxLlkgn0J
+	 m+WVmuPYUPHExic5qZjE9n1fLo6RrJ1I+wZkcIIU/v/EdCNFaMn74gyK4VLwxnhHukbOy
+	 xODJvIDGHSzrsa1Vd3MvU2Rog17/CWEjAngymS1jn/WD+ekfmN3uhrs2UGZGWCNCu1NPB
+	 f6+NeIHPJAUYwl1qShjhwoQ4ZJ+LPfd3VBAWmD2QlKflQ5X9janwa9xtGWJmWyTYf6RCM
+	 bnNz/wcnSiq+f81AxZVOE/3GxHANROCUnHdwUK82YyWjkjahiI4Ckk3Yy0br0t6f7PA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797998922;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=LEI/K5P+mg0hnzFn8MZw/BEHNuc+qlA9gcLNma+i5tI=;
-	b=MKeG5Hn5ls4ty6ZdQebSbQpYd+/m5HiVokIJ2ZKa834vsMazeElzcNXwPetGzxpxkIMD
-	 7oac5GsZHxtM9LprT8DtWPYzN0XXOfaazcnF5G3Zld0uYZ9M3/7fxf829Fq8EOw3o09gn
-	 VEOV2XpMnOpiGNZLdvUBm7fWo8+eQw9NjKof0wqC+zg5qOtBsEN7+AAslVySfhnAresoI
-	 UbgeGoMg2QFIFbmeXcexMiNp+g/h2byVfX70kNZgsNZznip+jABSDxzaR7wz9vNGKT/ul
-	 NX4V9mn188GpV222djGBmLucOFq+WBM3CrjoI8+uqSX8k+R/923JuvhkFVyoWX0WUhA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798012547;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=vdSNYmtzCqzWNuRtYqH1+dB2NCmMG6OVPrJ+AzX5pMs=;
+	b=Vw+3astMZAeN9hAd7WSZR0doKqICOR/BGVYkMm2Z2huCMNaFvdxzcImzt1m2WVrx4vuC
+	 /W/7cfiuFF7oQiK08qdcHRhOW1HtwbASW5fWFJfhUaGiFEUCCsGMqQahKpuDr70hHDM/G
+	 cU3TzqH+8dW7uZSYOTlfUhE4G0j9aZAiQ5lOPC8DqQHCGK6xEqaq0zRDtIMYh8T2h9U/+
+	 UsHz+Pa/tT3eVJwdBda/ZreQULrbtLhpcieOSrgqmAeUwurQN04rFHzRY/zx8ETDuAqRh
+	 Csz6A/rhtWnJNAOhAHFv7RnbOJgptpxNM7RFYVuk52O4bd3uq8NJGWXuDM+4iU62FvA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MxlQIG1P;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=C4xinHGY;
+	arc=none smtp.remote-ip=91.218.175.210
+Received: from mta0.migadu.com (out-210.mta0.migadu.com [91.218.175.210])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2F52606A31A
-	for <mptcp@lists.linux.dev>; Wed, 23 Dec 2026 04:08:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C525606A31A
+	for <mptcp@lists.linux.dev>; Wed, 23 Dec 2026 07:55:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8C525606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MxlQIG1P
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 226C41F000E4;
-	Wed, 23 Dec 2026 04:08:42 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797998922;
-	bh=LEI/K5P+mg0hnzFn8MZw/BEHNuc+qlA9gcLNma+i5tI=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=MxlQIG1PED9Av0rqhp/gZYfAMGl+J559kcvtIbLzfYyWE+IdMsasx/Zuw8tlYMVd6
-	 13fhrAAXmmSpOG/5C/i5uNnj+ONX9PG3ax1BxMLfIMe2VFfgenM9XFgCpRYFYfIyrt
-	 15hdoRpPOu6XkNy5TQXKiczifx0MmFCrVJ5OdQBsGGfqW/0iyWukWAj/I8VYgVRhGe
-	 fPoDxoLu+4bCAOGxEmFon4bPQ2XyfwicgR9qXjkGLWKFK3UfnAjin2R/JQtsn6S6Ox
-	 oRs33AhhMnnk1zSDkMp1F16LW3pd5u7IjNWqZ5V9IFtBwhnRDLSLchg17AfibFU4pV
-	 roa0xRVs7qSvA==
-Subject: Re: [PATCH mptcp-next mptcp-net v7 14/15] selftests: mptcp: join:
- explicitly remove userspace pm addresses
-From: netdev-bot+sashiko@kernel.org
-To: matttbe@kernel.org
-Cc: mptcp@lists.linux.dev, geliang@kernel.org, kuba@kernel.org
-Date: Wed, 23 Dec 2026 04:08:41 +0000
-Message-ID: <179799892167.3131.12633819406815034546@kernel.org>
-In-Reply-To: <20261221-mptcp-pm-userspace-id0-case-v7-14-afe925038cce@kernel.org>
-References: <20261221-mptcp-pm-userspace-id0-case-v7-14-afe925038cce@kernel.org>
-X-sashiko-severity: Low
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=C4xinHGY
+X-Envelope-To: mptcp@lists.linux.dev
+DKIM-Signature: a=rsa-sha256; bh=aFhW6clAD1EEdJh+CCsJ63a3Hd3kPAs4IOnLogDbHMs=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1798012544; v=1; x=1798617344;
+ b=C4xinHGYG5c7xPCx9fWY6uXPchWGOPu7iSAwq7kMmIfXUEWkcdBLWz34vu79EFkWtpoq37hK
+ pRpQuMAABlrn8Vu8ladNLhGgEAwDj/0Bna84gDlB7lmmQhKKiZDur/jULNl5zWOeUhcTNTj1/Fp
+ 1q2feG4L+EcaK9b7P/oRQvII=
+X-Envelope-To: mptcp@lists.linux.dev
+Received: by smtp.migadu.com with ESMTPS id 8bd4058a5d0ab71b;
+	Wed, 23 Dec 2026 07:55:43 +0000
+X-Mizu-Trace-ID: 8bd4058a5d0ab71b
+X-Migadu-Flow: FLOW_OUT
+From: Gang Yan <gang.yan@linux.dev>
+To: mptcp@lists.linux.dev
+Subject: [PATCH mptcp-next 0/2] mptcp: sched: atomically update scheduler sysctl
+Date: Wed, 23 Dec 2026 15:55:38 +0800
+Message-ID: <20261223075540.102789-1-gang.yan@linux.dev>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -61,69 +61,51 @@ List-Unsubscribe: <mailto:mptcp+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+From: Gang Yan <yangang@kylinos.cn>
 
-Low priority / nit picks for your consideration:
+Hi,
 
-- [Low] selftests: mptcp: early exit in userspace_pm_has_addr() orphans
-  run_tests()
+This series is a follow-up to the scheduler part of the following
+series:
 
---
+https://lore.kernel.org/mptcp/cover.1790147728.git.yangang@kylinos.cn/
 
-> diff --git a/tools/testing/selftests/net/mptcp/mptcp_join.sh b/tools/testing/selftests/net/mptcp/mptcp_join.sh
-> --- a/tools/testing/selftests/net/mptcp/mptcp_join.sh
-> +++ b/tools/testing/selftests/net/mptcp/mptcp_join.sh
-> @@ -3964,6 +3964,14 @@ userspace_pm_get_addr()
->  	ip netns exec $1 ./pm_nl_ctl get $2 token $tk
->  }
->  
-> +# $1: ns ; $2: id
-> +# With older kernels, an address was removed with its subflow
-> +userspace_pm_has_addr()
-> +{
-> +	[ -n "$(userspace_pm_get_addr $1 $2 2>/dev/null)" ] ||
-> +		mptcp_lib_fail_if_expected_feature "addr kept after rm_sf"
-> +}
-> +
->  userspace_pm_chk_dump_addr()
->  {
->  	local ns="${1}"
+The original series covered both scheduler and path manager changes.
+The path manager changes still need further work, so this series
+separates the scheduler changes and submits them first.
 
-[Severity: Low]
-userspace_pm_has_addr() runs mptcp_lib_fail_if_expected_feature() in
-the parent shell. When SELFTESTS_MPTCP_LIB_EXPECT_ALL_FEATURES=1, that
-helper does exit ${KSFT_FAIL}.
+The scheduler sysctl currently stores the scheduler name in a per-netns
+character buffer. Concurrent readers can observe a partially updated
+name. Store a pointer to the immutable struct mptcp_sched_ops instead,
+and keep the selected provider referenced for the lifetime of the
+namespace.
 
-Both call sites in userspace_tests() are in the middle of a subtest.
-At that point the background run_tests() stored in tests_pid and the
-event monitors are still running. kill_events_pids and
-mptcp_lib_kill_group_wait $tests_pid have not been called yet.
+This series:
+  - Patch 1: Falls back to the default scheduler if taking a reference on the
+    selected scheduler fails.
+  - Patch 2: Stores the selected scheduler as an RCU-protected ops pointer and
+    updates the sysctl handling accordingly.
 
-If the address is unexpectedly gone after userspace_pm_rm_sf(), the
-EXIT trap cleanup() deletes the temp files and namespaces. Nothing
-kills or waits for tests_pid, which runs in the init netns.
+Changelog:
+  - Submit only the scheduler changes.
+  - Add fallback to the default scheduler when the selected provider
+    reference cannot be acquired.
+  - Use 'RCU_INITIALIZER' and unrcu_pointer() to satisfy Sparse when
+    atomically replacing the __rcu scheduler pointer with xchg().
+  - Add a comment above 'mptcp_sched_default' like mptcp_pm_kernel.
 
-Once cleanup_ns() kills mptcp_connect in ns1/ns2, the orphaned
-subshell wakes up in do_transfer(). It then calls
-mptcp_lib_nstat_get(), which recreates /tmp/<ns>.out after
-mptcp_lib_ns_exit() removed it. It also prints fail_test() /
-mptcp_lib_pr_err_stats() output after the script has already exited.
+Gang Yan (2):
+  mptcp: sched: fallback to the default scheduler
+  mptcp: sched: change scheduler sysctl atomically
 
-endpoint_tests() already handles this. It kills tests_pid and the
-event pids before calling a helper that may exit ("after the cleanup:
-this exits when all features are expected").
-
-Would it make sense to do the same here? One option is to record the
-result of the check and only call
-mptcp_lib_fail_if_expected_feature() after the cleanup at the end of
-the subtest. Or would you prefer to track tests_pid globally and kill
-it from cleanup()?
-
-This only matters on the failure path. Still, the stray output after
-exit makes a real regression harder to read.
+ net/mptcp/ctrl.c     | 64 +++++++++++++++++++++++++++++++++++---------
+ net/mptcp/protocol.c |  6 +----
+ net/mptcp/protocol.h |  8 +++---
+ net/mptcp/sched.c    | 16 ++++++-----
+ 4 files changed, 66 insertions(+), 28 deletions(-)
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261221-mptcp-pm-userspace-id0-case-v7-0-afe925038cce%40kernel.org
+2.43.0
+
