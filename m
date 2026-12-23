@@ -1,60 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798044946;
-	b=Sv7lg03WJNtmNX0fEOytZRBwuOvDafV9Jou0Qo+glhglhta62cOvSxSiYd1DksKfxG19
-	 Sqrl9ESqCuEGqZnKCBEBM4k9E5JLY84JHE8Fm01LRimqjb/YsWy6qhbW3OVEth0YsyPJM
-	 Ie8A0pBF3jXSmAVbpZkcD7R+iyv7QbMUhleYSZL1jZ1ptXsiAprYeXHtO1+j4tFdtN28s
-	 kC6ZeyK6XPNvyoHRkK89JvBt++Z0kn+/uewehGdH3I9i3Zuk3G9M8lsWG/dIpuCH/fV4U
-	 3xzw3awAaH7DOecbiY0XZuEPlfw9XRBtQBuUiPwC0lMqmQ+4fiCPOxkkGnvHI26nWTg==
+	t=1798045268;
+	b=kgS8maLAH3d93NN/REfVqIDw/SWGJdtue6N5psN2GjlBpWIie3ttQl3lk3yB4WEWwBMX
+	 +fYibOkGz+Txy6WNmBe9vl71cXgMcBzbnHVsXD9oRvjuXLVoqImpuL8ZoDi28G+T9W1fR
+	 GSKsSEZMBPu/UpTOO158lefbVAyfd3Mx0xE3NTiXCCH7y+JuEzz27mNej59NaansZo6x7
+	 97svfLcipExc4Yvoee41CuZ+QjO3kFFNILmQv82FU+ieIP5u1L5euoIfnaqrb0p+Spk8t
+	 dC/shOK+AdKAUahILqsRouRhXIeShVUdnmy6qGj9t7QoiBrBnjqgZgTgkDSLcLFvAGQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798044946;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:Auto-Submitted:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=;
-	b=qD1n8k23v2HFnXd0lR04G8t6CKHO62ubcLNHudzEk0DJfdfWOe/kxIPhnbFHBtEW/2J0
-	 MC31GURXbmEbnePp/btROBr4Guv2/ypkstVaVZ691CvnZo/2DgB9OE8jD4M5dc/XlLsfn
-	 qICEKS9LGZCxUfdMoM+M2JSBYyiE1HEKLsFoxL+2nhnPGQ7EJLDEzKupq2a5kd9QA4ukq
-	 PgRZh6ee+6usnpodV6HpD3K2NlNIwiz6ibxMhx1xc7JVzFWNIyXPpecAL4Rwj8GPUJyNw
-	 jMWLlzrWfKp++iWF1fgOA1b4wH70qFWohHEDNojMLppKOL8e+2xDarHzG0dDfTleHEg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798045268;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=C0FU/no5UtFwDmZ4CcqWxZT7w7tEVH1v55JYrD2pBbw=;
+	b=tT6cQp1Od0fRNrY8YvCmxn29MudGE3PZcZHl83jJyD4+U3Ea/jbWFYd0KoI8Jkblr0lC
+	 /rP+XFSF1jtqxoWmsXzd52VhIGiwNG8tBEuqq9qFznHS2zw2X4ipQlMK+jD0eMUWydqy+
+	 Hq786HRe2NtnK8g0btJI9suJD/Laz3TmIsK/idrvQSsqtuIgFQkzFpXMYMkpfjM6NGzf7
+	 KGnxO7qCOdrWvSycs3hnGaZqYNBZE+jxitYyH3tAmwY9Fj8h6RPwybvS5GMz+eUwhPpYq
+	 v6kIlSeDBBJpRgbDY2H02Q5eG/EOS1bviwvw44ejfiv1MRin2BAvIS7epn8piXnxKHA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fM0c3U9d;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nGxUifGO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53009606A31A;
-	Wed, 23 Dec 2026 16:55:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 556FD606A31A
+	for <mptcp@lists.linux.dev>; Wed, 23 Dec 2026 17:01:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fM0c3U9d
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7FEE01F000D9;
-	Wed, 23 Dec 2026 16:55:45 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nGxUifGO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 208B41F000D9;
+	Wed, 23 Dec 2026 17:01:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798044945;
-	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=fM0c3U9d0U140N9uLBvM0Noof0Jq5+59fU0IGhelPvRYJTAMZjMCpsGUzgKCBqy4x
-	 RJm74ZnG4Ksl/loTB4aNL7HAVXQdYIypJrcuRXddI/TJhAutGMQKYnRdfJvxs/2tgn
-	 woiJYo1HbKKnsHwSIOyxVfvp/0DJJismfpx2Fu5nxjx2jKpPzkHK7cWKJDV7LlaQZz
-	 XB/QW2MTcG3fwJKLFvqGqEOA3hykUMh7ZZBieoPGvrexqqja8BAVd9h1XNY+z7ddTA
-	 wSPQq6oflQbB8pdAXiCZzHwsc7NXKUdIx4/ec2zpDeY0PYl0RPZw7y6Gugx/P3dOkK
-	 YWFBGRrPCwvFQ==
-From: netdev-bot+sinfo@kernel.org
-To: Hang Nan <2122295973@qq.com>
-Cc: Matthieu Baerts <matttbe@kernel.org>, mptcp@lists.linux.dev,
- netdev@vger.kernel.org, Mat Martineau <martineau@kernel.org>,
- stable@vger.kernel.org
-Subject: Re: [PATCH net v6 1/4] mptcp: take token lookup references with
- acquire ordering
-Date: Wed, 23 Dec 2026 16:55:44 +0000
-Message-ID: <179804494497.3287.4400854298783029906@kernel.org>
-In-Reply-To: <tencent_B18CF480B2D00B79FB536280A75524DB2F07@qq.com>
-References: <20261223164811.81548-1-2122295973@qq.com>
- <tencent_B18CF480B2D00B79FB536280A75524DB2F07@qq.com>
-Auto-Submitted: auto-generated
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	s=k20260515; t=1798045268;
+	bh=C0FU/no5UtFwDmZ4CcqWxZT7w7tEVH1v55JYrD2pBbw=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=nGxUifGO+ILuPKiJNWGOPPZN4/ZhlI+LX+vd601k+3ldzYM/5DCXQYAD36pfRnT5W
+	 f18P9dUa7i6zOL2CZ7norNlLChGChExLzoXL+oegCLQLxf38lghKWnIym7TlM5I1my
+	 WKF3gkXGZlNZrKSc71iXEPKEWuDb/qvqhP/Pkg+oJaOA9DAULb1hXPexGfp4w0POM8
+	 jfimL82duhYCsxYjObGpCfSoWhCuvJUTsFES1cbcMLP/uzoeZlRYris/xO1DM+HRxZ
+	 gO/vtvCpialqMC86TZsq7xyjZVQHGJJCJa9OHyVrJ3mFqE8ZWKvwHBTW2LG0vD/Uwo
+	 eJHQAZYeT2xEQ==
+Message-ID: <sashiko-outbox-286444@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH mptcp-net v2 11/16] mptcp: don't pass unmapped data
+ before a reset
+Reply-To: sashiko-reviews@lists.linux.dev
+To: =?utf-8?b?TWF0dGhpZXUgQmFlcnRzIChOR0kwKQ==?= <matttbe@kernel.org>, "MPTCP
+ Linux" <mptcp@lists.linux.dev>
+In-Reply-To: <20261223-mptcp-cmason-fixes-extract1-v2-11-92406df01764@kernel.org>
+References: <20261223-mptcp-cmason-fixes-extract1-v2-0-92406df01764@kernel.org>
+ <20261223-mptcp-cmason-fixes-extract1-v2-11-92406df01764@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -64,26 +61,82 @@ List-Unsubscribe: <mailto:mptcp+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Date: Wed, 23 Dec 2026 17:01:07 +0000
 
-Hi!
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] mptcp: __mptcp_move_skbs_from_subflow() drains TCP_CLOSE subflow
+  after reset
+--
 
-This is an automated message. This series looks like a fix, but its
-commit messages seem to be missing some information:
+commit c6e8492229a91f75cc90794e540b4c4def8660a8
+Author: Matthieu Baerts (NGI0) <matttbe@kernel.org>
 
- - How the issue was discovered, e.g. hit in production, hit during
-   development, syzbot report, manual code inspection, LLM or static
-   analysis tool scan.
+mptcp: don't pass unmapped data before a reset
 
- - Whether the issue was actually triggered, or is only theoretical
-   (e.g. found by LLM and not proven at runtime). If it was triggered
-   please include the symptoms, like the stack trace or kernel messages.
+This commit attempts fallback before moving an skb whose length exceeds the
+remaining DSS mapping, and drops the skb instead of passing it to the MPTCP
+socket when the subflow is reset.
 
-Please do not repost the series just to address the above. Instead,
-reply to this email with the missing information, so that reviewers
-can take it into account.
+> diff --git a/net/mptcp/protocol.c b/net/mptcp/protocol.c
+> index db4f31f8ffed2..af757fec53a27 100644
+> --- a/net/mptcp/protocol.c
+> +++ b/net/mptcp/protocol.c
 
-*IMPORTANT*: If you do repost (for other reasons) - please include
-the relevant info in the cover letter or commit messages.
--- 
-The evaluation is done by an LLM so it may be wrong, if you think
-that is the case please reply and explain.
+[ ... ]
+
+> @@ -843,6 +844,21 @@ static bool __mptcp_move_skbs_from_subflow(struct mp=
+tcp_sock *msk,
+>  			size_t len =3D skb->len - offset;
+> =20
+>  			mptcp_init_skb(ssk, skb, offset, len);
+> +			seq +=3D len;
+> +
+> +			if (unlikely(map_remaining < len)) {
+> +				bool ooo =3D own_msk &&
+> +					   after64(MPTCP_SKB_CB(skb)->map_seq,
+> +						   msk->ack_seq);
+> +
+> +				DEBUG_NET_WARN_ON_ONCE(1);
+> +				mptcp_dss_corruption(msk, ssk, ooo);
+> +				/* reset: don't pass unmapped data */
+> +				if (!__mptcp_check_fallback(msk)) {
+> +					kfree_skb(skb);
+> +					goto next;
+> +				}
+> +			}
+
+[ ... ]
+
+> +next:
+>  		WRITE_ONCE(tp->copied_seq, seq);
+>  		more_data_avail =3D mptcp_subflow_data_available(ssk);
+
+[Severity: Low]
+Can jumping to next: after a failed fallback keep draining
+ssk->sk_receive_queue when ssk is already in TCP_CLOSE?
+
+mptcp_subflow_reset() returns early when ssk->sk_state =3D=3D TCP_CLOSE wit=
+hout
+setting subflow->resetting or purging ssk->sk_receive_queue.  This state is
+reachable when mptcp_shutdown_subflows() moves ssk to TCP_FIN_WAIT1 or
+TCP_FIN_WAIT2 without setting subflow->closing.
+
+If an out-of-order FIN segment is followed by an in-order segment with
+map_remaining < len, tcp_ofo_queue() -> tcp_fin() -> tcp_done() transitions
+ssk to TCP_CLOSE and calls subflow_state_change() -> mptcp_data_ready() with
+both skbs still on ssk->sk_receive_queue.
+
+Because the first skb is dropped before reaching msk->out_of_order_queue,
+continuing onto the second skb lets subflow_check_data_avail() fall back to
+TCP on a missing or invalid DSS option after the reset, and deliver the sec=
+ond
+skb to sk->sk_receive_queue before mptcp_recvmsg() checks SOCK_DONE.
+
+Purging ssk->sk_receive_queue and breaking out of the loop instead of jumpi=
+ng
+to next: would avoid processing remaining segments after a reset.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223-mptcp-cmas=
+on-fixes-extract1-v2-0-92406df01764@kernel.org?part=3D11
