@@ -1,60 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.29
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798012549;
-	b=IfCTprmvLcK2lg9sjFgMnWN/39ig5uJGaMS2XJ+iSpi0dZbeN53WK9Slzp8EgTp4dx5D
-	 IiKNIn4qF6/Aygw+tpVeZhU5Xdke1Zyb/icPCEulhQ1on6pFbhAFAj+ZlPJ5edDYV+Wu5
-	 TXRmxo6W3cl/moccKfjBnFAZ/qWHOlNbw+Q0yc/jG2RE5hNX5tqa3bbdEo1UzDI17vFPq
-	 RdkA6Jj4qUIxn7lVftTY06Z3TsERVagnnaWD1T3EjLosWEKJJpA8M9Kvwm3kkJqdjbcg4
-	 9mTSmcIOIxRhmg0/Arnkh8p1iZqQDOgUYgc2KoWkMDwWaistSmUAsijk5HPW+adCoXQ==
+	t=1798013639;
+	b=JrLQc5VNV92d8DkAQwdjNw1VUnm9H73nKP3Kj0DullpRngtVSHbfGJ7YpjAarilsBqe+
+	 jCLOV95aCh+8peYTTxZmyd81Vb+RBkiqUJ/RykYL1q5cX8CbEikaiSdRM+C3jiosPOQdD
+	 aAIjQky3hAeXalbgWzYPDZP0k049yPcRmk7zBoLDm40CPRBa1Ubct/YKvH7Q4AK9fCof5
+	 Rj6aIsBBjp8TVE+Gs4LNcFI1eP0Ms5zRAGwfrBvK/zjx0g/KZ/3wPf6U6uSXicUW+maGW
+	 4LC3cbkCPirpDFSdzBzJZWy5F/O6p9ndcbcNXNwv9rNZ3chhAroz6vBNK+qBM5kEcTA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798012549;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=GXNskqhAfyaG05pfVXAyLHE5W1FKX+JcCkB7GQ14ha8=;
-	b=UtjBl6axI3Gz/8Nnd0J0bKsCE0tN3iCJg+AyLSIlzAvb6GXpC2sIdwkC5hHu3huyFTBq
-	 8X30qxmYlV+NyfAPlWREMSD1D0iE9hfJrRGjNdiGupWaVPV602VAD/gienUSLfblt1xf5
-	 2nIi/RdSl/DpAwVOMZ1Xw1iHYfXBkXWPzWW2098Bye7QoGZkCZMEu6sH11U2TQYTC8nuE
-	 Lp6yw0NBjwZipqlunW/Lts6pd4sc0RPU/c0vTBuLJFjuoGhi+mtSuy24Gkhokhhq8aq6/
-	 5HPsgrZXiIehUzKZ3TSSs+lXEF+kJUHlWrkU6wCiYO70iyP5wezcFPzqHxAiyBsnwJw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798013639;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=db0j84EZD1Dp4H00L3pDmy5wbGtYaG/Tr+VKiQgXVV0=;
+	b=Qe5RQABcITUjnIlaoxbOF3NcWi7mBw/TVJfExbTti1o6TclzUst20+lMGszbd5rJyfGA
+	 57PcfMuABRCPd3D51q8DZk2fLtiBDFSAJWrqb48CXZgOxqevVSzQshK4Ybj3xOSb/Bmqt
+	 a3K0F/4t995sT8NuMvMOzcCgBWczeNZb3VbKHnjjUlmdLbV4zmOe0EwAUnVAcVSSWuTem
+	 MYiWPHDxIPrRSvG/tXoknvfve9n70QJDJFWgfvdGG7r3FDMeDqdPN0TKVvgw/cstwJhUH
+	 HXBjSgOS0CcBTyaOheT3GPeR8GGihj03uBSXR/IRM1DznIfVqNPO00q3UP5LnFb6ENw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=NbWNX4nW;
-	arc=none smtp.remote-ip=95.215.58.29
-Received: from mta1.migadu.com (out-29.mta1.migadu.com [95.215.58.29])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Paq/bGMq";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0FB6606A333
-	for <mptcp@lists.linux.dev>; Wed, 23 Dec 2026 07:55:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E0FB6606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E88B606A31A
+	for <mptcp@lists.linux.dev>; Wed, 23 Dec 2026 08:13:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=NbWNX4nW
-X-Envelope-To: mptcp@lists.linux.dev
-DKIM-Signature: a=rsa-sha256; bh=prWRXNRzAB9DSh8te+YYTyINLh5SEu4kFfyFcBEuscM=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798012547; v=1; x=1798617347;
- b=NbWNX4nWzLETtdAlOuovZUUK9x00aQcp1JVKUWRpHkIKlESvvAdUacnicISM97auExfJsVsn
- bnyJkvejVC2hiqvnkcMlHnEgqrAYTSqAhebOpexqsBCPoBkBTdfwPfO6Q2JEyj2VoJIS2Khe22C
- WQcl9kKKmZg+z5ucm0PqldDI=
-X-Envelope-To: mptcp@lists.linux.dev
-Received: by smtp.migadu.com with ESMTPS id 955cfb20be150a40;
-	Wed, 23 Dec 2026 07:55:46 +0000
-X-Mizu-Trace-ID: 955cfb20be150a40
-X-Migadu-Flow: FLOW_OUT
-From: Gang Yan <gang.yan@linux.dev>
-To: mptcp@lists.linux.dev
-Subject: [PATCH mptcp-next 2/2] mptcp: sched: change scheduler sysctl atomically
-Date: Wed, 23 Dec 2026 15:55:40 +0800
-Message-ID: <20261223075540.102789-3-gang.yan@linux.dev>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261223075540.102789-1-gang.yan@linux.dev>
-References: <20261223075540.102789-1-gang.yan@linux.dev>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Paq/bGMq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 613EB1F000D9;
+	Wed, 23 Dec 2026 08:13:58 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798013638;
+	bh=db0j84EZD1Dp4H00L3pDmy5wbGtYaG/Tr+VKiQgXVV0=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=Paq/bGMqEVZtZzL6fqgZG2E7Fa1KrVl+69+XJZzZzPtfqfdzETMDunf4dNcjz+jen
+	 iW48qn0iLbbIVN4/gCfUSjjInm+srb35dzGkDXfS5I8CIXVhBnLCgzcH37Ve4JLMHk
+	 SXkrL7EGFDfmTJsFboEbWqg85S8rTUwri41r6ff6JwoEncwy8VLb5tLTIWnab+z6vV
+	 BCTJwd46gIQquC7zSD63kLk6iWJlFheH8odzKEVVKzzf8E0h1eiywn7usvkkBE/XzA
+	 cfaJ9+IUQT46YTaNNq4b2euqUxD/Hwe01uepZGguEH4fCze0V2KKQO89KNABk6VcN9
+	 /KX1vGYh6u92Q==
+Subject: Re: [PATCH mptcp-net mptcp-next v6 1/8] mptcp: pm: kernel: no endp
+ used before fully estab
+From: netdev-bot+sashiko@kernel.org
+To: matttbe@kernel.org
+Cc: mptcp@lists.linux.dev, chenguang.zhao@linux.dev, gang.yan@linux.dev,
+ kuba@kernel.org
+Date: Wed, 23 Dec 2026 08:13:57 +0000
+Message-ID: <179801363788.3131.447679362864816398@kernel.org>
+In-Reply-To: <20261221-mptcp-reset-mpj-early-v6-1-da404548d8e1@kernel.org>
+References: <20261221-mptcp-reset-mpj-early-v6-1-da404548d8e1@kernel.org>
+X-sashiko-severity: Low
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -64,226 +62,103 @@ List-Unsubscribe: <mailto:mptcp+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-From: Gang Yan <yangang@kylinos.cn>
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-The per-netns scheduler name is stored as an inline char[] buffer and
-updated via strscpy() from the sysctl handler. A concurrent reader (e.g.
-mptcp_init_sock() resolving the default scheduler) can observe a
-half-written name, which is also flagged by KCSAN. READ_ONCE() does not
-help here as it cannot read a multi-byte string atomically.
+Low priority / nit picks for your consideration:
 
-Following the tcp_congestion_control() model, store a pointer to the
-immutable struct mptcp_sched_ops instead of the name string. A pointer
-store is a single atomic word, so readers always observe a consistent
-value, and mptcp_get_scheduler() can now return the ops directly
-instead of going through mptcp_sched_find() again.  As for
-tcp_congestion_control(), an unregistered scheduler stays pinned by
-the netns default and keeps being selected until the sysctl is
-rewritten or the netns is destroyed.  Note that selecting a scheduler
-now pins its provider for the lifetime of the namespace -- the module,
-or the struct_ops map for a BPF scheduler: it cannot be unloaded
-until the sysctl is rewritten or the namespace is destroyed, and the
-initial namespace is never destroyed.
+- [Low] In mptcp_pm_nl_add_addr_received() (net/mptcp/pm_kernel.c), the
+  new `if (!mptcp_is_fully_established(sk)) return;` sits before…
 
-Fixes: e3b2870b6d22 ("mptcp: add a new sysctl scheduler")
-Closes: https://github.com/multipath-tcp/mptcp_net-next/issues/626
-Co-developed-by: Tao Cui <cuitao@kylinos.cn>
-Signed-off-by: Tao Cui <cuitao@kylinos.cn>
-Signed-off-by: Gang Yan <yangang@kylinos.cn>
----
- net/mptcp/ctrl.c     | 64 +++++++++++++++++++++++++++++++++++---------
- net/mptcp/protocol.c |  3 +--
- net/mptcp/protocol.h |  4 ++-
- net/mptcp/sched.c    |  2 +-
- 4 files changed, 56 insertions(+), 17 deletions(-)
+--
 
-diff --git a/net/mptcp/ctrl.c b/net/mptcp/ctrl.c
-index 11472e20fa6f..b0deb1651550 100644
---- a/net/mptcp/ctrl.c
-+++ b/net/mptcp/ctrl.c
-@@ -40,7 +40,7 @@ struct mptcp_pernet {
- 	u8 allow_join_initial_addr_port;
- 	u8 pm_type;
- 	u8 add_addr_v6_port_drop_ts;
--	char scheduler[MPTCP_SCHED_NAME_MAX];
-+	struct mptcp_sched_ops __rcu *scheduler;
- 	char path_manager[MPTCP_PM_NAME_MAX];
- };
- 
-@@ -91,9 +91,17 @@ const char *mptcp_get_path_manager(const struct net *net)
- 	return mptcp_get_pernet(net)->path_manager;
- }
- 
--const char *mptcp_get_scheduler(const struct net *net)
-+static struct mptcp_sched_ops *mptcp_pernet_sched(struct mptcp_pernet *pernet)
- {
--	return mptcp_get_pernet(net)->scheduler;
-+	struct mptcp_sched_ops *sched;
-+
-+	sched = rcu_dereference(pernet->scheduler);
-+	return sched ? sched : &mptcp_sched_default;
-+}
-+
-+struct mptcp_sched_ops *mptcp_get_scheduler(const struct net *net)
-+{
-+	return mptcp_pernet_sched(mptcp_get_pernet(net));
- }
- 
- unsigned int mptcp_add_addr_v6_port_drop_ts(const struct net *net)
-@@ -113,23 +121,34 @@ static void mptcp_pernet_set_defaults(struct mptcp_pernet *pernet)
- 	pernet->allow_join_initial_addr_port = 1;
- 	pernet->stale_loss_cnt = 4;
- 	pernet->pm_type = MPTCP_PM_TYPE_KERNEL;
--	strscpy(pernet->scheduler, "default", sizeof(pernet->scheduler));
-+
-+	if (bpf_try_module_get(&mptcp_sched_default, mptcp_sched_default.owner))
-+		RCU_INIT_POINTER(pernet->scheduler, &mptcp_sched_default);
-+
- 	strscpy(pernet->path_manager, "kernel", sizeof(pernet->path_manager));
- 	pernet->add_addr_v6_port_drop_ts = 1;
- }
- 
- #ifdef CONFIG_SYSCTL
--static int mptcp_set_scheduler(char *scheduler, const char *name)
-+static int mptcp_set_scheduler(struct mptcp_pernet *pernet, const char *name)
- {
--	struct mptcp_sched_ops *sched;
-+	struct mptcp_sched_ops *sched, *prev;
- 	int ret = 0;
- 
- 	rcu_read_lock();
- 	sched = mptcp_sched_find(name);
--	if (sched)
--		strscpy(scheduler, name, MPTCP_SCHED_NAME_MAX);
--	else
-+	if (sched) {
-+		if (bpf_try_module_get(sched, sched->owner)) {
-+			prev = unrcu_pointer(xchg(&pernet->scheduler,
-+						  RCU_INITIALIZER(sched)));
-+			if (prev)
-+				bpf_module_put(prev, prev->owner);
-+		} else {
-+			ret = -EBUSY;
-+		}
-+	} else {
- 		ret = -ENOENT;
-+	}
- 	rcu_read_unlock();
- 
- 	return ret;
-@@ -138,7 +157,9 @@ static int mptcp_set_scheduler(char *scheduler, const char *name)
- static int proc_scheduler(const struct ctl_table *ctl, int write,
- 			  void *buffer, size_t *lenp, loff_t *ppos)
- {
--	char (*scheduler)[MPTCP_SCHED_NAME_MAX] = ctl->data;
-+	struct mptcp_pernet *pernet = container_of(ctl->data,
-+						   struct mptcp_pernet,
-+						   scheduler);
- 	char val[MPTCP_SCHED_NAME_MAX];
- 	struct ctl_table tbl = {
- 		.data = val,
-@@ -146,11 +167,13 @@ static int proc_scheduler(const struct ctl_table *ctl, int write,
- 	};
- 	int ret;
- 
--	strscpy(val, *scheduler, MPTCP_SCHED_NAME_MAX);
-+	rcu_read_lock();
-+	strscpy(val, mptcp_pernet_sched(pernet)->name, MPTCP_SCHED_NAME_MAX);
-+	rcu_read_unlock();
- 
- 	ret = proc_dostring(&tbl, write, buffer, lenp, ppos);
- 	if (write && ret == 0)
--		ret = mptcp_set_scheduler(*scheduler, val);
-+		ret = mptcp_set_scheduler(pernet, val);
- 
- 	return ret;
- }
-@@ -567,18 +590,33 @@ void mptcp_active_detect_blackhole(struct sock *ssk, bool expired)
- static int __net_init mptcp_net_init(struct net *net)
- {
- 	struct mptcp_pernet *pernet = mptcp_get_pernet(net);
-+	int ret;
- 
- 	mptcp_pernet_set_defaults(pernet);
- 
--	return mptcp_pernet_new_table(net, pernet);
-+	ret = mptcp_pernet_new_table(net, pernet);
-+	if (ret) {
-+		struct mptcp_sched_ops *sched;
-+
-+		sched = rcu_dereference_protected(pernet->scheduler, true);
-+		if (sched)
-+			bpf_module_put(sched, sched->owner);
-+	}
-+
-+	return ret;
- }
- 
- /* Note: the callback will only be called per extra netns */
- static void __net_exit mptcp_net_exit(struct net *net)
- {
- 	struct mptcp_pernet *pernet = mptcp_get_pernet(net);
-+	struct mptcp_sched_ops *sched;
- 
- 	mptcp_pernet_del_table(pernet);
-+
-+	sched = rcu_dereference_protected(pernet->scheduler, true);
-+	if (sched)
-+		bpf_module_put(sched, sched->owner);
- }
- 
- static struct pernet_operations mptcp_pernet_ops = {
-diff --git a/net/mptcp/protocol.c b/net/mptcp/protocol.c
-index 30a2c51191e8..c6a4402bbac2 100644
---- a/net/mptcp/protocol.c
-+++ b/net/mptcp/protocol.c
-@@ -3505,8 +3505,7 @@ static int mptcp_init_sock(struct sock *sk)
- 		return -ENOMEM;
- 
- 	rcu_read_lock();
--	mptcp_init_sched(mptcp_sk(sk),
--			 mptcp_sched_find(mptcp_get_scheduler(net)));
-+	mptcp_init_sched(mptcp_sk(sk), mptcp_get_scheduler(net));
- 	rcu_read_unlock();
- 
- 	set_bit(SOCK_CUSTOM_SOCKOPT, &sk->sk_socket->flags);
-diff --git a/net/mptcp/protocol.h b/net/mptcp/protocol.h
-index f9853860ed60..c8e5b5c72fa8 100644
---- a/net/mptcp/protocol.h
-+++ b/net/mptcp/protocol.h
-@@ -843,7 +843,7 @@ unsigned int mptcp_stale_loss_cnt(const struct net *net);
- unsigned int mptcp_close_timeout(const struct sock *sk);
- int mptcp_get_pm_type(const struct net *net);
- const char *mptcp_get_path_manager(const struct net *net);
--const char *mptcp_get_scheduler(const struct net *net);
-+struct mptcp_sched_ops *mptcp_get_scheduler(const struct net *net);
- unsigned int mptcp_add_addr_v6_port_drop_ts(const struct net *net);
- 
- void mptcp_active_disable(struct sock *sk);
-@@ -1197,6 +1197,8 @@ int mptcp_pm_remove_addr(struct mptcp_sock *msk, const struct mptcp_rm_list *rm_
- 
- /* the default path manager, used in mptcp_pm_unregister */
- extern struct mptcp_pm_ops mptcp_pm_kernel;
-+/* the default scheduler, used as the per-netns default and fallback */
-+extern struct mptcp_sched_ops mptcp_sched_default;
- 
- struct mptcp_pm_ops *mptcp_pm_find(const char *name);
- int mptcp_pm_register(struct mptcp_pm_ops *pm_ops);
-diff --git a/net/mptcp/sched.c b/net/mptcp/sched.c
-index 4b5b0ae29025..64ed73c24090 100644
---- a/net/mptcp/sched.c
-+++ b/net/mptcp/sched.c
-@@ -40,7 +40,7 @@ static int mptcp_sched_default_get_retrans(struct mptcp_sock *msk)
- 	return 0;
- }
- 
--static struct mptcp_sched_ops mptcp_sched_default = {
-+struct mptcp_sched_ops mptcp_sched_default = {
- 	.get_send	= mptcp_sched_default_get_send,
- 	.get_retrans	= mptcp_sched_default_get_retrans,
- 	.name		= "default",
+mptcp: pm: kernel: no endp used before fully estab
+
+This patch makes the in-kernel PM stop processing a received ADD_ADDR
+once the echo has been sent, if the msk is not fully established yet or
+is half-closed. The goal is to avoid marking 'subflow' or 'laminar'
+endpoints as used when no subflows can be created.
+
+> diff --git a/net/mptcp/pm_kernel.c b/net/mptcp/pm_kernel.c
+> index 47c6ccb0a29e4..1a323659bb8a7 100644
+> --- a/net/mptcp/pm_kernel.c
+> +++ b/net/mptcp/pm_kernel.c
+> @@ -675,6 +675,11 @@ static void mptcp_pm_nl_add_addr_received(struct mptcp_sock *msk)
+>  	remote = msk->pm.remote;
+>  	mptcp_pm_announce_addr(msk, &remote, true);
+>  	mptcp_pm_addr_send_ack(msk);
+> +
+> +	/* No subflows can be created: don't mark endpoints as used */
+> +	if (!mptcp_is_fully_established(sk))
+> +		return;
+> +
+>  	mptcp_mpc_endpoint_setup(msk);
+
+[Severity: Low]
+Should mptcp_mpc_endpoint_setup() be called before this new check rather
+than after it?
+
+mptcp_mpc_endpoint_setup() does the lazy accounting for the initial
+subflow, which already exists. It sets msk->mpc_endpoint_id, clears the
+MPC endpoint ID in id_avail_bitmap, and sends MP_PRIO when the MPC
+endpoint has the backup flag:
+
+net/mptcp/pm_kernel.c:mptcp_mpc_endpoint_setup() {
+    ...
+	if (entry) {
+		__clear_bit(entry->addr.id, msk->pm.id_avail_bitmap);
+		msk->mpc_endpoint_id = entry->addr.id;
+		backup = !!(entry->flags & MPTCP_PM_ADDR_FLAG_BACKUP);
+	}
+    ...
+	if (backup)
+		mptcp_pm_send_ack(msk, subflow, true, backup);
+    ...
+}
+
+This doesn't look like marking endpoints as used for subflows that can't
+be created, which is what the new comment describes.
+
+The other caller keeps the setup ahead of the same check:
+
+net/mptcp/pm_kernel.c:mptcp_pm_create_subflow_or_signal_addr() {
+    ...
+	mptcp_mpc_endpoint_setup(msk);
+	if (!mptcp_is_fully_established(sk))
+		return;
+    ...
+}
+
+so the two callers now behave differently.
+
+This matters when pm->work_pending is false. mptcp_pm_kernel_init() only
+sets it when there are 'subflow' endpoints (with subflows allowed) or
+'signal' endpoints. Laminar-only, backup-only or flagless endpoints don't
+count towards that.
+
+With limit_add_addr_accepted > 0, accept_addr can still be true. In that
+case mptcp_pm_fully_established() never schedules MPTCP_PM_ESTABLISHED,
+so mptcp_pm_nl_add_addr_received() is the only automatic path into
+mptcp_mpc_endpoint_setup().
+
+Suppose the peer's only ADD_ADDR arrives out of order before full
+establishment, as the commit message describes, or on a half-closed msk.
+The echo is still sent, so the peer won't retransmit, and nothing later
+runs the setup.
+
+In that case, wouldn't the backup MPC endpoint never get its MP_PRIO,
+mpc_endpoint_id stay 0, and the MPC endpoint ID stay set in
+id_avail_bitmap? Before this patch, the same path did that accounting.
+
+Would moving mptcp_mpc_endpoint_setup() above the new
+mptcp_is_fully_established() check, as in
+mptcp_pm_create_subflow_or_signal_addr(), keep the intended fix without
+this side effect?
+
+>  
+>  	if (has_subflow_daddr(msk, &remote))
+
 -- 
-2.43.0
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261221-mptcp-reset-mpj-early-v6-0-da404548d8e1%40kernel.org
