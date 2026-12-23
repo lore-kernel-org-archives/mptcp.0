@@ -1,69 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.58.211
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798044540;
-	b=qxdhRcAIP7/eO04Xt1KbOXQg0NGUhyTzoiTAuSo12Z7z9Fc8oaNyNdmRLSVVqNv/gnXi
-	 MRtFh4a3ZOkFvNQkQdecqz+pqZzVNmIOCnoxdCQbQpES1D66oJhB156idMUWqU1Eu/ykq
-	 RaXyzyZrcpsbS7mRIZBrJ79R5jVX7g/cT0puskftz0C1sS36jP7tbKW2plbe338Q1widX
-	 D+hlHAKfKTX+yUeikfZxtkrD5P0j31RUlFBcus+T6W2dGZPrnbDQ/04FlT7FdpdmIopLC
-	 0IOSxyDCqLHP9YgAvDERxaOVvkvUP/F/P9mVe605ERlvk8yqyXmgF8woFwPeNl2kN4Q==
+	t=1798044946;
+	b=Sv7lg03WJNtmNX0fEOytZRBwuOvDafV9Jou0Qo+glhglhta62cOvSxSiYd1DksKfxG19
+	 Sqrl9ESqCuEGqZnKCBEBM4k9E5JLY84JHE8Fm01LRimqjb/YsWy6qhbW3OVEth0YsyPJM
+	 Ie8A0pBF3jXSmAVbpZkcD7R+iyv7QbMUhleYSZL1jZ1ptXsiAprYeXHtO1+j4tFdtN28s
+	 kC6ZeyK6XPNvyoHRkK89JvBt++Z0kn+/uewehGdH3I9i3Zuk3G9M8lsWG/dIpuCH/fV4U
+	 3xzw3awAaH7DOecbiY0XZuEPlfw9XRBtQBuUiPwC0lMqmQ+4fiCPOxkkGnvHI26nWTg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798044540;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798044946;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 In-Reply-To:References:Auto-Submitted:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=CTYTuhbthoOaSVenvXX0aRT/u15hAhsR1v4tRN0+IGc=;
-	b=mabe9fCbK0H/MY6qrLid1jTr4DgA38AeHZ0/jvCUjmNa4sONkpKoa2q4di9DE/TmHyqK
-	 SoSxemyyUeQ1/Ab/arOlhuqtxMkAiASapMH6W5hvoTxpoJiVtDH3PNxn4uBi7jz/5sGYW
-	 +N++UyuDfiKxlbIvsfVjuLsefVD6ldiUtKf9yd15besP1Ubr7QuaRqFvgt1sgIPGjQXVK
-	 HsMoXxymHYx47GQh82vyqpXKEwUbs6CcxaFli8uMhuZmFEfFsyFW8dTsSWMwX+nK7MDUZ
-	 vtK2zq6TxWD7a/ypHvxOLybnDS5HwN2k+r5wJsuA4P9KfstZP+wpqXtmmajYFWIU/3Q==
+	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=;
+	b=qD1n8k23v2HFnXd0lR04G8t6CKHO62ubcLNHudzEk0DJfdfWOe/kxIPhnbFHBtEW/2J0
+	 MC31GURXbmEbnePp/btROBr4Guv2/ypkstVaVZ691CvnZo/2DgB9OE8jD4M5dc/XlLsfn
+	 qICEKS9LGZCxUfdMoM+M2JSBYyiE1HEKLsFoxL+2nhnPGQ7EJLDEzKupq2a5kd9QA4ukq
+	 PgRZh6ee+6usnpodV6HpD3K2NlNIwiz6ibxMhx1xc7JVzFWNIyXPpecAL4Rwj8GPUJyNw
+	 jMWLlzrWfKp++iWF1fgOA1b4wH70qFWohHEDNojMLppKOL8e+2xDarHzG0dDfTleHEg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=qq.com;
-	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b="Ya52H/8+";
-	arc=none smtp.remote-ip=162.62.58.211
-Received: from out162-62-58-211.mail.qq.com (out162-62-58-211.mail.qq.com [162.62.58.211])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fM0c3U9d;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C513606A31F
-	for <mptcp@lists.linux.dev>; Wed, 23 Dec 2026 16:48:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2C513606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53009606A31A;
+	Wed, 23 Dec 2026 16:55:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=Ya52H/8+
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1798044533; bh=CTYTuhbthoOaSVenvXX0aRT/u15hAhsR1v4tRN0+IGc=;
-	h=From:To:Cc:Subject;
-	b=Ya52H/8+kGhZ5DF/knnmqm3Ra78XNtdVXXJ4H6RL3anr+Qiz7LVPeD3u4dTMhMiK0
-	 4XKvlHQCDvJktYlAQ6yzvdVdSwCea9xoggYUOEst7XoVoK/Y6pC4u1U5KzazejorLd
-	 fAfhjyCYIXo2z3/Cv6pLmdKSQ/ig7MHxeQnyLOvc=
-Received: from [127.0.0.1] ([111.55.9.132])
-	by newxmesmtplogicsvrsza53-0.qq.com (NewEsmtp) with SMTP
-	id C333D2AB; Thu, 24 Dec 2026 00:48:51 +0800
-X-QQ-mid: xmsmtpt1798044531t0lj6ie70
-Message-ID: <tencent_E65E1766F612C4264F03489E5FCFE9466508@qq.com>
-X-QQ-XMAILINFO: M9IkCq5LT1vIplbhY8HVfdIDRwhy+kHicBqXASErFPSp1eNsdLkIAmbe2xHCSx
-	 RYcKTIAoy13IKuVXyZ4tgYorbCgpb9RwG9ADnC+000+KUPflf3Xm+bDGyqRjzdxd5EAx55VgQAlc
-	 /alqYXWRIlrtuGhVm/0McQkB8G8XBcMvRes73y0ympsP0x68c8nIkGvRe4M2GDJwGA35beQnxPYx
-	 G/1MQpAVxahGDzNxtGOziCKNt0aRlvjNekzri6rUrdmX7Yldz1XE8aW13FMbinmRrNdYXjSBtkEi
-	 Xt8aqs5H/3hrEJ0tlM3owKRdpB9+k3iAtjriIZxELovjqE1p0soKwfXzchDRs3YVkeW2ewYUW6oS
-	 vjSkBdCCuDZl89tnK3uxabp/H+n0Y66zmDzBEB1R97D1nzxmvHTJZmbJXvNXyx1PcB4CXk+U+9Rk
-	 y/XmxaEKKgF+qAiizUdWsAC95dRb5qSs/6dmvQfXPV0zbRjMEw//ePBQbkcOcZqyvaTB5twPuxzU
-	 /6tTVnp6yC21a0BPW78BYFuZqvc7BOatWwRbVzDkub3g8lMQKixzOpo5cet9qjcY6fo/PmT26kzC
-	 6gNrg77uWhpuNTWuDudT/roqoFCQE226ljWxhIdbMzIuREHoV0NN+YflPks6COn6pUGOC5VNkStp
-	 +RCo5f9BvZEiO79ayfAX8JmR68p2OTOQu5tl8QH6lgM73zy8/63r4sZZQgaFXS9PvxtgDy4g1E6l
-	 rQqXRSMlEMZOSBWGofjjmpwAIpkV0Lqn6ZEn8zlcPfgt3xUCLaAoX/dFvRSoBRd1YeSgXGriK44s
-	 RlC8WDLEEbUIjypM+tfsgJwARMr+XLQE6vWDk+B1teqsuE/bQLvadRioT1dD0o7afEvtfnSUxdLf
-	 YWrRdk/W8fU0BkNijec9+2LizzzwF+EMZgE1MHx7OKHdG9nSMl6Jm3U86AhgOpexCY3au0ft0moU
-	 nrvD3nuOdX/p0uLVFVaAJ9Fjm78fQR+0mBwL86FLqGouiICyFfiUQZZeJ7yXq+7GOcodXmdj9um6
-	 K6r+fIKqOQ8b99zs7GSpynGilRjAtwkNeCTQWMRsISA6xJRSirDvxXqsX6lVvcrSPiqMvbvk/cbm
-	 6aFfWNBzpWWY/4OwEtNHf6Vj6u/3vPVzR0F4giml+nL+MlWAg=
-X-QQ-XMRINFO: NyFYKkN4Ny6FuXrnB5Ye7Aabb3ujjtK+gg==
-From: Hang Nan <2122295973@qq.com>
-To: Matthieu Baerts <matttbe@kernel.org>
-Cc: mptcp@lists.linux.dev, netdev@vger.kernel.org
-Subject: Re: [PATCH net v5 0/3] mptcp token hash ordering and token 0 lookups
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fM0c3U9d
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7FEE01F000D9;
+	Wed, 23 Dec 2026 16:55:45 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798044945;
+	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=fM0c3U9d0U140N9uLBvM0Noof0Jq5+59fU0IGhelPvRYJTAMZjMCpsGUzgKCBqy4x
+	 RJm74ZnG4Ksl/loTB4aNL7HAVXQdYIypJrcuRXddI/TJhAutGMQKYnRdfJvxs/2tgn
+	 woiJYo1HbKKnsHwSIOyxVfvp/0DJJismfpx2Fu5nxjx2jKpPzkHK7cWKJDV7LlaQZz
+	 XB/QW2MTcG3fwJKLFvqGqEOA3hykUMh7ZZBieoPGvrexqqja8BAVd9h1XNY+z7ddTA
+	 wSPQq6oflQbB8pdAXiCZzHwsc7NXKUdIx4/ec2zpDeY0PYl0RPZw7y6Gugx/P3dOkK
+	 YWFBGRrPCwvFQ==
+From: netdev-bot+sinfo@kernel.org
+To: Hang Nan <2122295973@qq.com>
+Cc: Matthieu Baerts <matttbe@kernel.org>, mptcp@lists.linux.dev,
+ netdev@vger.kernel.org, Mat Martineau <martineau@kernel.org>,
+ stable@vger.kernel.org
+Subject: Re: [PATCH net v6 1/4] mptcp: take token lookup references with
+ acquire ordering
+Date: Wed, 23 Dec 2026 16:55:44 +0000
+Message-ID: <179804494497.3287.4400854298783029906@kernel.org>
+In-Reply-To: <tencent_B18CF480B2D00B79FB536280A75524DB2F07@qq.com>
+References: <20261223164811.81548-1-2122295973@qq.com>
+ <tencent_B18CF480B2D00B79FB536280A75524DB2F07@qq.com>
+Auto-Submitted: auto-generated
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 X-Mailing-List: mptcp@lists.linux.dev
@@ -76,16 +65,25 @@ List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 
-Hi Matt,
+Hi!
 
-Yes, v6 is still needed and I have just sent it.  It is 4 patches now (v5
-was 3): besides the "mptcp: " prefix and the dropped KUnit case, I added a
-patch for the passive-open clone window, where the socket is not on any
-token chain when the reference is taken.
+This is an automated message. This series looks like a fix, but its
+commit messages seem to be missing some information:
 
-Sorry for the delay.  I waited for Sashiko as discussed and then sat on it
-longer than I should have.
+ - How the issue was discovered, e.g. hit in production, hit during
+   development, syzbot report, manual code inspection, LLM or static
+   analysis tool scan.
 
-Thanks,
-Hang
+ - Whether the issue was actually triggered, or is only theoretical
+   (e.g. found by LLM and not proven at runtime). If it was triggered
+   please include the symptoms, like the stack trace or kernel messages.
 
+Please do not repost the series just to address the above. Instead,
+reply to this email with the missing information, so that reviewers
+can take it into account.
+
+*IMPORTANT*: If you do repost (for other reasons) - please include
+the relevant info in the cover letter or commit messages.
+-- 
+The evaluation is done by an LLM so it may be wrong, if you think
+that is the case please reply and explain.
