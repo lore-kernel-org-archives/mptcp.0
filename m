@@ -1,58 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798013641;
-	b=xQugLPYfSfvoXr+C8kR2Uk12rGTgsCgZ5/kljuPMQKapnWp9cqkV5+gOJUL5Gze2UGRW
-	 N4AR65hO2cUsrRLA4hi4eyzThbzA6hDrZALx1D++WJsWNl7l7YZxkeVypwgvwtznBdFAo
-	 3HXECzjhySjh2WzT46e2DLhYekTydVttfzg2CpAKSeUJA+wGNRKEauASFndbRGK40zGUV
-	 wVxT1MYa0c7PLtGla5JqK2mp1JC8RjCFAl4N618i3LNUPWLWOLUaFeIoQAa3CjmpKCizX
-	 /z2ypobkvTAkS76Mpj0YqdY3c8pK1xCJYGoo71PUKgYNUfHyjdnNbRAsrihOS9BPmCQ==
+	t=1798017087;
+	b=4xhmIKN8c1RBn7U0VZtTUlwTyYvLijMufzSfi/K6FzlVkezMGHwzy/cOQ7jzQWVhhUvm
+	 YemfM84aeV3f8+qUeYYWAYs1OL03+49qagKIPKeVSVMzK6Mp3tQdUGcGsfaAJVC2W9rpN
+	 DgeE7ne7HkPgHLzrgBI19WJkNCPTdtzjDpi/LEwYZn5oCRTlcLb0/tVhF1HBYjmeKPtk9
+	 HbLr5bF2Ov7AgYCTQMv0URIzVy257FAb5Veku7kWd1k/Y2uSwMmmw6K+bMSNnZI10SWT3
+	 ZPty0u1qo2XlbrBNFwuwz/wk0Gi1yvPudVnCyxwD3bODpZZKTiPZiLaghAeTIQTe26w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798013641;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=86tTyqLYkQ8kJVY32zRu++NPWmATFt1ls67RMH551Qc=;
-	b=DoW8YqRsEtroinIPIbUC579WfC3HTVgX29ERRG4N2yE8amQgdffdBSpggKkTHQE82B2x
-	 GdLhElhwppe1wGXeG2JqP4EtqdTBMEx6xUN1aGSPafYDBqNbo6PFUFZRjZQ578/d0nvrh
-	 57naVplthdBBAtgiL9tIwrv9QrxZ0Z0BHyBdXWRcnNX34/NzfO1QwGyG8FngOTrIEwlxA
-	 pPR9u/Qlt7MNffKt8GfhHp3kot3vSZNYNUQBXT8cRIfyYDWOe29LyJldx41HgWcohuo4w
-	 JDp2QjzK/MKfqsMgtmHQX6Mnc3fY2DRVuSe4gha+RhON1qPLNrDulPd+OtgCLrqL+mQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798017087;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Reply-To:
+	 In-Reply-To:References:Subject:Message-ID:Content-Transfer-Encoding:
+	 Date:MIME-Version:Content-Type;
+	bh=aD3kP4bsdLGpCL42ddSQ8ztWC8wXSt5LXPxrQVbSNzY=;
+	b=Hmik+Z3LBGuyF6YsBXzoL4ZwzfwjOdjrwNZNI9cF8zQT3ITShLoUAaqGsq2I8c5EDuKb
+	 /vYLHv1jgGjNkrPwL5VhIM2Vlwy6qHz9+L0cpDgu6hZL16zl3zWfa7rcFdXLnnVa8mNgk
+	 52lL18lpZpbdA8mfdR11bnlyhUIgIzAcVKcqyBtB7DhQaYLyQoGT2IdbsqbWs8ORNDa4Z
+	 0maNHrme6cvXAPfVkI1kgusfaBwyEVXlsMBpgLQV3ugwa8u/ITwgXwicXG3Ord0j0UHtC
+	 n4r6QvgfQ1+E5mQogAlAamvnGEA9DJSWrOiUPXc8Gq+FAo4HYS9NKH2UQ7nLWyYMXIA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ajoJpU5f;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fqxXYoxX;
+	arc=none smtp.remote-ip=209.85.219.43
+Received: from mail-qv1-f43.google.com (mail-qv1-f43.google.com [209.85.219.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBA66606A31A
-	for <mptcp@lists.linux.dev>; Wed, 23 Dec 2026 08:14:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3886606A31A
+	for <mptcp@lists.linux.dev>; Wed, 23 Dec 2026 09:11:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D3886606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ajoJpU5f
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 513C71F000DD;
-	Wed, 23 Dec 2026 08:14:01 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798013641;
-	bh=86tTyqLYkQ8kJVY32zRu++NPWmATFt1ls67RMH551Qc=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=ajoJpU5fVlOiw4Vhe9vF1VE8UyG2O1t8PPVsE9MvaLnuCx+WJ/C7dC/mVsjnbn/V0
-	 6o20PfC0vl125x4UITvn7eSB4Lg90I7lQujr6OoDa6J8d0oPXIn1XfRi/W0hnUN201
-	 oW3hgqwWaJnojwb4HsX8z5Zkk8X2N/RrHXQr0xcOtmF0hNxahfqw+R9kdFXNMngbv0
-	 9UJP4asgsyYl5pITUrlk1H4Fl9xchKzDUeWmgl7ymKRU/dxndh6kS+kTtrPeb8chLF
-	 NOTvkc0l4WSmf7s/T/dYwNPkQbDyBcyDCa11rh4mkoSqTCDtd/a2W8rqfyzXSavDmQ
-	 6aIKf67oYCeEg==
-Subject: Re: [PATCH mptcp-next v6 7/8] mptcp: pm: kernel: no RM_ADDR after a
- disconnect
-From: netdev-bot+sashiko@kernel.org
-To: matttbe@kernel.org
-Cc: mptcp@lists.linux.dev, chenguang.zhao@linux.dev, gang.yan@linux.dev,
- kuba@kernel.org
-Date: Wed, 23 Dec 2026 08:14:00 +0000
-Message-ID: <179801364086.3131.7313692541773841644@kernel.org>
-In-Reply-To: <20261221-mptcp-reset-mpj-early-v6-7-da404548d8e1@kernel.org>
-References: <20261221-mptcp-reset-mpj-early-v6-7-da404548d8e1@kernel.org>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fqxXYoxX
+Received: by mail-qv1-f43.google.com with SMTP id 6a1803df08f44-924840cd914so13244386d6.3
+        for <mptcp@lists.linux.dev>; Wed, 23 Dec 2026 01:11:26 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798017086; x=1798621886; darn=lists.linux.dev;
+        h=content-type:mime-version:date:content-transfer-encoding:message-id
+         :subject:references:in-reply-to:reply-to:cc:to:from:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=aD3kP4bsdLGpCL42ddSQ8ztWC8wXSt5LXPxrQVbSNzY=;
+        b=fqxXYoxXTElg5rbaGmiIrQSuRLeLatcIXlWTen+zhDd0Wsi3tOoEuAp46sLuS4HE12
+         OxKj8VEK9swbGp+1kZh17wHERyAUTRsuUF85PG5sxO0qUXvIdJG+mmzkTCVJq43OtYnM
+         jnw4COR33lAn4DSYh2eH37+ojc+1fxTcu34j631yCyMD8RjNnAaEpnEcqaKHIjAgHbt4
+         sXxhHUDIJx1ZFh+W/gbfrHkc4GYBQWk/QAM5aze5VifEiw/rX09lp7DqV00393qnvG6Z
+         oVc7tesiEAOQlofpRQoLjm+I0onai/Svk4yac+qBvdXzuQySQHFbGfW0lJOnhldpwOm1
+         CFGw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798017086; x=1798621886;
+        h=content-type:mime-version:date:content-transfer-encoding:message-id
+         :subject:references:in-reply-to:reply-to:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=aD3kP4bsdLGpCL42ddSQ8ztWC8wXSt5LXPxrQVbSNzY=;
+        b=QXNZ/U4bvoOwl9CtG/0YvCzE7icCckdjxIcU70LGYfPk3/U1KtUslBEp9wDgXkUBOs
+         SFDr2lJQtd1wBsEcxunUF72ssYxNkC0CvjJ6/YgNb2oRN5QnujIcPPZYx0AH99ytPm3m
+         GVGV9ZAxzZyOB52Lj/5VTTlbfXEMKxdbVfEm7FJCJ6Kl/F6sp91oZXtaxpxrKNzmywQV
+         eGd9xx8qfSusjXpOUgi82UbUNlTc/g7l68DwOKMxkpiAWbi3RaJTytbjGoQMvrLGz+ov
+         iOb7Xzfd5FjGXImfP3Kj7cncNMKc+AQUNjSFBWrRnTt6mpSMKA1cJ2XI/i/soMtrvkEY
+         JKWw==
+X-Gm-Message-State: AB4q+uGRlU0sXrwTVat/qxAWiHIbgLnI8tCXmZ4CyqdQ/mVuwXb1k/WI
+	uVagsFRj8qhub1SsGWbZtukXvHQppp0n0NlNDhreVR1UIVaKfQSh6Zkk6XIr
+X-Gm-Gg: AZFdTZdX7XY+gEnXtPe67aVxWKLiTv66uLIOD351FCZ88YQ6zwn85bl3fdUDTHNWeDT
+	ORjCPn9UzJ85luqnvYnoFNMyn5f3zXPCb2XvOPC6UPRP+O72I+lm1ZP6q0XAEJ5LpQ2eX6omUmV
+	jd06IXWnzYDXhvj71CNuM7nZco4wn1M0rshR3yMYlg43kSRkGimjZBdDcGbSdc4wHt0wPXKONoR
+	IoyULtqxm/CHmlFisfB+sUifxpTTmh/VP11GiYOmcn0TVyx8lTj10tc+ZU2CLHNVlUetPmnqmrs
+	+7lAi7TzDfuSaZmKwq54BjZItYk0C3qcgz9K34U7lnsDAqpbg6khFvvE4eyd+hmaa5LHriAweuu
+	rukk0JKwfEG1ra+J/nxS6saRxWEmuMa25gfZ/8+v5Um/fXbtg23uI666zotZI07RxET9Jyu3fSn
+	DYYwUIkXwy2x96YGcZKb9zC/auFeVjOmUBKmvgL9nsFYPcH6doXjpIFxy8DTAo/s1WIh2not8PX
+	dpJnHF84q2USL2Ms0AR0Xdl+xMlBwAw7VCj/CL+N4Vk0+SjYWM9jQf8JYyd8pz2teiWeWu0f7vW
+	H+EAui1GOlo4R9nSwNNxdiOiCh2+2KzIQlwVSsD1u35gqLVLxBcK5WuXeKBO
+X-Received: by 2002:a05:6214:1c4e:b0:924:98f4:da53 with SMTP id 6a1803df08f44-9249fb6d80emr92903086d6.2.1798017085585;
+        Wed, 23 Dec 2026 01:11:25 -0800 (PST)
+Received: from github.com ([20.83.159.2])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9248fb96536sm69337646d6.4.2026.12.23.01.11.24
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 23 Dec 2026 01:11:25 -0800 (PST)
+From: MPTCP CI <wpasupplicant.patchew@gmail.com>
+To: Gang Yan <yangang@kylinos.cn>
+Cc: mptcp@lists.linux.dev
+Reply-To: mptcp@lists.linux.dev
+In-Reply-To: <20261223075540.102789-1-gang.yan@linux.dev>
+References: <20261223075540.102789-1-gang.yan@linux.dev>
+Subject: Re: [PATCH mptcp-next 0/2] mptcp: sched: atomically update
+ scheduler sysctl
+Message-ID: <8f3a2059-9e5f-ac67-153d-e31eecd5e146@gmail.com>
+Content-Transfer-Encoding: quoted-printable
+Date: Wed, 23 Dec 2026 09:11:24 +0000
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -62,112 +98,59 @@ List-Unsubscribe: <mailto:mptcp+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+Hi Gang,
 
-Critical: 0 · High: 1 · Medium: 0 · Low: 0
+Thank you for your modifications, that's great!
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Our CI did some validations and here is its report:
 
-- [High] In mptcp_nl_remove_id_zero_address() (net/mptcp/pm_kernel.c),
-  the new check after lock_sock() only re-reads msk->fully_established.
+- KVM Validation: normal (except selftest_mptcp_join): Success! =E2=9C=85
+- KVM Validation: normal (only selftest_mptcp_join): Success! =E2=9C=85
+- KVM Validation: debug (except selftest_mptcp_join): Success! =E2=9C=85
+- KVM Validation: debug (only selftest_mptcp_join): Success! =E2=9C=85
+- KVM Validation: btf-normal (only bpftest_all): Success! =E2=9C=85
+- KVM Validation: btf-debug (only bpftest_all): Success! =E2=9C=85
+- Perf: Unstable: regression:sched-baseline regression:sched-bbr(4) =
+regression:sched-clientlim regression:sched-cpu-preempt(3) =
+regression:sched-loss regression:sched-mem-pressure regression:sched-rmem =
+regression:sched-rr validation:sched-loss =E2=9A=A0=EF=B8=8F  (4 =
+improvements, 58 new outliers to review)
+- Task: https://github.=
+com/multipath-tcp/mptcp_net-next/actions/runs/51283598962
 
---
+Initiator: Patchew Applier
+Commits: https://github.com/multipath-tcp/mptcp_=
+net-next/commits/de8de7a98826
+Patchwork: https://patchwork.kernel.=
+org/project/mptcp/list/?series=3D1252048
 
-mptcp: pm: kernel: no RM_ADDR after a disconnect
 
-This patch adds a second check of msk->fully_established after
-lock_sock() in mptcp_nl_remove_subflow_and_signal_addr() and
-mptcp_nl_remove_id_zero_address(). The aim is to stop an RM_ADDR from
-being queued on a connection that was disconnected while the in-kernel
-PM waited for the msk lock. Such an RM_ADDR would otherwise go out on
-the next connection if the socket is reused.
+If there are some issues, you =
+can reproduce them using the same environment as
+the one used by the CI =
+thanks to a docker image, e.g.:
 
-> diff --git a/net/mptcp/pm_kernel.c b/net/mptcp/pm_kernel.c
-> index 2d430f89a2f71..caed4bcdfc3cb 100644
-> --- a/net/mptcp/pm_kernel.c
-> +++ b/net/mptcp/pm_kernel.c
+    $ cd [kernel source code]
+    $ docker run -v "${PWD}:${PWD}:rw" -w "${PWD}" --privileged --rm -it \
+        --pull always mptcp/mptcp-upstream-virtme-docker:latest \
+        auto-normal
 
-[ ... ]
+For more details:
 
-> @@ -1169,6 +1174,10 @@ static int mptcp_nl_remove_id_zero_address(struct net *net,
->  			goto next;
->  
->  		lock_sock(sk);
-> +		/* disconnected in the meantime: not for the next connection */
-> +		if (!READ_ONCE(msk->fully_established))
-> +			goto unlock;
-> +
+    https://github.=
+com/multipath-tcp/mptcp-upstream-virtme-docker
 
-[Severity: High]
-Can this check tell the old connection apart from the next one on the
-same msk? fully_established is false only between the disconnect and
-the point where the next connection becomes fully established.
 
-Before taking the lock, mptcp_nl_remove_id_zero_address() decides based
-on:
+Please note that despite =
+all the efforts that have been already done to have a
+stable tests suite when executed on a public CI like here, it is possible =
+some
+reported issues are not due to your modifications. Still, do not =
+hesitate to
+help us improve that ;-)
 
-	if (list_empty(&msk->conn_list) ||
-	    !READ_ONCE(msk->fully_established) ||
-	    !mptcp_pm_is_kernel(msk))
-		goto next;
-
-	mptcp_local_address((struct sock_common *)msk, &msk_local);
-	if (!mptcp_addresses_equal(&msk_local, addr, addr->port))
-		goto next;
-
-The conn_list, PM type and local address checks are not repeated after
-lock_sock(). Consider this sequence:
-
-PM thread (mptcp_pm_nl_del_addr_doit)
-  mptcp_nl_remove_id_zero_address()
-    lockless checks pass, msk_local computed
-    preempted, or waiting in lock_sock()
-
-Application
-  connect(AF_UNSPEC)
-    mptcp_disconnect()
-      WRITE_ONCE(msk->fully_established, false);
-      mptcp_pm_data_reset(msk);
-  connect() again, possibly from another source address
-    mptcp_connect()
-      mptcp_copy_inaddrs(sk, ssk);
-
-Subflow RX path, under mptcp_data_lock only
-  check_fully_established()
-    __mptcp_subflow_fully_established()
-      WRITE_ONCE(msk->fully_established, true);
-
-PM thread
-  gets the msk lock, the new check passes
-    anno_addr = msk_local;              <- stale
-    mptcp_pm_remove_addr(msk, &list);   <- RM_ADDR id 0
-    mptcp_pm_rm_subflow(msk, &list);    <- closes the ID 0 subflow
-
-Would this queue RM_ADDR id 0 and close the initial subflow of the new
-connection, even when that connection does not use the removed address?
-That is the same failure the commit message describes.
-
-Would it help to save msk->token (or a generation counter) before
-lock_sock() and compare it afterwards? Another option is to repeat the
-conn_list, PM type and local address checks under the lock.
-
-In mptcp_nl_remove_subflow_and_signal_addr(), the address match is
-already done under the lock via mptcp_pm_has_subflow_saddr(), so only
-the !mptcp_pm_is_kernel() pre-check can go stale there. On disconnect,
-mptcp_pm_data_reset() reads pm_type again from the netns sysctl. That
-case only matters if net.mptcp.pm_type changes between the two
-connections.
-
-The later patch in this series, "mptcp: pm: kernel: avoid
-mptcp_pm_is_userspace checks", does not seem to change this.
-
-[ ... ]
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261221-mptcp-reset-mpj-early-v6-0-da404548d8e1%40kernel.org
+Cheers,
+MPTCP GH Action bot
+Bot operated by Matthieu Baerts (NGI0 Core)
