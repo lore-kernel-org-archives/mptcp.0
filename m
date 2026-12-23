@@ -1,58 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.120
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.109
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798029353;
-	b=22HUlbBtvv0xes9bHU8AmIKOn6a5qk8mKCbvEr+yxux2pTgpPyKKxGYNRRZEP22/UZnz
-	 jjUWgqiwk1Z0TIpcYzozlZZkAbqta5UqMSr02qIA1YoY/kLiY7j4fbWoyyA3KWUdFfzCw
-	 uMqWe8F9vsxBvOClm5LIicbsYny472f7NwSbw4hdETa2N/Gl3gvC9liyjBMJCK62q6gXr
-	 M2ii8h0+Eav8WtEa35nCk9qQIybbczr1HSHfx91kpGANvM8R/zo33Pv1onnrpl0wutcjw
-	 yn65NoM7Q0SHj1TC7Gdk/kGaYWLe3Vfp0JNlIEzRweLZO0bJlpDc9KcpYSaZa0CeqNg==
+	t=1798029361;
+	b=ZISYe1iQfrxZxHjHDfbsXJCETVS1NMF5o2eVLIuK0jLqXkwbcS34mquy077PYx0jl8h9
+	 Eks7ZJxpgII3+8XhG2Xj/yNcjHOW5UacSSGWuDL9ARyd6h4wZXUbcYgkhdEzlvpww6DKv
+	 cRlPXCMOUf90Q9GPfZP6b7z+looU0fgh1PYBSE4w+zT9NTgRJPrsRVXljvapGdNecSgMs
+	 X+fpnAd1SEHvwCsjoXfmjbM8KaH5TdeuI6aXEiMo8cOTq7ufZqIFbUfbEGd7PTyEJWHtm
+	 KXC03PBC0fkBxZlrXPMuxPSz2UPvw6Q0ovFu/FazE646ynSGLorTarZzjrK7E1lKE3A==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798029353;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798029361;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-ZohoMailClient;
-	bh=Jkgb4xuVkJTYiZBA0cItWrYEcNlteEDFOqkr+Wti+3o=;
-	b=CH9i6ggsSMEJqGN8zLNGiM9LOIc+H11c2LCWEinPW+HPLhLNxcQIzfVvINtr1l1ciT0U
-	 XI/inWSX5UWXXs9CNPubDvhE72n4h9fQGDThkyEUOsVbwmd03C9lblEshz1/kvUsBPXEX
-	 krF07uwp320FkQ8W/TSzy/Khwa1WXgpJKXmZ7DXhndz/iy+PFPQoLZne+Jd4VVLFa0DR0
-	 t4IJloYlDUs+T1B1Lk3Ss+uaVOx8tTII3628P66rHiXQJ9COqEpXjzm2oYjJQbpDkfVZm
-	 QW0eBP7vorf13l0fRO5/WWVSRH28bj7pG+Y+eKXU0uQm9AvktJtav0vkBILOkrr0Y/Q==
+	bh=bophMfePvQ6bZRTUa6Fwv9vC/IRkDSdYXPjUPy1cSc8=;
+	b=kV8RuTrSKpPJt5VTBLIoG2dBuXvtdOAIrmk3+FMVuJu6k5k/aKMxCBp2DoukLCyvJ1y9
+	 5WDDido6goPhXw/MpnBS5+r7Rfcfzj9xHN1jM6C4upsjB9V1CikCv69huz5H+DAR5dqKM
+	 8GfuFHk8Y+aicjSA0YuxQPgN+ogfHm3OR7CszyQsLYWxgJm6IZZJfpl3i1YNRiMkiFkqp
+	 UJYMa3b3GIv/mYFc1ZJiewEeTYcgFqbu22SjbcELLyOUkopUui+a8+2BLFLmZeCYgUZ8H
+	 cPoF1XGMwt9ofYYv1C/1UWHOaxb7nflrHD8hDbk/yYFI4scL1vWGa7tfTpEy8n8EwgA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=mpiricsoftware.com;
 	spf=pass smtp.mailfrom=mpiricsoftware.com;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.120
-Received: from sender6-pp-g120.zoho.com (sender6-pp-g120.zoho.com [165.173.180.120])
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.109
+Received: from sender5-pp-e109.zoho.com (sender5-pp-e109.zoho.com [165.173.182.109])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D49A4606A31F
-	for <mptcp@lists.linux.dev>; Wed, 23 Dec 2026 12:35:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D49A4606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8367C606A31A
+	for <mptcp@lists.linux.dev>; Wed, 23 Dec 2026 12:35:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8367C606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mpiricsoftware.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mpiricsoftware.com
-ARC-Seal: i=1; a=rsa-sha256; t=1798029343; cv=none; 
+ARC-Seal: i=1; a=rsa-sha256; t=1798029349; cv=none; 
 	d=zohomail.com; s=zohoarc; 
-	b=cQDlMX21pmZsZEDc9GQtu48LbnGO3g+uGc68cUrS++u2cNGN5ISx6TtSSQ+goYksZSIKy9RxD+ZW785402yWv+w9TqjzRoaPIGf9HKsERqGRNx/7XJg7Ny7bWBXYiUb7qgmMMrkRDAD3FjUyNkzH6nzjAvhTN/f1/Xf7Y87dE0U=
+	b=RZTp0jmkKYB1aUl/oq7rXXp/LCu3cvGrYTId0d8gk754kRjoxjgii3r+DA3jfVmRr3aXdK4rC7E2uYhQ3T4ikH9JIl06EgdGCLSn48t2Rmg9DBCdRE/uQA88ERniQnup2s23lcmRrboKsVLGdpbSuPo1Bw5538B4TK26ZQOsR5o=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1798029343; h=Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=Jkgb4xuVkJTYiZBA0cItWrYEcNlteEDFOqkr+Wti+3o=; 
-	b=dNHHzllZWO6pvY+z5WmwAwmvQkAf6G9s3q1tv/0obTIh7UU06IpeDSN3ulSzUHdDVedvEnDcbzunOZj52nHduJxh/K8eqtdM7Kj+7h9Di5XBNgzhtDX/4R+9d+GcriGqx0bswC5oxy0gQp3nos8qfjqD4WKqZIX/LbgKfZ9PmRM=
+	t=1798029349; h=Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=bophMfePvQ6bZRTUa6Fwv9vC/IRkDSdYXPjUPy1cSc8=; 
+	b=BpcBp+UiSOZR9JEbQqMNhCrzq9ew9N/RE//PCQIGFfl2I8KPQFthaSf5ekx+kyPGvkaKleZraenY+CkcXOwEjkUh7zmuoQQ/YFE7GqodW/TKFq50CQPhf0O8e97a0apvlyu46gg0voFYShDL+3bclmpRafDquyp0yYeQXVdrYEw=
 ARC-Authentication-Results: i=1; mx.zohomail.com;
 	dkim=pass  header.i=mpiricsoftware.com;
 	spf=pass  smtp.mailfrom=kalpan.jani@mpiricsoftware.com;
 	dmarc=pass header.from=<kalpan.jani@mpiricsoftware.com>
-DKIM-Signature: a=rsa-sha256; b=Rj60l7dnUK3OI1OP62/wPmCY8B7TT+eRYH8Gvbmt0UjdTX7DINE4+hJeXefmu+S7NTDdQUPxf18OuKyOj9Ooz8r22VRffWFmO+RRS9il+K2rhGj0G0ItdKqjoQN4JfEMrhq9mn3UVzUPlL9XdJiDjKs9YF1WnkKD3E0qU0Uk3K0=; c=relaxed/relaxed; s=mpiric; d=mpiricsoftware.com; v=1; bh=Jkgb4xuVkJTYiZBA0cItWrYEcNlteEDFOqkr+Wti+3o=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:MIME-Version:Message-ID:Reply-To:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1798029333131905.4072842981539;
-	Wed, 23 Dec 2026 04:35:33 -0800 (PST)
+DKIM-Signature: a=rsa-sha256; b=ZKaG6o0/nHTPk6YnXQlJAfKpLBiyJtajc9x+h4BHfZmygwDzCHF4VAUiNNu92yGzAixNSvzaSkrNc+14AXblAyGOyhMxjO7mmEB0P/Bux27bVOG7cAa7Iv0T8/MpBeGxOedLlOCKWXx/eTs1ncTndTjdoaE4NgWBTvArGdVpVCQ=; c=relaxed/relaxed; s=mpiric; d=mpiricsoftware.com; v=1; bh=bophMfePvQ6bZRTUa6Fwv9vC/IRkDSdYXPjUPy1cSc8=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:MIME-Version:Message-ID:Reply-To:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1798029340078235.37856090655941;
+	Wed, 23 Dec 2026 04:35:40 -0800 (PST)
 From: Kalpan Jani <kalpan.jani@mpiricsoftware.com>
 To: mptcp@lists.linux.dev
 Cc: shardul.b@mpiricsoftware.com,
 	janak@mpiric.us,
 	kalpanjani009@gmail.com,
 	Kalpan Jani <kalpan.jani@mpiricsoftware.com>
-Subject: [PATCH mptcp-next v9 1/2] mptcp: sched: add subflow avoid flag for BPF schedulers
-Date: Wed, 23 Dec 2026 18:05:10 +0530
-Message-ID: <20261223123511.2712192-2-kalpan.jani@mpiricsoftware.com>
+Subject: [PATCH mptcp-next v9 2/2] selftests: mptcp: bpf: exercise subflow avoidance
+Date: Wed, 23 Dec 2026 18:05:11 +0530
+Message-ID: <20261223123511.2712192-3-kalpan.jani@mpiricsoftware.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261223123511.2712192-1-kalpan.jani@mpiricsoftware.com>
 References: <20261223123511.2712192-1-kalpan.jani@mpiricsoftware.com>
@@ -68,393 +68,511 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-ZohoMailClient: External
 
-Add scheduler-controlled subflow avoidance to the MPTCP core.
+Add BPF selftests for scheduler-controlled subflow avoidance.
 
-BPF schedulers can mark subflows as avoided, allowing the core
-to prefer non-avoided subflows during send and retransmission
-selection while retaining fallback behaviour.
+Exercise persistent avoidance across scheduling rounds and
+collect per-subflow statistics to verify the selected paths.
 
 Signed-off-by: Kalpan Jani <kalpan.jani@mpiricsoftware.com>
 
- include/uapi/linux/mptcp.h |   1 +
- net/mptcp/bpf.c            |   1 +
- net/mptcp/diag.c           |   2 +
- net/mptcp/protocol.c       |  76 +++++++++++++++++---------
- net/mptcp/protocol.h       |   3 ++
- net/mptcp/sched.c          | 131 ++++++++++++++++++++++++++++++++++++++++-----
- 6 files changed, 176 insertions(+), 38 deletions(-)
-diff --git a/include/uapi/linux/mptcp.h b/include/uapi/linux/mptcp.h
-index 72a5d030154e1ac5ffb7275553674b7e1c4e8734..b4ca97e074453da05d979db82e97fe9214319727 100644
---- a/include/uapi/linux/mptcp.h
-+++ b/include/uapi/linux/mptcp.h
-@@ -22,6 +22,7 @@
- #define MPTCP_SUBFLOW_FLAG_FULLY_ESTABLISHED	_BITUL(6)
- #define MPTCP_SUBFLOW_FLAG_CONNECTED		_BITUL(7)
- #define MPTCP_SUBFLOW_FLAG_MAPVALID		_BITUL(8)
-+#define MPTCP_SUBFLOW_FLAG_AVOID		_BITUL(9)
+ tools/testing/selftests/bpf/network_helpers.c      | 168 ++++++++++++++++++++-
+ tools/testing/selftests/bpf/network_helpers.h      |  16 ++
+ tools/testing/selftests/bpf/prog_tests/mptcp.c     |  76 ++++++++--
+ .../testing/selftests/bpf/progs/mptcp_bpf_avoid.c  |  87 +++++++++++
+ 4 files changed, 327 insertions(+), 20 deletions(-)
+diff --git a/tools/testing/selftests/bpf/network_helpers.c b/tools/testing/selftests/bpf/network_helpers.c
+index 70c6e4271ca1eb8955744aa22266421219c9645a..2a80f2a4249b532f851d1e0604f85ca96a833c52 100644
+--- a/tools/testing/selftests/bpf/network_helpers.c
++++ b/tools/testing/selftests/bpf/network_helpers.c
+@@ -3,6 +3,8 @@
  
- #define MPTCP_PM_CMD_GRP_NAME	"mptcp_pm_cmds"
- #define MPTCP_PM_EV_GRP_NAME	"mptcp_pm_events"
-diff --git a/net/mptcp/bpf.c b/net/mptcp/bpf.c
-index 74648ca1e99b559468c06d2e83bc72059928818e..6fcd2bb5e6bddb14056fa72da554aed23122c846 100644
---- a/net/mptcp/bpf.c
-+++ b/net/mptcp/bpf.c
-@@ -312,6 +312,7 @@ BTF_KFUNCS_START(bpf_mptcp_common_kfunc_ids)
- BTF_ID_FLAGS(func, bpf_mptcp_subflow_ctx, KF_RET_NULL)
- BTF_ID_FLAGS(func, bpf_mptcp_subflow_tcp_sock, KF_RET_NULL)
- BTF_ID_FLAGS(func, mptcp_subflow_set_scheduled)
-+BTF_ID_FLAGS(func, mptcp_subflow_set_avoid)
- BTF_ID_FLAGS(func, mptcp_subflow_active)
- BTF_ID_FLAGS(func, mptcp_set_timeout)
- BTF_ID_FLAGS(func, mptcp_wnd_end)
-diff --git a/net/mptcp/diag.c b/net/mptcp/diag.c
-index 70cf9ebce8338bde3b0bb10fc8620905b15f5190..7a2c40a63dfa4d85f6d00e6d158fc6c57eabd6e9 100644
---- a/net/mptcp/diag.c
-+++ b/net/mptcp/diag.c
-@@ -49,6 +49,8 @@ static int subflow_get_info(struct sock *sk, struct sk_buff *skb, bool net_admin
- 		flags |= MPTCP_SUBFLOW_FLAG_BKUP_LOC;
- 	if (READ_ONCE(sf->fully_established))
- 		flags |= MPTCP_SUBFLOW_FLAG_FULLY_ESTABLISHED;
-+	if (READ_ONCE(sf->avoid))
-+		flags |= MPTCP_SUBFLOW_FLAG_AVOID;
- 	if (sf->conn_finished)
- 		flags |= MPTCP_SUBFLOW_FLAG_CONNECTED;
- 	if (sf->map_valid)
-diff --git a/net/mptcp/protocol.c b/net/mptcp/protocol.c
-index be23768b6d051228de2a5ab7dfdb972ef6379062..cd1d5dc8a2057aca2f41c1d8b88f5f9000bb2540 100644
---- a/net/mptcp/protocol.c
-+++ b/net/mptcp/protocol.c
-@@ -1630,26 +1630,30 @@ bool mptcp_subflow_active(struct mptcp_subflow_context *subflow)
-  */
- struct sock *mptcp_subflow_get_send(struct mptcp_sock *msk)
- {
--	struct subflow_send_info send_info[SSK_MODE_MAX];
-+	struct subflow_send_info send_info[SSK_MODE_MAX][2];
- 	struct mptcp_subflow_context *subflow;
- 	struct sock *sk = (struct sock *)msk;
- 	u32 pace, burst, wmem;
--	int i, nr_active = 0;
-+	int i, j, nr_active = 0;
- 	struct sock *ssk;
- 	u64 linger_time;
- 	long tout = 0;
+ #include <errno.h>
+ #include <stdbool.h>
++#include <stddef.h>
++#include <stdint.h>
+ #include <stdio.h>
+ #include <string.h>
+ #include <unistd.h>
+@@ -10,6 +12,7 @@
  
--	/* pick the subflow with the lower wmem/wspace ratio */
-+	/* Pick the subflow with the lower wmem/wspace ratio. */
- 	for (i = 0; i < SSK_MODE_MAX; ++i) {
--		send_info[i].ssk = NULL;
--		send_info[i].linger_time = -1;
-+		for (j = 0; j < 2; ++j) {
-+			send_info[i][j].ssk = NULL;
-+			send_info[i][j].linger_time = -1;
-+		}
- 	}
+ #include <arpa/inet.h>
+ #include <sys/mount.h>
++#include <sys/socket.h>
+ #include <sys/stat.h>
+ #include <sys/types.h>
+ #include <sys/un.h>
+@@ -22,8 +25,12 @@
  
- 	mptcp_for_each_subflow(msk, subflow) {
- 		bool backup = subflow->backup || subflow->request_bkup;
-+		bool avoid = READ_ONCE(subflow->avoid);
-+		int mode = backup ? SSK_MODE_BACKUP : SSK_MODE_ACTIVE;
- 
- 		trace_mptcp_subflow_get_send(subflow);
--		ssk =  mptcp_subflow_tcp_sock(subflow);
-+		ssk = mptcp_subflow_tcp_sock(subflow);
- 		if (!mptcp_subflow_active(subflow))
- 			continue;
- 
-@@ -1664,17 +1668,29 @@ struct sock *mptcp_subflow_get_send(struct mptcp_sock *msk)
- 				continue;
- 		}
- 
--		linger_time = div_u64((u64)READ_ONCE(ssk->sk_wmem_queued) << 32, pace);
--		if (linger_time < send_info[backup].linger_time) {
--			send_info[backup].ssk = ssk;
--			send_info[backup].linger_time = linger_time;
-+		linger_time = div_u64((u64)READ_ONCE(ssk->sk_wmem_queued) << 32,
-+				      pace);
-+		if (linger_time < send_info[mode][avoid].linger_time) {
-+			send_info[mode][avoid].ssk = ssk;
-+			send_info[mode][avoid].linger_time = linger_time;
- 		}
- 	}
- 	__mptcp_set_timeout(sk, tout);
- 
--	/* pick the best backup if no other subflow is active */
--	if (!nr_active)
--		send_info[SSK_MODE_ACTIVE].ssk = send_info[SSK_MODE_BACKUP].ssk;
-+	/* Use backup subflows only if no non-backup subflow is active. */
-+	if (!nr_active) {
-+		for (j = 0; j < 2; ++j)
-+			send_info[SSK_MODE_ACTIVE][j] =
-+				send_info[SSK_MODE_BACKUP][j];
-+	}
+ #include <linux/ip.h>
+ #include <netinet/udp.h>
+-#include <netinet/tcp.h>
+ #include <net/if.h>
++#include "../../../../include/uapi/linux/mptcp.h"
 +
-+	/*
-+	 * Prefer non-avoided subflows within the selected active/backup
-+	 * class. Use avoided subflows only when no preferred candidate exists.
-+	 */
-+	ssk = send_info[SSK_MODE_ACTIVE][0].ssk;
-+	if (!ssk)
-+		ssk = send_info[SSK_MODE_ACTIVE][1].ssk;
++#ifndef SOL_MPTCP
++#define SOL_MPTCP 284
++#endif
  
- 	/* According to the blest algorithm, to avoid HoL blocking for the
- 	 * faster flow, we need to:
-@@ -1687,7 +1703,6 @@ struct sock *mptcp_subflow_get_send(struct mptcp_sock *msk)
- 	 * the queued mem, which basically ensure the above. We just need
- 	 * to check that subflow has a non empty cwin.
- 	 */
--	ssk = send_info[SSK_MODE_ACTIVE].ssk;
- 	if (!ssk || !sk_stream_memory_free(ssk))
- 		return NULL;
- 
-@@ -2568,37 +2583,50 @@ static void mptcp_tout_timer(struct timer_list *t)
-  */
- struct sock *mptcp_subflow_get_retrans(struct mptcp_sock *msk)
- {
--	struct sock *backup = NULL, *pick = NULL;
-+	struct sock *backup[2] = {};
-+	struct sock *pick[2] = {};
- 	struct mptcp_subflow_context *subflow;
- 	int min_stale_count = INT_MAX;
- 
- 	mptcp_for_each_subflow(msk, subflow) {
- 		struct sock *ssk = mptcp_subflow_tcp_sock(subflow);
-+		bool avoid = READ_ONCE(subflow->avoid);
- 
- 		if (!__mptcp_subflow_active(subflow))
- 			continue;
- 
- 		/* still data outstanding at TCP level? skip this */
- 		if (!tcp_rtx_and_write_queues_empty(ssk)) {
--			min_stale_count = min_t(int, min_stale_count, subflow->stale_count);
-+			min_stale_count = min_t(int, min_stale_count,
-+						subflow->stale_count);
- 			continue;
- 		}
- 
- 		if (subflow->backup || subflow->request_bkup) {
--			if (!backup)
--				backup = ssk;
-+			if (!backup[avoid])
-+				backup[avoid] = ssk;
- 			continue;
- 		}
- 
--		if (!pick)
--			pick = ssk;
-+		if (!pick[avoid])
-+			pick[avoid] = ssk;
- 	}
- 
--	if (pick)
--		return pick;
-+	/* Prefer non-avoided non-backup subflows. */
-+	if (pick[0])
-+		return pick[0];
-+	if (pick[1])
-+		return pick[1];
-+
-+	/* Use backup only if there are no progresses anywhere. */
-+	if (min_stale_count > 1) {
-+		if (backup[0])
-+			return backup[0];
-+		if (backup[1])
-+			return backup[1];
-+	}
- 
--	/* use backup only if there are no progresses anywhere */
--	return min_stale_count > 1 ? backup : NULL;
-+	return NULL;
+ #include "bpf_util.h"
+ #include "network_helpers.h"
+@@ -646,10 +653,65 @@ int get_socket_local_port(int sock_fd)
+ 	return -1;
  }
  
- bool __mptcp_retransmit_pending_data(struct sock *sk)
-diff --git a/net/mptcp/protocol.h b/net/mptcp/protocol.h
-index 9febcaf84762d465e0a6ea36f0f49e8e7f603e96..91da691e05bb5d3ccda9b9c8a8864138accf27cd 100644
---- a/net/mptcp/protocol.h
-+++ b/net/mptcp/protocol.h
-@@ -607,6 +607,7 @@ struct mptcp_subflow_context {
- 		__unused : 9;
- 	bool	data_avail;
- 	bool	scheduled;
-+	bool	avoid;		    /* pkt scheduler: skip subflow if possible */
- 	bool	pm_listener;	    /* a listener managed by the kernel PM? */
- 	bool	fully_established;  /* path validated */
- 	bool	close_event_done;   /* has done the post-closed part,
-@@ -935,6 +936,8 @@ static inline bool __mptcp_subflow_active(struct mptcp_subflow_context *subflow)
- 
- void mptcp_subflow_set_active(struct mptcp_subflow_context *subflow);
- 
-+void mptcp_subflow_set_avoid(struct mptcp_subflow_context *subflow, u32 avoid);
-+
- bool mptcp_subflow_active(struct mptcp_subflow_context *subflow);
- 
- void mptcp_subflow_drop_ctx(struct sock *ssk);
-diff --git a/net/mptcp/sched.c b/net/mptcp/sched.c
-index 1e59072d478c9b52c7f7b60431b589f6ca3abe65..8caa8e547337fc9b5f0e229138e24c386018fd34 100644
---- a/net/mptcp/sched.c
-+++ b/net/mptcp/sched.c
-@@ -165,13 +165,68 @@ void mptcp_subflow_set_scheduled(struct mptcp_subflow_context *subflow,
- 	WRITE_ONCE(subflow->scheduled, scheduled);
- }
- 
--int mptcp_sched_get_send(struct mptcp_sock *msk)
-+__bpf_kfunc void mptcp_subflow_set_avoid(struct mptcp_subflow_context *subflow,
-+					 u32 avoid)
-+{
-+	WRITE_ONCE(subflow->avoid, !!avoid);
-+}
-+
-+enum mptcp_sched_subflow_state {
-+	MPTCP_SCHED_SUBFLOW_NONE,
-+	MPTCP_SCHED_SUBFLOW_AVOIDED_ONLY,
-+	MPTCP_SCHED_SUBFLOW_ELIGIBLE,
++/* Kernel TCP_INFO layout through tcpi_bytes_sent. */
++struct mptcp_tcp_info {
++	__u8 tcpi_state;
++	__u8 tcpi_ca_state;
++	__u8 tcpi_retransmits;
++	__u8 tcpi_probes;
++	__u8 tcpi_backoff;
++	__u8 tcpi_options;
++	__u8 tcpi_snd_wscale : 4, tcpi_rcv_wscale : 4;
++	__u8 tcpi_delivery_rate_app_limited : 1,
++	     tcpi_fastopen_client_fail : 2;
++	__u32 tcpi_rto;
++	__u32 tcpi_ato;
++	__u32 tcpi_snd_mss;
++	__u32 tcpi_rcv_mss;
++	__u32 tcpi_unacked;
++	__u32 tcpi_sacked;
++	__u32 tcpi_lost;
++	__u32 tcpi_retrans;
++	__u32 tcpi_fackets;
++	__u32 tcpi_last_data_sent;
++	__u32 tcpi_last_ack_sent;
++	__u32 tcpi_last_data_recv;
++	__u32 tcpi_last_ack_recv;
++	__u32 tcpi_pmtu;
++	__u32 tcpi_rcv_ssthresh;
++	__u32 tcpi_rtt;
++	__u32 tcpi_rttvar;
++	__u32 tcpi_snd_ssthresh;
++	__u32 tcpi_snd_cwnd;
++	__u32 tcpi_advmss;
++	__u32 tcpi_reordering;
++	__u32 tcpi_rcv_rtt;
++	__u32 tcpi_rcv_space;
++	__u32 tcpi_total_retrans;
++	__u64 tcpi_pacing_rate;
++	__u64 tcpi_max_pacing_rate;
++	__u64 tcpi_bytes_acked;
++	__u64 tcpi_bytes_received;
++	__u32 tcpi_segs_out;
++	__u32 tcpi_segs_in;
++	__u32 tcpi_notsent_bytes;
++	__u32 tcpi_min_rtt;
++	__u32 tcpi_data_segs_in;
++	__u32 tcpi_data_segs_out;
++	__u64 tcpi_delivery_rate;
++	__u64 tcpi_busy_time;
++	__u64 tcpi_rwnd_limited;
++	__u64 tcpi_sndbuf_limited;
++	__u32 tcpi_delivered;
++	__u32 tcpi_delivered_ce;
++	__u64 tcpi_bytes_sent;
 +};
 +
-+static enum mptcp_sched_subflow_state
-+mptcp_sched_get_subflow_state(struct mptcp_sock *msk)
- {
- 	struct mptcp_subflow_context *subflow;
-+	bool avoided = false;
-+	bool eligible = false;
+ struct send_recv_arg {
+ 	int		fd;
+ 	uint32_t	bytes;
+ 	int		stop;
++	struct mptcp_test_stats *stats;
+ };
+ 
+ static void *send_recv_server(void *arg)
+@@ -691,22 +753,92 @@ static void *send_recv_server(void *arg)
+ 	}
+ 
+ done:
+-	if (fd >= 0)
++	if (fd >= 0) {
++		if (a->stats && !err) {
++			struct mptcp_full_info mfi = {};
++			struct mptcp_subflow_info sfinfo[MAX_MPTCP_TEST_SUBFLOWS] = {};
++			struct mptcp_tcp_info tcp_info[MAX_MPTCP_TEST_SUBFLOWS] = {};
 +
-+	mptcp_for_each_subflow(msk, subflow) {
-+		if (!READ_ONCE(subflow->scheduled))
-+			continue;
++			size_t tcp_info_size = offsetof(struct mptcp_tcp_info, tcpi_bytes_sent) +
 +
-+		if (READ_ONCE(subflow->avoid))
-+			avoided = true;
-+		else
-+			eligible = true;
-+	}
++				       sizeof(tcp_info[0].tcpi_bytes_sent);
++			socklen_t optlen = sizeof(mfi);
++			unsigned int i;
 +
-+	if (eligible && avoided) {
-+		mptcp_for_each_subflow(msk, subflow) {
-+			if (READ_ONCE(subflow->scheduled) &&
-+			    READ_ONCE(subflow->avoid))
-+				mptcp_subflow_set_scheduled(subflow, false);
++			mfi.size_tcpinfo_user = sizeof(tcp_info[0]);
++			mfi.size_sfinfo_user = sizeof(sfinfo[0]);
++			mfi.size_arrays_user = MAX_MPTCP_TEST_SUBFLOWS;
++			mfi.subflow_info = (uintptr_t)sfinfo;
++			mfi.tcp_info = (uintptr_t)tcp_info;
++
++			if (getsockopt(fd, SOL_MPTCP, MPTCP_FULL_INFO,
++				       &mfi, &optlen)) {
++				int saved_errno = errno;
++
++				err = -saved_errno;
++			} else if (mfi.num_subflows > MAX_MPTCP_TEST_SUBFLOWS) {
++				err = -E2BIG;
++			} else if (mfi.size_tcpinfo_kernel < tcp_info_size ||
++				   mfi.size_sfinfo_kernel < sizeof(sfinfo[0])) {
++				err = -EINVAL;
++			} else {
++				a->stats->num_subflows = mfi.num_subflows;
++
++				for (i = 0; i < mfi.num_subflows; i++) {
++					struct mptcp_subflow_test_stats *stats =
++						&a->stats->subflows[i];
++					int family = sfinfo[i].addrs.sa_family;
++
++					switch (family) {
++					case AF_INET:
++						memcpy(&stats->local_addr,
++						       &sfinfo[i].addrs.sin_local,
++						       sizeof(struct sockaddr_in));
++						memcpy(&stats->remote_addr,
++						       &sfinfo[i].addrs.sin_remote,
++						       sizeof(struct sockaddr_in));
++						break;
++					case AF_INET6:
++						memcpy(&stats->local_addr,
++						       &sfinfo[i].addrs.sin6_local,
++						       sizeof(struct sockaddr_in6));
++						memcpy(&stats->remote_addr,
++						       &sfinfo[i].addrs.sin6_remote,
++						       sizeof(struct sockaddr_in6));
++						break;
++					default:
++						err = -EAFNOSUPPORT;
++						break;
++					}
++
++					if (err)
++						break;
++
++					stats->bytes_sent = tcp_info[i].tcpi_bytes_sent;
++				}
++			}
 +		}
++
+ 		close(fd);
 +	}
 +
-+	if (eligible)
-+		return MPTCP_SCHED_SUBFLOW_ELIGIBLE;
+ 	if (err) {
+ 		WRITE_ONCE(a->stop, 1);
+ 		return ERR_PTR(err);
+ 	}
 +
-+	return avoided ? MPTCP_SCHED_SUBFLOW_AVOIDED_ONLY :
-+		MPTCP_SCHED_SUBFLOW_NONE;
+ 	return NULL;
+ }
+ 
+-int send_recv_data(int lfd, int fd, uint32_t total_bytes)
++static int __send_recv_data(int lfd, int fd, uint32_t total_bytes,
++			    struct mptcp_test_stats *stats)
+ {
+ 	ssize_t nr_recv = 0, bytes = 0;
+ 	struct send_recv_arg arg = {
+ 		.fd	= lfd,
+ 		.bytes	= total_bytes,
+ 		.stop	= 0,
++		.stats	= stats,
+ 	};
+ 	pthread_t srv_thread;
+ 	void *thread_ret;
+@@ -739,15 +871,37 @@ int send_recv_data(int lfd, int fd, uint32_t total_bytes)
+ 	}
+ 
+ 	WRITE_ONCE(arg.stop, 1);
+-	pthread_join(srv_thread, &thread_ret);
+-	if (IS_ERR(thread_ret)) {
+-		log_err("Failed in thread_ret %ld", PTR_ERR(thread_ret));
+-		err = err ? : PTR_ERR(thread_ret);
++	{
++		int join_err;
++
++		join_err = pthread_join(srv_thread, &thread_ret);
++		if (join_err) {
++			log_err("Failed to join server thread: %d", join_err);
++			err = err ? : -join_err;
++		} else if (IS_ERR(thread_ret)) {
++			log_err("Failed in thread_ret %ld", PTR_ERR(thread_ret));
++			err = err ? : PTR_ERR(thread_ret);
++		}
+ 	}
+ 
+ 	return err;
+ }
+ 
++int send_recv_data(int lfd, int fd, uint32_t total_bytes)
++{
++	return __send_recv_data(lfd, fd, total_bytes, NULL);
 +}
 +
-+static void mptcp_sched_clear_scheduled(struct mptcp_sock *msk)
++int send_recv_data_with_mptcp_stats(int lfd, int fd, uint32_t total_bytes,
++				    struct mptcp_test_stats *stats)
++{
++	if (!stats)
++		return -EINVAL;
++
++	memset(stats, 0, sizeof(*stats));
++	return __send_recv_data(lfd, fd, total_bytes, stats);
++}
++
+ int tc_prog_attach(const char *dev, int ingress_fd, int egress_fd)
+ {
+ 	int ifindex, ret;
+diff --git a/tools/testing/selftests/bpf/network_helpers.h b/tools/testing/selftests/bpf/network_helpers.h
+index c7a1fd119e3778a88302981b9d0aa70a4406fff5..8f23528672e1cb65a4a61db1496d89be28a796e0 100644
+--- a/tools/testing/selftests/bpf/network_helpers.h
++++ b/tools/testing/selftests/bpf/network_helpers.h
+@@ -102,6 +102,22 @@ struct nstoken;
+ struct nstoken *open_netns(const char *name);
+ void close_netns(struct nstoken *token);
+ int send_recv_data(int lfd, int fd, uint32_t total_bytes);
++
++#define MAX_MPTCP_TEST_SUBFLOWS 8
++
++struct mptcp_subflow_test_stats {
++	struct sockaddr_storage local_addr;
++	struct sockaddr_storage remote_addr;
++	__u64 bytes_sent;
++};
++
++struct mptcp_test_stats {
++	__u32 num_subflows;
++	struct mptcp_subflow_test_stats subflows[MAX_MPTCP_TEST_SUBFLOWS];
++};
++
++int send_recv_data_with_mptcp_stats(int lfd, int fd, uint32_t total_bytes,
++				    struct mptcp_test_stats *stats);
+ int make_netns(const char *name);
+ int remove_netns(const char *name);
+ 
+diff --git a/tools/testing/selftests/bpf/prog_tests/mptcp.c b/tools/testing/selftests/bpf/prog_tests/mptcp.c
+index d77c9f8c53c75ea57c34ecb84648bb8c15ac9485..b0ce54486b54f2e764ee528765c14562ce9c2a1c 100644
+--- a/tools/testing/selftests/bpf/prog_tests/mptcp.c
++++ b/tools/testing/selftests/bpf/prog_tests/mptcp.c
+@@ -3,6 +3,7 @@
+ /* Copyright (c) 2022, SUSE. */
+ 
+ #include <linux/const.h>
++#include <arpa/inet.h>
+ #include <netinet/in.h>
+ #include <test_progs.h>
+ #include <unistd.h>
+@@ -18,6 +19,7 @@
+ #include "mptcp_bpf_rr.skel.h"
+ #include "mptcp_bpf_red.skel.h"
+ #include "mptcp_bpf_burst.skel.h"
++#include "mptcp_bpf_avoid.skel.h"
+ 
+ #define NS_TEST "mptcp_ns"
+ #define ADDR_1	"10.0.1.1"
+@@ -648,20 +650,37 @@ static int sched_init(char *flags, char *sched)
+ 	return -1;
+ }
+ 
+-static int ss_search(char *src, char *dst, char *port, char *keyword)
++static bool has_bytes_sent_on_path(const struct mptcp_test_stats *stats,
++				   const char *src, const char *dst)
+ {
+-	return SYS_NOFAIL("ip netns exec %s ss -enita src %s dst %s %s %d | grep -q '%s'",
+-			  NS_TEST, src, dst, port, PORT_1, keyword);
+-}
++	struct in_addr expected_src, expected_dst;
++	unsigned int i;
++
++	if (inet_pton(AF_INET, src, &expected_src) != 1 ||
++	    inet_pton(AF_INET, dst, &expected_dst) != 1)
++		return false;
++
++	for (i = 0; i < stats->num_subflows; i++) {
++		const struct sockaddr_in *sin_local =
++			(const struct sockaddr_in *)&stats->subflows[i].local_addr;
++		const struct sockaddr_in *sin_remote =
++			(const struct sockaddr_in *)&stats->subflows[i].remote_addr;
++
++		if (sin_local->sin_family == AF_INET &&
++		    sin_remote->sin_family == AF_INET &&
++		    sin_local->sin_addr.s_addr == expected_src.s_addr &&
++		    sin_remote->sin_addr.s_addr == expected_dst.s_addr &&
++		    stats->subflows[i].bytes_sent > 0)
++			return true;
++	}
+ 
+-static int has_bytes_sent(char *dst)
+-{
+-	return ss_search(ADDR_1, dst, "sport", "bytes_sent:");
++	return false;
+ }
+ 
+ static void send_data_and_verify(char *sched, bool addr1, bool addr2)
+ {
+ 	struct timespec start, end;
++	struct mptcp_test_stats stats = {};
+ 	int server_fd, client_fd;
+ 	unsigned int delta_ms;
+ 
+@@ -676,8 +695,9 @@ static void send_data_and_verify(char *sched, bool addr1, bool addr2)
+ 	if (clock_gettime(CLOCK_MONOTONIC, &start) < 0)
+ 		goto fail;
+ 
+-	if (!ASSERT_OK(send_recv_data(server_fd, client_fd, total_bytes),
+-		       "send_recv_data"))
++	if (!ASSERT_OK(send_recv_data_with_mptcp_stats(server_fd, client_fd,
++						       total_bytes, &stats),
++		       "send_recv_data_with_mptcp_stats"))
+ 		goto fail;
+ 
+ 	if (clock_gettime(CLOCK_MONOTONIC, &end) < 0)
+@@ -686,14 +706,30 @@ static void send_data_and_verify(char *sched, bool addr1, bool addr2)
+ 	delta_ms = (end.tv_sec - start.tv_sec) * 1000 + (end.tv_nsec - start.tv_nsec) / 1000000;
+ 	printf("%s: %u ms\n", sched, delta_ms);
+ 
++	if (!ASSERT_GE(stats.num_subflows, 2, "two subflows established")) {
++		close(client_fd);
++		goto fail;
++	}
++
++	if (!ASSERT_LE(stats.num_subflows, MAX_MPTCP_TEST_SUBFLOWS,
++		       "subflow count within stats capacity")) {
++		close(client_fd);
++		goto fail;
++	}
++
+ 	if (addr1)
+-		CHECK(has_bytes_sent(ADDR_1), sched, "should have bytes_sent on addr1\n");
++		CHECK(!has_bytes_sent_on_path(&stats, ADDR_1, ADDR_1), sched,
++		      "should have bytes_sent on addr1\n");
+ 	else
+-		CHECK(!has_bytes_sent(ADDR_1), sched, "shouldn't have bytes_sent on addr1\n");
++		CHECK(has_bytes_sent_on_path(&stats, ADDR_1, ADDR_1), sched,
++		      "shouldn't have bytes_sent on addr1\n");
++
+ 	if (addr2)
+-		CHECK(has_bytes_sent(ADDR_2), sched, "should have bytes_sent on addr2\n");
++		CHECK(!has_bytes_sent_on_path(&stats, ADDR_1, ADDR_2), sched,
++		      "should have bytes_sent on addr2\n");
+ 	else
+-		CHECK(!has_bytes_sent(ADDR_2), sched, "shouldn't have bytes_sent on addr2\n");
++		CHECK(has_bytes_sent_on_path(&stats, ADDR_1, ADDR_2), sched,
++		      "shouldn't have bytes_sent on addr2\n");
+ 
+ 	close(client_fd);
+ fail:
+@@ -820,6 +856,18 @@ static void test_burst(void)
+ 	mptcp_bpf_burst__destroy(skel);
+ }
+ 
++static void test_avoid(void)
++{
++	struct mptcp_bpf_avoid *skel;
++
++	skel = mptcp_bpf_avoid__open_and_load();
++	if (!ASSERT_OK_PTR(skel, "open_and_load: avoid"))
++		return;
++
++	test_bpf_sched(skel->maps.avoid, "avoid", WITH_DATA, WITHOUT_DATA);
++	mptcp_bpf_avoid__destroy(skel);
++}
++
+ void test_mptcp(void)
+ {
+ 	if (test__start_subtest("base"))
+@@ -842,4 +890,6 @@ void test_mptcp(void)
+ 		test_red();
+ 	if (test__start_subtest("burst"))
+ 		test_burst();
++	if (test__start_subtest("avoid"))
++		test_avoid();
+ }
+diff --git a/tools/testing/selftests/bpf/progs/mptcp_bpf_avoid.c b/tools/testing/selftests/bpf/progs/mptcp_bpf_avoid.c
+new file mode 100644
+index 0000000000000000000000000000000000000000..1d79a4d8261302619eae98b74d50c21c201b941c
+--- /dev/null
++++ b/tools/testing/selftests/bpf/progs/mptcp_bpf_avoid.c
+@@ -0,0 +1,87 @@
++// SPDX-License-Identifier: GPL-2.0
++/* Copyright (c) 2026, MPTCP. */
++
++#include "mptcp_bpf.h"
++#include <bpf/bpf_tracing.h>
++
++extern bool mptcp_subflow_active(struct mptcp_subflow_context *subflow) __ksym;
++extern void mptcp_subflow_set_avoid(struct mptcp_subflow_context *subflow,
++				    u32 avoid) __ksym;
++
++char _license[] SEC("license") = "GPL";
++
++struct mptcp_avoid_storage {
++	bool avoid_marked;
++};
++
++struct {
++	__uint(type, BPF_MAP_TYPE_SK_STORAGE);
++	__uint(map_flags, BPF_F_NO_PREALLOC);
++	__type(key, int);
++	__type(value, struct mptcp_avoid_storage);
++} mptcp_avoid_map SEC(".maps");
++
++SEC("struct_ops")
++void BPF_PROG(mptcp_sched_avoid_init, struct mptcp_sock *msk)
++{
++	bpf_sk_storage_get(&mptcp_avoid_map, msk, 0,
++			   BPF_LOCAL_STORAGE_GET_F_CREATE);
++}
++
++SEC("struct_ops")
++void BPF_PROG(mptcp_sched_avoid_release, struct mptcp_sock *msk)
++{
++	bpf_sk_storage_delete(&mptcp_avoid_map, msk);
++}
++
++SEC("struct_ops")
++int BPF_PROG(bpf_avoid_get_send, struct mptcp_sock *msk)
 +{
 +	struct mptcp_subflow_context *subflow;
++	struct mptcp_subflow_context *first = NULL;
++	struct mptcp_avoid_storage *ptr;
++	bool scheduled = false;
 +
-+	mptcp_for_each_subflow(msk, subflow) {
-+		if (READ_ONCE(subflow->scheduled))
-+			mptcp_subflow_set_scheduled(subflow, false);
++	ptr = bpf_sk_storage_get(&mptcp_avoid_map, msk, 0,
++				 BPF_LOCAL_STORAGE_GET_F_CREATE);
++	if (!ptr)
++		return -1;
++
++	/*
++	 * Mark the second subflow as avoided once, but deliberately
++	 * continue scheduling it when active. Core scheduling logic
++	 * should filter it when a non-avoided subflow is also scheduled.
++	 */
++	bpf_for_each(mptcp_subflow, subflow, (struct sock *)msk) {
++		if (!first) {
++			first = subflow;
++			continue;
++		}
++
++		if (!ptr->avoid_marked) {
++			/* Test normalization of non-boolean values by the kfunc. */
++			mptcp_subflow_set_avoid(subflow, 42);
++			ptr->avoid_marked = true;
++		}
++
++		if (mptcp_subflow_active(subflow)) {
++			mptcp_subflow_set_scheduled(subflow, true);
++			scheduled = true;
++		}
 +	}
++
++	if (first && mptcp_subflow_active(first)) {
++		mptcp_subflow_set_scheduled(first, true);
++		scheduled = true;
++	}
++
++	return scheduled ? 0 : -1;
 +}
 +
-+int mptcp_sched_get_send(struct mptcp_sock *msk)
-+{
-+	enum mptcp_sched_subflow_state state;
-+	int err;
- 
- 	msk_owned_by_me(msk);
- 
--	/* the following check is moved out of mptcp_subflow_get_send */
-+	/* Fallback uses the first subflow as a plain TCP socket. */
- 	if (__mptcp_check_fallback(msk)) {
- 		if (msk->first &&
- 		    __tcp_can_send(msk->first) &&
-@@ -182,34 +237,82 @@ int mptcp_sched_get_send(struct mptcp_sock *msk)
- 		return -EINVAL;
- 	}
- 
--	mptcp_for_each_subflow(msk, subflow) {
--		if (READ_ONCE(subflow->scheduled))
--			return 0;
-+	state = mptcp_sched_get_subflow_state(msk);
-+	if (state == MPTCP_SCHED_SUBFLOW_ELIGIBLE)
-+		return 0;
-+
-+	if (state == MPTCP_SCHED_SUBFLOW_AVOIDED_ONLY) {
-+		mptcp_sched_clear_scheduled(msk);
-+		return mptcp_sched_default_get_send(msk);
- 	}
- 
- 	if (msk->sched == &mptcp_sched_default || !msk->sched)
-+		err = mptcp_sched_default_get_send(msk);
-+	else
-+		err = msk->sched->get_send(msk);
-+
-+	state = mptcp_sched_get_subflow_state(msk);
-+	if (state == MPTCP_SCHED_SUBFLOW_ELIGIBLE)
-+		return 0;
-+
-+	if (state == MPTCP_SCHED_SUBFLOW_AVOIDED_ONLY) {
-+		if (err) {
-+			mptcp_sched_clear_scheduled(msk);
-+			return err;
-+		}
-+
-+		if (msk->sched == &mptcp_sched_default || !msk->sched)
-+			return 0;
-+
-+		mptcp_sched_clear_scheduled(msk);
- 		return mptcp_sched_default_get_send(msk);
--	return msk->sched->get_send(msk);
-+	}
-+
-+	return err ?: -EINVAL;
- }
- 
- int mptcp_sched_get_retrans(struct mptcp_sock *msk)
- {
--	struct mptcp_subflow_context *subflow;
-+	enum mptcp_sched_subflow_state state;
-+	int err;
- 
- 	msk_owned_by_me(msk);
- 
--	/* the following check is moved out of mptcp_subflow_get_retrans */
- 	if (__mptcp_check_fallback(msk))
- 		return -EINVAL;
- 
--	mptcp_for_each_subflow(msk, subflow) {
--		if (READ_ONCE(subflow->scheduled))
--			return 0;
-+	state = mptcp_sched_get_subflow_state(msk);
-+	if (state == MPTCP_SCHED_SUBFLOW_ELIGIBLE)
-+		return 0;
-+
-+	if (state == MPTCP_SCHED_SUBFLOW_AVOIDED_ONLY) {
-+		mptcp_sched_clear_scheduled(msk);
-+		return mptcp_sched_default_get_retrans(msk);
- 	}
- 
- 	if (msk->sched == &mptcp_sched_default || !msk->sched)
-+		err = mptcp_sched_default_get_retrans(msk);
-+	else if (msk->sched->get_retrans)
-+		err = msk->sched->get_retrans(msk);
-+	else
-+		err = msk->sched->get_send(msk);
-+
-+	state = mptcp_sched_get_subflow_state(msk);
-+	if (state == MPTCP_SCHED_SUBFLOW_ELIGIBLE)
-+		return 0;
-+
-+	if (state == MPTCP_SCHED_SUBFLOW_AVOIDED_ONLY) {
-+		if (err) {
-+			mptcp_sched_clear_scheduled(msk);
-+			return err;
-+		}
-+
-+		if (msk->sched == &mptcp_sched_default || !msk->sched)
-+			return 0;
-+
-+		mptcp_sched_clear_scheduled(msk);
- 		return mptcp_sched_default_get_retrans(msk);
--	if (msk->sched->get_retrans)
--		return msk->sched->get_retrans(msk);
--	return msk->sched->get_send(msk);
-+	}
-+
-+	return err ?: -EINVAL;
- }
++SEC(".struct_ops.link")
++struct mptcp_sched_ops avoid = {
++	.init		= (void *)mptcp_sched_avoid_init,
++	.release	= (void *)mptcp_sched_avoid_release,
++	.get_send	= (void *)bpf_avoid_get_send,
++	.name		= "bpf_avoid",
++};
