@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798023983;
-	b=B1ZPII4oiLYDFcHeyx1g4t7TqzTq4PDu3HJmn18a7STH4mrKzWZU+FiZgaI4HocCrP1V
-	 p34ezOrLDB6WP7cqDJM1nHv9rQvZQl6+KPX8YFvVrYu4QVF9o2CU9vrwiQXrAHlh2bPyX
-	 Z9gC0PhYBQe+0+XLEg5MPdvOvajsuXX4yqNQYEY0PVtymIK+emuVFg2rKkQ8T8vKKBQ2G
-	 M/xIhD++33Otri5F7g4Hmq8vvF2h9iA5PXKrbr/pQJTHrft02MBjolxa+N7/rzUArnYYL
-	 IBTlEpMbDwKzIBwwYlepyPyI22NrhxEl0HZld1zDzNyskmZ+KAGPNWXnmi9ca54JbOw==
+	t=1798023984;
+	b=fvCCbgVurceHoSOn53oN86avRznF7hlBIRiq4dVqUoYfgyvbGY7yiYsoXxEV/dDqT3By
+	 TCR6agxMsr3mBtqpOvpUs2MRB1Sjt9zx9Cc4EsZ0q4oBPJ1VcmVEWPPvdDamPKWRwXdjN
+	 LzaEuRaj1fn+uop/hSj2MPhkSYifYNOa66lIYuH6ek+GFYL1tRPIYtlpt3rR+0JpHOU4s
+	 ERdbJpsVE+lrl+trgGeN/u7RhvRuw1STzsFVRxDdDd7XZQwRrU3BuZFyu+YZYHv7oz1Hn
+	 JZoRo0xKXtQHGMut/rcEHYIWTB+B2pvGgwCCjYRrCGRXRBDhwL7au5pLWjgvNO0loeA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798023983;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798023984;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=j8EGtdS+kpW3K+/4mv4LiiB6YoD+HM+XjmhKqjH5q+I=;
-	b=Au8ioenlOv9Z3VoRmj181rhwm1Y/SE7DVDBHZNy35df95za3v0Wf5DHG0jQcqNIDz5Pw
-	 /nMcxglE7kuZAtuNg7Vdj1zBbXKggCcp+znAC2ZvX6xIwWcYdqOZOmoUwV+h0ac8Lu7++
-	 1Lp6xtNSRKdJ5m2Agi6gTtCP4fJNeRoobNyU/xvxdPvJuZkWkBXVupdse4tAdmL21qnV0
-	 z0X9jswM0LHZy2oyVvX9mULt5xu8NryXttnb/6MJ0SVBXJHx6BVYHnFRjUt3+U3Pwctml
-	 qJku6fckrem2F/ndXOUPUoMP+gbLgSFoPBJcV2q/L97cFWTAPFTIhyzMA0o1+GX3Xjw==
+	bh=TfNvo2tpr0x2TWQQwDtazrGU7k82eT4wUtr88306AzI=;
+	b=FigJRHPz6YuqZo3wsTJ760fjVjlCjwd89a4+M3oJnbxtjn+Hiop5jstLgf/+LgXImL3A
+	 Eo78B0Ir24AXQQBpTL9oxmdoXgaL/B5W4Pzss/hVPLWvhAfW3o9/0zPginBtxzLtNDw4C
+	 DJs9Vxot5O48lUcKhIh9WwF5rcGSwW2rGG7/wwZa6mCnjOnuM21xYKDyMqPjfLmFJ4Vhb
+	 d0Hz+SOzcdlYrpgwFNmqKgt2UxzlhrduOAHtTAaODF2QzcoTgl5DkUI0kdwlw2gcdi0Vk
+	 S4xk1j+B9P/ucirhGdnoTaOgIUyoZDO/AltdIvgzCzQs239GGu6IJ8wDmYKklNm6gbw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kfLh7rOe;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IBWNNZfj;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BD8F606A31A
-	for <mptcp@lists.linux.dev>; Wed, 23 Dec 2026 11:06:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 817E1606A31A
+	for <mptcp@lists.linux.dev>; Wed, 23 Dec 2026 11:06:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kfLh7rOe
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7298D1F000DB;
-	Wed, 23 Dec 2026 11:06:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IBWNNZfj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 914641F000DB;
+	Wed, 23 Dec 2026 11:06:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798023983;
-	bh=j8EGtdS+kpW3K+/4mv4LiiB6YoD+HM+XjmhKqjH5q+I=;
+	s=k20260515; t=1798023984;
+	bh=TfNvo2tpr0x2TWQQwDtazrGU7k82eT4wUtr88306AzI=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=kfLh7rOez3qYWnVaHZWuRcl24DhY72SPQ5Ch8mIiAWwFxtUqLDW/IHz+uJRxjnsli
-	 vmlQWTq7df28tcfMGGDvr62BOo4y3I9lGIqmk9bTOLKSd00sbeThOB1oRyAHc+JJAo
-	 n0IJm1tKhuWF5kg7vXyQ6YF9w0LrSSij4clT14W2K2+/6Cg7tV+NZCACYUr46guTfx
-	 vyffjcc5Rxthuf9hpfHp+RzqtGMy3h3Ay6btCBW4dcTWQLd6R+rqiaefWtxAP1vALN
-	 ZFoTnggxOoV8RR6MGc8aNTWjPQUSebq0UzbDaPJ3bnnrfXd7ZD5x4hYnNA5SkzRROA
-	 gsNaFvUkiz62w==
+	b=IBWNNZfjHehebB8kcfISvasF5j6f/Lfk8FxAOmC90O0OfIJb410968QYtOCY1fv1K
+	 gbGS6FGjHjST71JdjBRd7Jib/AJZDYZxH16DilFgaTanGTEpD8arMpS/AiR+wEPxJg
+	 KJw81a3KyOBNUeZklt25IbFzw6vgHP+HuZ6XNNgrVZq0DmzIMTKjHBd+E1kry0Q1sd
+	 c7X7somie3s0J28Z+GAw1JpGbO7zwWbrJFTScOptESTi1CetpfM9tEx1JBiHmmg6qZ
+	 NkVqgTMx7nQ+OQ2hoR9Rbkd6DrUc7lkJyv6Xwe4jDzuwQd7sFLEFK0FWnR9B6+z3yt
+	 YpmigYl03fVVQ==
 From: "Matthieu Baerts (NGI0)" <matttbe@kernel.org>
-Date: Wed, 23 Dec 2026 12:05:21 +0100
-Subject: [PATCH mptcp-net mptcp-next v7 1/9] mptcp: pm: kernel: no endp
- used before fully estab
+Date: Wed, 23 Dec 2026 12:05:22 +0100
+Subject: [PATCH mptcp-next v7 2/9] mptcp: pm: stop ADD_ADDR rtx after a
+ fallback
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -55,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261223-mptcp-reset-mpj-early-v7-1-b2675bf64324@kernel.org>
+Message-Id: <20261223-mptcp-reset-mpj-early-v7-2-b2675bf64324@kernel.org>
 References: <20261223-mptcp-reset-mpj-early-v7-0-b2675bf64324@kernel.org>
 In-Reply-To: <20261223-mptcp-reset-mpj-early-v7-0-b2675bf64324@kernel.org>
 To: MPTCP Linux <mptcp@lists.linux.dev>
@@ -63,82 +63,65 @@ Cc: Chenguang Zhao <chenguang.zhao@linux.dev>,
  Gang Yan <gang.yan@linux.dev>, 
  "Matthieu Baerts (NGI0)" <matttbe@kernel.org>
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2826; i=matttbe@kernel.org;
- h=from:subject:message-id; bh=4B3x789vvo4JXElcmQ65d4rnh9cgNeYDzEYxW6Jk/e4=;
- b=owGbwMvMwCVWo/Th0Gd3rumMp9WSGLK1V6vu9HA5du9GxPP8Cza7Lxz8y3S39qee0wovzVjJu
- YZx/Kd/dpSyMIhxMciKKbJIt0Xmz3xexVvi5WcBM4eVCWQIAxenAExkiibD/+iXAlbz3ytMnXxk
- OtPm4+v4yj593JKYoKXEfyvP57bFtnuMDIcU3QoDTyuUP5+6RP2d5O0/69XdesN2zjzyf8FabzP
- TV9wA
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2165; i=matttbe@kernel.org;
+ h=from:subject:message-id; bh=qk/zyMn8bWMek/DuP7B99PWKTWmoTOtfDRVm7LlqlIA=;
+ b=owGbwMvMwCVWo/Th0Gd3rumMp9WSGLK1V6s57WTz2HxjPvvu6IkFFsE686pLF0dPT/PZkF/++
+ fRO1dU7O0pZGMS4GGTFFFmk2yLzZz6v4i3x8rOAmcPKBDKEgYtTACbSp8bI8Flm5bsu+SOJih53
+ At1tI/dKueiLtLqcZRA4bXRAec75GIb/VRUVV867cPU9vyJ4ptZqw9nFm5p/fgz4+aBFqcCiYuF
+ iHgA=
 X-Developer-Key: i=matttbe@kernel.org; a=openpgp;
  fpr=E8CB85F76877057A6E27F77AF6B7824F4269A073
 
-An ADD_ADDR can be received out of order before the connection is fully
-established, e.g. when the previous data packet from the peer has been
-lost. In this case, the in-kernel PM cannot create new subflows, but it
-was still marking some endpoints as used before trying: the 'subflow'
-ones in the C-flag case, or when they are also 'laminar'. They were then
-no longer used as expected for this connection, e.g. when receiving
-another ADD_ADDR in the C-flag case.
+After a fallback to TCP, a pending ADD_ADDR can no longer be sent, nor
+echoed by the peer. Its retransmission timer was not stopped: an ACK
+without the ADD_ADDR was sent the first time, then the timer was only
+rearmed, at each RTO, until the end of the connection.
 
-Only send the ADD_ADDR echo in this case: no subflows can be created at
-this point. The endpoints are looked at later, once the connection is
-fully established. The same goes for half-closed connections, where
-marking the endpoints as used was only visible in
-mptcpi_local_addr_used, except that the endpoint linked to the initial
-subflow is still looked at: an MP_PRIO might have to be sent.
+Stop the timer in this case, similar to what is done when the connection
+is closed.
 
 This issue has been found by an AI code review agent (Clashiko), while
 reviewing a patch skipping the connections not fully established when
-removing endpoints. It has been reproduced with Packetdrill in the
-C-flag case: no MP_JOIN was sent after receiving another ADD_ADDR, and
-'local_addr_used:1' was reported by ss on a half-closed connection.
+removing endpoints. It has been reproduced with Packetdrill, by sending
+data without MPTCP options to a server waiting for the ADD_ADDR echo: a
+kprobe showed that the timer was still firing after the fallback, and
+the extra ACK was visible:
 
-Note for the backports: in v6.12 and older, there is a conflict, because
-mptcp_mpc_endpoint_setup() is not called here, and the ACK is sent with
-mptcp_pm_nl_addr_send_ack(). Only the second check is then needed: it
-can simply be added right after this call, in pm_netlink.c in v6.6 and
-older.
+  add_addr_fallback.pkt:29: error handling packet: live packet field tcp_ack_seq: expected: 201 (0xc9) vs actual: 101 (0x65)
+  script packet:  1.210507 . 1:1(0) ack 201
+  actual packet:  0.377759 . 1:1(0) ack 101 win 1049
 
-Fixes: 4b1ff850e0c1 ("mptcp: pm: in-kernel: usable client side with C-flag")
+Note for the backports: the function has been renamed, and it is in
+pm_kernel.c in v6.12, and in pm_netlink.c in v6.6 and older.
+
+Fixes: ae66fb2ba6c3 ("mptcp: Do TCP fallback on early DSS checksum failure")
 Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
 ---
-For -net.
+For -next: the impact is limited to one extra ACK, and a useless timer.
 
 v7:
- - Still look at the endpoint linked to the initial subflow, e.g. to
-   send an MP_PRIO: later if not fully established yet, or directly if
-   half-closed. (Clashiko)
-v6:
- - Also skip half-closed connections. (Clashiko)
- - Comment: drop "yet": now also used after a fallback. (Clashiko)
+ - New, for an issue spotted by Clashiko, while reviewing patch 7.
+ - Note: "mptcp: pm: ADD_ADDR rtx: always stop the timer before freeing"
+   modifies the same function, but without conflicts.
 ---
- net/mptcp/pm_kernel.c | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+ net/mptcp/pm.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/net/mptcp/pm_kernel.c b/net/mptcp/pm_kernel.c
-index 5aa085009ecd..939225eb8aed 100644
---- a/net/mptcp/pm_kernel.c
-+++ b/net/mptcp/pm_kernel.c
-@@ -695,8 +695,19 @@ static void mptcp_pm_nl_add_addr_received(struct mptcp_sock *msk)
- 	remote = msk->pm.remote;
- 	mptcp_pm_announce_addr(msk, &remote, true);
- 	mptcp_pm_addr_send_ack(msk);
-+
-+	/* Not fully established: endpoints checked later, once it is */
-+	if (!READ_ONCE(msk->fully_established)) {
-+		WRITE_ONCE(msk->pm.work_pending, true);
-+		return;
-+	}
-+
- 	mptcp_mpc_endpoint_setup(msk);
+diff --git a/net/mptcp/pm.c b/net/mptcp/pm.c
+index ba4de4a7fd2b..7d6e02187f98 100644
+--- a/net/mptcp/pm.c
++++ b/net/mptcp/pm.c
+@@ -385,7 +385,9 @@ static void mptcp_pm_add_addr_timer(struct timer_list *timer)
+ 	pr_debug("msk=%p\n", msk);
  
-+	/* No subflows can be created: don't mark endpoints as used */
-+	if (!mptcp_is_fully_established(sk))
-+		return;
-+
- 	if (has_subflow_daddr(msk, &remote))
- 		return;
+ 	bh_lock_sock(sk);
+-	if (unlikely(inet_sk_state_load(sk) == TCP_CLOSE))
++	/* closed, or after a fallback: the ADD_ADDR can no longer be sent */
++	if (unlikely(inet_sk_state_load(sk) == TCP_CLOSE ||
++		     __mptcp_check_fallback(msk)))
+ 		goto out;
  
+ 	if (sock_owned_by_user(sk)) {
 
 -- 
 2.55.0
