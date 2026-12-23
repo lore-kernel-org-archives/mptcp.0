@@ -1,47 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798021106;
-	b=jKPJj2L4xMwx/ofxmBlTyKcgm6Iushd/UodMyJ7omcZWyx1wGeRiAvKOcizqog0Nd76H
-	 KaWAP+wq5evXTE3b5mpZMNpyF0Jq6Djns9KmTRkypWQ1QJSnDGB8ibL4jZ26lC+p5ZhZ5
-	 gwlylbMYjuE0PZRjrRK+o9ifFy2qFUeLd4zV1p+TJgDSlZruMBls0UiLc/fU2uwQ7+6KE
-	 gAhTf3phLN+7MHI2NCSsnOq02mv5OjMGkS5lZcDpNKis9MF9wvPPLrY7Mu5UzfFGxNIK9
-	 VIrRT1txW44HWvEK2+9yxp0Yi+fAKeY5BKqpKm2LrQ4oDhkCHHDCPQCVRzVcLNEGD3w==
+	t=1798023982;
+	b=WtflPFUUwgpP4MqiCY+xUfK1GfiFkDFSOLCdg/UUzQc4wn1k02OnJk8CnYoL+VGDivFz
+	 povZgJqy1E/WskMEzAZjpFQMWg36y/eo4YYJ4OOX7Efa0q0nXk0y8oIVXHj/D9HCdsW3h
+	 R41AAU1Ql1olJlDuEX7dV038Qz8ZMu7KnkgWk/zmrONhJToHaTsjAsErNAMcmoexnk2+C
+	 LCw/lv1lpRF5og/mHag7jDxmizCR2OJ33XlU2Mz6wJrhOn6nNTSIqWS+eMVlwvb7cs5Qq
+	 SfLMjrwRWG5GvOI84NtmAK88VJSImC59Bul1FAOt4b0awGh2dNUd0ChdZ+PIIRN2cCw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798021106;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:Content-Language:To:Cc:References:From:Autocrypt:Organization:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=vnibmCAFJX92mQWJXZMkr5Lyke+Fxq2U/Tft6I+Me+g=;
-	b=qkJI+RYUSHnlJzPQcKhzpIAykvu462zUuyK1AqFpQufCUNXoFlwz39drtPOXJO3kUyie
-	 n4qr+yxA1Afe4gMGxcDabxDB3x7avqz5RNmfPkZ1KMPzgI9os/W47JCBSawB1O4rx0yoD
-	 LFRqpx2Kiijps+A9NGWakBCsb9cXLk2L+qOTjzT4TDiDk0B0tRFk5rmzxRQRCPcioKzxi
-	 tjSBGOJ+l5m6lknGXjbCCHa88muqOA9CphaYXh5d8lNXfvbqgKZj8Bg5X95RjO44bT4eo
-	 Yh8mvDr8xZaWR/0ye+SiiBmmXDe0fdxVDaJPKjWkKJpLDburrxxKjfqwhGkgeDC0Rpw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798023982;
+	h=Received:DKIM-Signature:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=nfMJX1OZh5BdPCOaUeC6Fknv2KMNkWVUBK4tfG6yH5U=;
+	b=fSPPrQEAZ+3JusJGXxfrMD8HZ7mtXCzQHTj7Bk+/c/h5CCO10+dvIIBjogTGRrib6RST
+	 DvlYwGjJFzO4/kCFXfjl04MKaC4gtVWl6mwY6DXjpUP9bq9+5C7jTPvc5F0OiWeR8KP/l
+	 8bsvhUWq/814Px4kTxnocDRIy0iC1zAH1vNlOJ6cf4rA0mOF122y6yMYJsqTSAG2+MK1K
+	 S6rgWAUjWkyLxzHe3RAVISok1nt+JHAu8gMlhwsiKhQCpC8Djp3VIZbdDL57eV5i1JZ7p
+	 YRXWMTKsx5lQ4ew77lConJ8jBpkm3tc2Pg2aIbPuzRGA8zCElvumiktbUxNRgPjPetw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PfRtvjyi;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JJ7HJOfX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0214606A31A
-	for <mptcp@lists.linux.dev>; Wed, 23 Dec 2026 10:18:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88DD5606A31A
+	for <mptcp@lists.linux.dev>; Wed, 23 Dec 2026 11:06:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PfRtvjyi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8CAB21F000D9;
-	Wed, 23 Dec 2026 10:18:24 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JJ7HJOfX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 531521F000D9;
+	Wed, 23 Dec 2026 11:06:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798021105;
-	bh=vnibmCAFJX92mQWJXZMkr5Lyke+Fxq2U/Tft6I+Me+g=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=PfRtvjyirfhlRF9N53JmBewSgB9r9bPy8A9vVoqvsnm4HMCGaP+Nmz7moYCMC8q3c
-	 vvcopx657BezeBZQ98Ek3k5nIQDeuRIa7cRGDiAEyKHVFlcRy7ovZVHXdLISoQsJaN
-	 ibeLgrLSuApqPjrh/J21GRJe/ZpGKgKHw0STahmNcmhom5Nd73Vp8VVqayD2QrNlau
-	 iTesBItAH+Tv+5IqRMpLOZly2Zz1Zr7XOcBIsAruRQS33uXnFA83YpjOm1T7BtyBSp
-	 /B4F+rQ4e8t6DLX3q6Ph1UDMNEgVtvCDF+tx9+vdrpRAquB6zEE4mVsMNvFLqP/F5C
-	 4N6xJp6T3Udtg==
-Message-ID: <027697bb-c753-4905-becf-d6df4cefdf07@kernel.org>
-Date: Wed, 23 Dec 2026 11:18:23 +0100
+	s=k20260515; t=1798023982;
+	bh=nfMJX1OZh5BdPCOaUeC6Fknv2KMNkWVUBK4tfG6yH5U=;
+	h=From:Subject:Date:To:Cc;
+	b=JJ7HJOfXd0SMjMQiUjAxTTF3rpU+2ASDxJHjuATvXtRg087ASRX0cFd8fjrsvUJCK
+	 Kqxz7KXS+Xh6FkNxy7KDf1FJRMO4bpY/fkPiiav8l6ff/EeuA7gtAZj2gs+NSW7zo9
+	 XE3DZb2MgkBv4NCKMzrp2HyBm68217F+X17KE/uzQhnd01yf0CXXA2+QSfl1cHZnQz
+	 ZzrPJrTGeqq4w001nZ1/1pHvpErh+Gka7tgaXCcGuD543h+aBQFdZVKAh0lSxoKHZG
+	 jWshYn9UhldCTodxgAS4YlB2IM13l0C5UXC8Ff04jhjNVajin0MotHq/5mITC8LDuL
+	 5Oob/hy580qqw==
+From: "Matthieu Baerts (NGI0)" <matttbe@kernel.org>
+Subject: [PATCH mptcp-net mptcp-next v7 0/9] mptcp: reset fully_estab after
+ fallback & reject MPJ earlier
+Date: Wed, 23 Dec 2026 12:05:20 +0100
+Message-Id: <20261223-mptcp-reset-mpj-early-v7-0-b2675bf64324@kernel.org>
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -51,84 +54,140 @@ List-Unsubscribe: <mailto:mptcp+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird Beta
-Subject: Re: [PATCH mptcp-next v7 0/3] mptcp: options: MIB for invalid & drop
- suboptions
-Content-Language: fr
-To: MPTCP Linux <mptcp@lists.linux.dev>
-Cc: Geliang Tang <geliang@kernel.org>, Gang Yan <yangang@kylinos.cn>
-References: <20261221-mptcp-mib-inval-opt-v7-0-486072fc1958@kernel.org>
-From: Matthieu Baerts <matttbe@kernel.org>
-Autocrypt: addr=matttbe@kernel.org; keydata=
- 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
- lzVbFe7fduHbABmYz9cefQpO7wDE/Q==
-Organization: NGI0 Core
-In-Reply-To: <20261221-mptcp-mib-inval-opt-v7-0-486072fc1958@kernel.org>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAPaqK2sC/4XPwW7DIAwG4FepOI8JGwJhp73HtAMB06brkgiyq
+ FXVdx9NpS1TFO1my/4/w5VlSi1l9rK7skRTm9u+K4152jF/cN2eeBtKz1CgFjUo/jmMfuCJMo2
+ lPnJy6XThwXsTVLAYomUlOySK7Xl239gj0tF5ZO+PWf5qjuTHO3zfPrR57NNlfsQEc+afexNww
+ aV3smxFq4x6/aDU0em5T/v5yIQ/DAgpthgsjBURwEqLqOWKkb8MQrXFyMJU0PhGG0/exBWjloz
+ ZYlRhHBggHTw20a+YasHg5qeqwvhIaDXUwSGuGL1kYIvRhQlOCVWpOtQEf5jb7fYNDPuptjwCA
+ AA=
+X-Change-ID: 20260814-mptcp-reset-mpj-early-dcc7d4d92df9
+To: MPTCP Linux <mptcp@lists.linux.dev>
+Cc: Chenguang Zhao <chenguang.zhao@linux.dev>, 
+ Gang Yan <gang.yan@linux.dev>, 
+ "Matthieu Baerts (NGI0)" <matttbe@kernel.org>
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=5350; i=matttbe@kernel.org;
+ h=from:subject:message-id; bh=IOCmlFDj3FNeE7oecp3tcaljvfXu4Pi6c4MSRW5JfhQ=;
+ b=owGbwMvMwCVWo/Th0Gd3rumMp9WSGLK1V6umGX7PM8kXmOvmtU/0wIlAgUKtIt2Pt9+xGUpe2
+ BZUmCbQUcrCIMbFICumyCLdFpk/83kVb4mXnwXMHFYmkCEMXJwCMJGYRYwMH4xDy7bxbEq8vWvr
+ N+l5v5n29AtrfSp2e2kgniwtJ6wdwMjwivnL8935y98xNfzqzQtu196UtIP3yNa5Ug/z2vSjfx/
+ gBAA=
+X-Developer-Key: i=matttbe@kernel.org; a=openpgp;
+ fpr=E8CB85F76877057A6E27F77AF6B7824F4269A073
 
-Hello,
+Bailing out early when we can: reset the fully established when a
+fallback is done, then reject the MPJ earlier, and finally stop
+processing connections early with the in-kernel PM. Plus two
+refactoring patches.
 
-On 21/12/2026 18:13, Matthieu Baerts (NGI0) wrote:
-> Here are a few improvements linked to the parsing of the MPTCP options:
-> 
-> - Patch 1: Move the only non-suboptions from the 'suboptions' field.
-> 
-> - Patch 2: Track invalid suboptions: unexpected suboptions combinations
->   or invalid sizes.
-> 
-> - Patch 3: drop any previously parsed suboptions in case of invalidity.
+Patch 1 is a fix for -net, for an issue found while reviewing patch 7:
+endpoints could be marked as used when receiving an ADD_ADDR out of
+order, before being fully established. A fix for v6.18.
 
-Regarding this series and Sashiko [1] & Clashiko [2] reviews: I'm not
-planning to send a new version.
+Patch 2 is a fix for an issue found while reviewing patch 7: the
+retransmission timer of a pending ADD_ADDR was not stopped after a
+fallback. A non-urgent fix for v5.18.
 
-[1]
-https://sashiko.dev/#/patchset/20261221-mptcp-mib-inval-opt-v7-0-486072fc1958@kernel.org
-[2]
-https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261221-mptcp-mib-inval-opt-v7-0-486072fc1958@kernel.org
+Patch 8 is a fix for a race found while reviewing patch 7, and based on
+it: when a socket is disconnected while an endpoint is being removed, an
+RM_ADDR could be sent with the next connection. A non-urgent fix for
+v5.17.
 
-Cheers,
-Matt
--- 
-Sponsored by the NGI0 Core fund.
+Maybe the third patch should be backported? Eventually the fourth, fifth
+and seventh ones if we find related issues? (That's why I put the
+refactoring patches after.)
+
+Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
+---
+Changes in v7:
+- Patch 1: still look at the endpoint linked to the initial subflow,
+  e.g. to send an MP_PRIO. (Clashiko)
+- Patch 2: new, for an issue spotted by Clashiko: the ADD_ADDR timer not
+  stopped after a fallback.
+- Patch 7: commit message: the ADD_ADDR timer is now stopped by patch 2,
+  and a note about the memory barrier. (Clashiko)
+- Patch 8: also skip the next connection if it is already established.
+  (Clashiko)
+- Link to v6: https://patch.msgid.link/20261221-mptcp-reset-mpj-early-v6-0-da404548d8e1@kernel.org
+
+Changes in v6:
+- Patch 1: also skip half-closed connections. (Clashiko)
+- Patch 2: notes for the other comments. (Clashiko, Sashiko)
+- Patch 6: commit message: why the lockless check, without memory
+  barrier, is OK. (Clashiko)
+- Patch 7: new, for an issue spotted by Sashiko: an RM_ADDR sent with
+  the next connection after a disconnect.
+- Link to v5: https://patch.msgid.link/20261220-mptcp-reset-mpj-early-v5-0-cfe29618da22@kernel.org
+
+Changes in v5:
+- Patch 1: new, for -net, for an issue spotted by Clashiko: endpoints
+  marked as used when an ADD_ADDR is received before being fully
+  established.
+- Patch 3: commit message and MIB description: MPJoinRejected is now
+  only used after the SYN+ACK. (Clashiko)
+- Patch 6: commit message: no endpoints marked as used before being
+  fully established, the ID 0 removal is not done later, and the
+  pending ADD_ADDR after a fallback (Clashiko). Also mention that the
+  connection is no longer closed when removing the ID 0 endpoint after
+  a fallback.
+- Link to v4: https://patch.msgid.link/20261217-mptcp-reset-mpj-early-v4-0-a171e6dc2bfc@kernel.org
+
+Changes in v4:
+- Patch 1: commit msg: the visible effects, and updated comments.
+  (Clashiko)
+- Patch 2: the selftests are now in patch 3 (Geliang), and comments: the
+  checks done later, and the not fully established case. (Clashiko)
+- Patch 3: new, split from patch 2 (Geliang), and only tolerate joins
+  rejected after the SYN+ACK when other joins are accepted, the only
+  racy case. (Sashiko)
+- Patch 5: mention the ID 0 endpoint removal case (Paolo), and a note
+  for the other comments from Sashiko and Clashiko.
+- Link to v3: https://patch.msgid.link/20261215-mptcp-reset-mpj-early-v3-0-51bcb67cec7f@kernel.org
+
+Changes in v3:
+- Patch 2: selftests: support joins rejected after the SYN+ACK, the
+  early check being racy (Clashiko), and mention the not fully
+  established case (Sashiko).
+- Patch 3: keep the original order of the checks. (Clashiko)
+- Patch 4: no longer change the check when adding endpoints, and reword
+  the commit message. (Clashiko)
+- Link to v2: https://patch.msgid.link/20261030-mptcp-reset-mpj-early-v2-0-90f119392263@kernel.org
+
+Changes in v2:
+- patch 2: why the new racy check is OK, +ed, support old kernels & synC
+- patch 3: new
+- patch 4: safer approach
+- patch 5: new
+- Link to v1: https://patch.msgid.link/20260814-mptcp-reset-mpj-early-v1-0-3ca3260f9474@kernel.org
+
+---
+Matthieu Baerts (NGI0) (9):
+      [mptcp-net] mptcp: pm: kernel: no endp used before fully estab
+      mptcp: pm: stop ADD_ADDR rtx after a fallback
+      mptcp: no longer fully_established after a fallback
+      mptcp: reject MP_JOIN earlier
+      selftests: mptcp: join: adapt to MPJ rejected earlier
+      mptcp: subflow: split subflow_check_req()
+      mptcp: pm: kernel: skip not fully established msk
+      mptcp: pm: kernel: no RM_ADDR after a disconnect
+      mptcp: pm: kernel: avoid mptcp_pm_is_userspace checks
+
+ net/mptcp/mib.c                                 |   1 +
+ net/mptcp/mib.h                                 |   3 +-
+ net/mptcp/pm.c                                  |   4 +-
+ net/mptcp/pm_kernel.c                           |  39 ++++-
+ net/mptcp/protocol.c                            |   3 +-
+ net/mptcp/subflow.c                             | 212 +++++++++++++-----------
+ tools/testing/selftests/net/mptcp/mptcp_join.sh |  44 ++++-
+ 7 files changed, 192 insertions(+), 114 deletions(-)
+---
+base-commit: 59e1d5c9839e76f33237f27698ce94041fbb9341
+base-tree: https://github.com/multipath-tcp/mptcp_net-next.git t/upstream
+change-id: 20260814-mptcp-reset-mpj-early-dcc7d4d92df9
+
+Best regards,
+--  
+Matthieu Baerts (NGI0) <matttbe@kernel.org>
 
