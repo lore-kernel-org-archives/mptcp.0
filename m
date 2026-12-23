@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798020863;
-	b=S9xpnbn2JbdAkR6LoOZs3cAY92T4UJDUlyzxAnAOww4iH642oRziLsd5G4ithLTbU6ta
-	 E+F7WNKB4UALmPM+J9y8cI51ZuKRHzkLl5jfDhZ5Srgj8lwMZ49nhl4aEFkp5WFEFDGHd
-	 VxcLbkdu7IsZPx8SIec6KN6S4USPYVZCzS3oW7Hz33QAboxSeR0lrblBg3qVDX9SYAiFV
-	 lpyewe9g6/OD9psKQKB7Dd26Qq8nyrSZZmsuT/qqKA1DcYlc0tv3QW91/X4I2oPLd/rg9
-	 pUSv1VP8WTETuVDPgIjns5L8D2U68VQL58wyLDpcfNEUPwgcCeTLYAlZTIeoQ12kzCg==
+	t=1798021106;
+	b=jKPJj2L4xMwx/ofxmBlTyKcgm6Iushd/UodMyJ7omcZWyx1wGeRiAvKOcizqog0Nd76H
+	 KaWAP+wq5evXTE3b5mpZMNpyF0Jq6Djns9KmTRkypWQ1QJSnDGB8ibL4jZ26lC+p5ZhZ5
+	 gwlylbMYjuE0PZRjrRK+o9ifFy2qFUeLd4zV1p+TJgDSlZruMBls0UiLc/fU2uwQ7+6KE
+	 gAhTf3phLN+7MHI2NCSsnOq02mv5OjMGkS5lZcDpNKis9MF9wvPPLrY7Mu5UzfFGxNIK9
+	 VIrRT1txW44HWvEK2+9yxp0Yi+fAKeY5BKqpKm2LrQ4oDhkCHHDCPQCVRzVcLNEGD3w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798020863;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798021106;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:Content-Language:To:References:From:Cc:Autocrypt:Organization:
+	 Subject:Content-Language:To:Cc:References:From:Autocrypt:Organization:
 	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=O9zmGN+bkVJKMJi7TLJQa2Jg3pyfefwa+k8KXbv4jrg=;
-	b=GdZXQt/is79aOMPXXdC3gFUAnnA79he/QOfi2w3uF20ElP0R1Xc2l13CxxgVNrJZGYLq
-	 GIot5kkOtzPKuZzqNa14SrmDGN5LKNBjHd6VFifOmoDW8h62HNJwEOo7bSL32hqH+6RYR
-	 TnVfIkq2rzRfxjvkmChtECTwyPpGYo1XMHrEsgc5Pb8u/9PLSkKsJg+adsWKy4ChTpk3c
-	 TjdnagJwwp7xFuPRmXGQT/AHX8K208Xu//PI2x9kmvGWItHD3g3Xi34v7XMY+Qh4KZhCH
-	 ORmoedQVmE/ebEUsAeXeS/1y/DPkDOim6AB7a7vaYERke9Q96kpMinhs6/9UcTQFc6A==
+	bh=vnibmCAFJX92mQWJXZMkr5Lyke+Fxq2U/Tft6I+Me+g=;
+	b=qkJI+RYUSHnlJzPQcKhzpIAykvu462zUuyK1AqFpQufCUNXoFlwz39drtPOXJO3kUyie
+	 n4qr+yxA1Afe4gMGxcDabxDB3x7avqz5RNmfPkZ1KMPzgI9os/W47JCBSawB1O4rx0yoD
+	 LFRqpx2Kiijps+A9NGWakBCsb9cXLk2L+qOTjzT4TDiDk0B0tRFk5rmzxRQRCPcioKzxi
+	 tjSBGOJ+l5m6lknGXjbCCHa88muqOA9CphaYXh5d8lNXfvbqgKZj8Bg5X95RjO44bT4eo
+	 Yh8mvDr8xZaWR/0ye+SiiBmmXDe0fdxVDaJPKjWkKJpLDburrxxKjfqwhGkgeDC0Rpw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aoWajq0U;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PfRtvjyi;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48375606A31A;
-	Wed, 23 Dec 2026 10:14:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0214606A31A
+	for <mptcp@lists.linux.dev>; Wed, 23 Dec 2026 10:18:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aoWajq0U
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4A78A1F000DB;
-	Wed, 23 Dec 2026 10:14:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PfRtvjyi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8CAB21F000D9;
+	Wed, 23 Dec 2026 10:18:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798020862;
-	bh=O9zmGN+bkVJKMJi7TLJQa2Jg3pyfefwa+k8KXbv4jrg=;
-	h=Date:Subject:To:References:From:Cc:In-Reply-To;
-	b=aoWajq0UiYSs8AxEv4J0AcKFGIWTJ9u0wnuwsJocJDADCqHWbW6sesNcBoUwXb7/d
-	 6n/8Vwevv3cSQ9Ulwc8fUhaIqExgcNRcOx4DUn3PIDBpBmXP5AHOOtBMBzGC8N4D2j
-	 KBJ7ILkoDxX20ByJGqkMejtndwZM5GsASPfaXWqcHZapyn8sOy4AcgICmPZ0hlvJQ/
-	 zyl3hzwhLMXMgYK4bmMpNQJeo/YcMP/ZNzq25xVaJWZO4+WSHlCTPqZ40I3Fi6hUWT
-	 8cFGpXqwuO41bPHf3IZhEovzCQrMVg+mJXsYIYJQNtUZbOHTnnjgtTaTd4NUIQcQj4
-	 c4+ZxYLLErf9Q==
-Message-ID: <c69d0943-9241-4ade-9e55-64b8a8a298d4@kernel.org>
-Date: Wed, 23 Dec 2026 11:14:20 +0100
+	s=k20260515; t=1798021105;
+	bh=vnibmCAFJX92mQWJXZMkr5Lyke+Fxq2U/Tft6I+Me+g=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=PfRtvjyirfhlRF9N53JmBewSgB9r9bPy8A9vVoqvsnm4HMCGaP+Nmz7moYCMC8q3c
+	 vvcopx657BezeBZQ98Ek3k5nIQDeuRIa7cRGDiAEyKHVFlcRy7ovZVHXdLISoQsJaN
+	 ibeLgrLSuApqPjrh/J21GRJe/ZpGKgKHw0STahmNcmhom5Nd73Vp8VVqayD2QrNlau
+	 iTesBItAH+Tv+5IqRMpLOZly2Zz1Zr7XOcBIsAruRQS33uXnFA83YpjOm1T7BtyBSp
+	 /B4F+rQ4e8t6DLX3q6Ph1UDMNEgVtvCDF+tx9+vdrpRAquB6zEE4mVsMNvFLqP/F5C
+	 4N6xJp6T3Udtg==
+Message-ID: <027697bb-c753-4905-becf-d6df4cefdf07@kernel.org>
+Date: Wed, 23 Dec 2026 11:18:23 +0100
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -52,15 +52,13 @@ List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird Beta
-Subject: Re: [PATCH mptcp-next v7 3/3] mptcp: options: reset parsing in case
- of invalidity
+Subject: Re: [PATCH mptcp-next v7 0/3] mptcp: options: MIB for invalid & drop
+ suboptions
 Content-Language: fr
-To: sashiko-reviews@lists.linux.dev
+To: MPTCP Linux <mptcp@lists.linux.dev>
+Cc: Geliang Tang <geliang@kernel.org>, Gang Yan <yangang@kylinos.cn>
 References: <20261221-mptcp-mib-inval-opt-v7-0-486072fc1958@kernel.org>
- <20261221-mptcp-mib-inval-opt-v7-3-486072fc1958@kernel.org>
- <sashiko-outbox-282149@kernel.org>
 From: Matthieu Baerts <matttbe@kernel.org>
-Cc: MPTCP Linux <mptcp@lists.linux.dev>
 Autocrypt: addr=matttbe@kernel.org; keydata=
  xsFNBFXj+ekBEADxVr99p2guPcqHFeI/JcFxls6KibzyZD5TQTyfuYlzEp7C7A9swoK5iCvf
  YBNdx5Xl74NLSgx6y/1NiMQGuKeu+2BmtnkiGxBNanfXcnl4L4Lzz+iXBvvbtCbynnnqDDqU
@@ -105,65 +103,29 @@ Autocrypt: addr=matttbe@kernel.org; keydata=
  JY6dglzGKnCi/zsmp2+1w559frz4+IC7j/igvJGX4KDDKUs0mlld8J2u2sBXv7CGxdzQoHaz
  lzVbFe7fduHbABmYz9cefQpO7wDE/Q==
 Organization: NGI0 Core
-In-Reply-To: <sashiko-outbox-282149@kernel.org>
+In-Reply-To: <20261221-mptcp-mib-inval-opt-v7-0-486072fc1958@kernel.org>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
 Hello,
 
-On 21/12/2026 18:38, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Low] mptcp: unvalidated and order-dependent DSS with MP_CAPABLE ACK
-> --
+On 21/12/2026 18:13, Matthieu Baerts (NGI0) wrote:
+> Here are a few improvements linked to the parsing of the MPTCP options:
 > 
-> commit 50ee06853d4009a90397f128630ca744af7aa7fa
-> Author: Matthieu Baerts (NGI0) <matttbe@kernel.org>
+> - Patch 1: Move the only non-suboptions from the 'suboptions' field.
 > 
-> mptcp: options: reset parsing in case of invalidity
+> - Patch 2: Track invalid suboptions: unexpected suboptions combinations
+>   or invalid sizes.
 > 
-> This commit changes mptcp_parse_option() to return a boolean indicating
-> whether an MPTCP option was valid, and updates mptcp_get_options() to clear
-> mp_opt->status and stop parsing when an invalid option is found.
-> 
->> diff --git a/net/mptcp/options.c b/net/mptcp/options.c
->> index 0243586c541f2..2d7fb820938f7 100644
->> --- a/net/mptcp/options.c
->> +++ b/net/mptcp/options.c
-> 
-> [ ... ]
-> 
->> @@ -485,9 +480,12 @@ void mptcp_get_options(const struct sock *sk, const struct sk_buff *skb,
->>  				return;
->>  			if (opsize > length)
->>  				return;	/* don't parse partial options */
->> -			if (opcode == TCPOPT_MPTCP)
->> -				mptcp_parse_option(sk, skb, ptr, opsize,
->> -						   mp_opt);
->> +			if (opcode == TCPOPT_MPTCP &&
->> +			    !mptcp_parse_option(sk, skb, ptr, opsize, mp_opt)) {
->> +				/* invalid option, drop previously parsed opt */
->> +				*(u32 *)&mp_opt->status = 0;
->> +				return;
->> +			}
->>  			ptr += opsize - 2;
->>  			length -= opsize;
->>  		}
-> 
-> [Severity: Low]
-> Can a malformed DSS option placed after an MP_CAPABLE ACK bypass
-> MPTCP_MIB_OPTINVALID and the mp_opt->status reset here?
+> - Patch 3: drop any previously parsed suboptions in case of invalidity.
 
-Same as for v6: this DSS is ignored, whatever its size, and the reverse
-order is not used by valid peers. Not changed.
+Regarding this series and Sashiko [1] & Clashiko [2] reviews: I'm not
+planning to send a new version.
 
-Regarding Clashiko's comment:
-
-> With this reset, can the result now depend on the order of two options of
-> the same subtype?
-
-Yes, but a valid peer never sends such duplicates, and the result is
-safe in both cases: not worth more code here. Not changed.
+[1]
+https://sashiko.dev/#/patchset/20261221-mptcp-mib-inval-opt-v7-0-486072fc1958@kernel.org
+[2]
+https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261221-mptcp-mib-inval-opt-v7-0-486072fc1958@kernel.org
 
 Cheers,
 Matt
