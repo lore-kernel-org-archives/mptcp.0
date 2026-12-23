@@ -1,47 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798025106;
-	b=HQafcKloH8xRDJCUN3K6ikOBN8iqrAQ+AMlxOmNtYHmyaOILLTWPCE3WK5h/K2ZZ5+R3
-	 jjvHbg0BpahodtnThaqT0r1lb0yQcu5ck4CDtFBl0AZBzKZwmr6dY4k2U+XBlIkT0VAdC
-	 NZoFUJvOMSB0yoFXiPPg6IIKOHT2OyK6l3rebiKdbd8zI7zIY09TRy+NSESu527OYA+4t
-	 ZH37gCWOCBDSzQ0vDBQO5VLFasMNDIgqyaBzUWvdKR5n+pJFau0eRVBCqDJfN/zfq3Z0z
-	 fgbD7DIRfjk07piPdVAn+KvICMnALmyy+0owwMN5cZs8Wfvs9unI8V56OmUqvziQxsw==
+	t=1798025151;
+	b=1X27JNvEqGt4ITx1nXokw+sILyuI7nvd+c2221x1KP99ILctARw736vMYRXvzu4Wg7AM
+	 8wgsocZKdCxC3yGMy8kvip68ROMGWRXYw7SgyicL8RN3A8JONEHDg+7DNsMFru3ZE1uo1
+	 /AnBryIpGGkCFFa7ZUF5aVi5FTEOd04hAcOIGZXAslGzyeTegVXNjnFb82364BsUkjz8o
+	 fe2vhnHUBdQ/XPU/eBPUouEdjFD75uRmjVnBD8L9UFihNhAEAg/5gnKNgbMZAhEW2OAuU
+	 4eHBiZ8wAUpH2IdE2rS4cTIwnpmA+nBPX1DdHLQYLMEOg+I0aEGNI7HwoFa7G7YKnZQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798025106;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:Content-Language:From:To:Cc:References:Autocrypt:Organization:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=4crwJhcBzcNjEZ74kaVJg4nje/Q3foWdRdjnCmJZAes=;
-	b=WwXu/YYVpbEl6C3+g3c8X47InYmLgoIuPLYhJ5RyZAdzOyqSt/rPxZZCwcAOOGcuVdBq
-	 5Gru3UKn6MN1TknR7oTX/WoiSFMLL/3MwQcTuyWATmJdgJk22Z9IY6gh+qB6F0aafl208
-	 v5q6x74RckESjCxXC/KBjCzxwC65gimWVhzzA3kPe0wUisvS5Bfw2k0QoZ5DzcLi4uUgA
-	 lH9hyRo3C0+OHxmsUSIfhrAWHbDzhWi+vX+mf/J8k5ZoFIFPmwi/2HaRjZICJCbZoGC4J
-	 8I2cSt4U6Ahov/f/1WXxvy3/jiMQAC/uhsifZJCJPMXVzz4rrXpTqW6TpL6L/dFEt1g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798025151;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=Bi4soNIKE7ObrLom9VLklmV0vLfDpTlH43dhVhS73oY=;
+	b=0FnX1e49s2Eo3GoIodoJ5c0YhAJC02exbsKDhVc1cvjoYLzywyPkP3/30FtIa5svJF7k
+	 zUh+0QufhtZTp13/8m2G5HilZHB09tbv6e8Qq4ycj6qiQcpsIV8dmi+laW5XX1wyZii+V
+	 4sU0MmCwW1Hfm+LjToEG8u0sb+uNa6pMUuuukXf0TmheEIrBpYaDJU8pwQJIqRwaa8TQE
+	 AIMYc9hjGJd43v7OLBBprZalSLL27cFt2qUtrlvE8pgJNWsbc2qb/meOe21GEsEd+oktL
+	 dMkmDbtf0kMvzPK4SqpGLhzoj3pXXywTM6Ax6pTOvBedaw7Kl4MrLZq5qN0HW2WhFzA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X3mZnU4U;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BjaiyziS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A872B606A31A
-	for <mptcp@lists.linux.dev>; Wed, 23 Dec 2026 11:25:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8B7E606A333
+	for <mptcp@lists.linux.dev>; Wed, 23 Dec 2026 11:25:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X3mZnU4U
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B09F71F000D9;
-	Wed, 23 Dec 2026 11:25:05 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BjaiyziS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 81AF71F000DB;
+	Wed, 23 Dec 2026 11:25:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798025106;
-	bh=4crwJhcBzcNjEZ74kaVJg4nje/Q3foWdRdjnCmJZAes=;
-	h=Date:Subject:From:To:Cc:References:In-Reply-To;
-	b=X3mZnU4UfjGao6Sb0pCX2FqH21GYicgA/yu5i8Aeo2wX3Cw7BtMIIwjVOeGTRC07q
-	 3hLONX6SeD+8OzqPnyWWO90v3QqW00pQV6952jMQB4nKHgzunw8T+uKkB8zDJqgZY0
-	 GYkEx9q5JnN6EqsctXJzmLARPLamVFsnaD86SPp+QjBAftcI18Qu7L4ynaH135ZIio
-	 v0PMGBYGlvc9KRSKVZjP3ugTeJimE540oaygLTDnThqokgTB66/V7CLXExy1A32xtH
-	 Be1I6y9nRmQXKNKAWPueTzc/GjveMp2M+kxjr0uos4aSy3SMJGBtJtgtw/THkLlzmT
-	 HVI10y/LWjuBQ==
-Message-ID: <19cc121d-414d-4c61-acd0-66cbee31dace@kernel.org>
-Date: Wed, 23 Dec 2026 12:25:03 +0100
+	s=k20260515; t=1798025151;
+	bh=Bi4soNIKE7ObrLom9VLklmV0vLfDpTlH43dhVhS73oY=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=BjaiyziSbgEVfghwpX2E76vvcHmuym6BxzqYS/4ur7RUMYsgGm9q7JlLO7KSLYrr5
+	 u2DFHkDvouDA12F1FnV0nPGSFcd98/8WUWmffA1fm5EXS0Y3pVtCjjoqVP5zJHPjW9
+	 R0Rw0u977r5/sQlWMKciWZpAcjuW2+tyXOSVS3L5EneuTcTs/BrGjIYlCmc8v4gl0S
+	 shwTLzRvOMORaucZLdZDrbGJ5Dcl1MUEttkrvDCD3Oj2wJdnmfapynXEOolC86RnNT
+	 hfnsg+LZr/PRTuE+vZah0wi/MV/pSWpIOvDu2hZURs6JoQhUuVZMsbY+HBVrHtKE7T
+	 0f+YzeDeldtCw==
+Message-ID: <sashiko-outbox-285979@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH mptcp-next v7 8/9] mptcp: pm: kernel: no RM_ADDR after a
+ disconnect
+Reply-To: sashiko-reviews@lists.linux.dev
+To: =?utf-8?b?TWF0dGhpZXUgQmFlcnRzIChOR0kwKQ==?= <matttbe@kernel.org>, "MPTCP
+ Linux" <mptcp@lists.linux.dev>
+In-Reply-To: <20261223-mptcp-reset-mpj-early-v7-8-b2675bf64324@kernel.org>
+References: <20261223-mptcp-reset-mpj-early-v7-0-b2675bf64324@kernel.org>
+ <20261223-mptcp-reset-mpj-early-v7-8-b2675bf64324@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -51,95 +61,82 @@ List-Unsubscribe: <mailto:mptcp+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird Beta
-Subject: Re: [PATCH] mptcp: reject negative MPTCP_INFO lengths
-Content-Language: fr
-From: Matthieu Baerts <matttbe@kernel.org>
-To: Shawn Shao <shawnq1@163.com>
-Cc: mptcp@lists.linux.dev
-References: <20261205054241.2964578-1-shawnq1@163.com>
- <21421b87-d0b5-4e84-abf6-4306fc38de7a@kernel.org>
-Autocrypt: addr=matttbe@kernel.org; keydata=
- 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
- lzVbFe7fduHbABmYz9cefQpO7wDE/Q==
-Organization: NGI0 Core
-In-Reply-To: <21421b87-d0b5-4e84-abf6-4306fc38de7a@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Date: Wed, 23 Dec 2026 11:25:51 +0000
 
-Hello,
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] mptcp: missing zero-token check in post-lock remove loop
+  guards
+--
 
--cc: netdev and maintainers.
+commit d71561b264c6dbdceae3bbed8e1b99a78e6bf012
+Author: Matthieu Baerts (NGI0) <matttbe@kernel.org>
 
-On 05/12/2026 07:49, Matthieu Baerts wrote:
-> Hi Shawn,
-> 
-> 05 Dec 2026 06:43:09 Shawn Shao <shawnq1@163.com>:
-> 
->>
->> mptcp_getsockopt_info() reads optlen as a signed int but converts it to
->> unsigned int in min_t(). A negative value therefore selects the full
->> MPTCP_INFO structure instead of being rejected.
->>
->> Reject negative lengths before the zero-length check and unsigned
->> conversion.
-> 
-> Thanks!
+mptcp: pm: kernel: no RM_ADDR after a disconnect
 
-It looks like this patch didn't get picked up by the net maintainers. I
-just applied it in the MPTCP tree (fix for net-next).
+This commit snapshots msk->token before taking the socket lock in
+mptcp_nl_remove_subflow_and_signal_addr() and
+mptcp_nl_remove_id_zero_address(), then re-checks msk->fully_established and
+msk->token after lock_sock() to skip sockets disconnected or reused in the
+meantime.
 
-New patches for t/upstream:
-- c78908e38fd2: mptcp: reject negative MPTCP_INFO lengths
-- Results: 59e1d5c9839e..8f3b671b0a51 (export)
+> diff --git a/net/mptcp/pm_kernel.c b/net/mptcp/pm_kernel.c
+> index 3c8659043415e..29dc256cf118a 100644
+> --- a/net/mptcp/pm_kernel.c
+> +++ b/net/mptcp/pm_kernel.c
+> @@ -1137,6 +1137,7 @@ static int mptcp_nl_remove_subflow_and_signal_addr(=
+struct net *net,
+> =20
+>  	while ((msk =3D mptcp_token_iter_next(net, &s_slot, &s_num)) !=3D NULL)=
+ {
+>  		struct sock *sk =3D (struct sock *)msk;
+> +		u32 token =3D READ_ONCE(msk->token);
+>  		bool remove_subflow;
+> =20
+>  		if (!READ_ONCE(msk->fully_established) ||
+> @@ -1144,6 +1145,10 @@ static int mptcp_nl_remove_subflow_and_signal_addr=
+(struct net *net,
+>  			goto next;
+> =20
+>  		lock_sock(sk);
+> +		/* disconnected in the meantime: not for the next connection */
+> +		if (!READ_ONCE(msk->fully_established) || token !=3D msk->token)
+> +			goto unlock;
+> +
+>  		remove_subflow =3D mptcp_pm_has_subflow_saddr(msk, addr);
+>  		mptcp_pm_remove_announced(msk, addr, remove_subflow &&
+>  					  !(entry->flags & MPTCP_PM_ADDR_FLAG_IMPLICIT));
 
-Tests are now in progress:
+[Severity: Medium]
+Can token =3D=3D 0 bypass this post-lock check when msk->token is cleared b=
+efore
+READ_ONCE(msk->token)?
 
-- export:
-https://github.com/multipath-tcp/mptcp_net-next/commit/b0d656d587dee73b000f2ab920ea213875133c08/checks
+mptcp_token_destroy() writes 0 into msk->token, and both
+mptcp_check_fastclose() and mptcp_destroy_common() call it without clearing
+msk->fully_established:
 
-Cheers,
-Matt
--- 
-Sponsored by the NGI0 Core fund.
+CPU0                              CPU1
+mptcp_token_iter_next()
+  /* pins sk before unhash */
+                                  mptcp_check_fastclose()
+                                    mptcp_token_destroy(msk)
+                                      WRITE_ONCE(msk->token, 0)
+token =3D READ_ONCE(msk->token)
+  /* token =3D=3D 0 */
+lock_sock(sk)
+if (... || token !=3D msk->token)   <-- 0 !=3D 0 is false, guard bypassed
 
+The loop then queues RM_ADDR and mutates PM state on a fastclosed TCP_CLOSE
+or already-destroyed socket.  If the socket is also disconnected, switched
+to userspace PM, reconnected, and fastclosed again before lock_sock(sk),
+0 =3D=3D 0 passes across the disconnect and triggers
+WARN_ON_ONCE(msk->pm.local_addr_used =3D=3D 0) in
+__mark_subflow_endp_available().
+
+Rejecting !token here and in the matching guard in
+mptcp_nl_remove_id_zero_address() would close this bypass.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223-mptcp-rese=
+t-mpj-early-v7-0-b2675bf64324@kernel.org?part=3D8
