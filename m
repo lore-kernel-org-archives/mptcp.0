@@ -1,49 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798023992;
-	b=KdL1YSaaJ96C7rcyct7wovi5EZCuVcrW1Oc7u6ryHk+dO4wdRLQJkDh/ppc0EsQhCEr4
-	 4/a4cW917gclKrUZxq4FfBTeCkVne2bt8n1vIfNNO+vtRaDVvbH0nedF+3YvLwmAb/C53
-	 u2YrvYFnuMoJeYPzw4dzHhcbC0wba5C5PFjAnbxWz+f2zPaTWOUWdz8SYC2uae08yYxcW
-	 /AUdMFzeNgXgyEL9iL6kO4KL183S4aTTX/mX8ck1mNCkOQkeQ0szxHPrx3TiEblulfuwp
-	 X7WCY6m09YKBGMxaUvI+GXWvEy3fN52m++zTfHMUBOAbUqIjVUvDRVleQHQwRwN8xvQ==
+	t=1798024684;
+	b=PtUOgLxkKuPrzpf7wY10aovwrRv2ohzL+B95Mmc5vzl8i4VUg2Vj9vSPStiZRCAvZpp1
+	 82BoIOwxwyumEQvH9SjBcdC2QVzUMTBIMQhIjNPBEphG0Pl9A7iK1RiuXqbRLyJKb1u/S
+	 edli+vIPhfyH9LL/bf6Da1htojaKYV15sgmLU3KZD9dgd/PvmSOFfFk+DgXuzfWT/OBuL
+	 cp0get4LksXpFaEPr8g/eZDlz3n+q2oJ+xzdGcbr+3f2w3oHZ4KNcJxOs/2AJPTZjep8t
+	 KAsy7Ome96juZvRiB6rVZHUJAuAsma52UbqY4of178cwqWdwmXXpT4RLBhjhuFEZehA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798023992;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=sDTK1WUryw2gfyAlZs6g+vHXF7+k+umnSTyzQCc/iZ4=;
-	b=GBXRiCFFMqSomJdWoR1+kuFqsJgsO4qf71lTr8yo/Ha3M1TJR+p2L0H2M+Z4gZmVhvCn
-	 QnNz7cLdc/PXY8YUv0k8wcgCOKbRqg3LTOanDvCvdkQPE3Khfeh+zwpEMmfDaCNCUkVt5
-	 0bvf8D+BbICo2ehtLlxFa3tASV9jhy4C45QzVrgvV0DNa5LZorBwEONPd5uM2gVjgoxAM
-	 324cQjv/Kj6T4lvM+1qOaJhLGIPL7ZulvTEQkVLXQrk8NTwYwvxXEPF7q0Z2ZiPh5qx7A
-	 OSFedUFfiEb5M+qnt2iFu3tNWAbWtKbHG2BNK54LLvGwYsl4xzzmAM9gXXjLdYB6i0w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798024684;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=WpLWFjn56fdCreehmIAuJJ49cwy1jJliD37k+DovZx4=;
+	b=lVxEfKJAqGaNWu7TNX261tM0q77dRXrrixoztSKqMs1mwmzPH97Ly5u0dK5rZI2JsFdS
+	 NVfacbviEzFlTsLvXcJLaEVnfEncEDTI7u4i6hLMYPzk2fN/eQjyr+B9FEW3Uonp2KtOR
+	 3lXBg+cAOyV/Bk4S1dWzaZ3ZTA6P6dzBg8FuzQySVl1n3ctpB/BOVSQviaoRX3QvoP4Gm
+	 NHw+A8Km0AnTntrV7pLiII1Dq/eGl6bWKE0FSh4btnkpUupqMsHo6oiMVOA2dxu6j1xoz
+	 oIwPVxZkUB0oJ3Adht0JmNXuIL0w5zff839ctAtxVHrrLilLT9MP+uWxw4jOxwD8x9g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EmjHb3SV;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lNHm7QY2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A8E7606A31A
-	for <mptcp@lists.linux.dev>; Wed, 23 Dec 2026 11:06:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6EEA1606A31A
+	for <mptcp@lists.linux.dev>; Wed, 23 Dec 2026 11:18:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EmjHb3SV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7C61A1F000D9;
-	Wed, 23 Dec 2026 11:06:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lNHm7QY2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E87511F000D9;
+	Wed, 23 Dec 2026 11:18:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798023992;
-	bh=sDTK1WUryw2gfyAlZs6g+vHXF7+k+umnSTyzQCc/iZ4=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=EmjHb3SV2TWJURASG6J1Znyh2L60BeE8N7X/kN7HVWzCHo9r0pqvHoiT96e3NyjM7
-	 xHt5Rm/GxvVVQqkDEUgkzxjaKKYOsnwxpzJtg8cPRweuocz+WrU1S3yGXaqopeJIMq
-	 KhBSKJYxuZh4zd3PLHZntAGJmyVWfWHq323drjS2PTVSHL95EgPjv2EllrbhxYvPkf
-	 s91QLuWIqsZZ7/mfjM1LXptp3c8edJCHF5oOf1lNKco4eJsS5eRMLYVAe3YAyboQ+8
-	 F8iK6npJ8+tv2SR2HBhtrjYFkkjtJfPqSDnqli7DrUKEtUeY07/DHAYwD9d0Ib0QKg
-	 SkGPI01EbzgoQ==
-From: "Matthieu Baerts (NGI0)" <matttbe@kernel.org>
-Date: Wed, 23 Dec 2026 12:05:29 +0100
-Subject: [PATCH mptcp-next v7 9/9] mptcp: pm: kernel: avoid
- mptcp_pm_is_userspace checks
+	s=k20260515; t=1798024684;
+	bh=WpLWFjn56fdCreehmIAuJJ49cwy1jJliD37k+DovZx4=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=lNHm7QY2eq2JsxcicnlPgs7N6x3N88R1lKdaTvS8wPrjwLz94ZzqGx0zjQuyo9Tck
+	 OQ1B3f5aodc3y05n5pg1LKrxc9kv7bJmBuI2WxWlB0LgmAQd6SStlH+KQlfdbmGc3Q
+	 ve7roVH5gig+d6m7A+SuorWXpWiaULJCZcy7C7Tnmf0ZCnzaYN1xxbZq6A/JDtWFPV
+	 QBeBXHBm/cVd4h6fSkzsv2AIqYnJwmlzDyW12a7DQwLBUmvOaK3j9F+QkyTuvj+AxQ
+	 DxkdYukgmUjemAf6WWyHDnOvs8V9GQrs0WlzmQiN5Xo0Cy1ucJkSkHS/tH5Uh11Ud7
+	 Nthw9Q5anOykg==
+Message-ID: <sashiko-outbox-285967@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH mptcp-next v7 2/9] mptcp: pm: stop ADD_ADDR rtx after a
+ fallback
+Reply-To: sashiko-reviews@lists.linux.dev
+To: =?utf-8?b?TWF0dGhpZXUgQmFlcnRzIChOR0kwKQ==?= <matttbe@kernel.org>, "MPTCP
+ Linux" <mptcp@lists.linux.dev>
+In-Reply-To: <20261223-mptcp-reset-mpj-early-v7-2-b2675bf64324@kernel.org>
+References: <20261223-mptcp-reset-mpj-early-v7-0-b2675bf64324@kernel.org>
+ <20261223-mptcp-reset-mpj-early-v7-2-b2675bf64324@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -53,85 +61,88 @@ List-Unsubscribe: <mailto:mptcp+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261223-mptcp-reset-mpj-early-v7-9-b2675bf64324@kernel.org>
-References: <20261223-mptcp-reset-mpj-early-v7-0-b2675bf64324@kernel.org>
-In-Reply-To: <20261223-mptcp-reset-mpj-early-v7-0-b2675bf64324@kernel.org>
-To: MPTCP Linux <mptcp@lists.linux.dev>
-Cc: Chenguang Zhao <chenguang.zhao@linux.dev>, 
- Gang Yan <gang.yan@linux.dev>, 
- "Matthieu Baerts (NGI0)" <matttbe@kernel.org>
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2019; i=matttbe@kernel.org;
- h=from:subject:message-id; bh=NDcIFhHGPLtNdNCI6+rCinVHbgzFQvy10kEZcR+Xnmg=;
- b=owGbwMvMwCVWo/Th0Gd3rumMp9WSGLK1V2u9mfyy6GZ59d/vtjVLLwj8OSIt7ObTX77m7tq8Z
- fNDcpfbd5SyMIhxMciKKbJIt0Xmz3xexVvi5WcBM4eVCWQIAxenAEzEcyojw85G67wvBrvPzhU+
- IdDs/L+H8WjB75MfE5eHWubOuZp23puRYbnpDNvL338r/Oj3MI+c82+ls4N+PXvc91da2y0uH2d
- PZgIA
-X-Developer-Key: i=matttbe@kernel.org; a=openpgp;
- fpr=E8CB85F76877057A6E27F77AF6B7824F4269A073
+Date: Wed, 23 Dec 2026 11:18:03 +0000
 
-It is strange to see them in the kernel code, plus it is more logical
-that way: only do in-kernel PM specific for this PM.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Critical] mptcp: mptcp_pm_add_addr_timer() fallback exit causes armed
+  timer UAF
+--
 
-Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
----
-v2: new
----
- net/mptcp/pm_kernel.c | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+commit f48fcb0616c1437e0742e41b17ae6df5b6609bfe
+Author: Matthieu Baerts (NGI0) <matttbe@kernel.org>
 
-diff --git a/net/mptcp/pm_kernel.c b/net/mptcp/pm_kernel.c
-index 29dc256cf118..0cc2071cf2d0 100644
---- a/net/mptcp/pm_kernel.c
-+++ b/net/mptcp/pm_kernel.c
-@@ -1013,7 +1013,7 @@ static int mptcp_nl_add_subflow_or_signal_addr(struct net *net,
- 		struct mptcp_addr_info mpc_addr;
- 
- 		if (!READ_ONCE(msk->fully_established) ||
--		    mptcp_pm_is_userspace(msk))
-+		    !mptcp_pm_is_kernel(msk))
- 			goto next;
- 
- 		/* if the endp linked to the init sf is re-added with a != ID */
-@@ -1141,7 +1141,7 @@ static int mptcp_nl_remove_subflow_and_signal_addr(struct net *net,
- 		bool remove_subflow;
- 
- 		if (!READ_ONCE(msk->fully_established) ||
--		    mptcp_pm_is_userspace(msk))
-+		    !mptcp_pm_is_kernel(msk))
- 			goto next;
- 
- 		lock_sock(sk);
-@@ -1195,7 +1195,7 @@ static int mptcp_nl_remove_id_zero_address(struct net *net,
- 
- 		if (list_empty(&msk->conn_list) ||
- 		    !READ_ONCE(msk->fully_established) ||
--		    mptcp_pm_is_userspace(msk))
-+		    !mptcp_pm_is_kernel(msk))
- 			goto next;
- 
- 		mptcp_local_address((struct sock_common *)msk, &msk_local);
-@@ -1349,7 +1349,7 @@ static void mptcp_nl_flush_addrs_list(struct net *net,
- 		struct sock *sk = (struct sock *)msk;
- 
- 		if (READ_ONCE(msk->fully_established) &&
--		    !mptcp_pm_is_userspace(msk)) {
-+		    mptcp_pm_is_kernel(msk)) {
- 			lock_sock(sk);
- 			mptcp_pm_flush_addrs_and_subflows(msk, rm_list, NULL);
- 			release_sock(sk);
-@@ -1565,7 +1565,7 @@ static void mptcp_pm_nl_set_flags_all(struct net *net,
- 
- 		if (list_empty(&msk->conn_list) ||
- 		    !READ_ONCE(msk->fully_established) ||
--		    mptcp_pm_is_userspace(msk))
-+		    !mptcp_pm_is_kernel(msk))
- 			goto next;
- 
- 		lock_sock(sk);
+mptcp: pm: stop ADD_ADDR rtx after a fallback
 
--- 
-2.55.0
+This commit stops the ADD_ADDR retransmission timer in
+mptcp_pm_add_addr_timer() when the connection has fallen back to plain TCP.
 
+> diff --git a/net/mptcp/pm.c b/net/mptcp/pm.c
+> index ba4de4a7fd2b7..7d6e02187f988 100644
+> --- a/net/mptcp/pm.c
+> +++ b/net/mptcp/pm.c
+> @@ -385,7 +385,9 @@ static void mptcp_pm_add_addr_timer(struct timer_list=
+ *timer)
+>  	pr_debug("msk=3D%p\n", msk);
+> =20
+>  	bh_lock_sock(sk);
+> -	if (unlikely(inet_sk_state_load(sk) =3D=3D TCP_CLOSE))
+> +	/* closed, or after a fallback: the ADD_ADDR can no longer be sent */
+> +	if (unlikely(inet_sk_state_load(sk) =3D=3D TCP_CLOSE ||
+> +		     __mptcp_check_fallback(msk)))
+>  		goto out;
+> =20
+>  	if (sock_owned_by_user(sk)) {
+
+[Severity: Critical]
+Can jumping to out: on __mptcp_check_fallback(msk) set entry->timer_done
+to true while entry->timer is re-armed, causing a use-after-free of entry?
+
+On a live TCP_ESTABLISHED socket after fallback, MPTCP_PM_CMD_ANNOUNCE
+reaches mptcp_pm_announced_alloc(), which reuses the existing anno_list
+entry, clears entry->timer_done, and re-arms entry->timer without checking
+__mptcp_check_fallback(msk).
+
+Because mptcp_pm_add_addr_timer() now jumps to out: before
+sock_owned_by_user(sk) and writes entry->timer_done =3D true without
+holding msk->pm.lock, it can overwrite timer_done after the re-arm:
+
+CPU0                               CPU1
+----                               ----
+                                   expire_timers()
+                                     mptcp_pm_add_addr_timer()
+mptcp_pm_nl_announce_doit()
+  lock_sock(sk)
+  spin_lock_bh(&msk->pm.lock)
+  mptcp_pm_announced_alloc()
+    entry->timer_done =3D false
+    sk_reset_timer(..., &entry->timer, ...)
+  spin_unlock_bh(&msk->pm.lock)
+                                       bh_lock_sock(sk)
+                                       __mptcp_check_fallback(msk) -> true
+                                       entry->timer_done =3D true
+                                       bh_unlock_sock(sk)
+  release_sock(sk)
+
+mptcp_disconnect()
+  ... -> mptcp_pm_free_announced_list()
+    sees entry->timer_done =3D=3D true
+    kfree_rcu(entry, rcu)
+                                   expire_timers()  <-- use-after-free
+
+When userspace then calls connect(AF_UNSPEC), mptcp_pm_free_announced_list()
+skips sk_stop_timer_sync() and frees entry while entry->timer is still
+linked in the timer wheel, corrupting timer-wheel state and leaking the
+socket reference.
+
+An unprivileged local user can trigger this inside a user and network
+namespace, since MPTCP_PM_CMD_ANNOUNCE only requires GENL_UNS_ADMIN_PERM.
+
+Moving the fallback check after sock_owned_by_user(sk) alone does not close
+the race if CPU0 releases lock_sock(sk) before CPU1 runs bh_lock_sock(sk).
+Rejecting fallback sockets in mptcp_pm_announced_alloc() (or synchronizing
+timer_done with re-arms under msk->pm.lock) would prevent this.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223-mptcp-rese=
+t-mpj-early-v7-0-b2675bf64324@kernel.org?part=3D2
