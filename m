@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798023990;
-	b=FkZR0+yZGrOklcVBmOmUOswT5OCydU2/GjsYQa37Xri6M00IdzI9KaW1AkO8bSaAFA1x
-	 jPVLCuXp08nj/dAqSjeA9tMrT+FstMuflgQwHWCkDoZXOSxZhISgld3ainlw9EPXb9asF
-	 fRcI+irennXwqfes7GuHycQXTA+nTuJUiszC94nbK027omOKlggDxXUUQKUIXFJ490ojA
-	 hU1Ne/nQH+MEHuu4vv6iiIXY3eNqAHbAF59lvTDSBWNjDlTR7vDnsDfcZhpi2q3YESyjQ
-	 TvfRvD1QlFuy4XAwtEKZ3/BWPract+tyTF16ssjqsLORx9In6OzRSHIvtBkoOiW/Wrw==
+	t=1798023991;
+	b=DiXB+Fpww46sN7MR3j9MU5pm3OLsZBLpkQBbtMKusAJZXBpbfBBx+0k6C3ipR7tsai5v
+	 GTLl+M/HLC+UV7OYZqzFYvcK5kY/rZPMF7EYKBUl0bFDcmoBwEK3toEhMbQDYKuYP30Br
+	 IH82137zsZnYlX/PJIxfwx7fwj9pqoybt6dmFvQoP37PWD5siyEwmo1TgoTjr5aG1/TRZ
+	 Qyx4w92AAH7MwGva6MKpkVqhDk2ldPeK3wdc03uUwz5ON56V9WNzkoMjDhqEUWnTKvCtN
+	 jd9So76MHnyZcvskmOF2vFqQvSpXSgm8h4UuLl7daOz/cf5fFYCtlUavnslyqTPU96g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798023990;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798023991;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=kqn4e+mnDRzxlZlm1xeSNN5XeWchFvKwcgGhzvRzbFE=;
-	b=4VCpOHF8oIwohYjhVu0M/ZyujC53WWPwH2reHZHq7YjfSO5r/spQRoy0HZjvm4rsjXMy
-	 Ej5DTXZpoj/XeqSo4xJUVY5f/dP/0EiPusgweVvBTu3vOWmTL7bG6uYPpU/MPX4HflqSG
-	 wCrBmn/CzU8jWhOp7MLy7of6M3jlUNf8kgtOHnM9KK6Qo1VEHKnzr8ntKfzLTMy/HMwwS
-	 gPb0Cwmq3syyjCFoHqVdreI9qiwXsx6LGxJhzu+3ROAYeoXP4nAmwrADvayRS+sF7Wl68
-	 JMBc+WPLVoLpwF5+nkEgA0J1FCrHqX9qrshdsEbfzvfOvYJBa0nK6GeBFNvYzzKm8fg==
+	bh=T+pKUH3sshmBEsbvbg+cwpjy+aFwpVpAPhz3oQg2kjc=;
+	b=dmWB6908uE8dZ6FUrbhEPMvkRPUJXB6VSBOSStYFE8Nk/Y3FNncoQ1ET64nmhBGQ3zVn
+	 RERxnnKnUcK4i96G8uooeJ8c4DZhpMhdjozna7Wgi8yd+Z0YdYlx3KSjqpAovnGdnQ4rv
+	 /pgvLSjC8usZQiBOjgIlFZFsUu6jr0vNSmCVY1TfWmpGaocKLZE6xa/2ybzAdXcw6KJ6l
+	 fn9a8GJMq7Pp6BmBKc4sxn/JVvimOhN1M7CnunQCuH88wQnuOkfYNpJIymQQxp/UvemJs
+	 ht5nLA2UH875+lOh6VxJEj4YmGWsmZBcRdEQpNgrIa8g2gEwhXM8IkytVroNZzQvgnw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E5nccsL3;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X9lgKNhj;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70ED8606A31A
-	for <mptcp@lists.linux.dev>; Wed, 23 Dec 2026 11:06:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F8F4606A31A
+	for <mptcp@lists.linux.dev>; Wed, 23 Dec 2026 11:06:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E5nccsL3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 386551F000DC;
-	Wed, 23 Dec 2026 11:06:29 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X9lgKNhj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5B7F21F000DA;
+	Wed, 23 Dec 2026 11:06:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798023990;
-	bh=kqn4e+mnDRzxlZlm1xeSNN5XeWchFvKwcgGhzvRzbFE=;
+	s=k20260515; t=1798023991;
+	bh=T+pKUH3sshmBEsbvbg+cwpjy+aFwpVpAPhz3oQg2kjc=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=E5nccsL39ok3aIJC8dCt+NZbxhB81d6cGGT96J5nyjQmEPDg8K8wJjbOsMi0rqm7Q
-	 SQTaxpfLAhaAiM4Y/TQvbzlTi26pzQgCu7OqV1+nU8vmNq1D75AXU1R97NJb5k1rwO
-	 e2Qe0aZEk49Icv8Bm0xWEolQRK3mcTa5jq13PRwqQ5etrraotUJXFwUXJvBmeTJW9d
-	 CzA2GOKTCkrO9VC/9CUEg2Kr0lSk/yhkTTnz78D5gHRJKH6ydIJD2mORIZTuAf5awF
-	 XOICtoRdsZbQ122/yqxbRIkL/rRFsyKEJXZCkbgTk5bzg4h9TdQ39axzMwPXTc1Bah
-	 RRlh7LLN4I2lw==
+	b=X9lgKNhj+XibHDwcunyG2VUe+nX4qJHjD0hq+5Gk8eneM1Ce9xQkDsq1veMMzu90s
+	 y06sQYunlrErGYkiF/pUdZSW6yvMTfeVuWv0be32FkR45YUvZYYzrnywWDiH/wpO7i
+	 6dkAYz9RrmQCV4jaeToIpNP3jheLLT5Dx3LzZkx/C53GxtQ1sdSWNOLUcRdw4LNrF1
+	 S7fbpPf8eeSrmJ6HxDA86J1jssRQ4GBFimMb1lV0QoZi7oliIdh5FST11MU5mtbqLk
+	 mf9vmYZ5e5Y0Dg4An0x9dPS4rcVBr0IGha+1jGpDmNm+DJR9qjKqscVfrQJBe1i35w
+	 74TaxaTX1DAsQ==
 From: "Matthieu Baerts (NGI0)" <matttbe@kernel.org>
-Date: Wed, 23 Dec 2026 12:05:27 +0100
-Subject: [PATCH mptcp-next v7 7/9] mptcp: pm: kernel: skip not fully
- established msk
+Date: Wed, 23 Dec 2026 12:05:28 +0100
+Subject: [PATCH mptcp-next v7 8/9] mptcp: pm: kernel: no RM_ADDR after a
+ disconnect
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -55,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261223-mptcp-reset-mpj-early-v7-7-b2675bf64324@kernel.org>
+Message-Id: <20261223-mptcp-reset-mpj-early-v7-8-b2675bf64324@kernel.org>
 References: <20261223-mptcp-reset-mpj-early-v7-0-b2675bf64324@kernel.org>
 In-Reply-To: <20261223-mptcp-reset-mpj-early-v7-0-b2675bf64324@kernel.org>
 To: MPTCP Linux <mptcp@lists.linux.dev>
@@ -63,127 +63,115 @@ Cc: Chenguang Zhao <chenguang.zhao@linux.dev>,
  Gang Yan <gang.yan@linux.dev>, 
  "Matthieu Baerts (NGI0)" <matttbe@kernel.org>
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=4996; i=matttbe@kernel.org;
- h=from:subject:message-id; bh=wQgvivwtG/IVmbNMzJ34T8fWAMCsYnoS54V+MfhyLrA=;
- b=owGbwMvMwCVWo/Th0Gd3rumMp9WSGLK1V2tOm7g3WkCt/9rzvp0rezhbeyqlniWlBRWmWF76U
- SFbcDOuo5SFQYyLQVZMkUW6LTJ/5vMq3hIvPwuYOaxMIEMYuDgFYCKZQgz/bHvEHxlc9Zey/Ft3
- OuSSTItF+4nEppyXJxc+Ur25yUTqECNDB9eM+qJTn8v7+d9433+g6HovSyzvyqI9fDff/k+/udq
- PFwA=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=4404; i=matttbe@kernel.org;
+ h=from:subject:message-id; bh=teAY81L6YMnxWeMNpguwHeTsa1DgFC4MmQ+SpM8bdqQ=;
+ b=owGbwMvMwCVWo/Th0Gd3rumMp9WSGLK1V2uq356a72f0oC/3ZZWhlo+3ANum0wW/89s/+HaxT
+ pCWK9nXUcrCIMbFICumyCLdFpk/83kVb4mXnwXMHFYmkCEMXJwCMBF1Y0aGi7EmYp9z+jbZxGvr
+ HF0uYBi/KT7sa9IJHYFn18/HPn97iZHh/Z2kKj2RXdrbi+yvNm5KFeHNOi9z9v1rftbEi/vPtJ5
+ gAQA=
 X-Developer-Key: i=matttbe@kernel.org; a=openpgp;
  fpr=E8CB85F76877057A6E27F77AF6B7824F4269A073
 
-When iterating over each MPTCP connection after having removed MPTCP
-endpoints, or changed their flags, there is no need to operate on
-connections that are not fully established: not ready yet, or after a
-fallback to TCP.
+When an endpoint is being removed, a connection can be disconnected by
+its application while the in-kernel PM is waiting for the msk lock. An
+RM_ADDR was then queued on a closed connection, to be sent with the next
+one if the socket is reused. When it is for the ID 0, the peer closes
+the initial subflow of this new connection, which cannot continue
+without other subflows. The same can happen if the new connection is
+already established when the lock is acquired, even if it is from
+another address.
 
-We can then safely skip those, as it was already done when adding new
-endpoints: no endpoints are marked as used before the connection is
-fully established. After a fallback, a pending ADD_ADDR retransmission
-is then no longer cancelled when removing the endpoint, but it is now
-stopped by its timer in this case.
+Once the lock is held, check again that the connection is still fully
+established, and that it is the same one, thanks to its token. The other
+loops are not modified: they don't queue any RM_ADDR on a closed
+connection, and the impact on the next one is limited, e.g. the endpoint
+linked to its initial subflow is not marked as used.
 
-When removing the ID 0 endpoint, the initial subflow of a connection not
-fully established yet is then no longer closed, nor later. Such
-connections are usually fully established once data have been exchanged.
-After a fallback, the connection is no longer closed either when
-removing the ID 0 endpoint, or the one used by the initial subflow, as
-with plain TCP connections.
+This race has been found by AI code review agents (Sashiko, Clashiko).
+It has been reproduced by adding a delay before taking the lock: the
+data sent on the next connection were not received by the peer. With
+Packetdrill, the RM_ADDR was seen in the 3rd ACK of the next connection:
 
-Note that the connection state is not checked: it might still be
-interesting to do some signalling while the connection is half closed.
+  script packet:  1.043428 . 1:1(0) ack 1 <mp_capable v1 flags: |H| sender_key: 13266890146510850771 receiver_key: 4>
+  actual packet:  1.043356 . 1:1(0) ack 1 win 1050 <mp_capable v1 flags: |H| sender_key: 13266890146510850771 receiver_key: 4,remove_address address_id:[0]>
 
-This check is lockless, without memory barrier, as when adding new
-endpoints. That's OK in practice: a connection becoming fully
-established at the same time only looks at the endpoints later on, from
-the worker, so once they have been modified.
+Note for the backports: without the previous commit ("mptcp: pm: kernel:
+skip not fully established msk"), the connections not fully established
+yet are then also skipped by these two loops, which is fine. In v6.12
+and older, there are conflicts because of renamed helpers, and in v6.6
+and older, this code is in pm_netlink.c: the token simply has to be read
+at the beginning of the loops, and the new check added after
+lock_sock().
 
+Fixes: b29fcfb54cd7 ("mptcp: full disconnect implementation")
 Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
 ---
-v7:
- - Commit message: the pending ADD_ADDR after a fallback is now handled
-   by the new patch 2. (Clashiko)
- - Note (Clashiko): same as before for the lockless check without memory
-   barrier: only for a connection becoming fully established at the same
-   time, harmless, and not worth an extra barrier or lock.
-v6:
- - Commit message: why the lockless check, without memory barrier, is
-   OK. (Clashiko)
- - Note (Sashiko): the case of a disconnect just after this check is
-   handled by the next patch.
-v5:
- - Commit message: no endpoints marked as used before being fully
-   established (thanks to the new patch 1), the ID 0 removal is not
-   done later, and the pending ADD_ADDR after a fallback. (Clashiko)
- - Note (Clashiko): same as in v4 for the lockless check.
- - Commit message: after a fallback, the connection is no longer closed
-   when removing the ID 0 endpoint, and the ADD_ADDR timer is only
-   stopped at the close.
-v4:
- - Mention the ID 0 endpoint removal case. (Paolo)
- - Note (Sashiko, Clashiko): the same applies to an ADD_ADDR received
-   out of order before, and to the lockless check done without barrier:
-   this window can only be slightly extended, as when adding endpoints.
-   Not worth an extra lock.
-v3:
- - Keep the fully_established check when adding endpoints: the
-   mpc_endpoint_id still needs to be updated for half closed
-   connections. (Clashiko)
- - Reword the title and the commit message accordingly. (Clashiko)
- - Note: as when adding endpoints, the changes done during the short
-   window before a connection is fully established are not applied to
-   it, even later on: rare, and only for this connection.
-v2: don't check the connection state, except for new subflow/ADD_ADDR.
+v7: also skip the next connection if it is already established, by
+    checking the token. (Clashiko)
+v6: new, for an issue spotted by Sashiko, while reviewing the previous
+    patch.
 ---
- net/mptcp/pm_kernel.c | 14 ++++++++++----
- 1 file changed, 10 insertions(+), 4 deletions(-)
+ net/mptcp/pm_kernel.c | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
 diff --git a/net/mptcp/pm_kernel.c b/net/mptcp/pm_kernel.c
-index 939225eb8aed..3c8659043415 100644
+index 3c8659043415..29dc256cf118 100644
 --- a/net/mptcp/pm_kernel.c
 +++ b/net/mptcp/pm_kernel.c
-@@ -1139,7 +1139,8 @@ static int mptcp_nl_remove_subflow_and_signal_addr(struct net *net,
+@@ -1137,6 +1137,7 @@ static int mptcp_nl_remove_subflow_and_signal_addr(struct net *net,
+ 
+ 	while ((msk = mptcp_token_iter_next(net, &s_slot, &s_num)) != NULL) {
  		struct sock *sk = (struct sock *)msk;
++		u32 token = READ_ONCE(msk->token);
  		bool remove_subflow;
  
--		if (mptcp_pm_is_userspace(msk))
-+		if (!READ_ONCE(msk->fully_established) ||
-+		    mptcp_pm_is_userspace(msk))
+ 		if (!READ_ONCE(msk->fully_established) ||
+@@ -1144,6 +1145,10 @@ static int mptcp_nl_remove_subflow_and_signal_addr(struct net *net,
  			goto next;
  
  		lock_sock(sk);
-@@ -1185,7 +1186,9 @@ static int mptcp_nl_remove_id_zero_address(struct net *net,
++		/* disconnected in the meantime: not for the next connection */
++		if (!READ_ONCE(msk->fully_established) || token != msk->token)
++			goto unlock;
++
+ 		remove_subflow = mptcp_pm_has_subflow_saddr(msk, addr);
+ 		mptcp_pm_remove_announced(msk, addr, remove_subflow &&
+ 					  !(entry->flags & MPTCP_PM_ADDR_FLAG_IMPLICIT));
+@@ -1161,6 +1166,7 @@ static int mptcp_nl_remove_subflow_and_signal_addr(struct net *net,
+ 
+ 		if (msk->mpc_endpoint_id == entry->addr.id)
+ 			msk->mpc_endpoint_id = 0;
++unlock:
+ 		release_sock(sk);
+ 
+ next:
+@@ -1182,6 +1188,7 @@ static int mptcp_nl_remove_id_zero_address(struct net *net,
+ 
+ 	while ((msk = mptcp_token_iter_next(net, &s_slot, &s_num)) != NULL) {
+ 		struct sock *sk = (struct sock *)msk;
++		u32 token = READ_ONCE(msk->token);
+ 		struct mptcp_addr_info msk_local;
  		struct mptcp_addr_info anno_addr;
  		bool announced;
- 
--		if (list_empty(&msk->conn_list) || mptcp_pm_is_userspace(msk))
-+		if (list_empty(&msk->conn_list) ||
-+		    !READ_ONCE(msk->fully_established) ||
-+		    mptcp_pm_is_userspace(msk))
- 			goto next;
- 
- 		mptcp_local_address((struct sock_common *)msk, &msk_local);
-@@ -1333,7 +1336,8 @@ static void mptcp_nl_flush_addrs_list(struct net *net,
- 	while ((msk = mptcp_token_iter_next(net, &s_slot, &s_num)) != NULL) {
- 		struct sock *sk = (struct sock *)msk;
- 
--		if (!mptcp_pm_is_userspace(msk)) {
-+		if (READ_ONCE(msk->fully_established) &&
-+		    !mptcp_pm_is_userspace(msk)) {
- 			lock_sock(sk);
- 			mptcp_pm_flush_addrs_and_subflows(msk, rm_list, NULL);
- 			release_sock(sk);
-@@ -1547,7 +1551,9 @@ static void mptcp_pm_nl_set_flags_all(struct net *net,
- 	while ((msk = mptcp_token_iter_next(net, &s_slot, &s_num)) != NULL) {
- 		struct sock *sk = (struct sock *)msk;
- 
--		if (list_empty(&msk->conn_list) || mptcp_pm_is_userspace(msk))
-+		if (list_empty(&msk->conn_list) ||
-+		    !READ_ONCE(msk->fully_established) ||
-+		    mptcp_pm_is_userspace(msk))
+@@ -1196,6 +1203,10 @@ static int mptcp_nl_remove_id_zero_address(struct net *net,
  			goto next;
  
  		lock_sock(sk);
++		/* disconnected in the meantime: not for the next connection */
++		if (!READ_ONCE(msk->fully_established) || token != msk->token)
++			goto unlock;
++
+ 		/* Drop a possibly pending ADD_ADDR for this address. */
+ 		anno_addr = msk_local;
+ 		anno_addr.port = 0;
+@@ -1207,6 +1218,7 @@ static int mptcp_nl_remove_id_zero_address(struct net *net,
+ 		mptcp_pm_rm_subflow(msk, &list);
+ 		__mark_subflow_endp_available(msk, 0);
+ 		spin_unlock_bh(&msk->pm.lock);
++unlock:
+ 		release_sock(sk);
+ 
+ next:
 
 -- 
 2.55.0
