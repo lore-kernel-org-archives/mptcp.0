@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798075398;
-	b=D26D3YGMW7xFIpwaZR5MukQvSpDl1oMKsmpg4zl/I2Lo35vpLp9yy8lqPP0Xr5d1+nKK
-	 GhQneR4wW1gKm0x87hTseqoUBT2P57ltUDsjsfeUM8CHR5X3ESQnbWtiYLFaorc3661c1
-	 Vg14m4BQf1AnXThe9EfjTqJijeqT7kpq+EnBUIQp3A31Hin02Wj4YT0c/zOExjGiPYQA1
-	 HV/LFUkloS17PGiNlVFm0IpbplfP3GxwgC+oqGqktys+KMfA5l9KLxDuVScmRJhgodPLX
-	 XTJReO/+yftVjDk3s3ztOkgCWHWAOlaHxwXHPUuvj7nUAfqZa+RTbPRhjyZu4ukETbg==
+	b=nCHE/lAN+s0j2IMtGzpE2tW21nlFBKZfPxwtoVUtx8MH9pYZtGakDpnmGNr0IF6iCl3Y
+	 uzwtYU/DSkvvH8GjIrxVMOr/jOvGrEcJZo3MsyQ+m8c/JmZPzW1qcbmr/ece7l16SLrDJ
+	 b8MdJ8zicMEe7ZHzH8JmBQfV75U1Gytln+f3ZE9j00fRk4t34uVEXuTizs03EZVvkz5F0
+	 bd8hLqGxtyqz9I7U/U95jgBtS96Fx0okf4g7TnatyJpvq9jlCuW4Uv8JHTYllNE/KezeF
+	 Tm/CXNgKSPe55jjBw3weBuAUEXQUUQBKqJxMUxpSE/7mKTqbwXCrGmUm0fLFFmPJYYw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798075398;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=KbYX4to7AQ8wUtv/1rZKNZKMFJvPgpfH+c4TogLz18s=;
-	b=TIOhy4LuRw9pURJnWqko/DqMJWYUVRuJTmWxM9lSBss8u7jZ8lbO+JKOnDavWqrT/sMK
-	 mgYCzT4xGoDM0u0mC7yRfYb/0FU/2WIKGK4x+D0icnq6ni3q1V1NSuBvafoUyEJyoOWQ5
-	 C9Uu87ArOYI7S/NTfgfnvGmtfJhjXhxpwsjniDJL3oqTJYLBdLIdStJ4ztnkuW/UouGBy
-	 NAHVamRdTYxSpnAyxLZsUjWhbXS6nxjAsvomVvh8o4AE5wP5RQ9IJsDujclf8XPbilW6y
-	 YEZuVulMqLFjNp/NwiZYuc3DPnSJuGXNd3/LAlEAJTn9XgI3F4ck0kYJbCoDKqvSB/g==
+	bh=Rq6xF0CR7Pn+n8lp1iiCbgqUCI4ayXbjO9OzbpPk8oA=;
+	b=D6uvVRZR6xcB5mUEwUZMe2UrCw7KHYpsJeEXOSWnyJfMP7WF5aACV2lwHyTW5GnehHkC
+	 uk8uhmIOtCxvL6uJg/q75jMec4N3KO2K5BHXD+6oXYa0igHQ8VvYwdTNC9x01mgztAjqm
+	 YSDwmPNU+P3R1YHETNkaX8m0pEnB1lr1g7RxoqkDtWKG1CKtD1F6xxB88qZBEYcl3IuL8
+	 D1EB69kSrqeKEcm+XJbHAmZJpnEnvuchhzGgkymyDu+oGjeoEjmyuZ9WnOOejhQ9KXIjv
+	 DyBtTVMpk88+HboClBUPPWGsSO0BHC7ScGy2a0idJhnZyG4RstOqbb3GVqwvnWxgk/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bVX+pPGW;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZtkyEojA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 205FC606A31A
-	for <mptcp@lists.linux.dev>; Thu, 24 Dec 2026 01:23:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA316606A31A
+	for <mptcp@lists.linux.dev>; Thu, 24 Dec 2026 01:23:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bVX+pPGW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 907491F000DE;
-	Thu, 24 Dec 2026 01:23:17 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZtkyEojA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 56F441F000DE;
+	Thu, 24 Dec 2026 01:23:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798075397;
-	bh=KbYX4to7AQ8wUtv/1rZKNZKMFJvPgpfH+c4TogLz18s=;
+	s=k20260515; t=1798075398;
+	bh=Rq6xF0CR7Pn+n8lp1iiCbgqUCI4ayXbjO9OzbpPk8oA=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=bVX+pPGW6xuHRmtL2oUs3Nkprns52Ti5iS2n/HXoxmFMErc36R7lzbMMBeykSjxJC
-	 1S80w1UGT4LWue1wnRIZ1AeeRkIGSKzfntJ4eZ/BTXCYQYlxpvocPgtOFMFtVInUtA
-	 z1NLPmyXsBFfs1c45C7fvGy+lDZ6im45ia7Ksx71mEWw3FBVgwIS82A18YYob2sepB
-	 nBrzGWpUTkOgW2cycepjERqFzNNjr0LDENxIyxkGPf6qSZKbzgIX5TIRqLvK5m5qDB
-	 xyB0TvUm9r9gBxWLXX6++uPVAGiO+ZyMxdCCTPYUPGJzFx1nyKaIvWK8f7t0jNIdcB
-	 OPsdr9YtUi0sQ==
-Subject: Re: [PATCH mptcp-next v19 6/7] selftests: net: msg_zerocopy: add
- mptcp support
+	b=ZtkyEojAbx1eysKDzH0SswwZm0qr6njaFmxJHvovVzqaSk7lQhZCcklivLiIkOynO
+	 gpvXlkoGDCxZH5ZMuMzxU+c760JLrFyYQJ244v1xWwYyW6rb0vw+C1Jl4n0993ES5y
+	 UnkejoMSDXA1Dq8u7RJyo2JpQ1j7p09r6E5AvFJHZGCyOFrnZx1mAiRnxhe1zR1HHs
+	 NRDlk3f6VL9awJU0EJg7Kp0ds7dG5GxXThChEpcBkXmi8uBdosabyabzGYOKcuH67p
+	 t10GbgAfa/vBeAB/db4i/UlO1k/B7b4PFAk7k9m0zKvqK+5NlK4AwwNawIrXnfZV2A
+	 2i/CGAqWfUH9A==
+Subject:
+ Re: [PATCH mptcp-next v19 7/7] selftests: mptcp: cover msg_zerocopy test
 From: netdev-bot+sashiko@kernel.org
 To: geliang@kernel.org
 Cc: mptcp@lists.linux.dev, kuba@kernel.org
 Date: Thu, 24 Dec 2026 01:23:17 +0000
-Message-ID: <179807539712.3131.858545278886862169@kernel.org>
-In-Reply-To: <fe4c76fbc1f6e65e9f436656e634556ab51489c0.1797932095.git.geliang@kernel.org>
-References: <fe4c76fbc1f6e65e9f436656e634556ab51489c0.1797932095.git.geliang@kernel.org>
+Message-ID: <179807539793.3131.3903822483485471685@kernel.org>
+In-Reply-To: <0ad181d86d0c3dc6a1e594b918af19fe45847c6a.1797932095.git.geliang@kernel.org>
+References: <0ad181d86d0c3dc6a1e594b918af19fe45847c6a.1797932095.git.geliang@kernel.org>
 X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -68,118 +68,95 @@ you want to address the nit picks below when you respin.
 
 Low priority / nit picks for your consideration:
 
-- [Low] The new "sg off" round in
-  tools/testing/selftests/net/msg_zerocopy.sh never reaches the socket-…
-- [Low] The commit author is 'Geliang Tang <geliang@kernel.org>', but the
-  only Signed-off-by is 'Geliang Tang <tanggeliang@kylinos.cn>'.
+- [Low] The SG-off sub-round can be skipped without anyone seeing it, and
+  the new wrapper still reports a full pass.
 
 --
 
-selftests: net: msg_zerocopy: add mptcp support
+selftests: mptcp: cover msg_zerocopy test
 
-This adds "mptcp" and "check" modes to msg_zerocopy. With them the
-selftest can run MSG_ZEROCOPY over MPTCP after probing for MPTCP and
-SO_ZEROCOPY support. The shell wrapper runs MPTCP over IPv4 and IPv6.
-For TCP and MPTCP it adds one more zerocopy round with device SG
-disabled through ethtool.
+This adds an mptcp/msg_zerocopy.sh wrapper. It runs ../msg_zerocopy.sh
+in TCP and MPTCP modes for IPv4 and IPv6 and records each run as a TAP
+result. In expect-all-features mode it exports
+MSG_ZEROCOPY_REQUIRE_SG_OFF=1 so the SG off round has to run.
 
-> Signed-off-by: Geliang Tang <tanggeliang@kylinos.cn>
-
-[Severity: Low]
-This isn't a bug, but the author is Geliang Tang <geliang@kernel.org>
-and the only Signed-off-by is Geliang Tang <tanggeliang@kylinos.cn>.
-
-checkpatch reports this as FROM_SIGN_OFF_MTCH. The other patches in the
-series have the same mismatch.
-
-Could the From: address get a sign-off, or be changed to match the
-existing sign-off?
-
-> diff --git a/tools/testing/selftests/net/msg_zerocopy.sh b/tools/testing/selftests/net/msg_zerocopy.sh
-> index 28178a38a4e7b..9d3a51ea75df5 100755
-> --- a/tools/testing/selftests/net/msg_zerocopy.sh
-> +++ b/tools/testing/selftests/net/msg_zerocopy.sh
+> diff --git a/tools/testing/selftests/net/mptcp/msg_zerocopy.sh b/tools/testing/selftests/net/mptcp/msg_zerocopy.sh
+> new file mode 100755
+> index 0000000000000..3ba6614204962
+> --- /dev/null
+> +++ b/tools/testing/selftests/net/mptcp/msg_zerocopy.sh
+> @@ -0,0 +1,40 @@
+> +#!/bin/bash
+> +# SPDX-License-Identifier: GPL-2.0
+> +
+> +. "$(dirname "${0}")/mptcp_lib.sh"
+> +
+> +mptcp_lib_check_mptcp
+> +mptcp_lib_check_tools ip
+> +
+> +if mptcp_lib_expect_all_features; then
+> +	export MSG_ZEROCOPY_REQUIRE_SG_OFF=1
+> +fi
 
 [ ... ]
 
-> @@ -158,4 +193,19 @@ do_test() {
->  do_test "${EXTRA_ARGS}"
->  do_test "-z ${EXTRA_ARGS}"
->  
-> +if [[ "${TXMODE}" == "tcp" || "${TXMODE}" == "mptcp" ]]; then
-> +	# Exercise transmit without device SG. Software GSO can still set
-> +	# NETIF_F_SG in sk_route_caps for TCP and MPTCP subflows.
-> +	if ip netns exec "${NS1}" ethtool -K "${DEV}" sg off 2>/dev/null &&
-> +	   ip netns exec "${NS2}" ethtool -K "${DEV}" sg off 2>/dev/null; then
-> +		echo -e "\nipv${IP} ${TXMODE} sg off\n"
-> +		do_test "-z ${EXTRA_ARGS}"
+> +for fam in 4 6; do
+> +	for proto in tcp mptcp; do
+> +		msg="msg_zerocopy ${proto} IPv${fam}"
+> +		rc=0
+> +		../msg_zerocopy.sh "${fam}" "${proto}" -t 1 || rc=$?
+> +		case "${rc}" in
+> +		"${KSFT_PASS}")
+> +			mptcp_lib_result_code "${KSFT_PASS}" "${msg}"
+> +			[[ "${ret}" == "${KSFT_FAIL}" ]] || ret=${KSFT_PASS}
+> +			;;
 
 [Severity: Low]
-Can this round ever reach the non-SG zerocopy fallback in the kernel?
+Can this report a full pass when the SG off round never ran?
 
-For every TCP socket, MPTCP subflows included, sk_setup_caps() in
-net/core/sock.c forces NETIF_F_GSO. Because sk_can_gso() is then true,
-it adds NETIF_F_SG back no matter what dev->features says:
+In ../msg_zerocopy.sh, the SG off block was added earlier in this series
+by "selftests: net: msg_zerocopy: add mptcp support". That round is
+skipped when ethtool -K fails in either namespace and
+MSG_ZEROCOPY_REQUIRE_SG_OFF is not set:
 
-net/core/sock.c:sk_setup_caps() {
-    ...
-	sk->sk_route_caps = dev->features;
-	if (sk_is_tcp(sk)) {
-		...
-		sk->sk_route_caps |= NETIF_F_GSO;
-		...
-	}
-	if (sk->sk_route_caps & NETIF_F_GSO)
-		sk->sk_route_caps |= NETIF_F_GSO_SOFTWARE;
-	...
-	if (sk_can_gso(sk)) {
-		...
-			sk->sk_route_caps |= NETIF_F_SG | NETIF_F_HW_CSUM;
-    ...
-}
+tools/testing/selftests/net/msg_zerocopy.sh:
+	if ip netns exec "${NS1}" ethtool -K "${DEV}" sg off 2>/dev/null &&
+	   ip netns exec "${NS2}" ethtool -K "${DEV}" sg off 2>/dev/null; then
+		echo -e "\nipv${IP} ${TXMODE} sg off\n"
+		do_test "-z ${EXTRA_ARGS}"
+	elif [[ "${MSG_ZEROCOPY_REQUIRE_SG_OFF:-}" == "1" ]]; then
+		echo "FAIL: sg off round (ethtool failed to disable SG)"
+		ret=$ksft_fail
+	else
+		echo "SKIP: sg off round (ethtool failed to disable SG)"
+	fi
+fi
 
-The only ways around this are sk_gso_disabled (MD5/AO, which MPTCP
-cannot use) or an xfrm dst with header_len and no offload. So with
-"ethtool -K veth0 sg off", this check in mptcp_sendmsg_frag() still
-comes out true:
+[[ "$ret" == "0" ]] && echo "OK"
 
-net/mptcp/protocol.c:mptcp_sendmsg_frag() {
-    ...
-	zc = dfrag->ubuf && (ssk->sk_route_caps & NETIF_F_SG);
-    ...
-}
+In the skip branch, ret stays 0, so the script prints OK and exits 0.
 
-As a result, this round never runs the !zc branch, where the ubuf is
-kept without SKBFL_PURE_ZEROCOPY, tcp_wmem_schedule() is used, and
-cleanup relies on __pskb_pull_tail()->skb_zcopy_clear(). TCP's
-equivalent "!(sk_route_caps & NETIF_F_SG) -> zc = 0" path is not run
-either. Using "ethtool -K gso off" would not help, since NETIF_F_GSO is
-forced for TCP sockets regardless of device features.
+This wrapper only looks at the exit code. The "${KSFT_PASS}" case then
+emits a plain "ok" TAP line with no "# SKIP" marker.
 
-The round also reuses the tx-rx "-Z 0" expectation. With local delivery
-the data is always reported as copied, so the check cannot tell which
-send-side path was taken.
+Suppose SELFTESTS_MPTCP_LIB_EXPECT_ALL_FEATURES is unset and ethtool is
+not installed. All four runs (tcp and mptcp, IPv4 and IPv6) would then
+show up as full passes. The non-SG transmit path would not have run.
 
-The round does still exercise device-side linearization or software
-segmentation of zerocopy skbs in validate_xmit_skb(). However, a
-regression in the socket-level non-SG fallback added earlier in the
-series would not be caught, even with MSG_ZEROCOPY_REQUIRE_SG_OFF=1. The
-follow-up commit "selftests: mptcp: cover msg_zerocopy test" exports
-that variable.
+Also, the wrapper only checks for ip:
 
-Should the comment say SG always stays set in sk_route_caps here, rather
-than that it "can" stay set? And could the commit message be clearer
-that this round does not cover the non-SG zerocopy fallback?
+	mptcp_lib_check_tools ip
 
-> +	elif [[ "${MSG_ZEROCOPY_REQUIRE_SG_OFF:-}" == "1" ]]; then
-> +		echo "FAIL: sg off round (ethtool failed to disable SG)"
-> +		ret=$ksft_fail
-> +	else
-> +		echo "SKIP: sg off round (ethtool failed to disable SG)"
-> +	fi
-> +fi
-> +
->  [[ "$ret" == "0" ]] && echo "OK"
+mptcp_lib_check_tools() has no ethtool case, and ethtool's stderr is sent
+to /dev/null. In expect-all mode, a missing ethtool binary would only show
+up as "FAIL: sg off round (ethtool failed to disable SG)". It would not be
+reported as a missing tool.
+
+Could ethtool be checked up front? And could the SG off skip be made
+visible to the wrapper, for example with a distinct exit code or a
+separate TAP result?
+
+[ ... ]
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/cover.1797932095.git.geliang%40kernel.org
