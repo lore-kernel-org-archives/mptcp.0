@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798089153;
-	b=pA/rGXdepiQdBoCnx40XcoTdo1unPTIGOw9ta9IJdHUSoHVxPAIEZ2G1/26RNa4tfNpO
-	 xUSgWyrNcUXgFVKr3DMDlYZuhtaA2c+TqHJaYXoSdNfSjsDO0HDyPT2wnbUgS3ypmxMtR
-	 5WVzm9Up1sM2rql7UavaphJ1sw2Iyx/OgeInexAgK6RWp1bT1zZGBbco3FOzY2CyjSJuz
-	 sBK20iW0U4UhiNOjxe5FVuPnjj4u1Ic6Irnn4kuaN3GttOBhjGtdtEOIjjKBvz0kwXdp7
-	 Xk8TGVRmNmYIwpD8n59IFGMn16QaQmLLvBP8BJZEOJkLoytm8qdw8DhoPWMe8VMXJnA==
+	t=1798089154;
+	b=cIUHcIWg0qEw1HgWYYvj8KYGcR0XYad5K+PM6nuoSzJ//j6AQEXHutXK3p7hmaq+t8wJ
+	 XH93HFpq5fwI+Nj0EFIfwsYXLWU+iM35wUjmUX+RGE7mjap5oQzQAlltsY4mR/i2t15GD
+	 gGZ7H7tjxhvlVGLbQkONKbYZD7BJE+f4++gVhsSMWk+yfuEpRnZ8DKfj8RyVxV5I53lwr
+	 Iy1v193bDXWeFtny8xHDWE9q+v4v5OPVGCrFVskujNXUEwdHlNSbMSdkNcaT5drG+YZzq
+	 htP+sPEiZDlAni1MqNoP/4EnQjkQWp2+j1cNDS2fv6nIdR6TN4zjuuZFTWF3IyC0fBg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798089153;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798089154;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=7sY0MCVEI1rohkHAzvi+yZn3H9+EZbqw24f1lvcUTGU=;
-	b=QiYdY6iUa36yPTa0rKSh3/kVFVbSXqfC0K/ABQeXjYBjPTtRPFKhjJjxcUdHR3Pdyy31
-	 D1PrAy1J9/gGAOHQa/7HlseyE3EPE+spNEHj9VLS4LRSucWHE0ZDeQcj9N77LzIwjXg8R
-	 f9HgU8gu0Hkx87NhYwJkpgxAhb7CoynNlIdPboLzTcrMGysHM/UGU2XwgwSKFbuyeZ5Br
-	 m5Q6dJ6Dm905hhDH3K2D/2uI7+0gIW7bQP5aLTafnOOUxP/hjZEu6L2lJ0XE5bZaE32dm
-	 9oqYXqBOTVB+jfGimiluf4gDe3trp/FW5ayD6MAB2SsQh9XBNL4JCeSeoiu0Te6D1Yw==
+	bh=3RqqfvnoVkxBQEUPmDfM4RAXYIak/0EARHBISWlf2LE=;
+	b=YgBhTs5eB/mS38umd2/PBeM3KBsFyE0qa6UmbdI6ZbKL+lAlxZ6jo3kUmYfA1vSGHPbZ
+	 EiJJXWYFYkAAemp9JvCQX2MpfCwIn9eD4Z0CKVLowlkyzx5Xw7dCyfqeKW87RWb4wCCfB
+	 ao4+ThtZigZGi6sgiKkhJzPem69e9Qxk6DCVCWVAcck0nTXjThJztDLAN17QbRbW/+C7T
+	 L9LXwY1Uqf+0xLTOF5ksodwWcHyn+Sb2JAbn+B3nAryT41Gj9BEP7hV0M3PZjjOgednbh
+	 cum0EfnUC8/vhVaB9+cYSCSHnIJmvIHHFvyYTZj/wXyh7hv7A7bDr8+fC2ZvrOvrJqw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WdAGJirK;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d3TNyF7p;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64B1A606A31A
-	for <mptcp@lists.linux.dev>; Thu, 24 Dec 2026 05:12:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 606E4606A33F
+	for <mptcp@lists.linux.dev>; Thu, 24 Dec 2026 05:12:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WdAGJirK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C6E651F000D9;
-	Thu, 24 Dec 2026 05:12:32 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d3TNyF7p
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AF2021F000D9;
+	Thu, 24 Dec 2026 05:12:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798089153;
-	bh=7sY0MCVEI1rohkHAzvi+yZn3H9+EZbqw24f1lvcUTGU=;
+	s=k20260515; t=1798089154;
+	bh=3RqqfvnoVkxBQEUPmDfM4RAXYIak/0EARHBISWlf2LE=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=WdAGJirKjBJWWbI2ikRBcRUeLQGTOU/WahbaIg6pT6fxLzJ2Z7qSJ5WhVHtb9QfEN
-	 aUaRo36yrGTw3QvlrCZ26RssCebqyve+RBHkEaeK2vxlmg4XRBSxkJ6XgRLhdDb1Rb
-	 iTwiLrduefi/Dfp6UhC3zkS6CWkF/OVxujdie77ZbqyMf0nFkMk8xFIQIDdeWdp4kx
-	 +DuR2JnNPAWA2a47IObXu8Sv9x0U4B+CaebrSZK+fuL3kSyOA49Ea9hTuSteP8lrGJ
-	 0AcsNiA1hrGXkMUn+A9wySW7CQiSB+0X8ZomhjpQp4Cc0gT5WJKfwOoBmNQMLGA6H9
-	 RbVpOhx+mC5tg==
-Subject:
- Re: [PATCH mptcp-net 05/13] mptcp: forbid fallback when queuing an MP_JOIN
+	b=d3TNyF7p7VEAIP3QHGHUR/OWJh+TO4NIKbItL50Czcc0102g2NaC8J6hai7gYoAay
+	 PBA2RilFhGURAJ2lk9+5s3/ZNUmy9Y0a3q9G++uo6CHywbJVwg5RCPTpt8geLbkAep
+	 vKUc/4wd5uQL419F5Qf29OlqMw2zgSfc0Vg+CdXVj+Nlyk3GWlXk0UbhXbM9FvGu3x
+	 FkKPRcB5N+PxTrXBXXmamzUiDeP3eLyYfNf9ghJPkDTWGFR2IaVcBB/HIeEec0gJDK
+	 aFLopyxAT/4EZP2p8Yx6TgM4EUVJffUKoPn+H95iSahHXz4dwE48K2I5XOj/VqYfhi
+	 sr7Q1I1Ami+HQ==
+Subject: Re: [PATCH mptcp-net 09/13] mptcp: detach refused MP_JOIN subflows
+ from the socket
 From: netdev-bot+sashiko@kernel.org
 To: matttbe@kernel.org
 Cc: mptcp@lists.linux.dev, quanyeyang@proton.me, cuitao@kylinos.cn,
  kuba@kernel.org
-Date: Thu, 24 Dec 2026 05:12:32 +0000
-Message-ID: <179808915239.3131.2645353029769435378@kernel.org>
-In-Reply-To: <20261222-mptcp-cmason-fixes-extract1-v1-5-1869f51c504b@kernel.org>
-References: <20261222-mptcp-cmason-fixes-extract1-v1-5-1869f51c504b@kernel.org>
-X-sashiko-severity: High
+Date: Thu, 24 Dec 2026 05:12:33 +0000
+Message-ID: <179808915322.3131.15467958658077511751@kernel.org>
+In-Reply-To: <20261222-mptcp-cmason-fixes-extract1-v1-9-1869f51c504b@kernel.org>
+References: <20261222-mptcp-cmason-fixes-extract1-v1-9-1869f51c504b@kernel.org>
+X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: mptcp@lists.linux.dev
@@ -63,185 +63,214 @@ List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Critical: 0 · High: 1 (1) · Medium: 0 · Low: 0 (1)
+Low priority / nit picks for your consideration:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [High] At this commit, the protection added in mptcp_finish_join()
-  (allow_infinite_fallback = false at queue time) is undone if…
+- [Low] The new comment in __mptcp_flush_join_list(), 'grafted when
+  queued: not orphaned by close()', states as unconditional something…
+- [Low] mptcp: plain assignment to __rcu ssk->sk_wq in
+  __mptcp_flush_join_list()
 
 Pre-existing issues:
-- [High] At this commit, mptcp_subflow_joined()
-  (net/mptcp/protocol.c:1087) unconditionally sets subflow->map_seq =…
-- [Low] This problem wasn't introduced by this patch, but the comment on
-  fallback_lock in struct mptcp_sock (net/mptcp/protocol.h:390-393) says…
+- [Medium] This problem wasn't introduced by this patch, but the two
+  places that detach an MPTCP subflow from the parent `struct socket`…
+- [Medium] This problem wasn't introduced by this patch, but
+  __mptcp_flush_join_list() fixes up sk_socket/sk_wq only for refused…
 
 --
 
-mptcp: forbid fallback when queuing an MP_JOIN
+mptcp: detach refused MP_JOIN subflows from the socket
 
-This commit forbids the fallback to TCP as soon as a passive MP_JOIN subflow
-is queued on the join list, instead of waiting for the MPTCP socket to be
-released. It also rejects the subflow at that time if the MPTCP socket is no
-longer established, or if new subflows are not allowed anymore.
+This commit detaches a passive MP_JOIN subflow from the parent socket when it
+is refused while flushing the join list. Such a subflow is attached to the
+socket when it is queued, and could otherwise keep pointing to a socket
+released by close() until the worker closes the subflow.
 
 > diff --git a/net/mptcp/protocol.c b/net/mptcp/protocol.c
-> index e5b25cdd8e591..38e17fbc1bd91 100644
+> index ea68d63644de3..92bd78e5575d5 100644
 > --- a/net/mptcp/protocol.c
 > +++ b/net/mptcp/protocol.c
-> @@ -4361,14 +4361,24 @@ bool mptcp_finish_join(struct sock *ssk)
->  			mptcp_sock_check_graft(parent, ssk);
->  		}
->  	} else {
-> -		sock_hold(ssk);
-> -		list_add_tail(&subflow->node, &msk->join_list);
-> -		__set_bit(MPTCP_FLUSH_JOIN_LIST, &msk->cb_flags);
-> +		/* its data can be received before flushing the join list */
-> +		spin_lock_bh(&msk->fallback_lock);
-> +		ret = inet_sk_state_load(parent) == TCP_ESTABLISHED &&
-> +		      msk->allow_subflows;
+> @@ -1127,8 +1127,14 @@ static void __mptcp_flush_join_list(struct sock *sk, struct list_head *join_list
+>  		bool slow = lock_sock_fast(ssk);
+>  
+>  		list_move_tail(&subflow->node, &msk->conn_list);
+> -		if (!__mptcp_finish_join(msk, ssk))
+> +		if (!__mptcp_finish_join(msk, ssk)) {
+> +			/* grafted when queued: not orphaned by close() */
 
 [Severity: Low]
-This is a pre-existing issue, but should the comment on fallback_lock in
-struct mptcp_sock say allow_subflows instead of allow_join?
+This isn't a functional problem, but is the comment in
+__mptcp_flush_join_list() accurate for every refused subflow?
 
-mptcp_finish_join() reads allow_subflows under this lock here, while the
-comment names a field that does not exist:
+mptcp_finish_join() adds the subflow to msk->join_list first, then calls
+mptcp_sock_check_graft(), which only grafts when the parent has a socket:
 
-net/mptcp/protocol.h:struct mptcp_sock {
+net/mptcp/protocol.c:mptcp_sock_check_graft() {
 	...
-	spinlock_t	fallback_lock;	/* protects fallback,
-					 * allow_infinite_fallback and
-					 * allow_join
-					 */
-
-> +		if (ret)
-> +			msk->allow_infinite_fallback = false;
-
-[Severity: High]
-Can mptcp_disconnect() undo this while the MP_JOIN ssk is still on
-msk->join_list?
-
-If disconnect(AF_UNSPEC) owns the msk, and the third ACK of an MP_JOIN is
-processed before the msk is moved to TCP_CLOSE, the ssk is queued here.
-mptcp_destroy_common() then only walks conn_list, and relies on a later
-flush:
-
-net/mptcp/protocol.c:mptcp_destroy_common() {
+	sock = sk->sk_socket;
 	...
-	/* join list will be eventually flushed (with rst) at sock lock release time */
-	mptcp_for_each_subflow_safe(msk, subflow, tmp)
-		__mptcp_close_ssk(sk, mptcp_subflow_tcp_sock(subflow), subflow, 0);
+	if (sock) {
+		mptcp_sock_graft(ssk, sock);
 	...
 }
 
-But the caller allows the fallback again, and drops the pending
-MPTCP_FLUSH_JOIN_LIST request:
+An msk that has not been accepted yet has a NULL sk_socket, but it can still
+be owned by the user, for example by mptcp_worker(). An MP_JOIN subflow can
+then be queued without being grafted, and still be refused at flush time if
+the msk has left TCP_ESTABLISHED.
 
-net/mptcp/protocol.c:mptcp_disconnect() {
+Clearing sk_socket and sk_wq again is harmless in that case. Could the
+comment say that the subflow may have been grafted when queued?
+
+> +			write_lock_bh(&ssk->sk_callback_lock);
+> +			sk_set_socket(ssk, NULL);
+> +			ssk->sk_wq = NULL;
+> +			write_unlock_bh(&ssk->sk_callback_lock);
+
+[Severity: Low]
+This isn't a functional problem in practice, but should ssk->sk_wq be
+cleared with RCU_INIT_POINTER() here instead of a plain assignment?
+
+sk_wq is declared as an __rcu pointer in struct sock, and it is read
+locklessly, without sk_callback_lock, for example by:
+
+net/mptcp/subflow.c:__subflow_state_change() {
 	...
-	mptcp_destroy_common(msk);
-	...
-	msk->allow_subflows = true;
-	msk->allow_infinite_fallback = true;
-	WRITE_ONCE(msk->flags, 0);
-	spin_unlock_bh(&msk->fallback_lock);
-
-	msk->cb_flags = 0;
-	...
-}
-
-With no flag set and no backlog to spool, mptcp_release_cb() stops before
-looking at join_list, so the ssk stays established and is not reset.
-
-If the peer then sends data with a bad checksum on this ssk, is the warning
-from the commit message reachable again in mptcp_subflow_fail()?
-
-net/mptcp/subflow.c:mptcp_subflow_fail() {
-	...
-	if (WARN_ON_ONCE(ssk != READ_ONCE(msk->first)))
-		return false;
-	...
-}
-
-Similarly, with data without DSS, can mptcp_try_fallback() succeed in
-subflow_check_data_avail() instead of having the subflow reset?
-
-This looks to be fixed later in this series by "mptcp: close the subflows
-from the join list", which flushes join_list from mptcp_destroy_common(),
-before the fallback is allowed again. Is it worth mentioning this dependency
-in the commit message, or moving that patch before this one?
-
-> +		spin_unlock_bh(&msk->fallback_lock);
->  
-> -		/* In case of later failures, __mptcp_flush_join_list() will
-> -		 * properly orphan the ssk via mptcp_close_ssk().
-> -		 */
-> -		mptcp_sock_check_graft(parent, ssk);
-> +		if (ret) {
-> +			sock_hold(ssk);
-> +			list_add_tail(&subflow->node, &msk->join_list);
-> +			__set_bit(MPTCP_FLUSH_JOIN_LIST, &msk->cb_flags);
-
-[Severity: High]
-This isn't a bug introduced by this patch, but can the deferred flush
-overwrite a DSS mapping which is already in use on this subflow?
-
-It seems to come from 55b47ca7d808 ("mptcp: fix active subflow
-finalization").
-
-If the peer sends the first part of a mapping while the ssk is on
-join_list, get_mapping_status() installs it:
-
-net/mptcp/subflow.c:get_mapping_status() {
-	...
-	subflow->map_seq = map_seq;
-	subflow->map_subflow_seq = mpext->subflow_seq;
-	subflow->map_data_len = data_len;
-	subflow->map_valid = 1;
+	rcu_read_lock();
+	wq = rcu_dereference(sk->sk_wq);
+	if (skwq_has_sleeper(wq))
+		wake_up_interruptible_all(&wq->wait);
+	rcu_read_unlock();
 	...
 }
 
-When the msk is released, the join is finalised:
+sk_stream_write_space() and the sock_def_*() callbacks use the same
+pattern. Holding the ssk lock and sk_callback_lock on the write side
+doesn't exclude a reader that only relies on rcu_read_lock(), so the
+plain store lacks the WRITE_ONCE() that should pair with
+rcu_dereference(), and KCSAN could report it as a data race.
 
-mptcp_release_cb()
-  __mptcp_flush_join_list()
-    __mptcp_finish_join()
-      mptcp_subflow_joined()
+The impact is negligible, since this is an aligned, pointer-sized store
+of NULL, but sock_orphan() does the same detach with the RCU helper:
 
-and map_seq is set without looking at map_valid:
-
-net/mptcp/protocol.c:mptcp_subflow_joined() {
-	mptcp_subflow_ctx(ssk)->map_seq = READ_ONCE(msk->ack_seq);
+include/net/sock.h:sock_orphan() {
+	...
+	sk_set_socket(sk, NULL);
+	RCU_INIT_POINTER(sk->sk_wq, NULL);
 	...
 }
 
-If this mapping does not start at msk->ack_seq, a next segment repeating the
-same DSS no longer matches the current mapping in get_mapping_status(). Is
-the valid subflow then reset?
+and mptcp_sock_graft() sets the pointer with rcu_assign_pointer().
 
-If the DSS is not repeated, are the remaining bytes placed at the wrong
-MPTCP-level offset?
+Could this new code use RCU_INIT_POINTER(ssk->sk_wq, NULL) as well? The
+detach loop in __mptcp_close() has the same plain assignment, so would
+it make sense to convert both sites together?
 
-With checksums enabled, validate_data_csum() would also use the wrong
-map_seq:
+[Severity: Medium]
+This isn't a bug introduced by this patch, but should the detach loop in
+__mptcp_close() be doing the same thing as this new code?
 
-net/mptcp/subflow.c:validate_data_csum() {
+Here, sk_set_socket(ssk, NULL) also resets ssk->sk_ino to 0:
+
+include/net/sock.h:sk_set_socket() {
 	...
-	csum = __mptcp_make_csum(subflow->map_seq,
-				 subflow->map_subflow_seq,
+	} else {
+		/* Note: sk_uid is unchanged. */
+		WRITE_ONCE(sk->sk_ino, 0);
+	}
+}
+
+The loop in __mptcp_close() still uses raw assignments, so sk_ino is left
+unchanged:
+
+net/mptcp/protocol.c:__mptcp_close() {
+	...
+		ssk->sk_socket = NULL;
+		ssk->sk_wq = NULL;
+		unlock_sock_fast(ssk, slow);
 	...
 }
 
-This looks to be fixed later in this series by "mptcp: keep mapping when
-flushing the join list", which only sets map_seq when map_valid is not set.
+If a subflow outlives close(), for example while the DATA_FIN handshake
+completes, does it keep reporting the inode of the released socket through
+sock_i_ino() in inet_diag (idiag_inode) and /proc/net/tcp? A plain TCP orphan
+reports 0 there.
+
+Would a shared detach helper used at both sites make sense?
+
+>  			mptcp_subflow_reset(ssk);
+> +		}
+
+[Severity: Medium]
+This is a pre-existing issue, but what happens in __mptcp_flush_join_list()
+to an accepted subflow that could not be grafted when it was queued?
+
+Only the refused branch adjusts sk_socket and sk_wq here. Can the following
+sequence leave a live subflow without a socket when
+mem_cgroup_sockets_enabled is false?
+
+CPU1
+mptcp_stream_accept()
+   lock_sock(newsk);
+   __inet_accept(sock, newsock, newsk);
+      /* sock_graft() not reached yet, newsk->sk_socket is NULL */
+
+CPU2
+mptcp_finish_join()
+   /* sock_owned_by_user(parent) is true */
+   list_add_tail(&subflow->node, &msk->join_list);
+   mptcp_sock_check_graft(parent, ssk);
+      /* sk_socket is NULL, nothing is grafted */
+
+CPU1
+   sock_graft()
+   mptcp_graft_subflows()
+      /* join_list not flushed, only conn_list is walked */
+   release_sock()
+      mptcp_release_cb()
+         __mptcp_flush_join_list()
+            /* accepted, moved to conn_list, not grafted */
+
+mptcp_graft_subflows() only flushes the join list before its graft loop in
+this case:
+
+net/mptcp/protocol.c:mptcp_graft_subflows() {
+	...
+	if (mem_cgroup_sockets_enabled) {
+		LIST_HEAD(join_list);
+		...
+		__mptcp_flush_join_list(sk, &join_list);
+	}
+	...
+}
+
+The subflow would then keep NULL sk_socket and sk_wq until it is closed.
+__tcp_check_space() would always return early for it:
+
+net/ipv4/tcp_input.c:__tcp_check_space() {
+	...
+	if (!sock || !test_bit(SOCK_NOSPACE, &sock->flags))
+		return;
+	...
+}
+
+and tcp_rcvbuf_grow() would be skipped on its out-of-order receive path:
+
+	/* do not grow rcvbuf for not-yet-accepted or orphaned sockets. */
+	if (sk->sk_socket)
+		tcp_rcvbuf_grow(sk, tp->rcvq_space.space);
+
+Before commit e777a7fb06b1 ("mptcp: grafting MPJ subflow earlier"),
+__mptcp_finish_join() grafted the subflow at flush time, which covered this
+window. Should accepted subflows that are still missing a socket be grafted
+here, or should mptcp_graft_subflows() flush the join list unconditionally?
+
+>  		if ((1 << ssk->sk_state) & (TCPF_CLOSE | TCPF_CLOSE_WAIT))
+>  			closed = true;
+>  		unlock_sock_fast(ssk, slow);
 
 [ ... ]
 
