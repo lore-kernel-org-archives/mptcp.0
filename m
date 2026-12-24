@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798104677;
-	b=AsWMCpEid4hWIt08HViwu4ECE69aw7xUES+PwulO4fCjhPPzXwfW65ll7kZBSp4ylusM
-	 rajcIsZWZrhqEOLAfASmSL91DCre0Lype2gD7oQkn4mlAZcwX87zPWX0ogxOcjETXTsWm
-	 ybACkbcK3m3EsyQ6OXheAXK/mxzvt/aoLqJ4tauSuJtXjf+uLMEcag+759qwwNgWr6req
-	 OKMFc/G76lfDt68+yzvE5BDJxjWhaMGXtTb2sSwzKwygF/ehBA2KPmMTGOEKYOEAM4PWM
-	 A6D2l4T1zF/7RMbmzuUAxcYoYcqlRkJwKl9SPYXosQ9rpinxI1xmxVswK0J0tera9yw==
+	t=1798104678;
+	b=ubT2vg8zUTZO4EopHxI5NiSNQtBTpSj6CJDAjC+WwTnNQz049+2OC6fp7KBkrhgTcrJf
+	 EeKbnkS4zZKlfRoIGYhAv/91MEb1RuPP5ZeI2QkNhq2K4ygmPOpiRueBg0z6J9UA7PfHa
+	 nw9YNgsiPLD/8tgcBDMrEduDtW/7hsHot40GJSweAkpQLdnmeF3pdwGnf1MHjagYqPkyh
+	 RArY2KhTgjQDyTo0wTmHRuen/DYhCQBtcyveMg9y5fvbKjiEzRqZsclKsAGaiORlfhE+i
+	 9DigHPKgBZQO340q03V1HAnW8x09B6m6GhCZQ4tqy+eLKVpdEiaZm0p3VyagpEOlqsg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798104677;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798104678;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=moS+y6nF1K1B1v8CKQP+tSCbHhmx3AQ53q0S64S7VAs=;
-	b=rdSwRxgu7OecQdrU9MQqAXBeTRzB0AynYKawTliAHq3BM4a4ES7PLqza1HZw+hGXkjco
-	 SqF3rmvw9XQO0+gLEhTF7NGLwN4Dwvf06ubHiq2iPti3rT87B82kkNgLueqvKRgLmPoXu
-	 kThVzHW2b1gGyn78foDfPyD/fxOacQvB+3vV1Ky/psb02qlwpBWaNh6d+Tu4CPRoFz+QT
-	 /8SsQPG2KdGYIMgzwyJg9JcaQVmkX52IHjhyUWzPbKgIeg4lcY4yM1klCOo9ajLPXBd+m
-	 8DdSdDFyTtnEC3OBurKmAXEhmUn/5regUwVntiadG6dFLB43qcveYkNYdg7k5s8OS8w==
+	bh=TVOakVmOOtBS0rKpNV5r2QUkac/CLQKiA1pW7fOUUJs=;
+	b=M0wi0Y/tca2RJfMaoQr2pDaS+HyaXEFqZ1xzFldEij1zKUHdGz1nDhYzwxoK6qfNdlw7
+	 JDfn76yAZIydRxzSPVRAAcqY2tQDcu85lA9KlumcuGV+gIzybCotzGBZY0w1uq4Dybbs5
+	 vPplIh0LiXYy6ky7sGlosNTJxhLR+59dqHKOgOSrYGzqqysi9fIWMKFofr0co3zwgb19v
+	 nJCVMV1kR84jnDnFWh7xUukNP752xq4twAXkBgGkRgs3V824yQAWPk+Puu6guboDNM9Da
+	 b41bnNd3q/1G210j/i8GYBwSwaAhy+yTylGpUciSg8lz4KXiu4bsHxuv3RZmfuu6xag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="XblrY/6l";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D8ZxXBQL;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D069D606A31A
-	for <mptcp@lists.linux.dev>; Thu, 24 Dec 2026 09:31:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E4BF606A31A
+	for <mptcp@lists.linux.dev>; Thu, 24 Dec 2026 09:31:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XblrY/6l
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7BE3E1F008B5;
-	Thu, 24 Dec 2026 09:31:17 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D8ZxXBQL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 494FE1F00ACA;
+	Thu, 24 Dec 2026 09:31:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798104677;
-	bh=moS+y6nF1K1B1v8CKQP+tSCbHhmx3AQ53q0S64S7VAs=;
+	s=k20260515; t=1798104678;
+	bh=TVOakVmOOtBS0rKpNV5r2QUkac/CLQKiA1pW7fOUUJs=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=XblrY/6lI25HOt5UtIaqOikV2NDiqxdU/5GsIn2CPLVMp96RhRZPSFwyphaHZgDj5
-	 3s/DFRbqBmgfb+yFH0Wca5rFxLu4mVFgWTVR2J2gOfS/WDO0ceBBdwYdPfQWf75CeK
-	 B1mu1WZInSsetPsIqICcg+klaW1qYudcZ589TAgzvsTOPoxkwvfKwM2J31tcHpiUiT
-	 HakqpygEXwsg0NADRKYMFlszBFMpJeD0uawE72Iu8BVn55jdXxHXw8BV+0CkswGSeS
-	 ACoHQk6ZUq4uWsRi0Rmg2X8BEvOoN8WivmqihaGbQ4YbuSQeqCbBRA6nvcI5lsbfpT
-	 j4WhHoSp48tUg==
-Subject: Re: [PATCH mptcp-next mptcp-net v8 15/16] selftests: mptcp: join:
- explicitly remove userspace pm addresses
+	b=D8ZxXBQLAha5rFCSkrg9Bs6zsTzYIMRD3lmTxU/qrmZVXpW+ZoXRaLzgiq+0nGqjJ
+	 yl6EWlOv/NpB56dsrM5Vn+lyI/asfkm6wmTB9bLqK+F0FejnNSV1n0UTFXJhlSry7Y
+	 lc/k9U+sSgUh0JBxnIQ8k0Gm8Ue1GrdaPLlwgnB5aBygZ3vKjZQap3dDuSrxBVj3kN
+	 ePTubybNQ4FJTac43DpJ9W4IxTf2iFnVUas9JTFRSLyol3V95EVBB00pH1T8kVQbE+
+	 1W8vJB7C9JqlEYYWqDuXgKXzp3K5+OrIDQ65n1O+P4yvc9xrBIMYDjunsepTMS1RHI
+	 cgwOkBJHX6ueQ==
+Subject: Re: [PATCH mptcp-next mptcp-net v8 16/16] selftests: mptcp:
+ userspace: clear local address entries
 From: netdev-bot+sashiko@kernel.org
 To: matttbe@kernel.org
 Cc: mptcp@lists.linux.dev, geliang@kernel.org, kuba@kernel.org
 Date: Thu, 24 Dec 2026 09:31:17 +0000
-Message-ID: <179810467707.3131.1362278574321907262@kernel.org>
-In-Reply-To: <20261222-mptcp-pm-userspace-id0-case-v8-15-4fe2ae8655ec@kernel.org>
-References: <20261222-mptcp-pm-userspace-id0-case-v8-15-4fe2ae8655ec@kernel.org>
-X-sashiko-severity: Low
+Message-ID: <179810467787.3131.6210696278009032860@kernel.org>
+In-Reply-To: <20261222-mptcp-pm-userspace-id0-case-v8-16-4fe2ae8655ec@kernel.org>
+References: <20261222-mptcp-pm-userspace-id0-case-v8-16-4fe2ae8655ec@kernel.org>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: mptcp@lists.linux.dev
@@ -62,85 +62,140 @@ List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-Low priority / nit picks for your consideration:
+Critical: 0 · High: 0 · Medium: 1 · Low: 1
 
-- [Low] In the 'userspace pm create destroy subflow' subtest of
-  userspace_tests() (mptcp_join.sh), the new 'userspace_pm_rm_addr $ns2…
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Medium] With SELFTESTS_MPTCP_LIB_EXPECT_ALL_FEATURES=1, any failure of
+  `pm_nl_ctl get` in clear_local_addr()…
+- [Low] In tools/testing/selftests/net/mptcp/userspace_pm.sh,
+  clear_local_addr() (lines 569-576) does not record a test failure when…
 
 --
 
-selftests: mptcp: join: explicitly remove userspace pm addresses
+selftests: mptcp: userspace: clear local address entries
 
-This commit updates the userspace PM subtests in mptcp_join.sh to explicitly
-remove address IDs with userspace_pm_rm_addr(), now that the entries are no
-longer removed when a subflow is destroyed. It adjusts the expected RM_ADDR
-counters, and adds a nowait mode for the case where no RM_ADDR is sent. On
-older kernels, the address is only removed if it is still there.
+This commit adds a clear_local_addr() helper to userspace_pm.sh and calls it
+after each subflow subtest to remove the local address entry with ID 23, which
+the kernel no longer removes when the subflow is destroyed. With older
+kernels, the removal is skipped when the entry is already gone, unless all
+features are expected.
 
-> diff --git a/tools/testing/selftests/net/mptcp/mptcp_join.sh b/tools/testing/selftests/net/mptcp/mptcp_join.sh
-> index 375e495d0ab00..65d7fa1118857 100755
-> --- a/tools/testing/selftests/net/mptcp/mptcp_join.sh
-> +++ b/tools/testing/selftests/net/mptcp/mptcp_join.sh
+> diff --git a/tools/testing/selftests/net/mptcp/userspace_pm.sh b/tools/testing/selftests/net/mptcp/userspace_pm.sh
+> index 30a809752d1bb..6efc35d81438f 100755
+> --- a/tools/testing/selftests/net/mptcp/userspace_pm.sh
+> +++ b/tools/testing/selftests/net/mptcp/userspace_pm.sh
+> @@ -564,6 +564,17 @@ verify_subflow_events()
+>  	check_expected "type" "token" "daddr" "dport" "family" "saddr" "locid" "remid"
+>  }
+>  
+> +# $1: ns ; $2: id ; $3: token
+> +# With older kernels, an address was removed with its subflow
+> +clear_local_addr()
+> +{
+> +	ip netns exec "${1}" ./pm_nl_ctl get "${2}" token "${3}" &>/dev/null ||
+> +		mptcp_lib_fail_if_expected_feature "addr kept after dsf" ||
+> +		return 0
 
-[ ... ]
+[Severity: Medium]
+Can a failing get here end the whole script and lose the TAP results when
+SELFTESTS_MPTCP_LIB_EXPECT_ALL_FEATURES=1 is set?
 
-> @@ -4198,9 +4216,12 @@ userspace_tests()
->  		userspace_pm_add_sf $ns2 10.0.3.2 20 224.0.0.1 2>/dev/null
->  		userspace_pm_chk_get_addr "${ns2}" "20" "id 20 flags subflow 10.0.3.2"
->  		userspace_pm_rm_sf $ns2 10.0.3.2 $MPTCP_LIB_EVENT_SUB_ESTABLISHED
-> +		if userspace_pm_has_addr $ns2 20; then
-> +			userspace_pm_rm_addr $ns2 20 nowait
-> +		fi
->  		userspace_pm_chk_dump_addr "${ns2}" \
->  			"" \
-> -			"after rm_sf 20"
-> +			"after rm_addr 20"
->  		chk_rm_nr 0 1
+clear_local_addr() is not run in a subshell, and the library helper exits:
+
+tools/testing/selftests/net/mptcp/mptcp_lib.sh:mptcp_lib_fail_if_expected_feature() {
+	if mptcp_lib_expect_all_features; then
+		echo "ERROR: missing feature: ${*}"
+		exit ${KSFT_FAIL}
+	fi
+	...
+}
+
+In that case, the end of userspace_pm.sh is not reached, so the subtest
+results recorded so far are not printed, and the remaining subtests are not
+run:
+
+	mptcp_lib_result_print_all_tap
+	exit ${ret}
+
+This would happen if the kernel wrongly removes the entry with its subflow,
+which is what this check is meant to catch.
+
+Could it also happen after an unrelated failure? For example, if the csf
+command gets a synchronous error from __mptcp_subflow_connect(), the new entry
+is deleted, even on a kernel with the new behaviour:
+
+net/mptcp/pm_userspace.c:mptcp_pm_nl_subflow_create_doit() {
+	...
+	err = __mptcp_subflow_connect(sk, &local, &addr_r);
+	if (err) {
+		GENL_SET_ERR_MSG_FMT(info, "connect error: %d", err);
+
+		if (is_new) {
+			spin_lock_bh(&msk->pm.lock);
+			mptcp_userspace_pm_delete_local_addr(msk, &entry);
+			spin_unlock_bh(&msk->pm.lock);
+		}
+	}
+	...
+}
+
+The failure already recorded by verify_subflow_events() would then be missing
+from the TAP output, and the script would stop with "missing feature: addr
+kept after dsf", while the netlink error from get is sent to /dev/null. The
+same applies if the connection is gone and the token is no longer valid.
+
+The equivalent helper in mptcp_join.sh, userspace_pm_has_addr(), records a
+failure and returns instead:
+
+	if mptcp_lib_expect_all_features; then
+		print_check "addr ${2} kept after rm_sf"
+		fail_test "addr not found"
+	fi
+	return 1
+
+Would it make sense to do something similar here, with print_test and
+test_fail?
+
+> +
+> +	ip netns exec "${1}" ./pm_nl_ctl rem id "${2}" token "${3}"
+> +}
 
 [Severity: Low]
-This isn't a kernel bug, but can the "userspace pm create destroy subflow"
-subtest in userspace_tests() (mptcp_join.sh) miss an unexpected RM_ADDR here?
+Should a failure of this rem command be recorded with test_fail()?
 
-The nowait removal relies on this early return in net/mptcp/pm_userspace.c,
-mptcp_userspace_pm_remove_addr_entry():
+If get succeeds but rem then gets a netlink error, do_nl_req() in pm_nl_ctl.c
+makes the tool exit with status 1:
 
-	if (mptcp_pm_announced_remove(msk, &entry->addr))
-		anno_nr++;
-	else if (!mptcp_pm_has_subflow_saddr(msk, &entry->addr))
-		return;
+	if (err)
+		error(1, 0, "bailing out due to netlink error[s]");
 
-The only check that no RM_ADDR was sent is chk_rm_nr 0 1, which reads
-MPTcpExtRmAddr in the peer namespace, ns1.
+clear_local_addr() returns that status, but none of its callers in
+test_subflows() and test_subflows_v4_v6_mix() checks it. The script doesn't
+use errexit, and it exits with ret, which is only set by test_fail().
 
-That counter is updated later, from the peer's MPTCP worker:
+Some failed removals would be noticed indirectly, when a later ann or csf
+conflicts with the stale entry. Others would not, for example the last one in
+test_subflows_v4_v6_mix(), as the client6 connection is not used after that:
 
-mptcp_pm_rm_addr_received()
-  mptcp_pm_schedule_work(msk, MPTCP_PM_RM_ADDR_RECEIVED)
+	clear_local_addr "$ns2" 23 "$client6_token"
+	sleep 0.5
 
-mptcp_pm_worker()
-  mptcp_pm_rm_addr_recv()
-    mptcp_pm_rm_addr_or_subflow()
-      __MPTCP_INC_STATS(sock_net(sk), rm_type)
+The same goes for the call at the end of test_subflows(), where nothing
+checked later depends on the removal.
 
-With nowait, wait_rm_addr() is skipped, so nothing orders the worker before
-the counter is read. If a later kernel change caused an RM_ADDR to be sent in
-this case, and the peer's worker was delayed, the counter could still be 0 and
-the subtest would pass.
+Can the script then exit with 0 after a failed MPTCP_PM_CMD_REMOVE, even with
+SELFTESTS_MPTCP_LIB_EXPECT_ALL_FEATURES=1, with only the error printed by
+pm_nl_ctl on stderr?
 
-The sender-side counter, MPTcpExtRmAddrTx in ns2, is updated when the option
-is written in mptcp_established_options_rm_addr(), before the remove command
-returns.
-
-Would it make sense to add chk_rm_tx_nr 0 next to chk_rm_nr 0 1? The existing
-chk_rm_tx_nr() helper already reads that counter in ns2, and the flush
-subflows subtest uses the same pairing:
-
-	chk_rm_tx_nr 0
-	chk_rm_nr 0 3 simult
+[ ... ]
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261222-mptcp-pm-userspace-id0-case-v8-0-4fe2ae8655ec%40kernel.org
