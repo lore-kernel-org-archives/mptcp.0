@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798075397;
-	b=bUWnoOPLLGPFDUPEyoSi5HpubhA3WVh8FCnACxjccz1jpHLGXvg4U3HFfEee15nz6yJB
-	 gpqNHsTxuXe3I+xVa+UzAK+m+W/1cEBYA6UMW7GgGN+ziFEU99JEJvrzoe3rFAS9eyS1e
-	 PWo8kRgq8/NyJv09xxGRLm4qPnc95qWnVTNjMrEV1msd5ue1B37iK9Mpmmv9XgsQEUEZB
-	 umLsHwjUxRoVjIWCZ1s49vyXTD6/bpaaTb77GPRdVM1Cu15FeeJLR17CLc/BBsNjWI3Yj
-	 Pxd6TqryqQvVDzx4WD7qRvLY3PNewuyPOhgpV0iiGh3SsUoJwBDXuETCTql/N8VcTTg==
+	t=1798075398;
+	b=D26D3YGMW7xFIpwaZR5MukQvSpDl1oMKsmpg4zl/I2Lo35vpLp9yy8lqPP0Xr5d1+nKK
+	 GhQneR4wW1gKm0x87hTseqoUBT2P57ltUDsjsfeUM8CHR5X3ESQnbWtiYLFaorc3661c1
+	 Vg14m4BQf1AnXThe9EfjTqJijeqT7kpq+EnBUIQp3A31Hin02Wj4YT0c/zOExjGiPYQA1
+	 HV/LFUkloS17PGiNlVFm0IpbplfP3GxwgC+oqGqktys+KMfA5l9KLxDuVScmRJhgodPLX
+	 XTJReO/+yftVjDk3s3ztOkgCWHWAOlaHxwXHPUuvj7nUAfqZa+RTbPRhjyZu4ukETbg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798075397;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798075398;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=Q6oGE9GrD0GBPpg6CjCBNndXIjz28oFQ6CwAoc1fmLw=;
-	b=wzBHFdsrfr57bg7rZmD/wxtWkI3oXxEqtUCBV+x+sYcfEB1l2fWX17iMMjnzyB+J7Kq/
-	 sKNAS0ODthRyx5PYIkNS7FD2DNgw8Wc3v/JUN/+xp4J6xLmFpMzCN0BSl9U0GHFl0UPeR
-	 hMNQXfLA2foRpXEOx+6IAqMGDuQ44Z9fYr2hWTY0RQPTFJ/JulaCplycVTVzyNAeZFdNk
-	 mcp4zmuesnmYM2c8rHijB2x5UQxSDsNrwM12rnRvSO7Grv2hNQGwxTSDNgOYAJD4aRMC7
-	 W9aynQdXSsCtu8VoWPSzx7+pCzWkMXgyRtZB6u4/O7BTLmRvNoy0ej2VvNptvgSBwQw==
+	bh=KbYX4to7AQ8wUtv/1rZKNZKMFJvPgpfH+c4TogLz18s=;
+	b=TIOhy4LuRw9pURJnWqko/DqMJWYUVRuJTmWxM9lSBss8u7jZ8lbO+JKOnDavWqrT/sMK
+	 mgYCzT4xGoDM0u0mC7yRfYb/0FU/2WIKGK4x+D0icnq6ni3q1V1NSuBvafoUyEJyoOWQ5
+	 C9Uu87ArOYI7S/NTfgfnvGmtfJhjXhxpwsjniDJL3oqTJYLBdLIdStJ4ztnkuW/UouGBy
+	 NAHVamRdTYxSpnAyxLZsUjWhbXS6nxjAsvomVvh8o4AE5wP5RQ9IJsDujclf8XPbilW6y
+	 YEZuVulMqLFjNp/NwiZYuc3DPnSJuGXNd3/LAlEAJTn9XgI3F4ck0kYJbCoDKqvSB/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l+8KI38j;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bVX+pPGW;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19A27606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 205FC606A31A
 	for <mptcp@lists.linux.dev>; Thu, 24 Dec 2026 01:23:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l+8KI38j
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C6AAA1F000D9;
-	Thu, 24 Dec 2026 01:23:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bVX+pPGW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 907491F000DE;
+	Thu, 24 Dec 2026 01:23:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1798075397;
-	bh=Q6oGE9GrD0GBPpg6CjCBNndXIjz28oFQ6CwAoc1fmLw=;
+	bh=KbYX4to7AQ8wUtv/1rZKNZKMFJvPgpfH+c4TogLz18s=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=l+8KI38jMfvrnPiIRqcM9dwEAY4fbH08xUZ7RzS4S4IFzLQCa2Lzur4KetosuYfjh
-	 Ys0Qt7FJ1yHd+LEptYNcRy9SZrEJdsgSd27eJFqSFZEjp2Xfbg8gQaqXD4dbkGz9Tn
-	 Xx9i0nFku8ls094w9rVAceym1KZuhG+1+pmSrlz4liWqBnBNzS1qXs81GhS4H1Cn3Q
-	 yygKpmHuXE+2CYz2QgTnsAj+mkedJLdqyBA1HULZCBQVOspN5h02nDhD99tJ4qQBUD
-	 PynSIMz08weqfamA5O4kWAF3XJEeemxrI8p5MQEB/CV3vHStY0+C64htu7nBsck29l
-	 +ptMvXGKs/33g==
-Subject: Re: [PATCH mptcp-next v19 3/7] mptcp: add msg_zerocopy support
+	b=bVX+pPGW6xuHRmtL2oUs3Nkprns52Ti5iS2n/HXoxmFMErc36R7lzbMMBeykSjxJC
+	 1S80w1UGT4LWue1wnRIZ1AeeRkIGSKzfntJ4eZ/BTXCYQYlxpvocPgtOFMFtVInUtA
+	 z1NLPmyXsBFfs1c45C7fvGy+lDZ6im45ia7Ksx71mEWw3FBVgwIS82A18YYob2sepB
+	 nBrzGWpUTkOgW2cycepjERqFzNNjr0LDENxIyxkGPf6qSZKbzgIX5TIRqLvK5m5qDB
+	 xyB0TvUm9r9gBxWLXX6++uPVAGiO+ZyMxdCCTPYUPGJzFx1nyKaIvWK8f7t0jNIdcB
+	 OPsdr9YtUi0sQ==
+Subject: Re: [PATCH mptcp-next v19 6/7] selftests: net: msg_zerocopy: add
+ mptcp support
 From: netdev-bot+sashiko@kernel.org
 To: geliang@kernel.org
 Cc: mptcp@lists.linux.dev, kuba@kernel.org
-Date: Thu, 24 Dec 2026 01:23:16 +0000
-Message-ID: <179807539638.3131.4520076691431102822@kernel.org>
-In-Reply-To: <87756ee67c5c48ee2d4606900fb362f663959b65.1797932095.git.geliang@kernel.org>
-References: <87756ee67c5c48ee2d4606900fb362f663959b65.1797932095.git.geliang@kernel.org>
-X-sashiko-severity: Medium
+Date: Thu, 24 Dec 2026 01:23:17 +0000
+Message-ID: <179807539712.3131.858545278886862169@kernel.org>
+In-Reply-To: <fe4c76fbc1f6e65e9f436656e634556ab51489c0.1797932095.git.geliang@kernel.org>
+References: <fe4c76fbc1f6e65e9f436656e634556ab51489c0.1797932095.git.geliang@kernel.org>
+X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: mptcp@lists.linux.dev
@@ -61,102 +62,124 @@ List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 0
+Low priority / nit picks for your consideration:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] This MPTCP feature patch changes msg_zerocopy_realloc() in
-  net/core/skbuff.c, which every MSG_ZEROCOPY user shares, and the…
+- [Low] The new "sg off" round in
+  tools/testing/selftests/net/msg_zerocopy.sh never reaches the socket-…
+- [Low] The commit author is 'Geliang Tang <geliang@kernel.org>', but the
+  only Signed-off-by is 'Geliang Tang <tanggeliang@kylinos.cn>'.
 
 --
 
-mptcp: add msg_zerocopy support
+selftests: net: msg_zerocopy: add mptcp support
 
-This adds MSG_ZEROCOPY support for MPTCP sockets. User pages are pinned
-into a variable-length frag vector attached to each dfrag, and the ubuf
-is shared across bursts when possible. It also adds
-msg_zerocopy_charge() and msg_zerocopy_abort() to net/core/skbuff.c, and
-changes msg_zerocopy_realloc() to reject reuse on overflow or page owner
-mismatch for all callers.
+This adds "mptcp" and "check" modes to msg_zerocopy. With them the
+selftest can run MSG_ZEROCOPY over MPTCP after probing for MPTCP and
+SO_ZEROCOPY support. The shell wrapper runs MPTCP over IPv4 and IPv6.
+For TCP and MPTCP it adds one more zerocopy round with device SG
+disabled through ethtool.
 
-> diff --git a/net/core/skbuff.c b/net/core/skbuff.c
-> index 4e55ebcdb38b7..b5c3dc6a0041b 100644
-> --- a/net/core/skbuff.c
-> +++ b/net/core/skbuff.c
+> Signed-off-by: Geliang Tang <tanggeliang@kylinos.cn>
+
+[Severity: Low]
+This isn't a bug, but the author is Geliang Tang <geliang@kernel.org>
+and the only Signed-off-by is Geliang Tang <tanggeliang@kylinos.cn>.
+
+checkpatch reports this as FROM_SIGN_OFF_MTCH. The other patches in the
+series have the same mismatch.
+
+Could the From: address get a sign-off, or be changed to match the
+existing sign-off?
+
+> diff --git a/tools/testing/selftests/net/msg_zerocopy.sh b/tools/testing/selftests/net/msg_zerocopy.sh
+> index 28178a38a4e7b..9d3a51ea75df5 100755
+> --- a/tools/testing/selftests/net/msg_zerocopy.sh
+> +++ b/tools/testing/selftests/net/msg_zerocopy.sh
 
 [ ... ]
 
-> @@ -1801,8 +1831,10 @@ struct ubuf_info *msg_zerocopy_realloc(struct sock *sk, size_t size,
->  		}
+> @@ -158,4 +193,19 @@ do_test() {
+>  do_test "${EXTRA_ARGS}"
+>  do_test "-z ${EXTRA_ARGS}"
 >  
->  		uarg_zc = uarg_to_msgzc(uarg);
-> -		bytelen = uarg_zc->bytelen + size;
-> -		if (uarg_zc->len == USHRT_MAX - 1 || bytelen > byte_limit) {
-> +		if (check_add_overflow(uarg_zc->bytelen, size, &bytelen) ||
-> +		    uarg_zc->len == USHRT_MAX - 1 || bytelen > byte_limit ||
-> +		    (uarg_zc->mmp.user &&
-> +		     uarg_zc->mmp.user != current_user())) {
->  			/* TCP can create new skb to attach new uarg */
->  			if (sk->sk_type == SOCK_STREAM)
->  				goto new_alloc;
+> +if [[ "${TXMODE}" == "tcp" || "${TXMODE}" == "mptcp" ]]; then
+> +	# Exercise transmit without device SG. Software GSO can still set
+> +	# NETIF_F_SG in sk_route_caps for TCP and MPTCP subflows.
+> +	if ip netns exec "${NS1}" ethtool -K "${DEV}" sg off 2>/dev/null &&
+> +	   ip netns exec "${NS2}" ethtool -K "${DEV}" sg off 2>/dev/null; then
+> +		echo -e "\nipv${IP} ${TXMODE} sg off\n"
+> +		do_test "-z ${EXTRA_ARGS}"
 
-[Severity: Medium]
-This hunk is in the shared msg_zerocopy_realloc(), so the new owner check
-applies to every MSG_ZEROCOPY user, not only MPTCP. Does it change
-behaviour for corked datagram sockets?
+[Severity: Low]
+Can this round ever reach the non-SG zerocopy fallback in the kernel?
 
-For SOCK_STREAM a mismatch just takes goto new_alloc. For other socket
-types the function returns NULL, and the callers turn that into -ENOBUFS:
+For every TCP socket, MPTCP subflows included, sk_setup_caps() in
+net/core/sock.c forces NETIF_F_GSO. Because sk_can_gso() is then true,
+it adds NETIF_F_SG back no matter what dev->features says:
 
-net/ipv4/ip_output.c:__ip_append_data() {
+net/core/sock.c:sk_setup_caps() {
     ...
-		} else if (sock_flag(sk, SOCK_ZEROCOPY)) {
-			uarg = msg_zerocopy_realloc(sk, length, skb_zcopy(skb),
-						    false);
-			if (!uarg)
-				return -ENOBUFS;
+	sk->sk_route_caps = dev->features;
+	if (sk_is_tcp(sk)) {
+		...
+		sk->sk_route_caps |= NETIF_F_GSO;
+		...
+	}
+	if (sk->sk_route_caps & NETIF_F_GSO)
+		sk->sk_route_caps |= NETIF_F_GSO_SOFTWARE;
+	...
+	if (sk_can_gso(sk)) {
+		...
+			sk->sk_route_caps |= NETIF_F_SG | NETIF_F_HW_CSUM;
     ...
 }
 
-__ip6_append_data() in net/ipv6/ip6_output.c follows the same pattern.
+The only ways around this are sk_gso_disabled (MD5/AO, which MPTCP
+cannot use) or an xfrm dst with header_len and no offload. So with
+"ethtool -K veth0 sg off", this check in mptcp_sendmsg_frag() still
+comes out true:
 
-This affects MSG_ZEROCOPY | MSG_MORE appends to a corked UDP or raw
-socket. If the current task's uid differs from the uid that started the
-ubuf, the append now fails with -ENOBUFS. That can happen after the fd
-is passed over SCM_RIGHTS, or after a setuid. It requires mmp.user to be
-set, which means the original sender lacked CAP_IPC_LOCK and had a
-finite RLIMIT_MEMLOCK. Before this patch the same append succeeded.
+net/mptcp/protocol.c:mptcp_sendmsg_frag() {
+    ...
+	zc = dfrag->ubuf && (ssk->sk_route_caps & NETIF_F_SG);
+    ...
+}
 
-The existing mm_account_pinned_pages() charges mmp->user's locked_vm
-but checks it against the current task's RLIMIT_MEMLOCK:
+As a result, this round never runs the !zc branch, where the ubuf is
+kept without SKBFL_PURE_ZEROCOPY, tcp_wmem_schedule() is used, and
+cleanup relies on __pskb_pull_tail()->skb_zcopy_clear(). TCP's
+equivalent "!(sk_route_caps & NETIF_F_SG) -> zc = 0" path is not run
+either. Using "ethtool -K gso off" would not help, since NETIF_F_GSO is
+forced for TCP sockets regardless of device features.
 
-	rlim = rlimit(RLIMIT_MEMLOCK);
-	...
-	user = mmp->user ? : current_user();
+The round also reuses the tx-rx "-Z 0" expectation. With local delivery
+the data is always reported as copied, so the check cannot tell which
+send-side path was taken.
 
-If that mixed accounting is the reason for the new check, could the
-net/core change go into its own patch with that rationale, and possibly
-a Fixes: tag? The commit message only says:
+The round does still exercise device-side linearization or software
+segmentation of zerocopy skbs in validate_xmit_skb(). However, a
+regression in the socket-level non-SG fallback added earlier in the
+series would not be caught, even with MSG_ZEROCOPY_REQUIRE_SG_OFF=1. The
+follow-up commit "selftests: mptcp: cover msg_zerocopy test" exports
+that variable.
 
-    reject reuse on overflow or page owner mismatch in
-    msg_zerocopy_realloc() for all callers.
+Should the comment say SG always stays set in sk_route_caps here, rather
+than that it "can" stay set? And could the commit message be clearer
+that this round does not cover the non-SG zerocopy fallback?
 
-It does not mention the new -ENOBUFS for IPv4 and IPv6 datagram sockets.
-
-msg_zerocopy_abort() seems to undo charges against whatever mmp->user
-is, so MPTCP itself does not appear to need the owner check.
-
-The check_add_overflow() part also does not look reachable for existing
-callers. TCP size is bounded by MAX_RW_COUNT and bytelen by byte_limit,
-and UDP length is under 64K. So it only guards the new MPTCP charge from
-msg_zerocopy_charge().
+> +	elif [[ "${MSG_ZEROCOPY_REQUIRE_SG_OFF:-}" == "1" ]]; then
+> +		echo "FAIL: sg off round (ethtool failed to disable SG)"
+> +		ret=$ksft_fail
+> +	else
+> +		echo "SKIP: sg off round (ethtool failed to disable SG)"
+> +	fi
+> +fi
+> +
+>  [[ "$ret" == "0" ]] && echo "OK"
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/cover.1797932095.git.geliang%40kernel.org
