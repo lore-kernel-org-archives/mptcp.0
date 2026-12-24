@@ -1,57 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798104678;
-	b=ubT2vg8zUTZO4EopHxI5NiSNQtBTpSj6CJDAjC+WwTnNQz049+2OC6fp7KBkrhgTcrJf
-	 EeKbnkS4zZKlfRoIGYhAv/91MEb1RuPP5ZeI2QkNhq2K4ygmPOpiRueBg0z6J9UA7PfHa
-	 nw9YNgsiPLD/8tgcBDMrEduDtW/7hsHot40GJSweAkpQLdnmeF3pdwGnf1MHjagYqPkyh
-	 RArY2KhTgjQDyTo0wTmHRuen/DYhCQBtcyveMg9y5fvbKjiEzRqZsclKsAGaiORlfhE+i
-	 9DigHPKgBZQO340q03V1HAnW8x09B6m6GhCZQ4tqy+eLKVpdEiaZm0p3VyagpEOlqsg==
+	t=1798106229;
+	b=D2fiqZPBRzwCHHc8ONmWLfpIjtW0jqfDGc5FFkyg7VFgoHqpl+W14+yMS0sGDppIcEyd
+	 tEYbciA2CZulAMbK6wngx5qTVhWyf5/iEk5VtLuXuTyNs1HBNGaz6OTEp2XcyDvTgiu2+
+	 zUWkSJJ/7lkmJNymxS4ONc9k3P1BzlAElNUlcZG4paP0pDyV+khRimu9tFA0voxJQBHAy
+	 +OXvu7C90hIBogSP7KF5WgHGj35A4HKI+mM1IbjSejd8Noc+ZzZ+i5d/OjgUW84wJomoV
+	 tPmEVzcz0ElJwIkdZaMXp0edFnJWwBhi0mIjWtxOHCngi8WaJiOnRcJiL6BQsDJ0tsA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798104678;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=TVOakVmOOtBS0rKpNV5r2QUkac/CLQKiA1pW7fOUUJs=;
-	b=M0wi0Y/tca2RJfMaoQr2pDaS+HyaXEFqZ1xzFldEij1zKUHdGz1nDhYzwxoK6qfNdlw7
-	 JDfn76yAZIydRxzSPVRAAcqY2tQDcu85lA9KlumcuGV+gIzybCotzGBZY0w1uq4Dybbs5
-	 vPplIh0LiXYy6ky7sGlosNTJxhLR+59dqHKOgOSrYGzqqysi9fIWMKFofr0co3zwgb19v
-	 nJCVMV1kR84jnDnFWh7xUukNP752xq4twAXkBgGkRgs3V824yQAWPk+Puu6guboDNM9Da
-	 b41bnNd3q/1G210j/i8GYBwSwaAhy+yTylGpUciSg8lz4KXiu4bsHxuv3RZmfuu6xag==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798106229;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Reply-To:
+	 In-Reply-To:References:Subject:Message-ID:Content-Transfer-Encoding:
+	 Date:MIME-Version:Content-Type;
+	bh=c1FsDvR4WTGUj7KbBjYT4Cz3KB90atirStxAveuBQbc=;
+	b=BvFvSVgO4rsfEV/skjK0bsJzM4JEjTHoDVKqf0qXGzZt8hbrHjZ1dZQ1pQbpEzWeXjQk
+	 WDK5Al+HGCWMQrxqVvDxg/TVQaAKgeGBARsBtIlGGp/IWHOmm0ddOcnrlRD6agvfRIgEO
+	 TK0qBwN/hvNwZGYiBkhWD2mz+8sU93XKs8K3CIRxGE1ImL81GSb1XBf6qgpNP71mOTB+Y
+	 W8cqf4SQsb0GUsTEIPXh2kce9j9F+YqC2F+tc/yW+UhvrUtxohClvJjZJePqXP0h36RNn
+	 ev+PjmkrfKfr1VrcoEsdOaS010ikb6ll0jZREXJkt9HwwLuN51MvIdKDzg+LoaYb3dA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D8ZxXBQL;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ww7uFsUJ;
+	arc=none smtp.remote-ip=209.85.222.171
+Received: from mail-qk1-f171.google.com (mail-qk1-f171.google.com [209.85.222.171])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E4BF606A31A
-	for <mptcp@lists.linux.dev>; Thu, 24 Dec 2026 09:31:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E96EA606A31A
+	for <mptcp@lists.linux.dev>; Thu, 24 Dec 2026 09:57:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E96EA606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D8ZxXBQL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 494FE1F00ACA;
-	Thu, 24 Dec 2026 09:31:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798104678;
-	bh=TVOakVmOOtBS0rKpNV5r2QUkac/CLQKiA1pW7fOUUJs=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=D8ZxXBQLAha5rFCSkrg9Bs6zsTzYIMRD3lmTxU/qrmZVXpW+ZoXRaLzgiq+0nGqjJ
-	 yl6EWlOv/NpB56dsrM5Vn+lyI/asfkm6wmTB9bLqK+F0FejnNSV1n0UTFXJhlSry7Y
-	 lc/k9U+sSgUh0JBxnIQ8k0Gm8Ue1GrdaPLlwgnB5aBygZ3vKjZQap3dDuSrxBVj3kN
-	 ePTubybNQ4FJTac43DpJ9W4IxTf2iFnVUas9JTFRSLyol3V95EVBB00pH1T8kVQbE+
-	 1W8vJB7C9JqlEYYWqDuXgKXzp3K5+OrIDQ65n1O+P4yvc9xrBIMYDjunsepTMS1RHI
-	 cgwOkBJHX6ueQ==
-Subject: Re: [PATCH mptcp-next mptcp-net v8 16/16] selftests: mptcp:
- userspace: clear local address entries
-From: netdev-bot+sashiko@kernel.org
-To: matttbe@kernel.org
-Cc: mptcp@lists.linux.dev, geliang@kernel.org, kuba@kernel.org
-Date: Thu, 24 Dec 2026 09:31:17 +0000
-Message-ID: <179810467787.3131.6210696278009032860@kernel.org>
-In-Reply-To: <20261222-mptcp-pm-userspace-id0-case-v8-16-4fe2ae8655ec@kernel.org>
-References: <20261222-mptcp-pm-userspace-id0-case-v8-16-4fe2ae8655ec@kernel.org>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ww7uFsUJ
+Received: by mail-qk1-f171.google.com with SMTP id af79cd13be357-953020da262so366732985a.2
+        for <mptcp@lists.linux.dev>; Thu, 24 Dec 2026 01:57:08 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798106228; x=1798711028; darn=lists.linux.dev;
+        h=content-type:mime-version:date:content-transfer-encoding:message-id
+         :subject:references:in-reply-to:reply-to:cc:to:from:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=c1FsDvR4WTGUj7KbBjYT4Cz3KB90atirStxAveuBQbc=;
+        b=Ww7uFsUJ/07eJE4ayJKbGRk3NJBiswBig/eZyVQn8uhH7YG2iuzTvnmZqLOCOrw4N7
+         ixekCkPlplMVm09yuDUf7otXon9BYuqB5F5OA2OF9DHeHH1C0Wp8Qd4d+4oLP13wmR5H
+         7BBHadDQQaf5EP8eZOdTDTJrERHGTWCQWSIEwz+y+d20wPZngb+Tnrcy4sHSfkbeJ+zK
+         WEAz/gZKfgUqe5W65Z6ZVVGTt3V4tsbK4AxIIivwYvM1nbiSxb+FgLpJwwnOT+daW0CK
+         QTEUhkw2E5RPCdgvvWdniYbazmYXhTGMixMI5AMcPRv5v9QVJNBmZvu8izUx55wU54YM
+         dfLQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798106228; x=1798711028;
+        h=content-type:mime-version:date:content-transfer-encoding:message-id
+         :subject:references:in-reply-to:reply-to:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=c1FsDvR4WTGUj7KbBjYT4Cz3KB90atirStxAveuBQbc=;
+        b=ybFcI/jl8CeB/jgjaZFCfxzyuls0ef/eOdIZT+WarAXgJH2dHQVxA0fxWG6f2pIVPB
+         3OKtLZuVNVS44448MOmdbISak5RBxNkxB5H8zs+HxCF2lCvWvWF1IMlQY0LcFTzAmpl8
+         NP40NIu4NaXZkA59CSU9S4TAfVYVIwVQj0yCgslgy9rq5/gEK+7gRHwwkQmzzRyYf1Rz
+         wNkYPSpg28DCuPhJkxEBGv5YjGQuwx1EeFu5ATvGTdy88BJi9Qo3DGmqAWnTgcNVlIAU
+         zaNPxkWgf5pWC1WHTPdmd1BpcfiafjbqdnNAW6vlgaPWp0KiwASHd0zWf/z3HjoGPxaz
+         Dz6g==
+X-Gm-Message-State: AB4q+uGDl2hPfDjZkqqNEnLLDtRTiN2Uv9MnV/1+gdTQXNgvQrTKCpfA
+	q6k1XrSCkSU20F8HyWAAsOOVU/4g7+ylTK91Vw6Tt1OOjVmis5Qt78Uo7mlL
+X-Gm-Gg: AZFdTZcAq2PZMZ7gMDKSZG2XFHJv2IW9CZE8i8gnb6WWsOLQ+4F3TQGpFhiCbYbGeFp
+	W6T6EV9WxcrxE+e/CMewTIq9+D1+VBeu/+uOVz4WMs94CeCOt3xoP7SXSvP4rfXFHIvAHXrcvo4
+	P23V/2MXjcSUtp0BUALunJFXo7w8lipnBBFC7jCHFcToBHr5gsC52s3fRkVlXFpEazDhiA5ge5P
+	VfA06EZnU9bAUMwOLgKxZojIILYZtUA3cIm6u3t6/SvkGxMpbeWd8X4+P7GZa+7wrJz0rs+9TmG
+	ejHVqlcpS76Wo1CvPOpudEixwLxxtomaCxOu9oSp7YQKfoK/Oo9RBopv7cTcWnqXbMxV7vDsuc/
+	TE9cD5wbLrqbbXUi+Q0SEYsDvdAljRbc9U/3u/iSWsDx/R1S4DwNPROMiRT6S6ftyQODZrVIR3Q
+	Uxu8Y1AmU2MPTunOEsLL3toFJ8LDWAVpC7Z/WbRHNqAvV7JVWugbpyM/Cia9adNqIuhqsNxKAfz
+	8CB8tajbXbQA2QOA91xUssnczlyFWo8dhQCerulH5bIwU2BkXI80rFDYm9/Hvg497y4tyX+orRB
+	lFli9TqDRl9LnbzTuRDIyeHmnH6nrMleqZdn56+sFMJWHNJleiRlJdz4U1NJLVsQ
+X-Received: by 2002:a05:620a:1a1b:b0:93c:6507:a6e2 with SMTP id af79cd13be357-9562ba341cemr1623095485a.65.1798106227837;
+        Thu, 24 Dec 2026 01:57:07 -0800 (PST)
+Received: from github.com ([145.132.83.33])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-951e01cd18asm1290245485a.41.2026.12.24.01.57.07
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 24 Dec 2026 01:57:07 -0800 (PST)
+From: MPTCP CI <wpasupplicant.patchew@gmail.com>
+To: Kalpan Jani <kalpan.jani@mpiricsoftware.com>
+Cc: mptcp@lists.linux.dev
+Reply-To: mptcp@lists.linux.dev
+In-Reply-To: <20261224083732.3480622-1-kalpan.jani@mpiricsoftware.com>
+References: <20261224083732.3480622-1-kalpan.jani@mpiricsoftware.com>
+Subject: Re: [PATCH mptcp-next v10 0/2] mptcp: scheduler-controlled subflow
+ avoidance
+Message-ID: <ebfd7503-72b2-3528-e0e7-93263b2c5bba@gmail.com>
+Content-Transfer-Encoding: quoted-printable
+Date: Thu, 24 Dec 2026 09:57:06 +0000
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -61,141 +98,62 @@ List-Unsubscribe: <mailto:mptcp+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+Hi Kalpan,
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 1
+Thank you for your modifications, that's great!
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Our CI did some validations and here is its report:
 
-- [Medium] With SELFTESTS_MPTCP_LIB_EXPECT_ALL_FEATURES=1, any failure of
-  `pm_nl_ctl get` in clear_local_addr()…
-- [Low] In tools/testing/selftests/net/mptcp/userspace_pm.sh,
-  clear_local_addr() (lines 569-576) does not record a test failure when…
+- KVM Validation: normal (except selftest_mptcp_join): Success! =E2=9C=85
+- KVM Validation: normal (only selftest_mptcp_join): Success! =E2=9C=85
+- KVM Validation: debug (except selftest_mptcp_join): Success! =E2=9C=85
+- KVM Validation: debug (only selftest_mptcp_join): Success! =E2=9C=85
+- KVM Validation: btf-normal (only bpftest_all): Success! =E2=9C=85
+- KVM Validation: btf-debug (only bpftest_all): Success! =E2=9C=85
+- Perf: Unstable: regression:sched-bbr(3) regression:sched-bidir(2) =
+regression:sched-cpu-preempt regression:sched-loss regression:sched-mem-pre=
+ssure regression:sched-rr regression:sched-serverlim(2) =
+validation:sched-loss =E2=9A=A0=EF=B8=8F  (2 improvements, 134 new outliers=
+ to review)
+- Task: https://github.com/multipath-tcp/mptcp_net-next/actions=
+/runs/51550316696
 
---
+Initiator: Patchew Applier
+Commits: https://github.=
+com/multipath-tcp/mptcp_net-next/commits/78a7e0fedc31
+Patchwork: https://patchwork.kernel.org/project/mptcp/list/?=
+series=3D1252973
 
-selftests: mptcp: userspace: clear local address entries
 
-This commit adds a clear_local_addr() helper to userspace_pm.sh and calls it
-after each subflow subtest to remove the local address entry with ID 23, which
-the kernel no longer removes when the subflow is destroyed. With older
-kernels, the removal is skipped when the entry is already gone, unless all
-features are expected.
+If there are some issues, you can reproduce them using =
+the same environment as
+the one used by the CI thanks to a docker image, e.=
+g.:
 
-> diff --git a/tools/testing/selftests/net/mptcp/userspace_pm.sh b/tools/testing/selftests/net/mptcp/userspace_pm.sh
-> index 30a809752d1bb..6efc35d81438f 100755
-> --- a/tools/testing/selftests/net/mptcp/userspace_pm.sh
-> +++ b/tools/testing/selftests/net/mptcp/userspace_pm.sh
-> @@ -564,6 +564,17 @@ verify_subflow_events()
->  	check_expected "type" "token" "daddr" "dport" "family" "saddr" "locid" "remid"
->  }
->  
-> +# $1: ns ; $2: id ; $3: token
-> +# With older kernels, an address was removed with its subflow
-> +clear_local_addr()
-> +{
-> +	ip netns exec "${1}" ./pm_nl_ctl get "${2}" token "${3}" &>/dev/null ||
-> +		mptcp_lib_fail_if_expected_feature "addr kept after dsf" ||
-> +		return 0
+    $ cd [kernel source code]
+    $ docker run -v "${PWD}:${PWD}:rw" =
+-w "${PWD}" --privileged --rm -it \
+        --pull always =
+mptcp/mptcp-upstream-virtme-docker:latest \
+        auto-normal
 
-[Severity: Medium]
-Can a failing get here end the whole script and lose the TAP results when
-SELFTESTS_MPTCP_LIB_EXPECT_ALL_FEATURES=1 is set?
+For more details:
 
-clear_local_addr() is not run in a subshell, and the library helper exits:
+    https://github.com/multipath-tcp/mptcp-upstream-virt=
+me-docker
 
-tools/testing/selftests/net/mptcp/mptcp_lib.sh:mptcp_lib_fail_if_expected_feature() {
-	if mptcp_lib_expect_all_features; then
-		echo "ERROR: missing feature: ${*}"
-		exit ${KSFT_FAIL}
-	fi
-	...
-}
 
-In that case, the end of userspace_pm.sh is not reached, so the subtest
-results recorded so far are not printed, and the remaining subtests are not
-run:
+Please note that despite all the efforts that have been already=
+ done to have a
+stable tests suite when executed on a public CI like here, =
+it is possible some
+reported issues are not due to your modifications. =
+Still, do not hesitate to
+help us improve that ;-)
 
-	mptcp_lib_result_print_all_tap
-	exit ${ret}
-
-This would happen if the kernel wrongly removes the entry with its subflow,
-which is what this check is meant to catch.
-
-Could it also happen after an unrelated failure? For example, if the csf
-command gets a synchronous error from __mptcp_subflow_connect(), the new entry
-is deleted, even on a kernel with the new behaviour:
-
-net/mptcp/pm_userspace.c:mptcp_pm_nl_subflow_create_doit() {
-	...
-	err = __mptcp_subflow_connect(sk, &local, &addr_r);
-	if (err) {
-		GENL_SET_ERR_MSG_FMT(info, "connect error: %d", err);
-
-		if (is_new) {
-			spin_lock_bh(&msk->pm.lock);
-			mptcp_userspace_pm_delete_local_addr(msk, &entry);
-			spin_unlock_bh(&msk->pm.lock);
-		}
-	}
-	...
-}
-
-The failure already recorded by verify_subflow_events() would then be missing
-from the TAP output, and the script would stop with "missing feature: addr
-kept after dsf", while the netlink error from get is sent to /dev/null. The
-same applies if the connection is gone and the token is no longer valid.
-
-The equivalent helper in mptcp_join.sh, userspace_pm_has_addr(), records a
-failure and returns instead:
-
-	if mptcp_lib_expect_all_features; then
-		print_check "addr ${2} kept after rm_sf"
-		fail_test "addr not found"
-	fi
-	return 1
-
-Would it make sense to do something similar here, with print_test and
-test_fail?
-
-> +
-> +	ip netns exec "${1}" ./pm_nl_ctl rem id "${2}" token "${3}"
-> +}
-
-[Severity: Low]
-Should a failure of this rem command be recorded with test_fail()?
-
-If get succeeds but rem then gets a netlink error, do_nl_req() in pm_nl_ctl.c
-makes the tool exit with status 1:
-
-	if (err)
-		error(1, 0, "bailing out due to netlink error[s]");
-
-clear_local_addr() returns that status, but none of its callers in
-test_subflows() and test_subflows_v4_v6_mix() checks it. The script doesn't
-use errexit, and it exits with ret, which is only set by test_fail().
-
-Some failed removals would be noticed indirectly, when a later ann or csf
-conflicts with the stale entry. Others would not, for example the last one in
-test_subflows_v4_v6_mix(), as the client6 connection is not used after that:
-
-	clear_local_addr "$ns2" 23 "$client6_token"
-	sleep 0.5
-
-The same goes for the call at the end of test_subflows(), where nothing
-checked later depends on the removal.
-
-Can the script then exit with 0 after a failed MPTCP_PM_CMD_REMOVE, even with
-SELFTESTS_MPTCP_LIB_EXPECT_ALL_FEATURES=1, with only the error printed by
-pm_nl_ctl on stderr?
-
-[ ... ]
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261222-mptcp-pm-userspace-id0-case-v8-0-4fe2ae8655ec%40kernel.org
+Cheers,
+MPTCP GH Action bot
+Bot operated by Matthieu Baerts (NGI0 =
+Core)
