@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798104675;
-	b=CeIeSktjiuFpZCA/KSO2hzzgw8iYjpsOwyFasqe8ID4DDDKQwaP8nLyeWSQzNwab0Ojz
-	 5K9MHgvabz8YP90HxxwhDfqCRg3Ral0Rj831cJeX6vt6UgO7w6htJwLlpn4NXvUJREWzC
-	 wRKVUUAMw0/rUsaitUwRhJ8odiptp2vXj93mhadkbirPvMtMsR6mkvA2vlEz2kENg0xqZ
-	 CedWbLkbgChDG1vg/9c6OLws/ugQD0gb+KUE2tmNyNAU1AK3Pt7dI6mwdKQAR1u3vvTJB
-	 /CCLHfde1TvtGtG5vnA28vIQqqVf+1KAjpPGIJV7bCpL1NWWBuklOcZs3G3GAnrwBUg==
+	t=1798104676;
+	b=iiZo8fo8JP7m7g9m0MkIXUIvoxhiWUrzzLJQjhc5kL3gMokd/wxHiWh/HsYDk7fcIxME
+	 LnXaSAqGt26o51umvPURArC1fJcmc6gG5+b6/reZ947yYiYdox5ZkhSNb+rv1sFbosgUh
+	 RIwes1xGXMbgetfCuf2c5JaSALrFK3No66JTQsZJ8XJYQb6qc4k+rMdxTPcKZodD3smrZ
+	 /t3Or6cp3is0wMq7tLuuurydpL3HhrGUWcpg1gOE9eB5WpxTTkBmH1ubbjYrJUYK9hj6n
+	 8Bgm0hEZveCX8alJYcWs2Cs+LnTTmW5Bj3n66Awgk61WsQbJMgnsLqNLspGNqxFhUDQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798104675;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798104676;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=UvQ46b88ZWx0rllv8Wv2LI3ZuBVq8GF9jzpAjYvJ1s8=;
-	b=eCJ5KJem9xVxbgR5ylmIuYNjTq3XRrMnMpMVSOqPxC+lN+++N7rp4OKFuPLx3tMLG9sW
-	 Txw9dTkyVW2idqTbS42zFDES1R/P2dqLYmiYtHfq/j7epA02uJrFLUrPDZO4q/en8HcjR
-	 JTSwMIpBGE+M4KV5CictLd2H4DmDYXo9qh4fa3lcKKC5aqYksvYDn0V8WfjoyNXBC6KAk
-	 sO2Qb6bVrv9HG8PZ4ioG8wiyMA3EGYC3sD/8VEp5+gPBhyzr5fCSXp7EwiHXLs7leFvOM
-	 tqST93GtZGYcRhRMB3GmCOjzMG/RRwxp/M3WGhAwQ94SZ50ezSHUOzyNFnLG+PnPEtg==
+	bh=tA1TUuWZsGJrtXKkJPaEV/j6s3AAmeDH5LT64GUkuYY=;
+	b=Y2k87eq6/OFxG6ti/UcrcPipchpdkPmngWxW5euF0Oz4+1vCmMnRPT2y5idJfYt+K4zP
+	 lKBvaJvzptUgkj1ErBTLZlz6dtPHLTXh8HBY30FcAzwHHHwtVlavpWogLvQ4c8S9+0+R+
+	 uYfqYN5AAJOSzf4UXYVgLZadKt3wBPUMB/g5lRAdfNkCMFyQz5gjaHDuvDs/rHFNsvFjU
+	 R/0uKcuWWJxjJPg5dxjtM76YLEQ8DmBHEYO65ZJihra8bUFVrVkfGkDQ3nwioxYMCQq7E
+	 xvbyabte8j3ary941DyztLHv6C8efvrHdqc7i9EDZkNs8c+ZoNqjCLz328N6s3IwNVQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FlTx3fXt;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AuhC0X4G;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9534606A31A
-	for <mptcp@lists.linux.dev>; Thu, 24 Dec 2026 09:31:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36636606A31A
+	for <mptcp@lists.linux.dev>; Thu, 24 Dec 2026 09:31:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FlTx3fXt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 151CA1F008B0;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AuhC0X4G
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D5D5E1F000DC;
 	Thu, 24 Dec 2026 09:31:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798104675;
-	bh=UvQ46b88ZWx0rllv8Wv2LI3ZuBVq8GF9jzpAjYvJ1s8=;
+	s=k20260515; t=1798104676;
+	bh=tA1TUuWZsGJrtXKkJPaEV/j6s3AAmeDH5LT64GUkuYY=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=FlTx3fXtvl+SjiN+IVG7KlvK1MQTJwqsDfaMznP83LgljjcnTzasomo+cwB8ATxqo
-	 s/svldS5JG0qFUFhQA6Hg8zT2PwMMIYvUnMTv7Dvs7M+ARkVSHslbjlZczC+agHxl2
-	 a/WTcO0adD5Yqi7nDf5O6+A02B7M21tm7SwFyzm6XVRV/w/blJTDPd3QaUFJ9TsP/b
-	 S/jYI2FUapAEsDtWNf6XL/6M8kjpu44fByyah3z1v1DvIUK7tkjzI9ZRdok7f66wCM
-	 Frt9pJiudyiR/WzRlSAECVcE40DakoDmCjSQAWXoKVdLAt3cx6nqYTj6ll6351XUZN
-	 HVpz9TEgwZAzw==
-Subject: Re: [PATCH mptcp-next mptcp-net v8 12/16] selftests: mptcp: join:
- check userspace PM local addr
+	b=AuhC0X4GGDFZjx8YB9H2C0UL+ySjjUXxs3IqVdhdvT+q85aM80XGaH+dBMvfN0V/9
+	 O7qE5eLVy2B5sPlUFfZYhrDcqgkm/aZ0Gu2u01XC/1XU9/LkCcUDYS2gC0OUYUM7mI
+	 x6nOS1Shjrh6Ff3sGN8Sg8RBj5wMBRuGoOLSamlo+bu1D8XJFpCRA7DNwRe327BJBu
+	 3BXMoaJgjoGo6VnkY1xYg++YEXjPHzG6Hv2cG6WDlFNKsNL3yt7iprrdAb1dtMm+C1
+	 e/NYRPRdhUXcsEFjWdfnDa/xu8C131PVvwO8Dilzz9PCeJrVq1XMeaJLBQ7FVmlI9z
+	 KvnlY+NV42vHg==
+Subject: Re: [PATCH mptcp-next mptcp-net v8 13/16] mptcp: pm: restrict
+ in-kernel worker actions to this PM
 From: netdev-bot+sashiko@kernel.org
 To: matttbe@kernel.org
 Cc: mptcp@lists.linux.dev, geliang@kernel.org, kuba@kernel.org
-Date: Thu, 24 Dec 2026 09:31:14 +0000
-Message-ID: <179810467464.3131.13361795904505726645@kernel.org>
-In-Reply-To: <20261222-mptcp-pm-userspace-id0-case-v8-12-4fe2ae8655ec@kernel.org>
-References: <20261222-mptcp-pm-userspace-id0-case-v8-12-4fe2ae8655ec@kernel.org>
+Date: Thu, 24 Dec 2026 09:31:15 +0000
+Message-ID: <179810467545.3131.704166507357577748@kernel.org>
+In-Reply-To: <20261222-mptcp-pm-userspace-id0-case-v8-13-4fe2ae8655ec@kernel.org>
+References: <20261222-mptcp-pm-userspace-id0-case-v8-13-4fe2ae8655ec@kernel.org>
 X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -68,184 +68,103 @@ you want to address the nit picks below when you respin.
 
 Low priority / nit picks for your consideration:
 
-- [Low] The commit message says the two subtests are extended "to
-  validate the two previous commits", but one of the new checks…
-- [Low] In the "userspace pm create destroy subflow" subtest of
-  userspace_tests() (mptcp_join.sh), the new error-path checks never…
-- [Low] The new `chk_mptcp_info local_addr_used 0 local_addr_used 0`
-  check (userspace_tests(), mptcp_join.sh:4175) is the only…
+- [Low] In mptcp_pm_worker() (net/mptcp/pm.c:1179-1180), the new `if
+  (!mptcp_pm_is_userspace(msk))` check skips __mptcp_pm_kernel_worker(),…
 
 Pre-existing issues:
-- [Low] This problem wasn't introduced by this patch, but the new
-  `userspace_pm_chk_dump_addr "${ns2}" "" "after error"` check…
+- [Low] This problem wasn't introduced by this patch, but
+  mptcp_pm_worker() (net/mptcp/pm.c:1164) reads pm->status with a plain…
 
 --
 
-selftests: mptcp: join: check userspace PM local addr
+mptcp: pm: restrict in-kernel worker actions to this PM
 
-This commit extends two userspace PM subtests in mptcp_join.sh. The first one
-now checks that local_addr_used is back to 0 once all addresses have been
-removed. The second one checks that a failed subflow creation keeps an already
-known local address entry, and removes a newly added one.
+This commit makes mptcp_pm_worker() call __mptcp_pm_kernel_worker() only when
+the socket is not using the userspace PM. The commit message explains that
+these worker actions are only scheduled by the in-kernel PM.
 
-> Extend two existing subtests to validate the two previous commits:
->
-> - "userspace pm add & remove address": the local_addr_used counter
->   should be back to 0 once all the addresses have been removed.
-
-[ ... ]
-
-> Without them, these subtests fail with:
->
->   mptcp_info local_addr_used=0:0      [FAIL] got 1:0 local_addr_used:local_addr_used expected 0:0
-
-[Severity: Low]
-This isn't a bug in the code, but is "the two previous commits" accurate here?
-
-The two commits right before this one are:
-
-  mptcp: pm: count re-announced addr only once
-  mptcp: pm: userspace: keep known addr on connect error
-
-The new local_addr_used check in userspace_tests(), and the "got 1:0" failure
-quoted above, seem to validate an earlier commit instead:
-
-  mptcp: pm: userspace: decrement local_addr_used when remove
-
-Nothing in this patch appears to exercise "count re-announced addr only once".
-That issue needs the same address to be announced twice and then removed, but
-the "userspace pm add & remove address" subtest announces 10.0.2.1 and
-10.0.3.1 once each, and only checks add_addr_signal before the removals:
-
-	chk_mptcp_info add_addr_signal 2 add_addr_accepted 2
-
-Could the message name the validated commits by title? Alternatively, could a
-re-announce, a removal and then an add_addr_signal 0 check be added to cover
-the missing case?
-
-> diff --git a/tools/testing/selftests/net/mptcp/mptcp_join.sh b/tools/testing/selftests/net/mptcp/mptcp_join.sh
-> index ea1cf45f3682f..375e495d0ab00 100755
-> --- a/tools/testing/selftests/net/mptcp/mptcp_join.sh
-> +++ b/tools/testing/selftests/net/mptcp/mptcp_join.sh
-
-[ ... ]
-
-> @@ -4172,6 +4172,7 @@ userspace_tests()
->  		chk_rm_nr 1 1 invert
->  		chk_mptcp_info subflows 0 subflows 0
->  		chk_subflows_total 1 1
-> +		chk_mptcp_info local_addr_used 0 local_addr_used 0
+> diff --git a/net/mptcp/pm.c b/net/mptcp/pm.c
+> index d94421739f568..41d2a4ab4708a 100644
+> --- a/net/mptcp/pm.c
+> +++ b/net/mptcp/pm.c
+> @@ -1175,7 +1175,9 @@ void mptcp_pm_worker(struct mptcp_sock *msk)
+>  		pm->status &= ~BIT(MPTCP_PM_RM_ADDR_RECEIVED);
+>  		mptcp_pm_rm_addr_recv(msk);
+>  	}
+> -	__mptcp_pm_kernel_worker(msk);
+> +
+> +	if (!mptcp_pm_is_userspace(msk))
+> +		__mptcp_pm_kernel_worker(msk);
 
 [Severity: Low]
-Can this check pass when local_addr_used is not reported at all?
+Can this check in mptcp_pm_worker() leave MPTCP_PM_ESTABLISHED or
+MPTCP_PM_SUBFLOW_ESTABLISHED set and never served, if a socket records
+pm_type == MPTCP_PM_TYPE_USERSPACE but gets the in-kernel PM ops?
 
-This is the only local_addr_used check in mptcp_join.sh, and it only expects
-0. chk_mptcp_info() turns a missing value into 0:
+mptcp_pm_data_reset() in net/mptcp/pm.c reads the PM type separately from the
+live PM name string, and proc_path_manager() in net/mptcp/ctrl.c updates the
+name before the type. A switch from userspace to kernel could then give:
 
-	# 'ss' only display active connections and counters that are not 0.
-	[ -z "$cnt1" ] && cnt1=0
-	[ -z "$cnt2" ] && cnt2=0
+CPU0
+proc_path_manager()
+    mptcp_set_path_manager(*path_manager, pm_name);  /* "kernel" */
 
-The result would then be the same if ss doesn't print this field, or if the
-kernel never increments the counter in
-mptcp_userspace_pm_append_new_local_addr().
+CPU1
+mptcp_pm_data_reset()
+    u8 pm_type = mptcp_get_pm_type(net);             /* still userspace */
+    mptcp_pm_ops_init(msk, pm_name);                 /* finds "kernel" */
 
-Earlier in this subtest, IDs 10 and 20 are both in the ns1 list when
-add_addr_signal 2 is checked. Would it make sense to add this check there,
-before the removals?
+CPU0
+    WRITE_ONCE(pernet->pm_type, pm_type);
 
-	chk_mptcp_info local_addr_used 2 local_addr_used 0
+mptcp_pm_kernel_init() then sets work_pending from the endpoint configuration
+without looking at pm_type. mptcp_pm_fully_established(),
+mptcp_pm_subflow_established() and mptcp_pm_add_addr_echoed() only look at
+work_pending, not at the PM type, before scheduling the work.
 
-Similarly, should local_addr_used be checked after the creation errors in the
-"userspace pm create destroy subflow" subtest? The error path adds and then
-deletes an entry there, which modifies this counter, but only the subflows
-counters are checked.
+The notes below the --- line list this mismatch as not handled, and say that
+the worker would then only take the PM lock for nothing. That does happen,
+because the stale bits defeat the MPTCP_PM_WORK_MASK early return.
 
->  		kill_events_pids
->  		mptcp_lib_kill_group_wait $tests_pid
->  	fi
-> @@ -4193,6 +4194,8 @@ userspace_tests()
->  		userspace_pm_chk_dump_addr "${ns2}" \
->  			"id 20 flags subflow 10.0.3.2" \
->  			"subflow"
-> +		# check this address is not affected by errors at creation time
-> +		userspace_pm_add_sf $ns2 10.0.3.2 20 224.0.0.1 2>/dev/null
+It looks like the queued establishment actions are also skipped for that
+connection, so the in-kernel PM would not create subflows or announce
+addresses, and the bits stay set until the socket is reset or destroyed. This
+needs a privileged sysctl write racing with the socket initialization.
 
-[Severity: Low]
-Should the result of this command be checked?
+Is that also the expected result for such a connection? If not, could
+mptcp_pm_data_reset() derive the type and the ops from a single read, or
+could mptcp_pm_kernel_init() check pm_type before setting work_pending?
 
-The exit status is ignored and stderr is discarded, so the test doesn't verify
-that the intended error path has been reached.
-
-mptcp_pm_nl_subflow_create_doit() has several exits before the call to
-__mptcp_subflow_connect(), for example on an invalid token, an address parsing
-error, a family mismatch or an address/ID mismatch. None of them modify the
-existing ID 20 entry.
-
-If the request was rejected by one of them, the ID 20 check just below would
-still pass, without exercising this part:
-
-	if (is_new) {
-		spin_lock_bh(&msk->pm.lock);
-		mptcp_userspace_pm_delete_local_addr(msk, &entry);
-		spin_unlock_bh(&msk->pm.lock);
-	}
-
-The new "after error" dump check further down looks similar: if the 10.0.12.2
-request is rejected before mptcp_userspace_pm_append_new_local_addr() adds an
-entry, the list is empty anyway.
-
-The intended path does seem to be reached with the current code, so this is
-only about keeping the coverage over time.
-
-Could the test fail on an unexpected success, as done in the "id 0 subflow
-from another IP" check?
-
-	if userspace_pm_add_sf $ns2 10.0.3.2 0 2>/dev/null; then
-		fail_test "unexpected success"
-
-The exit status alone doesn't distinguish an early rejection from the intended
-failure. Would it be possible to also check that these counters have
-increased?
-
-  MPTcpExtMPJoinSynTxConnectErr for the 224.0.0.1 case
-  MPTcpExtMPJoinSynTxBindErr for the 10.0.12.2 case
-
->  		userspace_pm_chk_get_addr "${ns2}" "20" "id 20 flags subflow 10.0.3.2"
->  		userspace_pm_rm_sf $ns2 10.0.3.2 $MPTCP_LIB_EVENT_SUB_ESTABLISHED
->  		userspace_pm_chk_dump_addr "${ns2}" \
-> @@ -4203,6 +4206,7 @@ userspace_tests()
->  		chk_subflows_total 1 1
->  		# check counters are not affected by errors at creation time
->  		userspace_pm_add_sf $ns2 10.0.12.2 10 2>/dev/null
-> +		userspace_pm_chk_dump_addr "${ns2}" "" "after error"
+>  
+>  	spin_unlock_bh(&msk->pm.lock);
+>  }
 
 [Severity: Low]
-This is a pre-existing issue, not introduced by this patch, but can this check
-tell an empty address list from a failed dump?
+This is a pre-existing issue, not introduced by this patch, but is the
+unlocked read of pm->status at the top of mptcp_pm_worker() in net/mptcp/pm.c
+an unmarked data race?
 
-In pm_nl_ctl.c, do_nl_req() and print_addrs() both stop at NLMSG_DONE without
-reading the error code it carries:
+	if (!(pm->status & MPTCP_PM_WORK_MASK))
+		return;
 
-	if (nh->nlmsg_type == NLMSG_DONE)
-		break;
+	spin_lock_bh(&msk->pm.lock);
 
-When mptcp_userspace_pm_dump_addr() returns -EINVAL, for example with an
-invalid token or if the userspace PM is not selected, netlink_dump_done()
-places this error in the NLMSG_DONE payload.
+An incoming ADD_ADDR can modify the same field at the same time:
 
-The dump command then prints nothing on stdout and exits with 0, which is what
-this new check expects.
+mptcp_pm_add_addr_received()
+    spin_lock_bh(&pm->lock);
+    mptcp_pm_schedule_work(msk, MPTCP_PM_ADD_ADDR_RECEIVED)
+        msk->pm.status |= BIT(new_status);
 
-The chk_subflows_total check that follows should catch the case where the
-connection is gone, so a false pass of the whole subtest looks unlikely.
+That path holds pm->lock, but it does not need to own the msk socket lock
+held by the worker, so the two sides share no lock.
 
-Could do_nl_req() read the error code from NLMSG_DONE, and exit with an error
-when it is negative?
+No event seems to be lost: the bit is set before mptcp_schedule_work() is
+called, and each bit is tested again under pm->lock. The visible effect would
+be at most a KCSAN report.
 
->  		chk_mptcp_info subflows 0 subflows 0
->  		chk_subflows_total 1 1
->  		kill_events_pids
+Would it make sense to use READ_ONCE() for this check, with WRITE_ONCE() for
+the updates done under pm->lock?
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261222-mptcp-pm-userspace-id0-case-v8-0-4fe2ae8655ec%40kernel.org
