@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798134478;
-	b=VeBCVv3cZyvY3GKNkbgUPVbkJWGGBLUeV8zANcu1d03tfR11kC2434QVxpcR5ElH+uJu
-	 qMkmVSSVUiyJ0D9wMw7dfC5ol+LYUddiMD6eexYvrODeuniD8FEzKRXQDmYlricaZx/EN
-	 bU/QeUe/li9RkbZbQLTGWqWMkSYFacmwd54q6VxBicxobKFUXSf6nWiSHca6nFFHke5sf
-	 Fq9jcSUmBAN29oqqlKVTH9UitZd/CrEmkhajQ/YX36pUT4p+j+ZLUU7yd4eBHqf1Z5Znk
-	 CX59On4HaHydsxxK0JT5vp3faoLsO4DhHVSjFMOr4t+MDl7GC0xpCH8kDJ62rZEQlQw==
+	t=1798134479;
+	b=hfmJXVEnhF8NjnpcOmC4wOxoJ62WwSGt9FF8yeZsVN5V4j0599Qwbqyzx0KdGJnN0pI4
+	 W0OYNODA2S8bbyimCfY8JGCytCxITMgO40K4K0QeqP5XtNdeBWwnYriMDfL7xqDs7M7DR
+	 BwQl8D9vqP8uTf1Yo9YUytkPWfhHFxK1VYIf9gQkfHxdtnK7jt3XZw2NDQOXo1zGrLPxZ
+	 FFCZbD3sl0MmM0948rO/WYTOXwG+BHtItGzl72x+czP1d8mcmhL+oGc3DvsDPPVgmEOGb
+	 Sbw6zi03cdJgRk+AZDgqvrJLK6p3R1ubduwysf0RZTG89a482lcI3mkbWVd8Tex/P8w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798134478;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798134479;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=ucb8C5iY1uxxGxo64XCy61xaJKMj+VOcMbGSev7dmZg=;
-	b=cvvNfkpBFfvVfBSO1AHWE51FlMY6dDdEae44bJc90LsTV7rM5KIgo4V8cE7N7SJyEI/S
-	 hiD+VjhykhbOlFBRapGY2TG3bfBmf8DA8Rq0gib6IoNDSHlSGbuuQzVqcqBaucLey0zMe
-	 At9dF/hiRrphQaasTrNxvzdBoSMnD2VeXtufvVnr2zTqOZGhwOBfZ6EcLgDP7ZyuPmZPA
-	 FqyyqUeNs/oLfNwqFMNWfYwH6cv96516DVFeBfW5QiL+0u8hLPRkD8K2PidSKpuBNePDR
-	 r6jjBY7T3AgxA1tQGfCyJhVaX2LqZL8q9D022whJqpf+ImO3BEQkDAQHqUKM9JpoZgA==
+	bh=M+uyGlwUy8IkQ0ScaTRnI+wiyLRjKzrB1CAE37/BsiU=;
+	b=mxUX3C0QRUjWqPg23U2NiCtU79rOYeKGqYYd4IW/BDWuuxJwULBDa1jECoaPzL6NBThq
+	 qr6eCzhO0ejvw8bXHH8Fms42G4b82lmj7uWrRE96y6Bb0z/15w52uFTL9xvJpKotdjxz/
+	 U1GY8Y+4VFL5uo4qm7a/yD0E1OvLc0dJmtm97BFKsMagwIMkXgq8IWVfQ38b+Uhljd1Y6
+	 LxBLqsXcCaejkCDFEeupkdCJOv1InkyhJniRBu/dxOWKVbO2ZcaCC4qU1h8AaW70kGUhz
+	 M91LUy1bl9QbjMikxATh2AxxLLN5nUX+dR3psOeDrflr4VrsJP+OVQCLuMQAJ+zFH6Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g1pahl4s;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nc9WOaUx;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A06E7606A327;
-	Thu, 24 Dec 2026 17:47:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E4B4606A31A;
+	Thu, 24 Dec 2026 17:47:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g1pahl4s
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 006BA1F000D9;
-	Thu, 24 Dec 2026 17:47:57 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nc9WOaUx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DA77C1F000DE;
+	Thu, 24 Dec 2026 17:47:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798134478;
-	bh=ucb8C5iY1uxxGxo64XCy61xaJKMj+VOcMbGSev7dmZg=;
+	s=k20260515; t=1798134479;
+	bh=M+uyGlwUy8IkQ0ScaTRnI+wiyLRjKzrB1CAE37/BsiU=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=g1pahl4sueEsJvFfuxka6l151rUif2TVQCw6RzZ9aSXUgRtaHs6kuzx7v64uE9QDI
-	 m0qzJ253KzG5IO09UyWo4kk49yeAZ39Budeniiva2sVSJgbuRA7CJsOnmbQV8KqI3P
-	 XaBCg+1idewxR6wD5xEvaeuVsVwBkBWTqG/yB++Bsxa8exVsfcFj+OdUDxOzWjG/OQ
-	 I3yGuX3UYsjlzlobxCJBY86GIL9RUQ2BiTFh3RMVajh2Z3Iqr9/dMBDkblD0vxWQ0h
-	 bKxgterJqJknvDCXrgXN4gaOm5hsID0cl2fWVLMN9V8oAv7ZB9a3bx9CV2EP/GwrOb
-	 LGPus956RSA/w==
-Subject: Re: [PATCH net v6 2/4] mptcp: drop sockets that are not on the token
- chain after the reference
+	b=nc9WOaUxpyDQh4uzwLf+T1bT/27/jixF4KL1CMQPL8kt7dVFhDv5QWSjfKjnptya4
+	 R/yvuJf8nwe4S+MeU7PgBHFA5KIDQ9n4YHY/pnxSK8xRNq0+cu/mTwFqfxEiNAFv/t
+	 QOPaQsSck0iswD5GUERdTNhZtjKfFbSbXNvtpdL1fme/goYDc9Iz3wp/j4q0Yd8f6i
+	 ZCIb4ljoNwWUEeZkRpvxFdF6tL0rf6nLEASNxfZFHCIz1JWSZ0UnQbZtE2aFpA7zzL
+	 t9i3ASF05mFYEblkh0d79qDK0khmEEp89rTlurXJVTy7yqei5vhZf/6e0/4EV7POeZ
+	 STaomrLTIxrEg==
+Subject: Re: [PATCH net v6 3/4] mptcp: verify the token slot in
+ mptcp_token_iter_next()
 From: netdev-bot+sashiko@kernel.org
 To: 2122295973@qq.com
 Cc: matttbe@kernel.org, mptcp@lists.linux.dev, netdev@vger.kernel.org,
  martineau@kernel.org, kuba@kernel.org
-Date: Thu, 24 Dec 2026 17:47:57 +0000
-Message-ID: <179813447758.179043.8646983630699694725@kernel.org>
-In-Reply-To: <tencent_CE0569FA8B2EDDA9CCF922D5FE91B8EB8905@qq.com>
-References: <tencent_CE0569FA8B2EDDA9CCF922D5FE91B8EB8905@qq.com>
+Date: Thu, 24 Dec 2026 17:47:58 +0000
+Message-ID: <179813447846.179043.15262070573252414242@kernel.org>
+In-Reply-To: <tencent_8C614F1B48675FECE94C65D21742F6C8C408@qq.com>
+References: <tencent_8C614F1B48675FECE94C65D21742F6C8C408@qq.com>
 X-sashiko-severity: High
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -66,7 +66,7 @@ MIME-Version: 1.0
 Thank you for your contribution! Sashiko AI review found 3 potential
 issue(s) to consider.
 
-Critical: 0 · High: 1 · Medium: 1 · Low: 1
+Critical: 0 · High: 1 · Medium: 2 · Low: 0 (1)
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -74,159 +74,189 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [High] The new hlist_nulls_unhashed_lockless() checks in
-  mptcp_token_get_sock() (net/mptcp/token.c:315) and…
-- [Medium] At this commit, mptcp_token_iter_next()
-  (net/mptcp/token.c:374-381) rejects a referenced socket only if it is…
-- [Low] The commit message explains the timing window but does not say
-  what goes wrong for users when a half-built msk is handed out.
+- [High] The new token check in mptcp_token_iter_next() does not
+  guarantee that msk->pm initialisation is visible to the reader, so the…
+- [Medium] The commit message describes a failure that the code being
+  patched no longer has in the form described.
+- [Medium] When the new check in mptcp_token_iter_next() finds that a
+  socket's token no longer maps to `slot`, it does `continue`.
+
+Pre-existing issues:
+- [Low] This problem wasn't introduced by this patch, but the kernel-doc
+  for mptcp_token_iter_next() describes @s_num as the "start number…
 
 --
 
-mptcp: drop sockets that are not on the token chain after the reference
+mptcp: verify the token slot in mptcp_token_iter_next()
 
-This commit makes mptcp_token_get_sock() and mptcp_token_iter_next() drop a
-socket after taking a reference if it is not hashed on a token chain. The aim
-is to avoid returning an msk whose memory was recycled and which is still
-being set up on the passive-open path.
+This commit makes mptcp_token_iter_next() re-read the msk token after taking
+the socket reference. The socket is dropped if the token is zero or no longer
+maps to the slot being walked.
 
-> Reject the socket after the increment when it is not on a chain anymore,
-> the way __inet_lookup_established() does, so a socket that is still being
-> built is never handed out.
->
-> Fixes: 2c5ebd001d4f ("mptcp: refactor token container")
-> Fixes: 96d890daad05 ("mptcp: add msk interations helper")
-> Signed-off-by: Hang Nan <2122295973@qq.com>
+> The iterator takes a reference on a socket found on the chain of the slot
+> it is walking and then only re-checks net_eq().  A socket that was freed
+> and whose memory has been reused by a new msk in the same network
+> namespace can pass that check, and the callers in pm_kernel.c and
+> mptcp_diag then use mptcp_pm state that has not been initialised yet.
 
-[Severity: Low]
-This isn't a bug in the code, but could the commit message describe the
-user-visible impact of handing out a half-built msk? It doesn't name an
-affected caller or symptom, or say whether the problem was observed or found
-by inspection.
+[Severity: Medium]
+Does this description still match the code being patched?
 
-Is the missing Cc: stable@vger.kernel.org tag intentional? The preceding
-patch, "mptcp: take token lookup references with acquire ordering", has the
-same two Fixes: tags and does Cc stable.
+The preceding patch in this series, 07eb0769cde5 ("mptcp: drop sockets that
+are not on the token chain after the reference"), already added this test to
+the same condition in net/mptcp/token.c:mptcp_token_iter_next():
 
-This message says "acquire ordering does not close it", so following the tags
-literally would request a stable backport only for the part described as
-insufficient.
+    if (hlist_nulls_unhashed_lockless(&sk->sk_nulls_node) ||
+        !net_eq(sock_net(sk), net)) {
 
-The new check also needs to be ordered after the refcount increment, which
-comes from refcount_inc_not_zero_acquire() in the preceding patch. Could that
-dependency be stated here as well?
+so the iterator no longer "only re-checks net_eq()".
+
+An msk that is still being built has a NULL pprev until mptcp_token_accept()
+or mptcp_token_new_connect() hashes it. __mptcp_init_sock() calls
+mptcp_pm_data_init() before either of those, so in program order the existing
+check already rejects an msk with uninitialised pm state.
+
+What the token test additionally filters appears to be an initialised msk of
+the same netns that is now hashed on a different slot. The changelog doesn't
+mention that case or say why returning such a socket is harmful.
+
+Could the changelog be rewritten around the slot-migration case and its actual
+impact, or could this change be folded into the preceding patch?
 
 > diff --git a/net/mptcp/token.c b/net/mptcp/token.c
-> index 3429b43a9f7c3..88f0833e92c0c 100644
+> index 88f0833e92c0c..0c19a93015059 100644
 > --- a/net/mptcp/token.c
 > +++ b/net/mptcp/token.c
-> @@ -312,7 +312,8 @@ struct mptcp_sock *mptcp_token_get_sock(struct net *net, u32 token)
->  		if (!refcount_inc_not_zero_acquire(&sk->sk_refcnt))
->  			goto not_found;
+> @@ -352,6 +352,7 @@ struct mptcp_sock *mptcp_token_iter_next(const struct net *net, long *s_slot,
+>  	struct mptcp_sock *ret = NULL;
+>  	struct hlist_nulls_node *pos;
+>  	int slot, num = 0;
+> +	u32 token;
 >  
-> -		if (READ_ONCE(msk->token) != token ||
-> +		if (hlist_nulls_unhashed_lockless(&sk->sk_nulls_node) ||
-> +		    READ_ONCE(msk->token) != token ||
->  		    !net_eq(sock_net(sk), net)) {
+>  	for (slot = *s_slot; slot <= token_mask; *s_num = 0, slot++) {
 
-[Severity: High]
-Does a non-NULL pprev show that the msk is fully built on weakly ordered CPUs
-such as arm64? The same question applies to the check added in
-mptcp_token_iter_next() in net/mptcp/token.c.
+[Severity: Low]
+This is a pre-existing issue and wasn't introduced by this patch, but should
+the kernel-doc for @s_num in mptcp_token_iter_next() be corrected? It says:
 
-On the passive-open path the writer does:
+    * @s_num: start number inside the given lock
 
-sk_clone()
-    smp_wmb();
-    refcount_set(&newsk->sk_refcnt, 2);
+The function takes no lock argument. @s_num is the number of entries already
+visited in the chain of the current token hash slot, and the for loop above
+resets it when moving to the next slot.
 
-mptcp_sk_clone_init()
-    __mptcp_init_sock(nsk);
-    WRITE_ONCE(msk->token, subflow_req->token);
-    ...
-    mptcp_copy_inaddrs(nsk, ssk);
-    ...
-    mptcp_token_accept()
-        hlist_nulls_add_head_rcu()
-            WRITE_ONCE(n->pprev, &h->first);
-            rcu_assign_pointer(hlist_nulls_first_rcu(h), n);
-
-The pprev store comes before the release in rcu_assign_pointer(), so it is
-not ordered after the earlier msk initialization.
-
-On the reader side, refcount_inc_not_zero_acquire() pairs only with the
-smp_wmb() in sk_clone(). That covers the raw copy of the listener, not the
-MPTCP setup that follows it.
-
-hlist_nulls_unhashed_lockless() is a plain READ_ONCE() of pprev. A reader
-holding a stale pointer to recycled memory also has no address dependency on
-the new chain head.
-
-Can such a reader see pprev != NULL and the matching token while other msk
-fields still hold the values copied from the listener?
-
-An MP_JOIN SYN reaches this lookup without taking the msk socket lock:
-
-subflow_token_join_request()
-    mptcp_token_get_sock()
-
-mptcp_pm_get_local_id() then reads the msk address locklessly, and
-mptcp_pm_announced_has_ssk() walks msk->pm.anno_list.
-
-The window is narrow, x86 ordering hides it, and this comes from reading the
-code rather than from a reproducer. The relaxed check is still present at
-both sites at the end of the series.
-
-If this is right, the statement that a socket still being built is "never
-handed out" would not hold on those architectures. Would it need a
-release/acquire pair on whatever state marks the msk as fully built, or the
-refcount published only after the MPTCP initialization?
-
->  			sock_put(sk);
->  			goto again;
-> @@ -373,7 +374,8 @@ struct mptcp_sock *mptcp_token_iter_next(const struct net *net, long *s_slot,
+>  		struct token_bucket *bucket = &token_hash[slot];
+> @@ -374,7 +375,9 @@ struct mptcp_sock *mptcp_token_iter_next(const struct net *net, long *s_slot,
 >  			if (!refcount_inc_not_zero_acquire(&sk->sk_refcnt))
 >  				continue;
 >  
-> -			if (!net_eq(sock_net(sk), net)) {
-> +			if (hlist_nulls_unhashed_lockless(&sk->sk_nulls_node) ||
-> +			    !net_eq(sock_net(sk), net)) {
+> -			if (hlist_nulls_unhashed_lockless(&sk->sk_nulls_node) ||
+> +			token = READ_ONCE(mptcp_sk(sk)->token);
+
+[Severity: High]
+Can callers of mptcp_token_iter_next() still see uninitialised msk->pm state
+on weakly ordered CPUs when the recycled msk hashes to the same slot?
+
+On passive open the refcount is published before any MPTCP-specific setup, and
+the token and pprev are then written with plain stores:
+
+    sk_clone()
+        smp_wmb();
+        refcount_set(&newsk->sk_refcnt, 2);
+    mptcp_sk_clone_init()
+        __mptcp_init_sock()
+            mptcp_pm_data_init(msk);
+        WRITE_ONCE(msk->token, subflow_req->token);
+        mptcp_token_accept()
+            hlist_nulls_add_head_rcu()
+                WRITE_ONCE(n->pprev, &h->first);
+
+The acquire on the refcount only covers stores made before refcount_set(), so
+it doesn't cover mptcp_pm_data_init().
+
+The token and pprev loads here have no acquire semantics either. A reader that
+reached the object through a stale pointer also has no address dependency on
+the release store to the list head.
+
+If the new token maps to the slot being walked, couldn't the reader see a
+matching token and a non-NULL pprev, while later pm loads still return the
+values that sock_copy() took from the listener?
+
+Accesses made after lock_sock() look safe, but some callers read pm state
+before taking the lock, for example:
+
+net/mptcp/pm_kernel.c:mptcp_nl_flush_addrs_list() {
+    ...
+    if (!mptcp_pm_is_userspace(msk)) {
+    ...
+}
+
+net/mptcp/sockopt.c:mptcp_diag_fill_info() {
+    ...
+    info->mptcpi_extra_subflows = READ_ONCE(msk->pm.extra_subflows);
+    ...
+}
+
+An msk could then be wrongly skipped or selected for an endpoint update, or
+diag could report stale values.
+
+Would this need ordering on both sides, such as a write barrier before the msk
+is hashed paired with a read barrier after the hashed check in the iterator?
+Another option might be to re-validate under bucket->lock after taking the
+reference.
+
+> +			if (!token || (token & token_mask) != slot ||
+> +			    hlist_nulls_unhashed_lockless(&sk->sk_nulls_node) ||
+>  			    !net_eq(sock_net(sk), net)) {
 >  				sock_put(sk);
 >  				continue;
->  			}
 
 [Severity: Medium]
-Can mptcp_token_iter_next() in net/mptcp/token.c return a socket that is
-hashed on a different bucket than the slot being walked?
+Can this continue skip live sockets in the original slot when the token check
+in mptcp_token_iter_next() finds that the socket moved to another bucket?
 
-hlist_nulls_unhashed_lockless() shows that the node is on some chain, but not
-which one. mptcp_token_get_sock() rechecks the token after the increment,
-while the iterator has no equivalent check at this commit.
+Re-hashing the recycled socket overwrites its next pointer:
 
-For example:
+include/linux/rculist_nulls.h:hlist_nulls_add_head_rcu() {
+    ...
+    WRITE_ONCE(n->next, first);
+    ...
+}
 
-mptcp_token_iter_next(), walking slot A
-    loads a pointer to msk X
+so sk_nulls_for_each_rcu() then follows the other bucket's chain. Each socket
+there fails the slot check, and the walk ends on the other bucket's nulls
+marker.
 
-another CPU
-    mptcp_token_destroy() unhashes X
-    X is recycled (mptcp_prot is SLAB_TYPESAFE_BY_RCU), or X is
-    disconnected and reconnected
-    X is hashed on slot B in the same netns
+mptcp_token_iter_next() doesn't compare get_nulls_value(pos) with slot after
+the loop, so it moves on to slot + 1.
 
-mptcp_token_iter_next(), still on slot A
-    refcount_inc_not_zero_acquire() succeeds
-    pprev is non-NULL and the netns matches
-    X is returned with the cursor for slot A
+For example, if slot A holds X, Y and Z, and X is recycled into slot B while
+the reader is on it:
 
-In that case callers such as mptcp_diag_dump() could see the same msk twice,
-and the next call could skip a live socket on slot A. mptcp_diag_dump() also
-does diag_ctx->s_num-- to retry the same socket, which would not find X on
-slot A.
+    before this patch: X is returned, the next call re-walks slot A from its
+                       head, skips Y and returns Z
+    with this patch:   X is rejected, the walk drains slot B's chain, and both
+                       Y and Z are skipped
 
-The later patch in this series, "mptcp: verify the token slot in
-mptcp_token_iter_next()", fixes this by checking the token against the slot.
-Could that check be folded into this patch?
+Callers such as mptcp_nl_remove_subflow_and_signal_addr(),
+mptcp_nl_flush_addrs_list(), mptcp_pm_nl_set_flags_all() and
+mptcp_diag_dump() make a single pass. A skipped msk could keep the subflows
+and announcements of a removed endpoint, or be missing from a diag dump.
+
+mptcp_token_get_sock() restarts in both situations, when its re-validation
+fails and when the walk ends on a foreign chain:
+
+    if (get_nulls_value(pos) != (token & token_mask))
+        goto again;
+
+Documentation/RCU/rculist_nulls.rst describes the same restart.
+
+The missing end-of-chain check predates this patch, but the continue on a
+socket known to be on another chain is new.
+
+Should the current slot be restarted here, with num reset to 0 and *s_num
+preserved, both when the slot check fails and when the final nulls value
+differs from slot?
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/tencent_B18CF480B2D00B79FB536280A75524DB2F07%40qq.com
