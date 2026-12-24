@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798111410;
-	b=OFVLFGyN77WiqK2+uu/RGnE4QOOgOQTRtJyxrpxasvGPgU/coTVcUvvMojv/NH0KGImU
-	 cMb01WVFihsbimlGfkzmshNV0YmCTAapGZTCYcZ5+yPZTa60q4quPRO5jvREXoG6ZhA9Q
-	 HvACuIXmp6IG8iiiPx0qzPWKJaz0WUT6Zz2Qj5rxPHIEc5363R36YDsciVenYwkhgNdvs
-	 HFkEdIB2Y0G9Ubym9sTp3ukzusQaLMGbg3RvkeKDeaplpu7PVLJeNRRfLvosoVa/aoQA1
-	 OanTu8PJaW/Lj5UcxSB2m4A5VTSfHVwWp+r3/r6ThHr5LU5O6+37MlyrzkCOTMcxFLQ==
+	t=1798111421;
+	b=HInROfGB5zByFw4SCzeHxotKRox5ogVW6hyjeqph2N8/eyLM3r1xkJ6U68nJuHhtDtoF
+	 JCnryyEdMJJevmNtwqtldq+1BrqurALeIddp9pggnCf6w/o0tBMUT5eiNrvTIsLN98F88
+	 +Pdl6oQK9y/UjFqf6IJJ3d7aEIXQ9Gsedf5EO6fojtfyZFAVlkdb339Ws4a6/VlyqNZk9
+	 qGkXdJDfRbfYjueQlO19S4K4mrTpDfsr0EgZ6ItTk35EoBeK/Z2MlYhEPzBvP9DJ6Q9z6
+	 6F6RvdFrDh8h9aC05cpqI/aOex4AJF3n8frxwrCZNUaAcr4ahfBrYTLvWmYYBM8/nGQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798111410;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798111421;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=0N4seEJ4re96xdJMfK3R2xCbfUxpzuoqg+UWbfbzM3M=;
-	b=f1gGxgbVuW8I7oW1y2E17lKGXHsMAF1+5iG1deBhS4ZRX+lo4j6/CaQ2Vks126Cr69mj
-	 ESimRi5Pvy6L+lwmYUivZJvoghj17x5+n7yRy7LuV7pjredyYSrHyl6AL1pLpjYjIhiEu
-	 aScNQqre6pbGpIke/3HDv95zkN5OvhjMWhPraUeUFpN1vKxEwLPl3+r1Upfcm1bIux/NF
-	 ULdmJfdZ/XYYnDxeMT9OL7wXV8matZ7UzFwXpLvrCzA4VFzF8pQHrB7/cAtHvAiA5vmqw
-	 S0zMl0R/eB+g7igL6mxqdnMHTbJfZavkFQPKYvI9X6vszbEwZ4iyy6jHBsuzlEIwxQw==
+	bh=WN69gQKgmml86N4FNhkZkF1mNcIvG37TfOjtbLiNQ7E=;
+	b=mvSsMWMhBmbiSuY467gaG8PoDphWEHHwaioVpA36p+S5UcempvfDkiEVJvxlePA9rrmi
+	 hNJX2lyypqwGYzTdgMQc+BPfR/VxmhDQ/2zfn1hr3X3Sx5vKAH9lfevKk8pFGJYZ7sT7o
+	 s8oErdqG0pcdaJxjHjyxX/UHNeMciEDPmpc/TYk4vk7g6Da4rwsUPNi2TncFuk9L6qfPK
+	 JfMeZRdqmlPwxaSjOKqulIAfvS1kKdsrCya0894dEfYU3KlTB4A5Kgvd0YgBvH2HigutR
+	 PehyBdggU4OVBeR+OLgWikg93T+K6lS4CnCi2QxgFBW+28L0ziyylstRPle4VGxTzmA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bRD0rA9i;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cZpSn+os;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E795E606A31A
-	for <mptcp@lists.linux.dev>; Thu, 24 Dec 2026 11:23:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7640606A320
+	for <mptcp@lists.linux.dev>; Thu, 24 Dec 2026 11:23:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bRD0rA9i
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5BC211F000D9;
-	Thu, 24 Dec 2026 11:23:29 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cZpSn+os
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 62DA31F000D9;
+	Thu, 24 Dec 2026 11:23:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798111409;
-	bh=0N4seEJ4re96xdJMfK3R2xCbfUxpzuoqg+UWbfbzM3M=;
+	s=k20260515; t=1798111421;
+	bh=WN69gQKgmml86N4FNhkZkF1mNcIvG37TfOjtbLiNQ7E=;
 	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=bRD0rA9ig7MV+97c98kmJKk0pNNSS2DhirpbT3i6Ut3POmmHdZPLI8Y3rUc1+3Xjk
-	 GEOPPXabiiq3ZCKMs7of96p4MyvG31I9piRZJVX/RXVAr6DSnJnPnGSS30boHXqcb/
-	 SCL2JCipy3ArK/6yM4CaIB04z9UPBE3D0w684C85qQtOcwprioBPxtWHbpLnkrHMPU
-	 7oraA5+Fjrpj4q7XJ3sNaIsZAKz37l3ype7jqjYPUix0Xd5cBCpyxX66a+IeORYC0D
-	 ZMjL1Q/KGGJkI2yPth/7ceg7KMlL77LDrmMCnSeSVkDRf6NWogmGraZIQWqw4wfBn0
-	 EQu9cQ0T/hLHw==
-Message-ID: <sashiko-outbox-287233@kernel.org>
+	b=cZpSn+osA/7jOB4EWqt5IVo75g3gbmWKbvvIb3ORrSbiKeyYU2rvRNAufWv2b+N7O
+	 IOY6JBoc3eszk6Tja+HdC/IcPfvT4Er8F/FcDls4zkiRqPTw2LRzQpsbu574jR3CjB
+	 RRgfzJeAPeNuXtL1dVpDHgN48VrhKZZi2dVgZWK4gn1+kB3t0jZMqDwMNvx6Ipjst6
+	 nYQgfc7uDk1Jq8mpSxNn5FJKe3bZrwuQOlzOZU8mcd7hralimZTmXvwONDwOF9NyEt
+	 inhnc556amNmKbJrkua+ftJEk4mi2ii8cVqTbWMo/g23bQUpNtE/yGtu4XD2HXwLfl
+	 M5AnbH4MB8a6Q==
+Message-ID: <sashiko-outbox-287234@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH mptcp-next mptcp-net v9 08/19] mptcp: pm: kernel: use
- announced ID for initial addr:port
+Subject: Re: [PATCH mptcp-next mptcp-net v9 14/19] selftests: mptcp: join:
+ check userspace PM local addr
 Reply-To: sashiko-reviews@lists.linux.dev
 To: =?utf-8?b?TWF0dGhpZXUgQmFlcnRzIChOR0kwKQ==?= <matttbe@kernel.org>, "MPTCP
  Linux" <mptcp@lists.linux.dev>
-In-Reply-To: <20261224-mptcp-pm-userspace-id0-case-v9-8-b2d3d2611e5b@kernel.org>
+In-Reply-To: <20261224-mptcp-pm-userspace-id0-case-v9-14-b2d3d2611e5b@kernel.org>
 References: <20261224-mptcp-pm-userspace-id0-case-v9-0-b2d3d2611e5b@kernel.org>
- <20261224-mptcp-pm-userspace-id0-case-v9-8-b2d3d2611e5b@kernel.org>
+ <20261224-mptcp-pm-userspace-id0-case-v9-14-b2d3d2611e5b@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: mptcp@lists.linux.dev
@@ -61,105 +61,70 @@ List-Unsubscribe: <mailto:mptcp+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 24 Dec 2026 11:23:28 +0000
+Date: Thu, 24 Dec 2026 11:23:41 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] mptcp: TOCTOU race between announced ID lookup and check on
-  MP_JOIN
+- [Medium] selftests: mptcp: flawed local_addr_used gating in
+  userspace_tests()
 --
 
-commit 39a9fe741e1656cb0020be3665c718fea38e1454
+commit c926a779ee16b1f52e14e36f9b99a94af7d62628
 Author: Matthieu Baerts (NGI0) <matttbe@kernel.org>
 
-mptcp: pm: kernel: use announced ID for initial addr:port
+selftests: mptcp: join: check userspace PM local addr
 
-When an incoming MP_JOIN targets the initial address on a different port
-with the in-kernel path manager, this commit looks up the announced ID
-for that address and port instead of always returning 0.
+This commit extends the userspace PM join selftests to check the
+local_addr_used counter after adding and removing addresses, and to verify
+that failed subflow creation does not alter existing or missing local
+address entries.
 
-> diff --git a/net/mptcp/pm.c b/net/mptcp/pm.c
-> index 3ee5ee4edc9ba..17b0c8a7efa2b 100644
-> --- a/net/mptcp/pm.c
-> +++ b/net/mptcp/pm.c
-> @@ -195,6 +195,21 @@ bool mptcp_pm_announced_remove(struct mptcp_sock *ms=
-k,
->  	return ret;
->  }
-> =20
-> +/* Return the ID announced with this specific address and port, 0 if non=
-e */
-> +static u8 mptcp_pm_announced_get_id(struct mptcp_sock *msk,
-> +				    const struct mptcp_addr_info *addr)
-> +{
-> +	struct mptcp_pm_add_addr *entry;
-> +	u8 id;
-> +
-> +	spin_lock_bh(&msk->pm.lock);
-> +	entry =3D mptcp_pm_announced_lookup(msk, addr);
-> +	id =3D entry ? entry->addr.id : 0;
-> +	spin_unlock_bh(&msk->pm.lock);
-> +
-> +	return id;
-> +}
-> +
->  bool mptcp_pm_announced_has_ssk(struct mptcp_sock *msk, const struct soc=
-k *ssk)
->  {
->  	struct mptcp_pm_add_addr *entry;
-> @@ -1062,8 +1077,12 @@ int mptcp_pm_get_local_id(struct mptcp_sock *msk, =
-struct sock_common *skc)
->  	mptcp_local_address((struct sock_common *)msk, &msk_local);
->  	mptcp_local_address((struct sock_common *)skc, &skc_local.addr);
->  	if (mptcp_addresses_equal(&msk_local, &skc_local.addr, false) &&
-> -	    !mptcp_pm_is_userspace(msk))
-> +	    !mptcp_pm_is_userspace(msk)) {
-> +		/* Could be announced with another port, and so another ID */
-> +		if (skc_local.addr.port !=3D msk_local.port)
-> +			return mptcp_pm_announced_get_id(msk, &skc_local.addr);
->  		return 0;
-> +	}
-> =20
->  	skc_local.addr.id =3D 0;
->  	skc_local.flags =3D MPTCP_PM_ADDR_FLAG_IMPLICIT;
+> diff --git a/tools/testing/selftests/net/mptcp/mptcp_join.sh b/tools/test=
+ing/selftests/net/mptcp/mptcp_join.sh
+> index 605991b908f6d..34d98ae124511 100755
+> --- a/tools/testing/selftests/net/mptcp/mptcp_join.sh
+> +++ b/tools/testing/selftests/net/mptcp/mptcp_join.sh
+
+[ ... ]
+
+> @@ -4157,6 +4157,11 @@ userspace_tests()
+>  		chk_mptcp_info subflows 2 subflows 2
+>  		chk_subflows_total 3 3
+>  		chk_mptcp_info add_addr_signal 2 add_addr_accepted 2
+> +		# only displayed by iproute2 >=3D 6.5
+> +		if mptcp_lib_expect_all_features ||
+> +		   ss -N $ns1 -inmHM | grep -q local_addr_used; then
+> +			chk_mptcp_info local_addr_used 2 local_addr_used 0
+> +		fi
+>  		userspace_pm_chk_dump_addr "${ns1}" \
+>  			$'id 10 flags signal 10.0.2.1\nid 20 flags signal 10.0.3.1' \
+>  			"signal"
+> @@ -4172,6 +4177,7 @@ userspace_tests()
+>  		chk_rm_nr 1 1 invert
+>  		chk_mptcp_info subflows 0 subflows 0
+>  		chk_subflows_total 1 1
+> +		chk_mptcp_info local_addr_used 0 local_addr_used 0
+>  		kill_events_pids
+>  		mptcp_lib_kill_group_wait $tests_pid
+>  	fi
 
 [Severity: Medium]
-Can subflow_check_req() race with endpoint announcement and accept the
-MP_JOIN with local_id 0?
+Can gating the first local_addr_used check on live ss output hide a kernel
+bug and cause false passes?
 
-mptcp_pm_nl_add_addr_doit() creates the listening socket before the
-endpoint is added to msk->pm.anno_list.  Because
-mptcp_pm_announced_get_id() and mptcp_pm_announced_has_ssk() take
-msk->pm.lock separately, an incoming MP_JOIN SYN can miss the entry during
-ID lookup and then match it during the port check:
+Because ss omits zero-valued counters, grepping for local_addr_used cannot
+distinguish iproute2 < 6.5 from a kernel bug that leaves local_addr_used at
+0.  When mptcp_lib_expect_all_features is false, both silently skip the 2:0
+check without reporting a skip reason.
 
-CPU0 (MP_JOIN SYN)                CPU1 (PM worker)
-subflow_check_req()
-  subflow_token_join_request()
-    mptcp_pm_get_local_id()
-      mptcp_pm_announced_get_id()
-        lock(&msk->pm.lock)
-        /* not in anno_list */
-        unlock(&msk->pm.lock)
-    subflow_req->local_id =3D 0
-                                  mptcp_pm_announced_alloc()
-                                    lock(&msk->pm.lock)
-                                    list_add(..., &msk->pm.anno_list)
-                                    unlock(&msk->pm.lock)
-  mptcp_pm_announced_has_ssk()
-    lock(&msk->pm.lock)
-    /* finds addr:port, returns true */
-    unlock(&msk->pm.lock)         <-- accepted with local_id 0
+The second chk_mptcp_info local_addr_used 0 local_addr_used 0 check also
+runs unconditionally.  Since chk_mptcp_info() maps empty ss output to 0, it
+reports a false pass on iproute2 < 6.5 even on a kernel that leaks
+local_addr_used.
 
-The subflow is then accepted with local_id 0 instead of the announced ID,
-so a later RM_ADDR will not close it on either peer.  The same split-lock
-window can also accept a stale ID if the endpoint is removed and re-added
-with a new ID between the two locks, since mptcp_pm_announced_has_ssk()
-only checks address and port.
-
-Could subflow_check_req() check and fetch the announced ID under a single
-msk->pm.lock acquisition, or reject local_id 0 when the port differs?
+Could both checks share an explicit capability check that reports a skip
+reason when unsupported, or use the in-tree mptcp_diag helper instead?
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224-mptcp-pm-u=
-serspace-id0-case-v9-0-b2d3d2611e5b@kernel.org?part=3D8
+serspace-id0-case-v9-0-b2d3d2611e5b@kernel.org?part=3D14
