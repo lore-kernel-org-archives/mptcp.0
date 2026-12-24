@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798110771;
-	b=ogzpaAq+WXUIVuUp7k6Fev71moYYnRs8yMdDezwwzX/HEUO+iJjriY1AZnxGAyM54vIK
-	 J0wfz7uZqs11n1GdzIYoebjE/7NlfwdAyFrVxwhi+EAJ3yUWZuRy8GK+cHO7bjzP3N07/
-	 2wH5nowNWjEytLTgFVbn5nOXNKR4Z4LBnMQ5F/I5f8j1IDz7WAg7nMT/S9SZjz2jfWDno
-	 4Mc5PfeRcV5poXPIOJ2a9jsALToCq0aCbugnAhKXI8GN5/o0+KENfrQY7Py9+HtM9RriR
-	 12pO/DjxrhLbE6+rjt6DEow/0u/tR6ZplSUtvqnGllyme3tb/Kl0MgStBzDgIs65hEQ==
+	t=1798110772;
+	b=SYOeGAEFZp3khRJfI1eAbe1uYQDGlYrHqk77zS+iCZnQfgvcy8Viuqzwfq7lRKGTofPv
+	 Jmr9wVOOWBb3+8t+gI+cr/F7THMU60seeGgJ9WAAvC3gU9dINE815Wg9wELWGSYIlod/s
+	 Pg3RGhChfRIY8UgKvO5yBCnzKSnY3G7F31uv3QkVpkXCz8o4en4ecIX9A/Aak5XGHzNL4
+	 Cx7XihUt0cX6VyoFzZTelfZsvq1aNtdFd05710JFJZ+QqtBn2up4C0Tujc78j/vgjh7rh
+	 ClZsrGjpsnJkfcLaWoSY61acrSbtQxism/yK7h0Zu6SKssXM6cvefJAlgxYZdtScEtQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798110771;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798110772;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=vtPE33CWbgy+YGcACh/FrM6xPraSqaIQDLtowbyxCLw=;
-	b=ZJgU8XjOCPS9WJNCKLXoLB0E/G4rEXG8Ofppa75IqofaPc56/DYOrl4WNozbretyQFnW
-	 9N14LRAf5GJDyU/h00rxuJZhxhnFRoUvTwYGCq0N12PGZjWrNYamwf/qZqjxpgsVE1cDC
-	 G7RUO4Wb3zTCOoEsNMkrfokmty8X6yOLR9I7+AsDDurrzqr0hTwBPbW3gdTptkell/r7o
-	 o+CmG6YfoI9VF1qJPKZ/gBKTOsQVvs7z2Cwv3n4fpEIgG9rsBsOHEt4+A8374Pd8TdIm2
-	 5Fc9VpYjJyzGu7QdlVyC5eG2H9QDyVcetZJbst4R+wEwrGdC/2RhPaXPWUdCB0/QcrQ==
+	bh=5ZcsODd1LCz4gCXthDiTtxJarurKanmWPnT7K6Ehjck=;
+	b=xhDdN0U9HTF0USZEd8P1EcoNtbCcwZlOFwJAangg/yOykFiWV+al1qKbYlLWRN/6L+8u
+	 AWNCyPTUb6L6BHBXGUDig0l24sWRRvVgz6BcINwX6BBgir1LeYRoyawWHNl0ZRTuBMSoq
+	 zfxyr+oPEZgjd2nAMiWiC6T2foexrhMfRsOLyevIJywK7+xKffUDwfzN1XcYriTMIwfq5
+	 MvdZ+Dk8DTkpb+r5wyMGaxKfBrUy8GU33nCDiz99l+rsc6ZudPQ2e8gp0mrPg94+GeDWW
+	 faWNrlYYwcPqAVcfR+m6wDPXbuDAcFKJIAe6jWhbDNxuQ6NI9Tva0Qya9mRmuD/RF2Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TmYpn1yP;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FTchWDqH;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D41F3606A31A
-	for <mptcp@lists.linux.dev>; Thu, 24 Dec 2026 11:12:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7768606A31A
+	for <mptcp@lists.linux.dev>; Thu, 24 Dec 2026 11:12:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TmYpn1yP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4B9391F000DE;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FTchWDqH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1EFFE1F000DB;
 	Thu, 24 Dec 2026 11:12:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798110771;
-	bh=vtPE33CWbgy+YGcACh/FrM6xPraSqaIQDLtowbyxCLw=;
+	s=k20260515; t=1798110772;
+	bh=5ZcsODd1LCz4gCXthDiTtxJarurKanmWPnT7K6Ehjck=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=TmYpn1yPGecuuE7fODGIIGQEj4SmR9acf+ggOPyLigEC24tPfbgh1+tefp1ETJs9g
-	 a4+xUoCEL2E/H6Hb6W7esiEMXQbwMHRioB0JbRhVuQEl+hCX3PDHn5twXyj9A995Y2
-	 O5NURsGjCA43Pft4WPlkdEH5/+0xFc2yblr7MMQbG5WG4DG15LIoAnFkz+A9NwjBb6
-	 UaguF+BIKqlxXiLXLnt02whoCnMAEPRwWEtVgJtJq0Q1GkKJtFSTOUgYdQbt7ASsMs
-	 OOGF8xcFZRn1IkC22PP5lyDwj2aZPbKFvHMH4difI0hn4sXtVwxivQvVR7fj2IZkSr
-	 kBmIW89QxGbyg==
+	b=FTchWDqHqDHPxSVR117esJAK0rsTeVUiG4C7xuw889buu1V9doLJHiUqD2bfyCvDs
+	 r52fcngl/uwpQ768oJ45XYTpSv/MRXB5+tnsP+dDlqLknz264t7g2SFINcRoyw/Zfm
+	 /+6ky6icF3TVaAPOyz/jTor6gscnozq2wO51XPBvaX9tkx0Es5qLRf3QaoEQwNUGXQ
+	 ntTEwdRpQ6nBlyjVAoCrUtjbs06Co7J3yhai2MQ0zl+ppLGBTDzRd4mfS3+sUV5FXc
+	 +Q7xyFNcYAcb2qMEjpjweNMnE9IvC2HhIchkLUy8BB0YpjJwF34OheSI1Uby6A6fp7
+	 S2+kOI3b4mlOQ==
 From: "Matthieu Baerts (NGI0)" <matttbe@kernel.org>
-Date: Thu, 24 Dec 2026 12:12:07 +0100
-Subject: [PATCH mptcp-next mptcp-net v9 14/19] selftests: mptcp: join:
- check userspace PM local addr
+Date: Thu, 24 Dec 2026 12:12:08 +0100
+Subject: [PATCH mptcp-next mptcp-net v9 15/19] selftests: mptcp: pm_nl_ctl:
+ report dump errors
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -55,117 +55,72 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261224-mptcp-pm-userspace-id0-case-v9-14-b2d3d2611e5b@kernel.org>
+Message-Id: <20261224-mptcp-pm-userspace-id0-case-v9-15-b2d3d2611e5b@kernel.org>
 References: <20261224-mptcp-pm-userspace-id0-case-v9-0-b2d3d2611e5b@kernel.org>
 In-Reply-To: <20261224-mptcp-pm-userspace-id0-case-v9-0-b2d3d2611e5b@kernel.org>
 To: MPTCP Linux <mptcp@lists.linux.dev>
 Cc: "Matthieu Baerts (NGI0)" <matttbe@kernel.org>
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=4028; i=matttbe@kernel.org;
- h=from:subject:message-id; bh=DWSbFpc3YG4C/8Lm7OrS/uauSSucxW8MNNxc9NQfEBs=;
- b=owGbwMvMwCVWo/Th0Gd3rumMp9WSGLJ1/inybv/0ObnTyMKl+fNqvSyGB6EGX28vCsrWKZCcf
- 7xeUz++o5SFQYyLQVZMkUW6LTJ/5vMq3hIvPwuYOaxMIEMYuDgFYCKfDRj+Fxwy9AnjZ7GIPLi6
- eoHOpdW+ncmNhxpVDINfMy9dWsSUxPC/xp/hwOeE7gWrNLh2M5wO/39PIuLrnaX3zas2qvg9etH
- CBAA=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2043; i=matttbe@kernel.org;
+ h=from:subject:message-id; bh=lPb7fIPfEDgQloKTm2jQ1D7/b92ovSUZDMoRY4bwCE8=;
+ b=owGbwMvMwCVWo/Th0Gd3rumMp9WSGLJ1/il9dL7mW/Fty6V/LTZtXVfEFxxXEXYP5Vfrnvqj3
+ uHncZ7bHaUsDGJcDLJiiizSbZH5M59X8ZZ4+VnAzGFlAhnCwMUpABNZJcjIsGPai5i0WfftrjWu
+ FZiX75cW0XHolMAN738dLrNKtHjZ9RkZGh2VT52x3F5S7Ow9219g1hylyrsu8eWWiVtWWka6Gsb
+ yAAA=
 X-Developer-Key: i=matttbe@kernel.org; a=openpgp;
  fpr=E8CB85F76877057A6E27F77AF6B7824F4269A073
 
-Extend two existing subtests to validate the commits "mptcp: pm:
-userspace: decrement local_addr_used when remove", and "mptcp: pm:
-userspace: keep known addr on connect error":
+When a dump fails, the error code is in the NLMSG_DONE message. It was
+ignored: with an invalid token for example, pm_nl_ctl was not printing
+anything, and it was exiting without an error. It was the same with
+wrong arguments, e.g. a missing token: the usage was printed, but the
+exit code was 0.
 
-- "userspace pm add & remove address": the local_addr_used counter
-  should be back to 0 once all the addresses have been removed.
+For the tests expecting an empty list of addresses, a failing dump then
+looks like a success. Report these errors, like for the other commands.
 
-- "userspace pm create destroy subflow": when a subflow cannot be
-  created, the entry linked to its local address should be kept if it
-  was already there before, and removed otherwise.
+This issue has been found by an AI code review agent (Clashiko), while
+reviewing new checks expecting an empty list.
 
-Without them, these subtests fail with:
-
-  mptcp_info local_addr_used=0:0      [FAIL] got 1:0 local_addr_used:local_addr_used expected 0:0
-
-  get id 20 addr                      [FAIL] unexpected returned code for 'userspace_pm_get_addr ns2-4d0JAb 20', info:
-  netlink error -22 (Invalid argument)
-
-The 'Fixes' tag here below is the same as the one from the previous
-commit: this patch here is not fixing anything wrong in the selftests,
-but it validates the previous fix for an issue introduced by this commit
-ID.
-
-Fixes: 24430f8bf516 ("mptcp: add address into userspace pm list")
+Fixes: 950c332125f6 ("selftests: mptcp: add token for dump_addr")
 Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
 ---
-v6: new.
-v9: name the validated commits, also check the counter before the
-    removals, and that creating the wrong subflows fails. (Clashiko)
+v9: new, for a pre-existing issue found by Clashiko.
 ---
- tools/testing/selftests/net/mptcp/mptcp_join.sh | 17 ++++++++++++++---
- 1 file changed, 14 insertions(+), 3 deletions(-)
+ tools/testing/selftests/net/mptcp/pm_nl_ctl.c | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
 
-diff --git a/tools/testing/selftests/net/mptcp/mptcp_join.sh b/tools/testing/selftests/net/mptcp/mptcp_join.sh
-index 605991b908f6..34d98ae12451 100755
---- a/tools/testing/selftests/net/mptcp/mptcp_join.sh
-+++ b/tools/testing/selftests/net/mptcp/mptcp_join.sh
-@@ -3885,7 +3885,7 @@ userspace_pm_rm_addr()
- 	wait_rm_addr ${peer} "${cnt}"
+diff --git a/tools/testing/selftests/net/mptcp/pm_nl_ctl.c b/tools/testing/selftests/net/mptcp/pm_nl_ctl.c
+index 36a6d39b31bb..823b17a1b56c 100644
+--- a/tools/testing/selftests/net/mptcp/pm_nl_ctl.c
++++ b/tools/testing/selftests/net/mptcp/pm_nl_ctl.c
+@@ -42,7 +42,7 @@ static void syntax(char *argv[])
+ 	fprintf(stderr, "\tlimits [<rcv addr max> <subflow max>]\n");
+ 	fprintf(stderr, "\tevents\n");
+ 	fprintf(stderr, "\tlisten <local-ip> <local-port>\n");
+-	exit(0);
++	exit(1);
  }
  
--# $1: ns ; $2: addr ; $3: id
-+# $1: ns ; $2: addr ; $3: id ; [ $4: remote addr ]
- userspace_pm_add_sf()
- {
- 	local evts=$evts_ns1
-@@ -3893,7 +3893,7 @@ userspace_pm_add_sf()
+ static int init_genl_req(char *data, int family, int cmd, int version)
+@@ -239,8 +239,16 @@ static int do_nl_req(int fd, struct nlmsghdr *nh, int len, int max)
+ 	rem = ret;
+ 	/* Beware: the NLMSG_NEXT macro updates the 'rem' argument */
+ 	for (; NLMSG_OK(nh, rem); nh = NLMSG_NEXT(nh, rem)) {
+-		if (nh->nlmsg_type == NLMSG_DONE)
++		if (nh->nlmsg_type == NLMSG_DONE) {
++			int dump_err = *(int *)NLMSG_DATA(nh);
++
++			if (dump_err) {
++				fprintf(stderr, "netlink dump error %d (%s)\n",
++					dump_err, strerror(-dump_err));
++				err = 1;
++			}
+ 			break;
++		}
  
- 	[ "$1" == "$ns2" ] && evts=$evts_ns2
- 	tk=$(mptcp_lib_evts_get_info token "$evts")
--	da=$(mptcp_lib_evts_get_info daddr4 "$evts")
-+	da=${4:-$(mptcp_lib_evts_get_info daddr4 "$evts")}
- 	dp=$(mptcp_lib_evts_get_info dport "$evts")
- 
- 	ip netns exec $1 ./pm_nl_ctl csf lip $2 lid $3 \
-@@ -4157,6 +4157,11 @@ userspace_tests()
- 		chk_mptcp_info subflows 2 subflows 2
- 		chk_subflows_total 3 3
- 		chk_mptcp_info add_addr_signal 2 add_addr_accepted 2
-+		# only displayed by iproute2 >= 6.5
-+		if mptcp_lib_expect_all_features ||
-+		   ss -N $ns1 -inmHM | grep -q local_addr_used; then
-+			chk_mptcp_info local_addr_used 2 local_addr_used 0
-+		fi
- 		userspace_pm_chk_dump_addr "${ns1}" \
- 			$'id 10 flags signal 10.0.2.1\nid 20 flags signal 10.0.3.1' \
- 			"signal"
-@@ -4172,6 +4177,7 @@ userspace_tests()
- 		chk_rm_nr 1 1 invert
- 		chk_mptcp_info subflows 0 subflows 0
- 		chk_subflows_total 1 1
-+		chk_mptcp_info local_addr_used 0 local_addr_used 0
- 		kill_events_pids
- 		mptcp_lib_kill_group_wait $tests_pid
- 	fi
-@@ -4193,6 +4199,9 @@ userspace_tests()
- 		userspace_pm_chk_dump_addr "${ns2}" \
- 			"id 20 flags subflow 10.0.3.2" \
- 			"subflow"
-+		# check this address is not affected by errors at creation time
-+		userspace_pm_add_sf $ns2 10.0.3.2 20 224.0.0.1 2>/dev/null &&
-+			fail_test "unexpected subflow to 224.0.0.1"
- 		userspace_pm_chk_get_addr "${ns2}" "20" "id 20 flags subflow 10.0.3.2"
- 		userspace_pm_rm_sf $ns2 10.0.3.2 $MPTCP_LIB_EVENT_SUB_ESTABLISHED
- 		wait_event ns1 MPTCP_LIB_EVENT_SUB_CLOSED 1
-@@ -4203,7 +4212,9 @@ userspace_tests()
- 		chk_mptcp_info subflows 0 subflows 0
- 		chk_subflows_total 1 1
- 		# check counters are not affected by errors at creation time
--		userspace_pm_add_sf $ns2 10.0.12.2 10 2>/dev/null
-+		userspace_pm_add_sf $ns2 10.0.12.2 10 2>/dev/null &&
-+			fail_test "unexpected subflow from 10.0.12.2"
-+		userspace_pm_chk_dump_addr "${ns2}" "" "after error"
- 		chk_mptcp_info subflows 0 subflows 0
- 		chk_subflows_total 1 1
- 		kill_events_pids
+ 		if (nh->nlmsg_type == NLMSG_ERROR && nl_error(nh))
+ 			err = 1;
 
 -- 
 2.55.0
