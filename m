@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798234585;
-	b=1gUgewMy9R+lXVxgA5xydpPn1VbPj+TPkYJEIKOuKHMS4frAOsKykdm0P6OQ1s7PjtU1
-	 511Dwtk5lfeipANANOQBXTgMplEJ8qAIntvtPv2Wm1kyttlNkX8ayF2zyXlFVw/4YJIsK
-	 6OsLHqLeFBHoLl0fGZFfvAk8v84voMcllHsj/nJIfNfshhexUva7pFeGlT9hspv38pgnh
-	 NZB/FpoH/GzOECalKdO7gmyTDjbAcPaH9z9sTDNWdWt6c2imYz1u1XjMeF6vW+/YLVA9W
-	 Niup6wUIMyOBn+9bjMgkR+TMoDmtlUjsCYciY1RTIAx/eVamfdngV9QoXhr9fluWQdA==
+	b=KALS6N4FVTC1G2T1JLiNXsJgzpelskC4REpJjIEBwtWkIn0zkSlNxIWcue4r8XeeeMUZ
+	 9yWZRm5/gSwlY6uXjnnw6sBsnLs+hppivWfE9AUq//6Dyh9bgKPMkoVNtReNMjAynq5YQ
+	 TTzxXG9LNaSc3DrJ7d0gPvXVpCbk6wYWzQ++/m6qMDSgWWVYGG+pCcPVmERg544cZst/N
+	 h5FZmLJkijC1OgKG/89PtN4W/kVizjvDBohVj4d4sIlEvJW5mZ5DfwPI0XpULtaDxEbSz
+	 jkFb+nNI/SeI/ggcKeWHh0+a1wX0hjyC+F5LfcrdnboD8f5xlg3TEaUq0FdR6Y8biHQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798234585;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=4bqOtIw5b/wAJ847ZS/whXNtgoHEUdIeIdZYD4XEuUs=;
-	b=Alk8Op68TAnZCjFP+7CtXXoWXAUpNrM6aIY3GAJAc6dFa/jqTaNtb3gfD8wozXzKLonj
-	 7VZWHvYZ80FnKQotaqT1uAwd9X6tEAxezojFYIi7XYBCE2GHXoAaZHRQ3woPW8LWnY352
-	 JrNw0YweFYTxqNO2ZuUlJ/gcadXiPIrU6r6xVJi5T1VNomU599XeRqcvryipEPhltLpMk
-	 +YODjAeyLWdcR3pXw9fzchm213PpkTSogExXyikLGQVXWKjkBPZ9/NP2KglTTtrEyQhq5
-	 fQxJ6teSjMRxSPJ8f3tQi54FFo4i9/CLwWFliKEAfbSYp/STLer1+KIjWwWNQLDHD1g==
+	bh=aiVm1nFZsGswgc2ZaAV2cjmWt+3v9U6TxZyWNENXH4g=;
+	b=E/1bVrEu6U//42JxDCSrR1SI4nh+kgJAW7oY0seP2C/h07a5ZirPQ8EyfayqbVVdSqZ0
+	 vbiiFB3knB2Cbxf0ll13ej9gpr11CUYL6at1awZQmbi4246MY9Oc7cjk/Rcw8+5A1LScw
+	 HB8WmlmanIA5by9oxyl1EeerRLyCX9MWktFOk8XXSYKDNlApN2Ft2E5xhdDUaX+CLf5Uo
+	 oaJ5god19RJBUxLxkWH5TbR6m2E/EEJCp96Zc5eIbrfO8Yla/oM34R5eZ/H7Agvr6lVo2
+	 HuKV1evZ4Hy0LouFWnytwB9xujtAYiAdiM3d1GAdPid2pVEaPv+KKrfuD13c+9+YU1w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EVKwP0Ui;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cI0ZqcOG;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 265E4606A31A
-	for <mptcp@lists.linux.dev>; Fri, 25 Dec 2026 21:36:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5D7B606A31A
+	for <mptcp@lists.linux.dev>; Fri, 25 Dec 2026 21:36:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EVKwP0Ui
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5EEE81F000D9;
-	Fri, 25 Dec 2026 21:36:24 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cI0ZqcOG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5908D1F000D9;
+	Fri, 25 Dec 2026 21:36:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798234584;
-	bh=4bqOtIw5b/wAJ847ZS/whXNtgoHEUdIeIdZYD4XEuUs=;
+	s=k20260515; t=1798234585;
+	bh=aiVm1nFZsGswgc2ZaAV2cjmWt+3v9U6TxZyWNENXH4g=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=EVKwP0Uidnesinqj5v3ijX68Wr31blB+SYG982qX8eRg4p5RxEVwvVoccLOuouhmg
-	 ngxXu/NGmdLVJQvv4hEzwiLE5WN+HoORim60oINgnJZb7NiPkc+QNS/k0xOxQTE9n8
-	 3Jzf7CPQUbRCQofMbViMv5XahGOgajR7zXnXvtVQiEpEx/tLmotD4NmpbV6Q5mZk1H
-	 /inPdzkZ1wZ8xUw8dX7f2FrdpsF6oQlgu63YxAxWmKYV8DL4q4D0QBRUQGq3QOwZXc
-	 ldCftf+Vv+5yfhRoJPVBSQEQ/wt1We62lNCKfgI60bUCgRiFtzc+ss+xzUIl4jsvOt
-	 3zSftqmwmur+g==
-Subject: Re: [PATCH mptcp-next v10 1/2] mptcp: sched: add subflow avoid flag
- for BPF schedulers
+	b=cI0ZqcOG8ew7Wu+JsOmLcZQCyteSQBRoWDULAIo2Qjb3llMb2t7KNrYcFBFLLneau
+	 v0aKTG0OYLCyieAlNj65qC8yKNsuHCkbmX4NGvVh4h3wPgx1JjXEAH0rhLzyKjb9X+
+	 gjDbhf5uFLqq0hhjowjbAsT8Q3l1e8GFSHtRpeHG+nyVdwcJJ1ngv49xQoGQ/Izw6P
+	 ShBRmLCmM4lXCoBaWPbZSEWU1L67v9Ks+Uai+T2XdvP7VHt4xoPbGm0LQwFoj8TaXz
+	 srlB2Tc7slS4Mpn6bgU35XGZLIfCUiN4KoGWA+k793/f2E6lLc5Dq92DakJRXsSfz6
+	 2OvmV7+syovqw==
+Subject: Re: [PATCH mptcp-next v10 2/2] selftests: mptcp: bpf: exercise the
+ subflow avoid flag
 From: netdev-bot+sashiko@kernel.org
 To: kalpan.jani@mpiricsoftware.com
 Cc: mptcp@lists.linux.dev, shardul.b@mpiricsoftware.com, janak@mpiric.us,
  kalpanjani009@gmail.com, kuba@kernel.org
-Date: Fri, 25 Dec 2026 21:36:23 +0000
-Message-ID: <179823458389.3131.551074474550768862@kernel.org>
-In-Reply-To: <20261224083732.3480622-2-kalpan.jani@mpiricsoftware.com>
-References: <20261224083732.3480622-2-kalpan.jani@mpiricsoftware.com>
-X-sashiko-severity: High
+Date: Fri, 25 Dec 2026 21:36:24 +0000
+Message-ID: <179823458494.3131.8007195802715878139@kernel.org>
+In-Reply-To: <20261224083732.3480622-3-kalpan.jani@mpiricsoftware.com>
+References: <20261224083732.3480622-3-kalpan.jani@mpiricsoftware.com>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: mptcp@lists.linux.dev
@@ -66,7 +66,7 @@ MIME-Version: 1.0
 Thank you for your contribution! Sashiko AI review found 9 potential
 issue(s) to consider.
 
-Critical: 0 · High: 1 (1) · Medium: 5 · Low: 3
+Critical: 0 · High: 0 · Medium: 6 (3) · Low: 3 (1)
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -74,427 +74,526 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [High] mptcp_sched_get_subflow_state() (net/mptcp/sched.c) treats any
-  scheduled, non-avoided subflow as ELIGIBLE without checking that it…
-- [Medium] When a custom BPF scheduler returns success with only avoided
-  subflows scheduled, mptcp_sched_get_send() and…
-- [Medium] The patch ranks 'avoid' against backup priority in two
-  contradictory ways.
-- [Medium] mptcp_sched_get_send() and mptcp_sched_get_retrans()
-  (net/mptcp/sched.c) now drop a non-zero error returned by the BPF…
-- [Medium] mptcp_subflow_get_send() (net/mptcp/protocol.c) falls back to
-  an avoided subflow only when no non-avoided candidate was recorded.
-- [Medium] mptcp: redundant subflow scans and double scheduling in
-  mptcp_sched_get_*()
-- [Low] The kernel now emits MPTCP_SUBFLOW_FLAG_AVOID (_BITUL(9)) in
-  MPTCP_SUBFLOW_ATTR_FLAGS, but the in-tree diag tool…
-- [Low] The new code can revoke a scheduled avoided subflow
-  (mptcp_sched_clear_scheduled(), called from mptcp_sched_get_send() and…
-- [Low] mptcp: u32 avoid arg in mptcp_subflow_set_avoid() and duplicated
-  sched logic
+- [Medium] The commit message describes only a new avoidance selftest.
+- [Medium] send_recv_server() takes the MPTCP_FULL_INFO snapshot as soon
+  as its last send() returns, not after the client has received all data.
+- [Medium] network_helpers.c includes include/uapi/linux/mptcp.h by
+  relative path.
+- [Medium] has_bytes_sent_on_path() returns false both when the requested
+  path exists with zero bytes and when no such path exists.
+- [Medium] The avoid subtest infers that avoidance works from ADDR_2
+  having zero bytes_sent.
+- [Medium] send_data_and_verify() starts the 10 MiB transfer right after
+  connect_to_fd() without waiting for the second subflow.
+- [Low] With 32-bit userspace on a 64-bit kernel, where 32-bit pointers
+  have four-byte alignment, send_recv_server() misreads struct…
+- [Low] If the new statistics collection in send_recv_server() fails, the
+  thread sets the shared `stop` flag although all data was sent…
+- [Low] selftests/bpf: deprecated CHECK() macro retained in
+  send_data_and_verify()
 
 Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but
-  mptcp_sched_get_send() (net/mptcp/sched.c) returns 0 when a custom…
+- [Medium] This problem wasn't introduced by this patch, but if accept()
+  in send_recv_server() fails with EINTR, the retry loop never calls…
+- [Medium] This problem wasn't introduced by this patch, but the
+  scheduler subtests can report success without running any traffic…
+- [Medium] This problem wasn't introduced by this patch, but sched_init()
+  mishandles endpoint_init() results.
+- [Low] This problem wasn't introduced by this patch, but
+  send_data_and_verify() leaks client_fd when the transfer helper or…
 
 --
 
-mptcp: sched: add subflow avoid flag for BPF schedulers
+selftests: mptcp: bpf: exercise the subflow avoid flag
 
-This commit adds an avoid flag to MPTCP subflows, with a kfunc that lets BPF
-packet schedulers set it. The default send and retransmission pickers now
-prefer non-avoided subflows, and the scheduler wrappers filter the result of
-custom schedulers in the same way. The flag is also reported through MPTCP
-diagnostics.
+This commit adds a BPF scheduler selftest for scheduler-controlled subflow
+avoidance. It also adds a send_recv_data_with_mptcp_stats() helper that
+collects MPTCP_FULL_INFO on the server socket, and switches the shared
+send_data_and_verify() path checks from ss output to those statistics.
 
-> diff --git a/net/mptcp/diag.c b/net/mptcp/diag.c
-> index 59b123215b4b1..e0c0cdd296fd1 100644
-> --- a/net/mptcp/diag.c
-> +++ b/net/mptcp/diag.c
-> @@ -55,6 +55,8 @@ static int subflow_get_info(struct sock *sk, struct sk_buff *skb, bool net_admin
->  		flags |= MPTCP_SUBFLOW_FLAG_BKUP_LOC;
->  	if (READ_ONCE(sf->fully_established))
->  		flags |= MPTCP_SUBFLOW_FLAG_FULLY_ESTABLISHED;
-> +	if (READ_ONCE(sf->avoid))
-> +		flags |= MPTCP_SUBFLOW_FLAG_AVOID;
-
-[Severity: Low]
-Should tools/testing/selftests/net/mptcp/mptcp_diag.c be updated as well?
-
-It keeps a private copy of the MPTCP_SUBFLOW_FLAG_* list, and both that list
-and the decoder in print_subflow_info() stop at bit 8:
-
-	if (flags & MPTCP_SUBFLOW_FLAG_MAPVALID)
-		*cap++ = 'v';
-
-When subflow_get_info() sets the new bit 9, the tool prints the same flags
-for an avoided subflow as for one that is not avoided.
-
->  	if (sf->conn_finished)
->  		flags |= MPTCP_SUBFLOW_FLAG_CONNECTED;
->  	if (sf->map_valid)
-> diff --git a/net/mptcp/protocol.c b/net/mptcp/protocol.c
-> index abaacbfbf07ca..cb1dce3e8220a 100644
-> --- a/net/mptcp/protocol.c
-> +++ b/net/mptcp/protocol.c
-
-[ ... ]
-
-> @@ -1726,17 +1730,29 @@ struct sock *mptcp_subflow_get_send(struct mptcp_sock *msk)
-
-[ ... ]
-
-> +	/*
-> +	 * Prefer non-avoided subflows within the selected active/backup
-> +	 * class. Use avoided subflows only when no preferred candidate exists.
-> +	 */
-> +	ssk = send_info[SSK_MODE_ACTIVE][0].ssk;
-> +	if (!ssk)
-> +		ssk = send_info[SSK_MODE_ACTIVE][1].ssk;
+> Add a BPF scheduler selftest for scheduler-controlled subflow
+> avoidance.
+>
+> Verify the selected paths using MPTCP_FULL_INFO statistics and
+> check that traffic is sent over the preferred subflow while the
+> avoided subflow carries no data.
 
 [Severity: Medium]
-Is the ordering between avoid and backup meant to differ between the default
-pickers and the filter in mptcp_sched_get_subflow_state()?
+Should the commit message mention that the existing scheduler subtests change
+too? It describes only the new avoid test, but send_data_and_verify() in
+tools/testing/selftests/bpf/prog_tests/mptcp.c is shared by default, first,
+bkup, rr, red and burst.
 
-Take an active non-backup subflow A with avoid set, and an active backup
-subflow B without it.
+All of those move from an ss query made after the transfer to a server-side
+MPTCP_FULL_INFO snapshot. They also gain a new pass condition:
 
-Here nr_active is 1, so the backup entries are not promoted and A is picked.
-mptcp_subflow_get_retrans() also returns A, through pick[1], before it looks
-at backup[0].
+	if (!ASSERT_GE(stats.num_subflows, 2, "two subflows established")) {
 
-If a BPF scheduler schedules both A and B, the filter in net/mptcp/sched.c
-does not look at backup status:
+Before this patch, first and bkup passed even if the ADDR_2 subflow never
+appeared. They now fail in that case.
 
-	if (eligible && avoided) {
-		mptcp_for_each_subflow(msk, subflow) {
-			if (READ_ONCE(subflow->scheduled) &&
-			    READ_ONCE(subflow->avoid))
-				mptcp_subflow_set_scheduled(subflow, false);
+The pthread_join() error handling in __send_recv_data() also changes for all
+send_recv_data() users.
 
-That unschedules A and sends only on the backup B, which is the opposite
-order. The field comment in struct mptcp_subflow_context, "skip subflow if
-possible", matches only the filter.
+Could this rework be split into a preparatory patch, or at least be described
+here along with the reason the ss check had to go?
 
-Which of the two orders is intended?
+> diff --git a/tools/testing/selftests/bpf/network_helpers.c b/tools/testing/selftests/bpf/network_helpers.c
+> index 70c6e4271ca1e..2a80f2a4249b5 100644
+> --- a/tools/testing/selftests/bpf/network_helpers.c
+> +++ b/tools/testing/selftests/bpf/network_helpers.c
 
+[ ... ]
+
+> @@ -22,8 +25,12 @@
 >  
->  	/* According to the blest algorithm, to avoid HoL blocking for the
->  	 * faster flow, we need to:
-> @@ -1749,7 +1765,6 @@ struct sock *mptcp_subflow_get_send(struct mptcp_sock *msk)
->  	 * the queued mem, which basically ensure the above. We just need
->  	 * to check that subflow has a non empty cwin.
->  	 */
-> -	ssk = send_info[SSK_MODE_ACTIVE].ssk;
->  	if (!ssk || !sk_stream_memory_free(ssk))
->  		return NULL;
+>  #include <linux/ip.h>
+>  #include <netinet/udp.h>
+> -#include <netinet/tcp.h>
+>  #include <net/if.h>
+> +#include "../../../../include/uapi/linux/mptcp.h"
 
 [Severity: Medium]
-Can mptcp_subflow_get_send() return NULL here while an avoided subflow still
-has free send memory?
+Can this break the build of network_helpers.c on hosts with older kernel
+headers? include/uapi/linux/mptcp.h itself contains:
 
-The avoided entry is used only when no non-avoided candidate was recorded. If
-non-avoided subflow A has sk_wmem_queued >= sk_sndbuf and avoided subflow B
-has space, A is taken, sk_stream_memory_free() fails on A, and B is never
-tried.
+	#include <linux/mptcp_pm.h>
 
-A BPF scheduler can reach this when it picks B because A is full:
+There is no copy of that file under tools/include/uapi, and the COMMON_CFLAGS
+include paths in Makefile.buildvars add neither include/uapi nor usr/include.
+The nested include can then only come from the system headers of the build
+host.
 
-mptcp_sched_get_send()
-  msk->sched->get_send()             schedules only B, returns 0
-  mptcp_sched_clear_scheduled()      drops B
-  mptcp_sched_default_get_send()
-    mptcp_subflow_get_send()         selects A, returns NULL
-    return -EINVAL
+If those headers lack linux/mptcp_pm.h, test_progs and xdp_features fail to
+compile, not just the MPTCP test.
 
-__mptcp_push_pending() then breaks out of its loop, so sending waits until A
-drains or is marked stale.
+prog_tests/mptcp.c avoids this dependency by defining the MPTCP constants and
+structures it needs locally. Could the same be done here?
 
-Before this patch a single minimum linger time covered all active subflows,
-so a NULL return meant waiting for the one with the shortest flush time. With
-one minimum per bucket, A can have a much longer linger time than B.
-
-Should the avoided candidate be tried when the preferred one has no memory?
+> +
+> +#ifndef SOL_MPTCP
+> +#define SOL_MPTCP 284
+> +#endif
 
 [ ... ]
 
-> diff --git a/net/mptcp/sched.c b/net/mptcp/sched.c
-> index 1e59072d478c9..bc991321dafd3 100644
-> --- a/net/mptcp/sched.c
-> +++ b/net/mptcp/sched.c
-> @@ -165,13 +165,68 @@ void mptcp_subflow_set_scheduled(struct mptcp_subflow_context *subflow,
+>  struct send_recv_arg {
+>  	int		fd;
+>  	uint32_t	bytes;
+>  	int		stop;
+> +	struct mptcp_test_stats *stats;
+>  };
+>  
+>  static void *send_recv_server(void *arg)
 
-[ ... ]
+[Severity: Medium]
+This isn't a bug introduced by this patch, but can send_recv_server() in
+network_helpers.c spin forever if accept() fails with EINTR? The retry loop
+does not call accept() again:
 
-> +static enum mptcp_sched_subflow_state
-> +mptcp_sched_get_subflow_state(struct mptcp_sock *msk)
->  {
->  	struct mptcp_subflow_context *subflow;
-> +	bool avoided = false;
-> +	bool eligible = false;
-> +
-> +	mptcp_for_each_subflow(msk, subflow) {
-> +		if (!READ_ONCE(subflow->scheduled))
-> +			continue;
-> +
-> +		if (READ_ONCE(subflow->avoid))
-> +			avoided = true;
-> +		else
-> +			eligible = true;
-> +	}
-> +
-> +	if (eligible && avoided) {
-> +		mptcp_for_each_subflow(msk, subflow) {
-> +			if (READ_ONCE(subflow->scheduled) &&
-> +			    READ_ONCE(subflow->avoid))
-> +				mptcp_subflow_set_scheduled(subflow, false);
-> +		}
-> +	}
+	fd = accept(a->fd, NULL, NULL);
+	while (fd == -1) {
+		if (errno == EINTR)
+			continue;
+		err = -errno;
+		goto done;
+	}
 
-[Severity: High]
-Can this drop the only subflow that is able to transmit?
+Neither fd nor errno changes after the continue, and the loop does not look
+at a->stop, so __send_recv_data() would then hang in pthread_join().
 
-A scheduled, non-avoided subflow counts as eligible without any
-mptcp_subflow_active() check, and every avoided subflow is then unscheduled.
+Should the accept() call be inside the loop?
 
-Consider a BPF scheduler that marks established subflow B as avoided and
-schedules every subflow, as bpf_red_get_send() does in the selftests:
-
-	bpf_for_each(mptcp_subflow, subflow, (struct sock *)msk)
-		mptcp_subflow_set_scheduled(subflow, true);
-
-If subflow A is joining at that point, __mptcp_subflow_connect() has already
-added it to conn_list before the non-blocking kernel_connect(), so the
-scheduler sees it in TCP_SYN_SENT. The filter keeps A and clears B.
-
-Does __mptcp_push_pending() then loop without terminating?
-
-__mptcp_push_pending()
-  mptcp_sched_get_send()             returns 0, only A scheduled
-  lock_sock(A)
-  __subflow_push_pending()
-    mptcp_sendmsg_frag()             -EAGAIN, __tcp_can_send() is false
-
-TCP_SYN_SENT is not in the state mask that decrements push_count:
-
-	if (ret != -EAGAIN ||
-	    (1 << ssk->sk_state) &
-	     (TCPF_FIN_WAIT1 | TCPF_FIN_WAIT2 | TCPF_CLOSE))
-		push_count--;
-
-The send head is unchanged and push_count stays at 1, so the loop repeats
-with the msk and subflow socket locks held. Since ssk equals prev_ssk on each
-later pass, the lock on A is never released, the SYN-ACK stays in its
-backlog, and A cannot leave TCP_SYN_SENT.
-
-Before this patch B stayed scheduled, so data progressed on B and switching
-between the two subflows released the lock on A.
-
-If A is closing instead, nothing is sent. If A is stale, the data goes only
-to A.
-
-[ ... ]
-
-> @@ -182,34 +237,82 @@ int mptcp_sched_get_send(struct mptcp_sock *msk)
->  		return -EINVAL;
+> @@ -691,22 +753,92 @@ static void *send_recv_server(void *arg)
 >  	}
 >  
-> -	mptcp_for_each_subflow(msk, subflow) {
-> -		if (READ_ONCE(subflow->scheduled))
-> -			return 0;
-> +	state = mptcp_sched_get_subflow_state(msk);
-> +	if (state == MPTCP_SCHED_SUBFLOW_ELIGIBLE)
-> +		return 0;
-> +
-> +	if (state == MPTCP_SCHED_SUBFLOW_AVOIDED_ONLY) {
-> +		mptcp_sched_clear_scheduled(msk);
-> +		return mptcp_sched_default_get_send(msk);
->  	}
+>  done:
+> -	if (fd >= 0)
+> +	if (fd >= 0) {
+> +		if (a->stats && !err) {
 
-[Severity: Low]
-Is there a reason for avoid to be a u32 here rather than a bool?
+[ ... ]
 
-mptcp_subflow_set_scheduled(), just above and registered right next to
-this one in bpf_mptcp_common_kfunc_ids, takes a bool for the bool field
-subflow->scheduled. subflow->avoid is also a bool, and the u32 is only
-reduced to one with !!avoid. BPF schedulers will call both kfuncs side
-by side, so it would be better to have matching signatures before
-programs start to depend on this one.
-
-The prototype in net/mptcp/protocol.h could also sit next to the one for
-mptcp_subflow_set_scheduled(), instead of between
-mptcp_subflow_set_active() and mptcp_subflow_active().
-
-On the structure of the rest of this file, mptcp_sched_get_send() and
-mptcp_sched_get_retrans() now carry the same sequence twice: check the
-state, call the scheduler, check the state again, then handle the
-avoided-only case. They differ only in the callbacks used. Any fix to
-that logic has to be made in both places, and the dropped callback error
-in the MPTCP_SCHED_SUBFLOW_ELIGIBLE case is already present in both.
-
-Could the common part be moved to a helper?
-
-[Severity: Low]
-What happens to an MPTCP_DELEGATE_SEND action that is already pending for a
-subflow unscheduled here?
-
-mptcp_sched_clear_scheduled() clears only the scheduled flag. If
-__mptcp_subflow_push_pending() had delegated a send to avoided subflow B, and
-another CPU then takes the msk and selects a non-avoided subflow, the
-delegated bit on B stays set.
-
-mptcp_subflow_process_delegated() later calls
-__mptcp_subflow_push_pending(sk, ssk, true), which pushes on B without
-checking scheduled or avoid:
-
-	if (first) {
-		mptcp_subflow_set_scheduled(subflow, false);
-		ret = __subflow_push_pending(sk, ssk, &info);
-
-Can this send a burst on an avoided subflow after another one was chosen in
-its place? The matching block in mptcp_sched_get_retrans() revokes the
-selection in the same way.
-
->  
->  	if (msk->sched == &mptcp_sched_default || !msk->sched)
-> +		err = mptcp_sched_default_get_send(msk);
-> +	else
-> +		err = msk->sched->get_send(msk);
-> +
-> +	state = mptcp_sched_get_subflow_state(msk);
-> +	if (state == MPTCP_SCHED_SUBFLOW_ELIGIBLE)
-> +		return 0;
+> +			if (getsockopt(fd, SOL_MPTCP, MPTCP_FULL_INFO,
+> +				       &mfi, &optlen)) {
 
 [Severity: Medium]
-Does the default scheduler need the second call to
-mptcp_sched_get_subflow_state() after this?
+Is this snapshot taken too early? send_recv_server() calls getsockopt() as
+soon as its last send() returns, while the client may still be in its receive
+loop in __send_recv_data().
 
-mptcp_subflow_get_send() already takes subflow->avoid into account, and
-mptcp_sched_default_get_send() schedules at most one subflow. For the
-default scheduler the second call therefore never changes the scheduled
-flags, and the function always ends up returning err. It still walks the
-whole conn_list, on each pass of the __mptcp_push_pending() and
-__mptcp_subflow_push_pending() loops, including when no subflow can be
-selected.
+On an MPTCP socket, send() only guarantees that the data was copied to the
+msk queue. Pending data can still be scheduled on any subflow afterwards:
 
-That is an extra list walk in the transmit path of every MPTCP
-connection, even when no BPF scheduler is in use. Before this patch the
-default case returned directly:
+__mptcp_check_push()
+  __mptcp_subflow_push_pending()
+    mptcp_sched_get_send()
 
-	if (msk->sched == &mptcp_sched_default || !msk->sched)
-		return mptcp_sched_default_get_send(msk);
+tcpi_bytes_sent is also only advanced when TCP transmits the data.
 
-Could that be kept, so that only custom schedulers go through the second
-check? mptcp_sched_get_retrans() has the same extra walk after
-mptcp_sched_default_get_retrans().
+The "shouldn't have bytes_sent" checks in send_data_and_verify(), including
+the one the avoid subtest relies on, would then miss the tail of the transfer.
+The "should have bytes_sent" and num_subflows >= 2 checks also become
+timing-dependent.
 
-The custom scheduler path also gets more expensive. When a BPF scheduler
-selects only avoided subflows, conn_list is walked by the first state
-check, the second state check, mptcp_sched_clear_scheduled() and
-mptcp_subflow_get_send(), on top of any walk done by the BPF program.
-Two schedulers run for one burst, and the second one does a div_u64()
-for each active subflow with a non-zero pacing rate.
+The previous ss query ran after send_recv_data() had returned, so after full
+reception.
 
-Can some of these passes be merged or avoided?
+Could the server wait until the client has received total_bytes before calling
+getsockopt(), while keeping the accepted fd open?
 
-[Severity: Medium]
-Is it intentional that an error from msk->sched->get_send() is dropped here?
+> +				int saved_errno = errno;
+> +
+> +				err = -saved_errno;
+> +			} else if (mfi.num_subflows > MAX_MPTCP_TEST_SUBFLOWS) {
+> +				err = -E2BIG;
+> +			} else if (mfi.size_tcpinfo_kernel < tcp_info_size ||
+> +				   mfi.size_sfinfo_kernel < sizeof(sfinfo[0])) {
+> +				err = -EINVAL;
+> +			} else {
+> +				a->stats->num_subflows = mfi.num_subflows;
+> +
+> +				for (i = 0; i < mfi.num_subflows; i++) {
+> +					struct mptcp_subflow_test_stats *stats =
+> +						&a->stats->subflows[i];
+> +					int family = sfinfo[i].addrs.sa_family;
 
-If the callback returns non-zero but a non-avoided subflow is scheduled, err
-is never looked at and the function returns 0. Previously the value was
-propagated:
+[Severity: Low]
+Does send_recv_server() read the wrong offset here when a 32-bit test_progs
+runs on a 64-bit kernel, on ABIs where 32-bit pointers have four-byte
+alignment?
 
-	return msk->sched->get_send(msk);
+struct mptcp_subflow_info has a __u32 id followed by addrs, which contains a
+pointer-aligned member:
 
-The avoided-only branch below still honours err, so the two cases are
-handled differently. mptcp_sched_get_retrans() has the same early return for
-both get_retrans() and its get_send() fallback.
+	struct mptcp_subflow_info {
+		__u32				id;
+		struct mptcp_subflow_addrs	addrs;
+	};
 
-__mptcp_push_pending() and __mptcp_retrans() rely on a non-zero return to
-stop, so data can now be sent after the scheduler returned an error.
+addrs then starts at offset 4 in userspace (260-byte record) and at offset 8
+in the kernel (264-byte record). mptcp_getsockopt_full_info() copies a prefix
+of the native kernel layout with no compat conversion.
 
-If the scheduled subflow is in TCP_SYN_SENT and the callback returns an error
-on every call, could __mptcp_push_pending() also lose its only exit? The
--EAGAIN from mptcp_sendmsg_frag() does not decrement push_count in that
-state.
+The size_sfinfo_kernel check only rejects kernel records smaller than the
+userspace one, so the larger layout is accepted. sa_family is then read from
+zeroed padding, and every scheduler subtest fails with -EAFNOSUPPORT.
+
+Should the check also reject a kernel record size that differs from
+sizeof(sfinfo[0])?
 
 > +
-> +	if (state == MPTCP_SCHED_SUBFLOW_AVOIDED_ONLY) {
-> +		if (err) {
-> +			mptcp_sched_clear_scheduled(msk);
-> +			return err;
+> +					switch (family) {
+
+[ ... ]
+
+> +					default:
+> +						err = -EAFNOSUPPORT;
+> +						break;
+> +					}
+> +
+> +					if (err)
+> +						break;
+> +
+> +					stats->bytes_sent = tcp_info[i].tcpi_bytes_sent;
+> +				}
+> +			}
 > +		}
 > +
-> +		if (msk->sched == &mptcp_sched_default || !msk->sched)
-> +			return 0;
-> +
-> +		mptcp_sched_clear_scheduled(msk);
->  		return mptcp_sched_default_get_send(msk);
-
-[Severity: Medium]
-Should a successful avoided-only selection from a custom scheduler be
-replaced by the default scheduler's result when there is no non-avoided
-alternative?
-
-If every subflow is avoided, the scheduler's choice is cleared and
-mptcp_sched_default_get_send() decides instead. The choice is not restored if
-the default returns -EINVAL. A redundant selection of several subflows also
-becomes a single subflow.
-
-The same code in mptcp_sched_get_retrans() can suppress a reinjection.
-mptcp_subflow_get_retrans() skips subflows with outstanding TCP data, and it
-accepts an idle backup only under this condition:
-
-	if (min_stale_count > 1) {
-
-If the scheduler picks an idle avoided backup while a busy non-backup subflow
-has a stale_count of 0, the default returns -EINVAL and __mptcp_retrans()
-breaks out without sending anything.
-
-The check at the top of both functions does the same for a leftover
-avoided-only selection, without calling the custom scheduler at all.
-
-The commit message says:
-
-  "Preserve fallback behaviour when no alternative subflow is available."
-
-Could the scheduler's selection be kept in that case, or the override be
-described in the commit message?
-
-> -	return msk->sched->get_send(msk);
+>  		close(fd);
 > +	}
 > +
-> +	return err;
+>  	if (err) {
+>  		WRITE_ONCE(a->stop, 1);
+
+[Severity: Low]
+What happens to the client when only the statistics collection fails? In
+send_recv_server(), a getsockopt() failure or one of the new -E2BIG, -EINVAL
+or -EAFNOSUPPORT results now sets a->stop, although all data was sent
+successfully.
+
+If the client is still draining valid data, it leaves this loop early:
+
+	while (bytes < total_bytes && !READ_ONCE(arg.stop)) {
+
+__send_recv_data() then logs a short read and sets err to -EINTR. The later
+assignment keeps that value, so the statistics error is lost from the return
+value:
+
+	err = err ? : PTR_ERR(thread_ret);
+
+Could statistics errors be kept separate from transfer errors, or the
+statistics be collected after the client has finished?
+
+>  		return ERR_PTR(err);
+>  	}
+> +
+>  	return NULL;
 >  }
 
-[Severity: High]
-This is a pre-existing issue, but can mptcp_sched_get_send() report success
-here with no subflow scheduled?
+[ ... ]
 
-If a custom get_send() returns 0 without scheduling anything, the state is
-MPTCP_SCHED_SUBFLOW_NONE, err is 0, and this returns 0. The bpf_bkup selftest
-scheduler does that when every subflow has both backup and request_bkup set.
-
-__mptcp_check_push() can then reach this loop in softirq context, with the
-msk data lock held:
-
-net/mptcp/protocol.c:__mptcp_subflow_push_pending() {
-	...
-	while (mptcp_send_head(sk) && keep_pushing) {
-		...
-		if (mptcp_sched_get_send(msk))
-			goto out;
-	...
-}
-
-No scheduled subflow is found, so keep_pushing stays true, the send head does
-not change, and the loop does not end.
-
-The previous code returned the callback's 0 directly, with the same result.
-Since the new code already computes the none state, could it return an error
-when that state is seen with err == 0?
+> diff --git a/tools/testing/selftests/bpf/prog_tests/mptcp.c b/tools/testing/selftests/bpf/prog_tests/mptcp.c
+> index d77c9f8c53c75..b0ce54486b54f 100644
+> --- a/tools/testing/selftests/bpf/prog_tests/mptcp.c
+> +++ b/tools/testing/selftests/bpf/prog_tests/mptcp.c
 
 [ ... ]
+
+> @@ -648,20 +650,37 @@ static int sched_init(char *flags, char *sched)
+>  	return -1;
+>  }
+
+[Severity: Medium]
+This is a pre-existing issue, but does sched_init() in prog_tests/mptcp.c
+handle the endpoint_init() results correctly? It only checks for negative
+values:
+
+	if (endpoint_init(flags, 2) < 0)
+		return -1;
+
+endpoint_add() returns the raw SYS_NOFAIL() status, so a failed "ip mptcp
+endpoint add" gives a positive value and is treated as success.
+
+In the other direction, when ip mptcp is not supported, endpoint_init() calls
+test__skip() and returns -1. The ASSERT_OK(err, "sched_init") in
+test_default() and test_bpf_sched() then turns that skip into a failure.
+
+>  
+> -static int ss_search(char *src, char *dst, char *port, char *keyword)
+> +static bool has_bytes_sent_on_path(const struct mptcp_test_stats *stats,
+> +				   const char *src, const char *dst)
+>  {
+
+[ ... ]
+
+> +		if (sin_local->sin_family == AF_INET &&
+> +		    sin_remote->sin_family == AF_INET &&
+> +		    sin_local->sin_addr.s_addr == expected_src.s_addr &&
+> +		    sin_remote->sin_addr.s_addr == expected_dst.s_addr &&
+> +		    stats->subflows[i].bytes_sent > 0)
+> +			return true;
+> +	}
+>  
+> -static int has_bytes_sent(char *dst)
+> -{
+> -	return ss_search(ADDR_1, dst, "sport", "bytes_sent:");
+> +	return false;
+
+[Severity: Medium]
+Can the caller tell a path that carried zero bytes from a path that does not
+exist? has_bytes_sent_on_path() returns false in both cases, and the
+WITHOUT_DATA branch in send_data_and_verify() accepts either one:
+
+	CHECK(has_bytes_sent_on_path(&stats, ADDR_1, ADDR_2), sched,
+	      "shouldn't have bytes_sent on addr2\n");
+
+The num_subflows >= 2 assertion does not settle this.
+mptcp_getsockopt_full_info() counts every conn_list entry whatever its
+addresses or state, and __mptcp_subflow_connect() adds outgoing subflows to
+that list before the connection is established.
+
+For example, the server msk can start an ADDR_2 -> ADDR_1 subflow, because
+client and server share one namespace. While listed, that entry satisfies the
+count without matching the expected path.
+
+The avoid, first and bkup subtests could then pass without an ADDR_1 -> ADDR_2
+subflow being present. Would it make sense to check for the path separately
+from its byte counter?
+
+>  }
+>  
+>  static void send_data_and_verify(char *sched, bool addr1, bool addr2)
+>  {
+>  	struct timespec start, end;
+> +	struct mptcp_test_stats stats = {};
+>  	int server_fd, client_fd;
+>  	unsigned int delta_ms;
+>  
+> @@ -676,8 +695,9 @@ static void send_data_and_verify(char *sched, bool addr1, bool addr2)
+>  	if (clock_gettime(CLOCK_MONOTONIC, &start) < 0)
+>  		goto fail;
+
+[Severity: Medium]
+This isn't a bug introduced by this patch, but can the scheduler subtests
+report success without running any traffic check? If either clock_gettime()
+call in send_data_and_verify() fails, the function returns without recording
+an error.
+
+test_default() and test_bpf_sched() do the same when netns_new() returns
+NULL:
+
+	netns = netns_new(NS_TEST, true);
+	if (!netns)
+		goto fail;
+
+test__end_subtest() counts a subtest with no recorded error and no skip flag
+as a success. The new avoid subtest inherits these paths.
+
+>  
+> -	if (!ASSERT_OK(send_recv_data(server_fd, client_fd, total_bytes),
+> -		       "send_recv_data"))
+> +	if (!ASSERT_OK(send_recv_data_with_mptcp_stats(server_fd, client_fd,
+> +						       total_bytes, &stats),
+> +		       "send_recv_data_with_mptcp_stats"))
+>  		goto fail;
+
+[Severity: Low]
+This is a pre-existing issue, but does send_data_and_verify() leak client_fd
+on this path? The fail label closes only server_fd:
+
+	close(client_fd);
+fail:
+	close(server_fd);
+
+The same happens when either clock_gettime() call fails after
+connect_to_fd() has succeeded.
+
+The patch adds new ways to get here, through the statistics errors returned by
+send_recv_data_with_mptcp_stats(), and closes client_fd by hand only in its
+own new branches. Would a close_client label before fail cover every path?
+
+>  
+>  	if (clock_gettime(CLOCK_MONOTONIC, &end) < 0)
+> @@ -686,14 +706,30 @@ static void send_data_and_verify(char *sched, bool addr1, bool addr2)
+>  	delta_ms = (end.tv_sec - start.tv_sec) * 1000 + (end.tv_nsec - start.tv_nsec) / 1000000;
+>  	printf("%s: %u ms\n", sched, delta_ms);
+>  
+> +	if (!ASSERT_GE(stats.num_subflows, 2, "two subflows established")) {
+
+[Severity: Medium]
+Is anything guaranteeing that the second subflow has joined by this point?
+send_data_and_verify() starts the 10 MiB transfer right after connect_to_fd(),
+and the MP_JOIN is created asynchronously by the path manager worker.
+
+The client sends no data in this test, so its msk only becomes fully
+established when the server's data arrives:
+
+check_fully_established()
+  mptcp_pm_fully_established()
+    schedules the PM worker, which starts the join
+
+The join therefore always races with the measured transfer.
+
+If it completes too late, this new assertion fails although the scheduler is
+correct. If it completes after the last scheduling decision but before the
+snapshot, the avoid subtest passes without testing avoidance.
+
+The file already has wait_for_new_subflows(), used by run_subflow(). Could
+something similar be done here before the transfer? run_subflow() also sends a
+byte first so that the connection becomes fully established, so the wait
+alone would not be enough.
+
+> +		close(client_fd);
+> +		goto fail;
+> +	}
+
+[ ... ]
+
+> diff --git a/tools/testing/selftests/bpf/progs/mptcp_bpf_avoid.c b/tools/testing/selftests/bpf/progs/mptcp_bpf_avoid.c
+> new file mode 100644
+> index 0000000000000..1eb39d8cfe013
+> --- /dev/null
+> +++ b/tools/testing/selftests/bpf/progs/mptcp_bpf_avoid.c
+> @@ -0,0 +1,74 @@
+
+[ ... ]
+
+> +	bpf_for_each(mptcp_subflow, subflow, (struct sock *)msk) {
+> +		/*
+> +		 * ADDR_2 is the peer's additional endpoint (ID 1).
+> +		 * Avoid it independently of iterator ordering.
+> +		 */
+> +		if (subflow->remote_id == 1 && !ptr->avoid_marked) {
+> +			mptcp_subflow_set_avoid(subflow, 42);
+> +			ptr->avoid_marked = true;
+> +		}
+
+[Severity: Medium]
+How does the test know that this branch ever ran? test_avoid() in
+prog_tests/mptcp.c only checks that ADDR_2 has zero bytes_sent, and never
+confirms that bpf_avoid_get_send() saw the ADDR_2 subflow, marked it, or
+scheduled it alongside the preferred one.
+
+The kernel filtering under test in mptcp_sched_get_subflow_state() only runs
+when both eligible and avoided subflows are scheduled:
+
+	if (READ_ONCE(subflow->scheduled) &&
+	    READ_ONCE(subflow->avoid))
+		mptcp_subflow_set_scheduled(subflow, false);
+
+If the subflow joins after the last scheduling decision, for example because
+mptcp_finish_join() deferred it to join_list, bpf_avoid_get_send() returns 0
+with the initial subflow alone. num_subflows can still be 2 and ADDR_2 still
+has zero bytes, so the test passes even if mptcp_subflow_set_avoid() or the
+filtering is broken.
+
+Could userspace check avoid_marked, or the MPTCP_SUBFLOW_FLAG_AVOID flag that
+subflow_get_info() already exports through diag?
+
+> +
+> +		if (mptcp_subflow_active(subflow)) {
+> +			mptcp_subflow_set_scheduled(subflow, true);
+> +			scheduled = true;
+> +		}
+> +	}
+
+[ ... ]
+
+> @@ -686,14 +706,30 @@ static void send_data_and_verify(char *sched, bool addr1, bool addr2)
+>  	delta_ms = (end.tv_sec - start.tv_sec) * 1000 + (end.tv_nsec - start.tv_nsec) / 1000000;
+>  	printf("%s: %u ms\n", sched, delta_ms);
+>  
+> +	if (!ASSERT_GE(stats.num_subflows, 2, "two subflows established")) {
+> +		close(client_fd);
+> +		goto fail;
+> +	}
+> +
+> +	if (!ASSERT_LE(stats.num_subflows, MAX_MPTCP_TEST_SUBFLOWS,
+> +		       "subflow count within stats capacity")) {
+> +		close(client_fd);
+> +		goto fail;
+> +	}
+> +
+>  	if (addr1)
+> -		CHECK(has_bytes_sent(ADDR_1), sched, "should have bytes_sent on addr1\n");
+> +		CHECK(!has_bytes_sent_on_path(&stats, ADDR_1, ADDR_1), sched,
+> +		      "should have bytes_sent on addr1\n");
+>  	else
+> -		CHECK(!has_bytes_sent(ADDR_1), sched, "shouldn't have bytes_sent on addr1\n");
+> +		CHECK(has_bytes_sent_on_path(&stats, ADDR_1, ADDR_1), sched,
+> +		      "shouldn't have bytes_sent on addr1\n");
+> +
+>  	if (addr2)
+> -		CHECK(has_bytes_sent(ADDR_2), sched, "should have bytes_sent on addr2\n");
+> +		CHECK(!has_bytes_sent_on_path(&stats, ADDR_1, ADDR_2), sched,
+> +		      "should have bytes_sent on addr2\n");
+>  	else
+> -		CHECK(!has_bytes_sent(ADDR_2), sched, "shouldn't have bytes_sent on addr2\n");
+> +		CHECK(has_bytes_sent_on_path(&stats, ADDR_1, ADDR_2), sched,
+> +		      "shouldn't have bytes_sent on addr2\n");
+>  
+>  	close(client_fd);
+>  fail:
+
+[Severity: Low]
+Could these four checks in send_data_and_verify() use the ASSERT_*()
+macros instead? CHECK() is deprecated in the BPF selftests and should not
+be used in new tests or when updating existing ones. This patch rewrites
+all four calls to use has_bytes_sent_on_path(), and already adds
+ASSERT_GE() and ASSERT_LE() just above them.
+
+CHECK() also fails when its condition is true, so each condition reads as
+the opposite of its message. Comparing against the expected value would
+avoid that and remove the if/else pairs, for example:
+
+	ASSERT_EQ(has_bytes_sent_on_path(&stats, ADDR_1, ADDR_1), addr1,
+		  "bytes_sent on addr1");
+	ASSERT_EQ(has_bytes_sent_on_path(&stats, ADDR_1, ADDR_2), addr2,
+		  "bytes_sent on addr2");
+
+These are the last CHECK() users in prog_tests/mptcp.c, so the file-scope
+static int duration could then be removed as well.
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261224083732.3480622-1-kalpan.jani%40mpiricsoftware.com
