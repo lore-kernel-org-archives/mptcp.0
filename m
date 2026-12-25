@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798201485;
-	b=Xje7xfSm7PHwlPnou+53NZ5X5EqFP5q5iXL90bou6HxuQhVXFZlTH44H0PXSV1ndFAu0
-	 SDeyZ6D0LJeGoQXuW1+GD1G1KQAMqDUwoQXBlr5EfHGdONk14Ycz59Izn6OAZYFttUCXQ
-	 WgH9Yo7vnVx9ISWrhtHC0bXigWaCL+90deaPPcYc7QbgLLEAHj933hwohszCLGX72TUNE
-	 RrQ1RBNl75AsLJLRtQbQGZMp51UekhQgqNHEUUoPAs55MCCFpsfJXTrNsljZB+uoyDyNL
-	 W9KfU67OcVNPJBfIWU3qZNGmtqxe7Zxs7UxjtnMQkrTUSLs4qCeEZuhmdRaQmNG6rQQ==
+	t=1798201486;
+	b=SBP9Xv/uBLrhBvyzrM9UDT1/1YnZlEGRHb2OIrDIo/B3ZUi7YVus0KAD3WZVxV5MppFo
+	 JcUeYiVH55Rlo3X/9/c8YQSu0YVDULS9JZHV3VA9A2P7W+8QxpEHR4CQIN8RkZI0bNjZD
+	 CnmF9XNgdGdC63IFLU4f1XzmZQIyUFvoMUCl/H+wb/gSh3dWnxY7N72g2yqpozC3GlFsS
+	 n2aJGGzHBpw8ij1Jxv5j/XKoTXtgI6VQ6Hnh/qEVCm7FREgeLq4NrS+hFr1cteWIm1mqG
+	 avPLZLIUkbn66zO114EKY0PYvevyKRt4oxXtL6TySOv3+pLjVK5nnKwIuEkCeAYWetA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798201485;
-	h=Received:DKIM-Signature:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=NpxMBkFuPI/NwgJPTeSBatiiU89MRRuJqodcxAuT9cQ=;
-	b=j7zYFOFkE+q2Te1b5Gvj00MswSfwUFEcT4rls6E2sI4MigGpIlpuAQlJz2+ulqT+M+jC
-	 a4ws/h1TFf8DgaxtmLIo0Lv004yJU72GKYdXBbqgDDiGP60AoGHhiM+CvVrM7oQtbm+0L
-	 ku12bEWLPc8exGKag1B0zWfflO0s3XU9BD53rrNAliCCqz8k4rsVHPOEZQcrBCVlbDJFP
-	 VW2iG+6H1fv6GTBEs+NhiisZIMAJhowZY4ItL3hpZlBNCLJX3CMOxjGg/e/ShPKUT8t2K
-	 paLoRKSLJBUg35+xvacv65bF5VByZ6Ex7jddWlIW0ibOClVQegH+GHb375/xCKKb2aQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798201486;
+	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=YQ0HyXFAYJzKgor7mnyPxxszKi4Wam6zxEpr2jiVQDA=;
+	b=xLDj7+XdCQoAX1s9igxEAQvvP0ELsE29wfV5kCPi8kXXa58EV3tCcCwRty4ynnkeh0MW
+	 tL2k6+ok+KQZWmeGYEBp3/VXmpfyF1GfyHEkCwY6FsU2XrVikhFtdjl9B8Qi5FLqjnTkr
+	 KlawhQ92EgAxSuLbqtyUNcneU3Cb/nqZxmVN6PwlkrzanMJZdJtN+P96H2r5IL/oGPXBo
+	 R77/iE4bdW6ylVYu+xFSvOYfidP/tUoSmVY/L8wkzR5RIRm09TRgEF4eNJ35Kz57hm4Nb
+	 VpNA26G2gh/I7THBH3CnkEakgAmSiLwd0BAHoYekQtRtsBgEp3yc/RCnotD0KyflEpg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aXTLvmLF;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eEMwaQFN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9608D606A31A
-	for <mptcp@lists.linux.dev>; Fri, 25 Dec 2026 12:24:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7462C606A31A
+	for <mptcp@lists.linux.dev>; Fri, 25 Dec 2026 12:24:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aXTLvmLF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A11D41F000DA;
-	Fri, 25 Dec 2026 12:24:44 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eEMwaQFN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BD21C1F000D9;
+	Fri, 25 Dec 2026 12:24:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798201485;
-	bh=NpxMBkFuPI/NwgJPTeSBatiiU89MRRuJqodcxAuT9cQ=;
-	h=From:Subject:Date:To:Cc;
-	b=aXTLvmLF5FT6ON+4iBuMNdGm+CJGfQulpI02lSpbdvmys2NpYaUUqh2/gqHi8O9Hf
-	 sQWaL74D8kT1VpgrDtw5pN6tCXdh0Y8QWkcYqIn631iC+lvAl26urTgtd2AYXRQMtp
-	 lfE+/rgnxJdnHIEIlM6yALxBKrymwwoIf0qNk+GVifVFbCDxjYg3vzHM5tWmIsr8d8
-	 aSNAKxyT6dpJDUyBXR8qwHvcAoPBTNPIyRCt5m3XrEaYCca2rwndJfXQPfs72+UFZc
-	 gjkKcM++kEXEq8pDYSyAyFv4CR9L+dFW/rXC8EtvP8UfpfmVueXwHDuwazkShbff7q
-	 fDYK0enDQar8w==
+	s=k20260515; t=1798201486;
+	bh=YQ0HyXFAYJzKgor7mnyPxxszKi4Wam6zxEpr2jiVQDA=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc;
+	b=eEMwaQFNNf7MtMd8X98CAPR4h6VHTfWnutfHzLkbgf0i2ghLmvezl6aZ7TPoSvk34
+	 /UZ2O68/wbZQaeCq1xf10MjXdIV65EFb2FUmdfstFx+QKStXxKjvbeZ5Pze/BIeLwx
+	 quVpirwzVgtFQ6m1/jpHhY5dDgK/hDoXbJRpNGwNXS1f3jUYza9kuhf024dqcJVFrV
+	 A9XeDhtDC+qe7031zAl6nOeY9T2VS14XfR9zReunAIaOwp60QPPaDnCNbY1fqt31zs
+	 uVF0ng1kvis34LpOrP2c554Q9IByEw+hzmHnOZgwA6wvYesdECwEcADcrzEtMMfbI6
+	 fdJomNwmMl4XA==
 From: "Matthieu Baerts (NGI0)" <matttbe@kernel.org>
-Subject: [PATCH mptcp-net v3 00/19] mptcp: misc fixes: extract 1
-Date: Fri, 25 Dec 2026 13:22:04 +0100
-Message-Id: <20261225-mptcp-cmason-fixes-extract1-v3-0-1a7bf2a84b41@kernel.org>
+Date: Fri, 25 Dec 2026 13:22:05 +0100
+Subject: [PATCH mptcp-net v3 01/19] mptcp: don't release the listener's
+ context twice
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -55,169 +55,114 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAPNfLmsC/42PwQ6CMBBEf8X0bE27QAVP/ofxQMsCVWlJWwmG8
- O8WuOjFeJzszJudiXh0Gj057SbicNBeWxNFst8R1ZamQaqrqAkwEBwAaNcH1VPVld4aWusRPcU
- xuFIFTmWal3AUqRQyI5HQO1wdEXAhW9BgINft5J/yhios9MXcah+se62fDHyN/FU6cMooz0VRZ
- 1xlLJXnOzqDj4N1zVo1wCcs+Q2DCCsgZaKqGY9TvmDzPL8B+z2NGzEBAAA=
-X-Change-ID: 20261222-mptcp-cmason-fixes-extract1-b48a2764b6b5
+Message-Id: <20261225-mptcp-cmason-fixes-extract1-v3-1-1a7bf2a84b41@kernel.org>
+References: <20261225-mptcp-cmason-fixes-extract1-v3-0-1a7bf2a84b41@kernel.org>
+In-Reply-To: <20261225-mptcp-cmason-fixes-extract1-v3-0-1a7bf2a84b41@kernel.org>
 To: MPTCP Linux <mptcp@lists.linux.dev>
-Cc: "Matthieu Baerts (NGI0)" <matttbe@kernel.org>, 
- Tao Cui <cuitao@kylinos.cn>, Quanye Yang <quanyeyang@proton.me>
+Cc: "Matthieu Baerts (NGI0)" <matttbe@kernel.org>
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=7137; i=matttbe@kernel.org;
- h=from:subject:message-id; bh=82r03EWI8QQyOZcfPbe5132nyllEHl7pBf2sLcVg5iM=;
- b=owGbwMvMwCVWo/Th0Gd3rumMp9WSGLL1EirtFM++Mbqs7aW63GPLrZv3Gqp/cBx8uJFfYM3Tr
- g3fzi736ihlYRDjYpAVU2SRbovMn/m8irfEy88CZg4rE8gQBi5OAZjIgS8Mv9m8NOQvHru450yh
- +owXu42YqvyPe/Ra2XXufNpowV2SWs/IMOF07vZ1Gvkn1D4Z7Z4T52bbeNqbN+D52SmXOf8LTK9
- i5QUA
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3844; i=matttbe@kernel.org;
+ h=from:subject:message-id; bh=pZRM/13YLRiqY00TkDRRF8lBK/4oH/38Hwqj8FpDYA4=;
+ b=owGbwMvMwCVWo/Th0Gd3rumMp9WSGLL1Eur+Wkg+fnHPVaFEdM+0AMt6J9W8FT3J18z+8Kzxe
+ XWj+bZDRykLgxgXg6yYIot0W2T+zOdVvCVefhYwc1iZQIYwcHEKwESuhDIy7MidZ3hbhnNGouz3
+ By6HdfL1Nx1j4Qr8lpj0QmFFm5KLGCND+/p9fve8t7PdPi3Pb8KW+OWr3+QCPsm15YdaX9vf9BL
+ jBQA=
 X-Developer-Key: i=matttbe@kernel.org; a=openpgp;
  fpr=E8CB85F76877057A6E27F77AF6B7824F4269A073
 
-Here are some fixes extracted from the "mptcp: misc fixes" series which
-got too big: I would like to send these patches to netdev next, so
-adding them here for a first review.
+When accepting a connection, the listener is cloned without its lock: it
+can be closed at the same time. If its ULP has just been released, it is
+not cloned, and the new subflow keeps a pointer to the subflow context
+of the listener.
 
-- Patches 1-4: when a listener is closed, or gets another congestion
-  control, while clients are connecting to it, do not release its
-  subflow context twice, and do not use a pointer to its ULP or CC ops
-  modified during its copy. And once it is shut down, do not let it get
-  the espintcp ULP during such a copy. The kernel could crash in all
-  these cases. Fixes for v5.7, and v5.6.
+If the connection then falls back to TCP, because the third ACK has no
+MPTCP options, this context was released as if it was the one of the new
+subflow: it was removed from a list, and freed, a second time.
 
-- Patch 5: after a simultaneous connect, reset the MP_JOIN subflows,
-  which could trigger a warning, or make the connection fall back to
-  TCP. A fix for v5.7.
+To fix this, handle this case like when the context of the new subflow
+cannot be allocated: it is no longer an MPTCP subflow. The original
+sk_prot might have already been restored on the listener before the
+copy: don't modify it then, not to use the IPv4 one with IPv6 sockets.
+Similarly, an IPv4 client must not save its ops in the context of an
+IPv6 listener: they could then be used with an IPv6 client.
 
-- Patch 6: with MSG_PEEK, do not skip data after a partly peeked skb:
-  the peeked data was corrupted. A fix for v6.18.
+This issue has been found while working on the next commit, and
+confirmed by closing MPTCP listeners in a loop, while MPTCP clients are
+connecting to them, and a firewall is removing the MPTCP options from
+the third ACKs:
 
-- Patches 7-11: about the passive MP_JOIN subflows established while the
-  MPTCP socket is owned by the user: do not fall back, or trigger a
-  warning, because of the data received on them, do not modify their
-  first mapping, do not leak them if the MPTCP socket is closed or
-  disconnected at that time, close them if they have been closed in the
-  meantime, and detach them from the socket when they are refused. Fixes
-  for v6.4, v5.17, and v6.19.
+  Oops: general protection fault, probably for non-canonical address 0xdead000000000108: 0000 [#1] SMP NOPTI
+  RIP: 0010:mptcp_subflow_drop_ctx (include/linux/list.h:264 include/linux/list.h:275 net/mptcp/subflow.c:839)
+  Call Trace:
+   <IRQ>
+   subflow_syn_recv_sock (net/mptcp/subflow.c:1059)
+   tcp_check_req (net/ipv4/tcp_minisocks.c:942)
+   tcp_v4_rcv (net/ipv4/tcp_ipv4.c:2228)
+   ip_protocol_deliver_rcu (net/ipv4/ip_input.c:207 (discriminator 2))
+   (...)
 
-- Patch 12: when received data goes past its mapping, do not pass it to
-  the MPTCP socket before a reset, or the part that is not mapped could
-  be read at the wrong place. A fix for v6.12.
+Note for the backports: sk_prot is only overridden since commit
+b19bc2945b40 ("mptcp: implement delegated actions"), in v5.12: the
+modification in mptcp_subflow_ops_undo_override() is not needed before.
 
-- Patch 13: with the userspace PM, and SYN cookies, keep refusing the
-  MP_JOIN SYNs when no daemon is running, also after having failed to
-  create a subflow. A fix for v6.4.
-
-- Patches 14-16: cap the number of extra subflows with the userspace PM,
-  not to wrap this counter, and tolerate its reset on disconnect: a
-  warning could be triggered when decrementing it. Fixes for v7.3.
-
-- Patch 17: on disconnect, reset the ID of the endpoint linked to the
-  initial subflow: when the socket was reused, another endpoint could be
-  taken for this one, and the initial subflow closed when removing it. A
-  fix for v6.0.
-
-- Patches 18-19: when a 'laminar' endpoint is used again, do not count
-  it several times if it is also a 'subflow' one, which could trigger a
-  warning when removing it, and use the ID 0 if it is linked to the
-  initial subflow. Fixes for v6.18.
-
+Fixes: 4c8941de781c ("mptcp: avoid flipping mp_capable field in syn_recv_sock()")
 Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
 ---
-Changes since v4 of "mptcp: misc fixes", also in the patches:
-- Patches 1-2: new, for crashes observed when closing listeners, while
-  testing another patch.
-- Patches 5-6: patches 1 and 4 from v4, with the same code: only notes
-  added under the "---", for comments from Clashiko and Sashiko.
-- Patches 7-8: new, for issues found by review agents.
-- Patch 9: new, Tao Cui's patch, extended to the close() case found by a
-  review agent.
-- Patch 10: new, for an issue found by a review agent.
-- Patch 11: new, for an issue spotted by Sashiko.
-- Patch 12: new, for an issue spotted by Clashiko.
-- Patches 14-16: new, from Tao Cui and Quanye Yang, with how the issues
-  have been found, patch 15 adapted to patch 9, and still decrementing
-  the counter once disconnected (review agent), and patch 16 with the
-  same Fixes tag as patch 14 (review agent).
-- Link to v4: https://patch.msgid.link/20261127-mptcp-cmason-fixes-v4-0-3f393ea8c48d@kernel.org
+Changes in v2: don't modify the context of an IPv6 listener with an IPv4
+    client. (Clashiko, Sashiko)
+Since v4: new, for a crash found while fixing the one of the next patch
 
+Note (Clashiko): if the listener is cloned after the release of its ULP,
+but before its ops are cleared, the new subflow keeps the original
+sk_prot. This is not new, and harmless: cloned from a closed listener,
+it is shut down as soon as it is established.
 ---
-Changes in v3:
-- Patch 2: commit message: mention the other race. (Clashiko)
-- Patch 3: new, for an issue spotted by Clashiko.
-- Patch 5: set the reset reason, and count the subflows closed before
-  being established. (Clashiko)
-- Patch 12: commit message: map_seq in the note for the backports.
-  (Clashiko)
-- Patch 13: new, for an issue spotted by Clashiko and Sashiko.
-- Patch 17: new, for an issue spotted by Clashiko.
-- Patch 19: set mpc_endpoint_id if it was not set yet. (Clashiko)
-- Patches 1, 10, 15-16 and 18: only notes added under the "---".
-- Link to v2: https://patch.msgid.link/20261223-mptcp-cmason-fixes-extract1-v2-0-92406df01764@kernel.org
+ net/mptcp/subflow.c | 16 +++++++++++++++-
+ 1 file changed, 15 insertions(+), 1 deletion(-)
 
-Changes in v2:
-- Patch 1: do not modify the context of an IPv6 listener with an IPv4
-  client. (Clashiko, Sashiko)
-- Patch 2: do not read the pointer again if it was not set, and other
-  commit in the note for the backports. (Clashiko)
-- Patch 3: new, for an issue spotted by Clashiko.
-- Patch 4: also reset the subflows closed before being established.
-  (Clashiko, Sashiko)
-- Patch 10: use RCU_INIT_POINTER(), and clearer comment. (Clashiko,
-  Sashiko)
-- Patch 11: commit message: the mapped part is dropped too. (Clashiko)
-- Patch 12: lower the limit by one, not to wrap mptcpi_subflows_total.
-  (Clashiko, Sashiko)
-- Patch 13: take the msk lock before the accounting via Netlink.
-  (Clashiko, Sashiko)
-- Patch 14: check the limit before adding the local address, not to
-  remove a known one. (Clashiko, Sashiko)
-- Patches 15-16: new, for issues found by Sashiko when scanning the
-  MPTCP code.
-- Patches 6, 8, 9: only notes added under the "---".
-- Link to v1: https://patch.msgid.link/20261222-mptcp-cmason-fixes-extract1-v1-0-1869f51c504b@kernel.org
+diff --git a/net/mptcp/subflow.c b/net/mptcp/subflow.c
+index 0352a7ea8960..1729c4db5f77 100644
+--- a/net/mptcp/subflow.c
++++ b/net/mptcp/subflow.c
+@@ -937,6 +937,12 @@ static struct sock *subflow_syn_recv_sock(const struct sock *sk,
+ 	if (child && *own_req) {
+ 		struct mptcp_subflow_context *ctx = mptcp_subflow_ctx(child);
+ 
++		/* ULP not cloned: the listener has just been closed */
++		if (unlikely(ctx == listener)) {
++			subflow_ulp_fallback(child, listener);
++			ctx = NULL;
++		}
++
+ 		tcp_rsk(req)->drop_req = false;
+ 
+ 		if (!subflow_child_get_net(child)) {
+@@ -1681,6 +1687,14 @@ void mptcpv6_handle_mapped(struct sock *sk, bool mapped)
+ 	if (likely(icsk->icsk_af_ops == target))
+ 		return;
+ 
++	/* ULP not cloned: don't modify the context of the closed listener */
++	if (unlikely(subflow->tcp_sock != sk)) {
++		target = icsk->icsk_af_ops;
++		subflow_ulp_fallback(sk, subflow);
++		WRITE_ONCE(icsk->icsk_af_ops, target);
++		return;
++	}
++
+ 	subflow->icsk_af_ops = icsk->icsk_af_ops;
+ 	WRITE_ONCE(icsk->icsk_af_ops, target);
+ }
+@@ -1875,8 +1889,8 @@ static void mptcp_subflow_ops_undo_override(struct sock *ssk)
+ #if IS_ENABLED(CONFIG_MPTCP_IPV6)
+ 	if (ssk->sk_prot == &tcpv6_prot_override)
+ 		ssk->sk_prot = &tcpv6_prot;
+-	else
+ #endif
++	if (ssk->sk_prot == &tcp_prot_override)
+ 		ssk->sk_prot = &tcp_prot;
+ }
+ 
 
----
-Matthieu Baerts (NGI0) (15):
-      mptcp: don't release the listener's context twice
-      tcp: ulp: fix torn ops when cloning a listener
-      tcp: ulp: deny espintcp on a former listener
-      tcp: fix torn CC ops when cloning a listener
-      mptcp: reset MP_JOIN subflows on simult connect
-      mptcp: fix MSG_PEEK after a partly peeked skb
-      mptcp: forbid fallback when queuing an MP_JOIN
-      mptcp: keep mapping when flushing the join list
-      mptcp: close subflows closed while in the join list
-      mptcp: detach refused MP_JOIN subflows from the socket
-      mptcp: don't pass unmapped data before a reset
-      mptcp: pm: userspace: don't set accept_subflow
-      mptcp: pm: reset MPC endpoint ID on disconnect
-      mptcp: pm: kernel: laminar: count used endp once
-      mptcp: pm: kernel: laminar: set ID 0 if needed
-
-Quanye Yang (1):
-      mptcp: pm: userspace: cap extra_subflows on Netlink subflow creation
-
-Tao Cui (3):
-      mptcp: close the subflows from the join list
-      mptcp: pm: bound extra_subflows admission on userspace PM
-      mptcp: pm: tolerate extra_subflows reset on disconnect
-
- net/ipv4/inet_connection_sock.c |  6 ++++
- net/ipv4/tcp_ulp.c              |  7 ++--
- net/mptcp/options.c             |  9 +++++
- net/mptcp/pm.c                  | 12 +++++--
- net/mptcp/pm_kernel.c           | 24 ++++++++++---
- net/mptcp/pm_userspace.c        | 25 ++++++++-----
- net/mptcp/protocol.c            | 79 +++++++++++++++++++++++++++++++----------
- net/mptcp/protocol.h            | 14 ++++++--
- net/mptcp/subflow.c             | 25 ++++++++++++-
- 9 files changed, 161 insertions(+), 40 deletions(-)
----
-base-commit: 1edf99fef247efe4253b43252a37d28598d61031
-base-tree: https://github.com/multipath-tcp/mptcp_net-next.git t/upstream
-change-id: 20261222-mptcp-cmason-fixes-extract1-b48a2764b6b5
-
-Best regards,
---  
-Matthieu Baerts (NGI0) <matttbe@kernel.org>
+-- 
+2.55.0
 
