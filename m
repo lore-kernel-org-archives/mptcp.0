@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798158462;
-	b=A4hVknoME9O4VGRC37lJXxIv5lK8uXGdDtTl4unG6pENqpo2L4tfIQhK53FBQrMT6VKY
-	 AFuN24ieDcXLr5Ki/0yju8hXcXjTxsofjYUtqfK5eOB/mV/PNWbszHQHUJzoIbp37aCUB
-	 B4kJKK8AwWeLxHQb8lnlXk+sl8OFmFPcLaqYHN5ZTXlEJzT1qklXXSyH9G1sn3veqNDc9
-	 c2nWG+2ylGWuzL5BhH38Xh9mOLLMckkr4bYMCyvlHSyedpU5AuJiQAA2Q+8AY+HAv/e9i
-	 s8X2NOSknWtQAX0wONiMQDxxWexSyQN114KCMbd/BY+lV7VS9F+gaUuuW6vA8jPWlgA==
+	t=1798158463;
+	b=PpbnKrKvCQS9LqLA1wzUMPaZC6VdMi2zy2JL0nxOEpHiVxiAXPDJiCuLp/x0aIKiHkcj
+	 f6aysMxq/IgM5L6Mv03r4RAQczpCWAnlSH4HpEkgJkRsivaMAVKM2qW/kdVLiipRocRmi
+	 64E0peDeOCu188ohFbyvquxsihdSL04WhUCoGnI/UEgMtsBYtxczFgYyx/btnWdKHNn4Y
+	 II1VqtqoRvUw1D8BlUEsKrvOS49dFFwRACAiaB8qYnF1EerPy0ZCT4300MLeKI5oW7j8g
+	 cRvtQ0vxejmsGsXHywRehGrsKApFWhHPn2B+3bi5JwqltJWHGNvnNaW0e7F30fuMFhg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798158462;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798158463;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=ugA7gvNKxEQa6BA837GVpYDReJh+9qqPnBpmQxRcUp4=;
-	b=eW2lnejZJiMAAyIHeLHX1R/XGl8/RcR4QAf0dPhhnvN0338uXtUVFS7F5fHJDE+huBrY
-	 rdUE+de/koi0082nLqKqriokLFdUj5skgSZQJ8jgpPRFwu5JQfaEgRKnmQYQHlADIeVLB
-	 8ia4a8ne5jFz9M6fnlPvFj60zqsmSdE6DXeXJLQOP6o5Hs1G+p6+vLhjYE29hrzKftQNs
-	 i/5OnaBLUWZ7a85PJTaJDleEKuya6g3GHnf4C2thutyKgAwbK6/ke5TYxloi1gZu7oTmD
-	 SHCfghuePoTk9OVh24QzkFPvam7fwAyYC5UaMXI1z16nkLiaADakN2+372LgIutcBQw==
+	bh=gkna6vn/5HClvsarB91EfKM2bCxOh0rYJ1RdQNr7TTQ=;
+	b=o3kcOfQXXb/Y6FJt3pUHO5h8Zu6CTnrOZS4+O4bVCF0rA6cHq7NG2rKCugQ6CS8XPy7n
+	 2jCNjc5kEgxQCkEuaIirEL/N7wMHu+ERK+TL2yGL2DuOEU2oXeDTfI+54XMDsqZurkLHv
+	 imvFRwb2QWoaLR/zSoialSfOXPjY9zHsgysX59B8udw9Tk3/FG0OXv/6IuK45As21ErR1
+	 W2/fdPEIH4/gUdbl01ubmhgOH3/a/4A+bh+RdszvySUqKzC7wQWdf9/9qIbsGnPT4OOY0
+	 LGwq8ev59aKqLEE7M2/mA8nI56U8oPG75rtanSLc+CobOyirmtBUhUbbHlbkJZPhDfg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WAg7jSJ2;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=frmKYMtD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B63E7606A31A
-	for <mptcp@lists.linux.dev>; Fri, 25 Dec 2026 00:27:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96643606A31A
+	for <mptcp@lists.linux.dev>; Fri, 25 Dec 2026 00:27:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WAg7jSJ2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1A6741F000DE;
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=frmKYMtD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E80E11F000D9;
 	Fri, 25 Dec 2026 00:27:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798158462;
-	bh=ugA7gvNKxEQa6BA837GVpYDReJh+9qqPnBpmQxRcUp4=;
+	s=k20260515; t=1798158463;
+	bh=gkna6vn/5HClvsarB91EfKM2bCxOh0rYJ1RdQNr7TTQ=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=WAg7jSJ2lulwoP+S/AlQb8+PTq9Qncmkn0poyZzBMHQfD46Goxjo3L2PG+LA7tu9E
-	 xSfM5r6A/vvFK5JXFa/N9332m7D37HjClmUEw3XagL06bq1T0L2HvKjM+8fW5uMiR0
-	 rzwInKisI95REylKff6BcO7JX5a3wV3mzpLWJ1eTonm3C72hsywnhbEBIO4P8Xb7It
-	 Miu5HzB9JU2Ps7YbGNwE24i8JS73/h1NRe5+yyVjJzzhzrShkGDUIJwfaQhh5p+XQ8
-	 dHVcdvmtoM/rR+z6VN+HMUq7uRae8XwkjXvAgMbCVC7GHdXnzvPCjVwtDafEqeLdM8
-	 WtmyAuGI6tmmQ==
-Subject:
- Re: [PATCH mptcp-next v7 6/9] mptcp: subflow: split subflow_check_req()
+	b=frmKYMtDMBTLRD2NJi7qzysFJRcbrQHwBd38i3HWPEhaSKv+ojI7aRX7QpSyPh/bR
+	 sE2YYBVLRUNTrhT/bsIg+fQRkaiO0SCkeHdo9BZ/JPu5Bp4bKC4tUa0tC2hiPjUien
+	 8kqm34IdHhUkulgLZFa0B2iJEsymq5Bt5MSfrdZ+X8/dGiSioClKGrKlvGnlKsF+a4
+	 kN7t5Sn7gAowy83pAbWtnrVhHETXDeAaY/BuUbixOkcwQzwuLfHlQQo+tGbaaV2CqO
+	 NZTTxdMWmzIz7FMOdyRpMmWt7DnjbRyk4oYPKgSHT1c59LWAMsVkOVLo41oyn0jcyC
+	 69NLnJuSJAs3Q==
+Subject: Re: [PATCH mptcp-next v7 7/9] mptcp: pm: kernel: skip not fully
+ established msk
 From: netdev-bot+sashiko@kernel.org
 To: matttbe@kernel.org
 Cc: mptcp@lists.linux.dev, chenguang.zhao@linux.dev, gang.yan@linux.dev,
  kuba@kernel.org
-Date: Fri, 25 Dec 2026 00:27:41 +0000
-Message-ID: <179815846168.3131.6829835066110389644@kernel.org>
-In-Reply-To: <20261223-mptcp-reset-mpj-early-v7-6-b2675bf64324@kernel.org>
-References: <20261223-mptcp-reset-mpj-early-v7-6-b2675bf64324@kernel.org>
-X-sashiko-severity: Low
+Date: Fri, 25 Dec 2026 00:27:42 +0000
+Message-ID: <179815846251.3131.10732123221066607244@kernel.org>
+In-Reply-To: <20261223-mptcp-reset-mpj-early-v7-7-b2675bf64324@kernel.org>
+References: <20261223-mptcp-reset-mpj-early-v7-7-b2675bf64324@kernel.org>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: mptcp@lists.linux.dev
@@ -63,188 +63,269 @@ List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+Thank you for your contribution! Sashiko AI review found 5 potential
+issue(s) to consider.
 
-Low priority / nit picks for your consideration:
+Critical: 0 · High: 0 · Medium: 3 · Low: 2
 
-- [Low] The new comment in subflow_check_req_mp_join()
-  (net/mptcp/subflow.c:171) says "The msk refcount will be decremented…
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Pre-existing issues:
-- [Medium] This problem wasn't introduced by this patch, but the SYN-
-  cookie branch of subflow_check_req_mp_capable()…
-- [Low] This problem wasn't introduced by this patch, but the header
-  comment of subflow_check_req() (net/mptcp/subflow.c:263-267) documents…
-- [Low] This problem wasn't introduced by this patch, but the comment
-  above subflow_req_create_thmac() (net/mptcp/subflow.c:104) says…
+- [Medium] A 'backup' flag change made before the connection is fully
+  established can now be lost for that connection.
+- [Medium] Skipping msks that are not fully established also skips the
+  reset of msk->mpc_endpoint_id when the matching endpoint is removed.
+- [Medium] The new msk->fully_established check is done before
+  lock_sock() and is not repeated once the lock is held.
+- [Low] The commit message does not mention one user-visible effect of
+  the new check in mptcp_pm_nl_set_flags_all()…
+- [Low] mptcp: missing StoreLoad barrier before lockless
+  fully_established read
 
 --
 
-mptcp: subflow: split subflow_check_req()
+mptcp: pm: kernel: skip not fully established msk
 
-This commit splits subflow_check_req() into two helpers,
-subflow_check_req_mp_capable() and subflow_check_req_mp_join(), and folds
-subflow_token_join_request() into the latter. It is meant as a refactoring,
-except that subflow_req->msk is now set earlier, so the msk reference is
-dropped by the request destructor on the early MP_JOIN error paths.
+This commit makes the in-kernel path manager skip MPTCP connections that are
+not fully established (not ready yet, or after a fallback to TCP) when
+endpoints are removed or flushed, or when their flags are changed. The new
+check of msk->fully_established is lockless and is done before lock_sock().
 
-> diff --git a/net/mptcp/subflow.c b/net/mptcp/subflow.c
-> index 522f7e4a72c0f..68075f9f036db 100644
-> --- a/net/mptcp/subflow.c
-> +++ b/net/mptcp/subflow.c
-> @@ -117,43 +117,6 @@ static void subflow_req_create_thmac(struct mptcp_subflow_request_sock *subflow_
->  	subflow_req->thmac = get_unaligned_be64(hmac);
->  }
->  
+> After a fallback, the connection is no longer closed either when
+> removing the ID 0 endpoint, or the one used by the initial subflow, as
+> with plain TCP connections.
 
 [Severity: Low]
-This isn't a bug introduced by this patch, but should the comment above
-subflow_req_create_thmac() in net/mptcp/subflow.c be updated while this code
-is being reworked?
+This isn't a bug, but could the commit message also mention the fullmesh flag
+change here?
 
-    /* validate received token and create truncated hmac and nonce for SYN-ACK */
-    static void subflow_req_create_thmac(struct mptcp_subflow_request_sock *subflow_req)
+Before this patch, toggling fullmesh on the subflow endpoint linked to the
+initial subflow of a fallback connection did this:
 
-The function does not validate the token. It only generates local_nonce,
-computes the HMAC from the msk keys and the nonces, and stores thmac. It
-dereferences subflow_req->msk without a check, so it relies on the caller
-having validated the token.
+mptcp_pm_nl_set_flags_all()
+  mptcp_pm_nl_fullmesh()
+    mptcp_endp_get_local_id()                 <- returns 0
+    mptcp_pm_rm_subflow()                     <- closes the initial subflow
+    mptcp_pm_create_subflow_or_signal_addr()  <- returns early, as the msk is
+                                                 not fully established
 
-The validation is the mptcp_token_get_sock() lookup and NULL check, which
-this patch moves from subflow_token_join_request() to
-subflow_check_req_mp_join().
+The only subflow was then closed and not recreated. With the new check in
+mptcp_pm_nl_set_flags_all() in net/mptcp/pm_kernel.c, the connection now
+survives, but the list of effects after a fallback only covers endpoint
+removals.
 
-> -static struct mptcp_sock *subflow_token_join_request(struct request_sock *req,
-> -						     u8 *reason)
-> -{
-
-[ ... ]
-
-> @@ -191,6 +154,112 @@ static int subflow_reset_req_endp(struct request_sock *req, struct sk_buff *skb)
->  	return -EPERM;
->  }
+> diff --git a/net/mptcp/pm_kernel.c b/net/mptcp/pm_kernel.c
+> index 939225eb8aed2..3c8659043415e 100644
+> --- a/net/mptcp/pm_kernel.c
+> +++ b/net/mptcp/pm_kernel.c
+> @@ -1139,7 +1139,8 @@ static int mptcp_nl_remove_subflow_and_signal_addr(struct net *net,
+>  		struct sock *sk = (struct sock *)msk;
+>  		bool remove_subflow;
 >  
-> +static int subflow_check_req_mp_join(struct request_sock *req,
-> +				     const struct sock *sk_listener,
-> +				     struct sk_buff *skb,
-> +				     struct mptcp_options_received *mp_opt)
-> +{
-
-[ ... ]
-
-> +	/* The msk refcount will be decremented in subflow_req_destructor */
-> +	subflow_req->msk = mptcp_token_get_sock(sock_net(req_to_sk(req)),
-> +						subflow_req->token);
+> -		if (mptcp_pm_is_userspace(msk))
+> +		if (!READ_ONCE(msk->fully_established) ||
+> +		    mptcp_pm_is_userspace(msk))
+>  			goto next;
 
 [Severity: Low]
-This isn't a bug, but is the new comment in subflow_check_req_mp_join() in
-net/mptcp/subflow.c accurate for joins that succeed?
+Does the commit message's argument for not having a memory barrier hold
+on weakly ordered architectures?
 
-subflow_req_destructor() only drops the reference if the request still owns
-it:
+It says that a connection becoming fully established at the same time
+only looks at the endpoints later on, so once they have been modified.
+But nothing orders the endpoint update before this lockless read:
 
-    if (subflow_req->msk)
-        sock_put((struct sock *)subflow_req->msk);
+CPU 0 (netlink)                     CPU 1 (msk)
+list_del_rcu(&entry->list)
+  or entry->flags = ...
+spin_unlock_bh(&pernet->lock)
+READ_ONCE(msk->fully_established)
+  -> false, msk skipped
+                                    WRITE_ONCE(msk->fully_established,
+                                               true)
+                                    mptcp_worker() or MP_JOIN SYN
+                                      -> reads the old endpoint state
 
-When the third ACK of an MP_JOIN passes the HMAC and
-mptcp_can_accept_new_subflow() checks, subflow_syn_recv_sock() moves the
-reference to the child subflow:
+The spin_unlock_bh() is only a release, and the
+refcount_inc_not_zero_acquire() in mptcp_token_iter_next() is only an
+acquire. Together, they don't prevent the read of fully_established from
+being done before the list_del_rcu() or the entry->flags store is
+visible to the other CPU. Before this patch, lock_sock() was always
+taken here for the in-kernel PM, which serialised this with the worker.
 
-    /* move the msk reference ownership to the subflow */
-    WRITE_ONCE(subflow_req->msk, NULL);
-    ctx->conn = (struct sock *)owner;
+This is not a memory safety issue, as the removed entry stays valid
+until the end of the RCU grace period. But the skipped msk is not fixed
+up later on:
 
-In that case the destructor skips the sock_put(), and the reference is
-released through the subflow context instead.
+- after a removal in mptcp_pm_nl_del_addr_doit(), it can keep a subflow
+  or an ADD_ADDR linked to the deleted endpoint, with a stale
+  mpc_endpoint_id, id_avail_bitmap, local_addr_used or
+  add_addr_signaled
 
-Could the comment say something like "released in subflow_req_destructor(),
-unless the ownership is moved to the subflow in subflow_syn_recv_sock()"?
+- after a change in mptcp_pm_nl_set_flags(), it can miss the backup or
+  fullmesh update, as mptcp_pm_nl_set_flags_all() has the same check
 
-[ ... ]
+The window is small, and the v7 notes say that an extra barrier is not
+worth it. But mptcp_pm_nl_flush_addrs_doit() already calls
+synchronize_rcu() before iterating over the connections. Could
+mptcp_pm_nl_del_addr_doit() do the same, by moving its existing
+synchronize_rcu() before the call to
+mptcp_nl_remove_subflow_and_signal_addr()? That would not need an extra
+barrier or lock.
 
-> +static int subflow_check_req_mp_capable(struct request_sock *req,
-> +					struct sk_buff *skb)
-> +{
-
-[ ... ]
-
-> +	if (unlikely(req->syncookie)) {
-> +		mptcp_crypto_key_sha(subflow_req->local_key,
-> +				     &subflow_req->token,
-> +				     &subflow_req->idsn);
-> +		if (mptcp_token_exists(subflow_req->token)) {
-> +			if (retries-- > 0)
-> +				goto again;
-> +			SUBFLOW_REQ_INC_STATS(req, MPTCP_MIB_TOKENFALLBACKINIT);
-> +		} else {
-> +			subflow_req->mp_capable = 1;
-> +		}
-> +		return 0;
-> +	}
+For mptcp_pm_nl_set_flags(), would an smp_mb() after the
+spin_unlock_bh(), with a comment describing what it pairs with, be
+acceptable? If not, could the commit message say that this race is
+known and accepted, instead of saying that the endpoints are always
+seen as modified?
 
 [Severity: Medium]
-This is a pre-existing issue, but can the SYN-cookie branch, now in
-subflow_check_req_mp_capable() in net/mptcp/subflow.c, advertise a key whose
-token cannot be registered when the final ACK arrives?
+Can this leave a stale msk->mpc_endpoint_id behind after a fallback?
 
-The branch accepts the key as soon as mptcp_token_exists() returns false.
-That helper, in net/mptcp/token.c, only looks for an exact match in the
-msk_chain of the bucket.
+The goto next also skips this reset, done later in
+mptcp_nl_remove_subflow_and_signal_addr():
 
-On the final ACK, the token is registered with a stricter check:
+	if (msk->mpc_endpoint_id == entry->addr.id)
+		msk->mpc_endpoint_id = 0;
 
-    mptcp_subflow_init_cookie_req()
-      mptcp_token_new_request()
-        __token_bucket_busy()
+The new check in mptcp_nl_flush_addrs_list() has the same effect, because the
+reset in mptcp_pm_flush_addrs_and_subflows() is no longer reached.
 
-net/mptcp/token.c:__token_bucket_busy() {
-	return !token || t->chain_len >= TOKEN_MAX_CHAIN_LEN ||
-	       __token_lookup_req(t, token) || __token_lookup_msk(t, token);
-}
+mptcp_disconnect() calls mptcp_pm_data_reset(), which only covers msk->pm, so
+the old ID is kept if the socket is reused. mptcp_mpc_endpoint_setup() only
+overwrites it when an endpoint matches the new initial subflow.
 
-If the generated token maps to a bucket which already holds
-TOKEN_MAX_CHAIN_LEN (4) other entries, the SYN-ACK carries MP_CAPABLE with
-that key, but the valid ACK then gets -EBUSY. The bucket does not need to
-change between the SYN and the ACK. A token held by a pending request in
-req_chain, or a zero token, is also missed by mptcp_token_exists().
+If the socket is reconnected from an address that is not an endpoint, and the
+ID is reused for another address, would that unrelated endpoint then be
+handled as the ID 0 one in mptcp_pm_create_subflow_or_signal_addr()?
 
-The error is propagated by cookie_tcp_reqsk_init(), then
-cookie_tcp_reqsk_alloc() frees the request and returns NULL, and
-cookie_v4_check() drops the ACK.
+	/* Special case for ID0: set the correct ID */
+	if (local.addr.id == msk->mpc_endpoint_id && !local.addr.port)
+		local.addr.id = 0;
 
-The non-cookie path handles the same condition by retrying with a new key,
-then falling back to TCP. Would it make sense to use the full eligibility
-check here before advertising the key, so that the existing retry and
-fallback logic covers this case too?
+	/* local_addr_used is not decr for ID 0 */
+	if (local.addr.id)
+		msk->pm.local_addr_used++;
+
+In this case:
+
+- the ADD_ADDR or MP_JOIN is sent with ID 0, and local_addr_used is not
+  incremented
+
+- removing this endpoint later can also close the initial subflow
+
+- if an endpoint matching the initial subflow is added in between,
+  mpc_endpoint_id moves to that one. Removing the unrelated endpoint can then
+  reach WARN_ON_ONCE(msk->pm.local_addr_used == 0) in
+  __mark_subflow_endp_available()
+
+The missing reset in mptcp_disconnect() predates this patch, but a removal
+after a fallback, or before a reconnected msk is fully established, used to
+clear the field.
+
+Could mpc_endpoint_id be reset in the disconnect path to cover all these
+cases?
 
 [ ... ]
 
->  /* Init mptcp request socket.
->   *
->   * Returns an error code if a JOIN has failed and a TCP reset
+> @@ -1333,7 +1336,8 @@ static void mptcp_nl_flush_addrs_list(struct net *net,
+>  	while ((msk = mptcp_token_iter_next(net, &s_slot, &s_num)) != NULL) {
+>  		struct sock *sk = (struct sock *)msk;
+>  
+> -		if (!mptcp_pm_is_userspace(msk)) {
+> +		if (READ_ONCE(msk->fully_established) &&
+> +		    !mptcp_pm_is_userspace(msk)) {
+>  			lock_sock(sk);
+>  			mptcp_pm_flush_addrs_and_subflows(msk, rm_list, NULL);
 
-[Severity: Low]
-This is a pre-existing issue, but could this comment above
-subflow_check_req() in net/mptcp/subflow.c also cover the errors that are
-not JOIN failures?
+[Severity: Medium]
+Should fully_established be checked again once the socket lock is held?
 
-The function returns -EINVAL for any SYN when md5sig_info is set on the
-listener:
+The commit message covers a connection becoming fully established at the same
+time, but what about the opposite transition?
 
-    if (rcu_access_pointer(tcp_sk(sk_listener)->md5sig_info)) {
-        ...
-        return -EINVAL;
-    }
+Netlink side                          Application
+READ_ONCE(msk->fully_established)
+  -> true
+                                      disconnect()
+                                      connect() with the same socket
+lock_sock(sk)
+mptcp_pm_flush_addrs_and_subflows()
+  -> applied to the new connection
 
-It also returns -EPERM through subflow_reset_req_endp() when
-listener->pm_listener is set, and the SYN carries either MP_CAPABLE or no
-MPTCP SYN option.
+The same pattern is present in the three other loops modified here. The two
+endpoint removal loops, mptcp_nl_remove_subflow_and_signal_addr() and
+mptcp_nl_remove_id_zero_address(), are fixed later in the series by "mptcp:
+pm: kernel: no RM_ADDR after a disconnect".
 
-With this patch, the JOIN failures all come from subflow_check_req_mp_join(),
-so the error returns left directly in subflow_check_req() are the ones the
-comment does not mention.
+mptcp_nl_flush_addrs_list() and mptcp_pm_nl_set_flags_all() still have no
+check under the lock at the end of the series. Can the initial subflow of the
+new connection be closed in these two cases?
+
+- For a flush, this can happen if the new connection uses the address of a
+  flushed endpoint.
+
+- For a fullmesh change, mpc_endpoint_id is not reset by mptcp_disconnect(),
+  so mptcp_endp_get_local_id() can still return 0. mptcp_pm_nl_fullmesh() then
+  calls mptcp_pm_rm_subflow() with ID 0, without checking the source address.
+
+This outcome was already possible before this patch, which had no check at
+all, but the new check does not reliably skip these connections.
+
+Would it make sense to check both the token and fully_established again under
+the lock in these two loops as well?
+
+[ ... ]
+
+> @@ -1547,7 +1551,9 @@ static void mptcp_pm_nl_set_flags_all(struct net *net,
+>  	while ((msk = mptcp_token_iter_next(net, &s_slot, &s_num)) != NULL) {
+>  		struct sock *sk = (struct sock *)msk;
+>  
+> -		if (list_empty(&msk->conn_list) || mptcp_pm_is_userspace(msk))
+> +		if (list_empty(&msk->conn_list) ||
+> +		    !READ_ONCE(msk->fully_established) ||
+> +		    mptcp_pm_is_userspace(msk))
+>  			goto next;
+
+[Severity: Medium]
+Could a backup flag change be lost here for a connection that is not fully
+established yet?
+
+The commit message says that such a connection only looks at the endpoints
+later on, from the worker. But mptcp_pm_fully_established() in net/mptcp/pm.c
+only schedules this worker when work_pending is set:
+
+	if (READ_ONCE(pm->work_pending) &&
+	    !(pm->status & BIT(MPTCP_PM_ALREADY_ESTABLISHED)))
+		mptcp_pm_schedule_work(msk, MPTCP_PM_ESTABLISHED);
+
+And mptcp_pm_kernel_init() leaves it false when there are no signal endpoints,
+and either no subflow endpoints or an extra subflows limit of 0:
+
+	WRITE_ONCE(pm->work_pending,
+		   (!!mptcp_pm_get_endp_subflow_max(msk) &&
+		    subflows_allowed) ||
+		   !!mptcp_pm_get_endp_signal_max(msk));
+
+An endpoint matching the initial subflow can still exist in this
+configuration, for example one without the signal and subflow flags.
+
+If backup is set on this endpoint while the initial subflow is established at
+the TCP level, but msk->fully_established is still false, the msk is skipped.
+mptcp_mpc_endpoint_setup() is then not called once the connection is fully
+established, and no MP_PRIO is sent.
+
+Before this patch, mptcp_pm_mp_prio_send_ack() handled this case, because
+__mptcp_subflow_active() only requires fully_established for request_join
+subflows. The request was also kept during the MP_CAPABLE phase, because
+mptcp_established_options_mp_prio() leaves send_mp_prio set when it cannot be
+sent with an MPC option.
+
+Does the peer then keep treating the initial subflow as non-backup until a
+later PM event, or until the flag is toggled again?
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261223-mptcp-reset-mpj-early-v7-0-b2675bf64324%40kernel.org
