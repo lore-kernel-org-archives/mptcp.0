@@ -1,56 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798185182;
-	b=DVjIwPuIkYn2c28ZXK5/yQ9tgOuMImSzWNkf1EKBakonQEqGktmuD8SsWrIVMikAyhrw
-	 BXP8mMwCZwgs/r9j9GEPpKjLElcgiMnkIkqDiMmwP6qz7Tj+jImo4YhCDO756DBRt2n5n
-	 T+juGnZoJuXMXXqiBCos5Sx7fa8yyF5EqSlNa/Wh1kfV9hTQAtujUwAQ1culz67HY6MzA
-	 DXp3Jls9ACHHRd06BsHupr0cAUMUj9/KLYNNa3c/Y6fkQr2BPkjhC1+nrbNvBOApniGhZ
-	 OF9SPvoaTM6Oow3NHQG4kiaOQ0DL8Ru38ucxHncj/jLmz2oh0aFKB88/cJq2UqQrfmA==
+	t=1798198693;
+	b=1UJokL222t8Lg8tNoRJLWZSeqBqh9Pj28MLDdL02l4EtQxIjCYAAjyNVrzMHVyyKT6Wm
+	 Up7C/SDYUl9bvqql0q4Lve9ZIyjmZ/zHqtJAgd505w03jCMqEgC49B7SYJqIndX1tqlwF
+	 4kbNSNWhmqLuqa0OO1b6RFS99f1JzyvAamn96BPQlar7WcYPAmrqrfEbTajfPeG3Rdthg
+	 5rSOPOrb3wfANEm6zGUDmphdidFqZ0O7we3W7Xt6S8yT0YihC0iwLqqsvPNTYbBFhYFfq
+	 0X2FdyAZiXKF7ZQ2RVkQS1BYzR42OrzY/xOzQQgoVWkitsQa2Bs3Bo3u9MnPPQWztww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798185182;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798198693;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=LiEw+3EHGLCVqLPLT0vvlsleQuWgUW7n8qq8zGdAd0k=;
-	b=qbhVH5Gkxqa4PQNSl92KGOmZICPUK+SrgENj/M7V31fwlUzcoqsHv6/hMr6a2Nycy3+P
-	 SANi5QCoPR1yfpupTFbjS+aVPKqms7GrLMpUwehu6wEORip62AblfwEfG3u7hlz/QSHtu
-	 hzv2b09dQWvscwOMUpZpulmpqb5hxairLDT8SVIGuqCf7Wgvoj/Gb41cw/esnBphIkJZX
-	 +EAZCqqcxUgvbw2kJz7LbqF4GYP7l1TTNQ1IZZUzIoHHe1IVAZRLhhEii/MIABwIBnXOT
-	 IX3qD6eY0Zyp+bDQ9b5z6eHTS4PYjLRtOJg/LAmQbJRi1Lt24VGkNrt5RREeCddajmw==
+	bh=Z+HM+vA1VvA3XDVlIwLQavl/oVQ9V2SV/9IUilWFJfI=;
+	b=i7D3Hy+Cu6Zu4Z49DydJ9XFAnJcr7lQNhFzGIMhDOMtkEy0E2jQ8MZjug/MCovLEedlK
+	 0GzX8cyhD3VBzGQy3xgWjI4GFiSU6KCfujbKGTHFnkIpobZIyZ8RsSmLRbCIu/aggnmL/
+	 s4m8loncrCPHjj2QQSTZicoiIF8Xs4LJTbYM0A59nB5XPqfafAhu+i1SHDggYYGzpzK6M
+	 rt8W9/FfT4l6muqy1pVgTnSmuYKB5G4Kxxm0RFQGx23Z11oouqQkH7+ExUEpK9IFyaONY
+	 jDIpRu5hiVR7tqOnI9mDQvG47MKw5+26gPaJFJukqimUMLSRdz1ZdooRxfiDm8ZLRfw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SEiXV6lB;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JDz3EHpT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BCB8606A31F;
-	Fri, 25 Dec 2026 07:53:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74033606A31A
+	for <mptcp@lists.linux.dev>; Fri, 25 Dec 2026 11:38:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SEiXV6lB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 992791F000D9;
-	Fri, 25 Dec 2026 07:53:01 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JDz3EHpT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DF7E31F000DA;
+	Fri, 25 Dec 2026 11:38:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798185182;
-	bh=LiEw+3EHGLCVqLPLT0vvlsleQuWgUW7n8qq8zGdAd0k=;
+	s=k20260515; t=1798198693;
+	bh=Z+HM+vA1VvA3XDVlIwLQavl/oVQ9V2SV/9IUilWFJfI=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=SEiXV6lBB6pDJtmfoMpBbCpfxZ9ETCm26HTBCoZU6r7PcIbMU5em9DTUFU2bbBm9+
-	 2RjcsYVIea5PIDhBDrL901rWu8oOrH/4AvDmCuiqwtmotFqgjUYuZEALP9IfTz1KEr
-	 Y7sioVqoQfFIQrhgHWSBGcKvobn7LxrG0PSvdH/WL3TAnbMmjlHb8xtj+sEJz+yAHZ
-	 YGvvHLrC9ig6rxEcvDShAV8LGiyalqj938sVGHjkwQTS6NHBDWNEBujg6vuHn9tpXz
-	 IyuPlDpl88R/e4cd/PolACu8vU5iuBhME/NIqR8N+1+shvA3888DBz3IO4RYIiLTAE
-	 o53aH0qAU8Cmg==
-Subject: Re: [PATCH net] mptcp: diag: fix use-after-free in subflow_get_info()
+	b=JDz3EHpT1tupKARLwVrB0NcOsdm3DfprUzMa1SAY7ZsR3qTNxfq9ky42/9QBlqDK3
+	 CdG2El+eU37SlarNaUodLogMMMdBJ9nkymkLmXrrUT/je5pu1c0jOyecYyyBmBzew3
+	 vHrDEk3rpwugezfGrG0uR84cQhzQJOZGXLIFJbkGrDqmATQzoG7VC/oVjY8IbObbEf
+	 MpE0RgGhVfAS+PFw284emS8+/6Y/URtrQvnnbKQtk4slOTSChSAiBeBWLE6xN+abLd
+	 KAMZrox4DinJ916AToNRARI6jL6SORs0D6AbTCJq7HG1I7lVU1ebVtfxNVHxejTk9E
+	 9QjpHtxGaoAEQ==
+Subject:
+ Re: [PATCH mptcp-net v2 02/16] tcp: ulp: fix torn ops when cloning a listener
 From: netdev-bot+sashiko@kernel.org
-To: whipsee@icloud.com
-Cc: netdev@vger.kernel.org, mptcp@lists.linux.dev, matttbe@kernel.org,
- martineau@kernel.org, geliang@kernel.org, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
- horms@kernel.org
-Date: Fri, 25 Dec 2026 07:53:01 +0000
-Message-ID: <179818518116.179043.2907863108809941472@kernel.org>
-In-Reply-To: <05080F67-977C-44E5-B1DB-D95F84CE93B3@icloud.com>
-References: <05080F67-977C-44E5-B1DB-D95F84CE93B3@icloud.com>
+To: matttbe@kernel.org
+Cc: mptcp@lists.linux.dev, kuba@kernel.org
+Date: Fri, 25 Dec 2026 11:38:12 +0000
+Message-ID: <179819869241.3131.14847420144709395952@kernel.org>
+In-Reply-To: <20261223-mptcp-cmason-fixes-extract1-v2-2-92406df01764@kernel.org>
+References: <20261223-mptcp-cmason-fixes-extract1-v2-2-92406df01764@kernel.org>
 X-sashiko-severity: High
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -64,10 +62,10 @@ List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 5 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issue(s) to consider.
 
-Critical: 0 · High: 1 · Medium: 1 · Low: 3
+Critical: 0 (1) · High: 1 · Medium: 1 · Low: 1
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -75,219 +73,190 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [High] The re-check added to subflow_get_info() (net/mptcp/diag.c) only
-  tests whether icsk_ulp_ops is NULL.
-- [Medium] mptcp: diag: incomplete fix leaves dangling icsk_ulp_data and
-  ULP confusion
-- [Low] The commit author is recorded as 'whipsee@icloud.com
-  <whipsee@icloud.com>'.
-- [Low] The new comment in subflow_get_info() (net/mptcp/diag.c:32-34)
-  says tcp_cleanup_ulp() clears icsk_ulp_ops "after…
-- [Low] mptcp: diag: Fixes trailer cites b8adb69a7d29 instead of
-  5147dfb50832
+- [High] The crash in inet_clone_ulp() stays reachable after this fix,
+  through a NULL ->clone call.
+- [Medium] The commit message overstates what the fix covers.
+- [Low] The patch adds a lockless READ_ONCE() of the listener's
+  icsk_ulp_ops in inet_csk_clone_lock(), but converts only one of the…
+
+Pre-existing issues:
+- [Critical] This problem wasn't introduced by this patch, but the same
+  shutdown() plus setsockopt(TCP_ULP, "espintcp") race can cause a use-…
 
 --
 
-mptcp: diag: fix use-after-free in subflow_get_info()
+tcp: ulp: fix torn ops when cloning a listener
 
-The patch re-checks icsk_ulp_ops in subflow_get_info() once the subflow
-socket lock is held and the RCU read side has been entered. If the ULP
-has already been released it reports no subflow info, which prevents a
-use-after-free of the mptcp_subflow_context when a sock_diag dump runs
-concurrently with a subflow close.
+A listener is cloned without its lock, so a concurrent close can clear
+icsk_ulp_ops during the copy and leave the child with a torn pointer. This
+commit reads the pointer again from the listener with READ_ONCE() when the
+copied value is not NULL, and clears it with WRITE_ONCE() in
+tcp_cleanup_ulp().
 
-> Author: whipsee@icloud.com <whipsee@icloud.com>
-[ ... ]
-> Signed-off-by: Mihalis Haatainen <mihalis.haatainen@bountyy.fi>
-
-[Severity: Low]
-The Author name field is an email address, not a real name. It also does
-not match the only Signed-off-by, so the recorded author has no matching
-sign-off.
-
-checkpatch reports this as a From:/Signed-off-by: email mismatch.
-
-Could the patch carry an in-body "From: Mihalis Haatainen
-<mihalis.haatainen@bountyy.fi>" line, or a Signed-off-by from the actual
-author identity?
-
-> diff --git a/net/mptcp/diag.c b/net/mptcp/diag.c
-> index 70cf9ebce8338..a6827245b9db5 100644
-> --- a/net/mptcp/diag.c
-> +++ b/net/mptcp/diag.c
-> @@ -29,6 +29,13 @@ static int subflow_get_info(struct sock *sk, struct sk_buff *skb, bool net_admin
->  
->  	slow = lock_sock_fast(sk);
->  	rcu_read_lock();
-> +	/* tcp_cleanup_ulp() clears icsk_ulp_ops after subflow_ulp_release()
-> +	 * queued the context for freeing, but leaves icsk_ulp_data dangling.
-> +	 */
-
-[Severity: Low]
-Is b8adb69a7d29 the right commit for the Fixes tag?
-
-That commit only wrapped the existing rcu_read_lock() section in
-subflow_get_info() with lock_sock_fast() and unlock_sock_fast(). Waiting
-for the socket lock makes the window wider, but it does not create it.
-
-As far as I can tell, the race already existed when subflow_get_info()
-was added in 5147dfb50832 ("mptcp: allow dumping subflow context to
-userspace"):
-
-- The diag dump dropped the ehash bucket lock after taking a socket
-  reference.
-- It then called sk_diag_fill() -> tcp_diag_get_aux() ->
-  subflow_get_info() outside of any RCU read side.
-- subflow_ulp_release() freed the context with kfree_rcu() without
-  clearing icsk_ulp_data.
-- subflow_get_info() only entered rcu_read_lock() after it was called.
-
-Any preemption or delay before rcu_read_lock() lets the grace period
-complete. That is the same race the reproducer in the commit message
-forces with mdelay().
-
-Should the tag be the following, so that the fix also reaches the older
-stable branches?
-
-Fixes: 5147dfb50832 ("mptcp: allow dumping subflow context to userspace")
-
-[Severity: Low]
-This isn't a bug, but the comment only covers one of the free paths.
-
-In subflow_ulp_release(), the context is freed only conditionally:
-
-net/mptcp/subflow.c:subflow_ulp_release() {
-    ...
-	release = ctx->disposable || list_empty(&ctx->node);
-    ...
-	if (release)
-		mptcp_subflow_free_ctx(ctx);
-}
-
-When release is false, nothing is queued. tcp_cleanup_ulp() still clears
-icsk_ulp_ops, and the context is freed later by __mptcp_close_ssk():
-
-net/mptcp/protocol.c:__mptcp_close_ssk() {
-    ...
-	if (!inet_csk(ssk)->icsk_ulp_ops) {
-		WARN_ON_ONCE(!sock_flag(ssk, SOCK_DEAD));
-		mptcp_subflow_free_ctx(subflow);
-    ...
-}
-
-There is also the fallback path. There, subflow_ulp_fallback() clears
-both icsk_ulp_ops and icsk_ulp_data before mptcp_subflow_drop_ctx() frees
-the context.
-
-The check itself works for all three cases. Could the comment say that a
-NULL icsk_ulp_ops means the context has been released, or handed to
-__mptcp_close_ssk() or the fallback path for freeing?
-
-> +	if (!inet_csk(sk)->icsk_ulp_ops) {
-> +		err = 0;
-> +		goto nla_failure;
-> +	}
->  	sf = rcu_dereference(inet_csk(sk)->icsk_ulp_data);
+> To fix this, read this pointer from the listener again, in one go. If it
+> was not set, don't do that: after a shutdown, the listener can get a ULP
+> that cannot be cloned, e.g. espintcp.
+>
+> Only the MPTCP listeners are affected, even with plain TCP clients: the
+> other ULPs cannot be used with a listener.
 
 [Severity: Medium]
-This closes the window in subflow_get_info(), but the root cause seems
-to be in the MPTCP free paths. Other readers of icsk_ulp_data are still
-exposed.
+Is it accurate that only the MPTCP listeners are affected?
 
-icsk_ulp_data is an __rcu pointer. subflow_ulp_fallback() and
-tls_sk_proto_close() both unpublish it with
-rcu_assign_pointer(icsk->icsk_ulp_data, NULL) before the context goes
-away. The other paths that end in mptcp_subflow_free_ctx(), and so in
-kfree_rcu(), do not:
+A plain TCP listener seems able to crash at the same call site in
+inet_clone_ulp() in net/ipv4/inet_connection_sock.c:
 
-- subflow_ulp_release() when release is true
-- mptcp_subflow_drop_ctx() when icsk_ulp_ops is already NULL
-- __mptcp_close_ssk() when icsk_ulp_ops is already NULL
+	icsk->icsk_ulp_ops->clone(req, newsk, priority);
 
-In each case icsk_ulp_data keeps pointing at memory that is queued for
-freeing, while sk_is_mptcp() stays true. Anything that reaches the
-context through mptcp_subflow_ctx() after tcp_cleanup_ulp() can still
-read freed memory.
+This would happen if the listener is shut down and given espintcp while a
+softirq is already cloning it. __tcp_set_ulp() in net/ipv4/tcp_ulp.c refuses
+a ULP without a clone callback only in the listen state:
 
-bpf_mptcp_sock_from_subflow() is one example. It only checks
-sk_is_mptcp() before dereferencing mptcp_subflow_ctx(sk)->conn, and it
-is reachable from tracing programs via bpf_skc_to_mptcp_sock().
-
-Would it be better to clear icsk_ulp_data with rcu_assign_pointer()
-right before each of those mptcp_subflow_free_ctx() calls? In
-subflow_ulp_release() it would have to stay set when release is false,
-because the context is still alive until __mptcp_close_ssk() frees it.
-With that change, the existing !sf check here would already cover the
-closed subflow case.
-
-Fixing the free paths alone would not be enough for subflow_get_info(),
-though. A non-NULL icsk_ulp_ops does not mean the ULP is still MPTCP.
-After a passive MP_CAPABLE fallback, the child can be accepted as plain
-TCP and get tls or espintcp installed.
-
-A reader that sampled &subflow_ulp_ops earlier would then export a
-struct tls_context or struct espintcp_ctx as if it were a struct
-mptcp_subflow_context. The ULP identity check is still needed on top of
-fixing the free paths.
-
-[Severity: High]
-Is a NULL check on icsk_ulp_ops enough here? It confirms that some ULP is
-installed, but not that the ULP is still MPTCP.
-
-tcp_diag_get_aux() reads icsk_ulp_ops without the socket lock. If it sees
-&subflow_ulp_ops, it calls subflow_get_info() through tcp_diag_put_ulp().
-
-A passive MP_CAPABLE child can be hashed with the MPTCP ULP and then
-fall back to plain TCP:
-
-subflow_syn_recv_sock()
-  listener->icsk_af_ops->syn_recv_sock()
-    tcp_v4_syn_recv_sock()
-      inet_ehash_nolisten()       <- child visible to diag, MPTCP ops
-  fallback:  (e.g. third ACK without MPC, or mptcp_sk_clone_init() fails)
-  mptcp_subflow_drop_ctx(child)
-    subflow_ulp_fallback()
-      icsk->icsk_ulp_ops = NULL;
-      rcu_assign_pointer(icsk->icsk_ulp_data, NULL);
-
-mptcp_stream_accept() then takes the tcpfallback branch and returns the
-socket to user space with plain TCP ops.
-
-After that, setsockopt(TCP_ULP, "tls") can succeed. The only guard in
-__tcp_set_ulp() is:
-
-	err = -EEXIST;
-	if (icsk->icsk_ulp_ops)
+	if (!ulp_ops->clone && sk->sk_state == TCP_LISTEN)
 		goto out_err;
 
-tls_ctx_create() then publishes a tls_context:
+The new check on newicsk->icsk_ulp_ops only helps when the copied pointer was
+entirely NULL. If the pointer was set just before the copy, or was torn by
+being set during the copy, the second read returns &espintcp_ulp, which has no
+clone callback.
+
+The note below the '---' line mentions the case where the ULP is set just
+before the copy, but not the torn one, and it is not part of the commit
+message in git, so it won't be visible to people doing the backports.
+
+Could the sentence about MPTCP listeners be qualified, and the remaining
+limitation be moved to the commit message, or the gap be closed?
+
+> diff --git a/net/ipv4/inet_connection_sock.c b/net/ipv4/inet_connection_sock.c
+> index 7e1e8d3dc3a9e..d4185f561d3bc 100644
+> --- a/net/ipv4/inet_connection_sock.c
+> +++ b/net/ipv4/inet_connection_sock.c
+> @@ -1267,6 +1267,9 @@ struct sock *inet_csk_clone_lock(const struct sock *sk,
+>  	newicsk->unhashed_state = 0;
+>  	inet_sk_set_state(newsk, TCP_SYN_RECV);
+>  
+> +	/* a closing listener might have cleared its ops during the copy */
+> +	if (newicsk->icsk_ulp_ops)
+> +		newicsk->icsk_ulp_ops = READ_ONCE(inet_csk(sk)->icsk_ulp_ops);
+>  	inet_clone_ulp(req, newsk, priority);
+
+[Severity: High]
+Can inet_clone_ulp() still call a NULL clone callback here, when the pointer
+is being set by __tcp_set_ulp() instead of being cleared by
+tcp_cleanup_ulp()?
+
+With CONFIG_INET_ESPINTCP=y, an unprivileged local user controlling both the
+client and a plain TCP listener could trigger this sequence:
+
+CPU1 (softirq)
+tcp_v4_rcv()
+   sk->sk_state is TCP_LISTEN, checked without the socket lock
+
+CPU2 (userspace)
+shutdown(SHUT_RD)
+   inet_shutdown()
+      disconnect(), the listener moves to TCP_CLOSE
+setsockopt(TCP_ULP, "espintcp")
+   __tcp_set_ulp()
+      accepted, the socket is no longer in TCP_LISTEN
+      icsk->icsk_ulp_ops = ulp_ops;
+
+CPU1
+inet_csk_clone_lock()
+   sock_copy() runs just after, or during, this store
+   newicsk->icsk_ulp_ops is not NULL, complete or torn
+   READ_ONCE() returns &espintcp_ulp
+   inet_clone_ulp()
+      icsk->icsk_ulp_ops->clone(), which is NULL
+
+espintcp_ulp in net/xfrm/espintcp.c only sets .name, .owner and .init, and
+espintcp_init_sk() doesn't check the socket state.
+
+For the torn case, doesn't the second read only turn a bad dereference into a
+NULL function pointer call in softirq context?
+
+Checking the clone callback alone doesn't look sufficient: the child would
+also have inherited sk_prot, the socket callbacks, sk_destruct and
+icsk_ulp_data from espintcp.
+
+Could the ULP attach be prevented while clones can still be in flight, or the
+child be discarded or cleaned up safely in this case?
+
+[Severity: Critical]
+This isn't a bug introduced by this patch, but can the same shutdown() plus
+setsockopt(TCP_ULP, "espintcp") race also lead to a use-after-free and a
+double free of the espintcp ctx, without going through the clone callback?
+
+espintcp_init_sk() in net/xfrm/espintcp.c modifies the socket first:
 
 	rcu_assign_pointer(icsk->icsk_ulp_data, ctx);
+	...
+	sk->sk_destruct = espintcp_destruct;
 
-and icsk_ulp_ops becomes &tls_ulp_ops.
+and __tcp_set_ulp() in net/ipv4/tcp_ulp.c only stores the ops afterwards:
 
-Suppose a sock_diag reader saw &subflow_ulp_ops before the fallback and
-was delayed until after TLS was installed. The commit message relies on
-the same kind of delay before lock_sock_fast(). The reader would pass the
-new !icsk_ulp_ops check and the !sf check.
+	err = ulp_ops->init(sk);
+	if (err)
+		goto out_err;
 
-It would then read the struct tls_context as a struct
-mptcp_subflow_context. The bit flags, remote_token, token, remote_id and
-local_id would go to user space as MPTCP attributes. With CAP_NET_ADMIN,
-so would rel_write_seq, map_seq, map_subflow_seq, ssn_offset and
-map_data_len. Some of those offsets may also be past the end of the TLS
-allocation.
+	icsk->icsk_ulp_ops = ulp_ops;
 
-Would it be safer to check the identity of the ULP? Some options:
+If a softirq that already passed the TCP_LISTEN check runs sock_copy() between
+the two, the child gets espintcp_destruct and the ctx pointer, but with
+icsk_ulp_ops set to NULL.
 
-- compare icsk_ulp_ops against &subflow_ulp_ops
-- compare icsk_ulp_ops->get_info against subflow_get_info
-- compare the name, the way mptcp_diag.c does:
+The new check then skips the second read, inet_clone_ulp() returns early, and
+nothing appears to reset sk_destruct or icsk_ulp_data in the child.
 
-	if (!ctx || strcmp(inet_csk(sk)->icsk_ulp_ops->name, "mptcp"))
+The parent is no longer in TCP_LISTEN, so the child is destroyed right away:
 
->  	if (!sf) {
->  		err = 0;
+inet_csk_reqsk_queue_add()
+   inet_child_forget()
+      inet_csk_destroy_sock()
+         ...
+         __sk_destruct()
+            espintcp_destruct()
+               kfree(ctx)
+
+The original socket still uses ctx in its callbacks, release_cb, work item and
+close(), then frees it again in its own destructor.
+
+A NULL check on the clone callback wouldn't cover this. Could the attach be
+prevented while lockless clones can still be running, or the inherited ULP
+state be detected and reset in the child?
+
+>  
+>  	security_inet_csk_clone(newsk, req);
+> diff --git a/net/ipv4/tcp_ulp.c b/net/ipv4/tcp_ulp.c
+> index b58045df101e5..8bc0ec5b8a83b 100644
+> --- a/net/ipv4/tcp_ulp.c
+> +++ b/net/ipv4/tcp_ulp.c
+> @@ -124,7 +124,8 @@ void tcp_cleanup_ulp(struct sock *sk)
+>  		icsk->icsk_ulp_ops->release(sk);
+>  	module_put(icsk->icsk_ulp_ops->owner);
+>  
+> -	icsk->icsk_ulp_ops = NULL;
+> +	/* Paired with READ_ONCE() in inet_csk_clone_lock() */
+> +	WRITE_ONCE(icsk->icsk_ulp_ops, NULL);
+
+[Severity: Low]
+Should the other writer be converted too?
+
+The new READ_ONCE() in inet_csk_clone_lock() can also race with
+__tcp_set_ulp() in net/ipv4/tcp_ulp.c, which still uses a plain store:
+
+	icsk->icsk_ulp_ops = ulp_ops;
+
+The commit message mentions that a listener can get espintcp after a shutdown,
+so this store can run while a softirq that already passed the lockless
+TCP_LISTEN check is cloning the socket.
+
+No runtime effect is expected from this, but the pairing described in the
+comment looks incomplete. Could __tcp_set_ulp() use WRITE_ONCE() as well?
+
+>  }
+>  
+>  static int __tcp_set_ulp(struct sock *sk, const struct tcp_ulp_ops *ulp_ops)
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/05080F67-977C-44E5-B1DB-D95F84CE93B3%40icloud.com
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261223-mptcp-cmason-fixes-extract1-v2-0-92406df01764%40kernel.org
