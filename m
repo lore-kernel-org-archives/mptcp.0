@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798158458;
-	b=n6EPkjSKaLmhSmM0gNJnTofxp6AFJWnq/hJ6vgaclQGDsKXhWXqac772+2l/xy4btmgV
-	 i42rzkH30CG8FeAM/eENQUhXWVGRnIwkDI3yMqUg9aBhX2NgopaPjQzTwtvwHTdWDkm6L
-	 0CSr/y8BIvAgwHABdjPwutF3IBS+xHWYXOyXOzmvJpeW6iP1BAEf6MARToWNvsqdRFEQ5
-	 lK4dt8c36SIOCp1RbYV42+YJ+C/66nIvaxXEb8d7jkokulAX7rBYYrZGkkNP1W/VIxriT
-	 83aGvr5VHuuU7XnYjFocrMP8lBBENJVM9RVKKXu5F6tvaMeHjWUNrG2/zVscCOvLATw==
+	t=1798158459;
+	b=P95EySW7tuQy9pY59JWhXT/vrVUQvpDFC8efuQL047nvm7XKt1LQO7DBGFC7EZlpQldY
+	 f63NeR5hp3jIRfZtAisDHn5tR34g9HPRvr6TuYryLrLn8iPCWSSSeXkiw8VZK0EKdXFFi
+	 qCm8IRK0gbKrTCe6DTftmgFmXnbFGaG3khIwQUxPCR6j9FPExTKhtGv8cuUCuEZqVYUdV
+	 WcRNdDlUgV95U6eT/81FjcGG33gb37P5CqGJLnpCR7qjNE0LTGFSUpAGXI9ATDht9z4CA
+	 bCTJqpNwijYdtP2Y2ZPgd0Gx9QgNP/B0mG7KGobi6mYVgv90L5Yos6znQK0Z+zkifrg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798158458;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798158459;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=/apjm6LpkKCsNwtEiqbD4bUoVHgCI28YtiELVrwT7iQ=;
-	b=sjkRyMUQWEC92S0cas/DkiCmYo9y1722igCBNUFekIy/34QPQaiPOw8UW2yGD6va0FWK
-	 BQSrLl0zC4ojPX5GMSOayZbrnbKesFxZfsh5h/+5b7nJubhZbjIGVyM2Gak07ed1Btzdc
-	 M8S+mtyG88RWIn+7unAOE2koMRQQ0hXPzh9Fh1ca4EsVVoC0+q5iEdG1HH5UzKeWWKhUg
-	 rnwnVOpLmHqco3puI7/SLpttWRF6Kk25TDSOVaFU/mhxEtGtzfakT/POTs448sI/+qtD4
-	 /QH56b1EER4snn4xR4XBYWG7KDSm4l7gsktqAX05o2+c6Ynpw7rMC3souiAOQkkSdRA==
+	bh=p8CTMgRLvSaO90Rzr6RsMBI94uqnjybRlD2KQxdFAG0=;
+	b=QEud/fMGB53VeS1H6PyleJiHwcXKwrnSm6HMvCgyBYyLfJ7SZ8lMmVW1I4kVsz+G+28Y
+	 kVS8SDwfYv/SVQOMNr6mYRBEr5B4tqGtOnOP4k0r+iYGts09j8LFj/ZuEqgfJtp9NELqo
+	 buZj2bDsL1V1nuphMY13hB47pWkY9r2qi/7JXG5/lepqJqHtjn9pWxZmvXTIk3stii3N9
+	 uBi6DWyEixqjNRiJv6tv9vsPQq367RbWNzRrHBch6rTxK71PF5f6IgOWJyflKSLNkchjm
+	 3rgBS1w0WoLunbVVsGGiXgYSwA7xHwfiD4Rd3FjeDprTB4uAPUnFbZPwjfKWaFIsS3Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bvhu64Tg;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CyOtykbv;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 510D4606A31A
-	for <mptcp@lists.linux.dev>; Fri, 25 Dec 2026 00:27:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C251606A31A
+	for <mptcp@lists.linux.dev>; Fri, 25 Dec 2026 00:27:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bvhu64Tg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DC8491F000DA;
-	Fri, 25 Dec 2026 00:27:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CyOtykbv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B6FE01F000DC;
+	Fri, 25 Dec 2026 00:27:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798158458;
-	bh=/apjm6LpkKCsNwtEiqbD4bUoVHgCI28YtiELVrwT7iQ=;
+	s=k20260515; t=1798158459;
+	bh=p8CTMgRLvSaO90Rzr6RsMBI94uqnjybRlD2KQxdFAG0=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=Bvhu64Tgc6ss21YbtCkymEi3yBlYkLBGFomO0wOIF6DyZTLJu+xTvTTbK4pzIJy9H
-	 +jSV3mz5HojdST53RALlG10z1vnI92Cjw4Wbh981jLBfG+4s+LUAH8FoKR1oDBQ/ov
-	 aMkZmTYeXSYzHpTROnzIvR8jXEO5mpM6bvoRamWGVkjPrUzeoqbdFWEWuViKba8g1p
-	 4etn8FH68ItSxfCg2lxj6RE9TBgj2lYCY2VD56iC3kS6Y1DbI3wgJBD6WEklVA3FT6
-	 Mn6zxofF2RQXZIBgiUWPy22fUQVEEAor8vA3vQ/x+jVejFAgpIVq6tSEl9MTDVwhos
-	 Cf8ENsjYM3dCw==
-Subject: Re: [PATCH mptcp-net mptcp-next v7 1/9] mptcp: pm: kernel: no endp
- used before fully estab
+	b=CyOtykbv7pRRhg1rntHGy7KWfdHu3PwTBIhbwduktpio8P2dKPRYH39Mg3p9TgdaM
+	 cH/YZa/kM6npN6ZtcPP7BMg6O0c4B9csDPYLoqGhv487oPWAxunc9vo9ml+owQCH3O
+	 4BktJjlhjTh/CQfV4ungm/5SniYGcctBcMu0Hmp9W0Hb6+js5bvTfZFn55C/F0tHnm
+	 UyHcBnMyq6BrvDmvBt1UHcgODGjkAoBgx5GvkzU8dcSHddZHws6tp9tVh5J6c4Osw7
+	 +7NTzy6ASqnwfy0A3eZEXOI7xPopeV6AAx+HfY9+jU0KRlKTkebwCMRndNWIhWQcNS
+	 FxzB8eAGaqJ7w==
+Subject:
+ Re: [PATCH mptcp-next v7 2/9] mptcp: pm: stop ADD_ADDR rtx after a fallback
 From: netdev-bot+sashiko@kernel.org
 To: matttbe@kernel.org
 Cc: mptcp@lists.linux.dev, chenguang.zhao@linux.dev, gang.yan@linux.dev,
  kuba@kernel.org
-Date: Fri, 25 Dec 2026 00:27:37 +0000
-Message-ID: <179815845743.3131.7653690924472870589@kernel.org>
-In-Reply-To: <20261223-mptcp-reset-mpj-early-v7-1-b2675bf64324@kernel.org>
-References: <20261223-mptcp-reset-mpj-early-v7-1-b2675bf64324@kernel.org>
-X-sashiko-severity: Low
+Date: Fri, 25 Dec 2026 00:27:38 +0000
+Message-ID: <179815845831.3131.14918698529541925298@kernel.org>
+In-Reply-To: <20261223-mptcp-reset-mpj-early-v7-2-b2675bf64324@kernel.org>
+References: <20261223-mptcp-reset-mpj-early-v7-2-b2675bf64324@kernel.org>
+X-sashiko-severity: Critical
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: mptcp@lists.linux.dev
@@ -63,79 +63,126 @@ List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-Low priority / nit picks for your consideration:
+Critical: 1 · High: 0 · Medium: 0 · Low: 0
 
-- [Low] The new comment in mptcp_pm_nl_add_addr_received()
-  (net/mptcp/pm_kernel.c:699), 'Not fully established: endpoints checked…
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Critical] Use-after-free of a pending ADD_ADDR timer, caused by a race
+  on entry->timer_done.
 
 --
 
-mptcp: pm: kernel: no endp used before fully estab
+mptcp: pm: stop ADD_ADDR rtx after a fallback
 
-This commit makes the in-kernel path manager only echo an ADD_ADDR received
-before the connection is fully established, without marking any endpoints as
-used. On half-closed connections, the endpoint linked to the initial subflow
-is still looked at, but no other endpoints are marked as used.
+After a fallback to TCP, a pending ADD_ADDR can no longer be sent or echoed,
+but its retransmission timer kept being rearmed until the end of the
+connection. This commit makes mptcp_pm_add_addr_timer() stop the timer when a
+fallback has been done, as is already the case when the msk is closed.
 
-> diff --git a/net/mptcp/pm_kernel.c b/net/mptcp/pm_kernel.c
-> index 5aa085009ecd9..939225eb8aed2 100644
-> --- a/net/mptcp/pm_kernel.c
-> +++ b/net/mptcp/pm_kernel.c
-> @@ -695,8 +695,19 @@ static void mptcp_pm_nl_add_addr_received(struct mptcp_sock *msk)
->  	remote = msk->pm.remote;
->  	mptcp_pm_announce_addr(msk, &remote, true);
->  	mptcp_pm_addr_send_ack(msk);
-> +
-> +	/* Not fully established: endpoints checked later, once it is */
+> diff --git a/net/mptcp/pm.c b/net/mptcp/pm.c
+> index ba4de4a7fd2b7..7d6e02187f988 100644
+> --- a/net/mptcp/pm.c
+> +++ b/net/mptcp/pm.c
+> @@ -385,7 +385,9 @@ static void mptcp_pm_add_addr_timer(struct timer_list *timer)
+>  	pr_debug("msk=%p\n", msk);
+>  
+>  	bh_lock_sock(sk);
+> -	if (unlikely(inet_sk_state_load(sk) == TCP_CLOSE))
+> +	/* closed, or after a fallback: the ADD_ADDR can no longer be sent */
+> +	if (unlikely(inet_sk_state_load(sk) == TCP_CLOSE ||
+> +		     __mptcp_check_fallback(msk)))
+>  		goto out;
 
-[Severity: Low]
-This isn't a runtime bug, but is this comment in
-mptcp_pm_nl_add_addr_received() accurate for the C-flag case?
+[Severity: Critical]
+Can this new early exit in mptcp_pm_add_addr_timer() lead to a use-after-free
+of the ADD_ADDR entry, by racing with a re-announce on entry->timer_done?
 
-The later processing goes through:
+The fallback check jumps to out with timeout == 0 before
+sock_owned_by_user() is looked at, and without taking pm.lock. The callback
+can then set timer_done on a live msk that is owned by another task:
 
-mptcp_pm_nl_fully_established()
-  mptcp_pm_create_subflow_or_signal_addr()
-
-which skips the loop selecting the 'subflow' endpoints when the C-flag
-conditions are met:
-
-net/mptcp/pm_kernel.c:mptcp_pm_create_subflow_or_signal_addr() {
+net/mptcp/pm.c:mptcp_pm_add_addr_timer() {
     ...
-subflow:
-	/* No need to try establishing subflows to remote id0 if not allowed */
-	if (mptcp_pm_add_addr_c_flag_case(msk))
-		goto exit;
+out:
+	if (timeout)
+		sk_reset_timer(sk, timer, jiffies + timeout);
+	else
+		/* if sock_put calls sk_free: avoid waiting for this timer */
+		entry->timer_done = true;
     ...
 }
 
-With the early return, local_addr_used is no longer incremented beforehand,
-so mptcp_pm_add_addr_c_flag_case() can still be true at that point. Only the
-endpoint linked to the initial subflow and the 'signal' endpoints are then
-handled there.
+With the userspace PM, mptcp_pm_nl_announce_doit() can re-announce the same
+address on a msk that has fallen back, as nothing there checks for a
+fallback. It reuses the existing entry and its timer:
 
-In the C-flag case, the 'subflow' endpoints are selected from
-fill_local_addresses_vec(), which is only called from
-mptcp_pm_nl_add_addr_received(). Doesn't that mean they are not checked again
-unless another ADD_ADDR is received?
+net/mptcp/pm.c:mptcp_pm_announced_alloc() {
+    ...
+reset_timer:
+	add_entry->retrans_times = 0;
+	add_entry->timer_done = false;
+	timeout = mptcp_adjust_add_addr_timeout(msk);
+	if (timeout)
+		sk_reset_timer(sk, &add_entry->timer, jiffies + timeout);
+    ...
+}
 
-In the other cases, the later path does look at the 'subflow' endpoints, but
-it doesn't use the address that was just announced and echoed.
+Is something preventing this sequence, once the fallback has been done?
 
-Could the comment say what is really deferred, and that this ADD_ADDR is
-echoed but not used to create subflows?
+CPU0
+mptcp_pm_add_addr_timer()
+   timer expired and detached, bh_lock_sock() not taken yet
 
-> +	if (!READ_ONCE(msk->fully_established)) {
-> +		WRITE_ONCE(msk->pm.work_pending, true);
-> +		return;
-> +	}
-> +
+CPU1
+mptcp_pm_nl_announce_doit()
+   lock_sock(sk)
+   spin_lock_bh(&msk->pm.lock)
+   mptcp_pm_announced_alloc()
+      add_entry->timer_done = false
+      sk_reset_timer()                  <- the timer is pending again
 
-[ ... ]
+CPU0
+   bh_lock_sock(sk)                     <- the msk is owned, slock is free
+   __mptcp_check_fallback(msk) is true
+   goto out
+   entry->timer_done = true             <- overwrites the false from CPU1
+
+The timer is then pending with timer_done == true. If the msk is destroyed or
+disconnected before the timer fires again, e.g. close() with unread data, the
+teardown skips the sync stop:
+
+net/mptcp/pm.c:mptcp_pm_free_announced_list() {
+    ...
+		if (!entry->timer_done)
+			sk_stop_timer_sync(sk, &entry->timer);
+		kfree_rcu(entry, rcu);
+    ...
+}
+
+Would the entry be freed here with its timer_list still queued in the timer
+wheel?
+
+Before this patch, a callback running on a msk that had fallen back, but was
+not closed, took the sock_owned_by_user() branch. It rearmed the timer with
+HZ / 20 and did not set timer_done.
+
+Could the fallback check be moved after the sock_owned_by_user() check, to
+keep this exclusion for live connections?
+
+Always stopping the timer before freeing the entry would also avoid this. The
+patch notes mention "mptcp: pm: ADD_ADDR rtx: always stop the timer before
+freeing", but that change does not appear to be in this tree or in this
+series. Should this patch depend on it?
+
+>  
+>  	if (sock_owned_by_user(sk)) {
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261223-mptcp-reset-mpj-early-v7-0-b2675bf64324%40kernel.org
