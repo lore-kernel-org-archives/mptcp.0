@@ -1,94 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798180682;
-	b=fTMyt26argiRLBALKQxttSKJPYAZ8cxF5pGiZaykXyPK/yx1JjBv9j+VCb2k73xV+HOp
-	 Sno44+fYr8CZUgkg6SDvHYbcge2LMhIJarpgOP8YEL9wEjVZYA/CegoJfXvzp7aX8zGET
-	 ekmA37eNri5/n6u/j7JFiiCi/f14k1chYosciFkSNYlt7QaUwNvC9NBGXSF4p/CTaoej5
-	 oCXiYXt0/zWW1LsMD41RvJuVQSfv7xE9HzfAy8YNhpxL9qm5dkddA1G9RzEyG5yhl+Dub
-	 9S087TwFOTjXX/gqsHbrNJfQiCEdK0vLuqoMl3THI60bnw176KDaCg2R9zgy/6BvrJw==
+	t=1798185182;
+	b=DVjIwPuIkYn2c28ZXK5/yQ9tgOuMImSzWNkf1EKBakonQEqGktmuD8SsWrIVMikAyhrw
+	 BXP8mMwCZwgs/r9j9GEPpKjLElcgiMnkIkqDiMmwP6qz7Tj+jImo4YhCDO756DBRt2n5n
+	 T+juGnZoJuXMXXqiBCos5Sx7fa8yyF5EqSlNa/Wh1kfV9hTQAtujUwAQ1culz67HY6MzA
+	 DXp3Jls9ACHHRd06BsHupr0cAUMUj9/KLYNNa3c/Y6fkQr2BPkjhC1+nrbNvBOApniGhZ
+	 OF9SPvoaTM6Oow3NHQG4kiaOQ0DL8Ru38ucxHncj/jLmz2oh0aFKB88/cJq2UqQrfmA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798180682;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Reply-To:
-	 In-Reply-To:References:Subject:Message-ID:Content-Transfer-Encoding:
-	 Date:MIME-Version:Content-Type;
-	bh=WfgX4tpNxNbwrCadKS4iswkw+LhkdO33SuDHweJ4J80=;
-	b=auw7nLtWhXlK6jydF5+H+DnI7+6UCu53hMzybPKIHuyvadY7KubWQQvLHRgIy/MRDUzB
-	 hQp9TyPw1yrVy+bLW8C4YzQrk4U0VzQdFOl4ndmXK4KV+VBfae1f3J+LU7rWtacCwIG7+
-	 rBOev0L2CHnQi+YZEk3FWLWsO1Ys3S9jq0+KBbtoSHKLklYNxCMTFPa/TD8uQ3r76t6LH
-	 Ma2aOTzMJvUPxIwV9tEoCpFNUVMRJfNIYtmUqnpisPyw/ZGIcGvnGda2wyeCh748CZEV4
-	 To9tacsoa+6Eyx5Hx2X0rDDmIiC/SIjIursTWAiXSdUXbRke3zoEzkM03DJYfweEZZg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798185182;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=LiEw+3EHGLCVqLPLT0vvlsleQuWgUW7n8qq8zGdAd0k=;
+	b=qbhVH5Gkxqa4PQNSl92KGOmZICPUK+SrgENj/M7V31fwlUzcoqsHv6/hMr6a2Nycy3+P
+	 SANi5QCoPR1yfpupTFbjS+aVPKqms7GrLMpUwehu6wEORip62AblfwEfG3u7hlz/QSHtu
+	 hzv2b09dQWvscwOMUpZpulmpqb5hxairLDT8SVIGuqCf7Wgvoj/Gb41cw/esnBphIkJZX
+	 +EAZCqqcxUgvbw2kJz7LbqF4GYP7l1TTNQ1IZZUzIoHHe1IVAZRLhhEii/MIABwIBnXOT
+	 IX3qD6eY0Zyp+bDQ9b5z6eHTS4PYjLRtOJg/LAmQbJRi1Lt24VGkNrt5RREeCddajmw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Xe2lyjQH;
-	arc=none smtp.remote-ip=209.85.214.171
-Received: from mail-pl1-f171.google.com (mail-pl1-f171.google.com [209.85.214.171])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SEiXV6lB;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D450606A31A
-	for <mptcp@lists.linux.dev>; Fri, 25 Dec 2026 06:38:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0D450606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BCB8606A31F;
+	Fri, 25 Dec 2026 07:53:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Xe2lyjQH
-Received: by mail-pl1-f171.google.com with SMTP id d9443c01a7336-2f71bcc2762so18911465ad.3
-        for <mptcp@lists.linux.dev>; Thu, 24 Dec 2026 22:38:01 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798180681; x=1798785481; darn=lists.linux.dev;
-        h=content-type:mime-version:date:content-transfer-encoding:message-id
-         :subject:references:in-reply-to:reply-to:cc:to:from:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=WfgX4tpNxNbwrCadKS4iswkw+LhkdO33SuDHweJ4J80=;
-        b=Xe2lyjQHydAIrqXjF1BBP1srsNYKmZ6zuXtSEOKiEHShHVU8ToGbOgmTGOXPcD6xOY
-         ajZlUlhBxHeMWq/TcefFo8zuinKKfw8d8+iqDyE9Xiln4sHoVeJF/PAunrLI1gWeS1u/
-         XIapELzVKDfF/A5bHRHDm9ESBV1LzmqEOIEywHnuFj/0DawLSKlin/6m6sMXC2NyTa3j
-         9TSeZ4gqbzrEHP50qqhktyt/qx/nWl0FZyeA3AJ0RI3b0xXwwYLWLGiEdFBFUU7idNgt
-         7Hb8Ew9pT9q0COM/vMe9hb2ZjPazmHDWi5oBKZ02GwjjpTgtRkDL7jtKl2DeOYclc0yA
-         lgGQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798180681; x=1798785481;
-        h=content-type:mime-version:date:content-transfer-encoding:message-id
-         :subject:references:in-reply-to:reply-to:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=WfgX4tpNxNbwrCadKS4iswkw+LhkdO33SuDHweJ4J80=;
-        b=Vm+D9kVUA9XO9SWBq23QJU2MIQl3oW7mV+zC8J1ZJ6Z0IeYUw7RNtbqaiwFUD3Qwat
-         VQyrTBXCzCeEfbu5+XWXmWO/DFSk8283TrV6wE1B6R2VFwcvn2QoP8VJE1Ki1XHQzJOl
-         Vjf71SlKbwqH2egQw9/s9wtpZ6GUxEe1t/jg+JXk4pqJrmLXcBM4zq5qtutp0wyac+Ls
-         0h9xZrPYsEApsYWXCfOiMN8++UoyXX3czn3VkPh6Y7XbRqZcXrEI0zuX4ex0fdxy1LDg
-         FLsJo0i7/t/cyrQBFgogznIT4Pfwx5EStvfIqH1D8X6NAe1SHY23HBcIlYvw2qUFTlWh
-         rFLA==
-X-Gm-Message-State: AB4q+uF/oIgji469X8hgMP8++m8M7ORfAta1Y4UXsmUiwGu005OpcFyM
-	zA6mRgXxI04f+yh/sqRyqr4IGmgGesmTxIzijqECANwxgJZUBtf8wiEjFyx0
-X-Gm-Gg: AZFdTZe83zBqISCVgBh0Fkjr8HiS6Cq2oB8Pt0b+PEl/raG2xnOFbKWm1BGz/5w7RoG
-	HgfrKk3TttqyFAe3FKNxJn6WBs5gMFJ0Hve+rPEFS6aKGdYPi3cEyLEymodtWYEFIpMqizfn0Wt
-	f8jA8Mgeo9BHIe7LxNo2WZGr0mbDsI95cLK8zbtI0W3tZw/59sxl3MOcSVD6wG44dpdwU8iKDve
-	scNhcfffPz9E1NHYulRm29PlJS2hkjhUkfByo6HtAutneEvE0V5UMoQtEGqRABFthUXlteT4set
-	6DSqzRhR0Dz7TtuNLCPcir8GW/9uUJ3UeO2l934sOvFduSQIAW8W8VDb8XK1z2BcaBvaxvw9QKj
-	0l4pAJHByl5Q4IDEgn/Ms3vVyOO8F9igyknPtOUR/ORCtN7RnVACBnjtAYpxbET6RScFRhKF1Mo
-	8WIgKkzlKJzgJcria3OUow8uGPpumfF4vUKpNrRCAUss9dA9uc9tz+4q6xvzKr+vHW3w4aapOtH
-	1t7tSR6TauZ2qdalDMMFy10jECEIYNeko6n5IsFcgbMrsfaFOd2TQnGuSCtmfok13crvrUFDyDM
-	CsHKzwBdInb1zyI8LQYqEe32Kdq+O0R3iOSxxuFibDPwRk/6RghTWVx44YuVJ8E=
-X-Received: by 2002:a17:902:e747:b0:2f0:6b8c:deac with SMTP id d9443c01a7336-2f77210ddeamr114768845ad.4.1798180681264;
-        Thu, 24 Dec 2026 22:38:01 -0800 (PST)
-Received: from github.com ([20.83.206.110])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f5a1a9c691sm118052015ad.28.2026.12.24.22.38.00
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 22:38:00 -0800 (PST)
-From: MPTCP CI <wpasupplicant.patchew@gmail.com>
-To: Christopher S M Hall <christopher.s.hall@intel.com>
-Cc: mptcp@lists.linux.dev
-Reply-To: mptcp@lists.linux.dev
-In-Reply-To: <20261225-auxclock_v3_netnext-v1-0-c90526c21bd4@intel.com>
-References: <20261225-auxclock_v3_netnext-v1-0-c90526c21bd4@intel.com>
-Subject: Re: [PATCH RFC net-next 00/10] Add support for software
- timestamping using auxiliary clocks
-Message-ID: <05785b06-7f95-efe6-0f70-defb37217aec@gmail.com>
-Content-Transfer-Encoding: quoted-printable
-Date: Fri, 25 Dec 2026 06:38:00 +0000
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SEiXV6lB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 992791F000D9;
+	Fri, 25 Dec 2026 07:53:01 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798185182;
+	bh=LiEw+3EHGLCVqLPLT0vvlsleQuWgUW7n8qq8zGdAd0k=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=SEiXV6lBB6pDJtmfoMpBbCpfxZ9ETCm26HTBCoZU6r7PcIbMU5em9DTUFU2bbBm9+
+	 2RjcsYVIea5PIDhBDrL901rWu8oOrH/4AvDmCuiqwtmotFqgjUYuZEALP9IfTz1KEr
+	 Y7sioVqoQfFIQrhgHWSBGcKvobn7LxrG0PSvdH/WL3TAnbMmjlHb8xtj+sEJz+yAHZ
+	 YGvvHLrC9ig6rxEcvDShAV8LGiyalqj938sVGHjkwQTS6NHBDWNEBujg6vuHn9tpXz
+	 IyuPlDpl88R/e4cd/PolACu8vU5iuBhME/NIqR8N+1+shvA3888DBz3IO4RYIiLTAE
+	 o53aH0qAU8Cmg==
+Subject: Re: [PATCH net] mptcp: diag: fix use-after-free in subflow_get_info()
+From: netdev-bot+sashiko@kernel.org
+To: whipsee@icloud.com
+Cc: netdev@vger.kernel.org, mptcp@lists.linux.dev, matttbe@kernel.org,
+ martineau@kernel.org, geliang@kernel.org, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
+ horms@kernel.org
+Date: Fri, 25 Dec 2026 07:53:01 +0000
+Message-ID: <179818518116.179043.2907863108809941472@kernel.org>
+In-Reply-To: <05080F67-977C-44E5-B1DB-D95F84CE93B3@icloud.com>
+References: <05080F67-977C-44E5-B1DB-D95F84CE93B3@icloud.com>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -98,58 +63,231 @@ List-Unsubscribe: <mailto:mptcp+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
 
-Hi Christopher,
+Thank you for your contribution! Sashiko AI review found 5 potential
+issue(s) to consider.
 
-Thank you for your modifications, that's great!
+Critical: 0 · High: 1 · Medium: 1 · Low: 3
 
-Our CI did some validations and here is its report:
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-- KVM Validation: normal (except selftest_mptcp_join): Success! =E2=9C=85
-- KVM Validation: normal (only selftest_mptcp_join): Success! =E2=9C=85
-- KVM Validation: debug (except selftest_mptcp_join): Success! =E2=9C=85
-- KVM Validation: debug (only selftest_mptcp_join): Success! =E2=9C=85
-- KVM Validation: btf-normal (only bpftest_all): Success! =E2=9C=85
-- KVM Validation: btf-debug (only bpftest_all): Success! =E2=9C=85
-- Perf: Unstable: regression:sched-baseline regression:sched-bbr =
-regression:sched-mem-pressure(6) regression:sched-rmem(3) =
-regression:sched-rr(3) regression:sched-serverlim =E2=9A=A0=EF=B8=8F  (2 =
-improvements, 129 new outliers to review)
-- Task: https://github.=
-com/multipath-tcp/mptcp_net-next/actions/runs/51733993837
+- [High] The re-check added to subflow_get_info() (net/mptcp/diag.c) only
+  tests whether icsk_ulp_ops is NULL.
+- [Medium] mptcp: diag: incomplete fix leaves dangling icsk_ulp_data and
+  ULP confusion
+- [Low] The commit author is recorded as 'whipsee@icloud.com
+  <whipsee@icloud.com>'.
+- [Low] The new comment in subflow_get_info() (net/mptcp/diag.c:32-34)
+  says tcp_cleanup_ulp() clears icsk_ulp_ops "after…
+- [Low] mptcp: diag: Fixes trailer cites b8adb69a7d29 instead of
+  5147dfb50832
 
-Initiator: Patchew Applier
-Commits: https://github.com/multipath-tcp/mptcp_=
-net-next/commits/b4d18199382a
-Patchwork: https://patchwork.kernel.=
-org/project/mptcp/list/?series=3D1253561
+--
 
+mptcp: diag: fix use-after-free in subflow_get_info()
 
-If there are some issues, you =
-can reproduce them using the same environment as
-the one used by the CI =
-thanks to a docker image, e.g.:
+The patch re-checks icsk_ulp_ops in subflow_get_info() once the subflow
+socket lock is held and the RCU read side has been entered. If the ULP
+has already been released it reports no subflow info, which prevents a
+use-after-free of the mptcp_subflow_context when a sock_diag dump runs
+concurrently with a subflow close.
 
-    $ cd [kernel source code]
-    $ docker run -v "${PWD}:${PWD}:rw" -w "${PWD}" --privileged --rm -it \
-        --pull always mptcp/mptcp-upstream-virtme-docker:latest \
-        auto-normal
+> Author: whipsee@icloud.com <whipsee@icloud.com>
+[ ... ]
+> Signed-off-by: Mihalis Haatainen <mihalis.haatainen@bountyy.fi>
 
-For more details:
+[Severity: Low]
+The Author name field is an email address, not a real name. It also does
+not match the only Signed-off-by, so the recorded author has no matching
+sign-off.
 
-    https://github.=
-com/multipath-tcp/mptcp-upstream-virtme-docker
+checkpatch reports this as a From:/Signed-off-by: email mismatch.
 
+Could the patch carry an in-body "From: Mihalis Haatainen
+<mihalis.haatainen@bountyy.fi>" line, or a Signed-off-by from the actual
+author identity?
 
-Please note that despite =
-all the efforts that have been already done to have a
-stable tests suite when executed on a public CI like here, it is possible =
-some
-reported issues are not due to your modifications. Still, do not =
-hesitate to
-help us improve that ;-)
+> diff --git a/net/mptcp/diag.c b/net/mptcp/diag.c
+> index 70cf9ebce8338..a6827245b9db5 100644
+> --- a/net/mptcp/diag.c
+> +++ b/net/mptcp/diag.c
+> @@ -29,6 +29,13 @@ static int subflow_get_info(struct sock *sk, struct sk_buff *skb, bool net_admin
+>  
+>  	slow = lock_sock_fast(sk);
+>  	rcu_read_lock();
+> +	/* tcp_cleanup_ulp() clears icsk_ulp_ops after subflow_ulp_release()
+> +	 * queued the context for freeing, but leaves icsk_ulp_data dangling.
+> +	 */
 
-Cheers,
-MPTCP GH Action bot
-Bot operated by Matthieu Baerts (NGI0 Core)
+[Severity: Low]
+Is b8adb69a7d29 the right commit for the Fixes tag?
+
+That commit only wrapped the existing rcu_read_lock() section in
+subflow_get_info() with lock_sock_fast() and unlock_sock_fast(). Waiting
+for the socket lock makes the window wider, but it does not create it.
+
+As far as I can tell, the race already existed when subflow_get_info()
+was added in 5147dfb50832 ("mptcp: allow dumping subflow context to
+userspace"):
+
+- The diag dump dropped the ehash bucket lock after taking a socket
+  reference.
+- It then called sk_diag_fill() -> tcp_diag_get_aux() ->
+  subflow_get_info() outside of any RCU read side.
+- subflow_ulp_release() freed the context with kfree_rcu() without
+  clearing icsk_ulp_data.
+- subflow_get_info() only entered rcu_read_lock() after it was called.
+
+Any preemption or delay before rcu_read_lock() lets the grace period
+complete. That is the same race the reproducer in the commit message
+forces with mdelay().
+
+Should the tag be the following, so that the fix also reaches the older
+stable branches?
+
+Fixes: 5147dfb50832 ("mptcp: allow dumping subflow context to userspace")
+
+[Severity: Low]
+This isn't a bug, but the comment only covers one of the free paths.
+
+In subflow_ulp_release(), the context is freed only conditionally:
+
+net/mptcp/subflow.c:subflow_ulp_release() {
+    ...
+	release = ctx->disposable || list_empty(&ctx->node);
+    ...
+	if (release)
+		mptcp_subflow_free_ctx(ctx);
+}
+
+When release is false, nothing is queued. tcp_cleanup_ulp() still clears
+icsk_ulp_ops, and the context is freed later by __mptcp_close_ssk():
+
+net/mptcp/protocol.c:__mptcp_close_ssk() {
+    ...
+	if (!inet_csk(ssk)->icsk_ulp_ops) {
+		WARN_ON_ONCE(!sock_flag(ssk, SOCK_DEAD));
+		mptcp_subflow_free_ctx(subflow);
+    ...
+}
+
+There is also the fallback path. There, subflow_ulp_fallback() clears
+both icsk_ulp_ops and icsk_ulp_data before mptcp_subflow_drop_ctx() frees
+the context.
+
+The check itself works for all three cases. Could the comment say that a
+NULL icsk_ulp_ops means the context has been released, or handed to
+__mptcp_close_ssk() or the fallback path for freeing?
+
+> +	if (!inet_csk(sk)->icsk_ulp_ops) {
+> +		err = 0;
+> +		goto nla_failure;
+> +	}
+>  	sf = rcu_dereference(inet_csk(sk)->icsk_ulp_data);
+
+[Severity: Medium]
+This closes the window in subflow_get_info(), but the root cause seems
+to be in the MPTCP free paths. Other readers of icsk_ulp_data are still
+exposed.
+
+icsk_ulp_data is an __rcu pointer. subflow_ulp_fallback() and
+tls_sk_proto_close() both unpublish it with
+rcu_assign_pointer(icsk->icsk_ulp_data, NULL) before the context goes
+away. The other paths that end in mptcp_subflow_free_ctx(), and so in
+kfree_rcu(), do not:
+
+- subflow_ulp_release() when release is true
+- mptcp_subflow_drop_ctx() when icsk_ulp_ops is already NULL
+- __mptcp_close_ssk() when icsk_ulp_ops is already NULL
+
+In each case icsk_ulp_data keeps pointing at memory that is queued for
+freeing, while sk_is_mptcp() stays true. Anything that reaches the
+context through mptcp_subflow_ctx() after tcp_cleanup_ulp() can still
+read freed memory.
+
+bpf_mptcp_sock_from_subflow() is one example. It only checks
+sk_is_mptcp() before dereferencing mptcp_subflow_ctx(sk)->conn, and it
+is reachable from tracing programs via bpf_skc_to_mptcp_sock().
+
+Would it be better to clear icsk_ulp_data with rcu_assign_pointer()
+right before each of those mptcp_subflow_free_ctx() calls? In
+subflow_ulp_release() it would have to stay set when release is false,
+because the context is still alive until __mptcp_close_ssk() frees it.
+With that change, the existing !sf check here would already cover the
+closed subflow case.
+
+Fixing the free paths alone would not be enough for subflow_get_info(),
+though. A non-NULL icsk_ulp_ops does not mean the ULP is still MPTCP.
+After a passive MP_CAPABLE fallback, the child can be accepted as plain
+TCP and get tls or espintcp installed.
+
+A reader that sampled &subflow_ulp_ops earlier would then export a
+struct tls_context or struct espintcp_ctx as if it were a struct
+mptcp_subflow_context. The ULP identity check is still needed on top of
+fixing the free paths.
+
+[Severity: High]
+Is a NULL check on icsk_ulp_ops enough here? It confirms that some ULP is
+installed, but not that the ULP is still MPTCP.
+
+tcp_diag_get_aux() reads icsk_ulp_ops without the socket lock. If it sees
+&subflow_ulp_ops, it calls subflow_get_info() through tcp_diag_put_ulp().
+
+A passive MP_CAPABLE child can be hashed with the MPTCP ULP and then
+fall back to plain TCP:
+
+subflow_syn_recv_sock()
+  listener->icsk_af_ops->syn_recv_sock()
+    tcp_v4_syn_recv_sock()
+      inet_ehash_nolisten()       <- child visible to diag, MPTCP ops
+  fallback:  (e.g. third ACK without MPC, or mptcp_sk_clone_init() fails)
+  mptcp_subflow_drop_ctx(child)
+    subflow_ulp_fallback()
+      icsk->icsk_ulp_ops = NULL;
+      rcu_assign_pointer(icsk->icsk_ulp_data, NULL);
+
+mptcp_stream_accept() then takes the tcpfallback branch and returns the
+socket to user space with plain TCP ops.
+
+After that, setsockopt(TCP_ULP, "tls") can succeed. The only guard in
+__tcp_set_ulp() is:
+
+	err = -EEXIST;
+	if (icsk->icsk_ulp_ops)
+		goto out_err;
+
+tls_ctx_create() then publishes a tls_context:
+
+	rcu_assign_pointer(icsk->icsk_ulp_data, ctx);
+
+and icsk_ulp_ops becomes &tls_ulp_ops.
+
+Suppose a sock_diag reader saw &subflow_ulp_ops before the fallback and
+was delayed until after TLS was installed. The commit message relies on
+the same kind of delay before lock_sock_fast(). The reader would pass the
+new !icsk_ulp_ops check and the !sf check.
+
+It would then read the struct tls_context as a struct
+mptcp_subflow_context. The bit flags, remote_token, token, remote_id and
+local_id would go to user space as MPTCP attributes. With CAP_NET_ADMIN,
+so would rel_write_seq, map_seq, map_subflow_seq, ssn_offset and
+map_data_len. Some of those offsets may also be past the end of the TLS
+allocation.
+
+Would it be safer to check the identity of the ULP? Some options:
+
+- compare icsk_ulp_ops against &subflow_ulp_ops
+- compare icsk_ulp_ops->get_info against subflow_get_info
+- compare the name, the way mptcp_diag.c does:
+
+	if (!ctx || strcmp(inet_csk(sk)->icsk_ulp_ops->name, "mptcp"))
+
+>  	if (!sf) {
+>  		err = 0;
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/05080F67-977C-44E5-B1DB-D95F84CE93B3%40icloud.com
