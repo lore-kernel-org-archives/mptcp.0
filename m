@@ -1,57 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798198697;
-	b=TbxoHXURRwREa2dVF+PtPqJTayS7LiYMAlN0CJGEqjrOQ2s/SOXUNitEBM6R/VwNboNG
-	 DP6V2YtOgr8s5oG7y/PMNeQ8YEGIaOtp4HppKVT78I/RHovqXAGzLQYSyiHFacvRmlRhz
-	 52S3MST3G2Ob3SFkZ3ACv7dx6fKIXI7GoDE1opfpWsC1wve45SJqMWppDvet3oY7ZNsZV
-	 AHF3mgF2GkNlxajGfP9yMKjEUltkydUylMZbWK6TB+mCMPJHiRZnROV19c9Yec5o0/I8O
-	 uiQ7nDqS756WgFA7JsMfg81W/JTTreVyWX3jX1gZ8yq1tOxm1bl/kPM2BqTpaOHp/jg==
+	t=1798201485;
+	b=Xje7xfSm7PHwlPnou+53NZ5X5EqFP5q5iXL90bou6HxuQhVXFZlTH44H0PXSV1ndFAu0
+	 SDeyZ6D0LJeGoQXuW1+GD1G1KQAMqDUwoQXBlr5EfHGdONk14Ycz59Izn6OAZYFttUCXQ
+	 WgH9Yo7vnVx9ISWrhtHC0bXigWaCL+90deaPPcYc7QbgLLEAHj933hwohszCLGX72TUNE
+	 RrQ1RBNl75AsLJLRtQbQGZMp51UekhQgqNHEUUoPAs55MCCFpsfJXTrNsljZB+uoyDyNL
+	 W9KfU67OcVNPJBfIWU3qZNGmtqxe7Zxs7UxjtnMQkrTUSLs4qCeEZuhmdRaQmNG6rQQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798198697;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=sVugC9BalJAYkqxFFEVhbfsK3jgd+Pbk64sVICWch2Y=;
-	b=4X2c6nzk0vFuDmsR/vcO/5uMj/Tfz6J7tHiW/K4MjxiqO4QFPWMvUzNCnZv2KmHETZdG
-	 HjSYDS0MRdrGkwXO3T1VQcykbg7iGcxS2ygihJX7YNUoz8zetj6Sm2kprDUzLbFkCyYHm
-	 P93PBJnN2Phk3mI+ithjPeeT+cuNo1nomciuQjrAPZ2wUFYTERrz5xIcx7wAcnVedv8yC
-	 TBv8FDbPuTF7VDMIh0l7rj0OfAeEA+xkGR3dUvV6fJi+Whjrnu3vE00KA/WnLHQ7ppGWp
-	 eXt9A8MBRGDmLvE2JCsMljilMh7/jVjrdcs12n97+g36HemxqggdUbJBEJfBw+V2RYg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798201485;
+	h=Received:DKIM-Signature:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=NpxMBkFuPI/NwgJPTeSBatiiU89MRRuJqodcxAuT9cQ=;
+	b=j7zYFOFkE+q2Te1b5Gvj00MswSfwUFEcT4rls6E2sI4MigGpIlpuAQlJz2+ulqT+M+jC
+	 a4ws/h1TFf8DgaxtmLIo0Lv004yJU72GKYdXBbqgDDiGP60AoGHhiM+CvVrM7oQtbm+0L
+	 ku12bEWLPc8exGKag1B0zWfflO0s3XU9BD53rrNAliCCqz8k4rsVHPOEZQcrBCVlbDJFP
+	 VW2iG+6H1fv6GTBEs+NhiisZIMAJhowZY4ItL3hpZlBNCLJX3CMOxjGg/e/ShPKUT8t2K
+	 paLoRKSLJBUg35+xvacv65bF5VByZ6Ex7jddWlIW0ibOClVQegH+GHb375/xCKKb2aQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RdQABVd0;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aXTLvmLF;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF60A606A31A
-	for <mptcp@lists.linux.dev>; Fri, 25 Dec 2026 11:38:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9608D606A31A
+	for <mptcp@lists.linux.dev>; Fri, 25 Dec 2026 12:24:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RdQABVd0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7BC0E1F000DD;
-	Fri, 25 Dec 2026 11:38:17 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aXTLvmLF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A11D41F000DA;
+	Fri, 25 Dec 2026 12:24:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798198697;
-	bh=sVugC9BalJAYkqxFFEVhbfsK3jgd+Pbk64sVICWch2Y=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=RdQABVd0aIXwhTQN8x27x5et4EVHjaXVJkTgKWbAnyL+DOBivWT2418p0xfwTNei1
-	 4s+VldsOCwva4ryOyYzJELlqNvWrY5dcaTVVtcQLVgkn0DEdi78BecAIgIMuYeMYf8
-	 MmsedmXgG0z9dvUFMCrC5oTS1/90Sp1qoK7s56xns/rycIcMASgNNLnhsSTY9lt1B9
-	 TiVXztY4ZZk0x3XqTwnPj0+FqKna3NKbm7JcDKBOxLZCKDH1BhehSczqdEvtZhEzgc
-	 Fuh70xGp4AniVjjLVjOHPT11UH0IzWVnyhUke7twDGItGCmOVxMYkbEyd4XhIyla07
-	 UNXpfibYQHM7Q==
-Subject:
- Re: [PATCH mptcp-net v2 16/16] mptcp: pm: kernel: laminar: set ID 0 if needed
-From: netdev-bot+sashiko@kernel.org
-To: matttbe@kernel.org
-Cc: mptcp@lists.linux.dev, kuba@kernel.org
-Date: Fri, 25 Dec 2026 11:38:17 +0000
-Message-ID: <179819869707.3131.6783949624951678532@kernel.org>
-In-Reply-To: <20261223-mptcp-cmason-fixes-extract1-v2-16-92406df01764@kernel.org>
-References: <20261223-mptcp-cmason-fixes-extract1-v2-16-92406df01764@kernel.org>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	s=k20260515; t=1798201485;
+	bh=NpxMBkFuPI/NwgJPTeSBatiiU89MRRuJqodcxAuT9cQ=;
+	h=From:Subject:Date:To:Cc;
+	b=aXTLvmLF5FT6ON+4iBuMNdGm+CJGfQulpI02lSpbdvmys2NpYaUUqh2/gqHi8O9Hf
+	 sQWaL74D8kT1VpgrDtw5pN6tCXdh0Y8QWkcYqIn631iC+lvAl26urTgtd2AYXRQMtp
+	 lfE+/rgnxJdnHIEIlM6yALxBKrymwwoIf0qNk+GVifVFbCDxjYg3vzHM5tWmIsr8d8
+	 aSNAKxyT6dpJDUyBXR8qwHvcAoPBTNPIyRCt5m3XrEaYCca2rwndJfXQPfs72+UFZc
+	 gjkKcM++kEXEq8pDYSyAyFv4CR9L+dFW/rXC8EtvP8UfpfmVueXwHDuwazkShbff7q
+	 fDYK0enDQar8w==
+From: "Matthieu Baerts (NGI0)" <matttbe@kernel.org>
+Subject: [PATCH mptcp-net v3 00/19] mptcp: misc fixes: extract 1
+Date: Fri, 25 Dec 2026 13:22:04 +0100
+Message-Id: <20261225-mptcp-cmason-fixes-extract1-v3-0-1a7bf2a84b41@kernel.org>
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -61,206 +53,171 @@ List-Unsubscribe: <mailto:mptcp+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAPNfLmsC/42PwQ6CMBBEf8X0bE27QAVP/ofxQMsCVWlJWwmG8
+ O8WuOjFeJzszJudiXh0Gj057SbicNBeWxNFst8R1ZamQaqrqAkwEBwAaNcH1VPVld4aWusRPcU
+ xuFIFTmWal3AUqRQyI5HQO1wdEXAhW9BgINft5J/yhios9MXcah+se62fDHyN/FU6cMooz0VRZ
+ 1xlLJXnOzqDj4N1zVo1wCcs+Q2DCCsgZaKqGY9TvmDzPL8B+z2NGzEBAAA=
+X-Change-ID: 20261222-mptcp-cmason-fixes-extract1-b48a2764b6b5
+To: MPTCP Linux <mptcp@lists.linux.dev>
+Cc: "Matthieu Baerts (NGI0)" <matttbe@kernel.org>, 
+ Tao Cui <cuitao@kylinos.cn>, Quanye Yang <quanyeyang@proton.me>
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=7137; i=matttbe@kernel.org;
+ h=from:subject:message-id; bh=82r03EWI8QQyOZcfPbe5132nyllEHl7pBf2sLcVg5iM=;
+ b=owGbwMvMwCVWo/Th0Gd3rumMp9WSGLL1EirtFM++Mbqs7aW63GPLrZv3Gqp/cBx8uJFfYM3Tr
+ g3fzi736ihlYRDjYpAVU2SRbovMn/m8irfEy88CZg4rE8gQBi5OAZjIgS8Mv9m8NOQvHru450yh
+ +owXu42YqvyPe/Ra2XXufNpowV2SWs/IMOF07vZ1Gvkn1D4Z7Z4T52bbeNqbN+D52SmXOf8LTK9
+ i5QUA
+X-Developer-Key: i=matttbe@kernel.org; a=openpgp;
+ fpr=E8CB85F76877057A6E27F77AF6B7824F4269A073
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issue(s) to consider.
+Here are some fixes extracted from the "mptcp: misc fixes" series which
+got too big: I would like to send these patches to netdev next, so
+adding them here for a first review.
 
-Critical: 0 · High: 2 · Medium: 1 (1) · Low: 0
+- Patches 1-4: when a listener is closed, or gets another congestion
+  control, while clients are connecting to it, do not release its
+  subflow context twice, and do not use a pointer to its ULP or CC ops
+  modified during its copy. And once it is shut down, do not let it get
+  the espintcp ULP during such a copy. The kernel could crash in all
+  these cases. Fixes for v5.7, and v5.6.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+- Patch 5: after a simultaneous connect, reset the MP_JOIN subflows,
+  which could trigger a warning, or make the connection fall back to
+  TCP. A fix for v5.7.
 
-- [High] The fix does not work when msk->mpc_endpoint_id has not been set
-  before the initial subflow is closed, which can happen when the only…
-- [High] The new check in fill_local_laminar_endp() assumes
-  msk->mpc_endpoint_id is in sync with pernet->endp_list, but a new…
-- [Medium] The new ID 0 translation in fill_local_laminar_endp()
-  (net/mptcp/pm_kernel.c:579-580) trusts msk->mpc_endpoint_id, but this…
+- Patch 6: with MSG_PEEK, do not skip data after a partly peeked skb:
+  the peeked data was corrupted. A fix for v6.18.
 
-Pre-existing issues:
-- [Medium] This problem wasn't introduced by this patch, but an endpoint
-  with the 'signal' and 'laminar' flags plus a port is accepted, then…
+- Patches 7-11: about the passive MP_JOIN subflows established while the
+  MPTCP socket is owned by the user: do not fall back, or trigger a
+  warning, because of the data received on them, do not modify their
+  first mapping, do not leak them if the MPTCP socket is closed or
+  disconnected at that time, close them if they have been closed in the
+  meantime, and detach them from the socket when they are refused. Fixes
+  for v6.4, v5.17, and v6.19.
 
---
+- Patch 12: when received data goes past its mapping, do not pass it to
+  the MPTCP socket before a reset, or the part that is not mapped could
+  be read at the wrong place. A fix for v6.12.
 
-mptcp: pm: kernel: laminar: set ID 0 if needed
+- Patch 13: with the userspace PM, and SYN cookies, keep refusing the
+  MP_JOIN SYNs when no daemon is running, also after having failed to
+  create a subflow. A fix for v6.4.
 
-This commit makes fill_local_laminar_endp() use address ID 0 when the
-selected laminar endpoint is the one linked to the initial subflow. Before,
-the endpoint's own ID was used, so the peer saw the same address with two
-different IDs, and the subflow was not closed when the endpoint was removed.
+- Patches 14-16: cap the number of extra subflows with the userspace PM,
+  not to wrap this counter, and tolerate its reset on disconnect: a
+  warning could be triggered when decrementing it. Fixes for v7.3.
 
-> diff --git a/net/mptcp/pm_kernel.c b/net/mptcp/pm_kernel.c
-> index 4b450f543bde8..8d024c35f1d10 100644
-> --- a/net/mptcp/pm_kernel.c
-> +++ b/net/mptcp/pm_kernel.c
-> @@ -575,6 +575,10 @@ fill_local_laminar_endp(struct mptcp_sock *msk, struct mptcp_addr_info *remote,
->  		    local->addr.id != msk->mpc_endpoint_id)
->  			msk->pm.local_addr_used++;
->  
-> +		/* Special case for ID0: set the correct ID */
-> +		if (local->addr.id == msk->mpc_endpoint_id)
-> +			local->addr.id = 0;
-> +
+- Patch 17: on disconnect, reset the ID of the endpoint linked to the
+  initial subflow: when the socket was reused, another endpoint could be
+  taken for this one, and the initial subflow closed when removing it. A
+  fix for v6.0.
 
-[Severity: High]
-Does this condition in fill_local_laminar_endp() still work when
-msk->mpc_endpoint_id has not been set before the initial subflow is closed?
+- Patches 18-19: when a 'laminar' endpoint is used again, do not count
+  it several times if it is also a 'subflow' one, which could trigger a
+  warning when removing it, and use the ID 0 if it is linked to the
+  initial subflow. Fixes for v6.18.
 
-This looks possible when only laminar endpoints are configured, because
-mptcp_pm_kernel_init() does not take them into account:
+Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
+---
+Changes since v4 of "mptcp: misc fixes", also in the patches:
+- Patches 1-2: new, for crashes observed when closing listeners, while
+  testing another patch.
+- Patches 5-6: patches 1 and 4 from v4, with the same code: only notes
+  added under the "---", for comments from Clashiko and Sashiko.
+- Patches 7-8: new, for issues found by review agents.
+- Patch 9: new, Tao Cui's patch, extended to the close() case found by a
+  review agent.
+- Patch 10: new, for an issue found by a review agent.
+- Patch 11: new, for an issue spotted by Sashiko.
+- Patch 12: new, for an issue spotted by Clashiko.
+- Patches 14-16: new, from Tao Cui and Quanye Yang, with how the issues
+  have been found, patch 15 adapted to patch 9, and still decrementing
+  the counter once disconnected (review agent), and patch 16 with the
+  same Fixes tag as patch 14 (review agent).
+- Link to v4: https://patch.msgid.link/20261127-mptcp-cmason-fixes-v4-0-3f393ea8c48d@kernel.org
 
-net/mptcp/pm_kernel.c:mptcp_pm_kernel_init() {
-	...
-	WRITE_ONCE(pm->work_pending,
-		   (!!mptcp_pm_get_endp_subflow_max(msk) &&
-		    subflows_allowed) ||
-		   !!mptcp_pm_get_endp_signal_max(msk));
-	...
-}
+---
+Changes in v3:
+- Patch 2: commit message: mention the other race. (Clashiko)
+- Patch 3: new, for an issue spotted by Clashiko.
+- Patch 5: set the reset reason, and count the subflows closed before
+  being established. (Clashiko)
+- Patch 12: commit message: map_seq in the note for the backports.
+  (Clashiko)
+- Patch 13: new, for an issue spotted by Clashiko and Sashiko.
+- Patch 17: new, for an issue spotted by Clashiko.
+- Patch 19: set mpc_endpoint_id if it was not set yet. (Clashiko)
+- Patches 1, 10, 15-16 and 18: only notes added under the "---".
+- Link to v2: https://patch.msgid.link/20261223-mptcp-cmason-fixes-extract1-v2-0-92406df01764@kernel.org
 
-mptcp_mpc_endpoint_setup() is then normally not called before the first
-ADD_ADDR is received. If the initial subflow has been closed before that,
-its local address can already be cleared, while msk->first is still set:
+Changes in v2:
+- Patch 1: do not modify the context of an IPv6 listener with an IPv4
+  client. (Clashiko, Sashiko)
+- Patch 2: do not read the pointer again if it was not set, and other
+  commit in the note for the backports. (Clashiko)
+- Patch 3: new, for an issue spotted by Clashiko.
+- Patch 4: also reset the subflows closed before being established.
+  (Clashiko, Sashiko)
+- Patch 10: use RCU_INIT_POINTER(), and clearer comment. (Clashiko,
+  Sashiko)
+- Patch 11: commit message: the mapped part is dropped too. (Clashiko)
+- Patch 12: lower the limit by one, not to wrap mptcpi_subflows_total.
+  (Clashiko, Sashiko)
+- Patch 13: take the msk lock before the accounting via Netlink.
+  (Clashiko, Sashiko)
+- Patch 14: check the limit before adding the local address, not to
+  remove a known one. (Clashiko, Sashiko)
+- Patches 15-16: new, for issues found by Sashiko when scanning the
+  MPTCP code.
+- Patches 6, 8, 9: only notes added under the "---".
+- Link to v1: https://patch.msgid.link/20261222-mptcp-cmason-fixes-extract1-v1-0-1869f51c504b@kernel.org
 
-__mptcp_close_ssk()
-  __mptcp_subflow_disconnect()
-    tcp_disconnect()
-      inet_bhash2_reset_saddr()
+---
+Matthieu Baerts (NGI0) (15):
+      mptcp: don't release the listener's context twice
+      tcp: ulp: fix torn ops when cloning a listener
+      tcp: ulp: deny espintcp on a former listener
+      tcp: fix torn CC ops when cloning a listener
+      mptcp: reset MP_JOIN subflows on simult connect
+      mptcp: fix MSG_PEEK after a partly peeked skb
+      mptcp: forbid fallback when queuing an MP_JOIN
+      mptcp: keep mapping when flushing the join list
+      mptcp: close subflows closed while in the join list
+      mptcp: detach refused MP_JOIN subflows from the socket
+      mptcp: don't pass unmapped data before a reset
+      mptcp: pm: userspace: don't set accept_subflow
+      mptcp: pm: reset MPC endpoint ID on disconnect
+      mptcp: pm: kernel: laminar: count used endp once
+      mptcp: pm: kernel: laminar: set ID 0 if needed
 
-mptcp_mpc_endpoint_setup() then looks up the any-address, finds no endpoint
-and leaves mpc_endpoint_id at 0. It still sets
-MPTCP_PM_MPC_ENDPOINT_ACCOUNTED, so the lookup is not retried.
+Quanye Yang (1):
+      mptcp: pm: userspace: cap extra_subflows on Netlink subflow creation
 
-For example, take a server with a wildcard listener and one laminar endpoint
-(ID 1) on the address used by the connection:
+Tao Cui (3):
+      mptcp: close the subflows from the join list
+      mptcp: pm: bound extra_subflows admission on userspace PM
+      mptcp: pm: tolerate extra_subflows reset on disconnect
 
-  - the client adds a second subflow to the same server address, which has
-    local ID 0 on the server
-  - the initial subflow is reset
-  - the client sends its first ADD_ADDR on the second subflow
+ net/ipv4/inet_connection_sock.c |  6 ++++
+ net/ipv4/tcp_ulp.c              |  7 ++--
+ net/mptcp/options.c             |  9 +++++
+ net/mptcp/pm.c                  | 12 +++++--
+ net/mptcp/pm_kernel.c           | 24 ++++++++++---
+ net/mptcp/pm_userspace.c        | 25 ++++++++-----
+ net/mptcp/protocol.c            | 79 +++++++++++++++++++++++++++++++----------
+ net/mptcp/protocol.h            | 14 ++++++--
+ net/mptcp/subflow.c             | 25 ++++++++++++-
+ 9 files changed, 161 insertions(+), 40 deletions(-)
+---
+base-commit: 1edf99fef247efe4253b43252a37d28598d61031
+base-tree: https://github.com/multipath-tcp/mptcp_net-next.git t/upstream
+change-id: 20261222-mptcp-cmason-fixes-extract1-b48a2764b6b5
 
-Here the new check compares 1 with 0, and the subflow is created with ID 1
-from the initial subflow's address. When the endpoint is removed, only ID 1
-is used, so the subflow with ID 0 stays established. Isn't that the issue
-described in the commit message?
+Best regards,
+--  
+Matthieu Baerts (NGI0) <matttbe@kernel.org>
 
-Could the endpoint address be compared with the initial local address stored
-in the msk instead, as done in mptcp_pm_get_local_id() and
-mptcp_nl_add_subflow_or_signal_addr()? That would not depend on msk->first.
-
-[Severity: High]
-Can fill_local_laminar_endp() also see a new endpoint before
-msk->mpc_endpoint_id has been updated for this msk?
-
-mptcp_pm_nl_append_new_local_addr() publishes the entry in endp_list under
-pernet->lock. mpc_endpoint_id is only updated later, under each msk's lock,
-when mptcp_nl_add_subflow_or_signal_addr() iterates over the sockets:
-
-		if (mptcp_addresses_equal(addr, &mpc_addr, addr->port))
-			msk->mpc_endpoint_id = addr->id;
-
-Suppose the endpoint linked to the initial subflow is removed, which closes
-this subflow and resets mpc_endpoint_id to 0, while another subflow keeps
-the connection alive. The same address is then added again as a laminar
-endpoint with ID 5:
-
-CPU0
-mptcp_pm_nl_add_addr_doit()
-  mptcp_pm_nl_append_new_local_addr()
-    list_add_tail_rcu(&entry->list, &pernet->endp_list);
-
-CPU1
-mptcp_worker() handles an ADD_ADDR for this msk
-  mptcp_mpc_endpoint_setup()
-    returns early, MPTCP_PM_MPC_ENDPOINT_ACCOUNTED is already set
-  fill_local_laminar_endp()
-    compares 5 with 0, the subflow is created with ID 5
-
-CPU0
-  mptcp_nl_add_subflow_or_signal_addr()
-    msk->mpc_endpoint_id = 5
-
-When the endpoint is removed later, mptcp_endp_get_local_id() returns 0, so
-mptcp_pm_rm_subflow() looks for ID 0. Does the subflow with ID 5 then stay
-established?
-
-If the endpoint also has the subflow flag, local_addr_used is incremented
-here too, but not decremented at the removal because ID 0 is used there.
-
-Comparing the endpoint address with the msk's initial local address would
-also avoid depending on when mpc_endpoint_id is updated.
-
-[Severity: Medium]
-Can msk->mpc_endpoint_id be a leftover from a previous connection when
-fill_local_laminar_endp() uses it here?
-
-mptcp_disconnect() calls mptcp_pm_data_reset(), but mpc_endpoint_id is a
-direct member of struct mptcp_sock and neither function resets it. After a
-reconnect, mptcp_mpc_endpoint_setup() only writes it when an endpoint matches
-the new initial address:
-
-net/mptcp/pm_kernel.c:mptcp_mpc_endpoint_setup() {
-	...
-	entry = __lookup_addr(pernet, &mpc_addr);
-	if (entry) {
-		__clear_bit(entry->addr.id, msk->pm.id_avail_bitmap);
-		msk->mpc_endpoint_id = entry->addr.id;
-	...
-}
-
-The sequence would be:
-
-  - a socket connects from address A, linked to laminar endpoint ID X
-  - it is disconnected with connect(AF_UNSPEC), then reconnected from
-    address B, which has no endpoint
-  - the initial subflow (ID 0, address B) is closed, while another subflow
-    with a non-zero local ID keeps the connection alive
-  - an ADD_ADDR is received, and endpoint X is selected here
-
-The ID is then changed from X to 0, and the peer sees ID 0 used for address
-A, although ID 0 is address B on this connection. Before this patch, ID X was
-sent, which was correct in this case.
-
-The missing reset is older than this patch, but the wrong ID sent by the
-laminar path is new. Should mpc_endpoint_id be reset on disconnect, or when
-no endpoint matches in mptcp_mpc_endpoint_setup()? Comparing the endpoint
-address with the msk's initial local address would avoid this as well.
-
->  		msk->pm.extra_subflows++;
->  		found = 1;
->  		break;
-
-[Severity: Medium]
-This is a pre-existing issue, not introduced by this patch, but can
-fill_local_laminar_endp() stop here on an endpoint with a port that can't be
-used as the source of a new subflow?
-
-An endpoint with the signal and laminar flags plus a port is accepted by
-mptcp_pm_nl_add_addr_doit(), because address_use_port() doesn't look at the
-laminar flag:
-
-	return (entry->flags &
-		(MPTCP_PM_ADDR_FLAG_SIGNAL | MPTCP_PM_ADDR_FLAG_SUBFLOW)) ==
-		MPTCP_PM_ADDR_FLAG_SIGNAL;
-
-A listening socket is then created on this address and port. When an ADD_ADDR
-is received, fill_local_laminar_endp() copies the address with its port:
-
-		local->addr = entry->addr;
-
-kernel_bind() in __mptcp_subflow_connect() then uses the address and port
-already owned by the endpoint's listener, and fails with -EADDRINUSE.
-
-Endpoints with a port are added at the head of endp_list, and the loop stops
-at the first match. Other usable laminar endpoints of the same family are
-then not tried, and no subflow is created for the announced address.
-
-Should the validation reject the laminar flag with a port, or should
-fill_local_laminar_endp() skip such entries or clear the port?
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261223-mptcp-cmason-fixes-extract1-v2-0-92406df01764%40kernel.org
