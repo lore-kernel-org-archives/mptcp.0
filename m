@@ -1,71 +1,70 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798176367;
-	b=DfOUcrb7jFr8/EY3rp0ZdOOsfkCd1Q1mUB2P8q0UcNKs+cSuGQ/NKFnw8GwXSvyhvxPc
-	 Dy9rkC2dN37P5h//sAp0sWoTASsxIIka8VIy5Vx+tLgrz/Gq8CIBsHQ9o2VSP8E1sUkNr
-	 /AdBEZo0S9DuQGBaaTXgEKUBnaFe0x53915QLEy+wy3DqM0/udqzN9UlINJPHIftAHyc0
-	 oyzr8B0WvLSg6C3lNR+/ntgRofpaHEnDTaYkytCbNT7d4Al+QZ2IQp4r/3jlagI4aXR/n
-	 MkLbKieXQrLU6a2z7U7mBBHJbQb8GXfPIUmTWYCeVkJhGf2n/rX9DRs5E+4VBLglhZA==
+	b=GPNmCcdtdXn3id9++CQ4xdm0nfBl/FlrWhC7UdQ0gLoMb5UzwXR/cPv4i5k1W6LO4NYR
+	 baLrJnIsjeGRwkC8neNYTVsOosesWPPKWXPzvy2OkNdm+Rg+yR2ngdgPI3LLxm1VXYP/W
+	 J9MyilSc3be/QUKXs89iDDI0jgC0ZDQfi4mcheZVEtNbylUVLQrkiJVAs3THofipcmDk+
+	 FG3Z4S4izVEOBGtG2np+Yv/GbWDIwNaQ2w2pPXwIco2P3Z1m7fewMPT7fmKem3FQAQt3M
+	 l3QEp8qGXvHhJfhJ4x4MVFPB9CWlj+NACWoVM988tkfKUz16fvP6lN77lKy7TB5rNqw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798176367;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:Subject:Date:
-	 Message-Id:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
-	bh=FpC+G/NNKHQGTCQDxLIY9Nyhd9M6SAyTg4E+iBz1WSY=;
-	b=xmjhNvlGwIzB0uTUyZjbrE/ysvcCfDWUSsFaowKq/dtYvl1mU1VUwP0wh7WXa55ux4x6
-	 fr+WTPSBC7cx4L62K1TprBPmW34Jf71O1cungsUmWFa/yhPtS6NO6GSK/qNIixM19Q+Pm
-	 JNJN3ZhCEtwXtIArr8pBAtDuta4pFPFQAacRNO0fA/tFDk0TLFoyYRWXJNP+jJTW2yPk/
-	 /evx7NzJ86ZxnOeZq5nHGy2FK99Fpa/iCiAa+9dF9hU9mZUVdnjNyChRGkVRzhYYf/uXv
-	 FOqiPSWzD2vQYuYs1lhWSOYWSg+FCXwCSfyPEPg6NpfibfArRnXpGna+AuzG11hMhcw==
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:Date:Subject:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
+	 References:In-Reply-To:To:Cc:X-Mailer;
+	bh=t5LdNUuuwiorJRkW8qxfQPiMG8SjtGK59xhAiVxkgcU=;
+	b=ih5qvFDInwM9N6OaTruXjaqWwS9ul6sKHaHcLA3TqKIu4ynSutxUE9EzLvURQ6SFYr51
+	 ZqYeMuB9sJr+ugB693ZA7swjJbbIcVy7rFBJex78LQwXZK5r/6RdaDgAYyDvoT35PDQWP
+	 3cgVKsu4Ey02cjRX5DA7Ao3cV/mi2T2mK0tBPQ8D4FRiayTf2OJOJ2i/FKKQ5uefbzKgk
+	 NpFWyssG+d0Y0WL8oj1VSPsA7DSqLIuHdEY2dHihdclRu8BJ96BBmnKxxt8+iDzlZnCgW
+	 qJ3WvBSDk/SZuSwaOGgH4N11MDDMNRzpqS9IsOClsJYpd85EuK7buiOPf4QFyhAqqnA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=IzvrWGBD;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FVGpHO96;
 	arc=none smtp.remote-ip=192.198.163.9
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.9])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0374B606A31A
-	for <mptcp@lists.linux.dev>; Fri, 25 Dec 2026 05:26:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0374B606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0FB38606A322
+	for <mptcp@lists.linux.dev>; Fri, 25 Dec 2026 05:26:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0FB38606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=IzvrWGBD
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FVGpHO96
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798176366; x=1829712366;
-  h=from:subject:date:message-id:mime-version:
-   content-transfer-encoding:to:cc;
-  bh=FpC+G/NNKHQGTCQDxLIY9Nyhd9M6SAyTg4E+iBz1WSY=;
-  b=IzvrWGBDqgBAFIM1EYi7xBx4ugDxW9IU6lVPJ2LUobJ9ALpkfWxhNVIQ
-   yrHofdpj1n7ALwI7wx7O64ij9mghFxAwJ8CXopzSZh+IGWV6FAI7FJ95z
-   pDte7/j64M/EPTGBjJM+iXNfitKSMrC9b3lIe5pBTPk+R/Oz1D8x69zpQ
-   ECRcaa62PAKvXF3kmR9TJu7J5pO7xNgfmlaQnOA3GXmP17zSAUFku8ZpA
-   Zjn4x+s4nASVTCJhUu0Lf+og5V37biLzzuxZUVTHCaSL29aLIMvyNDHCv
-   JeaNtLdgHiEFVUiECRhF0BllU55lRZiRtZl6T7gquRDeQYBTSYIGv5a6l
-   w==;
-X-CSE-ConnectionGUID: AIzhFCSwSVe5WjZk0GsRGw==
-X-CSE-MsgGUID: oOcDqMV/Ttmlol7EUryoYQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,12006"; a="7133967"
+  t=1798176367; x=1829712367;
+  h=from:date:subject:mime-version:content-transfer-encoding:
+   message-id:references:in-reply-to:to:cc;
+  bh=t5LdNUuuwiorJRkW8qxfQPiMG8SjtGK59xhAiVxkgcU=;
+  b=FVGpHO96GHMDSsAiIg7Qq0de92qfqQbZUXKEo09CEsPzdJiblejJ9Cel
+   5Q2FRRmlpnZW2f3uTr6XiYe5qTML/Hy+gG3rdXdig3E//dDtQ5G18XoNn
+   TB6YyZp6qZDwc6y0FnGk6ZyRRHEyjZm7kibIDyiuoVEGwJE/cGRPpPDWX
+   YFzVRrngd+XonlaTSOLT7qAxiktQmvbuXKfNf7MciQLN+m7n8pjjegjix
+   iJitB9FzJwgaWIGkrFKjqPg1szPJ6ax5qhq746VXMzUq4scfsGoKnovJf
+   50Nf+nnaDlwS5+gaeumMKp2Ap+x0p5tOtg9ED8h2gH3QLIFLQfTlFOTVt
+   Q==;
+X-CSE-ConnectionGUID: aBwNmAx0S2WTdBTCEKRVMw==
+X-CSE-MsgGUID: zJbDLPDCR3aCUbB2fr3Csg==
+X-IronPort-AV: E=McAfee;i="6800,10657,12006"; a="7133977"
 X-IronPort-AV: E=Sophos;i="6.29,125,1794902400"; 
-   d="scan'208";a="7133967"
+   d="scan'208";a="7133977"
 Received: from fmviesa012.fm.intel.com ([10.60.135.152])
-  by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 24 Dec 2026 21:26:05 -0800
-X-CSE-ConnectionGUID: lAC0SfNoSnaajHKY2jp7Vw==
-X-CSE-MsgGUID: Hs41CxjUTAS8qt1Q7Gehew==
+  by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 24 Dec 2026 21:26:07 -0800
+X-CSE-ConnectionGUID: +FU9Yn+fSnGxgV76rkB7IQ==
+X-CSE-MsgGUID: hF876SjiRv2/WL28WSSElA==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,125,1794902400"; 
-   d="scan'208";a="21324273"
+   d="scan'208";a="21324278"
 Received: from timelab-spr11.jf.intel.com ([10.166.4.187])
   by fmviesa012.fm.intel.com with ESMTP; 24 Dec 2026 21:26:05 -0800
 From: Christopher S M Hall <christopher.s.hall@intel.com>
-Subject: [PATCH RFC net-next 00/10] Add support for software timestamping
- using auxiliary clocks
-Date: Fri, 25 Dec 2026 05:12:29 +0000
-Message-Id: <20261225-auxclock_v3_netnext-v1-0-c90526c21bd4@intel.com>
+Date: Fri, 25 Dec 2026 05:12:30 +0000
+Subject: [PATCH RFC net-next 01/10] net: skbuff: Check skb_clone() result
+ in __skb_tstamp_tx()
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -77,10 +76,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAD37LWsC/yWMQQqDMBBFryKzNtCMRqRbwQO4LUXSOG3HlliSK
- AHx7k3a5fu8/3bw5Jg8nIsdHG3sebEJZFmAeWr7IMFTYsATNhJRCb1G817Ma9yq0VKwFIOoVVs
- 3UlWTbhHS8+PozvFXvcDQd3lLrsgyXP+CX28zmZDbcBxfhsrMKogAAAA=
-X-Change-ID: 20261225-auxclock_v3_netnext-45846153da82
+Message-Id: <20261225-auxclock_v3_netnext-v1-1-c90526c21bd4@intel.com>
+References: <20261225-auxclock_v3_netnext-v1-0-c90526c21bd4@intel.com>
+In-Reply-To: <20261225-auxclock_v3_netnext-v1-0-c90526c21bd4@intel.com>
 To: "David S. Miller" <davem@davemloft.net>, 
  Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, 
  Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>, 
@@ -99,158 +97,35 @@ Cc: linux-kernel@vger.kernel.org, mptcp@lists.linux.dev,
  Christopher S M Hall <christopher.s.hall@intel.com>
 X-Mailer: b4 0.15.2
 
-Please provide feedback on the proposed socket interface and
-timestamp implementation. The patchset adds support for
-software timestamping using auxiliary clocks. The primary users
-are time synchronization daemons like PTP4L or Chrony.
+In __skb_tstamp_tx(), skb_clone(orig_skb, GFP_ATOMIC) can return NULL
+under memory pressure. Commit 50749f2dd685 ("tcp/udp: Fix memleaks of
+sk and zerocopy skbs with TX timestamp.") added a call to
+skb_orphan_frags_rx() immediately after skb_clone(), ahead of the
+existing NULL check. Because skb_orphan_frags_rx() dereferences skb via
+skb_zcopy(), a failed clone triggers a NULL pointer dereference.
 
-POSIX auxiliary clocks (CLOCK_AUX0..CLOCK_AUX7) allow user space to
-maintain independent time bases. AUX clocks are unrelated to
-CLOCK_REALTIME and use an independent timekeeper.  Auxiliary
-time-bases are typically used with PTP and propagated using a
-non-default (!=0) PTP/gPTP domain.  The PHC interface currently
-supports AUX clocks with hardware timestamping, but software
-timestamping with AUX clocks is not supported.  The standard API for
-software timestamps generated via SO_TIMESTAMPING, SO_TIMESTAMP[NS],
-SIOCGSTAMP[NS], and PF_PACKET rings support CLOCK_REALTIME only.
+Check that skb is non-NULL before calling skb_orphan_frags_rx().
 
-This series adds SOF_TIMESTAMPING_BIND_CLOCKID and struct
-so_timestamping_clockid to bind a socket's software timestamps to
-CLOCK_REALTIME or one of CLOCK_AUX0..CLOCK_AUX7:
+Fixes: 50749f2dd685 ("tcp/udp: Fix memleaks of sk and zerocopy skbs with TX timestamp.")
+Signed-off-by: Christopher S M Hall <christopher.s.hall@intel.com>
+---
+ net/core/skbuff.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-- Ingress capture: Because the destination socket is not yet known when
-  a packet enters the stack, swtstamp_set() (guarded by a dedicated
-  static key, swtstamp_needed_key) records a 60-bit clocksource cycle
-  counter and 4-bit clocksource ID in skb->swtstamp via the new
-  ktime_get_system_counterval() helper.
-- Snapshot history and static key hysteresis: Active target clocks
-  maintain two rolling system_time_snapshot entries refreshed every
-  125 ms by delayed work. Acquiring an existing clock reference and
-  releasing one are lock-free. swtstamp_needed_key is disabled only
-  after two consecutive idle periods to prevent static key patching
-  churn across short-lived sockets, and bound sockets do not enable
-  netstamp_needed_key.
-- Per-socket conversion and strict clock isolation: Once a packet
-  reaches an exclusively owned receive path (IPv4/IPv6 TCP, UDP, MPTCP,
-  RAW, and AF_PACKET recvmsg/RX_RING), skb->swtstamp is converted into
-  sk->sk_swtstamp_clockid via get_device_system_crosststamp(). Transmit
-  software timestamps (including PF_PACKET TX_RING zerocopy completions)
-  and missing-timestamp fallbacks read the bound clock directly. If
-  conversion fails (e.g. an AUX clock was disabled or the system
-  clocksource changed), no timestamp is reported; a bound socket never
-  falls back to another clock.
+diff --git a/net/core/skbuff.c b/net/core/skbuff.c
+index 5562950060c8..d1fb82f80bc1 100644
+--- a/net/core/skbuff.c
++++ b/net/core/skbuff.c
+@@ -6200,7 +6200,7 @@ void __skb_tstamp_tx(struct sk_buff *orig_skb,
+ 	} else {
+ 		skb = skb_clone(orig_skb, GFP_ATOMIC);
+ 
+-		if (skb_orphan_frags_rx(skb, GFP_ATOMIC)) {
++		if (skb && skb_orphan_frags_rx(skb, GFP_ATOMIC)) {
+ 			kfree_skb(skb);
+ 			return;
+ 		}
 
-struct sk_buff layout on x86_64:
-  skb->swtstamp sits at offset 184 (end of cacheline 2) with no added
-  holes; struct sk_buff grows from 232 to 240 bytes (4 cachelines),
-  struct skb_shared_info remains 320 bytes, and struct sk_buff_fclones
-  grows from 472 to 488 bytes (8 cachelines).
-
-Series structure:
-  Patch 1 fixes a pre-existing NULL dereference on skb_clone() failure
-    in __skb_tstamp_tx().
-  Patch 2 adds ktime_get_system_counterval() in kernel/time/.
-  Patches 3-5 add skb->swtstamp capture, the per-clock snapshot registry
-    and crosststamp conversion, and centralized netstamp key accounting.
-  Patch 6 introduces the SOF_TIMESTAMPING_BIND_CLOCKID UAPI, socket
-    lifecycle handling, and TX software timestamping.
-  Patches 7-8 wire up AF_INET/AF_INET6 (TCP, UDP, MPTCP, RAW) and
-    AF_PACKET (recvmsg, TPACKET_V1..V3 RX_RING, TX_RING).
-  Patches 9-10 add documentation and kselftests.
-
-Christopher S M Hall (10):
-  net: skbuff: Check skb_clone() result in __skb_tstamp_tx()
-  timekeeping: Add ktime_get_system_counterval()
-  net: Capture system counter in sk_buff for software timestamps
-  net: Add clock registry and counter conversion for software timestamps
-  net: sock: Centralize netstamp static key accounting
-  net: Add SOF_TIMESTAMPING_BIND_CLOCKID socket option and TX support
-  inet: Support SOF_TIMESTAMPING_BIND_CLOCKID on TCP, UDP, MPTCP, and
-    RAW
-  packet: Support SOF_TIMESTAMPING_BIND_CLOCKID
-  docs: net: Document SOF_TIMESTAMPING_BIND_CLOCKID
-  selftests: net: Add SOF_TIMESTAMPING_BIND_CLOCKID tests
-
- Documentation/networking/packet_mmap.rst      |   13 +
- Documentation/networking/timestamping.rst     |   40 +
- include/linux/netdevice.h                     |   17 +
- include/linux/skbuff.h                        |   14 +
- include/linux/timekeeping.h                   |    5 +-
- include/net/sock.h                            |   76 +-
- include/uapi/linux/net_tstamp.h               |   19 +-
- kernel/time/timekeeping.c                     |   17 +
- net/core/dev.c                                |  258 +++
- net/core/gro.c                                |    3 +
- net/core/skbuff.c                             |   43 +-
- net/core/sock.c                               |  229 +-
- net/ethtool/common.c                          |    1 +
- net/ipv4/raw.c                                |    1 +
- net/ipv4/tcp_ipv4.c                           |    2 +
- net/ipv4/udp.c                                |    1 +
- net/ipv6/raw.c                                |    1 +
- net/ipv6/tcp_ipv6.c                           |    2 +
- net/ipv6/udp.c                                |    1 +
- net/mptcp/sockopt.c                           |   17 +-
- net/packet/af_packet.c                        |   86 +-
- net/socket.c                                  |   12 +-
- tools/testing/selftests/net/.gitignore        |    1 +
- tools/testing/selftests/net/Makefile          |    1 +
- tools/testing/selftests/net/config            |    1 +
- .../net/so_timestamping_bind_clockid.c        | 1841 +++++++++++++++++
- 26 files changed, 2612 insertions(+), 90 deletions(-)
- create mode 100644 tools/testing/selftests/net/so_timestamping_bind_clockid.c
-
-base-commit: 52ea7895c537e60cb3b6e15831ab729d3f9fac2e
 -- 
 2.34.1
-
-Signed-off-by: Christopher S M Hall <christopher.s.hall@intel.com>
-
----
-Christopher S M Hall (10):
-      net: skbuff: Check skb_clone() result in __skb_tstamp_tx()
-      timekeeping: Add ktime_get_system_counterval()
-      net: Capture system counter in sk_buff for software timestamps
-      net: Add clock registry and counter conversion for software timestamps
-      net: sock: Centralize netstamp static key accounting
-      net: Add SOF_TIMESTAMPING_BIND_CLOCKID socket option and TX support
-      inet: Support SOF_TIMESTAMPING_BIND_CLOCKID on TCP, UDP, MPTCP, and RAW
-      packet: Support SOF_TIMESTAMPING_BIND_CLOCKID
-      docs: net: Document SOF_TIMESTAMPING_BIND_CLOCKID
-      selftests: net: Add SOF_TIMESTAMPING_BIND_CLOCKID tests
-
- Documentation/networking/packet_mmap.rst           |   13 +
- Documentation/networking/timestamping.rst          |   40 +
- include/linux/netdevice.h                          |   17 +
- include/linux/skbuff.h                             |   14 +
- include/linux/timekeeping.h                        |    5 +-
- include/net/sock.h                                 |   76 +-
- include/uapi/linux/net_tstamp.h                    |   19 +-
- kernel/time/timekeeping.c                          |   17 +
- net/core/dev.c                                     |  258 +++
- net/core/gro.c                                     |    3 +
- net/core/skbuff.c                                  |   43 +-
- net/core/sock.c                                    |  229 ++-
- net/ethtool/common.c                               |    1 +
- net/ipv4/raw.c                                     |    1 +
- net/ipv4/tcp_ipv4.c                                |    2 +
- net/ipv4/udp.c                                     |    1 +
- net/ipv6/raw.c                                     |    1 +
- net/ipv6/tcp_ipv6.c                                |    2 +
- net/ipv6/udp.c                                     |    1 +
- net/mptcp/sockopt.c                                |   17 +-
- net/packet/af_packet.c                             |   86 +-
- net/socket.c                                       |   12 +-
- tools/testing/selftests/net/.gitignore             |    1 +
- tools/testing/selftests/net/Makefile               |    1 +
- tools/testing/selftests/net/config                 |    1 +
- .../selftests/net/so_timestamping_bind_clockid.c   | 1841 ++++++++++++++++++++
- 26 files changed, 2612 insertions(+), 90 deletions(-)
----
-base-commit: 52ea7895c537e60cb3b6e15831ab729d3f9fac2e
-change-id: 20261225-auxclock_v3_netnext-45846153da82
-
-Best regards,
---  
-Christopher S M Hall <christopher.s.hall@intel.com>
 
