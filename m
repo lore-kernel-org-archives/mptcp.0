@@ -1,58 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798158464;
-	b=O6FSDfC0kUhjUiPGdXt3wE0ePSCz9/hZ/1I7h2XuIqP+HYpZ3caOUPqjKVGUSpnVZttI
-	 aIREt4GI554VDalwhhz5V5mWruBJDQSvxumNsrGevauSARp+69v4Za2FmiFPSCKFdoj+V
-	 7g8jC7oEbQCTvH+/mJJBdQjHoOyAUYkaP+vh12+x2kfgAsAJrKuNFTyOBJaEkTam8GmZ2
-	 i5Ef1EdCtLr9KCjgAacQtS68AtWpn7Pz89wvT4c49vM5LHRp/wqBuwiZyfuyg26BEnOTj
-	 u8PJYTftaXRXa70czmDFaicWRAOeilIBTQAC+zjR1MFDCZHEK30+eUKvNiXfcLoc1tA==
+	t=1798176367;
+	b=DfOUcrb7jFr8/EY3rp0ZdOOsfkCd1Q1mUB2P8q0UcNKs+cSuGQ/NKFnw8GwXSvyhvxPc
+	 Dy9rkC2dN37P5h//sAp0sWoTASsxIIka8VIy5Vx+tLgrz/Gq8CIBsHQ9o2VSP8E1sUkNr
+	 /AdBEZo0S9DuQGBaaTXgEKUBnaFe0x53915QLEy+wy3DqM0/udqzN9UlINJPHIftAHyc0
+	 oyzr8B0WvLSg6C3lNR+/ntgRofpaHEnDTaYkytCbNT7d4Al+QZ2IQp4r/3jlagI4aXR/n
+	 MkLbKieXQrLU6a2z7U7mBBHJbQb8GXfPIUmTWYCeVkJhGf2n/rX9DRs5E+4VBLglhZA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798158464;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=IAGeZ5bCT8E9t0zAlQFM5zJSa1sdu61rf9w7EQtYRos=;
-	b=kFtWHi5+3DgGXuC9BbOgZDjNt97teG5jTQwSog3FuD3yCF0UllibMCfuGmDCsAW9+Hxl
-	 +dN0vbOZyZNzbeP1I4HBsQl+xI7EQ9X2YaBjA9FGUYt1YaleSTIQCOae8DgSFfCyQp5Ai
-	 kYdKG46yhnWdgvPw+TBvP8p9O4EX+dfVAe49YkQbWdyOTymJZ6k5KKtmlv5dJ5hkhzt40
-	 CqBRxkpgA0eN8pB86+QiXh/QMPt/MVykkqnwxlBstrG9cbn6m7OZSYTWyUG+sdlP5ZV0W
-	 fukjj0nxIes2FHb5A6gzJNkQ8DX04Gm8FJtMZcKh6Oxx7Jzzdihq3aLN9/CYjekMbtA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798176367;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:Subject:Date:
+	 Message-Id:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=FpC+G/NNKHQGTCQDxLIY9Nyhd9M6SAyTg4E+iBz1WSY=;
+	b=xmjhNvlGwIzB0uTUyZjbrE/ysvcCfDWUSsFaowKq/dtYvl1mU1VUwP0wh7WXa55ux4x6
+	 fr+WTPSBC7cx4L62K1TprBPmW34Jf71O1cungsUmWFa/yhPtS6NO6GSK/qNIixM19Q+Pm
+	 JNJN3ZhCEtwXtIArr8pBAtDuta4pFPFQAacRNO0fA/tFDk0TLFoyYRWXJNP+jJTW2yPk/
+	 /evx7NzJ86ZxnOeZq5nHGy2FK99Fpa/iCiAa+9dF9hU9mZUVdnjNyChRGkVRzhYYf/uXv
+	 FOqiPSWzD2vQYuYs1lhWSOYWSg+FCXwCSfyPEPg6NpfibfArRnXpGna+AuzG11hMhcw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="XsAbvo/k";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=IzvrWGBD;
+	arc=none smtp.remote-ip=192.198.163.9
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.9])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A91E606A31A
-	for <mptcp@lists.linux.dev>; Fri, 25 Dec 2026 00:27:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0374B606A31A
+	for <mptcp@lists.linux.dev>; Fri, 25 Dec 2026 05:26:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0374B606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XsAbvo/k
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BF9181F000D9;
-	Fri, 25 Dec 2026 00:27:43 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798158464;
-	bh=IAGeZ5bCT8E9t0zAlQFM5zJSa1sdu61rf9w7EQtYRos=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=XsAbvo/kF1WplzOqVPOzz3DaNULKh41MN9xhNKG60C6jyF8CsDauDQiS7vC07PFxX
-	 mE8Cu4s4w/FIOEZVa44cSKzA4UhjdefIZlJZIIpWGQbgCrUzBeyl9rliiw8sGbsKVx
-	 0UFyE/fX2VRQMbzwLt2/WrriHvfG1u8FID3ccaGvWdDnbCsm6WrhGYh5j2afOKBYW9
-	 NlTzDYsHeKra8LuBs3V35oLe5fZWCsd4256X4aR0LZbi1V0vu2GS68nAUfKW5WYN8h
-	 zMoSlVkoesNO8Jevw5fLSh8JE55Xyd1Ja3a2oCPIgauDUGw+3tYh9FHuRNp64NG5QN
-	 S7rRo2gplggHA==
-Subject: Re: [PATCH mptcp-next v7 8/9] mptcp: pm: kernel: no RM_ADDR after a
- disconnect
-From: netdev-bot+sashiko@kernel.org
-To: matttbe@kernel.org
-Cc: mptcp@lists.linux.dev, chenguang.zhao@linux.dev, gang.yan@linux.dev,
- kuba@kernel.org
-Date: Fri, 25 Dec 2026 00:27:43 +0000
-Message-ID: <179815846336.3131.11036529064626898714@kernel.org>
-In-Reply-To: <20261223-mptcp-reset-mpj-early-v7-8-b2675bf64324@kernel.org>
-References: <20261223-mptcp-reset-mpj-early-v7-8-b2675bf64324@kernel.org>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=IzvrWGBD
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798176366; x=1829712366;
+  h=from:subject:date:message-id:mime-version:
+   content-transfer-encoding:to:cc;
+  bh=FpC+G/NNKHQGTCQDxLIY9Nyhd9M6SAyTg4E+iBz1WSY=;
+  b=IzvrWGBDqgBAFIM1EYi7xBx4ugDxW9IU6lVPJ2LUobJ9ALpkfWxhNVIQ
+   yrHofdpj1n7ALwI7wx7O64ij9mghFxAwJ8CXopzSZh+IGWV6FAI7FJ95z
+   pDte7/j64M/EPTGBjJM+iXNfitKSMrC9b3lIe5pBTPk+R/Oz1D8x69zpQ
+   ECRcaa62PAKvXF3kmR9TJu7J5pO7xNgfmlaQnOA3GXmP17zSAUFku8ZpA
+   Zjn4x+s4nASVTCJhUu0Lf+og5V37biLzzuxZUVTHCaSL29aLIMvyNDHCv
+   JeaNtLdgHiEFVUiECRhF0BllU55lRZiRtZl6T7gquRDeQYBTSYIGv5a6l
+   w==;
+X-CSE-ConnectionGUID: AIzhFCSwSVe5WjZk0GsRGw==
+X-CSE-MsgGUID: oOcDqMV/Ttmlol7EUryoYQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,12006"; a="7133967"
+X-IronPort-AV: E=Sophos;i="6.29,125,1794902400"; 
+   d="scan'208";a="7133967"
+Received: from fmviesa012.fm.intel.com ([10.60.135.152])
+  by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 24 Dec 2026 21:26:05 -0800
+X-CSE-ConnectionGUID: lAC0SfNoSnaajHKY2jp7Vw==
+X-CSE-MsgGUID: Hs41CxjUTAS8qt1Q7Gehew==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,125,1794902400"; 
+   d="scan'208";a="21324273"
+Received: from timelab-spr11.jf.intel.com ([10.166.4.187])
+  by fmviesa012.fm.intel.com with ESMTP; 24 Dec 2026 21:26:05 -0800
+From: Christopher S M Hall <christopher.s.hall@intel.com>
+Subject: [PATCH RFC net-next 00/10] Add support for software timestamping
+ using auxiliary clocks
+Date: Fri, 25 Dec 2026 05:12:29 +0000
+Message-Id: <20261225-auxclock_v3_netnext-v1-0-c90526c21bd4@intel.com>
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -62,314 +75,182 @@ List-Unsubscribe: <mailto:mptcp+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-
-Thank you for your contribution! Sashiko AI review found 4 potential
-issue(s) to consider.
-
-Critical: 0 · High: 2 · Medium: 2 (2) · Low: 0
-
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [High] The patch re-checks `fully_established` and the token under the
-  msk lock in only two loops.
-- [High] mptcp_nl_remove_id_zero_address() (net/mptcp/pm_kernel.c) still
-  reads and compares the msk local address before lock_sock(), and…
-- [Medium] The new `goto unlock` in
-  mptcp_nl_remove_subflow_and_signal_addr() (net/mptcp/pm_kernel.c) also…
-- [Medium] mptcp_nl_add_subflow_or_signal_addr() (net/mptcp/pm_kernel.c)
-  has the same check-before-lock pattern and gets no re-check.
-
-Pre-existing issues:
-- [Medium] This problem wasn't introduced by this patch, but the
-  userspace PM has the same race for the ID 0 removal.
-- [Medium] This problem wasn't introduced by this patch, but the endpoint
-  removal loops can skip an established connection when the one being…
-
---
-
-mptcp: pm: kernel: no RM_ADDR after a disconnect
-
-This commit makes two endpoint removal loops of the in-kernel PM check again,
-once the msk lock is held, that the connection is still fully established and
-still has the same token. This avoids queuing an RM_ADDR on a connection that
-was disconnected, or replaced by a new one, while waiting for the lock.
-
-> Once the lock is held, check again that the connection is still fully
-> established, and that it is the same one, thanks to its token. The other
-> loops are not modified: they don't queue any RM_ADDR on a closed
-> connection, and the impact on the next one is limited, e.g. the endpoint
-> linked to its initial subflow is not marked as used.
-
-[Severity: High]
-Is the impact on the next connection really limited for the other loops?
-
-In net/mptcp/pm_kernel.c, mptcp_nl_flush_addrs_list() and
-mptcp_pm_nl_set_flags_all() also check fully_established without the lock,
-and then act on the msk without a new check:
-
-mptcp_nl_flush_addrs_list() {
-	...
-		if (READ_ONCE(msk->fully_established) &&
-		    !mptcp_pm_is_userspace(msk)) {
-			lock_sock(sk);
-			mptcp_pm_flush_addrs_and_subflows(msk, rm_list, NULL);
-			release_sock(sk);
-		}
-	...
-}
-
-If the application disconnects and calls connect() again while one of these
-loops waits in lock_sock(), the operation is applied to the next connection.
-A blocking connect() releases the msk lock while waiting, so the initial
-subflow can still be in SYN_SENT at that point.
-
-mptcp_disconnect() doesn't reset msk->mpc_endpoint_id, so
-mptcp_endp_get_local_id() can return 0 for the old endpoint, leading to:
-
-mptcp_pm_flush_addrs_and_subflows() or mptcp_pm_nl_fullmesh()
-  mptcp_pm_rm_subflow()                 <- list with ID 0
-    mptcp_pm_rm_addr_or_subflow()
-      mptcp_subflow_shutdown()
-        tcp_disconnect()                <- if still in SYN_SENT
-
-mptcp_pm_rm_addr_or_subflow() only skips subflows in FIN_WAIT1, FIN_WAIT2,
-CLOSING and CLOSE. A connection attempt in SYN_SENT would then be aborted, and
-an established connection would lose its initial subflow.
-
-The flush case needs the next connection to use the same source address.
-mptcp_pm_nl_fullmesh() has no address check, so it can also hit a connection
-from another address.
-
-The last patch of the series only changes the PM type checks in these loops.
-Could the same check be added after lock_sock() in these two loops as well?
-
-[Severity: Medium]
-Can mptcp_nl_add_subflow_or_signal_addr() in net/mptcp/pm_kernel.c also have
-a larger impact on the next connection than described here?
-
-It reads the msk address before taking the lock, and uses it afterwards:
-
-		mptcp_local_address((struct sock_common *)msk, &mpc_addr);
-		mpc_addr.port = 0; /* entries for ID0 don't have a port */
-
-		lock_sock(sk);
-		spin_lock_bh(&msk->pm.lock);
-		if (mptcp_addresses_equal(addr, &mpc_addr, addr->port))
-			msk->mpc_endpoint_id = addr->id;
-
-Suppose an endpoint is added for address A while a connection from A is
-established, and the application disconnects and reconnects from address B
-while this loop waits in lock_sock().
-
-The comparison is still done with A, so the connection from B gets an
-mpc_endpoint_id for an endpoint not linked to its initial subflow.
-
-If the msk is only closed or connecting at that time, and no endpoint matches
-its address, mptcp_mpc_endpoint_setup() still sets
-MPTCP_PM_MPC_ENDPOINT_ACCOUNTED. The setup is then skipped once the connection
-is established, and the wrong ID is kept.
-
-This endpoint is then treated as ID 0: an additional subflow or an ADD_ADDR
-uses ID 0, and removing the endpoint later sends an RM_ADDR for ID 0 and
-closes the initial subflow. The new token check doesn't help there, because
-this later removal targets the current connection.
-
-Should the address be read under the lock, or the token be checked here too?
-
-> diff --git a/net/mptcp/pm_kernel.c b/net/mptcp/pm_kernel.c
-> index 3c8659043415e..29dc256cf118a 100644
-> --- a/net/mptcp/pm_kernel.c
-> +++ b/net/mptcp/pm_kernel.c
-> @@ -1137,6 +1137,7 @@ static int mptcp_nl_remove_subflow_and_signal_addr(struct net *net,
->  
->  	while ((msk = mptcp_token_iter_next(net, &s_slot, &s_num)) != NULL) {
-
-[Severity: Medium]
-This is a pre-existing issue, not introduced by this patch, but can this loop
-skip an established connection when the one being examined disconnects?
-
-mptcp_token_iter_next() in net/mptcp/token.c saves its position in the bucket
-as a counter:
-
-		sk_nulls_for_each_rcu(sk, pos, &bucket->msk_chain) {
-			++num;
-			...
-			if (num <= *s_num)
-				continue;
-
-With connections A and B at positions 1 and 2 of the same bucket:
-
-  - the iterator returns A, and s_num is set to 1
-  - A disconnects while the loop waits for its lock, and
-    mptcp_token_destroy() removes it from the bucket
-  - B is now at position 1
-  - the next call counts B as entry 1, and skips it
-
-The endpoint removal is then never applied to B: its subflows using the
-removed address are not closed, and no RM_ADDR is sent.
-
-The loop in mptcp_nl_remove_id_zero_address() has the same behaviour.
-
->  		struct sock *sk = (struct sock *)msk;
-> +		u32 token = READ_ONCE(msk->token);
->  		bool remove_subflow;
->  
->  		if (!READ_ONCE(msk->fully_established) ||
-> @@ -1144,6 +1145,10 @@ static int mptcp_nl_remove_subflow_and_signal_addr(struct net *net,
->  			goto next;
->  
->  		lock_sock(sk);
-> +		/* disconnected in the meantime: not for the next connection */
-> +		if (!READ_ONCE(msk->fully_established) || token != msk->token)
-> +			goto unlock;
-> +
-
-[Severity: Medium]
-Does this goto unlock in mptcp_nl_remove_subflow_and_signal_addr() leave a
-stale msk->mpc_endpoint_id on the reused socket?
-
-It jumps over this cleanup at the end of the locked section, which was done
-on a disconnected msk before this patch:
-
-		if (msk->mpc_endpoint_id == entry->addr.id)
-			msk->mpc_endpoint_id = 0;
-
-Neither mptcp_disconnect() nor mptcp_pm_data_reset() resets this field, and
-mptcp_mpc_endpoint_setup() only writes it when an endpoint matches the source
-address. If the msk was disconnected while the loop waited for the lock, the
-ID of the deleted endpoint can then be kept for the next connection.
-
-If a new endpoint later gets the same ID, it is treated as ID 0, e.g. in
-mptcp_pm_create_subflow_or_signal_addr():
-
-		if (local.addr.id == msk->mpc_endpoint_id && !local.addr.port)
-			local.addr.id = 0;
-
-Removing that endpoint then sends an RM_ADDR for ID 0, and closes the initial
-subflow of the new connection.
-
-The missing reset on disconnect predates this patch, and also has an effect
-without any race: a first connection from an address with an endpoint, then a
-second one on the same socket from an address without an endpoint.
-
-Would resetting mpc_endpoint_id on disconnect, e.g. in mptcp_pm_data_reset(),
-cover both cases?
-
->  		remove_subflow = mptcp_pm_has_subflow_saddr(msk, addr);
->  		mptcp_pm_remove_announced(msk, addr, remove_subflow &&
->  					  !(entry->flags & MPTCP_PM_ADDR_FLAG_IMPLICIT));
-
-[ ... ]
-
-> @@ -1182,6 +1188,7 @@ static int mptcp_nl_remove_id_zero_address(struct net *net,
->  
->  	while ((msk = mptcp_token_iter_next(net, &s_slot, &s_num)) != NULL) {
->  		struct sock *sk = (struct sock *)msk;
-> +		u32 token = READ_ONCE(msk->token);
->  		struct mptcp_addr_info msk_local;
->  		struct mptcp_addr_info anno_addr;
->  		bool announced;
-> @@ -1196,6 +1203,10 @@ static int mptcp_nl_remove_id_zero_address(struct net *net,
->  			goto next;
->  
->  		lock_sock(sk);
-> +		/* disconnected in the meantime: not for the next connection */
-> +		if (!READ_ONCE(msk->fully_established) || token != msk->token)
-> +			goto unlock;
-> +
-
-[Severity: High]
-Is the token check enough in mptcp_nl_remove_id_zero_address(), given that the
-msk address is still read and compared before lock_sock()?
-
-		mptcp_local_address((struct sock_common *)msk, &msk_local);
-		if (!mptcp_addresses_equal(&msk_local, addr, addr->port))
-			goto next;
-
-mptcp_disconnect() doesn't reset the msk source address, and mptcp_connect()
-in net/mptcp/protocol.c only updates it at the very end, after having
-published the new token. During a reconnect from another address, this looks
-possible:
-
-connect() task                       PM loop
---------------                       -------
-mptcp_connect()
-  mptcp_token_new_connect()
-    new token published
-  release_sock(ssk)
-  [softirq] check_fully_established()
-    msk->fully_established = true
-                                     token = new token
-                                     msk_local = old address, it matches
-                                     lock_sock() waits
-  mptcp_copy_inaddrs()
-    msk address = new address
-msk lock released
-                                     fully_established and token are OK
-                                     mptcp_pm_remove_addr() for ID 0
-
-check_fully_established() only needs the msk data lock, so it doesn't wait for
-the owner of the msk socket lock.
-
-An RM_ADDR for ID 0 is then sent on a connection that doesn't use the removed
-address, and the peer closes its initial subflow. The commit message mentions
-that case: "even if it is from another address".
-
-The window is narrow, and the fastopen path is not affected at this point,
-because the caller keeps the subflow lock. The last patch of the series
-doesn't change this.
-
-Could the address be read and compared again after lock_sock(), with anno_addr
-derived from that value?
-
->  		/* Drop a possibly pending ADD_ADDR for this address. */
->  		anno_addr = msk_local;
->  		anno_addr.port = 0;
-> @@ -1207,6 +1218,7 @@ static int mptcp_nl_remove_id_zero_address(struct net *net,
->  		mptcp_pm_rm_subflow(msk, &list);
->  		__mark_subflow_endp_available(msk, 0);
->  		spin_unlock_bh(&msk->pm.lock);
-> +unlock:
->  		release_sock(sk);
-
-[Severity: Medium]
-This isn't a bug introduced by this patch, but does the userspace PM have the
-same race for the removal of the ID 0?
-
-In net/mptcp/pm_userspace.c, mptcp_pm_nl_remove_doit() looks up the msk by
-token without the socket lock:
-
-	msk = mptcp_userspace_pm_get_sock(info);
-	...
-	if (id_val == 0) {
-		err = mptcp_userspace_pm_remove_id_zero_address(msk);
-		goto out;
-	}
-
-mptcp_userspace_pm_remove_id_zero_address() then takes the lock, and only
-checks that a subflow with local_id 0 exists:
-
-	lock_sock(sk);
-	mptcp_for_each_subflow(msk, subflow) {
-		if (READ_ONCE(subflow->local_id) == 0) {
-			has_id_0 = true;
-			break;
-		}
-	}
-	if (!has_id_0)
-		goto remove_err;
-
-If the application disconnected and established a new connection on the same
-socket before the lock is acquired, this check can also pass for the new
-connection. An RM_ADDR for ID 0 is then queued on a connection that was not
-the requested one.
-
-Would comparing msk->token with the requested token after lock_sock() address
-this?
-
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAD37LWsC/yWMQQqDMBBFryKzNtCMRqRbwQO4LUXSOG3HlliSK
+ AHx7k3a5fu8/3bw5Jg8nIsdHG3sebEJZFmAeWr7IMFTYsATNhJRCb1G817Ma9yq0VKwFIOoVVs
+ 3UlWTbhHS8+PozvFXvcDQd3lLrsgyXP+CX28zmZDbcBxfhsrMKogAAAA=
+X-Change-ID: 20261225-auxclock_v3_netnext-45846153da82
+To: "David S. Miller" <davem@davemloft.net>, 
+ Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, 
+ Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>, 
+ Simon Horman <horms@kernel.org>, Kuniyuki Iwashima <kuniyu@google.com>, 
+ John Stultz <jstultz@google.com>, Thomas Gleixner <tglx@kernel.org>, 
+ Stephen Boyd <sboyd@kernel.org>, Miroslav Lichvar <mlichvar@redhat.com>, 
+ Andrew Lunn <andrew+netdev@lunn.ch>, Jason Xing <kerneljasonxing@gmail.com>, 
+ Andrew Lunn <andrew@lunn.ch>, Matthieu Baerts <matttbe@kernel.org>, 
+ Mat Martineau <martineau@kernel.org>, Geliang Tang <geliang@kernel.org>, 
+ Neal Cardwell <ncardwell@google.com>, Jonathan Corbet <corbet@lwn.net>, 
+ Shuah Khan <skhan@linuxfoundation.org>, 
+ Randy Dunlap <rdunlap@infradead.org>, Shuah Khan <shuah@kernel.org>, 
+ netdev@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org, mptcp@lists.linux.dev, 
+ linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org, 
+ Christopher S M Hall <christopher.s.hall@intel.com>
+X-Mailer: b4 0.15.2
+
+Please provide feedback on the proposed socket interface and
+timestamp implementation. The patchset adds support for
+software timestamping using auxiliary clocks. The primary users
+are time synchronization daemons like PTP4L or Chrony.
+
+POSIX auxiliary clocks (CLOCK_AUX0..CLOCK_AUX7) allow user space to
+maintain independent time bases. AUX clocks are unrelated to
+CLOCK_REALTIME and use an independent timekeeper.  Auxiliary
+time-bases are typically used with PTP and propagated using a
+non-default (!=0) PTP/gPTP domain.  The PHC interface currently
+supports AUX clocks with hardware timestamping, but software
+timestamping with AUX clocks is not supported.  The standard API for
+software timestamps generated via SO_TIMESTAMPING, SO_TIMESTAMP[NS],
+SIOCGSTAMP[NS], and PF_PACKET rings support CLOCK_REALTIME only.
+
+This series adds SOF_TIMESTAMPING_BIND_CLOCKID and struct
+so_timestamping_clockid to bind a socket's software timestamps to
+CLOCK_REALTIME or one of CLOCK_AUX0..CLOCK_AUX7:
+
+- Ingress capture: Because the destination socket is not yet known when
+  a packet enters the stack, swtstamp_set() (guarded by a dedicated
+  static key, swtstamp_needed_key) records a 60-bit clocksource cycle
+  counter and 4-bit clocksource ID in skb->swtstamp via the new
+  ktime_get_system_counterval() helper.
+- Snapshot history and static key hysteresis: Active target clocks
+  maintain two rolling system_time_snapshot entries refreshed every
+  125 ms by delayed work. Acquiring an existing clock reference and
+  releasing one are lock-free. swtstamp_needed_key is disabled only
+  after two consecutive idle periods to prevent static key patching
+  churn across short-lived sockets, and bound sockets do not enable
+  netstamp_needed_key.
+- Per-socket conversion and strict clock isolation: Once a packet
+  reaches an exclusively owned receive path (IPv4/IPv6 TCP, UDP, MPTCP,
+  RAW, and AF_PACKET recvmsg/RX_RING), skb->swtstamp is converted into
+  sk->sk_swtstamp_clockid via get_device_system_crosststamp(). Transmit
+  software timestamps (including PF_PACKET TX_RING zerocopy completions)
+  and missing-timestamp fallbacks read the bound clock directly. If
+  conversion fails (e.g. an AUX clock was disabled or the system
+  clocksource changed), no timestamp is reported; a bound socket never
+  falls back to another clock.
+
+struct sk_buff layout on x86_64:
+  skb->swtstamp sits at offset 184 (end of cacheline 2) with no added
+  holes; struct sk_buff grows from 232 to 240 bytes (4 cachelines),
+  struct skb_shared_info remains 320 bytes, and struct sk_buff_fclones
+  grows from 472 to 488 bytes (8 cachelines).
+
+Series structure:
+  Patch 1 fixes a pre-existing NULL dereference on skb_clone() failure
+    in __skb_tstamp_tx().
+  Patch 2 adds ktime_get_system_counterval() in kernel/time/.
+  Patches 3-5 add skb->swtstamp capture, the per-clock snapshot registry
+    and crosststamp conversion, and centralized netstamp key accounting.
+  Patch 6 introduces the SOF_TIMESTAMPING_BIND_CLOCKID UAPI, socket
+    lifecycle handling, and TX software timestamping.
+  Patches 7-8 wire up AF_INET/AF_INET6 (TCP, UDP, MPTCP, RAW) and
+    AF_PACKET (recvmsg, TPACKET_V1..V3 RX_RING, TX_RING).
+  Patches 9-10 add documentation and kselftests.
+
+Christopher S M Hall (10):
+  net: skbuff: Check skb_clone() result in __skb_tstamp_tx()
+  timekeeping: Add ktime_get_system_counterval()
+  net: Capture system counter in sk_buff for software timestamps
+  net: Add clock registry and counter conversion for software timestamps
+  net: sock: Centralize netstamp static key accounting
+  net: Add SOF_TIMESTAMPING_BIND_CLOCKID socket option and TX support
+  inet: Support SOF_TIMESTAMPING_BIND_CLOCKID on TCP, UDP, MPTCP, and
+    RAW
+  packet: Support SOF_TIMESTAMPING_BIND_CLOCKID
+  docs: net: Document SOF_TIMESTAMPING_BIND_CLOCKID
+  selftests: net: Add SOF_TIMESTAMPING_BIND_CLOCKID tests
+
+ Documentation/networking/packet_mmap.rst      |   13 +
+ Documentation/networking/timestamping.rst     |   40 +
+ include/linux/netdevice.h                     |   17 +
+ include/linux/skbuff.h                        |   14 +
+ include/linux/timekeeping.h                   |    5 +-
+ include/net/sock.h                            |   76 +-
+ include/uapi/linux/net_tstamp.h               |   19 +-
+ kernel/time/timekeeping.c                     |   17 +
+ net/core/dev.c                                |  258 +++
+ net/core/gro.c                                |    3 +
+ net/core/skbuff.c                             |   43 +-
+ net/core/sock.c                               |  229 +-
+ net/ethtool/common.c                          |    1 +
+ net/ipv4/raw.c                                |    1 +
+ net/ipv4/tcp_ipv4.c                           |    2 +
+ net/ipv4/udp.c                                |    1 +
+ net/ipv6/raw.c                                |    1 +
+ net/ipv6/tcp_ipv6.c                           |    2 +
+ net/ipv6/udp.c                                |    1 +
+ net/mptcp/sockopt.c                           |   17 +-
+ net/packet/af_packet.c                        |   86 +-
+ net/socket.c                                  |   12 +-
+ tools/testing/selftests/net/.gitignore        |    1 +
+ tools/testing/selftests/net/Makefile          |    1 +
+ tools/testing/selftests/net/config            |    1 +
+ .../net/so_timestamping_bind_clockid.c        | 1841 +++++++++++++++++
+ 26 files changed, 2612 insertions(+), 90 deletions(-)
+ create mode 100644 tools/testing/selftests/net/so_timestamping_bind_clockid.c
+
+base-commit: 52ea7895c537e60cb3b6e15831ab729d3f9fac2e
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261223-mptcp-reset-mpj-early-v7-0-b2675bf64324%40kernel.org
+2.34.1
+
+Signed-off-by: Christopher S M Hall <christopher.s.hall@intel.com>
+
+---
+Christopher S M Hall (10):
+      net: skbuff: Check skb_clone() result in __skb_tstamp_tx()
+      timekeeping: Add ktime_get_system_counterval()
+      net: Capture system counter in sk_buff for software timestamps
+      net: Add clock registry and counter conversion for software timestamps
+      net: sock: Centralize netstamp static key accounting
+      net: Add SOF_TIMESTAMPING_BIND_CLOCKID socket option and TX support
+      inet: Support SOF_TIMESTAMPING_BIND_CLOCKID on TCP, UDP, MPTCP, and RAW
+      packet: Support SOF_TIMESTAMPING_BIND_CLOCKID
+      docs: net: Document SOF_TIMESTAMPING_BIND_CLOCKID
+      selftests: net: Add SOF_TIMESTAMPING_BIND_CLOCKID tests
+
+ Documentation/networking/packet_mmap.rst           |   13 +
+ Documentation/networking/timestamping.rst          |   40 +
+ include/linux/netdevice.h                          |   17 +
+ include/linux/skbuff.h                             |   14 +
+ include/linux/timekeeping.h                        |    5 +-
+ include/net/sock.h                                 |   76 +-
+ include/uapi/linux/net_tstamp.h                    |   19 +-
+ kernel/time/timekeeping.c                          |   17 +
+ net/core/dev.c                                     |  258 +++
+ net/core/gro.c                                     |    3 +
+ net/core/skbuff.c                                  |   43 +-
+ net/core/sock.c                                    |  229 ++-
+ net/ethtool/common.c                               |    1 +
+ net/ipv4/raw.c                                     |    1 +
+ net/ipv4/tcp_ipv4.c                                |    2 +
+ net/ipv4/udp.c                                     |    1 +
+ net/ipv6/raw.c                                     |    1 +
+ net/ipv6/tcp_ipv6.c                                |    2 +
+ net/ipv6/udp.c                                     |    1 +
+ net/mptcp/sockopt.c                                |   17 +-
+ net/packet/af_packet.c                             |   86 +-
+ net/socket.c                                       |   12 +-
+ tools/testing/selftests/net/.gitignore             |    1 +
+ tools/testing/selftests/net/Makefile               |    1 +
+ tools/testing/selftests/net/config                 |    1 +
+ .../selftests/net/so_timestamping_bind_clockid.c   | 1841 ++++++++++++++++++++
+ 26 files changed, 2612 insertions(+), 90 deletions(-)
+---
+base-commit: 52ea7895c537e60cb3b6e15831ab729d3f9fac2e
+change-id: 20261225-auxclock_v3_netnext-45846153da82
+
+Best regards,
+--  
+Christopher S M Hall <christopher.s.hall@intel.com>
+
