@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798202628;
-	b=u3mRYkAyH+THl3ctD+gs/FJyv+lunju8tY9Y6f5kLemu2Zn25sybSzq8gbKuxGbXF5PK
-	 0t5eC1hBFg9IsrOGLi9J0UysKrHJOHeBpIZYHwrtaFgN+/1Se8I3j4Ka+a64BG1//eKpK
-	 SuWy0d6PmHZ6ROlrPN3qmRTdvDwRREpbLol4ZwEAJTSlAHooWasGkFKDeDmH5Ht4QFfzW
-	 hIrwhW0ItIXAfTF4MscFxJJk6dQKGuc9Xkl+Ly0lPmOSxvXAZgH91+p8h+cckAC1C7XQJ
-	 45GQ415oYeAgc7zkco0nQXXTYRqj6FrC+NU4LKf1FOPjmOXXPKnVRmoz1Bwex+7glbA==
+	t=1798202790;
+	b=J72XYwDYgGpFrhgGGH5tTI7ie5I0gtenyC3OlimSD7NZzQIegSdnPRYQkDCqubculThO
+	 vrkiFJbz3jaseIgbwZgaueJEVvTKXtgnsslKfiMTQvUvmw3/1ZvtCwCLYF//G6IZ6AqfX
+	 In27on8+adrW8LHaXa6fwyDCe+VEoWX6s4JFO6IN3xL3rP0Bu+k0rv5exaLXPskh3QbDj
+	 4VUQyBxTxxYcRdr2nZcMYtEJc1/E4dUP7KMx9bxYU+5CJiKHB2KT1ntyqPZcKadJZN9n5
+	 7TehWKogC12j4RxC3OQ7SYvVuS9EVM1cq2hizWwWQZQAi2/mPfMR3yMYb71s7sIybNw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798202628;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798202790;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=euLouYBWPzlCYB39qnFZEyhmQEZkQovHFajKrbTeBQE=;
-	b=xjHmzm8h88VAQIqpIS3ko5CNG0tqLzMbiIC/y2xAHe79ERQdBx1VtDRmM3XZTRg3uY1Z
-	 afL/FRYXH09JEwQmtrVgM2gs/tYyb+9yXPHhauYATWN37VDadPSqYhplkf0If5s+o4soj
-	 9HZEIu54ViH7onLy5ELGK4HrVkhgc0vtVYCZ0qumYbcvzcsvWHIz64wEw1IQfhAoBG3JW
-	 e1acABsAoaMnVT0U8nFftsffZ0BmYngFDBdR+LVulB7OmqkgN/AwzZBITCHcWLTMSR2kw
-	 us6sHW985nHCayJ+z5/Ww1FVnwN0GxQP3yGIjNngDwuEKjyBzuyp2COfJqJgfwRv6Ug==
+	bh=LaFhPNPqPJMD+upJMIQGIuOwlwXtTPn4S7YYJxGv+8U=;
+	b=V6f5KWLszyfGxoHAnE2gN2lIZbC5emgzyKdO7EsUkgt6O3QFXmQ/SgBo58jXJZe3J3jZ
+	 g57QH+dRoG/1RKKuq6u1woD+yoQS1y+FZnp2lnsIeB/gcUhV/VmHX4GHcgpCyMZEPnxA0
+	 y6lfhVlktiTo/gO+Vmy1dsPcs6PvKzgN3ZigFnojLcHIIXtyMaKSQ7aO4mp/D4CB1rgja
+	 rv+mRouZj7a3WDgcGhXGsdNivWafkqDaIZH1Cv3WuOIVsdMsc4LcSQzG8doVAVoO8BuM+
+	 FEnZWE3MfWW7+b+3aiGJeo886qBuPx24AqtHGTdVKIBFsM1veb4lU27QterOYJSeETQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eqWwDXuM;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jTFyEEgu;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97FE6606A31A
-	for <mptcp@lists.linux.dev>; Fri, 25 Dec 2026 12:43:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F10D6606A31A
+	for <mptcp@lists.linux.dev>; Fri, 25 Dec 2026 12:46:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eqWwDXuM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 09A2D1F000D9;
-	Fri, 25 Dec 2026 12:43:47 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jTFyEEgu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 584F71F000D9;
+	Fri, 25 Dec 2026 12:46:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798202628;
-	bh=euLouYBWPzlCYB39qnFZEyhmQEZkQovHFajKrbTeBQE=;
+	s=k20260515; t=1798202789;
+	bh=LaFhPNPqPJMD+upJMIQGIuOwlwXtTPn4S7YYJxGv+8U=;
 	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=eqWwDXuMHpBWXgaVCAwaq68L+vXoElNDOsBN70JFPjgYqRfxKsCw4obZFyYuKPpmO
-	 xWq0bVOzTVC2/WnV084xQV0pOxlnfrsjWu3WojEgmecCDTOgWfD4bmDUcZCvTTDVOa
-	 xA2JnC7tvPD5CZKyE1q0vevtocg43/BlKf+DqjxV3HQ4hBQLExdrZdtWgKXqiGfd2Q
-	 gNkyDopUPdgyzkg5DJMiCUu67NPlg6g9z9TPkbpOsYD0C+wLSE2Zkt/2CEGvLCmxzJ
-	 oo5FoA+N042x0x8C3nqHo92ghaKgW37Z4ngkDU7cfE05nKGT8SubZ+PB4nMAe89j+s
-	 fGNeJLE8vvn/Q==
-Message-ID: <sashiko-outbox-288250@kernel.org>
+	b=jTFyEEguBhgcEtPAwshbwIEaAORuiDeQaIgNtf2+Wt0kO20TXnCb9fNrYVshm4tZq
+	 fTaJVVM+JHgUbLZIxmmgzPGwmO31O8Tg+MMGipEQUD4Wbkk9RMccyCNNSq+KEBukp3
+	 5H37Rm04J2+VK2exLwl2y8NZau78Vm6mh4qp2r+F+vWEmsKcFqp4JJEmZzvMIltQuC
+	 fB3a/t/ApSef55o8k2G2ib4UY+aaqAloVKpHMHiKpG2Blvaa1HwFhFNWpiKB5ANvBR
+	 WHuLAjI/zgO8+TK4zH8+uuh4hNjNyyNSTDvNezAc+IyIsTEgmpX0frTQoi0wKWltvm
+	 2VpIogJduZvpA==
+Message-ID: <sashiko-outbox-288255@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH mptcp-net v3 04/19] tcp: fix torn CC ops when cloning a
- listener
+Subject: Re: [PATCH mptcp-net v3 15/19] mptcp: pm: tolerate extra_subflows
+ reset on disconnect
 Reply-To: sashiko-reviews@lists.linux.dev
 To: =?utf-8?b?TWF0dGhpZXUgQmFlcnRzIChOR0kwKQ==?= <matttbe@kernel.org>, "MPTCP
  Linux" <mptcp@lists.linux.dev>
-In-Reply-To: <20261225-mptcp-cmason-fixes-extract1-v3-4-1a7bf2a84b41@kernel.org>
+In-Reply-To: <20261225-mptcp-cmason-fixes-extract1-v3-15-1a7bf2a84b41@kernel.org>
 References: <20261225-mptcp-cmason-fixes-extract1-v3-0-1a7bf2a84b41@kernel.org>
- <20261225-mptcp-cmason-fixes-extract1-v3-4-1a7bf2a84b41@kernel.org>
+ <20261225-mptcp-cmason-fixes-extract1-v3-15-1a7bf2a84b41@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: mptcp@lists.linux.dev
@@ -61,39 +61,55 @@ List-Unsubscribe: <mailto:mptcp+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 25 Dec 2026 12:43:47 +0000
+Date: Fri, 25 Dec 2026 12:46:28 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] tcp: commit message backport note references wrong preceding
-  commit
+- [Low] mptcp: duplicate extra_subflows guard in
+  mptcp_pm_subflow_check_next()
 --
 
-commit 027b4e6bb3e979e20dab057380323fc5b894c3c3
-Author: Matthieu Baerts (NGI0) <matttbe@kernel.org>
+commit d104a308d8aba01fbf68205b0f66ddad3d0c0a88
+Author: Tao Cui <cuitao@kylinos.cn>
 
-tcp: fix torn CC ops when cloning a listener
+mptcp: pm: tolerate extra_subflows reset on disconnect
 
-This commit re-reads icsk_ca_ops from the listening socket with READ_ONCE()
-in inet_csk_clone_lock() to prevent a torn pointer when the listener's
-congestion control changes concurrently during the clone.
+This commit replaces the WARN_ON_ONCE() guards on extra_subflows underflow
+with clamped decrements and rate-limited warnings (skipping the warning in
+TCP_CLOSE), and takes the msk socket lock before accounting the subflow in
+mptcp_pm_nl_subflow_create_doit().
 
-> Note for the backports: same conflict as with the previous commit.
+Link: https://github.com/multipath-tcp/mptcp_net-next/issues/629
+
+> diff --git a/net/mptcp/pm.c b/net/mptcp/pm.c
+> index 765a8f579a1f4..96cc74bda8c8b 100644
+> --- a/net/mptcp/pm.c
+> +++ b/net/mptcp/pm.c
+> @@ -666,8 +666,11 @@ void mptcp_pm_subflow_check_next(struct mptcp_sock *=
+msk,
+>  	if (mptcp_pm_is_userspace(msk)) {
+>  		if (update_subflows) {
+>  			spin_lock_bh(&pm->lock);
+> -			if (!WARN_ON_ONCE(pm->extra_subflows =3D=3D 0))
+> +			if (likely(pm->extra_subflows))
+>  				pm->extra_subflows--;
+> +			else
+> +				pr_warn_ratelimited("extra_subflows underflow, msk=3D%p\n",
+> +						    msk);
+>  			spin_unlock_bh(&pm->lock);
+>  		}
+>  		return;
 
 [Severity: Low]
-Does "the previous commit" here point to the wrong patch in the series?
+Can this branch call mptcp_pm_close_subflow(msk) instead of open-coding
+the extra_subflows check, decrement, and pr_warn_ratelimited()?
 
-The immediately preceding patch is commit "tcp: ulp: deny espintcp on a
-former listener", whose backport note says it depends on unhashed_state
-and does not apply to v5.15 and older.
-
-This patch shares the inet_csk_clone_lock() indentation conflict before
-55250b83b02a ("inet: reduce inet_csk_clone_lock() indent level") with
-commit "tcp: ulp: fix torn ops when cloning a listener".
-
-Naming that commit explicitly or repeating its note would avoid
-misleading stable backporters into skipping v5.15 and older.
+Now that commit "mptcp: pm: userspace: don't set accept_subflow" guards
+the accept_subflow write in __mptcp_pm_close_subflow() with
+mptcp_pm_is_kernel(msk), mptcp_pm_close_subflow() is safe for userspace
+PM sockets and would also keep the TCP_CLOSE warning suppression
+consistent with the kernel PM path.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261225-mptcp-cmas=
-on-fixes-extract1-v3-0-1a7bf2a84b41@kernel.org?part=3D4
+on-fixes-extract1-v3-0-1a7bf2a84b41@kernel.org?part=3D15
