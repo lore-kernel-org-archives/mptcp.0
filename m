@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798198693;
-	b=1UJokL222t8Lg8tNoRJLWZSeqBqh9Pj28MLDdL02l4EtQxIjCYAAjyNVrzMHVyyKT6Wm
-	 Up7C/SDYUl9bvqql0q4Lve9ZIyjmZ/zHqtJAgd505w03jCMqEgC49B7SYJqIndX1tqlwF
-	 4kbNSNWhmqLuqa0OO1b6RFS99f1JzyvAamn96BPQlar7WcYPAmrqrfEbTajfPeG3Rdthg
-	 5rSOPOrb3wfANEm6zGUDmphdidFqZ0O7we3W7Xt6S8yT0YihC0iwLqqsvPNTYbBFhYFfq
-	 0X2FdyAZiXKF7ZQ2RVkQS1BYzR42OrzY/xOzQQgoVWkitsQa2Bs3Bo3u9MnPPQWztww==
+	t=1798198694;
+	b=JnKs8ZfCJdQo3XJKbqFPvEOsRm/p0xktlJpTOu1xxQZkklFqoq+bFaIiXh/uLQwjJ/+b
+	 ECWlBC4fV/QS5YvXt9jNj8VvIC/SUyQ3nn4NFXMmmGtwoFqMc1G84o45BXlMQqvoiBSzW
+	 3m9cSedZ/FzwPTNd3+Kxkh6YNaBByeLWQyJHNxxcGeHWyg18T6ROAadYi7xlEaf4MRdyZ
+	 eB8r7blnOIbsCQLQjBRxXMSBBInw4kxUFZm9A128lmcYyrwXb/JXfT8ZoPqU4x5d62Gnm
+	 ZTGVIEMy5IdbRNb6W/nUOtilSmgyDuY/08KqGH0TkipeISRB7UnZ/7JPbccb8j+8MMA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798198693;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798198694;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=Z+HM+vA1VvA3XDVlIwLQavl/oVQ9V2SV/9IUilWFJfI=;
-	b=i7D3Hy+Cu6Zu4Z49DydJ9XFAnJcr7lQNhFzGIMhDOMtkEy0E2jQ8MZjug/MCovLEedlK
-	 0GzX8cyhD3VBzGQy3xgWjI4GFiSU6KCfujbKGTHFnkIpobZIyZ8RsSmLRbCIu/aggnmL/
-	 s4m8loncrCPHjj2QQSTZicoiIF8Xs4LJTbYM0A59nB5XPqfafAhu+i1SHDggYYGzpzK6M
-	 rt8W9/FfT4l6muqy1pVgTnSmuYKB5G4Kxxm0RFQGx23Z11oouqQkH7+ExUEpK9IFyaONY
-	 jDIpRu5hiVR7tqOnI9mDQvG47MKw5+26gPaJFJukqimUMLSRdz1ZdooRxfiDm8ZLRfw==
+	bh=l6ov0i0V1hslg+pBMBgguhgvo8eLb8KdsSOzSxmAhtw=;
+	b=3L5XYzsvkDdtjKi/chOd7dmz3IbpJJcejrBF4KtkGYoxtT6Cmaj9vzztLLWDh5y3fWLh
+	 RstPjosFm9Qg52aMnUm1brZ1TsKdYoZ3K3UfNU6g0jaMEORePdpEjv941T4qJR4nU8m4b
+	 omeIHPu0WC0h3XoD/5Os0q69JQ99pt1SCRuQtGel76EYiqi6dNNP3nkJ7JHi4mJKlcm6x
+	 jI8orgjl5JTizN9/8nFLYcZgzcEBoocyuwfBGU+nsgLPDK8vIAc2ebGHPr9/4LjnRTgk8
+	 LMzMnq/YnN1a7MRgkoszMeSCxWvyS9M1TcslbajmfS2F3YlFEICpxrl1CpN3TZrLenA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JDz3EHpT;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E6TWQmZS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74033606A31A
-	for <mptcp@lists.linux.dev>; Fri, 25 Dec 2026 11:38:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13160606A31A
+	for <mptcp@lists.linux.dev>; Fri, 25 Dec 2026 11:38:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JDz3EHpT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DF7E31F000DA;
-	Fri, 25 Dec 2026 11:38:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E6TWQmZS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A88921F000D9;
+	Fri, 25 Dec 2026 11:38:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1798198693;
-	bh=Z+HM+vA1VvA3XDVlIwLQavl/oVQ9V2SV/9IUilWFJfI=;
+	bh=l6ov0i0V1hslg+pBMBgguhgvo8eLb8KdsSOzSxmAhtw=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=JDz3EHpT1tupKARLwVrB0NcOsdm3DfprUzMa1SAY7ZsR3qTNxfq9ky42/9QBlqDK3
-	 CdG2El+eU37SlarNaUodLogMMMdBJ9nkymkLmXrrUT/je5pu1c0jOyecYyyBmBzew3
-	 vHrDEk3rpwugezfGrG0uR84cQhzQJOZGXLIFJbkGrDqmATQzoG7VC/oVjY8IbObbEf
-	 MpE0RgGhVfAS+PFw284emS8+/6Y/URtrQvnnbKQtk4slOTSChSAiBeBWLE6xN+abLd
-	 KAMZrox4DinJ916AToNRARI6jL6SORs0D6AbTCJq7HG1I7lVU1ebVtfxNVHxejTk9E
-	 9QjpHtxGaoAEQ==
-Subject:
- Re: [PATCH mptcp-net v2 02/16] tcp: ulp: fix torn ops when cloning a listener
+	b=E6TWQmZSX//pc0rC2ynZe64NvZdadnmsCR8lxEnHu8a0Tjh4OT3YuSIzjdgf0SwfZ
+	 va7nrWlLtbX2yIbh2Vv0CyXc3kXVZHHM4X3K2H+LFiX4og+Y3fAE5HUMQQwVg0t1Cg
+	 06UIl7ztkEUI+NFU0lHakjt/1GsKu7brnmkQoCobn0bf00MTEgAP916FLHWe3FUbD3
+	 JO7W1QA2OJ6SBy4q1V5Xezklv6ewSwwVv3eNsD7SXD3XPfU5XXuIerEvlrrzzawaJv
+	 euSKZ6y+PPLBQOTtWG9kZaIPGnp2bxmKEZrJk1GSZKF4M8B7cb9ctewnl+9Cyk6zgr
+	 wcrOMPl3qcC/w==
+Subject: Re: [PATCH mptcp-net v2 04/16] mptcp: reset MP_JOIN subflows on
+ simult connect
 From: netdev-bot+sashiko@kernel.org
 To: matttbe@kernel.org
 Cc: mptcp@lists.linux.dev, kuba@kernel.org
-Date: Fri, 25 Dec 2026 11:38:12 +0000
-Message-ID: <179819869241.3131.14847420144709395952@kernel.org>
-In-Reply-To: <20261223-mptcp-cmason-fixes-extract1-v2-2-92406df01764@kernel.org>
-References: <20261223-mptcp-cmason-fixes-extract1-v2-2-92406df01764@kernel.org>
-X-sashiko-severity: High
+Date: Fri, 25 Dec 2026 11:38:13 +0000
+Message-ID: <179819869324.3131.2629620787465857244@kernel.org>
+In-Reply-To: <20261223-mptcp-cmason-fixes-extract1-v2-4-92406df01764@kernel.org>
+References: <20261223-mptcp-cmason-fixes-extract1-v2-4-92406df01764@kernel.org>
+X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: mptcp@lists.linux.dev
@@ -62,201 +62,174 @@ List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issue(s) to consider.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Critical: 0 (1) · High: 1 · Medium: 1 · Low: 1
+Low priority / nit picks for your consideration:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [High] The crash in inet_clone_ulp() stays reachable after this fix,
-  through a NULL ->clone call.
-- [Medium] The commit message overstates what the fix covers.
-- [Low] The patch adds a lockless READ_ONCE() of the listener's
-  icsk_ulp_ops in inet_csk_clone_lock(), but converts only one of the…
+- [Low] The reset added to check_fully_established() for an MP_JOIN
+  subflow without a completed handshake sets no reset_reason and…
+- [Low] MPTCP_MIB_MPJOINSYNACKNOMPJOIN is documented in net/mptcp/mib.h
+  as 'MP_RST: missing MP_JOIN in SYN/ACK' and exported as…
+- [Low] The non-RST path added to check_fully_established() can make the
+  host send two RSTs for a single received segment.
 
 Pre-existing issues:
-- [Critical] This problem wasn't introduced by this patch, but the same
-  shutdown() plus setsockopt(TCP_ULP, "espintcp") race can cause a use-…
+- [Low] This problem wasn't introduced by this patch, but the MP_TCPRST
+  reason carried by a reset sent in reply to an MP_JOIN SYN is discarded…
 
 --
 
-tcp: ulp: fix torn ops when cloning a listener
+mptcp: reset MP_JOIN subflows on simult connect
 
-A listener is cloned without its lock, so a concurrent close can clear
-icsk_ulp_ops during the copy and leave the child with a torn pointer. This
-commit reads the pointer again from the listener with READ_ONCE() when the
-copied value is not NULL, and clears it with WRITE_ONCE() in
-tcp_cleanup_ulp().
+This commit resets outgoing MP_JOIN subflows that become established through
+a simultaneous connect, where the peer's HMAC was never checked. The reset is
+done in subflow_state_change() when the subflow reaches TCP_ESTABLISHED, and
+in check_fully_established() for subflows closed before reaching that state.
+This avoids a warning in subflow_data_ready() and an unexpected fallback to
+TCP of the whole MPTCP connection.
 
-> To fix this, read this pointer from the listener again, in one go. If it
-> was not set, don't do that: after a shutdown, the listener can get a ULP
-> that cannot be cloned, e.g. espintcp.
->
-> Only the MPTCP listeners are affected, even with plain TCP clients: the
-> other ULPs cannot be used with a listener.
-
-[Severity: Medium]
-Is it accurate that only the MPTCP listeners are affected?
-
-A plain TCP listener seems able to crash at the same call site in
-inet_clone_ulp() in net/ipv4/inet_connection_sock.c:
-
-	icsk->icsk_ulp_ops->clone(req, newsk, priority);
-
-This would happen if the listener is shut down and given espintcp while a
-softirq is already cloning it. __tcp_set_ulp() in net/ipv4/tcp_ulp.c refuses
-a ULP without a clone callback only in the listen state:
-
-	if (!ulp_ops->clone && sk->sk_state == TCP_LISTEN)
-		goto out_err;
-
-The new check on newicsk->icsk_ulp_ops only helps when the copied pointer was
-entirely NULL. If the pointer was set just before the copy, or was torn by
-being set during the copy, the second read returns &espintcp_ulp, which has no
-clone callback.
-
-The note below the '---' line mentions the case where the ULP is set just
-before the copy, but not the torn one, and it is not part of the commit
-message in git, so it won't be visible to people doing the backports.
-
-Could the sentence about MPTCP listeners be qualified, and the remaining
-limitation be moved to the commit message, or the gap be closed?
-
-> diff --git a/net/ipv4/inet_connection_sock.c b/net/ipv4/inet_connection_sock.c
-> index 7e1e8d3dc3a9e..d4185f561d3bc 100644
-> --- a/net/ipv4/inet_connection_sock.c
-> +++ b/net/ipv4/inet_connection_sock.c
-> @@ -1267,6 +1267,9 @@ struct sock *inet_csk_clone_lock(const struct sock *sk,
->  	newicsk->unhashed_state = 0;
->  	inet_sk_set_state(newsk, TCP_SYN_RECV);
+> diff --git a/net/mptcp/options.c b/net/mptcp/options.c
+> index 9964e049a12f8..fe0e6ec25ccbf 100644
+> --- a/net/mptcp/options.c
+> +++ b/net/mptcp/options.c
+> @@ -1016,6 +1016,13 @@ static bool check_fully_established(struct mptcp_sock *msk, struct sock *ssk,
+>  		goto check_notify;
+>  	}
 >  
-> +	/* a closing listener might have cleared its ops during the copy */
-> +	if (newicsk->icsk_ulp_ops)
-> +		newicsk->icsk_ulp_ops = READ_ONCE(inet_csk(sk)->icsk_ulp_ops);
->  	inet_clone_ulp(req, newsk, priority);
-
-[Severity: High]
-Can inet_clone_ulp() still call a NULL clone callback here, when the pointer
-is being set by __tcp_set_ulp() instead of being cleared by
-tcp_cleanup_ulp()?
-
-With CONFIG_INET_ESPINTCP=y, an unprivileged local user controlling both the
-client and a plain TCP listener could trigger this sequence:
-
-CPU1 (softirq)
-tcp_v4_rcv()
-   sk->sk_state is TCP_LISTEN, checked without the socket lock
-
-CPU2 (userspace)
-shutdown(SHUT_RD)
-   inet_shutdown()
-      disconnect(), the listener moves to TCP_CLOSE
-setsockopt(TCP_ULP, "espintcp")
-   __tcp_set_ulp()
-      accepted, the socket is no longer in TCP_LISTEN
-      icsk->icsk_ulp_ops = ulp_ops;
-
-CPU1
-inet_csk_clone_lock()
-   sock_copy() runs just after, or during, this store
-   newicsk->icsk_ulp_ops is not NULL, complete or torn
-   READ_ONCE() returns &espintcp_ulp
-   inet_clone_ulp()
-      icsk->icsk_ulp_ops->clone(), which is NULL
-
-espintcp_ulp in net/xfrm/espintcp.c only sets .name, .owner and .init, and
-espintcp_init_sk() doesn't check the socket state.
-
-For the torn case, doesn't the second read only turn a bad dereference into a
-NULL function pointer call in softirq context?
-
-Checking the clone callback alone doesn't look sufficient: the child would
-also have inherited sk_prot, the socket callbacks, sk_destruct and
-icsk_ulp_data from espintcp.
-
-Could the ULP attach be prevented while clones can still be in flight, or the
-child be discarded or cleaned up safely in this case?
-
-[Severity: Critical]
-This isn't a bug introduced by this patch, but can the same shutdown() plus
-setsockopt(TCP_ULP, "espintcp") race also lead to a use-after-free and a
-double free of the espintcp ctx, without going through the clone callback?
-
-espintcp_init_sk() in net/xfrm/espintcp.c modifies the socket first:
-
-	rcu_assign_pointer(icsk->icsk_ulp_data, ctx);
-	...
-	sk->sk_destruct = espintcp_destruct;
-
-and __tcp_set_ulp() in net/ipv4/tcp_ulp.c only stores the ops afterwards:
-
-	err = ulp_ops->init(sk);
-	if (err)
-		goto out_err;
-
-	icsk->icsk_ulp_ops = ulp_ops;
-
-If a softirq that already passed the TCP_LISTEN check runs sock_copy() between
-the two, the child gets espintcp_destruct and the ctx pointer, but with
-icsk_ulp_ops set to NULL.
-
-The new check then skips the second read, inet_clone_ulp() returns early, and
-nothing appears to reset sk_destruct or icsk_ulp_data in the child.
-
-The parent is no longer in TCP_LISTEN, so the child is destroyed right away:
-
-inet_csk_reqsk_queue_add()
-   inet_child_forget()
-      inet_csk_destroy_sock()
-         ...
-         __sk_destruct()
-            espintcp_destruct()
-               kfree(ctx)
-
-The original socket still uses ctx in its callbacks, release_cb, work item and
-close(), then frees it again in its own destructor.
-
-A NULL check on the clone callback wouldn't cover this. Could the attach be
-prevented while lockless clones can still be running, or the inherited ULP
-state be detected and reset in the child?
-
->  
->  	security_inet_csk_clone(newsk, req);
-> diff --git a/net/ipv4/tcp_ulp.c b/net/ipv4/tcp_ulp.c
-> index b58045df101e5..8bc0ec5b8a83b 100644
-> --- a/net/ipv4/tcp_ulp.c
-> +++ b/net/ipv4/tcp_ulp.c
-> @@ -124,7 +124,8 @@ void tcp_cleanup_ulp(struct sock *sk)
->  		icsk->icsk_ulp_ops->release(sk);
->  	module_put(icsk->icsk_ulp_ops->owner);
->  
-> -	icsk->icsk_ulp_ops = NULL;
-> +	/* Paired with READ_ONCE() in inet_csk_clone_lock() */
-> +	WRITE_ONCE(icsk->icsk_ulp_ops, NULL);
+> +	/* no MP_JOIN handshake: only accept resets, e.g. in reply to the SYN */
+> +	if (unlikely(subflow->request_join && !subflow->mp_join)) {
+> +		if (TCP_SKB_CB(skb)->tcp_flags & TCPHDR_RST)
+> +			return false;
 
 [Severity: Low]
-Should the other writer be converted too?
+This is a pre-existing issue, but is the MP_TCPRST reason lost here when the
+peer rejects the MP_JOIN SYN with a reset?
 
-The new READ_ONCE() in inet_csk_clone_lock() can also race with
-__tcp_set_ulp() in net/ipv4/tcp_ulp.c, which still uses a plain store:
+When check_fully_established() returns false for such a reset,
+mptcp_incoming_options() in net/mptcp/options.c returns early:
 
-	icsk->icsk_ulp_ops = ulp_ops;
+	if (!check_fully_established(msk, sk, subflow, skb, &mp_opt))
+		return sk->sk_state != TCP_CLOSE;
 
-The commit message mentions that a listener can get espintcp after a shutdown,
-so this store can run while a softirq that already passed the lockless
-TCP_LISTEN check is cloning the socket.
+The code recording the option comes later in the same function, so it is not
+reached:
 
-No runtime effect is expected from this, but the pairing described in the
-comment looks incomplete. Could __tcp_set_ulp() use WRITE_ONCE() as well?
+	if (mp_opt.suboptions & OPTION_MPTCP_RST) {
+		subflow->reset_seen = 1;
+		subflow->reset_reason = mp_opt.reset_reason;
+		subflow->reset_transient = mp_opt.reset_transient;
 
->  }
+A listener rejecting the join in subflow_check_req() attaches
+MPTCP_RST_EMPTCP, but the client does not increment MPTCP_MIB_MPRSTRX.
+mptcp_event_sub_closed() also omits the reason, because reset_seen is still 0.
+
+The previous code also returned before recording the option for these resets.
+
+Could the MP_TCPRST option be recorded before returning in this case?
+
+> +		goto reset;
+
+[Severity: Low]
+Should this path in check_fully_established() set subflow->reset_reason and
+increment a counter before the goto reset?
+
+The reset label only calls mptcp_subflow_reset(). For the same condition, the
+block added to subflow_state_change() in net/mptcp/subflow.c does:
+
+	MPTCP_INC_STATS(sock_net(sk), MPTCP_MIB_MPJOINSYNACKNOMPJOIN);
+	subflow->reset_reason = MPTCP_RST_EMPTCP;
+
+subflow_finish_connect() does the same when the MP_JOIN option is missing.
+
+This path can be reached if the subflow is closed locally in TCP_SYN_RECV
+after a crossed SYN, and then receives a non-RST packet, e.g. an ACK covering
+the SYN but not the FIN.
+
+In that case, mptcp_established_options_rst() copies the unset value, and the
+peer gets an MP_TCPRST with MPTCP_RST_EUNSPEC instead of MPTCP_RST_EMPTCP. The
+event is not counted locally either.
+
+[Severity: Low]
+Can this goto reset in check_fully_established() also cause two resets to be
+sent for a single received segment?
+
+Suppose an outgoing MP_JOIN subflow is closed locally after a crossed SYN and
+is in TCP_FIN_WAIT1. It then receives new data with an ACK covering the SYN
+but not the FIN.
+
+tcp_rcv_state_process() in net/ipv4/tcp_input.c then does:
+
+	if (sk->sk_shutdown & RCV_SHUTDOWN) {
+		if (TCP_SKB_CB(skb)->end_seq != TCP_SKB_CB(skb)->seq &&
+		    after(TCP_SKB_CB(skb)->end_seq - th->fin, tp->rcv_nxt)) {
+			NET_INC_STATS(sock_net(sk), LINUX_MIB_TCPABORTONDATA);
+			tcp_reset(sk, skb);
+			return SKB_DROP_REASON_TCP_ABORT_ON_DATA;
+		}
+	}
+
+The first reset would come from the new branch:
+
+tcp_reset()
+  mptcp_incoming_options()
+    check_fully_established()
+      mptcp_subflow_reset()
+        mptcp_send_active_reset_reason()
+
+The second one would come from tcp_v4_do_rcv() or tcp_v6_do_rcv(), because
+tcp_rcv_state_process() still returns SKB_DROP_REASON_TCP_ABORT_ON_DATA.
+
+Before this patch, the usual sequence mismatch returned subflow->mp_capable,
+which is 0 for a join, without sending a reset from here.
+
+The effect looks limited to a redundant packet and an extra count in the reset
+statistics. Is that expected?
+
+> +	}
+> +
+
+[ ... ]
+
+> diff --git a/net/mptcp/subflow.c b/net/mptcp/subflow.c
+> index 1729c4db5f770..b285bf8a7d3c8 100644
+> --- a/net/mptcp/subflow.c
+> +++ b/net/mptcp/subflow.c
+> @@ -2001,6 +2001,15 @@ static void subflow_state_change(struct sock *sk)
 >  
->  static int __tcp_set_ulp(struct sock *sk, const struct tcp_ulp_ops *ulp_ops)
+>  	__subflow_state_change(sk);
+>  
+> +	/* simult connect: the peer's HMAC was never checked */
+> +	if (unlikely(subflow->request_join && !subflow->mp_join &&
+> +		     sk->sk_state == TCP_ESTABLISHED)) {
+> +		MPTCP_INC_STATS(sock_net(sk), MPTCP_MIB_MPJOINSYNACKNOMPJOIN);
+
+[Severity: Low]
+This isn't a functional problem, but would it make sense to extend the
+description of this counter in net/mptcp/mib.h?
+
+It currently says:
+
+	MPTCP_MIB_MPJOINSYNACKNOMPJOIN,	/* MP_RST: missing MP_JOIN in SYN/ACK */
+
+With this increment in subflow_state_change(), the counter also covers an
+MP_JOIN subflow becoming established after a crossed SYN, where a SYN/ACK may
+never have been received.
+
+The patch notes say that the comments about the MIB counter are still valid,
+as no SYN-ACK with MP_JOIN has been processed here either, so reusing the
+counter looks intentional.
+
+Could the mib.h comment mention the simultaneous connect case as well?
+
+> +		subflow->reset_reason = MPTCP_RST_EMPTCP;
+> +		mptcp_subflow_reset(sk);
+> +		return;
+> +	}
+> +
+
+[ ... ]
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261223-mptcp-cmason-fixes-extract1-v2-0-92406df01764%40kernel.org
