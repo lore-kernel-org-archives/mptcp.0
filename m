@@ -1,11 +1,11 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798176368;
-	b=gVQib6yFruI31GfuoLSepG3JI5I3UF13PypUXOVMoJaQfvdfCvJvCfJkk0QmMiliUebp
-	 O78yiKLCW5d5mr5tdQfgqSKcSMExYgpqTW9Q2acUsC1Gj5ynSdLiq0cnbHtAD3+wT90Nm
-	 kihNALJgj7PkjXHWGS0S3PyXIo5uLAQyUIFjlRrGMVjf9ktvieV0DtjpZvwLIlqISqeDu
-	 lsc2322qJfq5dhfl1oqE3VdxDCIjvXJxXfIuMWXde9/hoyxvKsmjhGNfv8j4WeFgnkSHt
-	 7BNwtZNIH859WLso7v+C0EdmMw2Txd5TiKSPQaxHLs2xqfI/91I8yOSnyHqamobHhmw==
+	b=dJ7pc8CCKd5W5Hib9ouBtSC/s4Kk49c/vT08GTVDL4HFgSr5CB3HvFY/J+2NoLObxgnH
+	 gDGKIQVfIMJfSR4ApUucKlzqFo3zfSYSxiTZUjRKijAVT1U7ubRUi9PQl2WrVztA9mHuj
+	 mFUCnmnO+YUM+WYxtC5ahS2+z/+qhX9M4koStEfYNnebNMQIMOaJG2WunYBzOHJN+4Vij
+	 gFBlTPvnKJH+biqBUBsODZOO1e7T2T4SGz1dsBgzoF9OmTfJEm8UPbfUKGOCSk78mEu5R
+	 +SNFfp/NBwRx49CQ7M44XeMlLek3el9wC96W4tvPlsIcd3j0ipYrDgVfJ6JjD5R82lA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798176368;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
@@ -13,58 +13,58 @@ ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:Date:Subject:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
 	 References:In-Reply-To:To:Cc:X-Mailer;
-	bh=MGiVQ5zuz5lKlwrRQoJsDpeTnCfZgPi2U0mdEPLxbQA=;
-	b=p5q8f4LbUd8ELNJSFPk98i6z0jA5tTaWNubawQ4Oy0Dm2Qg9QYo2/lRQHb2GojLNUiGj
-	 k+7HY5vXjK9M3g3FvEkgWZhwIkp6azWOzipBSvSO9QyQc9S/ANbOH5GmFsMwNu+QM2Epb
-	 J3XFDKRXFLR+bhacXRAiKSRvzi5BUIs+NbJjGE7p1p6TZGhgcJiUNN+EULObxCVXR3qdJ
-	 Fjg1e3h/SMeP9Xkk+rCzPgSKJMqtkomtYJpO+tcS9rM4d79PpaQOxNrVwDyRVfFzD4gbL
-	 xAJ8PLRHVxWp21TZ1rnGyLCxw2dM7CUlNA/AicidTVjnaiFXwRxt/wCuIZPdoK1XdMA==
+	bh=ZM+Alzi23mjZuZqmEgVELhK8+ISddIqD5igqYz+w1tE=;
+	b=hkCVNkZ9+/Wd6QXq4/kgaJx5BxdRHhLZCKcjn97u+9AUQuSQbjDYvLJGjaCYVr/1F3e+
+	 pPAYrWCyKilcHYIRWg8ctcEZBwVBLeN0qL7TOHyIgWA6lyGgHu4sLO3zZzP7mujq3/6GF
+	 XLX6egwP38Yc5tbwKLD1AuPUKKfdou9Osl9+4EWv5gfUH7rDqzZSCnSoURMLvFDBjUH+b
+	 ge0zcXTRKdpatWgLvHq9VqEzpRxO2DO3Ovy3QsC+ql3QOtGEwf5i0jKQE49hDlu33HwEo
+	 I86PWOi/pss+pVL7ekhxjTvFcAVtAXEl8vQ2iHCARWq7QX68MnQi/rwRsBvpaHLDGCg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LdI1mo43;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=K4miTa2c;
 	arc=none smtp.remote-ip=192.198.163.9
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.9])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B89E606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3B04606A681
 	for <mptcp@lists.linux.dev>; Fri, 25 Dec 2026 05:26:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B89E606A31A
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3B04606A681
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LdI1mo43
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=K4miTa2c
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
   t=1798176368; x=1829712368;
   h=from:date:subject:mime-version:content-transfer-encoding:
    message-id:references:in-reply-to:to:cc;
-  bh=MGiVQ5zuz5lKlwrRQoJsDpeTnCfZgPi2U0mdEPLxbQA=;
-  b=LdI1mo43TElSdqpo7CLfYx/mpSq+l41bwzmtyoFwHIyvlJNCEN2p2ucD
-   49YjbsVmCp0ucA4ZE9hoyEJMVkbX9wPNBEfG3jvmcGpQc2R5hIsBkeh/+
-   61kafO6EAj5wkr7GzkabA1kvCC1ZLdxS0HOwEa5Dapiayqq1T3IAWU6g/
-   0zEu+xOhcFKL/rUV+gOl8P7rYGAm3qiFYecxYMhAd1Mk3T97fD7ILOQc5
-   omGwKqspmFkOrgdFF+7SwiIapXp3eHB9UUGc1hUWZF3nQcjRA/mjL7MJg
-   eWAPl8o4UcUMfsRYIFDZACUFNMKgAgjljkgorAdj6fXRj4hxAqUPdaEsP
-   w==;
-X-CSE-ConnectionGUID: erJuwBw4TduIXB5em0dYww==
-X-CSE-MsgGUID: hZgX7S8KR+2lsJCZXhgtOg==
-X-IronPort-AV: E=McAfee;i="6800,10657,12006"; a="7133988"
+  bh=ZM+Alzi23mjZuZqmEgVELhK8+ISddIqD5igqYz+w1tE=;
+  b=K4miTa2c2kvp/SPYy/WMGqFSePb2R5rVM6JCAjaTTDtCT4CszOmOfuhf
+   rWA3rbeI9CUizEux0+4ISp0rWcvpFKM6lf9jQI8il/gbGVStkoXCQIrmA
+   ks8/gUJFpmsp3VWBTJoGsKo2TjWDIetUNUBc54V6qzeblQNtmXpY7XhEw
+   crBkbrZTLtoVtcnU7bUUvMZBkjH0PbE+ZI/QbP5bYRBg1umxUkF3n5get
+   ZVMuvD3A3VWEQu8ZLYo9A94vwiqeQtNJrgbnYw7VQbh26dr5Y2yuGFion
+   RZmyXnqrsViJ5JjhRD5vMgDherRKahrUfD9kLyo33EEZD1FpLvr2uITK0
+   Q==;
+X-CSE-ConnectionGUID: 3pkH6VHDQPGbajZOgy+Rmg==
+X-CSE-MsgGUID: 4luSDvD8S/Wg+wS5u+yh6g==
+X-IronPort-AV: E=McAfee;i="6800,10657,12006"; a="7133999"
 X-IronPort-AV: E=Sophos;i="6.29,125,1794902400"; 
-   d="scan'208";a="7133988"
+   d="scan'208";a="7133999"
 Received: from fmviesa012.fm.intel.com ([10.60.135.152])
-  by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 24 Dec 2026 21:26:07 -0800
-X-CSE-ConnectionGUID: ++NGt6rnSfu/NXHjUDsBRw==
-X-CSE-MsgGUID: Bo9EaeirR4Cdf6YOMj6ONA==
+  by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 24 Dec 2026 21:26:08 -0800
+X-CSE-ConnectionGUID: V9oyQ60fTW+3O4cpSlGQmw==
+X-CSE-MsgGUID: exCTXy6JTdCBDHZnFx5nzg==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,125,1794902400"; 
-   d="scan'208";a="21324286"
+   d="scan'208";a="21324294"
 Received: from timelab-spr11.jf.intel.com ([10.166.4.187])
-  by fmviesa012.fm.intel.com with ESMTP; 24 Dec 2026 21:26:06 -0800
+  by fmviesa012.fm.intel.com with ESMTP; 24 Dec 2026 21:26:07 -0800
 From: Christopher S M Hall <christopher.s.hall@intel.com>
-Date: Fri, 25 Dec 2026 05:12:31 +0000
-Subject: [PATCH RFC net-next 02/10] timekeeping: Add
- ktime_get_system_counterval()
+Date: Fri, 25 Dec 2026 05:12:32 +0000
+Subject: [PATCH RFC net-next 03/10] net: Capture system counter in sk_buff
+ for software timestamps
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -76,7 +76,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261225-auxclock_v3_netnext-v1-2-c90526c21bd4@intel.com>
+Message-Id: <20261225-auxclock_v3_netnext-v1-3-c90526c21bd4@intel.com>
 References: <20261225-auxclock_v3_netnext-v1-0-c90526c21bd4@intel.com>
 In-Reply-To: <20261225-auxclock_v3_netnext-v1-0-c90526c21bd4@intel.com>
 To: "David S. Miller" <davem@davemloft.net>, 
@@ -97,75 +97,220 @@ Cc: linux-kernel@vger.kernel.org, mptcp@lists.linux.dev,
  Christopher S M Hall <christopher.s.hall@intel.com>
 X-Mailer: b4 0.15.2
 
-Add and export ktime_get_system_counterval() to read the active
-timekeeper clocksource's raw cycle counter and clocksource ID into a
-struct system_counterval_t.
+Currently, software receive timestamps are currently taken early in
+the ingress path using CLOCK_REALTIME before the destination socket is
+known. To support binding clocks other than CLOCK_REALTIME, for
+example, an auxiliary clock (CLOCK_AUX), capturing CLOCK_REALTIME is
+useless; Auxiliary clocks use an independent time base that is not
+related to CLOCK_REALTIME.
 
-This allows the networking stack to perform a lightweight capture of
-the current clocksource value (struct system_counterval_t) on packet
-ingress. Later on enqueue to a socket, the clocksource is converted to
-a socket's bound clock (CLOCK_REALTIME or CLOCK_AUX) via
-get_device_system_crosststamp(). Add note in struct
-system_counterval_t kernel-doc that @use_nsecs is only set by network
-device drivers primarily to support PCIe PTM.
+Add struct skb_swtstamp to struct sk_buff to record a 60-bit clocksource
+cycle count and 4-bit clocksource ID (cs_id == CSID_GENERIC denotes an
+uncaptured value) when the swtstamp_needed_key static branch is enabled.
+Place swtstamp immediately after the headers group before alloc_cpu and
+tail so skbuff_clear() zeroes it on allocation, and preserve or reset it
+across __copy_skb_header(), skb_clear_tstamp(), napi_reuse_skb(), and
+dev_queue_xmit_nit().
+
+The 60/4 bit split accommodates future growth in clocksource ID values
+defined include/linux/clocksource_ids.h and sufficient counter value
+range to accommodate wrap around. A 60 bit clocksource counter value
+wraps in years.
+
+Hook swtstamp_set() in gro_receive_skb(), napi_gro_frags(), and the four
+ingress paths alongside net_timestamp_check().
+
+On x86_64, swtstamp packs into the end of cacheline 2 (offset 184) with
+no new alignment holes; struct sk_buff grows from 232 to 240 bytes (4
+cachelines), struct skb_shared_info remains 320 bytes, and struct
+sk_buff_fclones grows from 472 to 488 bytes (remaining 8 cachelines).
 
 Signed-off-by: Christopher S M Hall <christopher.s.hall@intel.com>
 ---
- include/linux/timekeeping.h |  5 ++++-
- kernel/time/timekeeping.c   | 17 +++++++++++++++++
- 2 files changed, 21 insertions(+), 1 deletion(-)
+ include/linux/netdevice.h | 17 +++++++++++++++++
+ include/linux/skbuff.h    | 14 ++++++++++++++
+ net/core/dev.c            | 17 +++++++++++++++++
+ net/core/gro.c            |  3 +++
+ net/core/skbuff.c         |  1 +
+ 5 files changed, 52 insertions(+)
 
-diff --git a/include/linux/timekeeping.h b/include/linux/timekeeping.h
-index efa9442aaeef..2531a46af2bd 100644
---- a/include/linux/timekeeping.h
-+++ b/include/linux/timekeeping.h
-@@ -316,7 +316,8 @@ struct system_time_snapshot {
-  *		timekeeping code to verify comparability of two cycle values.
-  *		The default ID, CSID_GENERIC, does not identify a specific
-  *		clocksource.
-- * @use_nsecs:	@cycles is in nanoseconds.
-+ * @use_nsecs:	@cycles is in nanoseconds. This field should only be set by
-+ *		drivers.
-  */
- struct system_counterval_t {
- 	u64			cycles;
-@@ -324,6 +325,8 @@ struct system_counterval_t {
- 	bool			use_nsecs;
+diff --git a/include/linux/netdevice.h b/include/linux/netdevice.h
+index e7a91d3febc0..336662922f65 100644
+--- a/include/linux/netdevice.h
++++ b/include/linux/netdevice.h
+@@ -5471,6 +5471,23 @@ static inline ktime_t netdev_get_tstamp(struct net_device *dev,
+ 	return hwtstamps->hwtstamp;
+ }
+ 
++DECLARE_STATIC_KEY_FALSE(swtstamp_needed_key);
++
++/* Capture the raw clocksource counter for later conversion by bound sockets. */
++static __always_inline void swtstamp_set(struct sk_buff *skb)
++{
++	static_assert(BIT(SWTSTAMP_CSID_BITS) >= CSID_MAX);
++
++	/* cs_id == CSID_GENERIC (0) denotes an uncaptured counter value. */
++	if (static_branch_unlikely(&swtstamp_needed_key) && !skb->swtstamp.cs_id) {
++		struct system_counterval_t counterval;
++
++		ktime_get_system_counterval(&counterval);
++		skb->swtstamp.cycles = counterval.cycles;
++		skb->swtstamp.cs_id = counterval.cs_id;
++	}
++}
++
+ #ifndef CONFIG_PREEMPT_RT
+ static inline void netdev_xmit_set_more(bool more)
+ {
+diff --git a/include/linux/skbuff.h b/include/linux/skbuff.h
+index c609cafc7a14..91d5918a67ab 100644
+--- a/include/linux/skbuff.h
++++ b/include/linux/skbuff.h
+@@ -601,6 +601,15 @@ struct xsk_tx_metadata_compl {
+ 	__u64 *tx_timestamp;
  };
  
-+void ktime_get_system_counterval(struct system_counterval_t *counterval);
++/* Added together must be <= 64 */
++#define SWTSTAMP_CYCLES_BITS 60
++#define SWTSTAMP_CSID_BITS 4
 +
- /**
-  * struct system_device_crosststamp - system/device cross-timestamp
-  *				      (synchronized capture)
-diff --git a/kernel/time/timekeeping.c b/kernel/time/timekeeping.c
-index be72cfd2b1ca..0b9a0d25f56b 100644
---- a/kernel/time/timekeeping.c
-+++ b/kernel/time/timekeeping.c
-@@ -1127,6 +1127,23 @@ ktime_t ktime_get_raw(void)
- }
- EXPORT_SYMBOL_GPL(ktime_get_raw);
++struct skb_swtstamp {
++	u64 cycles	: SWTSTAMP_CYCLES_BITS;
++	u64 cs_id	: SWTSTAMP_CSID_BITS;
++};
++
+ /* This data is invariant across clones and lives at
+  * the end of the header data, ie. at skb->end.
+  */
+@@ -888,6 +897,7 @@ enum skb_tstamp_type {
+  *	@network_header: Network layer header
+  *	@mac_header: Link layer header
+  *	@kcov_handle: KCOV remote handle for remote coverage collection
++ *	@swtstamp: clocksource counter and ID captured at RX, zero if not captured
+  *	@tail: Tail pointer
+  *	@end: End pointer
+  *	@head: Head of buffer
+@@ -1100,6 +1110,8 @@ struct sk_buff {
  
-+/**
-+ * ktime_get_system_counterval - Read the current system clocksource counter
-+ * @counterval:	Pointer to struct receiving the cycle count and clocksource ID
-+ *
-+ * Reads the active timekeeper clocksource counter and records its clocksource
-+ * ID. @counterval->use_nsecs is not initialized by this helper and should only
-+ * be set by drivers.
-+ */
-+void ktime_get_system_counterval(struct system_counterval_t *counterval)
-+{
-+	struct clocksource *clock = READ_ONCE(tk_core.timekeeper.tkr_mono.clock);
+ 	); /* end headers group */
+ 
++	/* Zeroed by skbuff_clear(), so it must stay before @tail. */
++	struct skb_swtstamp	swtstamp;
+ 	u16			alloc_cpu;
+ 
+ 	/* These elements must be at the end, see alloc_skb() for details.  */
+@@ -4548,6 +4560,8 @@ static __always_inline void skb_clear_delivery_time(struct sk_buff *skb)
+ 
+ static inline void skb_clear_tstamp(struct sk_buff *skb)
+ {
++	skb->swtstamp = (struct skb_swtstamp){};
 +
-+	counterval->cycles = clock->read(clock);
-+	counterval->cs_id = clock->id;
-+}
-+EXPORT_SYMBOL_GPL(ktime_get_system_counterval);
+ 	if (skb->tstamp_type)
+ 		return;
+ 
+diff --git a/net/core/dev.c b/net/core/dev.c
+index c28fc8e415ed..696fbb8ee620 100644
+--- a/net/core/dev.c
++++ b/net/core/dev.c
+@@ -2495,6 +2495,16 @@ static inline void net_timestamp_set(struct sk_buff *skb)
+ 			(SKB)->tstamp = ktime_get_real();	\
+ 	}							\
+ 
++#define net_swtstamp_check(COND, SKB)					\
++	do {								\
++		if (static_branch_unlikely(&swtstamp_needed_key) &&	\
++		    (COND))						\
++			swtstamp_set(SKB);				\
++	} while (0)
 +
- /**
-  * ktime_get_ts64 - get the monotonic clock in timespec64 format
-  * @ts:		pointer to timespec variable
++DEFINE_STATIC_KEY_FALSE(swtstamp_needed_key);
++EXPORT_SYMBOL(swtstamp_needed_key);
++
+ bool is_skb_forwardable(const struct net_device *dev, const struct sk_buff *skb)
+ {
+ 	return __is_skb_forwardable(dev, skb, true);
+@@ -2651,6 +2661,8 @@ void dev_queue_xmit_nit(struct sk_buff *skb, struct net_device *dev)
+ 			goto out_unlock;
+ 
+ 		net_timestamp_set(skb2);
++		skb2->swtstamp = (struct skb_swtstamp){};
++		swtstamp_set(skb2);
+ 
+ 		/* skb->nh should be correctly
+ 		 * set by sender, so that the second statement is
+@@ -5984,6 +5996,7 @@ static int netif_rx_internal(struct sk_buff *skb)
+ 	int ret;
+ 
+ 	net_timestamp_check(READ_ONCE(net_hotdata.tstamp_prequeue), skb);
++	net_swtstamp_check(READ_ONCE(net_hotdata.tstamp_prequeue), skb);
+ 
+ 	trace_netif_rx(skb);
+ 
+@@ -6271,6 +6284,7 @@ static int __netif_receive_skb_core(struct sk_buff **pskb, bool pfmemalloc,
+ 	int ret = NET_RX_DROP;
+ 	__be16 type;
+ 
++	net_swtstamp_check(!READ_ONCE(net_hotdata.tstamp_prequeue), skb);
+ 	net_timestamp_check(!READ_ONCE(net_hotdata.tstamp_prequeue), skb);
+ 
+ 	trace_netif_receive_skb(skb);
+@@ -6682,6 +6696,7 @@ static int netif_receive_skb_internal(struct sk_buff *skb)
+ {
+ 	int ret;
+ 
++	net_swtstamp_check(READ_ONCE(net_hotdata.tstamp_prequeue), skb);
+ 	net_timestamp_check(READ_ONCE(net_hotdata.tstamp_prequeue), skb);
+ 
+ 	if (skb_defer_rx_timestamp(skb))
+@@ -6711,6 +6726,8 @@ void netif_receive_skb_list_internal(struct list_head *head)
+ 	LIST_HEAD(sublist);
+ 
+ 	list_for_each_entry_safe(skb, next, head, list) {
++		net_swtstamp_check(READ_ONCE(net_hotdata.tstamp_prequeue),
++				   skb);
+ 		net_timestamp_check(READ_ONCE(net_hotdata.tstamp_prequeue),
+ 				    skb);
+ 		skb_list_del_init(skb);
+diff --git a/net/core/gro.c b/net/core/gro.c
+index c093fe388dfe..90653891f812 100644
+--- a/net/core/gro.c
++++ b/net/core/gro.c
+@@ -668,6 +668,7 @@ gro_result_t gro_receive_skb(struct gro_node *gro, struct sk_buff *skb)
+ 	__skb_mark_napi_id(skb, gro);
+ 	trace_napi_gro_receive_entry(skb);
+ 
++	swtstamp_set(skb);
+ 	skb_gro_reset_offset(skb, 0);
+ 
+ 	ret = gro_skb_finish(gro, skb, dev_gro_receive(gro, skb));
+@@ -702,6 +703,7 @@ static void napi_reuse_skb(struct napi_struct *napi, struct sk_buff *skb)
+ 	shinfo->gso_type = 0;
+ 	shinfo->gso_size = 0;
+ 	shinfo->hwtstamps.hwtstamp = 0;
++	skb->swtstamp = (struct skb_swtstamp){};
+ 
+ 	if (unlikely(skb->slow_gro)) {
+ 		skb_orphan(skb);
+@@ -807,6 +809,7 @@ gro_result_t napi_gro_frags(struct napi_struct *napi)
+ 
+ 	trace_napi_gro_frags_entry(skb);
+ 
++	swtstamp_set(skb);
+ 	ret = napi_frags_finish(napi, skb, dev_gro_receive(&napi->gro, skb));
+ 	trace_napi_gro_frags_exit(ret);
+ 
+diff --git a/net/core/skbuff.c b/net/core/skbuff.c
+index d1fb82f80bc1..5be0a1da78e7 100644
+--- a/net/core/skbuff.c
++++ b/net/core/skbuff.c
+@@ -1576,6 +1576,7 @@ EXPORT_SYMBOL(napi_consume_skb);
+ static void __copy_skb_header(struct sk_buff *new, const struct sk_buff *old)
+ {
+ 	new->tstamp		= old->tstamp;
++	new->swtstamp		= old->swtstamp;
+ 	/* We do not copy old->sk */
+ 	new->dev		= old->dev;
+ 	memcpy(new->cb, old->cb, sizeof(old->cb));
 
 -- 
 2.34.1
