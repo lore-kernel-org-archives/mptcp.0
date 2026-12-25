@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798201497;
-	b=5HBbjJskNqp5NzJoz7/XGPk5dqH4ZC6u9zeFv0ArTgETRqRxe/oibESj7kHFOkiBJdBC
-	 taYvEO9zQwTS2GruKRjrYnUBZV0FunenhSj0t6hm+391O6wPFzTIrdP5yHOM1NYqLYqpX
-	 105ah5fwok7Wq5kYqXnkGC38UvzfMcYCjVfC1aUc6K+jyBbvXI50B7eboQOad4rtmhi+r
-	 g3BFqc7ycmzO7gm88bY+Yed97KRqGLe6N5i2QehuE1vriPlv76DOv7jcXiyCIRyFRdwFd
-	 Pd2zAKL5KPGbYtOpXNvy41LIcM9hXq8T5tsM9nCRWa5+kQxGSV3C1Dh6NpJKMVfjdWw==
+	t=1798201498;
+	b=SEtqnXAiEQC5wj1Ly4HhN0pi7TjWowaTOuDiQoERuTwphSSHTJ4SoVTNG1Ltljfvvu1K
+	 oIZ6WScj+NsVY3H2sGK+7cUJjk3Be2JTu9Jty33KPe1YmLE9eySroCkO7DgKUrWRUMUba
+	 yPvH2h6F0eCKjLjajaMwJRqhnw1IIAaCL/fc6Ndpxm57CGYCrFeez2BbBzvZi7bbeM5RZ
+	 LbWTUFbnuQjPaM4sxOwGU4XS/3uVJjFSVgHdg89lf9nVuVylUy0vCmp2TYwMyEr5TcR8C
+	 AzEjW2Y8QE1WXMLuo2QOq2q9IPtUX1Cl1NigsUSOhz01IbA5jsEig9kcnaGxfhVXU1A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798201497;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798201498;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=3Me8MJx+m0jgAcPNvJJ7PQyO+vc+C8FT060QD+9O4f0=;
-	b=e6OhVAkxT/OKgQw5lrrxqhuEw1ngQXRriwyLD9sEt9ElJIATPJTB3+ZGW3WEmkaw2Upb
-	 JaRM5t9kJUuEOvoqcnNNRzBWoHbpS+4OP4Hx7Zk+veV42w0s+BTsseKZPB7c7iA3nDfER
-	 FBQqri2aT19RBufhf8dU8iIq9NDVswDsqb6UVwrvKYZnGktxGJG0Y375N8dNDyYZeOB/U
-	 Hl0WNHR6fQVSYs2rBZ1dtH/tCLhVevdXhrsIu+etsYM0rFatglmV1t24/Fx6RnpoWMNp1
-	 omlkA6EpuzJpr8X/7KcQh1LpC+7mXdYAydu3hNyWEDpnkWLlDdl/9y4mwrKURD3k8vg==
+	bh=mN5+ahl+hdJ93LjY7FICTNxcQA/t9sVKVFkV97gs+/c=;
+	b=2QZ1COwx755zIAwAvIXdA06FMAmIV4FJsC5fZvDzNWsedb8LCzqGUpmOtvwI/2PWMqB3
+	 c7gV0qRf+D0rLrg1HdskkXEOnVPKycJXZfM5FCKD1YYxinTRwbZXOaUwJXe3oFtE4rpDA
+	 912BPCMBZz+Xuvvm0tmthene6CU6bxNoFSRErwp7fcE2hCNQBadGhCszQdbvBkqEll1hQ
+	 aG0E7yQwYfK42Of+xZD0WIJX7SqQls1yoRSFacKkIoM9h6AGIVz225LQfzyIvLUrqY+Ai
+	 GDP/AhH1TZBWGgIvFYNLNX9jtRFHiGwWddgRfeq2AOUlcnRcjgYwDKTfGvk75eDHx8g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="kVIoss9/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AeLm3mUX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F243606A31A
-	for <mptcp@lists.linux.dev>; Fri, 25 Dec 2026 12:24:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CF14606A31A
+	for <mptcp@lists.linux.dev>; Fri, 25 Dec 2026 12:24:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kVIoss9/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 74B8C1F000DC;
-	Fri, 25 Dec 2026 12:24:56 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AeLm3mUX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 902001F000DC;
+	Fri, 25 Dec 2026 12:24:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798201497;
-	bh=3Me8MJx+m0jgAcPNvJJ7PQyO+vc+C8FT060QD+9O4f0=;
+	s=k20260515; t=1798201498;
+	bh=mN5+ahl+hdJ93LjY7FICTNxcQA/t9sVKVFkV97gs+/c=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=kVIoss9/lgmC5irYjmRUqNgrZlSSvCvEw5d76MStlDrDtyTtGGjz6qp21Tns8FT5T
-	 T6DidqM5OVOeMLhO6lxJeZzK423Btft/JAmWu3gi68oUZFToEAjW4f091Aaam8gsWM
-	 KkdyKW8u0rocye1trt7j/Vnu5Fcs5I5t52Fog4RjHVB6xml4Zsc5j6uHhEVizMxL++
-	 NqvawZizIu+Y/48TMt6se0XnW6+A5oA0DV3R2dBujObxYzRsq8AH0OooI23mDNLIG9
-	 hlGp0VL9mnoow1M6TegejOXHbvOufxFqjHEoSB9vjWt/y1oiTfohAgEnWqVlxgD3xC
-	 9QDWD/oZoOc6w==
+	b=AeLm3mUX41taY0cThWslDsbSiDY+OlN4GnY6BkOy7GvW0kzkAEkM2N/IL9p/MzlED
+	 SVaTUtQjfdmcLeubV8BrfSt4p7nMCQ9irrxgRKHl4vYA27Ldwf9u5x5iOylCajz1PW
+	 vR/b71YMDjFiq2sz+ZXURC+xxMsGh6RV6skNCfiAJpQI65o+CczTMgGnKp9h3+NrHO
+	 +/Mz3BX1b8KSH3nI4uny8Erb/E0jk1x2NcEQ6R8uQnQbhR9frTx1dy+nXAMcOCfBkD
+	 mQAzLSvRnQRCmdV8b5EEs7fMtsb4MBVwmFqweqq6sAqxNiekUCfRdLU/gY8oK2UFc5
+	 D5CwJMVwhKw7w==
 From: "Matthieu Baerts (NGI0)" <matttbe@kernel.org>
-Date: Fri, 25 Dec 2026 13:22:18 +0100
-Subject: [PATCH mptcp-net v3 14/19] mptcp: pm: bound extra_subflows
- admission on userspace PM
+Date: Fri, 25 Dec 2026 13:22:19 +0100
+Subject: [PATCH mptcp-net v3 15/19] mptcp: pm: tolerate extra_subflows
+ reset on disconnect
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -55,92 +55,143 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261225-mptcp-cmason-fixes-extract1-v3-14-1a7bf2a84b41@kernel.org>
+Message-Id: <20261225-mptcp-cmason-fixes-extract1-v3-15-1a7bf2a84b41@kernel.org>
 References: <20261225-mptcp-cmason-fixes-extract1-v3-0-1a7bf2a84b41@kernel.org>
 In-Reply-To: <20261225-mptcp-cmason-fixes-extract1-v3-0-1a7bf2a84b41@kernel.org>
 To: MPTCP Linux <mptcp@lists.linux.dev>
 Cc: "Matthieu Baerts (NGI0)" <matttbe@kernel.org>, 
- Tao Cui <cuitao@kylinos.cn>, Quanye Yang <quanyeyang@proton.me>
+ Tao Cui <cuitao@kylinos.cn>
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2846; i=matttbe@kernel.org;
- h=from:subject:message-id; bh=mwmGGZ3IaA7jOY8SvS5MsR+ZqeoScOjtqkkwwwaVRF0=;
- b=owGbwMvMwCVWo/Th0Gd3rumMp9WSGLL1EtpMLhw8oFnhrvtmWssiZz0RT5WlB0uKdY2fFonGT
- ozRsJ/eUcrCIMbFICumyCLdFpk/83kVb4mXnwXMHFYmkCEMXJwCMBFPK4Z/VtPsFm1N4rnwL3nu
- tv2tK18K/bR8MS2WdeIkluo1Ve+fZDD8T5hRdU9xvm6CoeDDE0WTP2itd06YZBswodXAZbtOykw
- nbgA=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=5276; i=matttbe@kernel.org;
+ h=from:subject:message-id; bh=ZeZvagEiDDQ6SCTcAPTQqcaKNtYFJ6QlZPRnB8XGz2U=;
+ b=owGbwMvMwCVWo/Th0Gd3rumMp9WSGLL1EtoTC69vE4y6MpvpUNzj3dN+Vce4ODIYP+3sqfGOd
+ PybsN2po5SFQYyLQVZMkUW6LTJ/5vMq3hIvPwuYOaxMIEMYuDgFYCIRcxkZljc5uaydUen0LFVD
+ nuM5awf/fU12U71dz/bfPanVOL/iOSPD2qisaWc3PXEpvf4rbP6/A/lFy9bXL5/kHJ0SsPEH+7t
+ PbAA=
 X-Developer-Key: i=matttbe@kernel.org; a=openpgp;
  fpr=E8CB85F76877057A6E27F77AF6B7824F4269A073
 
 From: Tao Cui <cuitao@kylinos.cn>
 
-mptcp_pm_allow_new_subflow() increments the u8 extra_subflows counter
-for every accepted MP_JOIN on sockets using the userspace PM, without
-any limit. A peer establishing more than 255 live subflows wraps the
-counter back to 0, which then makes the underflow guards warn on the
-next subflow close, and corrupts mptcpi_subflows_total reported to
-userspace.
+The WARN_ON_ONCE() guards added to the extra_subflows decrement sites
+turn out to be reachable:
 
-Refuse new MP_JOINs once the counter has reached U8_MAX - 1, so that it
-cannot wrap here anymore. The same goes for mptcpi_subflows_total: also
-a u8, but it counts the initial subflow as well. The subflows created
-via Netlink are handled in a following commit.
+mptcp_pm_data_reset() zeroes the counters when the MPTCP socket is
+disconnected, while a subflow can be accounted just before, without the
+msk socket lock: an MP_JOIN in mptcp_finish_join(), or a subflow created
+via Netlink with the userspace PM. If the socket gets disconnected
+(AF_UNSPEC) in between, this subflow is refused, and
+mptcp_pm_close_subflow() then finds the counter already at 0, firing
+the warning. On panic_on_warn kernels, this causes a panic, which is
+worse than the silent wrap the guards replaced.
+
+Via Netlink, take the msk socket lock before accounting the subflow: the
+counter is then also correct if the socket is reconnected in between.
+
+This lock cannot be taken for an MP_JOIN: do not warn when the msk is
+already in TCP_CLOSE, the state is set before the counters are cleared.
+Still decrement a counter that is not at 0, as such a subflow can also
+be accounted after the reset. Keep a clamp and a rate-limited pr_warn()
+on the decrement sites instead, to leave a trace of any imbalance we
+would still not know about.
 
 This issue has been reported by Clashiko, while reviewing the patch
-adding the guards. It has been reproduced with 256 MP_JOIN subflows:
-the counter was then back to 0.
+adding the guards. The race has been reproduced with a debug patch
+delaying a subflow creation via Netlink after its accounting, while the
+MPTCP socket was being disconnected:
+
+  WARNING: net/mptcp/protocol.h:1295 at __mptcp_subflow_connect+0x471/0x560, CPU#3: pm_nl_ctl/159
 
 Fixes: e99c1ca89071 ("mptcp: pm: add WARN_ON_ONCE guards on extra_subflows underflow")
 Link: https://github.com/multipath-tcp/mptcp_net-next/issues/629
-Co-developed-by: Quanye Yang <quanyeyang@proton.me>
-Signed-off-by: Quanye Yang <quanyeyang@proton.me>
+Suggested-by: Matthieu Baerts <matttbe@kernel.org>
 Signed-off-by: Tao Cui <cuitao@kylinos.cn>
 Co-developed-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
 Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
 ---
-Changes in v2: lower the limit by one, not to wrap mptcpi_subflows_total
-    either, and mention the Netlink path. (Clashiko, Sashiko)
-Since v4: new, from https://patch.msgid.link/20260904051150.1196427-2-cui.tao@linux.dev
-    commit msg: how the issue has been found and reproduced.
+Changes in v2: take the msk lock before the accounting via Netlink, to
+    have the right counter after a reconnection. (Clashiko, Sashiko)
+Since v4: new, Tao's patch from
+    https://patch.msgid.link/20260904051150.1196427-3-cui.tao@linux.dev
+    only skipping the warning in TCP_CLOSE, not the decrement, not to
+    leak the count of a subflow accounted after the reset. The race with
+    the join list is prevented by "mptcp: close the subflows from the
+    join list": commit message and comment adapted to the remaining
+    races. New title.
 
-Note (Clashiko, Sashiko): the Fixes tag is the expected one: the counter
-could already wrap before, but without any warning.
+Note (Clashiko): the reset of the counters without the PM lock is not
+new, and handled by a patch for mptcp-next: "mptcp: pm: take pm->lock in
+mptcp_pm_data_reset()".
+
+Note (Sashiko): the counter can still be wrong by one after a disconnect
+and a reconnection, both done while an MP_JOIN is being accounted then
+refused in softirq: theoretical, and without real impact.
+
+Note (Clashiko): two other issues with the subflows created via Netlink
+are not new, and fixed by patches 9 and 13 from this other series:
+https://patch.msgid.link/20261224-mptcp-pm-userspace-id0-case-v9-0-b2d3d2611e5b@kernel.org
 ---
- net/mptcp/pm.c       | 6 ++++--
- net/mptcp/protocol.h | 3 +++
- 2 files changed, 7 insertions(+), 2 deletions(-)
+ net/mptcp/pm.c           |  5 ++++-
+ net/mptcp/pm_userspace.c |  3 ++-
+ net/mptcp/protocol.h     | 10 ++++++++--
+ 3 files changed, 14 insertions(+), 4 deletions(-)
 
 diff --git a/net/mptcp/pm.c b/net/mptcp/pm.c
-index d23589ba4f94..765a8f579a1f 100644
+index 765a8f579a1f..96cc74bda8c8 100644
 --- a/net/mptcp/pm.c
 +++ b/net/mptcp/pm.c
-@@ -557,9 +557,11 @@ bool mptcp_pm_allow_new_subflow(struct mptcp_sock *msk)
+@@ -666,8 +666,11 @@ void mptcp_pm_subflow_check_next(struct mptcp_sock *msk,
  	if (mptcp_pm_is_userspace(msk)) {
- 		if (mptcp_userspace_pm_active(msk)) {
+ 		if (update_subflows) {
  			spin_lock_bh(&pm->lock);
--			pm->extra_subflows++;
-+			ret = pm->extra_subflows < MPTCP_PM_MAX_EXTRA_SUBFLOWS;
-+			if (ret)
-+				pm->extra_subflows++;
+-			if (!WARN_ON_ONCE(pm->extra_subflows == 0))
++			if (likely(pm->extra_subflows))
+ 				pm->extra_subflows--;
++			else
++				pr_warn_ratelimited("extra_subflows underflow, msk=%p\n",
++						    msk);
  			spin_unlock_bh(&pm->lock);
--			return true;
-+			return ret;
  		}
- 		return false;
- 	}
+ 		return;
+diff --git a/net/mptcp/pm_userspace.c b/net/mptcp/pm_userspace.c
+index f723a134356f..597261238d67 100644
+--- a/net/mptcp/pm_userspace.c
++++ b/net/mptcp/pm_userspace.c
+@@ -426,11 +426,12 @@ int mptcp_pm_nl_subflow_create_doit(struct sk_buff *skb, struct genl_info *info)
+ 	local.flags = entry.flags;
+ 	local.ifindex = entry.ifindex;
+ 
++	lock_sock(sk);
++
+ 	spin_lock_bh(&msk->pm.lock);
+ 	msk->pm.extra_subflows++;
+ 	spin_unlock_bh(&msk->pm.lock);
+ 
+-	lock_sock(sk);
+ 	err = __mptcp_subflow_connect(sk, &local, &addr_r);
+ 	release_sock(sk);
+ 
 diff --git a/net/mptcp/protocol.h b/net/mptcp/protocol.h
-index 085aa0018222..289a9235533f 100644
+index 289a9235533f..9b0abbc6ad4c 100644
 --- a/net/mptcp/protocol.h
 +++ b/net/mptcp/protocol.h
-@@ -233,6 +233,9 @@ enum mptcp_addr_signal_status {
- /* max value of mptcp_addr_info.id */
- #define MPTCP_PM_MAX_ADDR_ID		U8_MAX
- 
-+/* mptcpi_subflows_total, also a u8, counts the initial subflow as well */
-+#define MPTCP_PM_MAX_EXTRA_SUBFLOWS	(U8_MAX - 1)
-+
- struct mptcp_pm_data {
- 	struct mptcp_addr_info local;
- 	struct mptcp_addr_info remote;
+@@ -1295,8 +1295,14 @@ u8 mptcp_pm_get_limit_extra_subflows(const struct mptcp_sock *msk);
+ /* called under PM lock */
+ static inline void __mptcp_pm_close_subflow(struct mptcp_sock *msk)
+ {
+-	if (!WARN_ON_ONCE(msk->pm.extra_subflows == 0) &&
+-	    --msk->pm.extra_subflows < mptcp_pm_get_limit_extra_subflows(msk) &&
++	if (unlikely(msk->pm.extra_subflows == 0)) {
++		/* the counters might have been reset by a disconnect */
++		if (inet_sk_state_load((struct sock *)msk) != TCP_CLOSE)
++			pr_warn_ratelimited("extra_subflows underflow, msk=%p\n",
++					    msk);
++		return;
++	}
++	if (--msk->pm.extra_subflows < mptcp_pm_get_limit_extra_subflows(msk) &&
+ 	    mptcp_pm_is_kernel(msk))
+ 		WRITE_ONCE(msk->pm.accept_subflow, true);
+ }
 
 -- 
 2.55.0
