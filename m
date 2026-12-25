@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798201486;
-	b=SBP9Xv/uBLrhBvyzrM9UDT1/1YnZlEGRHb2OIrDIo/B3ZUi7YVus0KAD3WZVxV5MppFo
-	 JcUeYiVH55Rlo3X/9/c8YQSu0YVDULS9JZHV3VA9A2P7W+8QxpEHR4CQIN8RkZI0bNjZD
-	 CnmF9XNgdGdC63IFLU4f1XzmZQIyUFvoMUCl/H+wb/gSh3dWnxY7N72g2yqpozC3GlFsS
-	 n2aJGGzHBpw8ij1Jxv5j/XKoTXtgI6VQ6Hnh/qEVCm7FREgeLq4NrS+hFr1cteWIm1mqG
-	 avPLZLIUkbn66zO114EKY0PYvevyKRt4oxXtL6TySOv3+pLjVK5nnKwIuEkCeAYWetA==
+	t=1798201487;
+	b=naFzNEcIjAG6w82X32fpZpZtJ9fkfoh/1FPKK+kCP5o2eGccX/hR0lJSl7sbL0com2P8
+	 fcvfc1OjOsBDDqFyV7Pr7trmKwZ4iEOd1f/3KQjD5yuFTZD7vRjUE7OqW21wXyzNt+95w
+	 lS6mGl+65W87EThCEz9mGvWiCEECP3tT5UCBtzuiwsZBc6ChCziE3CTmN7XPuiAe5uekC
+	 N/utwNgLxyLhPNZckELZiqjOSHLqBYm4S4LN05kXuGNrN5QME3ta01RNhXIVVhwR/ZzER
+	 4bL4cWrI1HZXwAjQTmZLRtpzq+Ezlva08sVs3D19qwUcMPDQWA33uW1BI5tvMn5XPYw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798201486;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798201487;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=YQ0HyXFAYJzKgor7mnyPxxszKi4Wam6zxEpr2jiVQDA=;
-	b=xLDj7+XdCQoAX1s9igxEAQvvP0ELsE29wfV5kCPi8kXXa58EV3tCcCwRty4ynnkeh0MW
-	 tL2k6+ok+KQZWmeGYEBp3/VXmpfyF1GfyHEkCwY6FsU2XrVikhFtdjl9B8Qi5FLqjnTkr
-	 KlawhQ92EgAxSuLbqtyUNcneU3Cb/nqZxmVN6PwlkrzanMJZdJtN+P96H2r5IL/oGPXBo
-	 R77/iE4bdW6ylVYu+xFSvOYfidP/tUoSmVY/L8wkzR5RIRm09TRgEF4eNJ35Kz57hm4Nb
-	 VpNA26G2gh/I7THBH3CnkEakgAmSiLwd0BAHoYekQtRtsBgEp3yc/RCnotD0KyflEpg==
+	bh=U1O9riHySjWTpcJ+weaP31ZfyrUIj2crNUBqhs7/MXI=;
+	b=FDVoBGtDM717ZIRWop2LtpfhXLke0dWh+Q2ifuVyrSazvYHJyBmgMHFHOvHOkrPWijN3
+	 7zYyYV857Y8FoZozl4JgGD7eZjwKPrZ9+WbxBbuOukV8qL0m0nW8n7PWfy0Jp01ZYtNZT
+	 mGJbrOiwE5iTyqeVo86jP6N3UxKFiqnEmS/moXTlKTPsJIWWBQZ0Et7baUbpWAwmuA3LE
+	 v/9GSlT7GverPDnUi5yfTbiG7lH27IGAllHRdCgeBeKbzXoOqn2cZH8iJmSsxB1CyxHiM
+	 NBkjARCKMlEQ9ycySshY30g0sVsnkYkfS3npFGTdCX1dFuvDguhwq1/nhVk6QJbiepA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eEMwaQFN;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="DU/EyrSh";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7462C606A31A
-	for <mptcp@lists.linux.dev>; Fri, 25 Dec 2026 12:24:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24798606A31A
+	for <mptcp@lists.linux.dev>; Fri, 25 Dec 2026 12:24:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eEMwaQFN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BD21C1F000D9;
-	Fri, 25 Dec 2026 12:24:45 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DU/EyrSh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 90F481F000DC;
+	Fri, 25 Dec 2026 12:24:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798201486;
-	bh=YQ0HyXFAYJzKgor7mnyPxxszKi4Wam6zxEpr2jiVQDA=;
+	s=k20260515; t=1798201487;
+	bh=U1O9riHySjWTpcJ+weaP31ZfyrUIj2crNUBqhs7/MXI=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=eEMwaQFNNf7MtMd8X98CAPR4h6VHTfWnutfHzLkbgf0i2ghLmvezl6aZ7TPoSvk34
-	 /UZ2O68/wbZQaeCq1xf10MjXdIV65EFb2FUmdfstFx+QKStXxKjvbeZ5Pze/BIeLwx
-	 quVpirwzVgtFQ6m1/jpHhY5dDgK/hDoXbJRpNGwNXS1f3jUYza9kuhf024dqcJVFrV
-	 A9XeDhtDC+qe7031zAl6nOeY9T2VS14XfR9zReunAIaOwp60QPPaDnCNbY1fqt31zs
-	 uVF0ng1kvis34LpOrP2c554Q9IByEw+hzmHnOZgwA6wvYesdECwEcADcrzEtMMfbI6
-	 fdJomNwmMl4XA==
+	b=DU/EyrShZmGlW9owC9cjtm6YAtKjTFLuc0YIy5H7vACB/gp4E6Jj3HdGdaCktunxv
+	 OEyxG90b8oUWCe+VaGYZYmTijOKbKivGMjBHVEVA37esF4C1gvppG7f9bqU3EQps0D
+	 rpMUnArWJFj9wuiVYBFVdPHo57tWE2OlwDeVlXIJz8RRgpgubEB/W3mhnRH6A+3/71
+	 XvCClFeu5a985uaeOi7pdAdCmRIrz5n1WIIov1qzNTpVx++CpRNx5Ha9VsGsQJa0hP
+	 Om4CIypRqxDDI659Yg2XXlT8M8NOW6D8VMX7OjsmuGihAbAec2OBklRQbSPqq0ta1J
+	 pnli1TdFQR6+A==
 From: "Matthieu Baerts (NGI0)" <matttbe@kernel.org>
-Date: Fri, 25 Dec 2026 13:22:05 +0100
-Subject: [PATCH mptcp-net v3 01/19] mptcp: don't release the listener's
- context twice
+Date: Fri, 25 Dec 2026 13:22:06 +0100
+Subject: [PATCH mptcp-net v3 02/19] tcp: ulp: fix torn ops when cloning a
+ listener
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -55,113 +55,102 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261225-mptcp-cmason-fixes-extract1-v3-1-1a7bf2a84b41@kernel.org>
+Message-Id: <20261225-mptcp-cmason-fixes-extract1-v3-2-1a7bf2a84b41@kernel.org>
 References: <20261225-mptcp-cmason-fixes-extract1-v3-0-1a7bf2a84b41@kernel.org>
 In-Reply-To: <20261225-mptcp-cmason-fixes-extract1-v3-0-1a7bf2a84b41@kernel.org>
 To: MPTCP Linux <mptcp@lists.linux.dev>
 Cc: "Matthieu Baerts (NGI0)" <matttbe@kernel.org>
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3844; i=matttbe@kernel.org;
- h=from:subject:message-id; bh=pZRM/13YLRiqY00TkDRRF8lBK/4oH/38Hwqj8FpDYA4=;
- b=owGbwMvMwCVWo/Th0Gd3rumMp9WSGLL1Eur+Wkg+fnHPVaFEdM+0AMt6J9W8FT3J18z+8Kzxe
- XWj+bZDRykLgxgXg6yYIot0W2T+zOdVvCVefhYwc1iZQIYwcHEKwESuhDIy7MidZ3hbhnNGouz3
- By6HdfL1Nx1j4Qr8lpj0QmFFm5KLGCND+/p9fve8t7PdPi3Pb8KW+OWr3+QCPsm15YdaX9vf9BL
- jBQA=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3637; i=matttbe@kernel.org;
+ h=from:subject:message-id; bh=Zw4tZ9y2fgUZ3WDzB27EzJjLf+RfJHfsLzQzvbT7MSM=;
+ b=owGbwMvMwCVWo/Th0Gd3rumMp9WSGLL1EuqUg6t3FxR96vG8c2bp1T1qi+K2v9MNmOy049Lhn
+ yZakczpHaUsDGJcDLJiiizSbZH5M59X8ZZ4+VnAzGFlAhnCwMUpABMpWsvI8CBN4rn+//bKcG/b
+ kB4bhVnx/V2GT/Re7knXre6foXG+kpHh0OTNf7+e8uATsV1xZ2VIfk3Aud9uK7WXCltJqmUd25r
+ ABwA=
 X-Developer-Key: i=matttbe@kernel.org; a=openpgp;
  fpr=E8CB85F76877057A6E27F77AF6B7824F4269A073
 
 When accepting a connection, the listener is cloned without its lock: it
-can be closed at the same time. If its ULP has just been released, it is
-not cloned, and the new subflow keeps a pointer to the subflow context
-of the listener.
+can be closed at the same time. Its ULP is then released, and the
+pointer to the ULP ops is cleared. If this happens during the copy, the
+new socket can get only one half of this pointer: the copied area is not
+aligned on 8 bytes. The kernel then crashes when using it to clone the
+ULP.
 
-If the connection then falls back to TCP, because the third ACK has no
-MPTCP options, this context was released as if it was the one of the new
-subflow: it was removed from a list, and freed, a second time.
+To fix this, read this pointer from the listener again, in one go. If it
+was not set, don't do that: a former listener can get a ULP that cannot
+be cloned, e.g. espintcp. This other race is fixed by the next commit.
 
-To fix this, handle this case like when the context of the new subflow
-cannot be allocated: it is no longer an MPTCP subflow. The original
-sk_prot might have already been restored on the listener before the
-copy: don't modify it then, not to use the IPv4 one with IPv6 sockets.
-Similarly, an IPv4 client must not save its ops in the context of an
-IPv6 listener: they could then be used with an IPv6 client.
+Only the MPTCP listeners are affected here, even with plain TCP clients:
+the other ULPs cannot be used with a listener. The previous commit
+handles the case where the ULP has already been released.
 
-This issue has been found while working on the next commit, and
-confirmed by closing MPTCP listeners in a loop, while MPTCP clients are
-connecting to them, and a firewall is removing the MPTCP options from
-the third ACKs:
+This issue has been observed while testing another patch, by closing
+MPTCP listeners in a loop, while clients are connecting to them:
 
-  Oops: general protection fault, probably for non-canonical address 0xdead000000000108: 0000 [#1] SMP NOPTI
-  RIP: 0010:mptcp_subflow_drop_ctx (include/linux/list.h:264 include/linux/list.h:275 net/mptcp/subflow.c:839)
+  BUG: unable to handle page fault for address: 0000000082875d78
+  Oops: Oops: 0000 [#1] SMP NOPTI
+  RIP: 0010:inet_csk_clone_lock (net/ipv4/inet_connection_sock.c:1201 net/ipv4/inet_connection_sock.c:1270)
   Call Trace:
    <IRQ>
-   subflow_syn_recv_sock (net/mptcp/subflow.c:1059)
+   tcp_create_openreq_child (net/ipv4/tcp_minisocks.c:557)
+   tcp_v4_syn_recv_sock (net/ipv4/tcp_ipv4.c:1740)
+   subflow_syn_recv_sock (net/mptcp/subflow.c:934)
    tcp_check_req (net/ipv4/tcp_minisocks.c:942)
    tcp_v4_rcv (net/ipv4/tcp_ipv4.c:2228)
-   ip_protocol_deliver_rcu (net/ipv4/ip_input.c:207 (discriminator 2))
    (...)
 
-Note for the backports: sk_prot is only overridden since commit
-b19bc2945b40 ("mptcp: implement delegated actions"), in v5.12: the
-modification in mptcp_subflow_ops_undo_override() is not needed before.
+Note for the backports: before commit 55250b83b02a ("inet: reduce
+inet_csk_clone_lock() indent level"), in v6.15, inet_clone_ulp() was
+called from a nested block: the new lines have to be added just before
+this call, with one more tab.
 
-Fixes: 4c8941de781c ("mptcp: avoid flipping mp_capable field in syn_recv_sock()")
+Fixes: 1323059301c8 ("tcp, ulp: Add clone operation to tcp_ulp_ops")
 Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
 ---
-Changes in v2: don't modify the context of an IPv6 listener with an IPv4
-    client. (Clashiko, Sashiko)
-Since v4: new, for a crash found while fixing the one of the next patch
+Changes in v3: commit msg: mention the other race. (Clashiko)
+Changes in v2: don't read the pointer again if it was not set, and
+    mention the right commit in the note for the backports. (Clashiko)
+Since v4: new, for a crash observed while testing another patch
 
-Note (Clashiko): if the listener is cloned after the release of its ULP,
-but before its ops are cleared, the new subflow keeps the original
-sk_prot. This is not new, and harmless: cloned from a closed listener,
-it is shut down as soon as it is established.
+Note (Clashiko): SMC no longer uses a ULP in the stable versions either:
+"net/smc: Introduce TCP ULP support" has been reverted there as well.
+
+Note (Clashiko): no need for a WRITE_ONCE() when setting a ULP: with the
+next patch, this is no longer done while the socket is being cloned.
 ---
- net/mptcp/subflow.c | 16 +++++++++++++++-
- 1 file changed, 15 insertions(+), 1 deletion(-)
+ net/ipv4/inet_connection_sock.c | 3 +++
+ net/ipv4/tcp_ulp.c              | 3 ++-
+ 2 files changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/net/mptcp/subflow.c b/net/mptcp/subflow.c
-index 0352a7ea8960..1729c4db5f77 100644
---- a/net/mptcp/subflow.c
-+++ b/net/mptcp/subflow.c
-@@ -937,6 +937,12 @@ static struct sock *subflow_syn_recv_sock(const struct sock *sk,
- 	if (child && *own_req) {
- 		struct mptcp_subflow_context *ctx = mptcp_subflow_ctx(child);
+diff --git a/net/ipv4/inet_connection_sock.c b/net/ipv4/inet_connection_sock.c
+index 7e1e8d3dc3a9..d4185f561d3b 100644
+--- a/net/ipv4/inet_connection_sock.c
++++ b/net/ipv4/inet_connection_sock.c
+@@ -1267,6 +1267,9 @@ struct sock *inet_csk_clone_lock(const struct sock *sk,
+ 	newicsk->unhashed_state = 0;
+ 	inet_sk_set_state(newsk, TCP_SYN_RECV);
  
-+		/* ULP not cloned: the listener has just been closed */
-+		if (unlikely(ctx == listener)) {
-+			subflow_ulp_fallback(child, listener);
-+			ctx = NULL;
-+		}
-+
- 		tcp_rsk(req)->drop_req = false;
++	/* a closing listener might have cleared its ops during the copy */
++	if (newicsk->icsk_ulp_ops)
++		newicsk->icsk_ulp_ops = READ_ONCE(inet_csk(sk)->icsk_ulp_ops);
+ 	inet_clone_ulp(req, newsk, priority);
  
- 		if (!subflow_child_get_net(child)) {
-@@ -1681,6 +1687,14 @@ void mptcpv6_handle_mapped(struct sock *sk, bool mapped)
- 	if (likely(icsk->icsk_af_ops == target))
- 		return;
+ 	security_inet_csk_clone(newsk, req);
+diff --git a/net/ipv4/tcp_ulp.c b/net/ipv4/tcp_ulp.c
+index b58045df101e..8bc0ec5b8a83 100644
+--- a/net/ipv4/tcp_ulp.c
++++ b/net/ipv4/tcp_ulp.c
+@@ -124,7 +124,8 @@ void tcp_cleanup_ulp(struct sock *sk)
+ 		icsk->icsk_ulp_ops->release(sk);
+ 	module_put(icsk->icsk_ulp_ops->owner);
  
-+	/* ULP not cloned: don't modify the context of the closed listener */
-+	if (unlikely(subflow->tcp_sock != sk)) {
-+		target = icsk->icsk_af_ops;
-+		subflow_ulp_fallback(sk, subflow);
-+		WRITE_ONCE(icsk->icsk_af_ops, target);
-+		return;
-+	}
-+
- 	subflow->icsk_af_ops = icsk->icsk_af_ops;
- 	WRITE_ONCE(icsk->icsk_af_ops, target);
- }
-@@ -1875,8 +1889,8 @@ static void mptcp_subflow_ops_undo_override(struct sock *ssk)
- #if IS_ENABLED(CONFIG_MPTCP_IPV6)
- 	if (ssk->sk_prot == &tcpv6_prot_override)
- 		ssk->sk_prot = &tcpv6_prot;
--	else
- #endif
-+	if (ssk->sk_prot == &tcp_prot_override)
- 		ssk->sk_prot = &tcp_prot;
+-	icsk->icsk_ulp_ops = NULL;
++	/* Paired with READ_ONCE() in inet_csk_clone_lock() */
++	WRITE_ONCE(icsk->icsk_ulp_ops, NULL);
  }
  
+ static int __tcp_set_ulp(struct sock *sk, const struct tcp_ulp_ops *ulp_ops)
 
 -- 
 2.55.0
