@@ -1,89 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798247539;
-	b=Cga5Yi26egyjVQRCzTizLxXzD9mnnV072jcah4ZDFxSAnPbPn2UZ7ZuAPqnkjUtY1EcT
-	 EkEKdxSqZ/y87YNeyCVGbh7p0X5nmmtso7Yvc9VkI65e1jdrdQgi9IjpifAmESD+1Oz0Y
-	 P0Hfoi7KvoXOqCBZ8xe/Fju0oQzmNcsudAIaFGyxuZc3E7WE20CiDKq4LKYPOCoHW7ZEW
-	 2Teggw3MMLOq6SgSz1SfmpD7IZ33rFlJpBRLxhxf9PKG+JtwgeISukMbcznXUwMA/ZN1Z
-	 WhhHB1aHXhajFIL24kYbwuWMPqyX2FLt9haWnqj6ebopN+wZCnklfT7aq7Fs7rdzkYQ==
+	t=1798248292;
+	b=1uGSd5e5OgGSylKlr9BXJ1beFhNqyJcAT7oVslkIyZEjGTEGbnwPqPy/VLvtcc1b7Q2R
+	 P4a1s6Cp9W//3uP9mgdEengy9EYDVOGZYCcxZOPWd5eVtZrettKByYDvzOVyUrfLwdfwP
+	 +/rMrkyO1onq1cfnN2pFAZmk6fh5dK/Vu3B5sKKVR6wJxGojV3O8K0YPeTNcsOYnHdwwJ
+	 RnrwEOAhanDpzrC+fB8k2IC258oxSop4nTnke5fIOs5PPOA7ImKNFxefo7d9K3xHFFf0b
+	 DcJLGwMD03xVlodcBz0qtubeI+TTFLhg+pKstnWA434NvEJL2QhshR6X8b5wQ2BgzTQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798247539;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=3pjSOWeVNKcMV6x952Z7dmLYpmBZoxTTx4nuVDfLAPI=;
-	b=W9y/+hMnABimGwx+9Va+3qEc7e0/vHz8CPbyJ+URfEA84nxqayLVwnFOmHo3En7yQ3h4
-	 QtZhHqSo4hpMQ05cfEwv4K+KMvPiCI51FljWw3wD7qM+2dqSPzU7fYoMHNIXiCfW/UXXM
-	 Vl/nI9rz/1y8bqdVE9K6zOWGdGBEkhJomxVdkTrb7K7EATcTv/OLHAbisku/35xxxP2nb
-	 wT3p/yGHmuSIXyYPkB3bkTAViCD6dOvgYwc0PPPJK0f3S/PO7gNsD2b1uFprs6ffSd+QY
-	 Qx37mPr82ZL4IR3yRjcpM9lBmHP39Vh8WV5xe4vg+7MdiSJDT05ozpbmnh4fmaBCSXA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798248292;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=jfLvdqt3Xl20nwqyqLYBEHsMciBLV3tgUSmudzAijvg=;
+	b=iXHR6A6KxfBFIIa84zl2aifPaLMCHDcrvQgqK7Tmlwp4oMNUC4FyKu4U+DGRNySvwe61
+	 5SmTHUtDSnZnDWaF6gYd0eQ4uKN43NA1ltNwCClRDCPDHq4aiXg4diRcHlK+WR68KZ+ML
+	 Vnd4dD1agCgOn6ErRhPdaGqH1CrWQq0xyaFjzS4o3x6cKUiNHdwbYYolDYdxqk3Jiztu+
+	 lGxDN2H1yO2AEKNzA8I2dNu/5O7CEOtZ8dHvSMKNBLFq0mFFboUO7k0PVf+QBnuowbs5O
+	 K12urJLzQW2BtVa8jtJh2n51paoP46nVQExZl2cf7ei8eYnyDWnyRVFAwz9dSSfUZqg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gSQSbgqt;
-	arc=none smtp.remote-ip=74.125.229.131
-Received: from mail-dl2-f3.google.com (mail-dl2-f3.google.com [74.125.229.131])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="XYB/sKbF";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CA8F606A31A
-	for <mptcp@lists.linux.dev>; Sat, 26 Dec 2026 01:12:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0CA8F606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92303606A31A
+	for <mptcp@lists.linux.dev>; Sat, 26 Dec 2026 01:24:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gSQSbgqt
-Received: by mail-dl2-f3.google.com with SMTP id a92af1059eb24-1521c45a248so2406040c88.0
-        for <mptcp@lists.linux.dev>; Fri, 25 Dec 2026 17:12:18 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798247538; x=1798852338; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=3pjSOWeVNKcMV6x952Z7dmLYpmBZoxTTx4nuVDfLAPI=;
-        b=gSQSbgqt0hz533/M/ICzAOrCPAWoispzbuB2H4EEuJEDrjsW4exNX+8cU4qLUF7ZCq
-         6E7xps8r4NPoK2d2TpRe9JyIaFF4IhmJuJqXm8256SK4DdTUbvBsavIzNFNQrhy68ncA
-         9+eJahzjH7P0I+txsKMzXMies/4UX3NaUeGxktPXBPXTNiW5CMMytLttXdcuu+UPASws
-         yP1L5VklpT1bh0hDVRPiKyk1WjJRl83M/2D9NrCEqw2YsJNNZa657V75TYwU1+A/dhfF
-         eEIrtR8Wlp0ATVjm6+GglSBfWMxIXeb8krRqJ854cWUJagqNloyBFIDh6iXRM8q1rJH9
-         z8UA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798247538; x=1798852338;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=3pjSOWeVNKcMV6x952Z7dmLYpmBZoxTTx4nuVDfLAPI=;
-        b=Yo7sgrBTms7W9wc7q97HZYjj7O+7+3Yyx2ba7COcw7D6FFtzrsROgyS00qBNEOebvK
-         kSdG2AD/arcxDyOxiMtiuB4D1NHl2ffUO4yHI33B7AP+UEvw7G1Npo7GW0Pdre2NMY6P
-         0GUScZz84erKcdqSj5bUqjAYkRTxVPGgbS/iumP7d2ZnnP6gVE1CbCMG89echLPsA6qh
-         wgagDMw8dHN0fU9KNSO1htHUiQyx8qrRoAIOmfIXjuHWXBHu/JjhEib95h59ifF05goh
-         M7fR20M54t0aOElpUA+ZClPPdBl+WzZtzVM/l2DDgDfpl31/yd0jAARqNCkzxzj5+r5e
-         p2lw==
-X-Gm-Message-State: AB4q+uF1upfUAFd/1XuQKEmYDS7h2RwrvF5jeACX1RX3iinGrwpzD8OC
-	+5TdmOluK5otvKLueevShaTiD8mdgxYXHsOKwgbQUF19BuPhRslpIJZxEzN+nbfcn+4=
-X-Gm-Gg: AZFdTZfrBx9uUznWgh64fj11GvzQ5M2V5P+f9HDF3JcGx+K8ToMDRuD+o59SolNlJmx
-	qRhDTz4KrkPdDEHQ2VicUp6AQdW5cOFRIIR1T0uO6D4ojCagcfeKkwV+gsbEADPzYvYsMFQ8hrb
-	6FvtvzeNHYXP2yDU4Pcgtwpcy+z14FoYiKzVOAp9pIoaDvrusM9RzHhY6VTorlEKNArlDXG95vC
-	DiH1KVbIJnMnsSOhML1iDbXulVx/Q5Lv8Ws4oUYQJA0fByjiXb5HfrWuhX0W1AOKb0YF7QB4Tmb
-	X3KPw6Pq+Qx5ESdsmPgGS2tvcNBvuX0lR42il/bt5qFa0a8hdSSqX2qOHHuzxNZufNym2GIVlst
-	sIh9efpDr5Ltcw5l0D7JrJICkn+u/uAJn0i5ftFKWKUG4S5ef/SdhH+yirTB1owEtO6qQ7gz2T8
-	vLUyjfI9sgAgw9NMHxqireFJjL4hHHKoA7/ze6nfsjXK9Wr7j/16UExBKKS23VxPDYTiFr9v4dL
-	jVt9gQ/qE5HKKHtncWz/wXDeCZeEqA3MfX0qUiHvDuvVzpbh+38ZnEMmbzeaSrpkZ2Ewlawyt1b
-	L8NuGs39zhEOOgRxq7p64m/NCql2pfUOr/yhmaV3Asg5ozreAwPHI501VbCAzGBQ8/J4ecD7qvD
-	35x7FUQVeSZ/AUcyKE8UY0LRdtNx4Jf5rlG+FzCinrvvODnJfy981ew2TA/8Q+gf662JKCp+0f2
-	xLOUus4ZLpC6AOOses4Nw=
-X-Received: by 2002:a05:701a:695d:10b0:1c8:1442:3cbc with SMTP id a92af1059eb24-1c9b7db2855mr13824840c88.15.1798247538016;
-        Fri, 25 Dec 2026 17:12:18 -0800 (PST)
-Received: from localhost.localdomain ([76.91.113.9])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15eb451f9sm62379674c88.7.2026.12.25.17.12.17
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 25 Dec 2026 17:12:17 -0800 (PST)
-From: Hungyu Lin <dennylin0707@gmail.com>
-To: mptcp@lists.linux.dev
-Cc: dennylin0707@gmail.com
-Subject: [PATCH mptcp-next] mptcp: apply cgroup sock_create settings to the first subflow
-Date: Sat, 26 Dec 2026 01:12:00 +0000
-Message-ID: <20261226011200.12888-1-dennylin0707@gmail.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XYB/sKbF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0EA671F000D9;
+	Sat, 26 Dec 2026 01:24:52 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798248292;
+	bh=jfLvdqt3Xl20nwqyqLYBEHsMciBLV3tgUSmudzAijvg=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=XYB/sKbFKiesaNaSCZ4aLKIsShZB47lcP8TxvikPtEpBGTBldwbXeQdcmVF45w1Bv
+	 xaZB9WMzcjMbAn7VOaDclahWg4h9tDvkUK46DGbh9g6lzZgEajFPqGoNaAq6OTR2z2
+	 YXQH8fotXZJp25vbDihzhcn5Izme63gMAqIHa83pLo4r4uPJiT5zLQjYUGABhhrDfp
+	 LrV+h8rhJ3KNIUZFuhngnrt500hVDbMH+VcWujqRoVC+kjV/S9m1KVc81YTgapX14y
+	 YbYBy12msPXyX2nQbpE65vzioQ0mDAFfEGsnvg2SwSIKkp+2K0IXaBGWGl3lPKYITq
+	 F6WpuFD5gWjpw==
+Message-ID: <sashiko-outbox-288585@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH mptcp-next] mptcp: apply cgroup sock_create settings to
+ the first subflow
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Hungyu Lin" <dennylin0707@gmail.com>, mptcp@lists.linux.dev
+In-Reply-To: <20261226011200.12888-1-dennylin0707@gmail.com>
+References: <20261226011200.12888-1-dennylin0707@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -93,54 +59,80 @@ List-Unsubscribe: <mailto:mptcp+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Sat, 26 Dec 2026 01:24:51 +0000
 
-"ip vrf exec" attaches a BPF_CGROUP_INET_SOCK_CREATE program that binds
-each new AF_INET and AF_INET6 socket to the VRF device. Such a program
-can also set the mark and the priority. It is not run for kernel sockets,
-so with MPTCP it only changes the MPTCP socket, and not the first
-subflow, created later with sock_create_kern(). Nothing fixes this up
-afterwards, unless an option like SO_KEEPALIVE was set before: the
-options are copied only if setsockopt_seq differs, and it starts at 0 on
-both sides.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] mptcp: mptcp_subflow_create_socket() misses cgroup
+  bpf_setsockopt() options
+- [Low] mptcp: unannotated sk_priority read in
+  mptcp_subflow_create_socket()
+--
 
-A process without any privilege, started with "ip vrf exec red", can then
-use IPPROTO_MPTCP to connect to a host that is not reachable from this
-VRF. And by default, an MPTCP listener on the wildcard address started
-there accepts connections from the default VRF instead of its own. Go
-servers are affected: Go listens with MPTCP by default since version
-1.24.
+commit 81f3382a117a134e3d2eb3304cfe4ecb16b63676
+Author: Hungyu Lin <dennylin0707@gmail.com>
 
-When a subflow is created, copy the three fields that such a program can
-write directly. The device of additional subflows is still the one given
-by the path manager.
+mptcp: apply cgroup sock_create settings to the first subflow
 
-Note for the backports: from v5.9 to v6.3, the first subflow is created
-before the program runs, so a different fix is needed.
+This commit copies sk_bound_dev_if, sk_priority, and sk_mark from the
+parent MPTCP socket to newly created subflow sockets in
+mptcp_subflow_create_socket().
 
-Fixes: 2303f994b3e1 ("mptcp: Associate MPTCP context with TCP socket")
-Signed-off-by: Hungyu Lin <dennylin0707@gmail.com>
----
- net/mptcp/subflow.c | 4 ++++
- 1 file changed, 4 insertions(+)
+> diff --git a/net/mptcp/subflow.c b/net/mptcp/subflow.c
+> index 0352a7ea8960f..170e5519bcc6f 100644
+> --- a/net/mptcp/subflow.c
+> +++ b/net/mptcp/subflow.c
+> @@ -1907,6 +1907,10 @@ int mptcp_subflow_create_socket(struct sock *sk, u=
+nsigned short family,
+>  	/* the newly created socket has to be in the same cgroup as its parent =
+*/
+>  	mptcp_attach_cgroup(sk, sf->sk);
+> =20
+> +	sf->sk->sk_bound_dev_if =3D sk->sk_bound_dev_if;
+> +	sf->sk->sk_priority =3D sk->sk_priority;
+> +	sf->sk->sk_mark =3D sk->sk_mark;
 
-diff --git a/net/mptcp/subflow.c b/net/mptcp/subflow.c
-index 0352a7ea8960..170e5519bcc6 100644
---- a/net/mptcp/subflow.c
-+++ b/net/mptcp/subflow.c
-@@ -1907,6 +1907,10 @@ int mptcp_subflow_create_socket(struct sock *sk, unsigned short family,
- 	/* the newly created socket has to be in the same cgroup as its parent */
- 	mptcp_attach_cgroup(sk, sf->sk);
- 
-+	sf->sk->sk_bound_dev_if = sk->sk_bound_dev_if;
-+	sf->sk->sk_priority = sk->sk_priority;
-+	sf->sk->sk_mark = sk->sk_mark;
-+
- 	/* kernel sockets do not by default acquire net ref, but TCP timer
- 	 * needs it.
- 	 * Update ns_tracker to current stack trace and refcounted tracker.
+[Severity: Medium]
+Does copying only these three fields miss socket options set via
+bpf_setsockopt() from a BPF_CGROUP_INET_SOCK_CREATE program?
 
-base-commit: 98cc8313f2131f88c7e959e9d276a3ef4993be0f
--- 
-2.43.0
+bpf_sock_create_setsockopt() applies options directly to sk without
+incrementing msk->setsockopt_seq.  Because both setsockopt_seq values
+remain 0, mptcp_sockopt_sync_locked() skips sync_socket_options(), so
+cgroup-set options like IP_TOS or SO_KEEPALIVE never reach the subflow.
 
+For IP_TOS, this also leaves the subflow in a split state:
+__ip_sock_set_tos() sets both inet_sk(sk)->tos and sk->sk_priority, so
+copying only sk_priority gives the subflow the derived priority while
+packets still go out with TOS 0.
+
+These three assignments also duplicate sync_socket_options(), which
+already copies sk_bound_dev_if, sk_priority, and sk_mark.  Could
+mptcp_subflow_create_socket() force sync_socket_options() instead so
+cgroup sock_create options are synced through the existing path?
+
+[Severity: Low]
+Can the plain read of sk->sk_priority race with a concurrent
+setsockopt(SOL_SOCKET, SO_PRIORITY) on sk?
+
+mptcp_sol_socket_intval() calls sock_setsockopt() before taking
+lock_sock(sk), and sk_setsockopt() updates sk->sk_priority locklessly
+with WRITE_ONCE() in sock_set_priority():
+
+CPU0                              CPU1
+connect()
+  lock_sock(sk)
+  ...
+  mptcp_subflow_create_socket()
+                                  setsockopt(SOL_SOCKET, SO_PRIORITY)
+                                    mptcp_sol_socket_intval()
+                                      sock_setsockopt()
+                                        sock_set_priority()
+                                          WRITE_ONCE(sk->sk_priority, ...)
+    sf->sk->sk_priority =3D sk->sk_priority  <-- data race
+
+Using READ_ONCE(sk->sk_priority) avoids this KCSAN data race.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261226011200.1288=
+8-1-dennylin0707@gmail.com?part=3D1
