@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798262789;
-	b=qwYT3wu+3X6Gwe8CTzMpJ5Mk1YAYOtdbLzqiWMJkr3AMQeMk5gsAgIOhJXj9XLPTu0g0
-	 Y+OSugTRSl5L5j8Ec2SPCIDHZAWfA7lIsHCWL93zOOCza33OWylYIjYiJaXrjo8idCBkz
-	 GkpjYu3vpWaS5XNMSKxZRrwUGhKfl+zqRyRaooewoS8GvAGg/BkL+IokYUHPkHP38BNqa
-	 hzZhlHk2jUlSzSiZptOGOTXgFYgrfuP7owvNyTKdalTh5LLQotaukvsU4ohbQvQLg5KKt
-	 yHwRnQnVUd5wS0pva3jj8lYPexylAZLSdBvIoqrUE2IxOIfhxPMxaormHztFT9lO/pw==
+	b=j1pOuJ6g+uPAsvL5DAmotSHUSS3C2CgTEWfRpaA/wMljP4wWAPoqL1lZKyuyHglhzCCL
+	 V93A786E2TRB6W1dEVPVqXwF4zLuZil5Q5RlfC1pyjQLtvhtZUL9vJinjwMHnpgOGjRvt
+	 fGW6+6uAPR8n7gi4Dwf0JfK8svAPNUrexGYQMHCv/HXoVEwAGnFV7jSv+GSBRFR7bHPML
+	 uR8miHBiwJIpzj2JD/Dt5mE3ji1Cb0HuKSi2sTQyx9eAav/jxmQwGHKJcGINL12TWsUS+
+	 5bE6VDxwXLj9nOE0hD2iGklSiTT/qomk/lSr/NXRgk08Np+fjSv6kFTzAGKrj9DI0JA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798262789;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=xxX6ZM9ghrf9CFTPB68UxbmHoH0aZMbZDNuBRZiqjVc=;
-	b=FzgXF3WzsgetPqZStehI3TXNCIqM7jXUHswX3TUcIUpW5l/vMyibURBixGgxVt6mzcEK
-	 gLFMlXaKzMznwLeHwkBK/mwy7tzyrJZNuWobD5FjpMsU6NwHimHyYMLFiLwxnA2CnFnDd
-	 kZWziHu5WyND1dg3ZVaFm6HeG8cHnsy08yUWq+G1Oy0ow2vVHExud3RmCkyXgTHBrUSMt
-	 WZLKtGZGgJHjUx3U1tXJTA4gm3NPb6pV4E/sofm7cggdWJlNOT5k/jG5t25Gx19qNE57e
-	 bCzoBo8SbWtEOfWdGagWYDc7jJCdTVGpaY67pogPX23AyUigFxUMeaIUsNMhybu15FQ==
+	bh=j08QFlQXHcvlUVTSsTmeudbuai1OH41N37E8lfMFYnI=;
+	b=o+BXTiRR8P6j4vTztLxouO3ocBBkV1sCtUdIVF/Ny6PZQ9cOQUtuM/A0EG1QvOwHFSlq
+	 2RXp4xJdw3iILJhaIcw45bVMnb5kkiCx3iTsqX/h8wul7T0NxSamu0FCRjyhPBwQ0zUNq
+	 V0AytUte10+Wlumdta1V35kNoBeJiHyuRpQF6iKBH0zScriEvPm5N5vM14iVx87RREObP
+	 Q50Q/oeP412KH/pvvZlxtdAtwMuoKFEa/pLcPjIUBfirTrxnis6+sJq5WzT9epxn/nNVg
+	 +NzBQMSuE7AR+VfwVg0fcAhgVdIAd9TAu9IPJrEmhoZ1yNJwf5Gl5w+9fp7Khtq8A0w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OrlT1eAc;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l3hXjE4A;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 466F7606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5F4F606A31A
 	for <mptcp@lists.linux.dev>; Sat, 26 Dec 2026 05:26:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OrlT1eAc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E1BE71F000D9;
-	Sat, 26 Dec 2026 05:26:28 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l3hXjE4A
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 790E21F000D9;
+	Sat, 26 Dec 2026 05:26:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1798262789;
-	bh=xxX6ZM9ghrf9CFTPB68UxbmHoH0aZMbZDNuBRZiqjVc=;
+	bh=j08QFlQXHcvlUVTSsTmeudbuai1OH41N37E8lfMFYnI=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=OrlT1eAc8dmobTKP/+lokU4UxdNDREIintMSNM6XWUHC3oPbU4koanrgvUoPcGJi/
-	 PKyudX3RDuOcoxWi4/AXfB54dKUhi8ri4dR1CKYU9I80PMTibLriZAKj+KB3XU3ITX
-	 cTs9q8YQ1bLBEe0SrCRXvp1y51Qun0uTQhPIcft6jTTlxFRZ7ZTkmIBchl8PRXmzEx
-	 yuBGDd8A32qDSzYb1xK156jh0Bbotzcy2Bzuh2T9/nAOQRGENZJooe+5pDUU/6m8Uj
-	 vKGITOINS960QlbGSpgwNH81nb/1sCoI2IE9noF7B+oBf4fXA4mfhr6v43NqcucPFO
-	 B69i+4mWv6qCA==
-Message-ID: <sashiko-outbox-288667@kernel.org>
+	b=l3hXjE4Aoan6yARr6wrXuzgehWOBwMa0ukTE7OwmfBe3gVU1vGbPVQnjCMw0OSLtO
+	 EROkwObpHgzMMtnRXjKEwYHR8A4Zc8JGB2rrst45oktVSwe4jkpVMRIZyyUr4PutFK
+	 Y4PJgpd8wLeQ0kAhU9/jM7XatEQ8r2raW6dnCV+jn/OcsOH+wRY/8unA1q4FPeFmyk
+	 P1mbFtYQ5mzA/aSahZzL+XB++tYGlTl4XPSs2vL+2P3eFSpEK4WQliTsE6cKtHyaEQ
+	 DtvThn4Fa7N3y1I+kUekoj0gLwwXy/xGW7GcMVwNofL/ptfW52ddPu8VVPOvAWV0X6
+	 JYf21z9OpsmHw==
+Message-ID: <sashiko-outbox-288668@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RFC net-next 06/10] net: Add
- SOF_TIMESTAMPING_BIND_CLOCKID socket option and TX support
+Subject: Re: [PATCH RFC net-next 07/10] inet: Support
+ SOF_TIMESTAMPING_BIND_CLOCKID on TCP, UDP, MPTCP, and RAW
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Christopher S M Hall" <christopher.s.hall@intel.com>
 Cc: mptcp@lists.linux.dev
-In-Reply-To: <20261225-auxclock_v3_netnext-v1-6-c90526c21bd4@intel.com>
+In-Reply-To: <20261225-auxclock_v3_netnext-v1-7-c90526c21bd4@intel.com>
 References: <20261225-auxclock_v3_netnext-v1-0-c90526c21bd4@intel.com>
- <20261225-auxclock_v3_netnext-v1-6-c90526c21bd4@intel.com>
+ <20261225-auxclock_v3_netnext-v1-7-c90526c21bd4@intel.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: mptcp@lists.linux.dev
@@ -61,316 +61,294 @@ List-Unsubscribe: <mailto:mptcp+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 26 Dec 2026 05:26:28 +0000
+Date: Sat, 26 Dec 2026 05:26:29 +0000
 
-Thank you for your contribution! Sashiko AI review found 8 potential
+Thank you for your contribution! Sashiko AI review found 10 potential
 issues to consider:
-- [Medium] net: sock_set_timestamping() rejects valid
-  TX/cmsg/SO_TIMESTAMP clock bindings
-- [Medium] net: sock_set_timestamping() leaves stale sk_stamp across
-  clock ID changes
-- [Medium] net: sock_gettstamp() misclassifies valid CLOCK_AUX stamps
-  with tv_sec =3D=3D 0
-- [Medium] net: sk_clone() leaves half-bound state when
-  swtstamp_get_clockid() fails
-- [Medium] net: lockless sock_copy() in sk_clone() tears clock-binding
-  state
-- [Medium] net: missing memory ordering and reversed clockid/flag order
-  in swtstamp
-- [Medium] mptcp: mptcp_setsockopt_sol_socket_tstamp() drops
-  sock_set_timestamp() error
-- [Low] net: TX-only clock binding accepts CLOCK_AUX when
-  CONFIG_POSIX_AUX_CLOCKS=3Dn
+- [High] net: swtstamp_resolve() unconditionally reads dirty
+  sock_write_rxtx cacheline
+- [High] mptcp: new and joined subflows miss
+  SOF_TIMESTAMPING_BIND_CLOCKID sync
+- [Medium] net: ordering race in swtstamp_skb_time() resolves RX stamps
+  with wrong clockid
+- [Medium] net: double-read TOCTOU in _swtstamp_resolve() suppresses
+  fallback RX stamps
+- [Medium] net: sk_clone() races with sock_set_timestamping() on
+  listening sockets
+- [Medium] net: swtstamp_skb_time() takes global slot->lock on RX
+  softirq path
+- [Medium] net: ip_icmp_error() and ipv6_icmp_error() bypass
+  swtstamp_resolve()
+- [Medium] net: ipmr/ip6mr cache reports bypass swtstamp_resolve() on
+  RAW sockets
+- [Medium] tcp: swtstamp_resolve() before tcp_check_req() corrupts
+  req_stolen retries
+- [Medium] udp: swtstamp_resolve() before encap_rcv() corrupts inner
+  packet timestamps
 --
 
-commit a1f2d1f466a7e3861807f4ed37f0d0f9316fd5f7
+commit dac7252c15295ce26a2e91d214a2764c8453727c
 Author: Christopher S M Hall <christopher.s.hall@intel.com>
 
-net: Add SOF_TIMESTAMPING_BIND_CLOCKID socket option and TX support
+inet: Support SOF_TIMESTAMPING_BIND_CLOCKID on TCP, UDP, MPTCP, and RAW
 
-This commit introduces SOF_TIMESTAMPING_BIND_CLOCKID and struct
-so_timestamping_clockid to bind a socket's software timestamps to
-CLOCK_REALTIME or an auxiliary clock, wires up TX timestamping and
-getsockopt/setsockopt handling, and manages clock ID references across
-socket lifecycle transitions.
+This commit enables SOF_TIMESTAMPING_BIND_CLOCKID for AF_INET and
+AF_INET6 TCP, UDP, MPTCP, and RAW sockets, and calls swtstamp_resolve()
+in the corresponding IPv4 and IPv6 receive paths.
 
 > diff --git a/net/core/sock.c b/net/core/sock.c
-> index 8136b4921a857..da22af4d47420 100644
+> index da22af4d47420..7c30f9c6fe647 100644
 > --- a/net/core/sock.c
 > +++ b/net/core/sock.c
-
-[ ... ]
-
-> @@ -816,32 +818,58 @@ void sock_set_sndtimeo(struct sock *sk, s64 secs)
->  }
->  EXPORT_SYMBOL(sock_set_sndtimeo);
-> =20
-> -static void __sock_set_timestamps(struct sock *sk, bool val, bool new, b=
-ool ns)
-> +/*
-> + * SO_TIMESTAMP[NS] and SIOCGSTAMP[NS] request receive timestamps, using
-> + * the bound clock when SOF_TIMESTAMPING_BIND_CLOCKID is set.
-> + */
-> +static int sock_swtstamp_rx_get(struct sock *sk)
+> @@ -912,6 +912,13 @@ static int sock_timestamping_bind_phc(struct sock *s=
+k, int phc_index)
+>  static bool sock_bind_clockid_capable(const struct sock *sk)
 >  {
-> +	int err;
-> +
-> +	if (!(sk->sk_tsflags & SOF_TIMESTAMPING_BIND_CLOCKID) ||
-> +	    sock_flag(sk, SOCK_SWTSTAMP_RX))
-> +		return 0;
-> +
-> +	err =3D swtstamp_add_clockid(sk->sk_swtstamp_clockid);
-> +	if (!err)
-> +		sock_set_flag(sk, SOCK_SWTSTAMP_RX);
-> +
-> +	return err;
-> +}
-> +
-> +static int __sock_set_timestamps(struct sock *sk, bool val, bool new, bo=
-ol ns)
-> +{
-> +	if (val) {
-> +		int err =3D sock_swtstamp_rx_get(sk);
-> +
-> +		if (err)
-> +			return err;
-> +	}
-> +
->  	sock_valbool_flag(sk, SOCK_RCVTSTAMP, val);
->  	sock_valbool_flag(sk, SOCK_RCVTSTAMPNS, val && ns);
-> -	if (val)  {
-> +	if (val) {
->  		sock_valbool_flag(sk, SOCK_TSTAMP_NEW, new);
->  		sock_enable_timestamp(sk, SOCK_TIMESTAMP);
+>  	switch (sk->sk_family) {
+> +	case AF_INET:
+> +	case AF_INET6:
+> +		/* Only protocols that resolve the bound clock on receive. */
+> +		return sk->sk_type =3D=3D SOCK_RAW ||
+> +		       sk->sk_protocol =3D=3D IPPROTO_TCP ||
+> +		       sk->sk_protocol =3D=3D IPPROTO_UDP ||
+> +		       sk->sk_protocol =3D=3D IPPROTO_MPTCP;
+>  	default:
+>  		return false;
 >  	}
-> +
-> +	return 0;
->  }
-> =20
-> -void sock_set_timestamp(struct sock *sk, int optname, bool valbool)
-> +int sock_set_timestamp(struct sock *sk, int optname, bool valbool)
+
+[Severity: High]
+Does enabling IPPROTO_MPTCP here work when SO_TIMESTAMPING is set before
+connect() or listen(), or when new MP_JOIN subflows are added?
+
+An MPTCP socket creates its first subflow lazily in __mptcp_nmpc_sk(),
+and mptcp_setsockopt_sol_socket_timestamping() only walks existing
+subflows on msk->conn_list.  sync_socket_options() does not copy
+sk_tsflags, sk_swtstamp_clockid, SOCK_SWTSTAMP_RX, or SOCK_TIMESTAMP*
+state to newly created or joined subflows (and
+mptcp_setsockopt_sol_socket_tstamp() also drops sock_set_timestamp()
+errors without syncing future subflows).
+
+On an unsynced subflow, swtstamp_resolve() in tcp_v4_rcv() / tcp_v6_rcv()
+sees SOF_TIMESTAMPING_BIND_CLOCKID unset, so the MPTCP socket either
+loses software RX timestamps or silently reports CLOCK_REALTIME
+timestamps when bound to another clock.
 
 [Severity: Medium]
-Does mptcp_setsockopt_sol_socket_tstamp() in net/mptcp/sockopt.c drop
-the error now returned by sock_set_timestamp()?
+Can sk_clone() race with sock_set_timestamping() on a listening TCP or
+MPTCP socket and leave the child with mismatched timestamping state?
 
-Now that sock_set_timestamp() can fail in sock_swtstamp_rx_get() before
-setting SOCK_RCVTSTAMP or SOCK_TIMESTAMP,
-mptcp_setsockopt_sol_socket_tstamp() still ignores its return value and
-returns 0.  If a concurrent SO_TIMESTAMPING update runs between
-sock_setsockopt() and lock_sock(sk) in
-mptcp_setsockopt_sol_socket_tstamp(), a subflow can fail
-swtstamp_add_clockid() and fall out of sync with the parent socket while
-userspace sees success.  Capturing and returning the first error as
-mptcp_setsockopt_sol_socket_timestamping() does would keep the callers
-consistent.
+sock_copy() runs in softirq without lock_sock(osk) and copies sk_flags
+(before sk_dontcopy_begin) separately from sk_swtstamp_clockid and
+sk_tsflags (after sk_dontcopy_end):
 
-[ ... ]
+CPU0 (setsockopt)                 CPU1 (softirq, 3WHS)
+sock_set_timestamping(osk, ...)   sk_clone(osk, ...)
+                                    memcpy(nsk, osk, ...dontcopy_begin)
+                                      (sees SOCK_SWTSTAMP_RX =3D 0)
+  sk_swtstamp_clockid =3D clockid
+  sk_tsflags =3D ...BIND_CLOCKID...
+  SOCK_SWTSTAMP_RX =3D 1
+                                    unsafe_memcpy(&nsk->sk_dontcopy_end, ..=
+.)
+                                      (sees BIND_CLOCKID) <-- torn state
 
-> @@ -895,6 +935,16 @@ int sock_set_timestamping(struct sock *sk, int optna=
-me,
->  	    !(val & SOF_TIMESTAMPING_OPT_ID))
->  		return -EINVAL;
-> =20
-> +	if (val & SOF_TIMESTAMPING_BIND_CLOCKID) {
-> +		if (!(val & (SOF_TIMESTAMPING_RX_SOFTWARE |
-> +			     SOF_TIMESTAMPING_TX_SOFTWARE)) ||
-> +		    !swtstamp_clockid_valid(clockid))
-> +			return -EINVAL;
-> +
-> +		if (!sock_bind_clockid_capable(sk))
-> +			return -EOPNOTSUPP;
-> +	}
+Similarly, if the listener unbinds between sock_copy() and
+swtstamp_get_clockid() in sk_clone(), clearing only SOCK_SWTSTAMP_RX
+leaves SOF_TIMESTAMPING_BIND_CLOCKID | SOF_TIMESTAMPING_RX_SOFTWARE in
+newsk->sk_tsflags while swtstamp_skb_time() permanently drops all RX
+software timestamps on the accepted child.
 
 [Severity: Medium]
-Is requiring SOF_TIMESTAMPING_RX_SOFTWARE or SOF_TIMESTAMPING_TX_SOFTWARE
-too restrictive for SOF_TIMESTAMPING_BIND_CLOCKID?
+Will swtstamp_skb_time() serialize multi-CPU RX softirqs on slot->lock
+once TCP, UDP, and RAW sockets can bind a clockid?
 
-This rejects valid software timestamping configurations that the rest of
-the patch supports, including TX_SCHED or TX_ACK without TX_SOFTWARE
-(which __skb_tstamp_tx() already timestamps from the bound clock),
-per-packet cmsg TX timestamping (where setsockopt() only sets
-SOF_TIMESTAMPING_SOFTWARE), and sockets using only SO_TIMESTAMP[NS] or
-SIOCGSTAMP[NS] (which rx_new below already accounts for via
-sock_flag(sk, SOCK_TIMESTAMP)).
+Whenever an skb captured before a timekeeping tick boundary is resolved
+after the tick (for example after NAPI batching or GRO),
+get_device_system_crosststamp() returns -EINVAL and swtstamp_skb_time()
+takes the global per-clockid spin_lock_irqsave(&slot->lock, flags) to
+copy slot->snap[].  In addition, struct swtstamp_slot packs atomic_t
+users next to lock and snap[], so connection churn on bound TCP listeners
+dirties the same cacheline.
 
-[ ... ]
-
-> @@ -914,18 +964,38 @@ int sock_set_timestamping(struct sock *sk, int optn=
-ame,
->  	    !(val & SOF_TIMESTAMPING_OPT_TSONLY))
->  		return -EINVAL;
-> =20
-> +	rx_new =3D val & SOF_TIMESTAMPING_BIND_CLOCKID &&
-> +		 (val & SOF_TIMESTAMPING_RX_SOFTWARE ||
-> +		  sock_flag(sk, SOCK_TIMESTAMP));
-> +	if (rx_new && (!rx_old || clockid !=3D clockid_old)) {
-> +		ret =3D swtstamp_add_clockid(clockid);
-> +		if (ret)
-> +			return ret;
-> +		added =3D true;
-> +	}
-
-[Severity: Low]
-Can TX-only clock binding succeed for CLOCK_AUX0..7 when
-CONFIG_POSIX_AUX_CLOCKS is disabled?
-
-When rx_new is false, swtstamp_add_clockid() is skipped and clockid is
-only checked with swtstamp_clockid_valid(), which accepts
-CLOCK_AUX..CLOCK_AUX_LAST unconditionally in swtstamp_find_slot().  With
-CONFIG_POSIX_AUX_CLOCKS=3Dn, ktime_get_aux() is a stub returning false, so
-setsockopt() returns 0 and __skb_tstamp_tx() silently drops every TX
-software timestamp.
-
->  	if (val & SOF_TIMESTAMPING_BIND_PHC) {
->  		ret =3D sock_timestamping_bind_phc(sk, timestamping.bind_phc);
-> -		if (ret)
-> +		if (ret) {
-> +			if (added)
-> +				swtstamp_del_clockid(clockid);
->  			return ret;
-> +		}
->  	}
-> =20
-> +	if (val & SOF_TIMESTAMPING_BIND_CLOCKID)
-> +		WRITE_ONCE(sk->sk_swtstamp_clockid, clockid);
->  	WRITE_ONCE(sk->sk_tsflags, val);
-> +	sock_valbool_flag(sk, SOCK_SWTSTAMP_RX, rx_new);
->  	sock_valbool_flag(sk, SOCK_TSTAMP_NEW, optname =3D=3D SO_TIMESTAMPING_N=
-EW);
->  	sock_valbool_flag(sk, SOCK_TIMESTAMPING_ANY, !!(val & TSFLAGS_ANY));
+Reading slot->snap[] locklessly with a seqcount or RCU and keeping users
+on a separate cacheline would avoid softirq contention across CPUs.
 
 [Severity: Medium]
-Should sock_set_timestamping() reset sk->sk_stamp to SK_DEFAULT_STAMP
-when the effective clock changes?
+Should ip_icmp_error() and ipv6_icmp_error() also call swtstamp_resolve()
+before sock_queue_err_skb()?
 
-If a socket with SOCK_TIMESTAMP received a packet while unbound or bound
-to a different clock, sk->sk_stamp still holds that earlier timestamp.
-A later SIOCGSTAMP[NS] call in sock_gettstamp() returns that cached
-timestamp from the previous clock instead of -ENOENT, breaking the
-invariant that bound sockets never report timestamps from another clock.
+Both functions clone the incoming ICMP skb, preserving skb->tstamp and
+skb->swtstamp, and queue it directly to sk->sk_error_queue.  When
+userspace reads MSG_ERRQUEUE on a clockid-bound socket,
+__sock_recv_timestamp() either reports an unresolved CLOCK_REALTIME
+timestamp if netstamp_needed_key is active elsewhere, or drops the
+software RX timestamp altogether because swtstamp_fill_now() sees
+skb->swtstamp.cs_id !=3D 0.
+
+> diff --git a/net/ipv4/raw.c b/net/ipv4/raw.c
+> index f33a9dfc53099..6715e010422ad 100644
+> --- a/net/ipv4/raw.c
+> +++ b/net/ipv4/raw.c
+> @@ -306,6 +306,7 @@ static int raw_rcv_skb(struct sock *sk, struct sk_buf=
+f *skb)
+> =20
+>  	/* Charge it to the socket. */
+> =20
+> +	swtstamp_resolve(skb, sk);
+>  	ipv4_pktinfo_prepare(sk, skb, true);
+>  	reason =3D sock_queue_rcv_skb_reason(sk, skb);
+>  	if (reason) {
 
 [Severity: Medium]
-Are sk_swtstamp_clockid, sk_tsflags, and SOCK_SWTSTAMP_RX ordered
-against lockless readers?
+Do multicast routing whole-packet upcalls in ipmr_cache_report() and
+ip6mr_cache_report() bypass swtstamp_resolve()?
 
-sock_set_timestamping() updates sk_swtstamp_clockid, sk_tsflags, and
-SOCK_SWTSTAMP_RX with plain WRITE_ONCE() and sock_valbool_flag(), while
-lockless readers such as __skb_tstamp_tx(), sock_gettstamp(),
-__sock_recv_timestamp(), and sk_getsockopt() read sk_tsflags and then
-sk_swtstamp_clockid with plain READ_ONCE().  On weakly ordered
-architectures, a reader can see SOF_TIMESTAMPING_BIND_CLOCKID set with
-the initial sk_swtstamp_clockid of 0 (CLOCK_REALTIME).
+Those sockets are SOCK_RAW sockets enabled by sock_bind_clockid_capable(),
+but IGMPMSG_WHOLEPKT / MRT6MSG_WHOLEPKT upcalls clone the packet via
+skb_realloc_headroom() and enqueue it directly with sock_queue_rcv_skb()
+/ sock_queue_rcv_skb_reason() instead of going through raw_rcv_skb() or
+rawv6_rcv_skb().  A clockid-bound mroute socket will then either see
+CLOCK_REALTIME timestamps or drop software RX timestamps.
 
-Even on TSO architectures, swtstamp_skb_time() reads
-sk_swtstamp_clockid before checking sk_rx_clockid_bound(sk), and an
-RX-to-TX rebind overwrites sk_swtstamp_clockid before clearing
-SOCK_SWTSTAMP_RX:
+> diff --git a/net/ipv4/tcp_ipv4.c b/net/ipv4/tcp_ipv4.c
+> index ff8022a05bac3..b508af15b1481 100644
+> --- a/net/ipv4/tcp_ipv4.c
+> +++ b/net/ipv4/tcp_ipv4.c
+> @@ -2224,6 +2224,7 @@ int tcp_v4_rcv(struct sk_buff *skb)
+>  		if (!drop_reason) {
+>  			th =3D (const struct tcphdr *)skb->data;
+>  			iph =3D ip_hdr(skb);
+> +			swtstamp_resolve(skb, sk);
+>  			tcp_v4_fill_cb(skb, iph, th);
+>  			nsk =3D tcp_check_req(sk, skb, req, false, &req_stolen,
+>  					    &drop_reason);
 
-CPU0                              CPU1 (<softirq>)
-sock_set_timestamping()
-  WRITE_ONCE(sk_swtstamp_clockid,
-             CLOCK_AUX1)
+[Severity: Medium]
+Can calling swtstamp_resolve() before tcp_check_req() corrupt timestamps
+when tcp_check_req() sets req_stolen and retries at lookup:?
+
+_swtstamp_resolve() overwrites skb->tstamp and zeroes skb->swtstamp when
+the listener is not RX-bound (for example, TX-only BIND_CLOCKID), and
+tcp_v4_restore_cb() only restores skb->cb before jumping back to lookup:.
+If the accepted child socket has already changed its timestamping
+configuration, the retried lookup either delivers the listener's clockid
+timestamp or loses the RX timestamp.  The same issue exists in
+tcp_v6_rcv(), and the nsk =3D=3D sk fallthrough to process: also resolves
+twice.
+
+Resolving against nsk inside the nsk !=3D sk branch before
+tcp_child_process() (and updating TCP_SKB_CB(skb)->has_rxtstamp) would
+avoid mutating skb prior to a retry.
+
+> @@ -2291,6 +2292,7 @@ int tcp_v4_rcv(struct sk_buff *skb)
+> =20
+>  	th =3D (const struct tcphdr *)skb->data;
+>  	iph =3D ip_hdr(skb);
+> +	swtstamp_resolve(skb, sk);
+>  	tcp_v4_fill_cb(skb, iph, th);
+>  	TCP_SKB_CB(skb)->tcp_tw_isn =3D isn;
+> =20
+
+[Severity: High]
+Does calling swtstamp_resolve() unconditionally here (and in tcp_v6_rcv(),
+udp_queue_rcv_skb(), udpv6_queue_rcv_skb(), raw_rcv_skb(), and
+rawv6_rcv_skb()) introduce cross-CPU cacheline bouncing on
+sock_write_rxtx even when SOF_TIMESTAMPING_BIND_CLOCKID is unused?
+
+swtstamp_resolve() unconditionally reads sk->sk_tsflags, which shares the
+sock_write_rxtx cacheline group with sk_lock and sk_forward_alloc.  That
+pulls a heavily dirtied cacheline into lockless RX paths that previously
+avoided it: TCP_LISTEN SYN handling (contending with inet_csk_accept()
+dirtying sk_lock), UDP RX before encap_rcv() and the per-NUMA
+udp_prod_queue path (contending with sk_forward_alloc), and RAW RX.
+
+Gating swtstamp_resolve() with a static_branch_unlikely() key or a
+read-mostly sk_flags bit would keep the common path off sock_write_rxtx.
+
+[Severity: Medium]
+Can swtstamp_skb_time() resolve an RX timestamp against the wrong clockid
+when racing with sock_set_timestamping()?
+
+swtstamp_resolve() runs without lock_sock(sk) on all of these RX paths,
+and swtstamp_skb_time() reads sk->sk_swtstamp_clockid before checking
+sk_rx_clockid_bound(sk).  If a TX-only bound socket is rebound for RX
+with a new clockid, RX softirq can convert using the old clockid on any
+architecture:
+
+CPU0 (sock_set_timestamping)      CPU1 (softirq RX)
                                   swtstamp_skb_time()
-                                    clockid =3D READ_ONCE(
-                                        sk_swtstamp_clockid)
-                                    sk_rx_clockid_bound(sk) =3D=3D true
-                                      <-- converts with TX-only CLOCK_AUX1
-  sock_valbool_flag(sk,
-                    SOCK_SWTSTAMP_RX,
-                    false)
+                                    clockid =3D READ_ONCE(sk_swtstamp_clock=
+id)
+                                      (reads clockid_old)
+  sk_swtstamp_clockid =3D new
+  sk_tsflags =3D ...
+  SOCK_SWTSTAMP_RX =3D 1
+                                    if (!sk_rx_clockid_bound(sk) ...)
+                                      (sees true)
+                                    convert with clockid_old <-- wrong clock
 
-In the opposite direction (TX-only CLOCK_AUX0 to RX-bound CLOCK_AUX1),
-swtstamp_skb_time() can load CLOCK_AUX0 before sock_set_timestamping()
-runs and then observe SOCK_SWTSTAMP_RX set, converting the packet with
-the old clock.
+On weakly-ordered architectures, the lack of release/acquire ordering
+between sock_set_timestamping() and swtstamp_skb_time() also allows an
+initial RX bind to observe SOCK_SWTSTAMP_RX set while still reading
+sk_swtstamp_clockid =3D=3D 0 (CLOCK_REALTIME).
 
-[ ... ]
+[Severity: Medium]
+Can the double read of sk_rx_clockid_bound(sk) in _swtstamp_resolve()
+suppress fallback RX timestamps when RX timestamping is enabled
+concurrently?
 
-> @@ -2595,6 +2695,10 @@ struct sock *sk_clone(const struct sock *sk, const=
- gfp_t priority,
->  	if (sock_wants_netstamp(newsk))
->  		net_enable_timestamp();
+sock_set_timestamping() sets SOF_TIMESTAMPING_BIND_CLOCKID in sk_tsflags
+before setting SOCK_SWTSTAMP_RX (and sock_swtstamp_rx_get() sets it on a
+TX-only bound socket):
+
+CPU0 (sock_set_timestamping)      CPU1 (softirq RX)
+  sk_tsflags =3D ...BIND_CLOCKID
+                                  _swtstamp_resolve()
+                                    swtstamp_skb_time()
+                                      sk_rx_clockid_bound(sk) -> false
+                                    skb->tstamp =3D 0
+  SOCK_SWTSTAMP_RX =3D 1
+                                    if (!sk_rx_clockid_bound(sk))
+                                      (false; swtstamp kept) <-- TOCTOU
+
+The skb is queued with skb->tstamp =3D=3D 0 and non-zero skb->swtstamp.cs_i=
+d,
+so swtstamp_fill_now() later treats it as a failed conversion and drops
+the fallback timestamp (returning -ENOENT for SIOCGSTAMP[NS]).  Checking
+sk_rx_clockid_bound(sk) once in _swtstamp_resolve() would avoid this.
+
+> diff --git a/net/ipv4/udp.c b/net/ipv4/udp.c
+> index 10fb54148d743..71d44aab07575 100644
+> --- a/net/ipv4/udp.c
+> +++ b/net/ipv4/udp.c
+> @@ -2497,6 +2497,7 @@ static int udp_queue_rcv_skb(struct sock *sk, struc=
+t sk_buff *skb)
+>  	struct sk_buff *next, *segs;
+>  	int ret;
 > =20
-> +	if (sk_rx_clockid_bound(newsk) &&
-> +	    !swtstamp_get_clockid(newsk->sk_swtstamp_clockid))
-> +		sock_reset_flag(newsk, SOCK_SWTSTAMP_RX);
+> +	swtstamp_resolve(skb, sk);
+>  	if (likely(!udp_unexpected_gso(sk, skb)))
+>  		return udp_queue_rcv_one_skb(sk, skb);
+> =20
 
 [Severity: Medium]
-Does clearing only SOCK_SWTSTAMP_RX here leave newsk in a half-bound
-state when swtstamp_get_clockid() fails?
+Can calling swtstamp_resolve() before encap_rcv() corrupt RX timestamps
+on inner packets decapsulated through a UDP tunnel socket?
 
-If the listener unbinds or closes and drops the last reference to the
-clock ID before swtstamp_get_clockid() runs, newsk keeps
-SOF_TIMESTAMPING_BIND_CLOCKID, SOF_TIMESTAMPING_RX_SOFTWARE,
-SOCK_TIMESTAMP, and SOCK_RCVTSTAMP while SOCK_SWTSTAMP_RX is cleared.
-getsockopt(SO_TIMESTAMPING) still reports RX binding active, but
-_swtstamp_resolve() zeroes skb->tstamp and wipes skb->swtstamp on every
-packet, breaking SO_TIMESTAMPING RX timestamps, forcing SO_TIMESTAMP[NS]
-to synthesize recvmsg-time stamps, and preventing sock_gettstamp() from
-re-acquiring the clock ID because SOCK_TIMESTAMP is already set.
+A UDP socket can enable both UDP_ENCAP (for example, ESP-in-UDP) and
+SOF_TIMESTAMPING_BIND_CLOCKID.  Calling swtstamp_resolve() here mutates
+skb->tstamp (and clears skb->swtstamp if the outer socket is TX-only)
+before udp_queue_rcv_one_skb() invokes encap_rcv().  When encap_rcv()
+resubmits the skb to an inner protocol or re-injects it via
+gro_cells_receive(), inner sockets receive the outer socket's bound-clock
+timestamp instead of CLOCK_REALTIME, or lose their RX timestamp.  The
+same applies to udpv6_queue_rcv_skb().
 
-[Severity: Medium]
-Can lockless sock_copy() in sk_clone() tear clock-binding state against
-a concurrent sock_set_timestamping() on the listening socket?
-
-sock_copy() copies sk_flags (before sk_dontcopy_begin) and
-sk_swtstamp_clockid/sk_tsflags (after sk_dontcopy_end) in two separate
-memcpy calls without holding lock_sock(sk):
-
-CPU0                              CPU1 (<softirq>)
-sock_set_timestamping(sk)         sk_clone(sk)
-  /* unbinding BIND_CLOCKID */      sock_copy():
-                                      memcpy(sk_flags) /* RX=3D1 */
-  WRITE_ONCE(sk_tsflags, 0)
-                                      memcpy(sk_tsflags) /* BIND=3D0 */
-  sock_valbool_flag(sk,
-                    SOCK_SWTSTAMP_RX,
-                    false)
-                                    swtstamp_get_clockid(...) =3D=3D true
-                                      <-- unbound child pins slot
-
-This pins the clock ID slot for the lifetime of the unbound child socket
-and makes sock_skb_stamp() return SK_DEFAULT_STAMP (-ENOENT) when
-!skb->tstamp && skb->swtstamp.cs_id.  The reverse interleaving while
-binding leaves newsk with BIND_CLOCKID|RX_SOFTWARE set and
-SOCK_SWTSTAMP_RX clear, permanently breaking RX timestamps.
-
-[ ... ]
-
-> @@ -4022,20 +4126,31 @@ int sock_gettstamp(struct socket *sock, void __us=
-er *userstamp,
-
-[ ... ]
-
->  	ts =3D ktime_to_timespec64(sock_read_timestamp(sk));
->  	if (ts.tv_sec =3D=3D -1)
->  		return -ENOENT;
->  	if (ts.tv_sec =3D=3D 0) {
-> -		ktime_t kt =3D ktime_get_real();
-> +		ktime_t kt;
-> +
-> +		if (!(READ_ONCE(sk->sk_tsflags) & SOF_TIMESTAMPING_BIND_CLOCKID))
-> +			kt =3D ktime_get_real();
-> +		else if (!swtstamp_clock_now(READ_ONCE(sk->sk_swtstamp_clockid),
-> +					     &kt))
-> +			return -ENOENT;
->  		sock_write_timestamp(sk, kt);
->  		ts =3D ktime_to_timespec64(kt);
->  	}
-
-[Severity: Medium]
-Does checking ts.tv_sec =3D=3D 0 misclassify valid CLOCK_AUX timestamps in
-the first second after epoch 0?
-
-aux_clock_enable() zero-initializes newly enabled auxiliary clocks, so
-packets received while 0 < sk_stamp < NSEC_PER_SEC have ts.tv_sec =3D=3D 0
-with non-zero ts.tv_nsec.  sock_gettstamp() treats them as unset and
-overwrites sk->sk_stamp with the current clock time (or returns -ENOENT
-if the clock was disabled).  Checking the raw ktime_t against 0 (or
-checking both tv_sec and tv_nsec) avoids corrupting valid [0, 1s)
-auxiliary timestamps.
+Since __copy_skb_header() already copies skb->swtstamp during GSO
+segmentation, resolving inside udp_queue_rcv_one_skb() and
+udpv6_queue_rcv_one_skb() after encap_rcv() would avoid mutating
+decapsulated packets.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261225-auxclock_v=
-3_netnext-v1-0-c90526c21bd4@intel.com?part=3D6
+3_netnext-v1-0-c90526c21bd4@intel.com?part=3D7
