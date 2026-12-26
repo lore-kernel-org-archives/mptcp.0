@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798262791;
-	b=PgT4NX4NRnyf01kcYVbjYThxv0gAnTKy4YNxxP/9S4bmJXy3y0ehK+nme/w9TvZXb99z
-	 I/WOFFvopbu+mvIG0kH6Yo494PzEzpno4oVxkqX+UiCVeIloN5ebxQLHHy4JIGd0Tcbn3
-	 zZn/sLSlZAiJbrE619L9tlzbzuqC2uyKmtYfgPmJdd5JqD+cGpRMpfTjLHFgudDHGRYL2
-	 tn2znfY+hUezZ5i6pA8+JHxy8Tz9TMZhGxDzlmA0CC4Z9dFZslg60mHzC8NvuHcY9ymUN
-	 1GCTZSfEoaHX/MXulEjRU55IawlU4OSOpFSdlo5vhfQOl/MzY68C8dPrvwvAfeG+uIQ==
+	b=uZuYyxRXyy0/kdvOppTYV/b8XdSpmhpptAtdfbwyoLXMnjoSM+Kf0CxQnxZT884VJDbK
+	 t3pCyxWcGpug3OE81zNyoIfNfNlmWPnfRWPTOQR8BMIHtssFqCXEyrz8SdotmrPiCU9y7
+	 GGFRCGdEX8XvR79VNYvUKmBVUjlquyNeLRQ8mDkXmq9xdjGnF+wC0lgSwKfQOpypSbI6m
+	 klXmwFcUiC94klnA2eB1ciZ6aLUhk6jIYiUSCM1p+3rqvfl31oZ1wNqhGTeAKqqxAef4I
+	 474AMyrRIMm04nCbS62Kcthw73xQ2ulPj5zjjWJEEMyzhrYrvzNfH9kwMTgoC9bfqUQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798262791;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=bvyVAacVzPgzYcut2KfPOEI60O+JYfIGYRI0ciMXITY=;
-	b=4ReT9pYvprvTNLfocQflFmtqTg3nEoyCQUTlSIKa00WqXUVloP3eCpBSMUkgm7lC17NC
-	 HafAM9z+X45COdNj8C5SV3me5OuTQ2C8oOUxRiiQYnHNsRT+UNXC4v0xczMicvWgdlb1b
-	 oABFIwVH9wfGW9fzU34XQt5ZiABTElPu642TMBw4VoaTK+fwOmoQVfFW/pm4XZkyOvkW7
-	 4Sh43Ji9r4nS1u2RhXL3DOrrgmxP4WQcDmdXjn5rt/cL19Fga+R7TJcVOkytKtJbKGw57
-	 59eujsD8P3T8Psg7Pq53wR5FQ0cuPfLJxs2x1a65C0HjrFTU9/Ph7NpkO3CMbbgb2pw==
+	bh=IYvXk9sADfejKqS8F2ZJF5MRIqY+vxsWbzZQFSUHzsQ=;
+	b=IxgnWiSBH12Uu4fVwrUzmxPo2mOcv0X1/PAqoRU68xoL9h+dM7Ooy159vYJgdwmz1y83
+	 qaE9g/cZ4Wv7s1Thtk0bIQh4cCDIJXO42jJUx/lbRsjPFW6jX62cZCxR/563Okjix9Sgj
+	 kMoi5WuGWDPNHOEI0ka4j9uh5EYbUu3ko6rAvKYpn9aEFNOhSEF24xj1xpqs3TIUAjET5
+	 NJ/a50mLP71cv7pfSXzs46QvxKVZJ5Q+6qPWgfDJ9Jg+GLeblTxFhlMifoXd+iox9K3w6
+	 c4kyy5b9KQl4+hQvt1mIlEHSEL1X/ybId86OJpEI48ZfeY6ixgOmEk0Z6ts0dw19U1A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BcdyajHb;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PE9FfyHk;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03BB7606A31A
-	for <mptcp@lists.linux.dev>; Sat, 26 Dec 2026 05:26:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96E8D606A31A
+	for <mptcp@lists.linux.dev>; Sat, 26 Dec 2026 05:26:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BcdyajHb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A625E1F000D9;
-	Sat, 26 Dec 2026 05:26:30 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PE9FfyHk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3C96F1F000D9;
+	Sat, 26 Dec 2026 05:26:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798262790;
-	bh=bvyVAacVzPgzYcut2KfPOEI60O+JYfIGYRI0ciMXITY=;
+	s=k20260515; t=1798262791;
+	bh=IYvXk9sADfejKqS8F2ZJF5MRIqY+vxsWbzZQFSUHzsQ=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=BcdyajHbyQRk8S7DwIYx81dg5NY4ijOUf5V3ZSYyyvDSnDmIriHrQbuNAQ1Nno9oX
-	 ChxveP3Fvo/fHW9v8AB9QJIMpcgDffIJKPd4ptaMKxFogn7Xjhj/4wk+EUFHSLR0eC
-	 WC08Kd8fAoHDDb1JysvMY9J+MPe7xq7Jj3kIAWmHgQ5gOe1cnNx2xvXcmrx66j/0D9
-	 TwNCSckaZrd10Fs/3hwLgxucN/tAI/q/AbnGrz99zlBcuWwvUaoKcW74KpRmueeI1H
-	 v27ytnGpjfvMFG8CSSndVk2BKyhp+0Y3TNiT1XyagazFygzoZkesn4vFTdNPVg4MRo
-	 tuo0Z6Kc7DukQ==
-Message-ID: <sashiko-outbox-288670@kernel.org>
+	b=PE9FfyHk6SBm7C+iqKsmrdbiHUcxBtdNGhK4pfJkmhK1kzyJfLTeHQ9kJINUh8fKG
+	 tSM1QJo/mL7cKTw0a5659s+1Wp5YdHNmK14wpPiLOzS+yAlDPGL8AlyBjdC2DMT/lE
+	 yEac64O8gXV2HL5DEv7V3zJ3Oo932/aSOTbRmLXLDFe4geZ3BBNsdtGI6SsivpHiKw
+	 1J8yB/A47oA16Q6O8sOIrV6XzF2BIqCmO5305DpTOc/v14FjxasVD1oPs5RlC7SvaS
+	 lHpq/zyQiWvCUeSP33i1+Bg3ikbriS2yu0d9GOLOWYbFFjtw/d9CmCRB5xzVUY52ga
+	 hIkHdBWefFUAg==
+Message-ID: <sashiko-outbox-288671@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RFC net-next 09/10] docs: net: Document
- SOF_TIMESTAMPING_BIND_CLOCKID
+Subject: Re: [PATCH RFC net-next 10/10] selftests: net: Add
+ SOF_TIMESTAMPING_BIND_CLOCKID tests
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Christopher S M Hall" <christopher.s.hall@intel.com>
 Cc: mptcp@lists.linux.dev
-In-Reply-To: <20261225-auxclock_v3_netnext-v1-9-c90526c21bd4@intel.com>
+In-Reply-To: <20261225-auxclock_v3_netnext-v1-10-c90526c21bd4@intel.com>
 References: <20261225-auxclock_v3_netnext-v1-0-c90526c21bd4@intel.com>
- <20261225-auxclock_v3_netnext-v1-9-c90526c21bd4@intel.com>
+ <20261225-auxclock_v3_netnext-v1-10-c90526c21bd4@intel.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: mptcp@lists.linux.dev
@@ -63,136 +63,208 @@ Precedence: list
 MIME-Version: 1.0
 Date: Sat, 26 Dec 2026 05:26:30 +0000
 
-Thank you for your contribution! Sashiko AI review found 4 potential
+Thank you for your contribution! Sashiko AI review found 6 potential
 issues to consider:
-- [High] mptcp: sync_socket_options() omits
-  SOF_TIMESTAMPING_BIND_CLOCKID sync
-- [Medium] net: swtstamp_add_clockid() fast path skips ENODEV/EOPNOTSUPP
-  validation
-- [Low] docs: net: timestamping.rst uses non-existent
-  CLOCK_AUX0..CLOCK_AUX7 macros
-- [Low] docs: net: timestamping.rst overstates ENODEV/EOPNOTSUPP on
-  TX-only binds
+- [Medium] selftests: net: SKIP() masks EXPECT_EQ() failures in api
+  aux_not_valid
+- [Medium] selftests: net: unaligned msg_control and CMSG_DATA casts in
+  recv_msg()
+- [Low] selftests: net: silent PASS return for CLK_LEGACY in packet
+  tx_ring_v2
+- [Low] selftests: net: cross-block timestamp state leak in packet
+  rx_ring_v3
+- [Low] selftests: net: oversized optlen stack OOB read in api
+  short_optlen
+- [Low] selftests: net: missing AF_PACKET ring munmap() and close() in
+  packet tests
 --
 
-commit 06979675827c4cea65fa56428a8ea6d17f9aa7db
+commit 41376b211109e4a4362035baf27e286826da7d0e
 Author: Christopher S M Hall <christopher.s.hall@intel.com>
 
-docs: net: Document SOF_TIMESTAMPING_BIND_CLOCKID
+selftests: net: Add SOF_TIMESTAMPING_BIND_CLOCKID tests
 
-This commit documents SOF_TIMESTAMPING_BIND_CLOCKID and struct
-so_timestamping_clockid in Documentation/networking/timestamping.rst,
-along with bound-clock behavior for PACKET_MMAP rings in
-Documentation/networking/packet_mmap.rst.
+This commit adds a new kselftest suite covering SOF_TIMESTAMPING_BIND_CLOCK=
+ID
+across socket option API checks, UDP/TCP/MPTCP receive and transmit software
+timestamps, and AF_PACKET sockets and rings.
 
-> diff --git a/Documentation/networking/timestamping.rst b/Documentation/ne=
-tworking/timestamping.rst
-> index 2162c4f2b28a6..73d265082e4a1 100644
-> --- a/Documentation/networking/timestamping.rst
-> +++ b/Documentation/networking/timestamping.rst
-> @@ -306,6 +306,46 @@ SOF_TIMESTAMPING_OPT_RX_FILTER:
->    dependent on other sockets. This flag isolates the socket for more
->    deterministic behavior.
-> =20
-> +SOF_TIMESTAMPING_BIND_CLOCKID:
-> +  Report the software timestamps of the socket in the clock selected by
-> +  the bind_clockid field instead of CLOCK_REALTIME. The clock is
-> +  CLOCK_REALTIME or one of CLOCK_AUX0 to CLOCK_AUX7. The flag requires
-> +  SOF_TIMESTAMPING_RX_SOFTWARE or SOF_TIMESTAMPING_TX_SOFTWARE and the
-> +  option has to be passed as a full struct so_timestamping_clockid::
+> diff --git a/tools/testing/selftests/net/so_timestamping_bind_clockid.c b=
+/tools/testing/selftests/net/so_timestamping_bind_clockid.c
+> new file mode 100644
+> index 0000000000000..6b55e945349e0
+> --- /dev/null
+> +++ b/tools/testing/selftests/net/so_timestamping_bind_clockid.c
+
+[ ... ]
+
+> +static int recv_msg(struct __test_metadata *_metadata, int fd, int flags,
+> +		    int wait_ms, struct rx *r)
+> +{
+> +	char buf[512], ctrl[512];
+
+[ ... ]
+
+> +	for (cm =3D CMSG_FIRSTHDR(&msg); cm; cm =3D CMSG_NXTHDR(&msg, cm)) {
+> +		if (cm->cmsg_level =3D=3D SOL_SOCKET && cm->cmsg_type =3D=3D SO_TIMEST=
+AMPING_NEW) {
+> +			const struct scm_timestamping64 *tss =3D (void *)CMSG_DATA(cm);
 > +
-> +    struct so_timestamping_clockid tsc =3D {
-> +            .flags =3D SOF_TIMESTAMPING_RX_SOFTWARE |
-> +                     SOF_TIMESTAMPING_TX_SOFTWARE |
-> +                     SOF_TIMESTAMPING_SOFTWARE |
-> +                     SOF_TIMESTAMPING_BIND_CLOCKID,
-> +            .bind_clockid =3D CLOCK_AUX0,
-> +    };
-> +    err =3D setsockopt(fd, SOL_SOCKET, SO_TIMESTAMPING, &tsc, sizeof(tsc=
-));
-
-[Severity: Low]
-Should this reference CLOCK_AUX through CLOCK_AUX_LAST instead of
-CLOCK_AUX0 and CLOCK_AUX7?
-
-include/uapi/linux/time.h only defines CLOCK_AUX, MAX_AUX_CLOCKS, and
-CLOCK_AUX_LAST, so the example assigning .bind_clockid =3D CLOCK_AUX0 will
-not compile against the UAPI headers.
-
-> +
-> +  The call fails with EINVAL if the clock is neither CLOCK_REALTIME nor
-> +  an AUX clock, with ENODEV if the AUX clock is not valid and with
-> +  EOPNOTSUPP if the current clocksource cannot be converted or the
-> +  socket is not a TCP, UDP, MPTCP or raw socket over AF_INET or
-> +  AF_INET6, or an AF_PACKET socket.
-
-[Severity: Low]
-Does a TX-only bind actually fail with ENODEV or clocksource EOPNOTSUPP?
-
-In net/core/sock.c, sock_set_timestamping() skips swtstamp_add_clockid()
-unless SOF_TIMESTAMPING_RX_SOFTWARE or SOCK_TIMESTAMP is set.  Because
-swtstamp_snapshot() is the only path returning -ENODEV or -EOPNOTSUPP
-for CSID_GENERIC, a TX-only bind returns 0 in both cases.
-
-Should this clarify that those errors only apply when receive timestamp
-conversion is enabled, or should sock_set_timestamping() validate the
-AUX clock on TX-only binds?
-
-> +
-> +  Receive timestamps are the clocksource counter captured when the
-> +  packet entered the kernel, converted into the bound clock when the
-> +  packet is queued to the socket. Transmit timestamps are read from the
-> +  bound clock when they are generated. A timestamp that was taken but
-> +  cannot be converted, for example because the clock became invalid or
-> +  the system clocksource changed in between, is not reported. Where the
-> +  stack fills in a missing timestamp of an unbound socket with the
-> +  current CLOCK_REALTIME (SO_TIMESTAMP[NS], SIOCGSTAMP[NS] and the
-> +  PF_PACKET RX_RING), a bound socket gets the current time of the bound
-> +  clock instead. The stack never falls back to another clock.
-
-[Severity: High]
-Can an MPTCP socket bound to an AUX clock silently drop receive
-timestamps or receive CLOCK_REALTIME timestamps instead?
-
-In net/mptcp/sockopt.c (added in commit "inet: Support
-SOF_TIMESTAMPING_BIND_CLOCKID on TCP, UDP, MPTCP, and RAW"),
-mptcp_setsockopt_sol_socket_timestamping() only configures subflows
-already in msk->conn_list.
-
-sync_socket_options() never copies sk_tsflags, sk_swtstamp_clockid,
-SOCK_SWTSTAMP_RX, or SOCK_TIMESTAMP onto new or joined subflows.  When
-setsockopt(SO_TIMESTAMPING) precedes bind(), listen(), or connect(),
-the initial subflow is created lazily without the bound clock.
-
-Packets on an unconfigured subflow skip swtstamp_resolve() in
-tcp_v4_rcv() and tcp_v6_rcv().  If another socket enabled
-netstamp_needed_key, mptcp_init_skb() forwards CLOCK_REALTIME timestamps
-to the AUX-bound socket; otherwise receive timestamps are dropped.
-
-> +
-> +  Like SOF_TIMESTAMPING_RX_SOFTWARE, SO_TIMESTAMP[NS] and SIOCGSTAMP[NS]
-> +  request receive timestamps of a bound socket in the bound clock. They
-> +  fail with ENODEV or EOPNOTSUPP under the same conditions as the bind.
+> +			if (tss->ts[0].tv_sec || tss->ts[0].tv_nsec) {
+> +				r->has_ts =3D true;
+> +				r->ts =3D ts_ns(&tss->ts[0]);
+> +			}
+> +		} else if (cm->cmsg_level =3D=3D SOL_SOCKET && cm->cmsg_type =3D=3D SO=
+_TIMESTAMPNS_NEW) {
+> +			r->has_tsns =3D true;
+> +			r->tsns =3D ts_ns((const struct __kernel_timespec *)CMSG_DATA(cm));
+> +		} else if ((cm->cmsg_level =3D=3D SOL_IP && cm->cmsg_type =3D=3D IP_RE=
+CVERR) ||
+> +			   (cm->cmsg_level =3D=3D SOL_IPV6 && cm->cmsg_type =3D=3D IPV6_RECVE=
+RR)) {
+> +			const struct sock_extended_err *ee =3D (void *)CMSG_DATA(cm);
 
 [Severity: Medium]
-Does swtstamp_add_clockid() still return -ENODEV or -EOPNOTSUPP if
-another socket already holds a reference to that clock slot?
+Can these direct casts of CMSG_DATA(cm) cause unaligned accesses and SIGBUS
+on strict-alignment 32-bit architectures?
 
-In net/core/dev.c (added in commit "net: Add clock registry and counter
-conversion for software timestamps"), swtstamp_add_clockid() returns 0
-on the fast path whenever atomic_inc_not_zero(&slot->users) succeeds,
-skipping swtstamp_snapshot().
+ctrl is a plain char array with 1-byte alignment rather than being aligned
+to struct cmsghdr.  Even with a properly aligned buffer, sizeof(struct
+cmsghdr) is 12 bytes on 32-bit targets, leaving CMSG_DATA(cm) only 4-byte
+aligned for the 8-byte fields in struct scm_timestamping64 and struct
+__kernel_timespec.
 
-If the AUX clock is disabled or the clocksource switches to CSID_GENERIC
-while an RX-bound socket is open, another socket binding that clock or
-enabling SO_TIMESTAMP[NS] / SIOCGSTAMP[NS] via sock_swtstamp_rx_get()
-gets 0 instead of an error and silently receives no timestamps.
+Aligning ctrl via a union with struct cmsghdr and copying the cmsg payloads
+into local structs with memcpy() avoids this.
 
-Similarly, repeating setsockopt(SO_TIMESTAMPING) on an already RX-bound
-socket with the same clockid skips swtstamp_add_clockid() in
-sock_set_timestamping() and returns 0 even if the clock or clocksource
-is no longer valid.
+[ ... ]
+
+> +TEST_F(api, short_optlen)
+> +{
+> +	struct so_timestamping_clockid so =3D {
+> +		.flags =3D SOF_RX | SOF_TIMESTAMPING_BIND_CLOCKID,
+> +		.bind_clockid =3D CLOCK_REALTIME,
+> +	};
+
+[ ... ]
+
+> +	EXPECT_EQ(setsockopt(fd, SOL_SOCKET, SO_TIMESTAMPING_NEW, &so, sizeof(s=
+o) + 4), -1);
+> +	EXPECT_EQ(errno, EINVAL);
+
+[Severity: Low]
+Does passing sizeof(so) + 4 with &so read 4 bytes past the end of the stack
+variable?
+
+When a CGROUP_SETSOCKOPT BPF program is attached,
+__cgroup_bpf_run_filter_setsockopt() copies optlen bytes from optval before
+sk_setsockopt() runs, reading 4 adjacent bytes off the stack (and tripping
+AddressSanitizer/Valgrind).  Passing a larger stack buffer containing so
+followed by an extra int would avoid the out-of-bounds length.
+
+[ ... ]
+
+> +	/* the clock was never enabled: it has no time to convert to */
+> +	EXPECT_EQ(set_bound(fd, SOF_RX, CLOCK_AUX + idx), -ENODEV);
+> +
+> +	/* transmit timestamps alone convert nothing, SO_TIMESTAMPNS asks to */
+> +	EXPECT_EQ(set_bound(fd, SOF_TX, CLOCK_AUX + idx), 0);
+> +	EXPECT_EQ(set_tsns(fd, NULL), -ENODEV);
+> +	close(fd);
+> +	fd =3D socket(AF_INET, SOCK_DGRAM, 0);
+> +	ASSERT_GE(fd, 0);
+> +	ret =3D clk_acquire(&self->aux, CLK_AUX);
+> +	if (ret)
+> +		SKIP(return, "%s", clk_skip_reason(ret));
+
+[Severity: Medium]
+Can this SKIP() overwrite a KSFT_FAIL recorded by the preceding EXPECT_EQ()
+checks?
+
+aux_clock_enable is world-readable while writing requires CAP_SYS_TIME, so
+an unprivileged run (such as under unshare -Urn) passes aux_find_free(),
+runs the three EXPECT_EQ() checks, and then fails clk_acquire().
+
+Because SKIP() unconditionally sets _metadata->exit_code =3D KSFT_SKIP, any
+failure in the initial checks is silently reported as a skip (and fd is left
+open on return).  Using ASSERT_EQ() for the initial checks or splitting the
+never-enabled and disabled-after-enable cases avoids masking failures.
+
+[ ... ]
+
+> +	r->map =3D mmap(NULL, (size_t)r->block_size * r->block_nr, PROT_READ | =
+PROT_WRITE,
+> +		      MAP_SHARED, fd, 0);
+> +	ASSERT_NE(r->map, MAP_FAILED);
+> +}
+
+[Severity: Low]
+Should this mmap() have a matching munmap() before closing the socket in
+ring_v2_check(), rx_ring_v3, and tx_ring_v2?
+
+Because the MAP_SHARED VMA holds a reference to the socket file, close(fd)
+alone does not run packet_release(), leaving the socket and its TPACKET_V3
+timer active across FIXTURE_TEARDOWN(packet).  tx_ring_v2 also omits
+close(fd) on both its early return and normal exit.
+
+[ ... ]
+
+> +TEST_F(packet, rx_ring_v3)
+> +{
+> +	int64_t ring_created, after, first_pkt_ts =3D 0, last_pkt_ts =3D 0;
+> +	int fd, ret, got =3D 0, tries, i, n;
+> +	struct ring r;
+
+[ ... ]
+
+> +	for (tries =3D 0; tries < 2000 && !got; tries++) {
+> +		for (i =3D 0; i < r.block_nr; i++) {
+> +			struct tpacket_block_desc *bd =3D (void *)(r.map + (size_t)i * r.bloc=
+k_size);
+
+[ ... ]
+
+> +			if (got) {
+> +				/* opened with the ring, before the first packet */
+> +				check_ts(_metadata, &self->clk, bd_first, ring_created, after);
+> +				EXPECT_LE(bd_first, first_pkt_ts + TS_SLACK_NS);
+> +				check_ts(_metadata, &self->clk, bd_last, ring_created, after);
+> +				EXPECT_GE(bd_last, last_pkt_ts - TS_SLACK_NS);
+> +			}
+
+[Severity: Low]
+Can stale got, first_pkt_ts, and last_pkt_ts values leak across blocks in
+the inner loop and trigger spurious failures?
+
+Because the inner loop never resets per-block state or breaks, a second
+ready block in the same pass still enters if (got).  When the 20 ms
+tp_retire_blk_tov timer opens block j with a newer ts_first_pkt, comparing
+it to block i's first_pkt_ts fails the 5 ms TS_SLACK_NS check.
+
+Tracking match state per block or breaking once a matching block is checked
+prevents cross-block contamination.
+
+[ ... ]
+
+> +	if (variant->mode =3D=3D CLK_LEGACY)
+> +		return;
+> +
+> +	EXPECT_TRUE(h->tp_status & TP_STATUS_TS_SOFTWARE) {
+> +		TH_LOG("frame status %#x", h->tp_status);
+> +	}
+> +	ts =3D (int64_t)h->tp_sec * NSEC_PER_SEC + h->tp_nsec;
+> +	check_ts(_metadata, &self->clk, ts, before, after);
+> +}
+
+[Severity: Low]
+Should the CLK_LEGACY branch call SKIP(return, ...) with a reason instead
+of a bare return?
+
+The bare return bypasses the timestamp checks and silently reports a pass
+for packet.legacy.tx_ring_v2, contradicting both the file header comment
+stating CLK_LEGACY runs the same checks and the explicit SKIP() calls used
+for non-applicable variants elsewhere in this test.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261225-auxclock_v=
-3_netnext-v1-0-c90526c21bd4@intel.com?part=3D9
+3_netnext-v1-0-c90526c21bd4@intel.com?part=3D10
