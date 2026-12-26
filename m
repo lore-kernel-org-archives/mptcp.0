@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798249030;
-	b=0V7eUEkbg+lBt4WJhr2oyqX/qQHaXgOW2OGe2VOMydCGwButoSkugv+CrrvwjQAvOtEf
-	 WnreoP6ojBM8uLzwgTLpS2OxVSCMizVUJgndyQm/EP0FXrG80HLS4EkV1h0LaxI5u50pp
-	 3P9LH2C9D6Im2QkuuXTMWWOh2vgG8AACnBG3+EDpjnIGvDYKcNWg/uG/+RPYV4UfX2dEh
-	 akoocSFaBwxRSMMKlo36aIVufOWts4QERGLFF0lxbGb59fo1heUofufw2bi7IEhNXudSM
-	 GXU/MvvSBTtzZIg4QOsQGzjgVklY+hsZidr6stzqjGiF0fV0Jukna3TARbHsDJ6cqrQ==
+	b=tdWQEIH3gdhcLcy92ukfCU7XjCcuItryIuzwi+jFM19IJXUGKKvMu4iqBrzt9BZEfU9L
+	 yvUoKy+vnt1IloujQkyA+nMeTAj7MHKdb9S8rPbWTyB0Tsjljs6UqRn7V6YRhU6U1rd2P
+	 DgNRzgmk1GxviaFuM0PN6vJ+u4V1M2n6SbBAZvsOnlkqVZB2w9BWprilkJ4gER+bPBxtR
+	 EZQPLnkJo1mGpR0rPAsZ2zaMQNFHH3obS6DUfvMrFUjl77pm4I3qOGPXdfBI2u9efbHHj
+	 8QpLH1u5c2sNJNUEGfn68UeUfEvzhzOML3Dw5EYxvzvS6ACwXiNH10lsj9LRTu1u32Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798249030;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=gWKjzAeVB3WSpiBpClZbH/+O9qSzbZX8FSDTrKTbvQw=;
-	b=FehNGoxx/iGm+8p5aER9bQTJtqlmACVRi6yuvrOpfcgz90ofr30KGwvOfF11T0moRRlT
-	 U4dpx9blJJSv4eK28Expn+jV5nzio49gVHo6/wQTs132+AdvwwiDbEO1ZPZbY0cW0YJKh
-	 YB13psUAtL2p5zylnz1kOvZsRwUzjSz0s9xJRV4bOtRQuefFyEFSBUFmPws0c86/cWafL
-	 gV8AZOpi2roPA+0GzZ1ASLkQWgPfqwqmU2OVTIe9ttQc+OycHifJZ2FIH1IcuyC7Bi1+H
-	 iIhO/UiyLNR+mtj0yHTFo+6OJDOHFZ95w24JZ3okJLeNCefiEJCjl5N76sSbyP2+kiQ==
+	bh=fhhYcdYO/BelZXorfa+BoLCXxP7qF0I47DDsNxL3Uzg=;
+	b=kKazdd+iMErydEpPPw3PJ7wfYat6QU/O0H7z/rTCXOd0KwcuNep0/g2aCU0th4ufSlcb
+	 is/8fI4v/vbYxKKusowG4f0OrDTYCm6rpeZH+TxFlXTQL9yx4TPCSux3zZ/XM0kLrgLZg
+	 qvi8NIOrc3l3Y3NPZeCklBzu/3u2Yrs7JLu9FwerN0Xyq8j4lANrXi3k3AptaFFPCYhOa
+	 RMpNIUy83qfXxOZHdNI0AcknXCU3KvfDHoAIZAeVTHd9aRZFY+UQ4lGsdCgoa+qJUCUTc
+	 QkA9HTSCPWEvaZij+ECMAE8kr0l5ZFLAcpwEM31kPLBUGkLNscWqc/gWfkkOCqsXnmg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PjLfpPr7;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gQWqmiis;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F00FE606A31A
-	for <mptcp@lists.linux.dev>; Sat, 26 Dec 2026 01:37:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9605606A31A
+	for <mptcp@lists.linux.dev>; Sat, 26 Dec 2026 01:37:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PjLfpPr7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9AB5B1F000D9;
-	Sat, 26 Dec 2026 01:37:09 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gQWqmiis
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6A4241F000E4;
+	Sat, 26 Dec 2026 01:37:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798249029;
-	bh=gWKjzAeVB3WSpiBpClZbH/+O9qSzbZX8FSDTrKTbvQw=;
+	s=k20260515; t=1798249030;
+	bh=fhhYcdYO/BelZXorfa+BoLCXxP7qF0I47DDsNxL3Uzg=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=PjLfpPr7blVSnEbnumKGwI6uCxICQdNCI09DWpvQTNXvf1cj0RagPBDD8dZYXPpi7
-	 dFJuz+A/PPYUby+29bArS58dm0fCibYpF6ZAErpybRZHe/WOBag1b5umDYFS3fZV2M
-	 Ru8jQWZpQppWOvsTqblyJC1sILMepWEgHeecs3IUEoCCCvC+9zFRg3XknvsmAF2+P3
-	 ju6gpAYEOOQhHRp4RmhhEAQk0BSqOJvH2KGhrbygV3EbrAB7OMxRKfnSnykAyvU2Im
-	 KWIYapFxOVsIPACxZvKGL8Qi73r2DOdXGx4zMCn1NL0G5fxVrZiL9YqJeg6aVRFKRd
-	 tOq+pBJND/zNg==
-Subject: Re: [PATCH mptcp-next mptcp-net v9 13/19] mptcp: pm: userspace: keep
- known addr on connect error
+	b=gQWqmiisn2HJ5hROWKmHgT2LS3NWlaHcWYM98ob8JKU0IB638gfBKVpn1nMZ87jfY
+	 d1PXsiLTFEusFEkVm9GrH73P+lJUcWGSTnvbVuaHSOYFNx3VKwR6vloW8d4E/UP39M
+	 h+Aale3y33BGXDmlPMwkhz1oTi4jDFtJhyQcG4Ca8lQ5gzsyzrT6Dt/86U9M7rblR0
+	 OjkJWEdfYbPkd0Y83qDSJ+wIHyhJ5yfA41uxN+vm37BTlGwcFf7ddB8+YktnBgeIH0
+	 rZAOK9bwI59hVDUQL3ejLnMMcuNjZgB41lZYAJfpqndHn/affSFCMTV4wBYY9Te4xr
+	 gXlYz0M69DiUQ==
+Subject: Re: [PATCH mptcp-next mptcp-net v9 14/19] selftests: mptcp: join:
+ check userspace PM local addr
 From: netdev-bot+sashiko@kernel.org
 To: matttbe@kernel.org
 Cc: mptcp@lists.linux.dev, geliang@kernel.org, kuba@kernel.org
 Date: Sat, 26 Dec 2026 01:37:09 +0000
-Message-ID: <179824902919.3131.5789335395670476167@kernel.org>
-In-Reply-To: <20261224-mptcp-pm-userspace-id0-case-v9-13-b2d3d2611e5b@kernel.org>
-References: <20261224-mptcp-pm-userspace-id0-case-v9-13-b2d3d2611e5b@kernel.org>
-X-sashiko-severity: Medium
+Message-ID: <179824902999.3131.7968336362745835369@kernel.org>
+In-Reply-To: <20261224-mptcp-pm-userspace-id0-case-v9-14-b2d3d2611e5b@kernel.org>
+References: <20261224-mptcp-pm-userspace-id0-case-v9-14-b2d3d2611e5b@kernel.org>
+X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: mptcp@lists.linux.dev
@@ -62,177 +62,89 @@ List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Critical: 0 · High: 0 · Medium: 1 (2) · Low: 0
+Low priority / nit picks for your consideration:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] At this commit, the new `if (is_new)` cleanup in
-  mptcp_pm_nl_subflow_create_doit() (net/mptcp/pm_userspace.c) has no…
-
-Pre-existing issues:
-- [Medium] This problem wasn't introduced by this patch, but a failed
-  subflow creation from the any address (0.0.0.0 or ::) can leave an…
-- [Medium] This problem wasn't introduced by this patch, but
-  mptcp_pm_nl_subflow_create_doit() (net/mptcp/pm_userspace.c) can still…
+- [Low] In userspace_tests()
+  (tools/testing/selftests/net/mptcp/mptcp_join.sh), the new…
 
 --
 
-mptcp: pm: userspace: keep known addr on connect error
+selftests: mptcp: join: check userspace PM local addr
 
-When a subflow requested by the userspace daemon cannot be created, the
-entry linked to its local address was always removed from the local address
-list, even if it was already there before. This patch reports whether the
-entry has been added for the new subflow, and only removes it on error in
-that case.
+This commit extends two userspace PM subtests in mptcp_join.sh. The first now
+checks that local_addr_used is back to 0 once all the addresses have been
+removed. The second checks that a local address entry is kept after a failed
+subflow creation if it was already known, and removed otherwise.
 
-> diff --git a/net/mptcp/pm_userspace.c b/net/mptcp/pm_userspace.c
-> index 93a3b017e7626..b54593d0f1935 100644
-> --- a/net/mptcp/pm_userspace.c
-> +++ b/net/mptcp/pm_userspace.c
-
-[ ... ]
-
-> @@ -183,7 +185,7 @@ static int mptcp_pm_userspace_get_local_id(struct mptcp_sock *msk,
->  	/* Same ID for all the subflows using this address */
->  	skc->addr.port = 0;
->  
-> -	return mptcp_userspace_pm_append_new_local_addr(msk, skc, true);
-> +	return mptcp_userspace_pm_append_new_local_addr(msk, skc, true, NULL);
-
-[Severity: Medium]
-This isn't a bug introduced by this patch, but can the entry added here by
-mptcp_pm_userspace_get_local_id() be left behind when creating a subflow
-from the any address (0.0.0.0 or ::) fails?
-
-With a wildcard address and a non-zero ID, __mptcp_subflow_connect() in
-net/mptcp/subflow.c sets local_id to -1, and the ID is resolved after the
-routing:
-
-tcp_connect()
-  icsk_af_ops->rebuild_header()
-    subflow_chk_local_id()
-      mptcp_pm_get_local_id()
-        mptcp_pm_userspace_get_local_id()
-          mptcp_userspace_pm_append_new_local_addr(msk, skc, true, NULL)
-
-If the source address picked by the route is neither in the list nor the
-initial one, a second entry is added for it. tcp_connect() can still fail
-after that, e.g. in memory pressure:
-
-	buff = tcp_stream_alloc_skb(sk, sk->sk_allocation, true);
-	if (unlikely(!buff))
-		return -ENOBUFS;
-
-The error path in mptcp_pm_nl_subflow_create_doit() then only looks up the
-wildcard address. The implicit entry stays in userspace_pm_local_addr_list
-and keeps its ID, while no subflow has been created.
-
-The notes below the '---' line list this case as not handled, and not new.
-Could the implicit entry be removed as well in this error path?
-
->  }
+> diff --git a/tools/testing/selftests/net/mptcp/mptcp_join.sh b/tools/testing/selftests/net/mptcp/mptcp_join.sh
+> index 605991b908f6d..34d98ae124511 100755
+> --- a/tools/testing/selftests/net/mptcp/mptcp_join.sh
+> +++ b/tools/testing/selftests/net/mptcp/mptcp_join.sh
 
 [ ... ]
 
-> @@ -445,7 +449,8 @@ int mptcp_pm_nl_subflow_create_doit(struct sk_buff *skb, struct genl_info *info)
->  		goto create_err;
->  	}
->  
-> -	err = mptcp_userspace_pm_append_new_local_addr(msk, &entry, false);
-> +	err = mptcp_userspace_pm_append_new_local_addr(msk, &entry, false,
-> +						       &is_new);
->  	if (err < 0) {
->  		NL_SET_ERR_MSG_ATTR(info->extack, laddr,
->  				    "did not match address and id");
-> @@ -460,9 +465,11 @@ int mptcp_pm_nl_subflow_create_doit(struct sk_buff *skb, struct genl_info *info)
->  	if (err) {
->  		GENL_SET_ERR_MSG_FMT(info, "connect error: %d", err);
->  
-> -		spin_lock_bh(&msk->pm.lock);
-> -		mptcp_userspace_pm_delete_local_addr(msk, &entry);
-> -		spin_unlock_bh(&msk->pm.lock);
-> +		if (is_new) {
-> +			spin_lock_bh(&msk->pm.lock);
+> @@ -4157,6 +4157,11 @@ userspace_tests()
+>  		chk_mptcp_info subflows 2 subflows 2
+>  		chk_subflows_total 3 3
+>  		chk_mptcp_info add_addr_signal 2 add_addr_accepted 2
+> +		# only displayed by iproute2 >= 6.5
+> +		if mptcp_lib_expect_all_features ||
+> +		   ss -N $ns1 -inmHM | grep -q local_addr_used; then
+> +			chk_mptcp_info local_addr_used 2 local_addr_used 0
+> +		fi
 
-[Severity: Medium]
-This is a pre-existing issue, but can the entry already be in use by another
-subflow when mptcp_pm_nl_subflow_create_doit() in net/mptcp/pm_userspace.c
-reaches this point?
+[Severity: Low]
+Can this probe in userspace_tests() tell an ss that does not support
+local_addr_used from a kernel that reports 0 for it?
 
-is_new is set under msk->pm.lock when the entry is appended, but this lock
-is then released during __mptcp_subflow_connect(). The MP_JOIN path only
-takes msk->pm.lock, so the msk socket lock held here does not exclude it:
+The comment in chk_mptcp_info() says that ss hides counters that are 0, and a
+missing value is then converted to 0:
 
-netlink handler                       softirq, MP_JOIN SYN received
-append entry for address B, ID X
-  is_new = true
-__mptcp_subflow_connect()
-                                      subflow_token_join_request()
-                                        mptcp_pm_get_local_id() returns X
-                                        subflow_req->local_id = X
-                                      mptcp_synack_options()
-                                        opts->join_id = X
-  kernel_connect() fails
-is_new is true: entry X is deleted
+tools/testing/selftests/net/mptcp/mptcp_join.sh:chk_mptcp_info() {
+    ...
+	# 'ss' only display active connections and counters that are not 0.
+	[ -z "$cnt1" ] && cnt1=0
+	[ -z "$cnt2" ] && cnt2=0
+    ...
+}
 
-If the join completes, the incoming subflow has a local ID that is no longer
-in the list. MPTCP_PM_CMD_REMOVE for this ID then returns -EINVAL, and the
-ID can be given to another address.
+If the kernel wrongly reported 0 after the two addresses were announced, the
+grep would not match. Unless mptcp_lib_expect_all_features is true, the 2:0
+check would then be skipped with nothing in the output, as there is no else
+branch.
 
-The notes below the '---' line list this case as not handled, and not new.
-Would it make sense to check that no other subflow or join request uses this
-ID before deleting the entry?
+The check added after the removals is not guarded:
 
-> +			mptcp_userspace_pm_delete_local_addr(msk, &entry);
+	chk_mptcp_info local_addr_used 0 local_addr_used 0
 
-[Severity: Medium]
-Does this call remove anything when the new entry has the ID 0?
+With an iproute2 older than 6.5, would this one always print [ OK ] without
+having observed the counter?
 
-mptcp_pm_nl_subflow_create_doit() sets the port to 0 for the ID 0, so the
-entry added there always matches is_init_id0(). At this commit,
-mptcp_userspace_pm_delete_local_addr() in net/mptcp/pm_userspace.c returns
-before unlinking such an entry:
+With a recent iproute2, the missing decrement targeted by this series is still
+detected, as the counter stays above 0 and is displayed.
 
-	/* Linked to the initial subflow: only removed with RM_ADDR */
-	if (is_init_id0(entry))
-		return 0;
+Would it make sense to print a skip message in an else branch, and to put the
+final check under the same condition? Another option might be to read the
+counter with a tool that also prints zero values, like print_info_msg() in
+mptcp_diag.c does:
 
-The entry added for the failed subflow then stays in
-userspace_pm_local_addr_list, and the ID 0 can be linked to an address that
-no subflow uses. This looks possible in two cases:
+	printf("local_addr_used:       %u\n", info->mptcpi_local_addr_used);
 
-- The ID 0 has been removed with MPTCP_PM_CMD_REMOVE, then a new subflow is
-  requested with the ID 0, and the connect fails.
-
-- The request is sent before the connection is fully established: the entry
-  is added first, then __mptcp_subflow_connect() returns -ENOTCONN.
-
-In the second case, mptcp_pm_userspace_add_id0() can later fail on the ID
-match if the leftover entry has another address. This error is ignored, so
-the real initial address is not recorded:
-
-	/* Errors are fine: already added by the daemon, or no memory */
-	mptcp_userspace_pm_append_new_local_addr(msk, &entry, false, NULL);
-
-The notes below the '---' line mention that an ID0 entry added after a
-RM_ADDR is still kept until a following patch. Both cases appear to be fixed
-later in the series by "mptcp: pm: userspace: keep addr on subflow destroy".
-
-Could the ID 0 handling be done in this patch, or before it, so that the
-cleanup also works for the ID 0 at this point in the series?
-
-> +			spin_unlock_bh(&msk->pm.lock);
-> +		}
->  	}
->  
->  release_sock:
+>  		userspace_pm_chk_dump_addr "${ns1}" \
+>  			$'id 10 flags signal 10.0.2.1\nid 20 flags signal 10.0.3.1' \
+>  			"signal"
+> @@ -4172,6 +4177,7 @@ userspace_tests()
+>  		chk_rm_nr 1 1 invert
+>  		chk_mptcp_info subflows 0 subflows 0
+>  		chk_subflows_total 1 1
+> +		chk_mptcp_info local_addr_used 0 local_addr_used 0
+>  		kill_events_pids
+>  		mptcp_lib_kill_group_wait $tests_pid
+>  	fi
 
 [ ... ]
 
