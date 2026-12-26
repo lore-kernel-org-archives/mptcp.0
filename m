@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798262790;
-	b=PO+Sd+ItxpNJuxx4VQNlwK6Vql+Os194w3JO+tPjZseXrJpmm99lSM1V2xqa4sWLTvj2
-	 kNxmmpsm9+Xj+zYmqKOqAOPIEFZMXM2Lu7aOxhI3fPnSBy9U2IO5fSo/7dc+U3wItITo1
-	 BduYEy4Ln02fhSW5DGz9Llvn8hBMQChjMSN4pOwW/Ja+dqviMShoypTOCF+PyF+LH+l9L
-	 IGe/IHIYR0BT1uVQDUYOeadCnh6eFStHILHx/g8BOf0fddVU/ZgJDoBrkftpU2bNQHfT1
-	 n7fmRrrhyTUL5kodcRQbmv0hNgdF/R4OYQkSD+LuZPVmn/932DPK8yhgszmidK6cqHQ==
+	t=1798262791;
+	b=PgT4NX4NRnyf01kcYVbjYThxv0gAnTKy4YNxxP/9S4bmJXy3y0ehK+nme/w9TvZXb99z
+	 I/WOFFvopbu+mvIG0kH6Yo494PzEzpno4oVxkqX+UiCVeIloN5ebxQLHHy4JIGd0Tcbn3
+	 zZn/sLSlZAiJbrE619L9tlzbzuqC2uyKmtYfgPmJdd5JqD+cGpRMpfTjLHFgudDHGRYL2
+	 tn2znfY+hUezZ5i6pA8+JHxy8Tz9TMZhGxDzlmA0CC4Z9dFZslg60mHzC8NvuHcY9ymUN
+	 1GCTZSfEoaHX/MXulEjRU55IawlU4OSOpFSdlo5vhfQOl/MzY68C8dPrvwvAfeG+uIQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798262790;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798262791;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=ysLOEmvwh/pe+vl5yJwWzxQxSVnFU7vXGIZyq7h6qDA=;
-	b=1JGzITSyjW8I2O9q7CgNmwK5SaVp1jOCqrcC7ztaIRXd6SwSDClwcHLsOoUTC7xqPEj9
-	 nOMttckrca3DUgF/zx3uAwII7XMamaCY71gPO15j34UWOfnQIalCTDmCQRBNK1PBiJ0YS
-	 vhyRTo43ivzdYKZt9WGQ7IkAuBBN4EKKM64qMs+5cAbB6sYTODaU/ePeeN737q/NM8bRc
-	 6HInOYQjf6RjGTIjfEWQ61bosgDcEHjbmn9QlSgiVZWMQJERIdL2eEBDP1gvcCBtn1FTq
-	 BKz6HEYMbjmI399o7SYR6dpZLJi29XphsQOM3/nbDLFCHPuAcxXuth5TXk6wpbfT5JQ==
+	bh=bvyVAacVzPgzYcut2KfPOEI60O+JYfIGYRI0ciMXITY=;
+	b=4ReT9pYvprvTNLfocQflFmtqTg3nEoyCQUTlSIKa00WqXUVloP3eCpBSMUkgm7lC17NC
+	 HafAM9z+X45COdNj8C5SV3me5OuTQ2C8oOUxRiiQYnHNsRT+UNXC4v0xczMicvWgdlb1b
+	 oABFIwVH9wfGW9fzU34XQt5ZiABTElPu642TMBw4VoaTK+fwOmoQVfFW/pm4XZkyOvkW7
+	 4Sh43Ji9r4nS1u2RhXL3DOrrgmxP4WQcDmdXjn5rt/cL19Fga+R7TJcVOkytKtJbKGw57
+	 59eujsD8P3T8Psg7Pq53wR5FQ0cuPfLJxs2x1a65C0HjrFTU9/Ph7NpkO3CMbbgb2pw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V8DFXjYJ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BcdyajHb;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71DF3606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03BB7606A31A
 	for <mptcp@lists.linux.dev>; Sat, 26 Dec 2026 05:26:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V8DFXjYJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1EF541F000D9;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BcdyajHb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A625E1F000D9;
 	Sat, 26 Dec 2026 05:26:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1798262790;
-	bh=ysLOEmvwh/pe+vl5yJwWzxQxSVnFU7vXGIZyq7h6qDA=;
+	bh=bvyVAacVzPgzYcut2KfPOEI60O+JYfIGYRI0ciMXITY=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=V8DFXjYJLSKiZlmZI98Ok4jLUvTjz90VyAWKfEiFuSboI2IWXq58TUmN1Y5Ba8pW2
-	 V/RjEnAIjKVKy6yR+bDHP8bB8TD8Vy+INKAg0jvlBlm3hQSKdz0oapb99x9QFl541g
-	 +fvFsyUAn09rBKZJfs4mM47nCjMPOOnea/l+zgVohzlPOEnwoQ3FTLzQ9cKL9S9Epl
-	 ZanIOV4/Ds89+5mytVKYmVB5XXKx8Jf3p5ExsUKBezWSOpHUMhfSv9OmJ9/dfaCy6a
-	 dStJOEsoBCJyRFC2BVUZXWt6PBUeziC229+JzhXVfVtZM4i1XQ3Mljuyf1Qz8WG3HY
-	 su/H9Sc4dk/CQ==
-Message-ID: <sashiko-outbox-288669@kernel.org>
+	b=BcdyajHbyQRk8S7DwIYx81dg5NY4ijOUf5V3ZSYyyvDSnDmIriHrQbuNAQ1Nno9oX
+	 ChxveP3Fvo/fHW9v8AB9QJIMpcgDffIJKPd4ptaMKxFogn7Xjhj/4wk+EUFHSLR0eC
+	 WC08Kd8fAoHDDb1JysvMY9J+MPe7xq7Jj3kIAWmHgQ5gOe1cnNx2xvXcmrx66j/0D9
+	 TwNCSckaZrd10Fs/3hwLgxucN/tAI/q/AbnGrz99zlBcuWwvUaoKcW74KpRmueeI1H
+	 v27ytnGpjfvMFG8CSSndVk2BKyhp+0Y3TNiT1XyagazFygzoZkesn4vFTdNPVg4MRo
+	 tuo0Z6Kc7DukQ==
+Message-ID: <sashiko-outbox-288670@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RFC net-next 08/10] packet: Support
+Subject: Re: [PATCH RFC net-next 09/10] docs: net: Document
  SOF_TIMESTAMPING_BIND_CLOCKID
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Christopher S M Hall" <christopher.s.hall@intel.com>
 Cc: mptcp@lists.linux.dev
-In-Reply-To: <20261225-auxclock_v3_netnext-v1-8-c90526c21bd4@intel.com>
+In-Reply-To: <20261225-auxclock_v3_netnext-v1-9-c90526c21bd4@intel.com>
 References: <20261225-auxclock_v3_netnext-v1-0-c90526c21bd4@intel.com>
- <20261225-auxclock_v3_netnext-v1-8-c90526c21bd4@intel.com>
+ <20261225-auxclock_v3_netnext-v1-9-c90526c21bd4@intel.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: mptcp@lists.linux.dev
@@ -61,315 +61,138 @@ List-Unsubscribe: <mailto:mptcp+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 26 Dec 2026 05:26:29 +0000
+Date: Sat, 26 Dec 2026 05:26:30 +0000
 
-Thank you for your contribution! Sashiko AI review found 7 potential
+Thank you for your contribution! Sashiko AI review found 4 potential
 issues to consider:
-- [Medium] net: TX_RING bound timestamps in __skb_tstamp_tx() break on
-  TSONLY/TX_SCHED
-- [Medium] net: data race in skb_clone_stamped() mutating shared
-  zerocopy orig_skb
-- [Medium] packet: TX_RING completion can leak CLOCK_REALTIME on
-  bound-clock sockets
-- [Medium] packet: IP fragment reassembly leaves stale fragment 0
-  swtstamp on skb
-- [Medium] net: missing ordering between sk_swtstamp_clockid and
-  tsflags/SOCK_SWTSTAMP_RX
-- [Medium] packet: unconditional sk_tsflags load before drops in
-  tpacket_rcv()
-- [Low] packet: extra skb_clone() and double swtstamp_skb_time() on
-  copy_thresh path
+- [High] mptcp: sync_socket_options() omits
+  SOF_TIMESTAMPING_BIND_CLOCKID sync
+- [Medium] net: swtstamp_add_clockid() fast path skips ENODEV/EOPNOTSUPP
+  validation
+- [Low] docs: net: timestamping.rst uses non-existent
+  CLOCK_AUX0..CLOCK_AUX7 macros
+- [Low] docs: net: timestamping.rst overstates ENODEV/EOPNOTSUPP on
+  TX-only binds
 --
 
-commit 26130f4ae1f2b99a3522053ae65f4b2d91da6ad3
+commit 06979675827c4cea65fa56428a8ea6d17f9aa7db
 Author: Christopher S M Hall <christopher.s.hall@intel.com>
 
-packet: Support SOF_TIMESTAMPING_BIND_CLOCKID
+docs: net: Document SOF_TIMESTAMPING_BIND_CLOCKID
 
-This commit enables SOF_TIMESTAMPING_BIND_CLOCKID on AF_PACKET sockets
-across recvmsg(), PACKET_MMAP RX_RING (TPACKET_V1..V3), and TX_RING.
+This commit documents SOF_TIMESTAMPING_BIND_CLOCKID and struct
+so_timestamping_clockid in Documentation/networking/timestamping.rst,
+along with bound-clock behavior for PACKET_MMAP rings in
+Documentation/networking/packet_mmap.rst.
 
-> diff --git a/net/core/skbuff.c b/net/core/skbuff.c
-> index ea623d70cfd31..f4cb3ffec3d8e 100644
-> --- a/net/core/skbuff.c
-> +++ b/net/core/skbuff.c
-> @@ -6160,6 +6160,25 @@ static void skb_tstamp_tx_report_bpf_timestamping(=
-struct sk_buff *skb,
->  	bpf_skops_tx_timestamping(sk, skb, op);
->  }
+> diff --git a/Documentation/networking/timestamping.rst b/Documentation/ne=
+tworking/timestamping.rst
+> index 2162c4f2b28a6..73d265082e4a1 100644
+> --- a/Documentation/networking/timestamping.rst
+> +++ b/Documentation/networking/timestamping.rst
+> @@ -306,6 +306,46 @@ SOF_TIMESTAMPING_OPT_RX_FILTER:
+>    dependent on other sockets. This flag isolates the socket for more
+>    deterministic behavior.
 > =20
-> +/*
-> + * Orphaning a zerocopy PF_PACKET frame completes the TX_RING entry, whi=
-ch
-> + * reads its software timestamp from @orig_skb.
-> + */
-> +static struct sk_buff *skb_clone_stamped(struct sk_buff *orig_skb, ktime=
-_t kt)
-> +{
-> +	ktime_t tstamp =3D orig_skb->tstamp;
-> +	u8 type =3D orig_skb->tstamp_type;
-> +	struct sk_buff *skb;
+> +SOF_TIMESTAMPING_BIND_CLOCKID:
+> +  Report the software timestamps of the socket in the clock selected by
+> +  the bind_clockid field instead of CLOCK_REALTIME. The clock is
+> +  CLOCK_REALTIME or one of CLOCK_AUX0 to CLOCK_AUX7. The flag requires
+> +  SOF_TIMESTAMPING_RX_SOFTWARE or SOF_TIMESTAMPING_TX_SOFTWARE and the
+> +  option has to be passed as a full struct so_timestamping_clockid::
 > +
-> +	orig_skb->tstamp =3D kt;
-> +	orig_skb->tstamp_type =3D SKB_CLOCK_REALTIME;
-> +	skb =3D skb_clone(orig_skb, GFP_ATOMIC);
-> +	orig_skb->tstamp =3D tstamp;
-> +	orig_skb->tstamp_type =3D type;
-> +
-> +	return skb;
-> +}
-> +
-
-[Severity: Medium]
-Can skb_clone_stamped() race on a shared zerocopy orig_skb?
-
-skb_clone_stamped() overwrites orig_skb->tstamp and the headers bitfield
-byte containing orig_skb->tstamp_type in place without checking
-!skb_shared(orig_skb) or restricting to UBUF_TYPE_TPACKET.  With
-SOF_TIMESTAMPING_OPT_TX_SWHW alongside hardware and software TX
-timestamping, drivers such as e1000_xmit_frame() take a reference with
-skb_get() and schedule a PTP worker before calling skb_tx_timestamp():
-
-CPU0                                CPU1
-e1000_xmit_frame()
-  skb_get(orig_skb)
-  schedule_work(&tx_hwtstamp_work)
-  skb_tx_timestamp(orig_skb)
-    __skb_tstamp_tx()
-      skb_clone_stamped(orig_skb)
-        orig_skb->tstamp =3D kt
-        orig_skb->tstamp_type =3D ...
-                                    e1000e_tx_hwtstamp_work()
-                                      skb_tstamp_tx(orig_skb, ...)
-                                        skb_clone(orig_skb)
-                                          __copy_skb_header()
-                                            old->tstamp / old->headers
-                                              <-- data race
-
-This creates a data race on orig_skb->tstamp (risking torn 64-bit reads
-on 32-bit platforms or leaking the bound timestamp into the hardware
-timestamp clone) and a non-atomic read-modify-write on the bitfield byte
-shared with tstamp_type.  It also runs on MSG_ZEROCOPY skbs with
-SKBFL_DONT_ORPHAN where skb_orphan_frags() is a no-op.
-
-> @@ -6205,7 +6224,10 @@ void __skb_tstamp_tx(struct sk_buff *orig_skb,
->  #endif
->  			skb =3D alloc_skb(0, GFP_ATOMIC);
->  	} else {
-> -		skb =3D skb_clone(orig_skb, GFP_ATOMIC);
-> +		if (bound && tstype =3D=3D SCM_TSTAMP_SND && skb_zcopy(orig_skb))
-> +			skb =3D skb_clone_stamped(orig_skb, bound_kt);
-> +		else
-> +			skb =3D skb_clone(orig_skb, GFP_ATOMIC);
-> =20
->  		if (skb && skb_orphan_frags_rx(skb, GFP_ATOMIC)) {
->  			kfree_skb(skb);
-
-[Severity: Medium]
-Do TX_RING bound timestamps break when SOF_TIMESTAMPING_OPT_TSONLY or
-SOF_TIMESTAMPING_TX_SCHED is enabled?
-
-With SOF_TIMESTAMPING_OPT_TSONLY set, __skb_tstamp_tx() takes the tsonly
-branch and never stamps orig_skb, so TX completion runs
-tpacket_ubuf_complete() with orig_skb->tstamp =3D=3D 0 and leaves the TX_RI=
-NG
-entry without a software timestamp.
-
-With SOF_TIMESTAMPING_TX_SCHED set, __dev_queue_xmit() invokes
-__skb_tstamp_tx() with SCM_TSTAMP_SCHED before the driver runs
-skb_tx_timestamp().  Because tpacket_snd() does not set SKBFL_DONT_ORPHAN,
-the plain skb_clone() call runs skb_orphan_frags(orig_skb) ->
-tpacket_ubuf_complete() with a zero timestamp and clears
-SKBFL_ALL_ZEROCOPY, so skb_zcopy(orig_skb) is already NULL by the time
-SCM_TSTAMP_SND runs.
-
-Also, the commit message states that tpacket_ubuf_complete() runs from
-skb_orphan_frags_rx() inside __skb_tstamp_tx(), whereas it actually runs
-from skb_orphan_frags() inside skb_clone().
-
-[ ... ]
-
-> diff --git a/net/packet/af_packet.c b/net/packet/af_packet.c
-> index a62fb078b0523..5b0dfb5801aad 100644
-> --- a/net/packet/af_packet.c
-> +++ b/net/packet/af_packet.c
-
-[ ... ]
-
-> @@ -473,6 +473,32 @@ static __u32 tpacket_get_timestamp(struct sk_buff *s=
-kb, struct timespec64 *ts,
->  	return 0;
->  }
-> =20
-> +/* A socket bound to a clock only gets software timestamps from that clo=
-ck. */
-> +static __u32 tpacket_get_bound_timestamp(struct sk_buff *skb, struct soc=
-k *sk,
-> +					 struct timespec64 *ts,
-> +					 unsigned int flags)
-> +{
-[ ... ]
-> +}
-> +
->  static __u32 __packet_set_timestamp(struct packet_sock *po, void *frame,
->  				    struct sk_buff *skb)
->  {
-
-[Severity: Medium]
-Can tpacket_ubuf_complete() -> __packet_set_timestamp() leak a
-CLOCK_REALTIME timestamp into a TX_RING frame on a clock-bound socket?
-
-__packet_set_timestamp() calls tpacket_get_timestamp(skb, &ts,
-READ_ONCE(po->tp_tstamp)) without checking SOF_TIMESTAMPING_BIND_CLOCKID.
-On loopback, when the uarg is not orphaned in __skb_tstamp_tx() (for
-example under SOF_TIMESTAMPING_OPT_TSONLY or without TX_SOFTWARE),
-loopback_xmit() passes the skb to __netif_rx() with the uarg still
-attached, net_timestamp_check() stamps CLOCK_REALTIME into skb->tstamp,
-and tpacket_ubuf_complete() then writes that CLOCK_REALTIME value into
-the bound-clock TX_RING entry marked TP_STATUS_TS_SOFTWARE.
-
-[ ... ]
-
-> @@ -796,6 +822,24 @@ static void prb_flush_block(struct tpacket_kbdq_core=
- *pkc1,
->  #endif
->  }
-> =20
-> +/* A socket bound to a clock timestamps its blocks in that clock. */
-> +static void packet_get_swtime(const struct packet_sock *po,
-> +			      struct timespec64 *ts)
-> +{
-> +	const struct sock *sk =3D &po->sk;
-> +	ktime_t kt;
-> +
-> +	if (!(READ_ONCE(sk->sk_tsflags) & SOF_TIMESTAMPING_BIND_CLOCKID)) {
-> +		ktime_get_real_ts64(ts);
-> +		return;
-> +	}
-> +
-> +	if (swtstamp_clock_now(READ_ONCE(sk->sk_swtstamp_clockid), &kt))
-> +		*ts =3D ktime_to_timespec64(kt);
-> +	else
-> +		*ts =3D (struct timespec64){};
-> +}
-> +
-
-[Severity: Medium]
-Is there missing memory ordering between sk_swtstamp_clockid and
-sk_tsflags / SOCK_SWTSTAMP_RX?
-
-sock_set_timestamping() writes sk->sk_swtstamp_clockid, sk->sk_tsflags,
-and SOCK_SWTSTAMP_RX with plain WRITE_ONCE() and sock_valbool_flag()
-without a release barrier.  Lockless readers in packet_get_swtime() and
-tpacket_rcv() read sk_tsflags then sk_swtstamp_clockid with plain
-READ_ONCE(), so on weakly-ordered architectures they can observe
-SOF_TIMESTAMPING_BIND_CLOCKID set alongside a stale sk_swtstamp_clockid.
-
-In addition, swtstamp_skb_time() loads sk_swtstamp_clockid before testing
-sk_rx_clockid_bound(sk) with no read barrier, which can use the wrong
-clock even on x86 during a transition from TX-only to RX clock binding:
-
-CPU0 (setsockopt)                  CPU1 (softirq)
-                                   swtstamp_skb_time()
-                                     clockid =3D sk_swtstamp_clockid
-                                       (old CLOCK_REALTIME)
-sock_set_timestamping()
-  sk_swtstamp_clockid =3D CLOCK_AUX0
-  sk_tsflags =3D ...
-  set SOCK_SWTSTAMP_RX
-                                     sk_rx_clockid_bound(sk) =3D=3D true
-                                     convert with CLOCK_REALTIME
-                                       <-- wrong clock
-
-Pairing a release store on the flag update with an acquire load before
-reading sk_swtstamp_clockid would close both windows.
-
-[ ... ]
-
-> @@ -2251,6 +2298,8 @@ static int packet_rcv(struct sk_buff *skb, struct n=
-et_device *dev,
->  	/* drop conntrack reference */
->  	nf_reset_ct(skb);
-> =20
-> +	swtstamp_resolve(skb, sk);
-> +
->  	spin_lock(&sk->sk_receive_queue.lock);
->  	po->stats.stats1.tp_packets++;
->  	sock_skb_set_dropcount(sk, skb);
-
-[Severity: Medium]
-Does IP fragment reassembly via PACKET_FANOUT_FLAG_DEFRAG leave fragment
-0's stale swtstamp on the reassembled skb?
-
-packet_rcv_fanout() calls ip_check_defrag() before delivering the skb to
-packet_rcv() or tpacket_rcv().  ip_frag_queue() saves each fragment's
-tstamp and tstamp_type in inet_frag_queue and inet_frag_reasm_finish()
-restores them, but skb->swtstamp is not saved, so skb_morph(skb, head) in
-inet_frag_reasm_prepare() overwrites the completing fragment's swtstamp
-with fragment 0's counter.
-
-Bound-clock sockets then get fragment 0's arrival time instead of the
-completing fragment's, and lose software timestamps altogether when
-fragments arrive more than ~250 ms apart (past the two 125 ms snapshots
-retained in swtstamp_slots).
-
-[ ... ]
-
-> @@ -2308,6 +2358,7 @@ static int tpacket_rcv(struct sk_buff *skb, struct =
-net_device *dev,
-> =20
->  	sk =3D pt->af_packet_priv;
->  	po =3D pkt_sk(sk);
-> +	bind_clockid =3D READ_ONCE(sk->sk_tsflags) & SOF_TIMESTAMPING_BIND_CLOC=
-KID;
-> =20
->  	if (!net_eq(dev_net(dev), sock_net(sk)))
->  		goto drop;
-
-[Severity: Medium]
-Should bind_clockid be loaded after the early drop checks instead of at
-the top of tpacket_rcv()?
-
-Loading sk->sk_tsflags here runs before net_eq(), run_filter(), and
-__packet_rcv_has_room(), even though bind_clockid is not used until the
-copy_thresh and timestamp paths.  In struct sock, sk_tsflags sits 20 bytes
-before sk_wmem_alloc with no cacheline alignment between sock_write_rxtx
-and sock_write_tx, so this fetches a TX-dirty cacheline on every
-BPF-filtered drop and adds cross-CPU false sharing on bidirectional
-RX_RING + TX_RING sockets.
-
-> @@ -2365,7 +2416,7 @@ static int tpacket_rcv(struct sk_buff *skb, struct =
-net_device *dev,
->  		if (macoff + snaplen > po->rx_ring.frame_size) {
->  			if (READ_ONCE(po->copy_thresh) &&
->  			    atomic_read(&sk->sk_rmem_alloc) < sk->sk_rcvbuf) {
-> -				if (skb_shared(skb)) {
-> +				if (skb_shared(skb) || bind_clockid) {
->  					copy_skb =3D skb_clone(skb, GFP_ATOMIC);
->  				} else {
->  					copy_skb =3D skb_get(skb);
-> @@ -2375,6 +2426,8 @@ static int tpacket_rcv(struct sk_buff *skb, struct =
-net_device *dev,
->  					memset(&PACKET_SKB_CB(copy_skb)->sa.ll, 0,
->  					       sizeof(PACKET_SKB_CB(copy_skb)->sa.ll));
->  					skb_set_owner_r(copy_skb, sk);
-> +					if (bind_clockid)
-> +						_swtstamp_resolve(copy_skb, sk);
->  				}
->  			}
->  			snaplen =3D po->rx_ring.frame_size - macoff;
+> +    struct so_timestamping_clockid tsc =3D {
+> +            .flags =3D SOF_TIMESTAMPING_RX_SOFTWARE |
+> +                     SOF_TIMESTAMPING_TX_SOFTWARE |
+> +                     SOF_TIMESTAMPING_SOFTWARE |
+> +                     SOF_TIMESTAMPING_BIND_CLOCKID,
+> +            .bind_clockid =3D CLOCK_AUX0,
+> +    };
+> +    err =3D setsockopt(fd, SOL_SOCKET, SO_TIMESTAMPING, &tsc, sizeof(tsc=
+));
 
 [Severity: Low]
-Can the extra skb_clone() and second swtstamp_skb_time() call on the
-PACKET_COPY_THRESH path be avoided?
+Should this reference CLOCK_AUX through CLOCK_AUX_LAST instead of
+CLOCK_AUX0 and CLOCK_AUX7?
 
-When !skb_shared(skb), no other ptype handler shares skb and
-tpacket_get_bound_timestamp() does not read skb->tstamp, so forcing
-skb_clone() instead of skb_get() adds an unnecessary allocation.  In
-addition, _swtstamp_resolve(copy_skb, sk) runs before ring room is
-verified in packet_current_rx_frame(), and tpacket_get_bound_timestamp()
-then runs swtstamp_skb_time() a second time on the same packet.
+include/uapi/linux/time.h only defines CLOCK_AUX, MAX_AUX_CLOCKS, and
+CLOCK_AUX_LAST, so the example assigning .bind_clockid =3D CLOCK_AUX0 will
+not compile against the UAPI headers.
+
+> +
+> +  The call fails with EINVAL if the clock is neither CLOCK_REALTIME nor
+> +  an AUX clock, with ENODEV if the AUX clock is not valid and with
+> +  EOPNOTSUPP if the current clocksource cannot be converted or the
+> +  socket is not a TCP, UDP, MPTCP or raw socket over AF_INET or
+> +  AF_INET6, or an AF_PACKET socket.
+
+[Severity: Low]
+Does a TX-only bind actually fail with ENODEV or clocksource EOPNOTSUPP?
+
+In net/core/sock.c, sock_set_timestamping() skips swtstamp_add_clockid()
+unless SOF_TIMESTAMPING_RX_SOFTWARE or SOCK_TIMESTAMP is set.  Because
+swtstamp_snapshot() is the only path returning -ENODEV or -EOPNOTSUPP
+for CSID_GENERIC, a TX-only bind returns 0 in both cases.
+
+Should this clarify that those errors only apply when receive timestamp
+conversion is enabled, or should sock_set_timestamping() validate the
+AUX clock on TX-only binds?
+
+> +
+> +  Receive timestamps are the clocksource counter captured when the
+> +  packet entered the kernel, converted into the bound clock when the
+> +  packet is queued to the socket. Transmit timestamps are read from the
+> +  bound clock when they are generated. A timestamp that was taken but
+> +  cannot be converted, for example because the clock became invalid or
+> +  the system clocksource changed in between, is not reported. Where the
+> +  stack fills in a missing timestamp of an unbound socket with the
+> +  current CLOCK_REALTIME (SO_TIMESTAMP[NS], SIOCGSTAMP[NS] and the
+> +  PF_PACKET RX_RING), a bound socket gets the current time of the bound
+> +  clock instead. The stack never falls back to another clock.
+
+[Severity: High]
+Can an MPTCP socket bound to an AUX clock silently drop receive
+timestamps or receive CLOCK_REALTIME timestamps instead?
+
+In net/mptcp/sockopt.c (added in commit "inet: Support
+SOF_TIMESTAMPING_BIND_CLOCKID on TCP, UDP, MPTCP, and RAW"),
+mptcp_setsockopt_sol_socket_timestamping() only configures subflows
+already in msk->conn_list.
+
+sync_socket_options() never copies sk_tsflags, sk_swtstamp_clockid,
+SOCK_SWTSTAMP_RX, or SOCK_TIMESTAMP onto new or joined subflows.  When
+setsockopt(SO_TIMESTAMPING) precedes bind(), listen(), or connect(),
+the initial subflow is created lazily without the bound clock.
+
+Packets on an unconfigured subflow skip swtstamp_resolve() in
+tcp_v4_rcv() and tcp_v6_rcv().  If another socket enabled
+netstamp_needed_key, mptcp_init_skb() forwards CLOCK_REALTIME timestamps
+to the AUX-bound socket; otherwise receive timestamps are dropped.
+
+> +
+> +  Like SOF_TIMESTAMPING_RX_SOFTWARE, SO_TIMESTAMP[NS] and SIOCGSTAMP[NS]
+> +  request receive timestamps of a bound socket in the bound clock. They
+> +  fail with ENODEV or EOPNOTSUPP under the same conditions as the bind.
+
+[Severity: Medium]
+Does swtstamp_add_clockid() still return -ENODEV or -EOPNOTSUPP if
+another socket already holds a reference to that clock slot?
+
+In net/core/dev.c (added in commit "net: Add clock registry and counter
+conversion for software timestamps"), swtstamp_add_clockid() returns 0
+on the fast path whenever atomic_inc_not_zero(&slot->users) succeeds,
+skipping swtstamp_snapshot().
+
+If the AUX clock is disabled or the clocksource switches to CSID_GENERIC
+while an RX-bound socket is open, another socket binding that clock or
+enabling SO_TIMESTAMP[NS] / SIOCGSTAMP[NS] via sock_swtstamp_rx_get()
+gets 0 instead of an error and silently receives no timestamps.
+
+Similarly, repeating setsockopt(SO_TIMESTAMPING) on an already RX-bound
+socket with the same clockid skips swtstamp_add_clockid() in
+sock_set_timestamping() and returns 0 even if the clock or clocksource
+is no longer valid.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261225-auxclock_v=
-3_netnext-v1-0-c90526c21bd4@intel.com?part=3D8
+3_netnext-v1-0-c90526c21bd4@intel.com?part=3D9
