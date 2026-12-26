@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798249026;
-	b=fJ6s8pHT+AhCmlETdtdxchzUgOjhDheaj0KX7fAS/gFjFM5ejD/txaV4+vwZj8ARnLX8
-	 l2f6yCenTqXoYcGGFYDLv60V9k8V6uyrRbsY6CpQ8fCj3lUn/gkRVfxdFrlWFKo9sk4vZ
-	 3gaBV7i0RgO/74n6f48sWn7r5/NCYoUfO1JTn1F63SGQYbggfBonU6RIW1t2aA4wDtoTc
-	 +HJym587QhUPMIhmzO0SeO9+j7Jw6lxQvrKW1jgj2Kb6udEMDSXcyg1cbi2677gYUCpjB
-	 wyQLCwb7SlPyhz2mAt09uc1//1g8QbakPid++/vNmbyqhFbGfxhVfHe5c5LTHgPBhcw==
+	t=1798249027;
+	b=bBv54PrNdRLfHyBt9W+Iv+zWzJO6UMJsgPevZqubYnI5jeQf0jTp9rnp4Bewmhx54H+/
+	 w4DNhfYLhVL7pcBLlxGwWiiMNqMAatdy6E00YsMC0C4pWmBYLR0IZk+O9M8SXeHiI9r8M
+	 OgKgT154tVpG2ur73f/F5P8HISeTLNRHmmHF+KzWjpauMNc9yuh6vdVfW3JRwr7jzCAwK
+	 qrf9Oh4EX/+kwBxxlZiBq/JZSOmkagsBDahXcW/yD/5McIW3OBwEoSdxHzf5PPWRN8Qzz
+	 5IVItKlH6rCuJETt2k2yeW8UP55byrYySrmoKh9ILbdQVm0J2Ho/Zi4wTlkaNWktEUA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798249026;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798249027;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=6rhrLkbf0TOmWq0o52xclbK8v0vK++YId2B1e9z5O68=;
-	b=I4X1TtWiFDS7CCArxf8BUFCP2uBuUATZknE7gYVbjEO3Y1l+12pdbXVqOA6S22S2xr/p
-	 XJn5tNUEc82dX69+JBf0CKa1keyxFoXkghXmxG00cYHldTJcGJGEblhUfJHMwBM5Ne/Gq
-	 lUoquUc98KVvNroa/BrHxlCBC4kB+eCSepcR2jB46eUxpd9+ofzG7my3H2Zq0cC2qlBwZ
-	 OBCoq0Q9N3CtnwIVlSPkZT2VIOUciEcof/qBFWfZcHxscMqIt+te8mO2g+u4CDwdtWYvX
-	 HDLBML+6Va5B9rkPqP+r/Ax3Ai8SZDs9IjG4a2bfzI/RZf0N4+wRtBoS1IjNFIYl4Lg==
+	bh=xe4cIJ4U2xE7AL54vJPzeazTZaCMUReG4HRz3PBDFNU=;
+	b=2UtzBATqlnOuXppmhGnIS0XYEJ/i+Kt5yRPT/zpdJR2h81izxiAxsszEJZ1MsuaYgV7x
+	 XUdEPPI+TeeT/itgLozZed2amrFaK1E3eqFEPZL7dBsZ1gctlnkc7htmBevhoiAAVnluu
+	 xhZEDzxkw+3AZ/B/jhEw+Wncvzoond3c4faLsUuUVcF6DJyBoIOcoC2SM3ez5eZkpHrNW
+	 MHPrr3aci7N9SNOZdWDTLHXmh4bnyhDV/NWFVilF1Utbyjj7gWOvkFmQffDkuHoY8bPtj
+	 ltb7FqwMqwNCWNlpvFyk0tnJoebNU2sFX9SEiqQ+fHkotqCz7CKG092LUm4coL4NmrQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cBJHZGwT;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mSUhlEqL;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9EBA0606A31A
-	for <mptcp@lists.linux.dev>; Sat, 26 Dec 2026 01:37:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF901606A31A
+	for <mptcp@lists.linux.dev>; Sat, 26 Dec 2026 01:37:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cBJHZGwT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 493E21F000D9;
-	Sat, 26 Dec 2026 01:37:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mSUhlEqL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 254041F008B4;
+	Sat, 26 Dec 2026 01:37:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798249026;
-	bh=6rhrLkbf0TOmWq0o52xclbK8v0vK++YId2B1e9z5O68=;
+	s=k20260515; t=1798249027;
+	bh=xe4cIJ4U2xE7AL54vJPzeazTZaCMUReG4HRz3PBDFNU=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=cBJHZGwTd0Yt3Krgec0ink84asb74RGBZwbfi/oW1WgL4YR00n7SuqqL/rCZLwf93
-	 E+NwSiUouFtEn5DU0pOSgikueHvmQDESZZAnJ5iUCnWhxOCy2nt/0+hC6Dxv1bkWSq
-	 JNujUVOi79sukk8YgIEtLj6fl4zAm+znPa9Dow4yfRe0VQut+i4GfIv9XtQDhnPLXu
-	 X4mjUl65orHGR/VIkFFoFr2698ol4yhUdlsB0V+rstoh2jaMcG6mm0xLUYyFnRdYX4
-	 wHNSVx+UTv4p1ci0BRug/z2cP8/nH6fvrlqFmHEnpz0bDoqswVAtKc3Ul8A8yA+jTl
-	 QuvW2TOmnnFUw==
-Subject: Re: [PATCH mptcp-net v9 07/19] mptcp: pm: userspace: allow announcing
- ID0 addr
+	b=mSUhlEqLNMC7wi0k4L8DZPY/P/PHcwbx9RVFCX6EA5RETvOB3JStO8Q3L5kK5kFQM
+	 Qu25p5ErpxlStMZkiJoISxFStY0MNqbyR3iK9f0l07XLY6Pql2VFTtx93AuEgohz1J
+	 S7skwjIIZGrj3Jh/bcNy/ghA9GIZosK2iiC8E+pMj5Wu1+HTP4qVA7NIwmA3dPUkTW
+	 vPuuulCaCSE+kdeSLv7HJllU5Aw7gPeXiKeh03lG7MhughZ2l/xD1sk+B0sqTmRjrQ
+	 dOUF/zbc8LmnnKOkblWYmFxQhMjEx+JRRtSY7x7VQJFeaijB0xBTalfwE5vKozc3rC
+	 m/nLeRVETQNgQ==
+Subject: Re: [PATCH mptcp-next mptcp-net v9 08/19] mptcp: pm: kernel: use
+ announced ID for initial addr:port
 From: netdev-bot+sashiko@kernel.org
 To: matttbe@kernel.org
 Cc: mptcp@lists.linux.dev, geliang@kernel.org, kuba@kernel.org
-Date: Sat, 26 Dec 2026 01:37:05 +0000
-Message-ID: <179824902587.3131.18431117879909085018@kernel.org>
-In-Reply-To: <20261224-mptcp-pm-userspace-id0-case-v9-7-b2d3d2611e5b@kernel.org>
-References: <20261224-mptcp-pm-userspace-id0-case-v9-7-b2d3d2611e5b@kernel.org>
+Date: Sat, 26 Dec 2026 01:37:06 +0000
+Message-ID: <179824902666.3131.15327599234949669140@kernel.org>
+In-Reply-To: <20261224-mptcp-pm-userspace-id0-case-v9-8-b2d3d2611e5b@kernel.org>
+References: <20261224-mptcp-pm-userspace-id0-case-v9-8-b2d3d2611e5b@kernel.org>
 X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -65,7 +65,7 @@ MIME-Version: 1.0
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 · Medium: 1 (2) · Low: 0 (1)
+Critical: 0 · High: 0 · Medium: 1 · Low: 0
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -73,165 +73,116 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] Two different local addresses can share ID0 on the same
-  connection.
-
-Pre-existing issues:
-- [Medium] This problem wasn't introduced by this patch, but
-  announce_addr() in the pm_nl_ctl selftest helper stores the address ID…
-- [Medium] This problem wasn't introduced by this patch, but
-  mptcp_pm_nl_announce_doit() returns success when…
-- [Low] This problem wasn't introduced by this patch, but userspace_pm.sh
-  picks the client and server address IDs with ${RANDOM:0:2}, which can…
+- [Medium] The fix leaves a narrow race (TOCTOU) in which an MP_JOIN to
+  an announced alternate port is still accepted with local ID 0.
 
 --
 
-mptcp: pm: userspace: allow announcing ID0 addr
+mptcp: pm: kernel: use announced ID for initial addr:port
 
-This commit lets the userspace path manager announce an address with ID0,
-like the in-kernel path manager does when the initial address is re-announced
-after having been deleted. The ID has to be explicitly set, and no port can be
-given with it. Once the initial ID0 entry has been removed, the daemon can
-reuse this ID with the same address or with another one.
+When an MP_JOIN is received on the initial address but with another port,
+this commit makes the in-kernel PM use the ID this address and port have been
+announced with, instead of always using ID 0. The goal is to have the
+resulting subflow closed on both sides when the address is later removed.
 
-Link: https://datatracker.ietf.org/doc/html/rfc8684#section-3.4.1-13
-
-> diff --git a/net/mptcp/pm_userspace.c b/net/mptcp/pm_userspace.c
-> index e9b945f3d8574..3fd0eb96e2018 100644
-> --- a/net/mptcp/pm_userspace.c
-> +++ b/net/mptcp/pm_userspace.c
-> @@ -247,7 +247,10 @@ int mptcp_pm_nl_announce_doit(struct sk_buff *skb, struct genl_info *info)
->  	if (err < 0)
->  		goto announce_err;
+> diff --git a/net/mptcp/pm.c b/net/mptcp/pm.c
+> index 3ee5ee4edc9ba..17b0c8a7efa2b 100644
+> --- a/net/mptcp/pm.c
+> +++ b/net/mptcp/pm.c
+> @@ -195,6 +195,21 @@ bool mptcp_pm_announced_remove(struct mptcp_sock *msk,
+>  	return ret;
+>  }
 >  
-> -	if (addr_val.addr.id == 0) {
-> +	/* The ID0 has to be explicitly set, and its entry has no port */
-> +	if (addr_val.addr.id == 0 &&
-> +	    (addr_val.addr.port ||
-> +	     !nla_find_nested(addr, MPTCP_PM_ADDR_ATTR_ID))) {
+> +/* Return the ID announced with this specific address and port, 0 if none */
+> +static u8 mptcp_pm_announced_get_id(struct mptcp_sock *msk,
+> +				    const struct mptcp_addr_info *addr)
+> +{
+> +	struct mptcp_pm_add_addr *entry;
+> +	u8 id;
+> +
+> +	spin_lock_bh(&msk->pm.lock);
+> +	entry = mptcp_pm_announced_lookup(msk, addr);
+> +	id = entry ? entry->addr.id : 0;
+> +	spin_unlock_bh(&msk->pm.lock);
+> +
+> +	return id;
+> +}
+> +
+
+[ ... ]
+
+> @@ -1062,8 +1077,12 @@ int mptcp_pm_get_local_id(struct mptcp_sock *msk, struct sock_common *skc)
+>  	mptcp_local_address((struct sock_common *)msk, &msk_local);
+>  	mptcp_local_address((struct sock_common *)skc, &skc_local.addr);
+>  	if (mptcp_addresses_equal(&msk_local, &skc_local.addr, false) &&
+> -	    !mptcp_pm_is_userspace(msk))
+> +	    !mptcp_pm_is_userspace(msk)) {
+> +		/* Could be announced with another port, and so another ID */
+> +		if (skc_local.addr.port != msk_local.port)
+> +			return mptcp_pm_announced_get_id(msk, &skc_local.addr);
 
 [Severity: Medium]
-Can two different local addresses end up sharing ID0 on the same connection
-with this new check in mptcp_pm_nl_announce_doit()?
+Can an MP_JOIN to an announced alternate port still be accepted with local
+ID 0 if the ADD_ADDR entry is added while the SYN is being processed?
 
-The commit message leaves the choice of the replacement address to the
-daemon, but it looks like the kernel can then assign ID0 to a second address
-by itself. With A being the initial address, and B another one:
+mptcp_pm_announced_get_id() returns 0 when there is no entry in anno_list,
+but 0 is also the valid ID of the initial subflow. The caller,
+subflow_token_join_request() in net/mptcp/subflow.c, cannot tell the two
+cases apart and stores the result:
 
-  - The daemon removes ID0: the entry for A is unlinked.
+	subflow_req->local_id = local_id;
 
-  - The daemon announces B with an explicit ID0 and no port: nothing matches
-    in the list, so (B, ID0) is added.
+subflow_check_req() then does a second, independent lookup, in a separate
+pm.lock section, to decide if this port is allowed:
 
-  - The peer sends an MP_JOIN to A.
+	if (!mptcp_pm_announced_has_ssk(subflow_req->msk, sk_listener)) {
 
-For this last step, A is not found in the list, and this fallback is used:
+If the entry is inserted between these two lookups, it looks like the join is
+accepted with the stale ID:
 
-net/mptcp/pm_userspace.c:mptcp_pm_userspace_get_local_id() {
-	...
-	/* Initial address used again after having been removed: same ID */
-	mptcp_local_address((struct sock_common *)msk, &msk_local);
-	if (mptcp_addresses_equal(&msk_local, &skc->addr, false)) {
-		mptcp_pm_userspace_add_id0(msk, (struct sock *)msk);
-		return 0;
-	}
-	...
-}
+CPU0 (MP_JOIN SYN to addr:port2)
+mptcp_pm_announced_get_id()
+   no entry in anno_list, returns 0
 
-mptcp_userspace_pm_append_new_local_addr() returns -EINVAL here, because the
-ID matches (B, ID0) but the address doesn't. This error is ignored by
-mptcp_pm_userspace_add_id0():
+CPU1 (PM worker, or endpoint being added)
+mptcp_pm_create_subflow_or_signal_addr()
+   mptcp_pm_announced_alloc()        <- addr:port2 with ID 5
+   mptcp_pm_announce_addr()
 
-	/* Errors are fine: already added by the daemon, or no memory */
-	mptcp_userspace_pm_append_new_local_addr(msk, &entry, false);
-
-ID0 is then returned for A, and sent to the peer in the MP_JOIN SYN/ACK:
-
-subflow_token_join_request()
-  mptcp_pm_get_local_id()
-    mptcp_pm_userspace_get_local_id()   <- returns 0 for A
-
+CPU0
+subflow_req->local_id = 0
+mptcp_pm_announced_has_ssk()
+   entry found, the join is accepted
 mptcp_synack_options()
-  opts->join_id = subflow_req->local_id;
+   opts->join_id = subflow_req->local_id;    <- 0
 
-A has no entry in the list, so it cannot be managed on its own. If the daemon
-later removes ID0 to withdraw B, wouldn't the peer also close the subflow
-using A? mptcp_pm_rm_addr_or_subflow() only looks at the remote ID:
+A SYN can reach the listener before the address is announced on this msk,
+because mptcp_pm_nl_add_addr_doit() in net/mptcp/pm_kernel.c creates the
+listening socket first:
 
-	if (rm_type == MPTCP_MIB_RMADDR && remote_id != rm_id)
+	ret = mptcp_pm_nl_create_listen_socket(skb->sk, entry);
+	...
+	mptcp_nl_add_subflow_or_signal_addr(sock_net(skb->sk), &entry->addr);
+
+This could be a SYN retransmitted while the endpoint is deleted and re-added,
+or one from a peer which already knows the port from another connection.
+
+When the endpoint is later removed, ID 5 would be used, and the subflow with
+ID 0 would be skipped in mptcp_pm_rm_addr_or_subflow():
+
+	if (rm_type == MPTCP_MIB_RMSUBFLOW && id != rm_id)
 		continue;
 
-A similar state could already be reached with a subflow created with ID0, but
-this patch adds the announce path, and explicitly allows the replacement.
+The peer would also have linked this subflow to ID 0, so the RM_ADDR would
+not match there either. Would the subflow then stay open on both sides, as
+described in the commit message?
 
-Should mptcp_pm_userspace_get_local_id() only return 0 when the ID0 entry was
-really added back or still matches A, and allocate another ID otherwise?
+Could the ID lookup and the permission check be done in the same pm.lock
+section? Alternatively, could "not announced" be reported as a distinct value,
+so the SYN path can reject the join?
 
->  		NL_SET_ERR_MSG_ATTR(info->extack, addr, "invalid addr id");
->  		err = -EINVAL;
->  		goto announce_err;
-
-[Severity: Medium]
-This isn't a bug introduced by this patch, but further down in
-mptcp_pm_nl_announce_doit(), is it expected to report a success when the
-announcement entry cannot be allocated?
-
-In mptcp_pm_announced_alloc(), a failed atomic allocation returns false before
-the entry is added and its retransmission timer is armed:
-
-	add_entry = kmalloc_obj(*add_entry, GFP_ATOMIC);
-	if (!add_entry)
-		return false;
-
-The caller then skips mptcp_pm_announce_addr() and mptcp_pm_addr_send_ack(),
-but still sets err to 0. No ADD_ADDR is queued, and the daemon is not told
-about it.
-
-The notes below the commit message already mention this case as not being new.
-Could an error be returned to the daemon when this allocation fails, maybe in
-a separate patch?
-
-[Severity: Medium]
-This is a pre-existing issue, but does announce_addr() in
-tools/testing/selftests/net/mptcp/pm_nl_ctl.c send the wrong ID on big-endian
-systems?
-
-The ID is stored in a 32-bit integer, and only its first byte is copied to the
-u8 attribute:
-
-	u_int32_t id = UINT_MAX;
-	...
-	id = atoi(argv[arg]);
-	...
-	memcpy(RTA_DATA(rta), &id, 1);
-
-On big-endian, this is the most significant byte, so any ID from 1 to 255 is
-sent as 0. mptcp_pm_nl_announce_doit() then handles an explicit ID0 instead of
-the requested ID.
-
-Could a u_int8_t be used here, like in the other helpers of this file sending
-an ID?
-
-[Severity: Low]
-This is also a pre-existing issue, but can the random IDs picked in
-tools/testing/selftests/net/mptcp/userspace_pm.sh be 0?
-
-	client_addr_id=${RANDOM:0:2}
-	server_addr_id=${RANDOM:0:2}
-
-This happens when RANDOM is exactly 0, so very rarely. In this case,
-test_announce() announces an additional address with ID0 and expects a
-success, e.g.:
-
-	./pm_nl_ctl ann 10.0.2.2 token "$client4_token" id $client_addr_id dev\
-	   ns2eth1
-
-But ID0 is linked to the initial address, 10.0.1.2 here, so
-mptcp_userspace_pm_append_new_local_addr() rejects it: the ID matches, but not
-the address. The announcement was also rejected with this ID before this
-patch.
-
-Would it make sense to exclude 0 when picking these IDs?
+With the second option, subflow_chk_local_id() would still need the fallback
+to ID 0, because an unannounced local port is normal for outgoing subflows.
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261224-mptcp-pm-userspace-id0-case-v9-0-b2d3d2611e5b%40kernel.org
