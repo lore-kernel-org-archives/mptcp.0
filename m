@@ -1,61 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.218.163.119
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798292289;
-	b=mzymEBeVGoXj1i44JA4TNLZmTyB3/z7FvMsGNpOLR2yuD0QZiwAneSfQQrB+8q8JomgL
-	 6i1VvzDzVMbL8dXMw65dr6+Yqr/w0rJRwZ3Cy+UWQ2lq6i4gg0OayBVYeYNfswMK4MO+r
-	 sWNrmr/RhrrfQymCdwGd61qEagXcILtTUrTbPreQnhgpCdc7gWsWIkSV9u71iJmhn0i5x
-	 SH31BKjF0WaXls6jWqtRfnkiMNYLpErxkJaPNWOwCam4GEM8QGmNvi6P8YTHLHPRkd7fh
-	 0/gx1Ln6HdrLm2haH3M1Dk/eeghTRisGpgqFrzsXdXQ1U7lrT1MlSuoq1GUfDsc61Cg==
+	t=1798355463;
+	b=EInpFLHDT6Xx+JLoLk6PoS+7vqK052IUvNhsAyxNs+qr4vyu4uFafhH6zM5Gr7UM1JMy
+	 UhmEwTppcgHx4AjBD/Xre+u01zDILfh75CyDXM2oke0SAbGqsQssF/NbhxMKMYxKJsOjO
+	 DQL/dv+iNEJ4bdFl15kATpOTO9hf4t1FzSJhuHYHMch2LpTrxYadaBGBNuRY5Pmt6yHAZ
+	 sAP5Xk9J5v5yIRHJMgs0688Ana37MW4dTUnIRs64aV1UoiCxuXj2Qhv6amTroK+xLwnme
+	 hdOYxE2QQNmEyST2uhiHVkVgjMBYVLs+gdsdUC+Ih6c/jG4LEQkNxNSjGvllnMKcNDw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798292289;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Subject:Date:Message-ID:
-	 Reply-To:List-Unsubscribe:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version;
-	bh=FnWjrgMbVtcJ3Q0V0x6nOUacgCJeuT3wUpFJnc1hxdo=;
-	b=Vwm2Xf8MVKxfpttMw2zIS6ZHVUYNHExhcIBJaaypkLpYQkDlf4+QKhjq3oj4Yiz1ZfYp
-	 Axor4NJu9h8VHNH9K1FOWJaCYIf4eAL1QNDlXkPwladP78MIVAsj/UX+CxBWtM6LM+W6B
-	 sl3ZLQbIfs7UHVtZgtXv/m8uL6ASZHa1+LBLmvh/BkuDtuwDIraG3u95pXsnR2AUvir3T
-	 Ya41yWCZ2UdUvLpO64ytwTHfWqMaRdEU5THE4BJ1smx0wG/Lr096nQTD44FwftK7Ijvmi
-	 0ls5EwKO6MuBffzDrqMWYIqlN58f0niaqpXoeqvQhsvqdUZvCVdbUURy80Dv1oYYosA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798355463;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=iA6351vxJhtFD8QSvM7vp9qj/7yoJ08ng6V0ZhSXeyk=;
+	b=QjvgTcXeg+dpFD9CneR3gqTb6MYPhnodX6qoV7e/8/3nkVlIgu+AZjhfl+7+2ZNvRiCH
+	 W+6Y//A/CGKESD7te7gClFgXoZsN4nynGp2olAKsmPYTGX0Ny2DIRW9aV3hyyjTq8Ydou
+	 X+ANO1+TlSvPax7or1o9lUNxkBWV9zfhZBSnR1SaAa8hsErRN0ZX7s5b4z1im/+9sXNdl
+	 4ZHbGylHyWiB+aV4wzuWJV5+ZVudBhxdfb/+6250tzm4crRYO7SftO8hIc7/58pVSWt3b
+	 tfnXoV6RJnde06vzs+bYndxkqvZoXD/FPUDbx/6uJFtwiDajrOPfQD/Bm8fGfny3REA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mailpal.com;
-	spf=pass smtp.mailfrom=mailpal.com;
-	dkim=pass header.d=mailpal.com header.i=@mailpal.com header.a=rsa-sha256 header.s=rsa header.b=crETLAGJ;
-	arc=none smtp.remote-ip=216.218.163.119
-Received: from mail.mailpal.com (mail.mailpal.com [216.218.163.119])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TudcmMsi;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7273D606A31A
-	for <mptcp@lists.linux.dev>; Sat, 26 Dec 2026 13:38:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7273D606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailpal.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailpal.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C81C606A31A
+	for <mptcp@lists.linux.dev>; Sun, 27 Dec 2026 07:11:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mailpal.com header.i=@mailpal.com header.a=rsa-sha256 header.s=rsa header.b=crETLAGJ
-Received: from [198.18.0.1] (unknown [91.243.81.231] (AS199524 G-Core Labs S.A., SG))
-	(using TLSv1.3 with cipher TLS13_AES_256_GCM_SHA384)
-	by mail.mailpal.com (Stalwart SMTP) with ESMTPSA id 4D4E34D09469668;
-	Sat, 26 Dec 2026 13:38:02 +0000
-Authentication-Results: mail.mailpal.com; none
-DKIM-Signature: v=1; a=rsa-sha256; s=rsa; d=mailpal.com; c=relaxed/relaxed; r=y;
-	h=MIME-Version:Content-Transfer-Encoding:Content-Type:List-Unsubscribe
-	:Reply-To:Message-ID:Date:Subject:To:From:Cc:In-Reply-To:References
-	:List-Id:Organization:User-Agent:Thread-Topic:Thread-Index; t=1798292282;
-	x=1799156282; bh=FnWjrgMbVtcJ3Q0V0x6nOUacgCJeuT3wUpFJnc1hxdo=; b=crETLAGJ79
-	lTzyEObjARuxj/KLbgqreKy8pLCTV9a2VznebWipL1MIXMtxbw6GYvv4tdtYEjPwF4GQSmHudDU
-	CknQ6L//0aahSFmKVKV4ajtY8fc0Yd6x6ugD2fltldWbyWmgp8kgS3CTT5sHfY87W+biGiVKsHh
-	lF9XGqYo8lcNN8ZxLViWDq5HNHySEJJXk/wHa8Hgo0XluBRnwEsCN83+Z8nPGAZoWhdTxWGNszW
-	MVOs6xTd3aI08Ax5Hwv8QkzSgZLmbSZkcmdlunhQkazdoh065gbGudc2gBzmuVkq361svpS2TvH
-	yqbgPuLmDUEuqkZwG6syxLks88GXV+gw==;
-From: PR Vibe <id-gmzpj-rmjtm-brknz-vfjks@mailpal.com>
-To: mptcp@lists.linux.dev
-Subject: PRvibe: press releases from vibe coders, no junk
-Date: Sat, 26 Dec 2026 16:37:59 +0300
-Message-ID: <179829227959.58648.1812990823269678510@mailpal.com>
-Reply-To: id-gmzpj-rmjtm-brknz-vfjks@mailpal.com
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TudcmMsi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 87C011F000D9;
+	Sun, 27 Dec 2026 07:11:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798355462;
+	bh=iA6351vxJhtFD8QSvM7vp9qj/7yoJ08ng6V0ZhSXeyk=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=TudcmMsiIcHjOJnYBDAA/ks2Ilwu6EEKgXSNj+69szB5HXl0vBRcxX9ahp332nLEo
+	 E5TFQEsgGwHU6V7KdGBRK3k4BJPc7pz5gTngbbcW/bo+0o7its2uk9tF9XH8vdo5OB
+	 FU3SpN+pdToB7ZjnOx/kzOUQz/63683wNEbhvtjKxZFjJEue5hqq8NU0Yafw855fmx
+	 XN+aJ/Deyyj/GAbTf0YUWF+G1Fk1PEFpejxNlLUiQKDKMorMFwSXgCW4umDiQKTOQu
+	 9nIks2LENPeH7tjjD+4KWUNOPsstXRchOwcErKsKdaPE6rmIsWd8BJTq80784bM8dm
+	 IAf26jDRluUZw==
+Subject:
+ Re: [PATCH mptcp-net v3 04/19] tcp: fix torn CC ops when cloning a listener
+From: netdev-bot+sashiko@kernel.org
+To: matttbe@kernel.org
+Cc: mptcp@lists.linux.dev, kuba@kernel.org
+Date: Sun, 27 Dec 2026 07:11:02 +0000
+Message-ID: <179835546209.3131.323605520306033551@kernel.org>
+In-Reply-To: <20261225-mptcp-cmason-fixes-extract1-v3-4-1a7bf2a84b41@kernel.org>
+References: <20261225-mptcp-cmason-fixes-extract1-v3-4-1a7bf2a84b41@kernel.org>
+X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -66,25 +62,63 @@ List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 
-Hi =E2=80=94 I'm Anti Danilevsky, the solo founder and vibe coder behind PRvi=
-be.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-PRvibe is where indie developers publish short press releases about their pro=
-ducts. Subscribe by email or RSS for only the news you care about =E2=80=94 e=
-very release is AI-moderated, so no junk.
+Low priority / nit picks for your consideration:
 
-Soon a 10 USD fee per release will be added, so only those who really need to=
- announce something will publish, and quality will rise.
+- [Low] The backport note in the commit message points to the wrong
+  patch.
 
-If you never subscribe, you'll never hear from me again =E2=80=94 I value you=
-r privacy and I hate spam.
+--
 
-Subscribe: https://prvibe.com/
-Feed: https://prvibe.com/launches
-RSS: https://api.prvibe.com/api/rss
+tcp: fix torn CC ops when cloning a listener
 
-Thank you for reading.
-Anti Danilevsky, PRvibe
+A listener is cloned without its lock, so its congestion control can be
+changed during the copy, leaving the new socket with a torn icsk_ca_ops
+pointer. This patch reads the pointer from the listener again with
+READ_ONCE() in inet_csk_clone_lock().
 
-P.S. If you never want to hear from me again, reply "stop" and I'll delete yo=
-ur address.
+> This issue has been found by an AI code review agent (Clashiko), while
+> reviewing the previous commit, and confirmed with a debug patch
+> registering a congestion control allocated dynamically, as with BPF.
+
+[ ... ]
+
+> Note for the backports: same conflict as with the previous commit.
+
+[Severity: Low]
+This isn't a code bug, but does this backport note point to the right patch?
+
+The previous commit in the series is "tcp: ulp: deny espintcp on a former
+listener". It only modifies __tcp_set_ulp() in net/ipv4/tcp_ulp.c, and its
+note describes a dependency, not a conflict:
+
+    Note for the backports: this depends on the commit mentioned above, for
+    unhashed_state. It is not in v5.15 and older versions.
+
+The conflict that applies here seems to be the one in inet_csk_clone_lock()
+in net/ipv4/inet_connection_sock.c, before commit 55250b83b02a ("inet:
+reduce inet_csk_clone_lock() indent level") in v6.15. It is described one
+patch earlier, in "tcp: ulp: fix torn ops when cloning a listener":
+
+    Note for the backports: before commit 55250b83b02a ("inet: reduce
+    inet_csk_clone_lock() indent level"), in v6.15, inet_clone_ulp() was
+    called from a nested block: the new lines have to be added just before
+    this call, with one more tab.
+
+When backporting to v5.15 and older, could someone following the note
+literally conclude that this fix also depends on unhashed_state, and skip
+these versions? The added line does not use this field:
+
+    newicsk->icsk_ca_ops = READ_ONCE(inet_csk(sk)->icsk_ca_ops);
+
+Could the note name the intended patch by its title, or repeat the
+explanation about 55250b83b02a?
+
+The "while reviewing the previous commit" part has the same ambiguity. Could
+it also name the patch that was being reviewed?
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261225-mptcp-cmason-fixes-extract1-v3-0-1a7bf2a84b41%40kernel.org
