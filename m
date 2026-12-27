@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798355465;
-	b=2Wo7e6EaD989UEddSyqnCSYsrlbO9JT0BWUlwpXBA9/To480n0jg0BoG6kNX4tUCMYGx
-	 2zaQP5PvoflBu+WQK286fTtW7ya8Ock6ShIsaINrjW0wr6/ypWqcwORtdc1CRqszhbX8Y
-	 9X2av7v1MnGvPY+D7kcvnNFKRRG+8XOhBrhV0Ydsc6Tm8lzoLpl4j+oxhnYSCFsfGnvVw
-	 13loMTlPz1N4eA4q6/Lpxg/WDC5CPD9fplsZSm430sC5p95Fn43aKi51YanSJbTK08hW8
-	 wRuJG5xq/jGLvu1LFG8h/ljpffxRgBVURzgXIZDj34CWUn6zaTOGoSHKvgIN874/6OQ==
+	b=nSpEetz1mgymQpF3tm7CTnCKk5tAXqT91gadq3nv4L4FBTyqxZ0xvVkXuSzTNcTk8QhU
+	 LOT+ORuG9cCv2R3UXKbbmRfRKe2F0ali7kacAj28uV9ly3mcGI05gicpuCLncfux9GzeB
+	 ijWxfcsx0KrbHOSaj8g4kdQ1NBRpo6PEDl/3pdJS5hVyM6zKS88qtwpWsfwq39Fr2gkpI
+	 mvKDdW5IVk2hHqisuFP5EYwAOgFZzmGLwkV2Bxaa9tQKnbasbgIQvofBR2SQ+Jx9VUqZB
+	 mONqeRNLCII0Ygzh8G78t4WLjKEyZ8xk2Fd3dOOmNNGS4RgJ0g9Q4lzIoIN5P0s+6KQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798355465;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=pSsyg/Q26A+PwhbJQAv9gyIpa2kyUJNPDa/FnU/Y7j0=;
-	b=JLUoguZRrrePTM+dNS/3K7GxUBf8+rcRH/jqRJk03eRPw9Kz3zCl98wLeuvWry8n1o8I
-	 T3Sn/U33x8se/qF/umlsXsd3HH1v0Jfn7+vxhUVynrLMoIZ3a/KNwyacOl5RDmxBwdEbl
-	 6OJptK9wVtOxF6r01drTPGLNnMJ4EQFXFhWyBJNDMVk5wIYffWBf0+oDQpfneWi+ZpXKB
-	 idzql7waZ6/V3otqoRBQhxX6O68xwvAaUYC2EXLd525lf6/Ox6VoJjay84sBOevGXVa+P
-	 VSwSbPMjcmsfDbov4wgHci5ltYhBvp0mc7HK84fr1LmTmsgET23SlQno0HutZ9IR7lw==
+	bh=pdVAcCiRryu0ymrqP9lUaBWCaEVAT11HYWGxGku9t1U=;
+	b=gi80oItteK6wWvHdOz9B+oxvzXzaqge32/z24NuVB1kFFRPBXFwr95GFkUfJfZ0gJxDV
+	 fhKhQ2VyG8OrE0N/URQ6HEHsmwMFFa5csnMPclipZjIqfeJxr84AG0kAi61jvyDLjaAKU
+	 lAK9r7ICkMRvo02FMGqusDtGvJSme+NpxZ2er+6vmwrDYRjRCL1hrzl7bnXkjGyuDTfL2
+	 IlPrLxk+R0ObC2k8WsHK0YC/zrnzFtY83uLqT0vOwkj4qxu7ZJXoaOW3QX8v6izHPc9N1
+	 /0Mi4Py2LoFvCqqJ1mXiSYc+i2H/sLCoZ7+exaZmhzncCY5Tj1J7iHVK7ApZ/rIYESg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RytkRaEr;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eN7vq06u;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B55F606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD965606A31A
 	for <mptcp@lists.linux.dev>; Sun, 27 Dec 2026 07:11:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RytkRaEr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CEBB91F000E7;
-	Sun, 27 Dec 2026 07:11:04 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eN7vq06u
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 944FC1F000D9;
+	Sun, 27 Dec 2026 07:11:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1798355465;
-	bh=pSsyg/Q26A+PwhbJQAv9gyIpa2kyUJNPDa/FnU/Y7j0=;
+	bh=pdVAcCiRryu0ymrqP9lUaBWCaEVAT11HYWGxGku9t1U=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=RytkRaErpWuWxrPQ8tHHvAnTYWeYaGfkUC0mF9EwPjho1TdO601W/SY9CXgH97DSt
-	 xBV0n5i9RyfmlHPDuf2Vv8wHsQiMa1y+AOTPFGRtMBkd6AyucT2Bn2ziWxGgHTdMka
-	 in6IKS8zU2okBd6g4AEGuawJJ8x6/3ojikJpXML0EsdRyf1srLwb0T0BY+DIgPD6YD
-	 iWnLLc5V97UF8q8g8icayAAnbmiowNzET97T9jEO9vXbxoi2+5AewUkVd4HYvYsF7g
-	 Q+hRyCXDD87RwpZLRCRve6tMBt0MJ5tdr7GDJGqCMoyzxmoVfDCRhQ8/wCOJCa3WYC
-	 KH/+8h5gJAysQ==
-Subject: Re: [PATCH mptcp-net v3 10/19] mptcp: close subflows closed while in
- the join list
+	b=eN7vq06uNJBu083eRY7eAboQV8gvHD6YsEHV6T3rh+1vASh8ruVGfo9rMc7Yfx3Ui
+	 +e9AIoWd5KSqeXfO9d6QmwI1M+Pl8L3kBo2NFK+kY+8rUHv82gmOPuuW5MJv3sBrbX
+	 9GteKD4NeegrxAPvNX7LN0stHFVhPRFsBr9MpsDKtsYhMc/2pQH8+z8xTa1uVkMhVL
+	 0aSMRr8P77aUjtuDFMmtwohdHNE5VVbyC18QdwGftA5Db0DjpEkA1qWfOwbHaF2Fo9
+	 24QHz+B/xXySlDlXVcYBGZDS8xbRwHJswGBFKciq8y6k/sqls7RD73SnvPihDX926E
+	 ADpILZiJv88Ww==
+Subject:
+ Re: [PATCH mptcp-net v3 12/19] mptcp: don't pass unmapped data before a reset
 From: netdev-bot+sashiko@kernel.org
 To: matttbe@kernel.org
 Cc: mptcp@lists.linux.dev, kuba@kernel.org
-Date: Sun, 27 Dec 2026 07:11:04 +0000
-Message-ID: <179835546438.3131.6703151088446821028@kernel.org>
-In-Reply-To: <20261225-mptcp-cmason-fixes-extract1-v3-10-1a7bf2a84b41@kernel.org>
-References: <20261225-mptcp-cmason-fixes-extract1-v3-10-1a7bf2a84b41@kernel.org>
+Date: Sun, 27 Dec 2026 07:11:05 +0000
+Message-ID: <179835546517.3131.6191210585319774426@kernel.org>
+In-Reply-To: <20261225-mptcp-cmason-fixes-extract1-v3-12-1a7bf2a84b41@kernel.org>
+References: <20261225-mptcp-cmason-fixes-extract1-v3-12-1a7bf2a84b41@kernel.org>
 X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -65,7 +65,7 @@ MIME-Version: 1.0
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 0
+Critical: 0 · High: 0 · Medium: 1 (1) · Low: 0 (2)
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -73,108 +73,207 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] The worker pass added in __mptcp_flush_join_list()
-  (net/mptcp/protocol.c:1132-1139) cannot close a deferred MP_JOIN…
+- [Medium] The out-of-order guard added in
+  __mptcp_move_skbs_from_subflow() (net/mptcp/protocol.c:850) is only…
+
+Pre-existing issues:
+- [Medium] This problem wasn't introduced by this patch, but when an skb
+  carrying both data past its mapping and a TCP FIN triggers a…
+- [Low] This problem wasn't introduced by this patch, but
+  mptcp_dss_corruption() (net/mptcp/protocol.c:748-755) resets the…
+- [Low] This problem wasn't introduced by this patch, but the comment for
+  MPTCP_MIB_DSSCORRUPTIONRESET (net/mptcp/mib.h:38) says "DSS corruption…
 
 --
 
-mptcp: close subflows closed while in the join list
+mptcp: don't pass unmapped data before a reset
 
-A passive MP_JOIN subflow that is closed while still on the join list can
-have its close event consumed by the worker before the list is flushed. It
-then stays open and counted by the path manager. This patch schedules the
-worker again from __mptcp_flush_join_list() when a flushed subflow is in
-TCP_CLOSE or TCP_CLOSE_WAIT.
+When received data goes past the end of its mapping, this commit tries the
+fallback to TCP before passing the data to the MPTCP socket. If the fallback
+is refused, the subflow is reset and the whole skb is dropped, including its
+mapped part. The fallback is also meant to be refused when this data is out
+of order at the MPTCP level.
 
 > diff --git a/net/mptcp/protocol.c b/net/mptcp/protocol.c
-> index 72fb5433a44fb..de1897928a2bb 100644
+> index db4f31f8ffed2..af757fec53a27 100644
 > --- a/net/mptcp/protocol.c
 > +++ b/net/mptcp/protocol.c
-
-[ ... ]
-
-> @@ -1128,8 +1129,14 @@ static void __mptcp_flush_join_list(struct sock *sk, struct list_head *join_list
->  		list_move_tail(&subflow->node, &msk->conn_list);
->  		if (!__mptcp_finish_join(msk, ssk))
->  			mptcp_subflow_reset(ssk);
-> +		if ((1 << ssk->sk_state) & (TCPF_CLOSE | TCPF_CLOSE_WAIT))
-> +			closed = true;
->  		unlock_sock_fast(ssk, slow);
+> @@ -745,9 +745,10 @@ static void mptcp_check_data_fin(struct sock *sk)
 >  	}
-> +
-> +	/* the close event might have been consumed while it was queued */
-> +	if (closed && !test_and_set_bit(MPTCP_WORK_CLOSE_SUBFLOW, &msk->flags))
-> +		mptcp_schedule_work(sk);
+>  }
+>  
+> -static void mptcp_dss_corruption(struct mptcp_sock *msk, struct sock *ssk)
+> +static void mptcp_dss_corruption(struct mptcp_sock *msk, struct sock *ssk,
+> +				 bool ooo)
+>  {
+> -	if (!mptcp_try_fallback(ssk, MPTCP_MIB_DSSCORRUPTIONFALLBACK)) {
+> +	if (ooo || !mptcp_try_fallback(ssk, MPTCP_MIB_DSSCORRUPTIONFALLBACK)) {
+>  		MPTCP_INC_STATS(sock_net(ssk), MPTCP_MIB_DSSCORRUPTIONRESET);
 
-[Severity: Medium]
-Will the worker scheduled here in __mptcp_flush_join_list() always be able to
-close the subflow? It looks like a subflow that received a payload-free TCP
-FIN carrying a DATA_FIN before being reset would still be skipped.
+[Severity: Low]
+This is a pre-existing issue, but should the comment for this counter in
+net/mptcp/mib.h be updated? It currently says:
 
-A FIN uses sequence space, so this early return in mptcp_incoming_options()
-is not taken, and the skb is queued with its mapping extension:
+	MPTCP_MIB_DSSCORRUPTIONRESET,	/* DSS corruption detected, MPJ subflow reset */
 
-net/mptcp/options.c:mptcp_incoming_options() {
-    ...
-	if (TCP_SKB_CB(skb)->seq == TCP_SKB_CB(skb)->end_seq) {
-    ...
-}
+mptcp_dss_corruption() has no mp_join check, so the counter is incremented
+for any subflow whose fallback is refused.
 
-With data_fin == 1, data_len == 1 and no current mapping,
-get_mapping_status() then returns without removing the skb from
-ssk->sk_receive_queue:
+That includes the initial MP_CAPABLE subflow, for example when map_old or
+old_data_pending is set, when msk->out_of_order_queue is not empty, or now
+when ooo is true.
 
-net/mptcp/subflow.c:get_mapping_status() {
-    ...
-		if (data_len == 1) {
-    ...
-			return MAPPING_DATA_FIN;
-    ...
-}
+>  		mptcp_subflow_reset(ssk);
 
-subflow_check_data_avail() goes to no_data for this status, which does not
-consume the skb either:
+[Severity: Low]
+This isn't a bug introduced by this patch, but could mptcp_dss_corruption()
+set subflow->reset_reason and subflow->reset_transient before calling
+mptcp_subflow_reset()?
+
+The comparable DSS error path sets both:
 
 net/mptcp/subflow.c:subflow_check_data_avail() {
     ...
-		if (status != MAPPING_OK)
-			goto no_data;
+	subflow->reset_transient = 0;
+	MPTCP_INC_STATS(sock_net(ssk), MPTCP_MIB_DSSRESET);
+	subflow->reset_reason = status == MAPPING_NODSS ?
+				MPTCP_RST_EMIDDLEBOX :
+				MPTCP_RST_EMPTCP;
     ...
 }
 
-If the peer then sends a RST while the subflow is still on the join list,
-tcp_reset()->tcp_done_with_error() purges only the write queue. The flush
-sees TCP_CLOSE and schedules the worker, but __mptcp_close_subflow() skips
-the subflow because its receive queue is not empty:
+mptcp_established_options_rst() then copies these two fields into the
+MP_TCPRST option.
 
-net/mptcp/protocol.c:__mptcp_close_subflow() {
-    ...
-		/* 'subflow_data_ready' will re-sched once rx queue is empty */
-		if (!skb_queue_empty_lockless(&ssk->sk_receive_queue))
-			continue;
+When a middlebox strips DSS options, the data runs past its mapping and the
+fallback is refused, the peer would normally get MPTCP_RST_EUNSPEC instead of
+a more specific reason.
 
-		mptcp_close_ssk(sk, ssk, subflow);
-    ...
-}
-
-In that case, would the subflow stay counted in pm.extra_subflows, with the
-close timeout stopped by __mptcp_finish_join() not being restarted?
-
-If the DATA_FIN sequence is ahead of msk->ack_seq, the msk stays in
-TCP_ESTABLISHED. That seems to leave the situation described in the commit
-message: a connection possibly kept without a usable subflow until the
-application closes it.
-
-The code leaving this skb in the receive queue predates this patch, and also
-affects subflows already on conn_list. But the fix here relies on the
-rescheduled worker closing the subflow.
-
-Should the DATA_FIN-only skb be consumed when there is no current mapping, so
-that the worker can close the subflow?
-
->  }
+>  	}
+> @@ -843,6 +844,21 @@ static bool __mptcp_move_skbs_from_subflow(struct mptcp_sock *msk,
+>  			size_t len = skb->len - offset;
 >  
->  static bool mptcp_rtx_timer_pending(struct sock *sk)
+>  			mptcp_init_skb(ssk, skb, offset, len);
+> +			seq += len;
+> +
+> +			if (unlikely(map_remaining < len)) {
+> +				bool ooo = own_msk &&
+> +					   after64(MPTCP_SKB_CB(skb)->map_seq,
+> +						   msk->ack_seq);
+
+[Severity: Medium]
+Can the fallback still succeed with out-of-order data when the msk is owned
+by the user? In that case, mptcp_data_ready() does:
+
+	} else {
+		__mptcp_move_skbs_from_subflow(msk, ssk, false);
+	}
+
+so own_msk is false, and ooo is always false. The only ordering check left is
+this one in __mptcp_try_fallback():
+
+	if (!RB_EMPTY_ROOT(&msk->out_of_order_queue))
+		return false;
+
+This doesn't see a hole with nothing queued after it yet, nor data in
+msk->backlog_list or in the list already spliced out by the msk owner. It can
+also race with mptcp_move_skbs(), which releases the data lock while moving
+the spliced skbs, possibly to the out-of-order queue.
+
+Could this sequence stall the receive stream on a single MP_CAPABLE subflow?
+
+  1. In-sequence data already acked at the TCP level is dropped at the MPTCP
+     level, leaving a hole.
+
+  2. The next skb exceeds its mapping while the msk is owned by the user:
+
+     mptcp_data_ready()
+       __mptcp_move_skbs_from_subflow(msk, ssk, false)
+         mptcp_dss_corruption(msk, ssk, false)
+           mptcp_try_fallback()       <- succeeds
+         __mptcp_add_backlog()
+
+  3. When the backlog is processed, __mptcp_move_skb() finds map_seq after
+     ack_seq, and moves the skb to the out-of-order queue.
+
+After the fallback, DSS mappings are ignored and data sequence numbers are
+derived from the subflow sequence, so a retransmission at the MPTCP level can
+no longer fill the hole, and ack_seq stops advancing.
+
+The commit message says:
+
+> If this data is out of order at the MPTCP level, it is no longer in the
+> queue checked to refuse the fallback, so refuse it as well.
+
+The exception for a msk owned by the user is only mentioned below the ---
+line, which won't be in the git history. Could it be described in the commit
+message?
+
+That note also links this case to the backlog being over its limit. Can't the
+same hole be created without any backlog overflow, by this drop in
+__mptcp_move_skb()?
+
+	if (!mptcp_try_rmem_schedule(sk, skb)) {
+		MPTCP_INC_STATS(sock_net(sk), MPTCP_MIB_RCVPRUNED);
+		mptcp_drop(sk, skb);
+		return false;
+	}
+
+Note that comparing map_seq with ack_seq alone would not be enough when the
+msk is owned, because valid in-order data can still be in the backlog.
+
+> +
+> +				DEBUG_NET_WARN_ON_ONCE(1);
+> +				mptcp_dss_corruption(msk, ssk, ooo);
+> +				/* reset: don't pass unmapped data */
+> +				if (!__mptcp_check_fallback(msk)) {
+> +					kfree_skb(skb);
+> +					goto next;
+> +				}
+
+[Severity: Medium]
+This is a pre-existing issue, but when the fallback succeeds here and the skb
+also carries a TCP FIN, should subflow->map_data_len be extended to cover the
+data past the mapping?
+
+The existing adjustment at the top of the loop is skipped, because the
+fallback was not active yet at that point:
+
+	if (__mptcp_check_fallback(msk)) {
+		...
+		map_remaining = skb->len;
+		subflow->map_data_len = skb->len;
+	}
+
+With a mapping starting at S with a length M, and a payload of length L > M,
+ack_seq advances to S+L. The emulated DATA_FIN is then placed at S+M:
+
+net/mptcp/subflow.c:subflow_sched_work_if_closed() {
+    ...
+	    mptcp_update_rcv_data_fin(msk, subflow->map_seq +
+				      subflow->map_data_len, true))
+    ...
+}
+
+mptcp_pending_data_fin() requires an exact match:
+
+	if (READ_ONCE(msk->ack_seq) == rcv_data_fin_seq) {
+
+so the DATA_FIN is never processed. __mptcp_close_subflow() also skips
+TCP_CLOSE_WAIT subflows after a fallback, so the worker doesn't complete the
+receive shutdown either.
+
+Would the application then read all the data without ever getting EOF?
+
+The notes below the --- line already mention this, with a fix to be sent
+later: "mptcp: fallback: map the data past its mapping".
+
+> +			}
+>  
+>  			if (own_msk) {
+>  				mptcp_subflow_lend_fwdmem(subflow, skb);
+
+[ ... ]
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261225-mptcp-cmason-fixes-extract1-v3-0-1a7bf2a84b41%40kernel.org
