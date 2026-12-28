@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798476450;
-	b=hNeLrnoznPV4Nr3752eew5wi4tKYiz881zYv63bbPlTP5+CB4OYlhW2a1uLsCUjgD3+p
-	 lR7R7vYKBhSup4SUbXPnaXQXsl991AcgV3hmzgtCd8MNrYhotkndl4goXIQe7QL7IVuSW
-	 7OUpxHQ4VK54EqjmaCznyOqDggex8kQE2nmj7aJ+qHHdGRkn54A9l186gDJX9C+ZiyYup
-	 FqYytIuSzwfYHE20jbDFZljx0ZxPEv5VmxqTtjq281mj0VAxu3CkpoholWhJgjbtNWTOw
-	 XWy7jTzwH37bRjEEok9hGFoqCoThdbYi8zcxSFMl8bNUGxCNT3v+2H/XH36yqk6FucA==
+	t=1798481757;
+	b=WrxSx2fkvQUmNwhGfIGOt3SIzndlv/Z5yfq3vaFl8TBQjlr5cSepvmW425UbmKL4FHQt
+	 53ytTHlyER9R8KGFC/NXpxpEFQmTzvWvJ5EBUanFXzjRHLmYU4hCvneXHFr9Jy2peA0HN
+	 y+E0CCNJZeGV/FXH5yi2tGHq2PXHLKowZ/M+mZ4ocRUtHoJfNPgMhifacuNwRYXejgdVG
+	 KeXs1/XnZ6TPP8OR+kZmE3HWywNwLpiJIpg3bA5ZOGwFSt13pnJaCPY/8XTKS2sRxq3TM
+	 i3xwwg4Obp0x2I3x1btzSD5Ob4azDIACH9pgEpzZAi165Y5yWFp5m3Eudd3C65N3oVQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798476450;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798481757;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:Content-Language:To:Cc:References:From:Autocrypt:Organization:
 	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=zAYPUveuETqPYSnE+DEvVz/Ptcm/5Rx2Q5Y1PYiPM48=;
-	b=e+kVMQkW+vvBbRdU1oiyYHybqc1k7nRIYaKVWFHctQM2XoJ8JkurVMRuEAnpPkSrStvx
-	 IZwz7wMB4kiBELr90LWTkIvvs0uCbptQmgHPa7qAJo3WwvuNqbUHgy8Sdkz8KRXgLwGRf
-	 YtmvpPi5emeTqaDHTy/QwpB6odptpQIdbLr4SvDLWbil6yHpA46kVHRCu4ErJy6WcZGiI
-	 txSAn70O1sM7L/g5mXHHxd1JKru5bY5zi8DD110LXxpSxyjir9pxoEFzzE7xPl4nIAdpa
-	 tKa9g7tG4cp7O6Tal+CgMprRQogEDakjCTGd/DMqJwUGss4wXYIKoQ0PyweT/L9ZsEQ==
+	bh=yYnm/q42k5vG4KubpqRRltB9Z3Zy8JuMm3wi3GUWitE=;
+	b=Z6kiPyUIsL2AbJ9XNbrVGPkkicvpbZ0xzy88AYKUdt6yh9zWCQODhLGyY82xpdq6WfDt
+	 Kc/dZHeUpwdLOkR/yFeyHlTCj/bfbjxpv0kd5u98leOZu2L4bUMoOuW+QSRWjnCZbiRzI
+	 lJb+RAPMnGXuY2EhWJ/fYBiCbBkoZiAN4NR0T8tFs5YihhZfRnZUM7SUfW6hvy7yO/9w7
+	 OG/uyG5j0MM7bW2pizWvndDo9DnUSHxWBmX9LCXVBMrsEegzV5xpMZot/DCfZfDjXKKz3
+	 qPKEiBG+0ROhYBAWUXCjx9FY0vGD93eU8McryEC/Be/+lkPi9jkxeCGU0NNRBAckTZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="h/+d3I3C";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M51+qmLp;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B649D606A686;
-	Mon, 28 Dec 2026 16:47:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6BBD606A31F;
+	Mon, 28 Dec 2026 18:15:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h/+d3I3C
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9E1391F000D9;
-	Mon, 28 Dec 2026 16:47:27 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M51+qmLp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0E9DC1F000DA;
+	Mon, 28 Dec 2026 18:15:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798476450;
-	bh=zAYPUveuETqPYSnE+DEvVz/Ptcm/5Rx2Q5Y1PYiPM48=;
+	s=k20260515; t=1798481756;
+	bh=yYnm/q42k5vG4KubpqRRltB9Z3Zy8JuMm3wi3GUWitE=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=h/+d3I3CphLXuOHKQvw0+T3bdEl1Oz20V5t4BCIXebqFWtNQ6nWkgXydcGFD6raQC
-	 IiKlN6vGufZ0HUmhQaIMdb5/lGIjJ41/BiEoTB4jpWSaLUYLOCJd9tpE9r8iv/9CC6
-	 2hIGiFRfFvyhaUgEG6pOuV0copUB8K1vIVi26omryAH2pmtmHbQGJAk/ebc3RX0H/+
-	 SYQkCJl7RAlBQOcolcKqgrzQTPKwoeeZ+2Rn1NALECkCshYuwKl8dhxWG2lLflR3Zl
-	 jdq2I/R+9jxR3DbBzsjK0yhhK+iVCiSmug6hb64E5QhHPGB4cJvDbbDBn4gpO1u64h
-	 SgY16zz3pYbPw==
-Message-ID: <74f5e152-6776-44ce-bf54-8967f3e97b22@kernel.org>
-Date: Mon, 28 Dec 2026 17:47:23 +0100
+	b=M51+qmLpFPYo6p89rDl5iu7hSWTpvJ02HWCKqCsYIxZcHR+nsR08Hr65Uli1HUhMm
+	 dTlWO601hDxQJM/ZLdNhAIGTszPRGYnX6ltk5Sii5NdzVRyBVojS2t4vqwEgeb/1ml
+	 iqVdfxCznistph296wfP7ckJoLxznLNR0rQD8QUPhq1VGQF2gaOLbxo7DuXQKWGxj8
+	 p4uQeHv+UF0HaQjXSkm+DNTIW1wgHZHGR0tSYITc/dqCjq0HpgwPfUWZGgNnxc7NLf
+	 sdNEhuZ9Sz6c+tlAdQ1urva6SaqYbrto9EafxME+frcsYZBtVXF7/8slr3sZ0eU+QW
+	 MSngWiKHfUmBw==
+Message-ID: <3114260e-5e02-4e93-a903-609f318344a9@kernel.org>
+Date: Mon, 28 Dec 2026 19:15:51 +0100
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -52,18 +52,13 @@ List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird Beta
-Subject: Re: [PATCH net-next] selftests: mptcp: turn forwarding off in the
- test namespaces
+Subject: Re: [PATCH mptcp-net] mptcp: diag: fix listeners missing from the
+ dump
 Content-Language: fr
-To: Eva Kurchatova <eva.kurchatova@virtuozzo.com>
-Cc: Mat Martineau <martineau@kernel.org>, Geliang Tang <geliang@kernel.org>,
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>,
- Shuah Khan <shuah@kernel.org>, linux-kernel@vger.kernel.org,
- netdev@vger.kernel.org, mptcp@lists.linux.dev,
- linux-kselftest@vger.kernel.org
-References: <20261228105605.3800235-1-eva.kurchatova@virtuozzo.com>
+To: Luciano Nery <luciano@lucianonery.dev>
+Cc: martineau@kernel.org, geliang@kernel.org, fw@strlen.de,
+ mptcp@lists.linux.dev, stable@vger.kernel.org
+References: <20261227213640.1851610-1-luciano@lucianonery.dev>
 From: Matthieu Baerts <matttbe@kernel.org>
 Autocrypt: addr=matttbe@kernel.org; keydata=
  xsFNBFXj+ekBEADxVr99p2guPcqHFeI/JcFxls6KibzyZD5TQTyfuYlzEp7C7A9swoK5iCvf
@@ -109,37 +104,45 @@ Autocrypt: addr=matttbe@kernel.org; keydata=
  JY6dglzGKnCi/zsmp2+1w559frz4+IC7j/igvJGX4KDDKUs0mlld8J2u2sBXv7CGxdzQoHaz
  lzVbFe7fduHbABmYz9cefQpO7wDE/Q==
 Organization: NGI0 Core
-In-Reply-To: <20261228105605.3800235-1-eva.kurchatova@virtuozzo.com>
+In-Reply-To: <20261227213640.1851610-1-luciano@lucianonery.dev>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-Hi Eva,
+Hi Luciano,
 
-On 28/12/2026 11:56, Eva Kurchatova wrote:
-> A new namespace inherits net.ipv4.ip_forward from the host. On a host
-> that routes, "invalid address, ADD_ADDR timeout" in mptcp_join.sh then
-> counts 0 JOINs where it wants 1. The SYN to the unreachable address the
-> server announces draws an ICMP error instead of being dropped, so each
-> ADD_ADDR retransmission starts a subflow attempt that fails at once,
-> the unreachable address uses up both accepted slots, and the valid
-> address announced after it never gets a subflow.
+On 27/12/2026 22:36, Luciano Nery wrote:
+> "ss -Ml" does not show all MPTCP listeners when several of them share a
+> bucket of the listening hash, for example with SO_REUSEPORT. With N
+> listeners on the same address and port:
 > 
-> Turn IPv4 and IPv6 forwarding off when the namespaces are set up. IPv6
-> forwarding is inherited only with net.core.devconf_inherit_init_net
-> set to 1 or 3, but clearing it costs nothing. mptcp_connect.sh and
-> simult_flows.sh, which need a router, turn both on again where they
-> need them.
+>   opened: 1 2 3 8 16
+>   shown:  1 2 2 4 6
 
-Thank you, the modifications look good to me, but I have few comments:
+Thank you for the patch. I had almost the same one locally -- see below
+-- but I didn't have time to send it.
 
-- net-next is closed, so you will need to re-send it next year:
-  https://docs.kernel.org/process/maintainer-netdev.html
-  https://netdev.bots.linux.dev/net-next.html
+> diff --git a/net/mptcp/mptcp_diag.c b/net/mptcp/mptcp_diag.c
+> index 62d8f1fa7a40..8382f0c61f80 100644
+> --- a/net/mptcp/mptcp_diag.c
+> +++ b/net/mptcp/mptcp_diag.c
+> @@ -131,7 +131,6 @@ static void mptcp_diag_dump_listeners(struct sk_buff *skb, struct netlink_callba
+>  				return;
+>  			}
+>  			diag_ctx->l_num = num + 1;
 
-- Your Signed-off-by is missing:
-  https://docs.kernel.org/process/submitting-patches.html
+This line can be removed: after a dumped socket, ++num makes num equal
+to l_num, so nothing else is skipped in this bucket. l_num is then
+always overwritten: with num when the message is full, or with 0 at the
+end of the bucket.
 
-- Why not adding these lines in setup_ns from net/lib.sh?
+Other than that, the patch looks good to me, I can drop the line above
+when applying the patch if you are OK with that:
+
+Reviewed-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
+
+I suggest applying it in mptcp-next, as a non-urgent fix, following
+netdev rules. I might try to do that tomorrow if there are no other
+comments.
 
 Cheers,
 Matt
