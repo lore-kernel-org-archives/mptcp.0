@@ -1,95 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798411030;
-	b=kYOnzWTUpXrvSIHWMKIgigsBRD3DN2hXGCmhdIP+jL2YmVX7dXjNgIRXr5dbZtnYQs3C
-	 KV5SL8Mc9ihLNlFsr0ygrerkqMH8O2LEOTHj6mjm/iZYPpZEegq0+ABIszcZ1+dg1lgpp
-	 Fv4ddgvSsGG3tfzTakpALKgiqaMoS8auyTgXhJbbL1qsowlLEaeKLK+gOcFyGHWKLvdaO
-	 Bl3wh6uLAjXZR4SzyS5oWr4cTdZ6IaE1WH5WsMiKiJfwjoP94+G8spNiskOp8h0DN0PQK
-	 5xYQt9lN1fKM6j2nYrVew770W/+6jYqlMw6Tdn4nn5acybZZ7LHFLMOrn2zl0OCqzAA==
+	t=1798449319;
+	b=zy48fUaR44TUNg68ZHAE9bT7kcwhu3J10/W0C4uF+qI0T6TcAfdT/bvbnD2iGoPFnkG1
+	 CCLwZGmcgaYtLRFW0yaO5NI5A9lwUwxED0g5B6pmX9wfST50gx2gnfopCfNVkAvA8XJo6
+	 V1J3obnfURAgvGAPo84YOTUv7+6Mh35XrU0vNpxWwSUxcSN34eNyOgPsYJoKvDhAc5zZ+
+	 SPDhsslzGv6Lhp5Eej7gKDfQy84aRghD0sUcmO2LpYkSU+2snRxy2uliJGpRB9yHtE/J/
+	 q2QVwrq1L/6XntWRDL5LGNFbnrXrKPB7BnbMnwobnaTwErWNHNXnYc/sIo8s6r2PIzQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798411030;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Reply-To:
-	 In-Reply-To:References:Subject:Message-ID:Content-Transfer-Encoding:
-	 Date:MIME-Version:Content-Type;
-	bh=mT08ZGRPlNNFHCF/6LPWNYx7PW+6O+n7YwDaqpu1f+g=;
-	b=jCvYbhABi2576a4k+5Xk1Ed3UEIf1+bpFKUt3T3q0Fsc3Q/zjAtFOrZlneml3Gh9VxjY
-	 0bfLUzEis26Y6iMNLSD9tsSqWPKo7PI3c056lwgK83ij3o0JOxT1KzHUORnxAP1FmrdKq
-	 POBL7lXC3tqaJ05FN7G59cTRBcqm/MnOowxJBZruaJ6B7F2kJZ6zw2/uMSbvHPOEd4AW9
-	 SL1lJGUjM6grBXEUiVuEXxKd72UOjOvXyZtCWp/P7KHt53UrHxVSgijleIq3tJy9UmkeO
-	 8Y+PubUwMKdhXICY2/bzUo8qdrkaiT2/S3bSxcnissfIhRdWOADWbyHWb8hr89sd4SQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798449319;
+	h=DMARC-Filter:X-UUID:X-CTIC-Tags:X-CID-P-RULE:X-CID-O-INFO:X-CID-INFO:
+	 X-CID-META:X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:
+	 Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=3Kb411UtJAyh+WYbUPg2ozlYtA4J77QQJL3Lzd8+2Ng=;
+	b=NVvRLGkWI4+hgiD0HJZKfkqYmhSORgNsZfPdL4kHnRhVGJVQs96f5K9XDDFa6KAiWwel
+	 y4aHzZO5wMSyR0H+Fgau48240J9CVZSQaxvL7xDtHpOQEf87CxWU9Ix9uzRGCxCGxIlrK
+	 /6xhBMKJSo40Yz70myIC6trQSGZ8Bq/Yw83efZeBAuW4LDvxPp98ZY6ny9/y6WPL2wYVA
+	 ojlZ23WuU9WpX9iJCcev5m4bmSo5Inx1ekl+QI7wZxqsrG5Hlt+nQQp/SE1YdwmHbAbBt
+	 IGz7vxwVznxqGjrsFxixjRMUTPZqAdPue0C/u2KIXqLZ7YDq8yIVC+Hy4t/mKSt0W9Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="h/FTtF5Y";
-	arc=none smtp.remote-ip=209.85.210.53
-Received: from mail-ot1-f53.google.com (mail-ot1-f53.google.com [209.85.210.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=kylinos.cn;
+	spf=pass smtp.mailfrom=kylinos.cn;
+	arc=none smtp.remote-ip=124.126.103.232
+Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2D9C606A31F
-	for <mptcp@lists.linux.dev>; Sun, 27 Dec 2026 22:37:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E2D9C606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=h/FTtF5Y
-Received: by mail-ot1-f53.google.com with SMTP id 46e09a7af769-866668b9765so2284765a34.3
-        for <mptcp@lists.linux.dev>; Sun, 27 Dec 2026 14:37:09 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798411029; x=1799015829; darn=lists.linux.dev;
-        h=content-type:mime-version:date:content-transfer-encoding:message-id
-         :subject:references:in-reply-to:reply-to:cc:to:from:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=mT08ZGRPlNNFHCF/6LPWNYx7PW+6O+n7YwDaqpu1f+g=;
-        b=h/FTtF5Y059ghQCmWgl+m12LxRfZxK0rOYtve7hPOt/W8Jl64zfCJsGa4DKSdPifrg
-         f5o9lDq/66HPljESpJLfknJgkwiJ/etNhv3iSyWur7xyb/7EhkoCGluC89eLy8Ub3jng
-         R6qMoP/2EMGgZA/bOvMBy1EBPXREPFqpYDGlNIv+oAlXNiTtPimW+GOK0kFcWz2Uvz1J
-         ntelgPSBdrdB9qKxLvL+bNBNEsVDsQxtvtQjBavPocPGAUGLLc3HjVmQ2B2Po6g/vQJB
-         H6j/sraI7g3GqEap2Hkmky04+v8UztB8sIGilManY69eRtCqd0sL7XfQ84296dS1VFYC
-         Ke5w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798411029; x=1799015829;
-        h=content-type:mime-version:date:content-transfer-encoding:message-id
-         :subject:references:in-reply-to:reply-to:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=mT08ZGRPlNNFHCF/6LPWNYx7PW+6O+n7YwDaqpu1f+g=;
-        b=qO6anr0HMtobzkYiD94N+SBvCaRsxJ8UI3BKtsiegvwpZ9IV5hz8+9lUOLldkbBinx
-         b7noXoy5wIvtbGNYt4chuEcTNpRJEn/qv8nKyy2LEVkNBmr6OxZ0oHc6zlnFSNrdagZF
-         mP45RpUEvgwxEYPiB5kZdQqsE1trBWLaXXGW05LROyFmJ/hq47oAiIacgduLJuFLk+48
-         /C2C9gircwfszrOGpp11B7FxeEBxVnI6TTOWA0/Li+8TYxPyUFAEUD+Y0rGWDdGbHy0c
-         AjJgUqIJmiDQYXjwPgKy9YAdJWrmXamexma3rITtakYlqUebwK0m/DjAHOmPe2i/Q8kd
-         /6xw==
-X-Gm-Message-State: AB4q+uHrb+dzS0PFWwZA9wjRwJe2zmzF+DYfvWRTkFIsbBlaIRzwWb0b
-	1uGJNXlC1ebiBujvRqU4KhJf7vaemmGofTKIrSepeL91rXuie2nUPC2Ql8Sq
-X-Gm-Gg: AZFdTZdVuM1z4mqmt+BgnoFASNELUNuQYl5RXdIdynRsvLecF7HUmlSPkrzidaCnYvh
-	ZPFhw1ybm/3Sd/p/wI8SoFyy9um9p5mu1XqeY+bJj8+izGcp3ahVzJGeNWzrfzgtnh0YBys27Rx
-	bytzBwNmcVDwY93IxAQ+P7lwP266UBQyPk5cFISdbowQsq/MwBgwiUZqmHnq+J/PzyTKipFjNHX
-	j04IoHMB40FET+wqJ83L0qP6P1FLYIMaogEFM+GVtjlmRIdJNernAjK/VXD7AeDLzMCH0FlRZsK
-	CQmR2BGinSx+FDqcDYGdE7DjX1zqOyJQVNp3jodOSGNJlZjso1Tt5XW2MNVNxkFiwRDO+/AxjKQ
-	X9K8Aow3JJK/7323dN4e2OLLQFSnbI3KUMD1iSkO4GedvxP3SB981bNMzSaDXx638PjM9z2VR9h
-	vJ0yCnolcFRjIir0SzLPr/FEoyE+H/86BwuuZQZVJYS0rL5kFqwAC2OFCw0tSFwEvNg8izLx5V9
-	5F/9EdsETV7Dl8dYZP4RXMoacciF9UaPkySzSFfdy9+1WsSfwi4sg0eZH4U8GNj0NNOM59xyy+S
-	V0Wjp39TbdX/iR8LUWBp4oX7u+xEXCM8gUl5q0I0XskrECjQ8SCz2tlDcBYY2Tlru4EV5fCbC9S
-	/Lw3UFHY=
-X-Received: by 2002:a05:6830:3114:b0:866:8b36:99b3 with SMTP id 46e09a7af769-8668b36ad62mr15436662a34.22.1798411028710;
-        Sun, 27 Dec 2026 14:37:08 -0800 (PST)
-Received: from github.com ([52.154.20.35])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8664cfffdf8sm25668402a34.1.2026.12.27.14.37.07
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 27 Dec 2026 14:37:07 -0800 (PST)
-From: MPTCP CI <wpasupplicant.patchew@gmail.com>
-To: Luciano Nery <luciano@lucianonery.dev>
-Cc: mptcp@lists.linux.dev
-Reply-To: mptcp@lists.linux.dev
-In-Reply-To: <20261227213640.1851610-1-luciano@lucianonery.dev>
-References: <20261227213640.1851610-1-luciano@lucianonery.dev>
-Subject: Re: [PATCH mptcp-net] mptcp: diag: fix listeners missing from the
- dump
-Message-ID: <c4707bcc-44d0-aea8-6f0e-50a530705730@gmail.com>
-Content-Transfer-Encoding: quoted-printable
-Date: Sun, 27 Dec 2026 22:37:06 +0000
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 080A9606A31F
+	for <mptcp@lists.linux.dev>; Mon, 28 Dec 2026 09:15:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 080A9606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
+X-UUID: 2d2cb9f2029f11f29a56ed5b684f684d-20261228
+X-CTIC-Tags:
+	HR_CC_COUNT, HR_CC_DOMAIN_COUNT, HR_CC_NAME, HR_CC_NO_NAME, HR_CTE_8B
+	HR_CTT_MISS, HR_DATE_H, HR_DATE_WKD, HR_DATE_ZONE, HR_FROM_DIGIT_LEN
+	HR_FROM_NAME, HR_SJ_LANG, HR_SJ_LEN, HR_SJ_LETTER, HR_SJ_NOR_SYM
+	HR_SJ_PHRASE, HR_SJ_PHRASE_LEN, HR_SJ_WS, HR_TO_COUNT, HR_TO_DOMAIN_COUNT
+	HR_TO_NAME, IP_TRUSTED, SRC_TRUSTED, SA_TRUSTED, SA_EXISTED
+	SN_TRUSTED, SN_EXISTED, SPF_NOPASS, DKIM_NOPASS, DMARC_NOPASS
+	UD_TRUSTED
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.19,REQID:b57e1672-8241-4dbf-92de-2ba0d00e33ce,IP:20,
+	URL:0,TC:0,Content:-25,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTI
+	ON:release,TS:-5
+X-CID-INFO: VERSION:1.3.19,REQID:b57e1672-8241-4dbf-92de-2ba0d00e33ce,IP:20,UR
+	L:0,TC:0,Content:-25,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION
+	:release,TS:-5
+X-CID-META: VersionHash:7db8b62,CLOUDID:270feb8e24ea1458911a848e653a06db,BulkI
+	D:261228171512EOB7UDYN,BulkQuantity:0,SF:17|19|66|78|102|127|136|153|850|8
+	65|898,TC:nil,Content:0|15|50|99,EDM:-3|-100,IP:-2,URL:99|1,File:nil,RT:ni
+	l,Bulk:nil,QS:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,
+	BRR:0,BRE:0,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR,TF_CID_SPAM_FAS,TF_CID_SPAM_FSD,TF_CID_SPAM_ULS
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: 2d2cb9f2029f11f29a56ed5b684f684d-20261228
+X-User: zhangminghui01@kylinos.cn
+Received: from localhost.localdomain [(114.244.3.119)] by mailgw.kylinos.cn
+	(envelope-from <zhangminghui01@kylinos.cn>)
+	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
+	with ESMTP id 921547738; Mon, 28 Dec 2026 17:15:08 +0800
+From: Minghui Zhang <zhangminghui01@kylinos.cn>
+To: Matthieu Baerts <matttbe@kernel.org>,
+	Mat Martineau <martineau@kernel.org>,
+	Geliang Tang <geliang@kernel.org>
+Cc: Minghui Zhang <zhangminghui01@kylinos.cn>,
+	mptcp@lists.linux.dev,
+	stable@vger.kernel.org,
+	Sashiko <sashiko-bot@kernel.org>
+Subject: [PATCH mptcp-net] mptcp: reset sendmsg info when switching subflows
+Date: Mon, 28 Dec 2026 17:15:07 +0800
+Message-Id: <20261228091507.92230-1-zhangminghui01@kylinos.cn>
+X-Mailer: git-send-email 2.25.1
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -99,61 +83,47 @@ List-Unsubscribe: <mailto:mptcp+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
 
-Hi Luciano,
+__mptcp_push_pending() shares one mptcp_sendmsg_info for all subflows.
+mptcp_sendmsg_frag() updates mss_now and size_goal only after the
+__tcp_can_send() check. If the next subflow is no longer sendable, it
+returns -EAGAIN before that update. mptcp_push_release() can then call
+tcp_push() with the previous subflow's MSS and size goal.
 
-Thank you for your modifications, that's great!
+Clear mss_now and size_goal after releasing the previous subflow and
+before locking the new one. mptcp_push_release() skips tcp_push() when
+mss_now is 0, so the cleared values are safe. This guard is from
+commit 42064de57fb8 ("mptcp: close race between scheduler and state
+change").
 
-Our CI did some validations and here is its report:
+Found by Sashiko AI review and confirmed by code inspection. Not
+triggered at runtime; no reproducer. Compile-tested only with arm64
+defconfig (CONFIG_MPTCP=y, GCC 10, W=1).
 
-- KVM Validation: normal (except selftest_mptcp_join): Success! =E2=9C=85
-- KVM Validation: normal (only selftest_mptcp_join): Success! =E2=9C=85
-- KVM Validation: debug (except selftest_mptcp_join): Success! =E2=9C=85
-- KVM Validation: debug (only selftest_mptcp_join): Success! =E2=9C=85
-- KVM Validation: btf-normal (only bpftest_all): Success! =E2=9C=85
-- KVM Validation: btf-debug (only bpftest_all): Success! =E2=9C=85
-- Perf: Unstable: regression:sched-baseline(2) regression:sched-bbr(5) =
-regression:sched-serverlim(3) regression:sched-weak-secondary(5) =
-validation:sched-loss(2) =E2=9A=A0=EF=B8=8F  (3 improvements, 129 new =
-outliers to review)
-- Task: https://github.com/multipath-tcp/mptcp_net-next=
-/actions/runs/52177025367
+Fixes: c886d70286bf ("mptcp: do not queue data on closed subflows")
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Link: https://lore.kernel.org/all/sashiko-outbox-213616@kernel.org/
+Cc: stable@vger.kernel.org
+Signed-off-by: Minghui Zhang <zhangminghui01@kylinos.cn>
+---
+ net/mptcp/protocol.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-Initiator: Patchew Applier
-Commits: https://github.com/multipath-tcp/mptcp_net-next/commits/34b9f758ec=
-75
-Patchwork: https://patchwork.kernel.org/project/mptcp/list/?=
-series=3D1254930
+diff --git a/net/mptcp/protocol.c b/net/mptcp/protocol.c
+index 5a138c81654e..761e489c3b61 100644
+--- a/net/mptcp/protocol.c
++++ b/net/mptcp/protocol.c
+@@ -1849,6 +1849,9 @@ void __mptcp_push_pending(struct sock *sk, unsigned int flags)
+ 					if (prev_ssk)
+ 						mptcp_push_release(prev_ssk, &info);
+ 
++					info.mss_now = 0;
++					info.size_goal = 0;
++
+ 					/* Need to lock the new subflow only if different
+ 					 * from the previous one, otherwise we are still
+ 					 * helding the relevant lock
+-- 
+2.25.1
 
-
-If there are some issues, you can reproduce them using =
-the same environment as
-the one used by the CI thanks to a docker image, e.=
-g.:
-
-    $ cd [kernel source code]
-    $ docker run -v "${PWD}:${PWD}:rw" =
--w "${PWD}" --privileged --rm -it \
-        --pull always =
-mptcp/mptcp-upstream-virtme-docker:latest \
-        auto-normal
-
-For more details:
-
-    https://github.com/multipath-tcp/mptcp-upstream-virt=
-me-docker
-
-
-Please note that despite all the efforts that have been already=
- done to have a
-stable tests suite when executed on a public CI like here, =
-it is possible some
-reported issues are not due to your modifications. =
-Still, do not hesitate to
-help us improve that ;-)
-
-Cheers,
-MPTCP GH Action bot
-Bot operated by Matthieu Baerts (NGI0 =
-Core)
