@@ -1,47 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798485694;
-	b=zKfyTQfzglQOrpC0aIr33RYqdtGRdMOS4OrBQtyWixTBIPSofr8C0UfqY2Qc6xipmQg7
-	 VN+cT/e7CEGQi0FQoh/wr+ovjZKqfdcXiUqDQGCRhE9Z5X+jOifjarsz6lknwCPwsnwD5
-	 07IcwMcoEpnhVBLlxJHVi9NDouOL3d5k1OEYnTC807bbFSyDNMBiJGt1HMI5uXHqFeI5K
-	 4FHUHcrgODJN/sqQV9ilg+0CuMCq8S/awaB9ZhG0Z9K1Mds95kDDPZKhaYEvaVLjNlynr
-	 +4pYK4+4hJOEBZnMx79XW2+IFvFMMdwW8HaRNxR4CiFHeEC1Gm2m8dQBhX1dso7bLcw==
+	t=1798485712;
+	b=dOvGLSLqOeMkxAX3EMNEWm8fyLII4k8T5uUZqsPIVjYT9SWTiQc76LD55yDc5gP7Hhoj
+	 0ZhLep8RMQYwoj9EDm4Gw3E9moTYjwoGGulss+Y9KMZU7yMiB/7PxFn0ha9FW8tZTsHEa
+	 vYZB4qu1xSZcv+GW+ejY3Dxf2G/3bc1RzarM7Uf5X2ENJwPaL/ypfzN9ZXp6QZzdF3L87
+	 8khRWcBxDTbTvk+Ox7bR/H+IyuusoUcCUe00GK9vfhJ1f5RhBHG8oa5MKHtipQNLOrOZQ
+	 Ocs5lin1HX3v5u+WsPSJhIMqSkN5EH4xB0rIZvkdjqwUZ8fbuuY8mAyO8/0taZ59opg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798485694;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:Content-Language:To:References:From:Cc:Autocrypt:Organization:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=Hd9Y3tN0doyUEgN2rrZMKjPT0vm1PG5Oh5NSfvi/M6M=;
-	b=mbRD+FIImOs3ESwnExt2+zghUqI2BNrS8KBzcbhTL9E8eeIC6nkS/6zPxJ76OCt/SNOM
-	 nqGb8nNeRa3tdh3TaBpku+78SWNu8nbC039isyXwrJlpv6lcIztSsx5GNOYGn9LADnLqu
-	 Kk1LJb5UjVBlMXvzlvFArsafAksPoAF4mPWCBvB2j1Wlr8rs40Ip24Qtjl2i8joUc//4T
-	 Zhmuhgs/ecxCGwOX05qAOSn/Y39ntnis++7RHpw5tFGAuorJ7WvKF8f193xnq6G288if2
-	 JwzsKfKkYiGZ0E7TJp2cf3tDWhFt3JbOej3WYQ8FRrq2FJra3wnQGJOf/udErxIxHew==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798485712;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=VVM75Bii3GF7X0pg+OIbu2fNUHIhFn/nLMlatQeTBmc=;
+	b=PYDHOKJqoZIvhP06KmhFaQfAA+A4EpY589LrIXpf2V6VVRen3mRFdHSKvshbnAbe+rPt
+	 1o4JPQMCpFqG1uXgD14Q4oAcRxcvEYwqXsTJTEmr6+KdBLLOg4mPz2w8kXh50Ry+ZQhHw
+	 uXPSPdt0wKWE7Eax3GUjzYCfSVk4w38kWg+wj83c5YVZ7u/KjzsjLDrAQVFYzcyoI6C2A
+	 3+zhM/Wor34KbbOPEKs5kkXLFxz/lFXe2Kx6OZWQTmuTcfGEjLSfkZ38J5dFvZ4siU6W7
+	 VZ9EEqcwrb4UcKbwnHrw81Xdpz4YrJVswVxca7fNtxNaNEyfMIQMD8Yc3c/1v5GqRLQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jG5+1mkv;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VCammigY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D06AA606A31F
-	for <mptcp@lists.linux.dev>; Mon, 28 Dec 2026 19:21:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B171D606A31F
+	for <mptcp@lists.linux.dev>; Mon, 28 Dec 2026 19:21:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jG5+1mkv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 849591F000D9;
-	Mon, 28 Dec 2026 19:21:33 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VCammigY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7BCE81F000DA;
+	Mon, 28 Dec 2026 19:21:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798485694;
-	bh=Hd9Y3tN0doyUEgN2rrZMKjPT0vm1PG5Oh5NSfvi/M6M=;
-	h=Date:Subject:To:References:From:Cc:In-Reply-To;
-	b=jG5+1mkvebS6k+LRRYha8jT/Dh7phynXBjqF/yXw6ovBXNwH8DLqmub9p51yjcr/S
-	 54AxF6+hjhux4ZtLhQy3lJXIpg2lkwjEdH4Ju2qemvZtp4OJAA1RjF9Rrc3GNzyvya
-	 eui0Y80yhwJeGDI4e5c9j7IN3NWAjVhtHTPIr4cgdAvPA/S8I5rYoi/EZRAMiKgybT
-	 QNgA9cTmOeYYmD8KsvCSK4l6bB3UQtEer+HAw5giyGTh/bP05K6FUdIULCOdbKTe4p
-	 30JRUiTaR+kPXpoDTZvNEabck7IMwyLTjq14Lq2oMSWC65ZiRcQ8dc8hJpw7RBvkBl
-	 XGcOnmJwt3omQ==
-Message-ID: <21cfc1d6-1c22-4d80-ba49-6073798b19bc@kernel.org>
-Date: Mon, 28 Dec 2026 20:21:31 +0100
+	s=k20260515; t=1798485712;
+	bh=VVM75Bii3GF7X0pg+OIbu2fNUHIhFn/nLMlatQeTBmc=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=VCammigYTUlxU/jeLG096yUuPlHq0/s+t8csOW6H0/MSm9DKDlFuTpC+0WhUjgTA0
+	 75Lqyul4e8iv+YnOtSoxTxXgcaIJ0tE9hHceYVo4KYoDtH1/SyjJNERF3OUdRoqLDe
+	 gEnB9CKl7XIZbHApMEOLHaCdiJGJe57dFz8vV5dKDIcCYKY1K+tw/Kj6LeKI5ZNUOB
+	 7jUCWZrr/TNRm6lvovL48LifUXpO2NRWpppMBFj8oUE5cXsHELlzpk4uI4J6ruFTNQ
+	 B5nOtBquZVPA1XV9ImyL+XcNLVcIRpxc5NQc9rFSpGNdFbzitsQNJEk/W/hj2QIBLv
+	 WV3fEXV+fpsrA==
+Message-ID: <sashiko-outbox-290754@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH mptcp-net 3/4] mptcp: fix SO_RCVLOWAT hangs with small
+ skbs
+Reply-To: sashiko-reviews@lists.linux.dev
+To: =?utf-8?b?TWF0dGhpZXUgQmFlcnRzIChOR0kwKQ==?= <matttbe@kernel.org>, "MPTCP
+ Linux" <mptcp@lists.linux.dev>
+In-Reply-To: <20261228-mptcp-rcv-small-skbs-v1-3-1975cdfb2435@kernel.org>
+References: <20261228-mptcp-rcv-small-skbs-v1-0-1975cdfb2435@kernel.org>
+ <20261228-mptcp-rcv-small-skbs-v1-3-1975cdfb2435@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -51,164 +61,87 @@ List-Unsubscribe: <mailto:mptcp+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird Beta
-Subject: Re: [PATCH mptcp-next] mptcp: apply cgroup sock_create settings to
- the first subflow
-Content-Language: fr
-To: Hungyu Lin <dennylin0707@gmail.com>
-References: <20261226011200.12888-1-dennylin0707@gmail.com>
-From: Matthieu Baerts <matttbe@kernel.org>
-Cc: mptcp@lists.linux.dev
-Autocrypt: addr=matttbe@kernel.org; keydata=
- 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
- lzVbFe7fduHbABmYz9cefQpO7wDE/Q==
-Organization: NGI0 Core
-In-Reply-To: <20261226011200.12888-1-dennylin0707@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Date: Mon, 28 Dec 2026 19:21:52 +0000
 
-Hi Hungyu,
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] mptcp: mptcp_epollin_ready() misses closed initial window
+  before first DSS ACK
+- [Medium] mptcp: mptcp_epollin_ready() misses rcv_wscale zero-window
+  and sub-MSS stalls
+--
 
-On 26/12/2026 02:12, Hungyu Lin wrote:
-> "ip vrf exec" attaches a BPF_CGROUP_INET_SOCK_CREATE program that binds
-> each new AF_INET and AF_INET6 socket to the VRF device. Such a program
-> can also set the mark and the priority. It is not run for kernel sockets,
-> so with MPTCP it only changes the MPTCP socket, and not the first
-> subflow, created later with sock_create_kern(). Nothing fixes this up
-> afterwards, unless an option like SO_KEEPALIVE was set before: the
-> options are copied only if setsockopt_seq differs, and it starts at 0 on
-> both sides.
+commit 1ae6cb16f57f2701779f4d2abe2d8298a9dfabfa
+Author: Matthieu Baerts (NGI0) <matttbe@kernel.org>
 
-Thank you for the patch, good catch! I can reproduce the issue with
-"ip vrf exec", with IPv4 and IPv6, and your patch fixes it: MPTCP then
-behaves like TCP.
+mptcp: fix SO_RCVLOWAT hangs with small skbs
 
-The code looks good to me. Sashiko reviews suggested forcing a sync of
-all the options instead, but I prefer your version: a sync would also
-set the congestion control of the listening sockets, and the connections
-they accept would then ignore a later change of the default one.
+This commit updates mptcp_epollin_ready() to also wake up readers when
+tcp_rmem_pressure() is true or when msk->ack_seq equals msk->rcv_wnd_sent.
 
-I only have small comments. Do you mind sending a v2, please?
+> diff --git a/net/mptcp/protocol.h b/net/mptcp/protocol.h
+> index 0c41ebb0e402a..beab71c957a4b 100644
+> --- a/net/mptcp/protocol.h
+> +++ b/net/mptcp/protocol.h
+> @@ -911,16 +911,15 @@ static inline u64 mptcp_data_avail(const struct mpt=
+cp_sock *msk)
+> =20
+>  static inline bool mptcp_epollin_ready(const struct sock *sk)
+>  {
+> -	u64 data_avail =3D mptcp_data_avail(mptcp_sk(sk));
+> +	const struct mptcp_sock *msk =3D mptcp_sk(sk);
+> +	u64 data_avail =3D mptcp_data_avail(msk);
+> =20
+>  	if (!data_avail)
+>  		return false;
+> =20
+> -	/* mptcp doesn't have to deal with small skbs in the receive queue,
+> -	 * as it can always coalesce them
+> -	 */
+> -	return (data_avail >=3D sk->sk_rcvlowat) ||
+> -		tcp_under_memory_pressure(sk);
+> +	/* Or no more data can come: buffer almost full, or closed window */
+> +	return data_avail >=3D sk->sk_rcvlowat || tcp_rmem_pressure(sk) ||
+> +	       READ_ONCE(msk->ack_seq) =3D=3D atomic64_read(&msk->rcv_wnd_sent);
+>  }
 
-- This is a fix for an issue that is easy to reproduce: can you please
-  use the "mptcp-net" prefix, instead of "mptcp-next"?
+[Severity: Medium]
+Can the exact equality check on msk->ack_seq and msk->rcv_wnd_sent miss a
+closed window on the initial data flight before the first DSS ACK is sent?
 
-- Can you add in the commit message how you found this issue, and if you
-  managed to reproduce it?
+subflow_set_remote_key() initializes both msk->ack_seq and msk->rcv_wnd_sent
+to subflow->iasn, without accounting for the initial TCP window advertised
+in SYN or SYN-ACK.  Because mptcp_set_rwin() is only called for DSS packets
+and not MPC handshake packets, msk->rcv_wnd_sent stays at subflow->iasn.
 
-> A process without any privilege, started with "ip vrf exec red", can then
-> use IPPROTO_MPTCP to connect to a host that is not reachable from this
-> VRF. And by default, an MPTCP listener on the wildcard address started
-> there accepts connections from the default VRF instead of its own. Go
-> servers are affected: Go listens with MPTCP by default since version
-> 1.24.
+When initial peer data arrives, tcp_rcv_established() runs tcp_data_queue()
+before tcp_ack_snd_check().  mptcp_data_ready() advances msk->ack_seq past
+msk->rcv_wnd_sent, so mptcp_epollin_ready() sees ack_seq > rcv_wnd_sent and
+skips sk->sk_data_ready(sk) when tcp_rmem_pressure(sk) is false.
 
-Can you also mention the errors that users are likely to see first? With
-"ip vrf exec red", connect() to a host of this VRF fails, e.g. with
-"Network is unreachable", and the same port cannot be used by servers in
-two different VRFs: "Address already in use".
+tcp_ack_snd_check() then calls mptcp_set_rwin(), which updates
+msk->rcv_wnd_sent to ack_seq and advertises a zero window if the initial
+window is full (for example with a small SO_RCVBUF), without waking the
+reader.  The peer stops sending while the SO_RCVLOWAT reader hangs.
 
-> When a subflow is created, copy the three fields that such a program can
-> write directly.
+[Severity: Medium]
+Does exact byte equality also miss a zero wire window caused by rcv_wscale
+truncation, as well as sub-MSS remaining windows?
 
-Since v6.19, with commit 5ed17896a09e ("bpf: Support bpf_setsockopt()
-for BPF_CGROUP_INET_SOCK_CREATE."), such a program can also set socket
-options, and these are still not applied to the first subflow. This is a
-different issue, no need to fix it here, but can you please mention this
-limitation + it can be fixed later on? (mostly to please Sashiko)
+In mptcp_set_rwin(), the raise_win path keeps msk->rcv_wnd_sent ahead of
+msk->ack_seq and shifts new_win right by tp->rx_opt.rcv_wscale without
+rounding up.  When 0 < rcv_wnd_sent - ack_seq < (1 << rcv_wscale),
+th->window is 0 on the wire while msk->ack_seq !=3D msk->rcv_wnd_sent.
 
-> The device of additional subflows is still the one given
-> by the path manager.
+mptcp_epollin_ready() then returns false if tcp_rmem_pressure(sk) is not
+set, leaving the peer in exponential zero-window probe backoff and stalling
+the SO_RCVLOWAT reader.
 
-Indeed, and if it doesn't give any, these subflows are not bound to the
-VRF. That's not new, and it can be handled separately: Geliang already
-sent a patch for that:
+Even with a non-zero wire window (for example when tcp_select_window()
+aligns cur_win up to 1 << rcv_wscale), a peer with MSS-sized segments stops
+sending in tcp_write_xmit() once the remaining window drops below mss_now,
+which exact equality misses unlike TCP's check against icsk_ack.rcv_mss.
 
-https://lore.kernel.org/mptcp/4adf96455e63a35be3228434cfe2ba79ea99bcb0.1792470313.git.tanggeliang@kylinos.cn/
-
-> Note for the backports: from v5.9 to v6.3, the first subflow is created
-> before the program runs, so a different fix is needed.
-
-Thank you for having checked that!
-
-> Fixes: 2303f994b3e1 ("mptcp: Associate MPTCP context with TCP socket")
-> Signed-off-by: Hungyu Lin <dennylin0707@gmail.com>
-> ---
->  net/mptcp/subflow.c | 4 ++++
->  1 file changed, 4 insertions(+)
-> 
-> diff --git a/net/mptcp/subflow.c b/net/mptcp/subflow.c
-> index 0352a7ea8960..170e5519bcc6 100644
-> --- a/net/mptcp/subflow.c
-> +++ b/net/mptcp/subflow.c
-> @@ -1907,6 +1907,10 @@ int mptcp_subflow_create_socket(struct sock *sk, unsigned short family,
->  	/* the newly created socket has to be in the same cgroup as its parent */
->  	mptcp_attach_cgroup(sk, sf->sk);
->  
-> +	sf->sk->sk_bound_dev_if = sk->sk_bound_dev_if;
-> +	sf->sk->sk_priority = sk->sk_priority;
-> +	sf->sk->sk_mark = sk->sk_mark;
-
-mptcp_sockopt_sync_locked(), called a few lines below, can also copy
-these fields. Can you then add a short comment here to explain why this
-is needed? For example:
-
- /* cgroup sock_create progs set them without updating setsockopt_seq */
-
-While at it, can you please use READ_ONCE() for sk->sk_priority?
-SO_PRIORITY modifies it without holding the socket lock.
-
-You can ignore the other comments from the AI reviews: they are about
-issues that were already there before your patch. (I already have a fix
-for the priority overwritten when setting the TOS.)
-
-If you have time, a small test would be nice to avoid regressions, in a
-second patch: maybe in the BPF selftests (prog_tests/mptcp.c), with a
-"cgroup/sock_create" program setting the mark, and checking that the
-first subflow has it. But only if it is small, and as a separate patch.
-
-Cheers,
-Matt
--- 
-Sponsored by the NGI0 Core fund.
-
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261228-mptcp-rcv-=
+small-skbs-v1-0-1975cdfb2435@kernel.org?part=3D3
