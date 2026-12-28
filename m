@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798485988;
-	b=sqdQ++0JK2gLuqNL1OK37RgXzB0NAmfQ3OLZfTTtlWveUcxP99vicQGk18NSOJ37n5zC
-	 TWwaiaYNatuXrdYhibFE5Hf6zwtLA9ZmLyUAqmVTxxJvBiEEjPyB69kz1Ddqch7WTxGeF
-	 kVOgaNrWMiPd863CmmPb70Si/Kz8niGL7G/XrgWQz/7SG4yEar77avTXdmN+HPbcdjS9u
-	 Oou+skhjjD684JTnyqs1uB4U1+EPDw4srbD1jzSjVsIbI1XWGjdsB/n0uC2KCjFpQfWK0
-	 VO+cGOr4t3Np+oRlc296gUzzJYeGM6IEu7pIQNOedM9qtOXlIlQKWN4k0Xo+UvTWlmA==
+	t=1798485989;
+	b=ay//5oOkMyvHaqivDii3U+SVoczYsAkyDAJH20lJtCGljPT/oRDPgW2KR0E7Y/e/KwxB
+	 sDLi0jbVh6FPAZOZQC752DnnZQlVh7k4jy3f0lx3xi8a20vIqLTefq6dlsYufACjIfa16
+	 8Qxk7sbAAVvF8qTLyer1YPBo8vb4FvAIg38duzGPzPtJJmtEEOZpmuBmXVLDcQy8FTgNc
+	 hFrH6XQRXAqtMzVUgmv/9d6vt7NJHXzL8dUwQNvqEtLBQa9oDuzGnthyDmMe6CP+TzLDh
+	 e1pSRoiVpLMUG4dkM+FZMUdjNmalh4GdZg+KPpv5rQ+Iv2QDGqdZEoEu83TJAlPo4pA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798485988;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798485989;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=JnOMJkgwRMJ6V1SjYKB/vKBRq7s4CG+L+CBsbfEJmtA=;
-	b=iX7Z2JGowXHo0eL6CXFdad6/3qbdXr3d+Br9xz3v+WpiLDTvW2iB0ZHeIrSfpYFMges2
-	 AjDpwNG4Po5ho87CCVAP1aIujSw3RmOXtGEXFd1gKUeQ1PIWGnUt8RW5rEqXSiwHxVPlV
-	 EJ3M7j3n0wAeW/UKaxKK7Fh85AZs8EHkKY/dGCJ7eqnUHBU7UsfdGbTEj2rbeDWgyAs3Y
-	 PM3C66HhiudHLD3oRMoMEe9ayZDGUCy8nzn2WUNiZ/NVvDDguy/E9jwcCQ9BMe514LDiD
-	 eMdTCEHNoST1TiwD+86HWdlrRIUUnnoD0rmndvyl3hgVnZDr6ERlM13udy14PhZyG4A==
+	bh=ZsfDOPiHY3oMei2Dq4ij7KfndkXujgp1ZB5LNZPiYNw=;
+	b=mTf4U5nnGHsCz0k15AUeuk6s0dMAUQcShsx8HJNfIx8IMjgeoaYVW1zCGqQ215NIpHZp
+	 k7jVxC0tGRmD3OXJzq0RjUCYtFannqwYgq+A/6SwgdlKzJ8TQVgDqwt2mhAvLqZz52y+7
+	 SAC6d3GTfZq3YGHjoXE/H4Ubs1LDqt4tTEytEODq2kB+poDSDkjBhAsKU8k7I5mwZclT2
+	 cQjOym76COFH0vVtFuuiRoCmreJvVaaocB/eSm2TRokp1iiTjqXXvmlRGUgUBRFruaIti
+	 2UAuRg1DqvzS7ARcfyt8HnkY9NKVtAL1rH63ez7ktzEWvji/0UcNGtGBnKmAbo2kaLA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lweo6wk9;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FOAUjSj2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FB97606A31F
-	for <mptcp@lists.linux.dev>; Mon, 28 Dec 2026 19:26:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1528A606A31F
+	for <mptcp@lists.linux.dev>; Mon, 28 Dec 2026 19:26:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lweo6wk9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AF86D1F000DB;
-	Mon, 28 Dec 2026 19:26:27 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FOAUjSj2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 815F11F000DC;
+	Mon, 28 Dec 2026 19:26:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1798485988;
-	bh=JnOMJkgwRMJ6V1SjYKB/vKBRq7s4CG+L+CBsbfEJmtA=;
+	bh=ZsfDOPiHY3oMei2Dq4ij7KfndkXujgp1ZB5LNZPiYNw=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=Lweo6wk9aitIWj9k0fVTZgUTh5hY2jz3LszExgkoiy+k31Yz5PF1YBvfIzOCxMzJX
-	 1RqKtaOrIvKzDvMG2RdHWHdE+zF8wH3ZnjP39RUielNjPj2Hs2xEcyMd6CwHoGKGeZ
-	 m+L3dGYi7SqncP5tPCgq3F4zf8w1FVjAgwtxxvG2L8ZMrhXSGEYf2uk/8/q9qG6KAb
-	 kLgW6Bm29K7GQ+L+X5/irwoNz+ivbhNVT9kr+HI9fCOnd2dlwlCdnJY+ZPj1W1pk+8
-	 0e43KWqA3CPKokGkTOU6e29l4TjLblk76OCiConG+AzGwBs6mshBxg8kig+pQsQR5F
-	 F4JgaaS+CL6Lw==
+	b=FOAUjSj2Ywt+eXf0q3qr0Qg/tLjuv0JiIBv6b7P0cesIQvQuPLo+n/z49fv3NLHQ6
+	 xlGHb7jJMsKg9vzfn/WfuDDDejkNZQEu4IMTHNQJcytKId76W7wDkOxN5CyJVaTqcq
+	 IrHPNy0seL38Gc8Q9QvT9QSisBRettJ5ZgLElOxrZCsqEFtfqsduAo9nXqrtzpkH+f
+	 dFL0Sv8PcTYOavWtHqVp9uHQDkA7g+RYJDXmihklvqvEueErxUutJMhAPzM3xYok18
+	 OpPI43lv4luKmaXCqLTwE8aUdBrgbeICDLHae1P7F6RlrxnBS3VbC/GtbaqcqqD2fF
+	 v1polJMt4jNTw==
 From: "Matthieu Baerts (NGI0)" <matttbe@kernel.org>
-Date: Mon, 28 Dec 2026 20:25:45 +0100
-Subject: [PATCH mptcp-net v4 03/19] tcp: ulp: deny espintcp on a former
+Date: Mon, 28 Dec 2026 20:25:46 +0100
+Subject: [PATCH mptcp-net v4 04/19] tcp: fix torn CC ops when cloning a
  listener
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
@@ -55,89 +55,79 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261228-mptcp-cmason-fixes-extract1-v4-3-de3bfa0879d9@kernel.org>
+Message-Id: <20261228-mptcp-cmason-fixes-extract1-v4-4-de3bfa0879d9@kernel.org>
 References: <20261228-mptcp-cmason-fixes-extract1-v4-0-de3bfa0879d9@kernel.org>
 In-Reply-To: <20261228-mptcp-cmason-fixes-extract1-v4-0-de3bfa0879d9@kernel.org>
 To: MPTCP Linux <mptcp@lists.linux.dev>
 Cc: "Matthieu Baerts (NGI0)" <matttbe@kernel.org>
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2888; i=matttbe@kernel.org;
- h=from:subject:message-id; bh=lCLwfgugnanbj3tPFNA1ne+FbMItsQXs9VqCTe67jYI=;
- b=owGbwMvMwCVWo/Th0Gd3rumMp9WSGLKNtl9ZUfjKZFVymriAMfOaGsZZTV+rty0ptfy1t7i6s
- oP/lVlcRykLgxgXg6yYIot0W2T+zOdVvCVefhYwc1iZQIYwcHEKwES+LmT4zX6zae6z1//SLZJd
- N+kn+t66ylW88U/W5dSeEqHlS2qLXzL8M9sgdiGh+l1pQavzdIuVD0te2HCdf8TVxLUtuobhRE0
- MKwA=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2622; i=matttbe@kernel.org;
+ h=from:subject:message-id; bh=JgQelCBQfqWl8w86xlQDGU6glybqlP+OW7+s4onPJKQ=;
+ b=owGbwMvMwCVWo/Th0Gd3rumMp9WSGLKNtl8Re+z75uWhhNoZ/Gn7Oaec4opPbFayPGlwWGXCL
+ wnn37PPdpSyMIhxMciKKbJIt0Xmz3xexVvi5WcBM4eVCWQIAxenAEyEqYmR4dIOt7BXAfdM8yVr
+ otgyF/64rrSEYWnUJL5rM+Z28QofmMvIMIkz0mUt143ZJ61sT3OGPgvftnHnkxPzn6TNXlOc9nv
+ THh4A
 X-Developer-Key: i=matttbe@kernel.org; a=openpgp;
  fpr=E8CB85F76877057A6E27F77AF6B7824F4269A073
 
-When accepting a connection, the listener is cloned without its lock: it
-can be shut down at the same time, then get the espintcp ULP, which is
-refused with a listener, while it is still being copied.
+A listener is cloned without its lock when accepting a connection. Its
+congestion control can then be changed during the copy: the new socket
+can get one half of the pointer to the previous ops, and the other half
+from the new one. The kernel then crashes when using it.
 
-If this ULP is set before the copy, the kernel crashes when trying to
-clone it, as this is not supported. If it is still being initialised,
-the new socket gets its context and its destructor, but not its ops:
-this context is then freed with this new socket, while the former
-listener still uses it.
+The ops from the kernel image and its modules usually have the same
+upper half: this should only happen when switching from or to a BPF one,
+allocated dynamically.
 
-As done in commit 8cc3aef0cb19 ("tcp: Do not allow buggy transitions
-between ehash and lhash2."), deny this transition. It is useless: a
-former listener can no longer be connected, nor listen again with such a
-ULP. The error is the same as with a listener. The other ULP that cannot
-be cloned, tls, was already refused in both cases.
+To fix this, read this pointer from the listener again, in one go.
 
-This issue was found by an AI code review agent (Clashiko), while
-reviewing the previous commit. It has been reproduced with a debug patch
-adding delays before the copy, and at the end of the initialisation, to
-widen the race windows:
+This issue has been found by an AI code review agent (Clashiko), while
+reviewing a similar fix for the ULP ops, and confirmed with a debug
+patch registering a congestion control allocated dynamically, as with
+BPF. A listener was switching between it and Reno in a loop, while
+clients were connecting to it:
 
-  BUG: kernel NULL pointer dereference, address: 0000000000000000
-  RIP: 0010:0x0
+  BUG: unable to handle page fault for address: ffffffff02992af0
+  Oops: Oops: 0000 [#1] SMP NOPTI
+  RIP: 0010:tcp_ca_openreq_child (include/linux/bpf.h:2497 net/ipv4/tcp_minisocks.c:524)
   Call Trace:
    <IRQ>
-   inet_csk_clone_lock (net/ipv4/inet_connection_sock.c:1204 net/ipv4/inet_connection_sock.c:1276)
-   tcp_create_openreq_child (net/ipv4/tcp_minisocks.c:557)
-   tcp_v4_syn_recv_sock (net/ipv4/tcp_ipv4.c:1750)
+   tcp_v4_syn_recv_sock (net/ipv4/tcp_ipv4.c:1781)
    tcp_check_req (net/ipv4/tcp_minisocks.c:942)
-   tcp_v4_rcv (net/ipv4/tcp_ipv4.c:2238)
+   tcp_v4_rcv (net/ipv4/tcp_ipv4.c:2228)
+   ip_protocol_deliver_rcu (net/ipv4/ip_input.c:207 (discriminator 2))
    (...)
 
-Or, in the second case:
+Note for the backports: before commit 55250b83b02a ("inet: reduce
+inet_csk_clone_lock() indent level"), in v6.15, this code was in a
+nested block: the new lines have to be added just after the call to
+inet_sk_set_state(), with one more tab.
 
-  BUG: KFENCE: use-after-free write in strp_stop+0x2b/0x50
-  BUG: KFENCE: invalid free in __sk_destruct+0x76/0x670
-
-Note for the backports: this depends on the commit mentioned above, for
-unhashed_state. It is not in v5.15 and older versions.
-
-Fixes: e27cca96cd68 ("xfrm: add espintcp (RFC 8229)")
+Fixes: 0baf26b0fcd7 ("bpf: tcp: Support tcp_congestion_ops in bpf")
 Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
 ---
-v3: new, for an issue spotted by Clashiko
-
-Note (Clashiko): a socket does not support the zerocopy with io_uring
-any more after a refused ULP. This is not new, and fixed by a patch for
-mptcp-next: "tcp: ulp: keep zerocopy after a refused ULP".
+Changes in v4: commit msg: explicit note for the backports, and no more
+    references to the previous commit, which is now another one.
+    (Clashiko, Sashiko)
+v2: new, for an issue spotted by Clashiko
 ---
- net/ipv4/tcp_ulp.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ net/ipv4/inet_connection_sock.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/net/ipv4/tcp_ulp.c b/net/ipv4/tcp_ulp.c
-index 8bc0ec5b8a83..3c9f4fefca12 100644
---- a/net/ipv4/tcp_ulp.c
-+++ b/net/ipv4/tcp_ulp.c
-@@ -144,8 +144,10 @@ static int __tcp_set_ulp(struct sock *sk, const struct tcp_ulp_ops *ulp_ops)
- 	if (sk->sk_socket)
- 		clear_bit(SOCK_SUPPORT_ZC, &sk->sk_socket->flags);
+diff --git a/net/ipv4/inet_connection_sock.c b/net/ipv4/inet_connection_sock.c
+index d4185f561d3b..07bc242c8833 100644
+--- a/net/ipv4/inet_connection_sock.c
++++ b/net/ipv4/inet_connection_sock.c
+@@ -1267,6 +1267,9 @@ struct sock *inet_csk_clone_lock(const struct sock *sk,
+ 	newicsk->unhashed_state = 0;
+ 	inet_sk_set_state(newsk, TCP_SYN_RECV);
  
-+	/* a former listener might still be being cloned, without its lock */
- 	err = -ENOTCONN;
--	if (!ulp_ops->clone && sk->sk_state == TCP_LISTEN)
-+	if (!ulp_ops->clone &&
-+	    (sk->sk_state == TCP_LISTEN || icsk->unhashed_state == TCP_LISTEN))
- 		goto out_err;
- 
- 	err = ulp_ops->init(sk);
++	/* the CC of the listener might have been changed during the copy */
++	newicsk->icsk_ca_ops = READ_ONCE(inet_csk(sk)->icsk_ca_ops);
++
+ 	/* a closing listener might have cleared its ops during the copy */
+ 	if (newicsk->icsk_ulp_ops)
+ 		newicsk->icsk_ulp_ops = READ_ONCE(inet_csk(sk)->icsk_ulp_ops);
 
 -- 
 2.55.0
