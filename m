@@ -1,49 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798486002;
-	b=HspnhaaAiQDnBkKR9hGpNa9cZ9O0+3Boi+Hwg5zyD7Zmzw/tSzsCDK8prUxBW/khY1Zy
-	 kiRiP3i2hE/+WCP4kF/hIOV2jp2f42sMpV1jDPXpw8WeQ1AToNOqETzivQfWm7jFeZtiu
-	 Lv4VLiVS40KYPnJGpuzAWPxNwrBmwf5gt1qEB1rtbSIDOFtoq+R69FPdY4S6pwHr8kAqt
-	 Wl3i54ZeeZdIzWcKVApofgb22Jkiuw788Wl9JIIBr+CIVg8txQ5vryJmW6bGoXMk7N4o1
-	 zWJEsOLeuW8T+D23ncBUl2IaWKF6lAIXvd3DqpzZNqLrihy7F6zyIkc3vFVbgVPO7MQ==
+	t=1798486952;
+	b=pCmc58NJ3pNKoLFTUEifjR/I9uagjl59kCpZMAwapAvPyZU1Xfs45btG8SC16zMbIRJA
+	 z1zWQ0o7KlUvLjCmxJMT6kpWqBpcP16rFtsElAoKODNaAZlSk7XBjqO8Eb1ado5yt6W3x
+	 j1DRGaKFfAYcn5WsstXVw6YcAIJCWmUY6PAP+n52P8mEveLkGskNdXK8kzL5myGhiZDsA
+	 qWat4H88CdpBWqhJWhAKrgVKWMYi+MCdAqlgnJ2jPa1mZgHYcqmnZ8v8b3r95kTP7qR6h
+	 2K6AZ8GzxkWnP/9NYTTSBy+e06B8CJVc1QWUg4hHNL6CFJZwAOqHYgvubBWLukPUjzA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798486002;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=dfuPH5b+lKvKtKmPLhMgTbFagJUwX/CFQjxAbKrzM6w=;
-	b=en/mQCDQmdF/+Tv13SRZK4dw3S6J6xPSJynbbK9l0YVvI0I8KjDnMJZh7N3tV6jZBMCc
-	 W2Rvn5m0wEILK51B/j0Ye1c24W6kTU6FtZQA8qWpCxylCgDab+vIYnbljDQfIdO3XNPRu
-	 ePzH67pen0EHzSuPIcFT8adpTu9/Hya7XAHjX7Qe2h2XXY9V24nlIi1TeZnX4bCpRVtOP
-	 INBSAhtGhs54CupZq+KWW/TvIkRKv9XPfLjQ3yQk3D8VSqRvaLGUeMj3ZstwAgkBMiHqN
-	 AhUg1ZVDEVZnvafZXk5KcogYbCwg03pmezxEmzgY7iYREiZfgpuN5rroilqX6PibseQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798486952;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=A1r7M1Ne+tbP3gdtfBpWZhYSnJmvzk9ZfJhpacm1P9c=;
+	b=UipC2Da0s2XJLtPE/12IsehQ0w2UUMttENgFvQvgjBD1VrnHyJV6N20661RDS7zLk7u5
+	 k2M42cloG5oPx6n9e51YPqA2c/N0MAhO6cusyg/K+VAbiBm3IlUPM9OwO1IzOWiRS59TO
+	 U7EQ91RXa4z6/lub4bA6SDaMG6g74DrylnIWQ89SA1NjAKlwzt9h4aMeUu9zcPCunAXsP
+	 KrFbqadcHIkPHkoRxcJPZIU03Ule9kko3kTMOsnZ5w/rKv9iqLCXdKnBhk6RwYGnBVXFC
+	 yOJc0FGQ9szq2ORGKactx25H2+O4l5/1fEPJdPsBUzhULn9xVIiC12IMcVLuUbwco/w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ifPZi3ug;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fk02vhQa;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A7BD606A31F
-	for <mptcp@lists.linux.dev>; Mon, 28 Dec 2026 19:26:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0996E606A684
+	for <mptcp@lists.linux.dev>; Mon, 28 Dec 2026 19:42:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ifPZi3ug
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A6AC81F000DB;
-	Mon, 28 Dec 2026 19:26:41 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fk02vhQa
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C835E1F000DA;
+	Mon, 28 Dec 2026 19:42:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798486002;
-	bh=dfuPH5b+lKvKtKmPLhMgTbFagJUwX/CFQjxAbKrzM6w=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=ifPZi3ugbCYWHu4yC8ZCTLoAJpC8XSUFnIkvmwHl4Ca3M3vB0rO8ZzxGDPxQDA3N/
-	 UAWrge7zA0p6P5Vy3DnRZ1AbfkPtDQRQQQQWQNWeNR5vmlYcvyDvxesfVZAEhEF9FZ
-	 zAtie2wdtAcm5nBAxvxzUCgqGEIxYYvbmR3mjfJnhkKQtSHaz7Od5P7SrXLyIIWWHq
-	 4XPFdi4hxz4qXoRxwfZ7JEihHzWqN07poswcsgT50MgB1DroP4+UC+wfcPe3XNsb1q
-	 1+KsRx99BGIRJXM9hu3rIQhgZJ//Am7kLwMJcjhgQ77A3/86ZgqwXfbaqGmKTDIWGP
-	 G+jMUsjIgaJdQ==
-From: "Matthieu Baerts (NGI0)" <matttbe@kernel.org>
-Date: Mon, 28 Dec 2026 20:26:01 +0100
-Subject: [PATCH mptcp-net v4 19/19] mptcp: pm: kernel: laminar: set ID 0 if
- needed
+	s=k20260515; t=1798486951;
+	bh=A1r7M1Ne+tbP3gdtfBpWZhYSnJmvzk9ZfJhpacm1P9c=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=fk02vhQaLvexzxFbhHtn8konFfWNYlkfjLzD1ZaLfUt2ClEXhG5B7IwgDUMbR3mvw
+	 kf4qADVwOjmYl4GCM2xb7Vto90fwdz904UNEffmTEIgOmJ0XWI+c2mznjm7M/pW/bC
+	 bYzBh/740fyizNEDbR/N6OogklRykZCxl8GcFlzB8JdQ+os4/QS0580IRwXPWN6frL
+	 eQirJmGET1n/4NAURz59coCoyMe28B1Qf5wL9gl/iCOtdc7hlSSapL61UktZC3LfMX
+	 84JKqZeVto1vWrEbzmAaF3tNePnoeauqRCXVzObqezehjj/YyVITiKJn/x/fWtrzvw
+	 iwgnYUI1dasHw==
+Message-ID: <sashiko-outbox-290788@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH mptcp-net v4 14/19] mptcp: pm: bound extra_subflows
+ admission on userspace PM
+Reply-To: sashiko-reviews@lists.linux.dev
+To: =?utf-8?b?TWF0dGhpZXUgQmFlcnRzIChOR0kwKQ==?= <matttbe@kernel.org>, "MPTCP
+ Linux" <mptcp@lists.linux.dev>
+In-Reply-To: <20261228-mptcp-cmason-fixes-extract1-v4-14-de3bfa0879d9@kernel.org>
+References: <20261228-mptcp-cmason-fixes-extract1-v4-0-de3bfa0879d9@kernel.org>
+ <20261228-mptcp-cmason-fixes-extract1-v4-14-de3bfa0879d9@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -53,82 +61,60 @@ List-Unsubscribe: <mailto:mptcp+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261228-mptcp-cmason-fixes-extract1-v4-19-de3bfa0879d9@kernel.org>
-References: <20261228-mptcp-cmason-fixes-extract1-v4-0-de3bfa0879d9@kernel.org>
-In-Reply-To: <20261228-mptcp-cmason-fixes-extract1-v4-0-de3bfa0879d9@kernel.org>
-To: MPTCP Linux <mptcp@lists.linux.dev>
-Cc: "Matthieu Baerts (NGI0)" <matttbe@kernel.org>
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2676; i=matttbe@kernel.org;
- h=from:subject:message-id; bh=oST63INnaLDHEYeCfSn9mNQy76qqKJxfaVsDKXvFAds=;
- b=owGbwMvMwCVWo/Th0Gd3rumMp9WSGLKNtt9T3yYkX8BgYmbcVOUrVLtIqd2godHz5C1ur/vvd
- jzX9l/YUcrCIMbFICumyCLdFpk/83kVb4mXnwXMHFYmkCEMXJwCMJEHTQz/w62y/x2yY/mw6t26
- 5qMb5Z22fmaz4Tl/WuAK87/qYs5tSYwMD+Ulb1ruP/qDaZ/uk/0KP96kaGfx9Vd4X1jk8OLvtS/
- hTAA=
-X-Developer-Key: i=matttbe@kernel.org; a=openpgp;
- fpr=E8CB85F76877057A6E27F77AF6B7824F4269A073
+Date: Mon, 28 Dec 2026 19:42:31 +0000
 
-The address used by the initial subflow always has the ID 0, even if it
-is linked to an endpoint, with another ID. When this subflow is closed,
-and this endpoint has the 'laminar' flag, it can be used again to create
-a subflow to an address announced by the other peer. But this was done
-with the ID of the endpoint.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] mptcp: mptcp_can_accept_new_subflow() misses userspace PM
+  subflow cap
+--
 
-The other peer then sees the same address with two different IDs, and
-this subflow is not closed when the endpoint is removed, because the ID
-0 is used there. Set the ID 0, similar to what is done with the other
-types of endpoints.
+commit 56cf1220ed72f922825af65b604125303e79c322
+Author: Tao Cui <cuitao@kylinos.cn>
 
-This issue was found by an AI code review agent (Sashiko), and can be
-reproduced: the new subflow has the ID 1, and it stays established after
-having removed the endpoint.
+mptcp: pm: bound extra_subflows admission on userspace PM
 
-Fixes: 539f6b9de39e ("mptcp: pm: in-kernel: add laminar endpoints")
-Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
----
-Changes in v4: simpler: no longer set mpc_endpoint_id if it was not set
-    yet, see the first note.
-Changes in v3: set mpc_endpoint_id if it was not set yet. (Clashiko)
+This commit caps mptcp_pm_allow_new_subflow() at MPTCP_PM_MAX_EXTRA_SUBFLOWS
+(U8_MAX - 1) for userspace PM sockets so that extra_subflows and
+mptcpi_subflows_total cannot wrap.
 
-Note (Clashiko): mpc_endpoint_id might not be set yet, e.g. when the
-endpoint has just been added, or when the initial subflow has been
-closed before the first ADD_ADDR: the ID of the endpoint is then still
-used. This is not new, not specific to the 'laminar' endpoints, and has
-a limited impact. It is fixed for all of them by a patch for mptcp-next:
-"mptcp: pm: kernel: always use ID 0 for MPC endp".
+Link: https://github.com/multipath-tcp/mptcp_net-next/issues/629
 
-Note (Clashiko): mpc_endpoint_id was not reset on disconnect either.
-This is not new, and fixed by a new patch in this series: "mptcp: pm:
-reset MPC endpoint ID on disconnect".
+> diff --git a/net/mptcp/pm.c b/net/mptcp/pm.c
+> index d23589ba4f949..765a8f579a1f4 100644
+> --- a/net/mptcp/pm.c
+> +++ b/net/mptcp/pm.c
+> @@ -557,9 +557,11 @@ bool mptcp_pm_allow_new_subflow(struct mptcp_sock *m=
+sk)
+>  	if (mptcp_pm_is_userspace(msk)) {
+>  		if (mptcp_userspace_pm_active(msk)) {
+>  			spin_lock_bh(&pm->lock);
+> -			pm->extra_subflows++;
+> +			ret =3D pm->extra_subflows < MPTCP_PM_MAX_EXTRA_SUBFLOWS;
+> +			if (ret)
+> +				pm->extra_subflows++;
+>  			spin_unlock_bh(&pm->lock);
+> -			return true;
+> +			return ret;
+>  		}
+>  		return false;
+>  	}
 
-Note (Clashiko): a 'laminar' endpoint with a port cannot be used, and
-prevents the use of the next ones. This is not new, and fixed by a patch
-for mptcp-next: "mptcp: pm: kernel: laminar: skip endp with a port".
+[Severity: Medium]
+Should mptcp_can_accept_new_subflow() in net/mptcp/subflow.c also check
+READ_ONCE(msk->pm.extra_subflows) < MPTCP_PM_MAX_EXTRA_SUBFLOWS for userspa=
+ce
+PM sockets?
 
-Note (Clashiko): the number of subflows can go over the limit when an
-ADD_ADDR is received, whatever the endpoints. This is not new, and fixed
-by "mptcp: pm: kernel: respect subflows limit", to be sent later.
----
- net/mptcp/pm_kernel.c | 3 +++
- 1 file changed, 3 insertions(+)
+Once a userspace PM socket reaches 254 extra subflows,
+mptcp_can_accept_new_subflow() still returns true.  Under SYN cookies,
+subflow_check_req() stores state in join_entries[] and sends a SYN-ACK
+instead of rejecting early, which can evict another pending entry.
 
-diff --git a/net/mptcp/pm_kernel.c b/net/mptcp/pm_kernel.c
-index 4b450f543bde..15c15718e982 100644
---- a/net/mptcp/pm_kernel.c
-+++ b/net/mptcp/pm_kernel.c
-@@ -575,6 +575,9 @@ fill_local_laminar_endp(struct mptcp_sock *msk, struct mptcp_addr_info *remote,
- 		    local->addr.id != msk->mpc_endpoint_id)
- 			msk->pm.local_addr_used++;
- 
-+		/* Special case for ID0: set the correct ID */
-+		local->addr.id = mptcp_endp_get_local_id(msk, &local->addr);
-+
- 		msk->pm.extra_subflows++;
- 		found = 1;
- 		break;
+On the 3rd ACK, subflow_syn_recv_sock() also runs
+subflow_use_different_sport() before mptcp_finish_join() enforces the cap,
+skewing MPTCP_MIB_JOINPORTACKRX and MPTCP_MIB_MISMATCHPORTACKRX counters.
 
--- 
-2.55.0
-
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261228-mptcp-cmas=
+on-fixes-extract1-v4-0-de3bfa0879d9@kernel.org?part=3D14
