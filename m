@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798481757;
-	b=WrxSx2fkvQUmNwhGfIGOt3SIzndlv/Z5yfq3vaFl8TBQjlr5cSepvmW425UbmKL4FHQt
-	 53ytTHlyER9R8KGFC/NXpxpEFQmTzvWvJ5EBUanFXzjRHLmYU4hCvneXHFr9Jy2peA0HN
-	 y+E0CCNJZeGV/FXH5yi2tGHq2PXHLKowZ/M+mZ4ocRUtHoJfNPgMhifacuNwRYXejgdVG
-	 KeXs1/XnZ6TPP8OR+kZmE3HWywNwLpiJIpg3bA5ZOGwFSt13pnJaCPY/8XTKS2sRxq3TM
-	 i3xwwg4Obp0x2I3x1btzSD5Ob4azDIACH9pgEpzZAi165Y5yWFp5m3Eudd3C65N3oVQ==
+	t=1798482554;
+	b=fwfNz8937H77YCEb8DGhP17qI3iJgL8EsgpxHiecrxtzRZspUFjrzNel2NQACKor5Cup
+	 fqobr2GZ9SzRfoC0ugODpKcvEmTaEFove0MOQ5G8/HqLnoHYYQargoYziluCcKhdC+4tp
+	 w/1jJLkOyb6XOBEHFDapjuxRW2pcEzuc8T0Kn3EWVmiytJez54xTcN2dbbbF9PjPKJpdU
+	 X7XSeGy1wOAZ9qBwtZcxQJktcKAc8XDyF/LWjElzPk1jNAZnCoTMysBw1WN2G+q5Y+S9p
+	 wNrlCH0ZkuTpEncXg6wHhzWeoX3ksb9k76Xq/w7feKZXz3Xt8Z00JAU5lWYxyd5qwTQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798481757;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798482554;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:Content-Language:To:Cc:References:From:Autocrypt:Organization:
 	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=yYnm/q42k5vG4KubpqRRltB9Z3Zy8JuMm3wi3GUWitE=;
-	b=Z6kiPyUIsL2AbJ9XNbrVGPkkicvpbZ0xzy88AYKUdt6yh9zWCQODhLGyY82xpdq6WfDt
-	 Kc/dZHeUpwdLOkR/yFeyHlTCj/bfbjxpv0kd5u98leOZu2L4bUMoOuW+QSRWjnCZbiRzI
-	 lJb+RAPMnGXuY2EhWJ/fYBiCbBkoZiAN4NR0T8tFs5YihhZfRnZUM7SUfW6hvy7yO/9w7
-	 OG/uyG5j0MM7bW2pizWvndDo9DnUSHxWBmX9LCXVBMrsEegzV5xpMZot/DCfZfDjXKKz3
-	 qPKEiBG+0ROhYBAWUXCjx9FY0vGD93eU8McryEC/Be/+lkPi9jkxeCGU0NNRBAckTZQ==
+	bh=M5p0/ng4J3UWEVYd/CNc54VXnjtwDUXHgjexTWMmvU0=;
+	b=IIF+nAtTji/YFgpfJU1YbkmpB11+FskDksXLjHZSTzC9qpgrENlPGG40s5Ohpc48lp8M
+	 DEciEyPsRp6Lo4eSsxCOyHeoFFgYd2q4cqyU/vf/g5f+8sDmQG3CevfZIrRFeE1+fxCzQ
+	 AJGBiUq6GXC5eS0S3eS/SZeJOSnd2ljHV38p0HQofUNRTZOeKJrX4exPODF9jNyDhs6EK
+	 xpdphadxFiJPReF0fFFDWtePu6BUyyncdcZJk/fpmu3YcaQlU5zSihh8Ow6t0/vQ3NjyH
+	 12SNE1uI/l4ZPj+7Wv/EFN1quuX3cpu2ch83Il5y/fHp878Dm9B4M2u5+TJWKyHHUvQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M51+qmLp;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MXDSdNVW;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6BBD606A31F;
-	Mon, 28 Dec 2026 18:15:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34485606A31F;
+	Mon, 28 Dec 2026 18:29:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M51+qmLp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0E9DC1F000DA;
-	Mon, 28 Dec 2026 18:15:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MXDSdNVW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5FACD1F000DA;
+	Mon, 28 Dec 2026 18:29:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798481756;
-	bh=yYnm/q42k5vG4KubpqRRltB9Z3Zy8JuMm3wi3GUWitE=;
+	s=k20260515; t=1798482553;
+	bh=M5p0/ng4J3UWEVYd/CNc54VXnjtwDUXHgjexTWMmvU0=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=M51+qmLpFPYo6p89rDl5iu7hSWTpvJ02HWCKqCsYIxZcHR+nsR08Hr65Uli1HUhMm
-	 dTlWO601hDxQJM/ZLdNhAIGTszPRGYnX6ltk5Sii5NdzVRyBVojS2t4vqwEgeb/1ml
-	 iqVdfxCznistph296wfP7ckJoLxznLNR0rQD8QUPhq1VGQF2gaOLbxo7DuXQKWGxj8
-	 p4uQeHv+UF0HaQjXSkm+DNTIW1wgHZHGR0tSYITc/dqCjq0HpgwPfUWZGgNnxc7NLf
-	 sdNEhuZ9Sz6c+tlAdQ1urva6SaqYbrto9EafxME+frcsYZBtVXF7/8slr3sZ0eU+QW
-	 MSngWiKHfUmBw==
-Message-ID: <3114260e-5e02-4e93-a903-609f318344a9@kernel.org>
-Date: Mon, 28 Dec 2026 19:15:51 +0100
+	b=MXDSdNVWQCHmzwcLq7naMfppjgpcE8xsgfF3Ho+6LR3ArXhwdNuo6MykMVsbI9R7p
+	 hv6M6l9WmSh3F4pa3FzRrhKDtwuNGg8EuWeN3lb2f+GiZrvUZwhAORGFRcNapDZtT2
+	 k5gH1EJjpnMYl3Qhk0FMXalELdhqx94HE2q9jjT0tvR/m0QIPg2d9ZbcbNkupDea/i
+	 qkqQdKxC0RPUs7+TUyrn12U6WIAr7YjLuEFH5COhS3MdKl1IUmL3Z97VWjJwIqt4Ox
+	 oxdT+S9hQOLolGpfo/LG5vVMjklOCvJRpeD2fxbvzRym7/TcfSIbcmhC9kK/Sv06q6
+	 bYqjcmOjVozVA==
+Message-ID: <530197be-04bf-4658-9352-c5afa5414870@kernel.org>
+Date: Mon, 28 Dec 2026 19:29:09 +0100
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -52,13 +52,14 @@ List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird Beta
-Subject: Re: [PATCH mptcp-net] mptcp: diag: fix listeners missing from the
- dump
+Subject: Re: [PATCH mptcp-net] mptcp: reset sendmsg info when switching
+ subflows
 Content-Language: fr
-To: Luciano Nery <luciano@lucianonery.dev>
-Cc: martineau@kernel.org, geliang@kernel.org, fw@strlen.de,
- mptcp@lists.linux.dev, stable@vger.kernel.org
-References: <20261227213640.1851610-1-luciano@lucianonery.dev>
+To: Minghui Zhang <zhangminghui01@kylinos.cn>
+Cc: Mat Martineau <martineau@kernel.org>, Geliang Tang <geliang@kernel.org>,
+ mptcp@lists.linux.dev, stable@vger.kernel.org,
+ Sashiko <sashiko-bot@kernel.org>
+References: <20261228091507.92230-1-zhangminghui01@kylinos.cn>
 From: Matthieu Baerts <matttbe@kernel.org>
 Autocrypt: addr=matttbe@kernel.org; keydata=
  xsFNBFXj+ekBEADxVr99p2guPcqHFeI/JcFxls6KibzyZD5TQTyfuYlzEp7C7A9swoK5iCvf
@@ -104,45 +105,48 @@ Autocrypt: addr=matttbe@kernel.org; keydata=
  JY6dglzGKnCi/zsmp2+1w559frz4+IC7j/igvJGX4KDDKUs0mlld8J2u2sBXv7CGxdzQoHaz
  lzVbFe7fduHbABmYz9cefQpO7wDE/Q==
 Organization: NGI0 Core
-In-Reply-To: <20261227213640.1851610-1-luciano@lucianonery.dev>
+In-Reply-To: <20261228091507.92230-1-zhangminghui01@kylinos.cn>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-Hi Luciano,
+Hi Minghui,
 
-On 27/12/2026 22:36, Luciano Nery wrote:
-> "ss -Ml" does not show all MPTCP listeners when several of them share a
-> bucket of the listening hash, for example with SO_REUSEPORT. With N
-> listeners on the same address and port:
-> 
->   opened: 1 2 3 8 16
->   shown:  1 2 2 4 6
+On 28/12/2026 10:15, Minghui Zhang wrote:
+> __mptcp_push_pending() shares one mptcp_sendmsg_info for all subflows.
+> mptcp_sendmsg_frag() updates mss_now and size_goal only after the
+> __tcp_can_send() check. If the next subflow is no longer sendable, it
+> returns -EAGAIN before that update. mptcp_push_release() can then call
+> tcp_push() with the previous subflow's MSS and size goal.
 
-Thank you for the patch. I had almost the same one locally -- see below
--- but I didn't have time to send it.
+Thank you for the patch!
 
-> diff --git a/net/mptcp/mptcp_diag.c b/net/mptcp/mptcp_diag.c
-> index 62d8f1fa7a40..8382f0c61f80 100644
-> --- a/net/mptcp/mptcp_diag.c
-> +++ b/net/mptcp/mptcp_diag.c
-> @@ -131,7 +131,6 @@ static void mptcp_diag_dump_listeners(struct sk_buff *skb, struct netlink_callba
->  				return;
->  			}
->  			diag_ctx->l_num = num + 1;
+I don't think this can happen in net. I added a note about this comment
+from Sashiko in the v2 of my patch [1]: the in-kernel scheduler picks
+one subflow at a time, and only if it can send. If the next one can no
+longer send once it is locked, it can only be in TCP_CLOSE, where
+tcp_push() doesn't send anything.
 
-This line can be removed: after a dumped socket, ++num makes num equal
-to l_num, so nothing else is skipped in this bucket. l_num is then
-always overwritten: with num when the message is full, or with 0 at the
-end of the bucket.
+But it can happen with the BPF schedulers, which are only in the MPTCP
+tree for the moment: they can pick several subflows at once, e.g.
+mptcp_bpf_red.c in the BPF selftests. The next subflow doesn't even need
+to be closed: if the previous one took all the data, tcp_push() is
+called for the next one without going through mptcp_sendmsg_frag(), so
+with the MSS of the previous one.
 
-Other than that, the patch looks good to me, I can drop the line above
-when applying the patch if you are OK with that:
+So this fix makes sense, but for mptcp-next. Can you please send a v2
+with this prefix, without the "Fixes" and "Cc: stable" tags, and with
+the BPF schedulers as the reason in the commit message?
 
-Reviewed-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
+[1]
+https://lore.kernel.org/20261121-mptcp-cmason-fixes-v2-9-00327fd1de1f@kernel.org
 
-I suggest applying it in mptcp-next, as a non-urgent fix, following
-netdev rules. I might try to do that tomorrow if there are no other
-comments.
+(...)
+
+> +					info.mss_now = 0;
+> +					info.size_goal = 0;
+
+Resetting mss_now is enough: size_goal is not used when mss_now is 0,
+and tcp_send_mss() always sets both.
 
 Cheers,
 Matt
