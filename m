@@ -1,74 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798497037;
-	b=1iqRMleKFom4NEtbTbx8l6mGIpumkuG8qtQFgvtORVWbiXIOOoLxXKUZvB9YHGLZFWW9
-	 QhZljRzfFGWlG/k1VyOs1vs/Y3TW3XwLZXiRjE4NYPxTkYaux/HzTtpGYKIn0PjBtFKsT
-	 0pHD5iyHWvb4wBmqK4CxhdN+jrUnZ+L4BJ8jWv5CNXXgdxwNJbjP6IcU76Owlk9652zRR
-	 QdhQitcDYFKXjayncBBBEmE0bj1lF7Z/cMzMroiod46p/hGP10NkMt/mhBFF/eLEmmMNQ
-	 qng9yb/zE4v7gNDch/qacOIMbRig2dVB2PGLLkXRriTLEm6mMwpGI+u6C4KXqfbnlNg==
+	t=1798500608;
+	b=fg+H/1eS+Hp1EkqlnZoLkxfupah2Xlp95oWc9mxdsFEyOYTqX7PBmjBtRcQCAuzZZm9I
+	 7jhHb/RvG7ePHohyPuK+d6Ugv7qCwjiBGLxWJd/5w8Y3gRVVGGgq3+ipahJBsCatVRywt
+	 Pb7HMXrOJ0ip2Xh/q2fSXVUg3XJ0TvJ8DCmENJ01aMzK4fhPqM9iVqT8t3J+azrhGNDZz
+	 AfbH31dM0jqO12roW33v6yUsuZ4kJWJT8KOOOuHpnpSyNOwm56bvxm0Lyl7XxbpVa0fKl
+	 wwJTSoLP3fKH5/Dc7sg4sXAHz2oRyFTbZWvd1e3RbBWiMNyHRFroDRXSuevyFeD8nRw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798497037;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=Iilr0tIcZiMJ2Bc0FM2J3OvaQeegh1esGH5KJam/5tE=;
-	b=SChmwg5nkWzJ4E8h4AEVw56VwCh/dP3orGKPET04MvzH6Nu9kVKCo82iKrXqOEXoDDUF
-	 8nuGxlSM6dEPB2OAgd1iC9B7soblIKfTmyee6+blUtvxED2PxIV3Rn4WPiL/fZw7WWvm7
-	 0V7DUiVPAAhW98niUpOeeqICZAcbRAByWuiMZ/PUWhXTVg+khnl6CGBtM8by95GGXoWPT
-	 KDs0B4PWFfl/PMWr6tk+lanpziJYxY3KfdiPEi+iKjLFtr+xnazorD2o876wK92FMf/RC
-	 RtV+SKVf2JBeTCMwUURDzpSXsUhvIbLjkCG5gnPy6Vud1/w03qYslDYCm5jWw4E0Svg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798500608;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=agyPhuZP4RzERm9UVVu9qgBpACnpQlRi33PaGocnvlk=;
+	b=dQkyWX051IM37PwkfvrPyCvs0IE7zk7TEQyeCj9zWnfnbNDI4w8Zin5JL485jv3vGQ/W
+	 4Weg09St7L5su1Z32WrF7zZbzzo7elCrdwwutkm045clfvMbZzbQPV89gscyU5Y6kFCSw
+	 dpa4YpiAuXEq5+QhgcNv3EoPrx9HUJ6+Mm8lo69P5kx9gr7XKpH/lv86a0ZuVHB8XSw9Z
+	 P7tdIp4WE5I7axe09Xuyczp2zWI4KdxhGbwkzw6Bh7wOQI4xdLplMu+nwvz7vEB3X7vSF
+	 gpTEpzxjlWi1YBQ4H5zlR9t4JkrYmQXgr4B0VSHEubUwRRzXxmQ8wngMAw64abRnFBg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=MgnJE0Qg;
-	arc=none smtp.remote-ip=209.85.160.198
-Received: from mail-qt1-f198.google.com (mail-qt1-f198.google.com [209.85.160.198])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="lu2f/5PL";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 441CD606A685
-	for <mptcp@lists.linux.dev>; Mon, 28 Dec 2026 22:30:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 441CD606A685
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F7FD606A68B;
+	Mon, 28 Dec 2026 23:30:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=MgnJE0Qg
-Received: by mail-qt1-f198.google.com with SMTP id d75a77b69052e-5621f3d78a3so38307501cf.1
-        for <mptcp@lists.linux.dev>; Mon, 28 Dec 2026 14:30:37 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1798497036; x=1799101836; darn=lists.linux.dev;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Iilr0tIcZiMJ2Bc0FM2J3OvaQeegh1esGH5KJam/5tE=;
-        b=MgnJE0QgFX8CpPYXFyMF1wsgnknOMZE5E6QDhDThRj94gdfwXVbjwNRkzSSxgY+yZK
-         zY6Nde14C/94HNwSiLpGGXE16xVKwtYe2PpJgXOS04jGvWDzbcY2baTq98hPkF2hBLzY
-         IkkAgmNFrTJ/I2na92u2at6JXHyIwjGUYwIzCyRp6TBVpZ4MdLjGemD6qhWe+f+C1fKV
-         CffjJBxfms/VmPalvE+Ldn+m1+d4IyvC8bUW3AGhx6/6x4YwJaoy+EuJX3M9rNWqpHLR
-         wcKwjEtqdBGXJ4VJvgCPZVA/yUlhDVbb8A8uPHEAl05r6FfQDvDGneOPhdqzl0yhM15R
-         GYgA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798497036; x=1799101836;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Iilr0tIcZiMJ2Bc0FM2J3OvaQeegh1esGH5KJam/5tE=;
-        b=omLgGkaeIO5wqYDL2oNdBNqkPeKHU8jcirgZwhPgGVAfTn2qUtWbk4wJc+adNCx1vn
-         Fg0iFSnvK85uxyTTlfiQqPkkRN+5nByVwS685tdJHdr2ra4YWOdHIZl6w+XvoCjYkMQr
-         epKZ/eTUe0uJ3euuhNDsmyuwsfc7ASd9ui0JJA8X2wWURtTtD2whMV5WCvE8+1FOn8Cl
-         EY5AwfVAH7pn5tBP9BQxvFS+rx5riwYmXAQa3+E2C8FZxYGVkWtfI0Ji6nU/dkRWq53b
-         Emhqnlq3zCDWhMH/w/BWn5XvaVvfKfYPuZEId2spBROHOLmU0ud6sP4PnJmP+icSawAK
-         Zecw==
-X-Forwarded-Encrypted: i=1; AL+hErHMU6tvOcyjElIE/eoKXhkX7Vp3+GwN3Jj4f6TKoDDcMoXiAkZHjdsnAK72oiqCnR8zUC3pjw==@lists.linux.dev
-X-Gm-Message-State: AB4q+uFvGLCOoLqiIKXQmOOkzl3kg/8OZCNXP/ebgBwoH6iZvos6de8H
-	Bph7Oeplj2TFULEW+Cr5bx3BFiztKd+8GNPjgecXsvxSK+ZoRy7eBfxdweZQoiCpxifl2bsOHPf
-	JjwGdLQ6F2Q==
-X-Received: from qtblm13.prod.google.com ([2002:ac8:628d:0:b0:562:3602:ad87])
- (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:ac8:5f4d:0:b0:533:3bd5:b6e0
- with SMTP id d75a77b69052e-5608f49dcb3mr346613361cf.59.1798497035526; Mon, 28
- Dec 2026 14:30:35 -0800 (PST)
-Date: Mon, 28 Dec 2026 17:30:34 -0500
-In-Reply-To: <20261225-auxclock_v3_netnext-v1-3-c90526c21bd4@intel.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lu2f/5PL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0D44C1F000DB;
+	Mon, 28 Dec 2026 23:30:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798500608;
+	bh=agyPhuZP4RzERm9UVVu9qgBpACnpQlRi33PaGocnvlk=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=lu2f/5PLWZcKnSMrZSqaBELtA4bvtcVvW3o2HTDVCsHvAhpUZ5fa9qdGASIjqoEm6
+	 JX8kswDivxOn/dGuxu3Z183KOx6l7q4X9vcrTgbJ4UwVUH6UtTJpEJlaeP5djg3lSl
+	 wJhZPcFCvqNhgVoH7l9rzlq7OkjDPKWTaKiM2jdMRg2n3GDu7hvNZbRKbNIz0/X35w
+	 k+gbkWg5DM5ZH/UzlenPNYLSb6iutYETreXEivN3ITx2CwOZwcVH6Ms2GwLWWNx2mN
+	 F0xURKIoouFCHInfcu+85EStaIubjJFzTE/SsSwmbYi9PZbIchAvQ45YbICsh26GFC
+	 M4U99moW3TtXw==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id F3F27393106A;
+	Mon, 28 Dec 2026 23:30:07 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -77,138 +52,44 @@ List-Subscribe: <mailto:mptcp+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:mptcp+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
-Mime-Version: 1.0
-References: <20261225-auxclock_v3_netnext-v1-0-c90526c21bd4@intel.com> <20261225-auxclock_v3_netnext-v1-3-c90526c21bd4@intel.com>
-Message-ID: <willemb.2f07064fb73c7@google.com>
-Subject: Re: [PATCH RFC net-next 03/10] net: Capture system counter in sk_buff
- for software timestamps
-From: Willem de Bruijn <willemb@google.com>
-To: Christopher S M Hall <christopher.s.hall@intel.com>, "David S. Miller" <davem@davemloft.net>, 
-	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, 
-	Kuniyuki Iwashima <kuniyu@google.com>, John Stultz <jstultz@google.com>, 
-	Thomas Gleixner <tglx@kernel.org>, Stephen Boyd <sboyd@kernel.org>, 
-	Miroslav Lichvar <mlichvar@redhat.com>, Andrew Lunn <andrew+netdev@lunn.ch>, 
-	Jason Xing <kerneljasonxing@gmail.com>, Andrew Lunn <andrew@lunn.ch>, 
-	Matthieu Baerts <matttbe@kernel.org>, Mat Martineau <martineau@kernel.org>, 
-	Geliang Tang <geliang@kernel.org>, Neal Cardwell <ncardwell@google.com>, 
-	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
-	Randy Dunlap <rdunlap@infradead.org>, Shuah Khan <shuah@kernel.org>, netdev@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org, mptcp@lists.linux.dev, 
-	linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org, 
-	Christopher S M Hall <christopher.s.hall@intel.com>
-Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH net v2] mptcp: use refcount_inc_not_zero_acquire() in
+ token
+ lookups
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179850060654.2062503.7309398073027083410.git-patchwork-notify@kernel.org>
+Date: Mon, 28 Dec 2026 23:30:06 +0000
+References: <179790806013.1290947.14951420235894334852@otcaix.iscas.ac.cn>
+In-Reply-To: <179790806013.1290947.14951420235894334852@otcaix.iscas.ac.cn>
+To: Yang Wang <wangyang25@otcaix.iscas.ac.cn>
+Cc: martineau@kernel.org, matttbe@kernel.org, geliang@kernel.org,
+ mptcp@lists.linux.dev, netdev@vger.kernel.org, linux-kernel@vger.kernel.org
 
-Christopher S M Hall wrote:
-> Currently, software receive timestamps are currently taken early in
-> the ingress path using CLOCK_REALTIME before the destination socket is
-> known. To support binding clocks other than CLOCK_REALTIME, for
-> example, an auxiliary clock (CLOCK_AUX), capturing CLOCK_REALTIME is
-> useless; Auxiliary clocks use an independent time base that is not
-> related to CLOCK_REALTIME.
-> 
-> Add struct skb_swtstamp to struct sk_buff to record a 60-bit clocksource
-> cycle count and 4-bit clocksource ID (cs_id == CSID_GENERIC denotes an
-> uncaptured value) when the swtstamp_needed_key static branch is enabled.
-> Place swtstamp immediately after the headers group before alloc_cpu and
-> tail so skbuff_clear() zeroes it on allocation, and preserve or reset it
-> across __copy_skb_header(), skb_clear_tstamp(), napi_reuse_skb(), and
-> dev_queue_xmit_nit().
-> 
-> The 60/4 bit split accommodates future growth in clocksource ID values
-> defined include/linux/clocksource_ids.h and sufficient counter value
-> range to accommodate wrap around. A 60 bit clocksource counter value
-> wraps in years.
-> 
-> Hook swtstamp_set() in gro_receive_skb(), napi_gro_frags(), and the four
-> ingress paths alongside net_timestamp_check().
-> 
-> On x86_64, swtstamp packs into the end of cacheline 2 (offset 184) with
-> no new alignment holes; struct sk_buff grows from 232 to 240 bytes (4
-> cachelines), struct skb_shared_info remains 320 bytes, and struct
-> sk_buff_fclones grows from 472 to 488 bytes (remaining 8 cachelines).
-> 
-> Signed-off-by: Christopher S M Hall <christopher.s.hall@intel.com>
-> ---
->  include/linux/netdevice.h | 17 +++++++++++++++++
->  include/linux/skbuff.h    | 14 ++++++++++++++
->  net/core/dev.c            | 17 +++++++++++++++++
->  net/core/gro.c            |  3 +++
->  net/core/skbuff.c         |  1 +
->  5 files changed, 52 insertions(+)
-> 
-> diff --git a/include/linux/netdevice.h b/include/linux/netdevice.h
-> index e7a91d3febc0..336662922f65 100644
-> --- a/include/linux/netdevice.h
-> +++ b/include/linux/netdevice.h
-> @@ -5471,6 +5471,23 @@ static inline ktime_t netdev_get_tstamp(struct net_device *dev,
->  	return hwtstamps->hwtstamp;
->  }
->  
-> +DECLARE_STATIC_KEY_FALSE(swtstamp_needed_key);
-> +
-> +/* Capture the raw clocksource counter for later conversion by bound sockets. */
-> +static __always_inline void swtstamp_set(struct sk_buff *skb)
-> +{
-> +	static_assert(BIT(SWTSTAMP_CSID_BITS) >= CSID_MAX);
-> +
-> +	/* cs_id == CSID_GENERIC (0) denotes an uncaptured counter value. */
-> +	if (static_branch_unlikely(&swtstamp_needed_key) && !skb->swtstamp.cs_id) {
-> +		struct system_counterval_t counterval;
-> +
-> +		ktime_get_system_counterval(&counterval);
-> +		skb->swtstamp.cycles = counterval.cycles;
-> +		skb->swtstamp.cs_id = counterval.cs_id;
-> +	}
-> +}
-> +
->  #ifndef CONFIG_PREEMPT_RT
->  static inline void netdev_xmit_set_more(bool more)
->  {
-> diff --git a/include/linux/skbuff.h b/include/linux/skbuff.h
-> index c609cafc7a14..91d5918a67ab 100644
-> --- a/include/linux/skbuff.h
-> +++ b/include/linux/skbuff.h
-> @@ -601,6 +601,15 @@ struct xsk_tx_metadata_compl {
->  	__u64 *tx_timestamp;
->  };
->  
-> +/* Added together must be <= 64 */
-> +#define SWTSTAMP_CYCLES_BITS 60
-> +#define SWTSTAMP_CSID_BITS 4
-> +
-> +struct skb_swtstamp {
-> +	u64 cycles	: SWTSTAMP_CYCLES_BITS;
-> +	u64 cs_id	: SWTSTAMP_CSID_BITS;
-> +};
-> +
->  /* This data is invariant across clones and lives at
->   * the end of the header data, ie. at skb->end.
->   */
-> @@ -888,6 +897,7 @@ enum skb_tstamp_type {
->   *	@network_header: Network layer header
->   *	@mac_header: Link layer header
->   *	@kcov_handle: KCOV remote handle for remote coverage collection
-> + *	@swtstamp: clocksource counter and ID captured at RX, zero if not captured
->   *	@tail: Tail pointer
->   *	@end: End pointer
->   *	@head: Head of buffer
-> @@ -1100,6 +1110,8 @@ struct sk_buff {
->  
->  	); /* end headers group */
->  
-> +	/* Zeroed by skbuff_clear(), so it must stay before @tail. */
-> +	struct skb_swtstamp	swtstamp;
->  	u16			alloc_cpu;
->  
+Hello:
 
-We cannot expand sk_buff itself.
+This patch was applied to netdev/net.git (main)
+by Jakub Kicinski <kuba@kernel.org>:
 
-There are other ways of sending data along, such as skb extensions.
-Not saying that that is the preferred option, just an example.
+On Tue, 22 Dec 2026 02:54:20 +0000 you wrote:
+> mptcp_token_get_sock() and mptcp_token_iter_next() call
+> refcount_inc_not_zero() and immediately inspect socket fields such as
+> msk->token and sock_net(sk). Using refcount_inc_not_zero_acquire()
+> expresses the required acquire ordering before reading those fields.
+> 
+> Found by static analysis and manual code review. Not triggered at
+> runtime and not tested on weakly ordered hardware.
+> 
+> [...]
 
-Or, use skb->tstamp and the remaining bit in skb->tstamp_type to
-denote this cycle mode.
+Here is the summary with links:
+  - [net,v2] mptcp: use refcount_inc_not_zero_acquire() in token lookups
+    https://git.kernel.org/netdev/net/c/363daf2fa569
 
-Similar to how commit 97dc7cd92ac6 ("ptp: Support late timestamp
-determination") added a union  in struct skb_shared_hwtstamps.
+You are awesome, thank you!
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
+
+
