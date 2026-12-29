@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798546794;
-	b=ET5QnMyBhcay7ivMj4vJPr4JIxkQW/ZOMmWQhDR1GMYV7s4xfPxeodzqgYCv6XIbpLgk
-	 bkKxg080BTf6N8s6BwBaSeGQa9UWpIoeq73cpdgSaxYq5S2grTiduhtSL8FAqwQzM3PYh
-	 YyuZtUPXn+eQJULzvdkz6aq6fOCiYrPhNwgbm0kOrM6G+DrB8n0uMGcAzJWmZIgdjcH9R
-	 tiX2+IWxQK+e+cjqTRZvZdZgL/YiOMlI2KJjmuBjY+M1SDomivSI91EDKBCo2g2Pp16xE
-	 NaZu0bgZV15RsksHmHmtDtwkl7FXDZ0lTSlxUarvwlaDSN1qNie+kMDqfyQFMKHZRWg==
+	t=1798546825;
+	b=uWlVI3HpoZawirBgBBDeR+AQFNf5oEUkExVjFwyCNak2MRhpUqBbMpa1wyyfdBjx6KnP
+	 MvYpIU/TS3/MZcI+GLrpZ7+anpsO+Txefr7ZxNBWLv2or5V7/DOLPdcaG+IWaBx7TgmkJ
+	 q18dqjrBnEWTZh1zAqegTFnw3juTX497QxD7zLI/9LDGuP8IB6N7yWHRIRJB2CNquZjvb
+	 nAC5y2vA6Yt5A/sqYItrQcsCx7kfMXPjSY/+mC4Y5Kr7FJCXlaZXTM0EmSd/gsKevpGO1
+	 cEVGERW1o+Dmf0OhshH3mubUo9cPoylUoG+69u3pD67b10lUYUrKtOa5MTq7HEuEGyA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798546794;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798546825;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=lOG2kdFsqg0Y88VPCMeOYHHmvpjnS5Vx8tRSufK0y3Y=;
-	b=TNgMuZdCziBptiiFPk3Uo17ApREn3ggddweG81PZ8ooOA/nFzV/xXaVIacPqMThOd63s
-	 1oeMUHLB5jHgO5IIyDOlNnHtCutGft3bp+s0FR9zSlImijkBgxhmio1OGzHE52ayswR2V
-	 2q2hVf5QJNEMaiTgsfTOdrOpAndwJzJAaH8d6w31uyoJ6YjU4kVG16S81246hsSAAxQa0
-	 bEopl/pOeLn29iiqizCplTlxqgE8Xc1yG+V0EVSLeAdvQWX13KWZkHMwZDJSi8tNNVwvC
-	 x9aSazQClAYkwGexDyeYhN0oB6x3fGNI2yoLrC5QOM3tBL/Ex0ToPKf/hh/BLMaLfgg==
+	bh=bBHqh2su1NrvXEHPqWFC1WMMtGk8E2kSsjwE57AHw2U=;
+	b=PcMitztY3AmuyOS3BO/TMqVJduyjfQWK1gacVtEn05W34KcO22d+Owqr7DUvP4dwLdDk
+	 thCMNIHPb7Nx1QY4cM24LgDHEKY+4SwqvCqkJjfLQuhQ8deckLkuc3yeMBGu7fiVf/iQi
+	 TrLIi8JLAfRzAC21wfK+na5Wr2kKaxtQvXlxonMUO5DyOfTdryE8YgIk2pUwsylzvMJ7B
+	 PhiHpZYRAVZPlqiDJKuSnw7HR96ztEsiSuq7Z8IvtlE0rDMXFFXEpNjTvMq5An/acCXp0
+	 dfBMMlOIrQCenjGyRmx4KcrthH+AOyK6Km2fSLjfpao9xonZ/8z8EN94ji2v/nvyPDQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bAi9nWDQ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cTkXwv2W;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63C93606A31F
-	for <mptcp@lists.linux.dev>; Tue, 29 Dec 2026 12:19:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CAA37606A330
+	for <mptcp@lists.linux.dev>; Tue, 29 Dec 2026 12:20:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bAi9nWDQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2C4D01F000D9;
-	Tue, 29 Dec 2026 12:19:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cTkXwv2W
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5B3421F000DC;
+	Tue, 29 Dec 2026 12:20:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798546794;
-	bh=lOG2kdFsqg0Y88VPCMeOYHHmvpjnS5Vx8tRSufK0y3Y=;
+	s=k20260515; t=1798546825;
+	bh=bBHqh2su1NrvXEHPqWFC1WMMtGk8E2kSsjwE57AHw2U=;
 	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=bAi9nWDQ7WHSNJvOfZFGIJZZZ9BA8Q0/GQUU54g9TjQETPuLJok6imBLJn0oyuWly
-	 txhMupmZcbo+uiuTKCf/9cf9Bnn/ci8ynDiwZJMNczDVKRbR3/hPvioNzoPi7nVA/W
-	 XYtDH2QkKGkdmia+duu1GdAv6g7iwvktsL6XQJC56g3prgNnbPzBcWWALa7eSFe+g1
-	 0qyhwtplfOVQYzXX08zII/m5PDTlWEkQpe9EuLPS0yVgpz0FEMFEwS+vOCXfgpl/2j
-	 XYK1TgqVW9ilYz+H5+xBpTMz8OFCVPY6MKyswtCLgbQ/Of5Z/RznmDhmopGZL9UeFp
-	 kWH+Yl1ofv5eA==
-Message-ID: <sashiko-outbox-291496@kernel.org>
+	b=cTkXwv2WL7pcjHNjzoz00HH7jKdIr6lpK7cbEzcTPWY5iztoaVKiAJ4fHBUOPa4E7
+	 YLGe4uKhzjfIVX6dQOVdxxIigxh0ZuYdNlnJq/zo1LrP6Keo29r0FSZBMEWtEy6lh1
+	 a7IWMU58zKKsaFSPHbydyvsFjfK3B2rkaOm1t2E6H7r3dWR7TNKbFaf+1eBMEgO50y
+	 4Qn+LjWydpKvLjdC9QYdh2QyUMjRKymlvmCpbzKOkCoFo9dwOu6Rof4hbHZLLxO4A9
+	 8rNhxrHT5mOPcOdgRp7GyZ4oTkjbezHGu00SoLxTP4TacjhGwBsUvALxsPr7MNeSX7
+	 xEfX7NYwLPVRQ==
+Message-ID: <sashiko-outbox-291499@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH mptcp-net v10 01/19] mptcp: pm: userspace: lookup: match
- port in priority
+Subject: Re: [PATCH mptcp-next mptcp-net v10 09/19] mptcp: pm: userspace: no
+ cmd after a disconnect
 Reply-To: sashiko-reviews@lists.linux.dev
 To: =?utf-8?b?TWF0dGhpZXUgQmFlcnRzIChOR0kwKQ==?= <matttbe@kernel.org>, "MPTCP
  Linux" <mptcp@lists.linux.dev>
-In-Reply-To: <20261229-mptcp-pm-userspace-id0-case-v10-1-446ff86ebfbd@kernel.org>
+In-Reply-To: <20261229-mptcp-pm-userspace-id0-case-v10-9-446ff86ebfbd@kernel.org>
 References: <20261229-mptcp-pm-userspace-id0-case-v10-0-446ff86ebfbd@kernel.org>
- <20261229-mptcp-pm-userspace-id0-case-v10-1-446ff86ebfbd@kernel.org>
+ <20261229-mptcp-pm-userspace-id0-case-v10-9-446ff86ebfbd@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: mptcp@lists.linux.dev
@@ -61,134 +61,97 @@ List-Unsubscribe: <mailto:mptcp+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 29 Dec 2026 12:19:53 +0000
+Date: Tue, 29 Dec 2026 12:20:24 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] mptcp: TOCTOU race across pm.lock drop in
-  mptcp_pm_userspace_get_local_id()
-- [Medium] mptcp: unauthenticated MP_JOIN SYNs inject port-0 entries in
-  userspace PM
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] mptcp: token 0 bypasses disconnect check in
+  mptcp_userspace_pm_lock_sock()
 --
 
-commit 87ae89a433044ca6d8ed25e5eb4041f96dd61b2e
+commit de102916c8f42c80abbda22271add7744397c7cd
 Author: Matthieu Baerts (NGI0) <matttbe@kernel.org>
 
-mptcp: pm: userspace: lookup: match port in priority
+mptcp: pm: userspace: no cmd after a disconnect
 
-This commit updates mptcp_userspace_pm_lookup_addr() to prefer exact port
-matches before falling back to wildcard (port 0) entries, and changes
-mptcp_pm_userspace_get_local_id() to unconditionally clear skc->addr.port
-before appending a new local address entry.
+This commit adds mptcp_userspace_pm_lock_sock() to acquire the socket lock
+and verify that msk->token still matches the netlink request token, so
+userspace PM commands are not applied to a new connection after a
+disconnect.
 
 > diff --git a/net/mptcp/pm_userspace.c b/net/mptcp/pm_userspace.c
-> index f723a134356f3..bd19e3d641579 100644
+> index 198d6bddf8ba7..edc68371edf83 100644
 > --- a/net/mptcp/pm_userspace.c
 > +++ b/net/mptcp/pm_userspace.c
-> @@ -31,13 +31,19 @@ static struct mptcp_pm_addr_entry *
->  mptcp_userspace_pm_lookup_addr(struct mptcp_sock *msk,
->  			       const struct mptcp_addr_info *addr)
->  {
-> -	struct mptcp_pm_addr_entry *entry;
-> +	struct mptcp_pm_addr_entry *entry, *wildcard =3D NULL;
-> =20
->  	mptcp_for_each_userspace_pm_addr(msk, entry) {
-> -		if (mptcp_addresses_equal(&entry->addr, addr, false))
-> -			return entry;
-> +		if (mptcp_addresses_equal(&entry->addr, addr, false)) {
-> +			if (addr->port =3D=3D entry->addr.port)
-> +				return entry;
-> +
-> +			if (!wildcard && (!addr->port || !entry->addr.port))
-> +				wildcard =3D entry;
-> +		}
->  	}
-> -	return NULL;
-> +
-> +	return wildcard;
+> @@ -224,6 +224,22 @@ static struct mptcp_sock *mptcp_userspace_pm_get_soc=
+k(const struct genl_info *in
+>  	return msk;
 >  }
 > =20
->  static int mptcp_userspace_pm_append_new_local_addr(struct mptcp_sock *m=
-sk,
-> @@ -143,8 +149,6 @@ mptcp_userspace_pm_lookup_addr_by_id(struct mptcp_soc=
-k *msk, unsigned int id)
->  static int mptcp_pm_userspace_get_local_id(struct mptcp_sock *msk,
->  					   struct mptcp_pm_addr_entry *skc)
->  {
-> -	__be16 msk_sport =3D  ((struct inet_sock *)
-> -			     inet_sk((struct sock *)msk))->inet_sport;
->  	struct mptcp_pm_addr_entry *entry;
->  	int id;
-> =20
-> @@ -156,8 +160,8 @@ static int mptcp_pm_userspace_get_local_id(struct mpt=
-cp_sock *msk,
->  	if (id !=3D -1)
->  		return id;
-> =20
-> -	if (skc->addr.port =3D=3D msk_sport)
-> -		skc->addr.port =3D 0;
-> +	/* Same ID for all the subflows using this address */
-> +	skc->addr.port =3D 0;
-> =20
->  	return mptcp_userspace_pm_append_new_local_addr(msk, skc, true);
->  }
+> +/* Only if not disconnected in the meantime: not for the next connection=
+ */
+> +static bool mptcp_userspace_pm_lock_sock(struct mptcp_sock *msk,
+> +					 const struct genl_info *info)
+> +{
+> +	struct nlattr *token =3D info->attrs[MPTCP_PM_ATTR_TOKEN];
+> +	struct sock *sk =3D (struct sock *)msk;
+> +
+> +	lock_sock(sk);
+> +	if (nla_get_u32(token) =3D=3D msk->token)
+> +		return true;
+> +
+> +	release_sock(sk);
+> +	NL_SET_ERR_MSG_ATTR(info->extack, token, "invalid token");
+> +	return false;
+> +}
+> +
 
 [Severity: Medium]
-Can clearing skc->addr.port after releasing msk->pm.lock race with a
-concurrent netlink command adding a port-specific entry?
+Can passing token 0 bypass the disconnect check in
+mptcp_userspace_pm_lock_sock()?
 
-subflow_token_join_request() calls mptcp_pm_get_local_id() in softirq
-without lock_sock(msk), so it is serialized against
-mptcp_pm_nl_announce_doit() and mptcp_pm_nl_subflow_create_doit() only by
-msk->pm.lock:
+mptcp_token_get_sock() does not reject token 0 in this tree, and
+mptcp_token_destroy() zeroes msk->token while sk_refcnt is still positive:
 
-CPU0 (softirq)                      CPU1 (netlink)
-subflow_token_join_request()
-  mptcp_pm_userspace_get_local_id()
-    spin_lock_bh(&msk->pm.lock)
-    lookup(IP A, port P) -> NULL
-    spin_unlock_bh(&msk->pm.lock)
-                                    mptcp_pm_nl_announce_doit()
-                                      spin_lock_bh(&msk->pm.lock)
-                                      append(IP A, port P, id K)
-                                      spin_unlock_bh(&msk->pm.lock)
-    skc->addr.port =3D 0
-    append_new_local_addr(IP A, 0)
-      spin_lock_bh(&msk->pm.lock)
-      match(port 0 =3D=3D port P) -> no
-      insert(IP A, port 0, id M)    <-- wrong ID M allocated
-      spin_unlock_bh(&msk->pm.lock)
-  mptcp_pm_is_backup(IP A, port P)  <-- reads flags from id K
+CPU0                              CPU1
+----                              ----
+                                  mptcp_pm_nl_announce_doit()
+                                    mptcp_token_get_sock(net, 0)
+                                      rcu_read_lock()
+                                      visits msk in token_hash[0]
+mptcp_disconnect()
+  lock_sock(sk)
+  mptcp_token_destroy(msk)
+    __sk_nulls_del_node_init_rcu()
+    WRITE_ONCE(msk->token, 0)
+                                      READ_ONCE(msk->token) =3D=3D 0
+                                      refcount_inc_not_zero_acquire()
+                                    mptcp_pm_is_userspace(msk) =3D=3D true
+  mptcp_pm_destroy(msk)
+  mptcp_pm_data_reset(msk)
+    clears MPTCP_PM_DESTROYING
+    reloads pm->pm_type
+  release_sock(sk)
+                                    mptcp_userspace_pm_lock_sock()
+                                      lock_sock(sk)
+                                      0 =3D=3D msk->token  <-- bypasses che=
+ck
 
-Because mptcp_userspace_pm_append_new_local_addr() re-checks the list with
-use_port =3D true against port 0, it misses the concurrently added
-(IP A, port P, id K) entry.
+Once mptcp_pm_data_reset() clears MPTCP_PM_DESTROYING, a bypassed announce
+command populates userspace_pm_local_addr_list and anno_list, arms the
+retransmit timer, and sets MPTCP_ADD_ADDR_SIGNAL on the disconnected socket,
+carrying that state into the next connection.
 
-The joining subflow then gets the newly allocated ID M while
-mptcp_pm_is_backup() reads the backup flag from ID K.  The spurious
-(IP A, port 0, id M) entry also remains in userspace_pm_local_addr_list,
-blocking later daemon registration of (IP A, port 0) with another ID.
+If net.mptcp.path_manager switched to the kernel PM before disconnect,
+mptcp_pm_data_reset() updates pm->pm_type and a later kernel PM announcement
+of the same address hits WARN_ON_ONCE(mptcp_pm_is_kernel(msk)) in
+mptcp_pm_announced_alloc().
 
-Holding msk->pm.lock continuously across the lookup and append (since
-sock_kmemdup() uses GFP_ATOMIC) would close this race.
-
-[Severity: Medium]
-Can an unauthenticated MP_JOIN SYN on an unannounced port now inject a
-permanent port-0 entry for an IP that already has a port-specific entry?
-
-subflow_check_req() calls subflow_token_join_request() ->
-mptcp_pm_get_local_id() before mptcp_pm_announced_has_ssk() rejects
-unannounced ports and before HMAC validation.
-
-When the daemon only has (IP A, port P1, id K) registered, an MP_JOIN SYN
-to (IP A, port P2) now misses in mptcp_userspace_pm_lookup_addr().
-mptcp_pm_userspace_get_local_id() then clears skc->addr.port and appends
-(IP A, port 0, id M), which is not removed when the SYN is rejected.
-
-A remote peer knowing the cleartext token can thus consume sk_omem_alloc
-and an address ID, and cause later daemon registrations of (IP A, port 0)
-with a different ID to fail with -EINVAL.
+The patch notes mention rejecting token 0 in mptcp_token_get_sock() in
+another series, but that change is not present in this tree.  Checking that
+the token is non-zero in mptcp_userspace_pm_lock_sock() (or
+mptcp_userspace_pm_get_sock()) would make this fix self-contained.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261229-mptcp-pm-u=
-serspace-id0-case-v10-0-446ff86ebfbd@kernel.org?part=3D1
+serspace-id0-case-v10-0-446ff86ebfbd@kernel.org?part=3D9
