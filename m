@@ -1,54 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=136.143.169.13
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798585499;
-	b=ExoR7tGua4b322B5OSdYqbk/JlPwVh18jzzNwNPA+V0/LgVYVwbsT46li/XN4+MvgUWg
-	 1TLgl/MD/RHAX3TeLGuYZBInP6RdMqhP5trkemL508ccUYFN6HQTTk1mgxmkqspBk6wZd
-	 FTcfMdnmn/oqepvBGMVuQP3TTmLRbSRX7ftOGSph0h0BJVhDYhSvja5vQLHUDY2EbNVIF
-	 KtimhyTVPN7TPsI+7F8R5zz2ky/613tG0OxK+iXSPXmjbYtdAjszcitq2xctGuqzjbG4Y
-	 XsuewfTlFQcWxkotOrhGM0br/daXfKH/q8us6MxYdgrEE/HICoZtjnNSsalAkbkAMuw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798585499;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ZohoMailClient;
-	bh=b2Zhc9J0pXSpAGxQ/yOao1bK3opQQPQi366hjE2oqos=;
-	b=xVRM21wXrNxXWhMkV9xm4bExm0ym10meD6NoCW2w+sLh4iHudneceosl650/2qbTEGYN
-	 njKRRxWj0rX0LQId6mQAVnsyRqoRsLievxx4vGmXMmYnw81QuHxKLvOoH3f3caOESv4+g
-	 WkrKbk2ghbm0IfzHjReXpOvAFwSJM14GFD+rIktiPxVpkPv2fjnH6xDS2yRSQwmZcB8Pv
-	 FI52BZlj3OqetKuUk2jfzir3zrh+iYCzwDqcIgx4pql1Tp5QDTMZTeAYEzJyfdbRBRlSJ
-	 90FIDIC4ZHXSKPtkpbfxQGart+sFhhnGqqxzgJA5/o7kRTM/rOhoBpfiHxkPJPfQlYg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lucianonery.dev;
-	spf=pass smtp.mailfrom=lucianonery.dev;
-	dkim=pass header.d=lucianonery.dev header.i=@lucianonery.dev header.a=rsa-sha256 header.s=zmail header.b=LrBaLwmR;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=136.143.169.13
-Received: from sender-op-o13.zoho.eu (sender-op-o13.zoho.eu [136.143.169.13])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798586913;
+	b=AQil14u3nkmgU76k/DRU1PSH4os7B3jqs/eIZvewgrX59jviLhnkBy22wJyqbP9wR4HM
+	 0ycG2H79nWfpVRa3UTJdq/XiLbIijxLBb84hb1sJ0+6w7WipXuLyiUrgM0vACKKK/TfGS
+	 s8FhfB2wBXKZeKjuOArYscdBP2HbU9kOGBsJVjIuCRUxS0Dl8mmD38ctxoaFutYA+XFdu
+	 MwQKYA7Ipw/Ubn9VOrgDftOLLONmmxWAuXp6D+qm48Szc07YbpyINbmkgErb2gysYN167
+	 E3R05N950kNfM9de8w4CJyMJDdSag3tKFcL+pd0j3aC/wSgwKE8xV/PNEU/R2qGV5Vw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798586913;
+	h=Received:DKIM-Signature:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=TGngaB/L89Y/tNDoCN6zd1bQ11q75uWY9K/3o6SWItE=;
+	b=L8JY2eKpfRox51gZTWbQMnxPSz8JFFN4w3c8SpnN3dk+go04z4vktLSFF4dZnIWAraB5
+	 PBjDbjRmo+6XZ2YqesnTQiJvGzIa5ORnpcmUyl8ZJD2VRS7Hu6GBE77EV0x76MHGOz/Up
+	 IkneGERUSwl0PUagvtCM81V1i7LplRae949trwMWe+FM7BfphQhpl8KB+olM2kqrB5ETL
+	 ZFc4sj03CG5HO6liM2/weqF/epGVW4MsNcoKsSPjhzgdSMRbq95mn1hUCoQIFrRb07G4u
+	 DGk4LXmKX1KYNh/F3e/Ss8Bln3NFNMo6Dd9sJ9Z/eSPWhmtcW9AVUXjDY2zcPqW273Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WbnurVyB;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1743E606A31F
-	for <mptcp@lists.linux.dev>; Tue, 29 Dec 2026 23:04:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1743E606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lucianonery.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lucianonery.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3552606A31F;
+	Tue, 29 Dec 2026 23:28:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=lucianonery.dev header.i=@lucianonery.dev header.a=rsa-sha256 header.s=zmail header.b=LrBaLwmR
-ARC-Seal: i=1; a=rsa-sha256; t=1798585488; cv=none; 
-	d=zohomail.eu; s=zohoarc; 
-	b=BE0du1JgsUs4Juz5EV14GYNZDNlDyy7gmsRgwuI0UN78ZVMtmlY+dX0+DcdZf0GRVOUNEyBdnec06d8sEN4qYeQuooOtNfprTk44M5fvkntrRpsud5W1bqM/ogScSaed9xa/tJOIsrv2JZHYd8Sg+dpGBnRlhoRMfb5WZRIJUqk=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.eu; s=zohoarc; 
-	t=1798585488; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=b2Zhc9J0pXSpAGxQ/yOao1bK3opQQPQi366hjE2oqos=; 
-	b=RPoQzTRznLJqrDbQpRWoGLUN8eLMyYciMKs4wDa7yLSZe6mUQzQ090XI3ovSxGSm/2fkevNBlQ5S8JUtEmJFQjqNh8sZPyYQlv/jOZLNK/DzUiQrEH6LUkun6PwQQhG/cEddk1aRv2NzawDMEbSSafmne2AmGhB+fKjBLAHPy50=
-ARC-Authentication-Results: i=1; mx.zohomail.eu;
-	dkim=pass  header.i=lucianonery.dev;
-	spf=pass  smtp.mailfrom=luciano@lucianonery.dev;
-	dmarc=pass header.from=<luciano@lucianonery.dev>
-DKIM-Signature: a=rsa-sha256; b=LrBaLwmR74HiSCNpjv20tpJ3NNLRR2mQVgxpCAfPXVpQ5nkylrl6eCI5DDyta4RYq0MPOTl9sBVijxhs8ud+cEwgrN+bzGsOApXmx4opcBYluLwiknb5VzmjNZDcIME+vq5K1qdrIKX3a31TF16ZnsZ50NAOGos2dYP0WviiKRY=; c=relaxed/relaxed; s=zmail; d=lucianonery.dev; v=1; bh=b2Zhc9J0pXSpAGxQ/yOao1bK3opQQPQi366hjE2oqos=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zoho.eu with SMTPS id 1798585486709649.2050907387647;
-	Wed, 30 Dec 2026 00:04:46 +0100 (CET)
-Message-ID: <28d7c0e1-b62c-4aa5-a295-76a79c7cbe46@lucianonery.dev>
-Date: Wed, 30 Dec 2026 00:04:45 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WbnurVyB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E51F61F000D9;
+	Tue, 29 Dec 2026 23:28:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798586913;
+	bh=TGngaB/L89Y/tNDoCN6zd1bQ11q75uWY9K/3o6SWItE=;
+	h=From:Subject:Date:To:Cc;
+	b=WbnurVyBk87aB5edt0+DUJLJDgLBt4hGuVivdDJGnbCL4Ln3n56SodhtUg4WYEWsi
+	 JdwqBNCO26rmVyTWNDAZJVGDvJxsOXG4X97L6VIOtlluPEYAkZAE7FZkKFQLTddRW+
+	 O1uQ++gxZhsKtpJFo/dTd97tpT074wAhK5HEqT4wrEBsXHsz28cn23LPIAEjIrhgD5
+	 nt4lpSiLl+UQxaCKszm7qmObIGeCH0RgK6aVDdvzopjiHgfNrp7qZPbZnGHdx58DLw
+	 DMpfnNiMeM+l8h8VzePDyym2NRe/Bl6OJKCkfiLdPBDQoLefGAeaWw6KohuyvFakjW
+	 hXbDC9Sil6QiA==
+From: "Matthieu Baerts (NGI0)" <matttbe@kernel.org>
+Subject: [PATCH net 00/11] mptcp: misc fixes for v7.5-rc1
+Date: Wed, 30 Dec 2026 00:28:08 +0100
+Message-Id: <20261230-net-mptcp-misc-fixes-7-5-rc1-v1-0-ab56669a26ee@kernel.org>
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -58,28 +53,86 @@ List-Unsubscribe: <mailto:mptcp+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH mptcp-net] mptcp: diag: fix listeners missing from the
- dump
-To: Matthieu Baerts <matttbe@kernel.org>
-Cc: martineau@kernel.org, geliang@kernel.org, fw@strlen.de,
- mptcp@lists.linux.dev, stable@vger.kernel.org
-References: <20261227213640.1851610-1-luciano@lucianonery.dev>
- <3114260e-5e02-4e93-a903-609f318344a9@kernel.org>
- <17146e90-3685-4c75-9d24-dbeb039cd7c6@kernel.org>
-Content-Language: en-US
-From: Luciano Nery <luciano@lucianonery.dev>
-In-Reply-To: <17146e90-3685-4c75-9d24-dbeb039cd7c6@kernel.org>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-ZohoMailClient: External
+X-B4-Tracking: v=1; b=H4sIAAlCNGsC/yWM0QrCMAxFf2Xk2YDtsDJ/RXzY0lQjrJamE2Hs3
+ xf18VzuOSsoV2GFS7dC5beovLKBO3RAjzHfGSUagz/64LwfMHPDuTQqOIsSJvmw4hlPWMnhmFK
+ cKAwx9AyWKJV/BytcwUy4/UddpidT+4Zh23aV9j9XhQAAAA==
+X-Change-ID: 20261229-net-mptcp-misc-fixes-7-5-rc1-affdbc69d63e
+To: Mat Martineau <martineau@kernel.org>, Geliang Tang <geliang@kernel.org>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, 
+ Florian Westphal <fw@strlen.de>, Tao Cui <cuitao@kylinos.cn>
+Cc: netdev@vger.kernel.org, mptcp@lists.linux.dev, 
+ "Matthieu Baerts (NGI0)" <matttbe@kernel.org>, stable@vger.kernel.org, 
+ Quanye Yang <quanyeyang@proton.me>
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2482; i=matttbe@kernel.org;
+ h=from:subject:message-id; bh=0T3/mGJdGrSkUpbFeVQ1QS5EUauDHReQxJRoU9l+xWQ=;
+ b=owGbwMvMwCVWo/Th0Gd3rumMp9WSGLJNnIRv8TD3Cp9ekailu6ZOqdwpZ2fYLeeV5wzu2cW8T
+ U+tvTulo5SFQYyLQVZMkUW6LTJ/5vMq3hIvPwuYOaxMIEMYuDgFYCKFPAz/fUOPTMz57RPD7LVc
+ TGv+njiRFHGzFVeDbrY7659KXPLXk+F/mv3K9uMMu0s3FbO5LZA0FCs3lD91ICD/vUSmd+LKMms
+ GAA==
+X-Developer-Key: i=matttbe@kernel.org; a=openpgp;
+ fpr=E8CB85F76877057A6E27F77AF6B7824F4269A073
 
-hi Matthieu
+Here are some unrelated fixes for v7.5-rc1 (or newer):
 
-> I just applied this patch in our tree (fixes for -next) without the
-> mentioned line above:
+- Patch 1: reset MP_JOIN subflows established with a crossed SYN, as the
+  HMAC of the peer has never been checked. A fix for v5.7.
 
-thanks for the review and for applying it, im new to contributing to the
-linux kernel so i appreciate it, and removing that line is fine with me
+- Patch 2: fix corrupted data with MSG_PEEK after a partly peeked skb. A
+  fix for a fix introduced in v6.18 and backported to v6.6.
 
-Luciano
+- Patches 3-4: avoid a fallback, a warning, or a reset with subflows in
+  the join list. Fixes for a fix introduced in v6.4, backported to v6.1.
+
+- Patches 5-6: close the subflows from the join list, instead of leaking
+  or forgetting them. Fixes for v5.17, backported to v5.15.
+
+- Patch 7: detach the MP_JOIN subflows refused when closing the socket,
+  to avoid a use-after-free. A fix for v6.19.
+
+- Patch 8: drop the data without mapping when resetting a subflow. A fix
+  for a fix introduced in v6.12 and backported to v5.10.
+
+- Patch 9: userspace PM: keep refusing MP_JOINs when there is no daemon.
+  A fix for a fix introduced in v6.4 and backported to v6.1.
+
+- Patches 10-11: userspace PM: limit the number of accepted MP_JOINs,
+  and avoid a warning after a disconnect. Fixes for v7.3.
+
+Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
+---
+Matthieu Baerts (NGI0) (8):
+      mptcp: reset MP_JOIN subflows on simult connect
+      mptcp: fix MSG_PEEK after a partly peeked skb
+      mptcp: forbid fallback when queuing an MP_JOIN
+      mptcp: keep mapping when flushing the join list
+      mptcp: close subflows closed while in the join list
+      mptcp: detach refused MP_JOIN subflows from the socket
+      mptcp: don't pass unmapped data before a reset
+      mptcp: pm: userspace: don't set accept_subflow
+
+Tao Cui (3):
+      mptcp: close the subflows from the join list
+      mptcp: pm: bound extra_subflows admission on userspace PM
+      mptcp: pm: tolerate extra_subflows reset on disconnect
+
+ net/mptcp/options.c      |  9 ++++++
+ net/mptcp/pm.c           | 14 ++++-----
+ net/mptcp/pm_userspace.c |  3 +-
+ net/mptcp/protocol.c     | 79 ++++++++++++++++++++++++++++++++++++------------
+ net/mptcp/protocol.h     | 14 +++++++--
+ net/mptcp/subflow.c      |  9 ++++++
+ 6 files changed, 98 insertions(+), 30 deletions(-)
+---
+base-commit: a786e9f71866ac875e994e166e555e1da57042c4
+base-tree: https://git.kernel.org/pub/scm/linux/kernel/git/netdev/net.git main
+change-id: 20261229-net-mptcp-misc-fixes-7-5-rc1-affdbc69d63e
+
+Best regards,
+--  
+Matthieu Baerts (NGI0) <matttbe@kernel.org>
+
