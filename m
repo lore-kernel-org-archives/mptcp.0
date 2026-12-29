@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798582303;
-	b=4s3lpiaM/52A5aa9MSYnQVaJ1qzfq9B0UzrSYasR8ITUZhdRljwn63fMgSqb+KsoUALe
-	 qr6MK8WTbscwfeJ6P6simgQe2oHsuWsh9Vvk4vgZ5opHuIejr5N+LJ1gyDlINyHvdSHNp
-	 llw+XduRYMN6MEqT7Sb3ftL+uf9mCfrO0msMy+eU5uUNdjp4A55bIc8AAfJ+8Wd+YKWcs
-	 bmsY/Cs7kvyuHKldQ0wmo9GOYd9D4OKa/XmCz9gH/ueyRi+xM7mIXOVvDOZp2vBEYH9dR
-	 cvTKgV4DfKjrigTrOpboyBDkVXLk0RlCilePT/O6RzA8XOngz4Op3t8Pv8/La+oid7g==
+	t=1798583103;
+	b=qzpdenpS9HLv3ZAmE6ad1/liZ1UhSpiBcja88N9xytyEjZ8LZBZYI7cDWeNRHD1taOPx
+	 In0POdG8ranCOsD6u2MnJDjgKZncejLiBh7Ig/66eWmwDXknQt9Q7DpLo3BH4AdUfAA8d
+	 xYtKlCp4YpjxQPvh+JRlhH3ZtmpJZKYsZAN1clc0Fz0gQNhoD+fMP40wXyeqtcFaBSGu0
+	 MMWW7dAXMyBDBx6xKFXmAAwpctYipc2FVRE/XS+gvNfiV5CJp51ilQs2H+/RNM+6dYXMi
+	 S7a/2tf7/UcJqxZVbyVzTKpq7LLx+9EEhxtt1wOfC5N5R43inU8tmwD3CPss4IY319w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798582303;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798583103;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:Content-Language:To:Cc:References:From:Autocrypt:Organization:
+	 Subject:Content-Language:From:To:Cc:References:Autocrypt:Organization:
 	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=PaENZqbbTyEl0HlLqEfclLXmPaaygGTrSCLx8mrc43I=;
-	b=Vx0Vi4aADTr0JKagn94MbMfImCNltSfeUC1dtMHfQNcOW/Hu6lhkVGL31UhI2vbjZQQT
-	 hC1yLNgPyOe+y0/68sC5EiSzb0K0yHnqqP9sloL/uPJUl3kEu1fj7KVmWgX2CaV607HmC
-	 otOt2mAX5J/T7YebuQGzijkCrnFSdkXNrxwr/Aio2KSZiHqTaVdnK1o7i6uDq34TxuMX6
-	 Rzdt9bQxqsmHNC86ELceyywXIBbxo2l6+0T96UNfeJrUw5LXTGj7Lyme7mCjyAP/R274g
-	 dRlHeF43LTq0JeiAnTuRx1LkT1YjOLSkOtTymhGSz1xe2TpuYw4iGuRoGkeCJ0qB0Rw==
+	bh=yQT4iIoxw0t7jLhgQByhy4KHBFneTQ6OjirB2vBkREA=;
+	b=CTCZnZ941uFdNRhrD/OxSx3y58oXCwlW8ynLFfm+5BwUqr3RCfpCKRRk5dkCBTJWF5hl
+	 ywwaQzj0+6RDY6yb8iSQ/TTIrxCZ4JspG/GQ+Nty/xLxBlwiA/Wl/fiSHmPbMPBegHkEQ
+	 14ZKRFD8Gaie0ud7v/AIGiEdT3Nqq/nFcW0tj15BNfs6PX1jsZxoiaZbfOkZ3YRCbZ9Mw
+	 W5vbteVhxK/yH3hG+2gaOKvNz+WsxKpQvkr5C0Zu086Gn0muKmFpZeK/zGbzEhUcTZIV4
+	 pGfyjPuGSgIhYkqWvIU2NuYDytIIeXZ1cziSKa13RB1bTGS/GEbPHvF85uj3RrajgOQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VLYhakwz;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DunW9jXS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6078F606A31F
-	for <mptcp@lists.linux.dev>; Tue, 29 Dec 2026 22:11:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48FC0606A31F
+	for <mptcp@lists.linux.dev>; Tue, 29 Dec 2026 22:25:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VLYhakwz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BB1901F000D9;
-	Tue, 29 Dec 2026 22:11:41 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DunW9jXS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 80BAC1F000D9;
+	Tue, 29 Dec 2026 22:25:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798582303;
-	bh=PaENZqbbTyEl0HlLqEfclLXmPaaygGTrSCLx8mrc43I=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=VLYhakwzKH2FXMGb4Net8MSVX2/n7g2DTBNA5lyaklWkRQdYsmg/YGAPMGqvdbL7j
-	 A3ODmIUeJuhM1rM1XiItA+MN3TKYGohsNehjZ0brUiIKPw0lPO5TwUZBjfmbMxwu96
-	 85xphz0Kt06b0P32Mh35+lFWjWDyg3rg6q5/DCDUzOw1wPto/EnXeNEnOh5eG0meFG
-	 VGxUl2Ho7jHlUeENfWElmDLc6SbtfFmOK4LAAiqyQ/3HXiUWy8Ptm8QO24xeJSo4/O
-	 3HondUKNjDPd5bh0K7j9zSp7B0x7sml2vKcCYm7Y6YZZuz2jXKfSQV/1JlFzFElDEs
-	 gJfIlcjKSZOhA==
-Message-ID: <d97a3261-d7e6-4c04-b2c5-f4ab6dde94f3@kernel.org>
-Date: Tue, 29 Dec 2026 23:11:39 +0100
+	s=k20260515; t=1798583102;
+	bh=yQT4iIoxw0t7jLhgQByhy4KHBFneTQ6OjirB2vBkREA=;
+	h=Date:Subject:From:To:Cc:References:In-Reply-To;
+	b=DunW9jXS44F4NT/g7TiMF7+3NdkLUXBrtoviHZ+2KZpsOY42X+Mz1+6DZqeLF0btp
+	 jZ8vkAoCTALyMxhZcMpx4/WwXiYyX1XOnihIIg8pK89sZ3t351C7zguYPvi2AkR+Ma
+	 MlnuMt+jqQTGLaecOs6gauNZGiDGHqXAB5oa3sfIOXpMHekol7NapMXxi740CIwc5O
+	 8G3hIXk1pCeUsZ5RhBl2TGTCwW4PkFsk0gn2h4R05NmQsf1GRBqN5R/Yavk6uTOzBm
+	 WGqWA+TATgfZ8WA7JIyOIkJOgGcT8tOz52yiNLFeMh7TzRKAnPf1nMThaNTNIw7C8n
+	 hSnA2f2D2NdGQ==
+Message-ID: <74e42de3-f0eb-44d8-a269-e35a67819e11@kernel.org>
+Date: Tue, 29 Dec 2026 23:24:59 +0100
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -54,11 +54,12 @@ MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird Beta
 Subject: Re: [PATCH mptcp-net v4 00/19] mptcp: misc fixes: extract 1
 Content-Language: fr
+From: Matthieu Baerts <matttbe@kernel.org>
 To: Mat Martineau <martineau@kernel.org>, Geliang Tang <geliang@kernel.org>
 Cc: Tao Cui <cuitao@kylinos.cn>, Quanye Yang <quanyeyang@proton.me>,
  MPTCP Linux <mptcp@lists.linux.dev>
 References: <20261228-mptcp-cmason-fixes-extract1-v4-0-de3bfa0879d9@kernel.org>
-From: Matthieu Baerts <matttbe@kernel.org>
+ <d97a3261-d7e6-4c04-b2c5-f4ab6dde94f3@kernel.org>
 Autocrypt: addr=matttbe@kernel.org; keydata=
  xsFNBFXj+ekBEADxVr99p2guPcqHFeI/JcFxls6KibzyZD5TQTyfuYlzEp7C7A9swoK5iCvf
  YBNdx5Xl74NLSgx6y/1NiMQGuKeu+2BmtnkiGxBNanfXcnl4L4Lzz+iXBvvbtCbynnnqDDqU
@@ -103,29 +104,48 @@ Autocrypt: addr=matttbe@kernel.org; keydata=
  JY6dglzGKnCi/zsmp2+1w559frz4+IC7j/igvJGX4KDDKUs0mlld8J2u2sBXv7CGxdzQoHaz
  lzVbFe7fduHbABmYz9cefQpO7wDE/Q==
 Organization: NGI0 Core
-In-Reply-To: <20261228-mptcp-cmason-fixes-extract1-v4-0-de3bfa0879d9@kernel.org>
+In-Reply-To: <d97a3261-d7e6-4c04-b2c5-f4ab6dde94f3@kernel.org>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-Hi Mat, Geliang,
+On 29/12/2026 23:11, Matthieu Baerts wrote:
+> Because I have many other fixes to share, and the fixes are important,
+> I'm then going to apply this series and send it in two parts (ULP/MPTCP)
+> to netdev, I hope that's OK!
 
-On 28/12/2026 20:25, Matthieu Baerts (NGI0) wrote:
-> Here are some fixes extracted from the "mptcp: misc fixes" series which
-> got too big: I would like to send these patches to netdev next, so
-> adding them here for a first review.
+First part done:
 
-Sashiko & Clashiko don't seem to have anything blocking requiring a v5:
+New patches for t/upstream-net and t/upstream:
+- 78f41cf838bf: mptcp: don't release the listener's context twice
+- 04da004c2cc0: tcp: ulp: fix torn ops when cloning a listener
+- 62a5af50ce98: tcp: ulp: deny espintcp on a former listener
+- 82c75571d7f1: tcp: fix torn CC ops when cloning a listener
+- e38825e19065: mptcp: reset MP_JOIN subflows on simult connect
+- 424175d57db9: mptcp: fix MSG_PEEK after a partly peeked skb
+- d77f764fe66a: mptcp: forbid fallback when queuing an MP_JOIN
+- 6b1210c04f13: mptcp: keep mapping when flushing the join list
+- 510f2ffde06d: mptcp: close the subflows from the join list
+- 3bf10df9b017: mptcp: close subflows closed while in the join list
+- 17ad573e5eba: mptcp: detach refused MP_JOIN subflows from the socket
+- aac933ec22f8: mptcp: don't pass unmapped data before a reset
+- 7d38a2e3a226: mptcp: pm: userspace: don't set accept_subflow
+- 9272951f30fd: mptcp: pm: bound extra_subflows admission on userspace PM
+- 7f1c6ec3b0cc: mptcp: pm: tolerate extra_subflows reset on disconnect
+- 151a73dd1962: mptcp: pm: userspace: cap extra_subflows on Netlink
+subflow creation
+- 938ac02191ed: mptcp: pm: reset MPC endpoint ID on disconnect
+- b5478f97d44f: mptcp: pm: kernel: laminar: count used endp once
+- 3af11a8af09c: mptcp: pm: kernel: laminar: set ID 0 if needed
+- Results: e959942d1ac6..49bcbdc14117 (export-net)
+- Results: b6e50095b2f7..b9ec3d23740e (export)
 
-https://sashiko.dev/#/patchset/20261228-mptcp-cmason-fixes-extract1-v4-0-de3bfa0879d9@kernel.org
+Tests are now in progress:
 
-https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261228-mptcp-cmason-fixes-extract1-v4-0-de3bfa0879d9@kernel.org
+- export-net:
+https://github.com/multipath-tcp/mptcp_net-next/commit/1f1da66ab9e3bc391594eea9caf2802227bf31a2/checks
+- export:
+https://github.com/multipath-tcp/mptcp_net-next/commit/9318e104d29ded01cebe4102a62e0b650d363119/checks
 
-
-Because I have many other fixes to share, and the fixes are important,
-I'm then going to apply this series and send it in two parts (ULP/MPTCP)
-to netdev, I hope that's OK!
-
-Don't hesitate to review / comment them on netdev.
 
 Cheers,
 Matt
