@@ -1,47 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798583103;
-	b=qzpdenpS9HLv3ZAmE6ad1/liZ1UhSpiBcja88N9xytyEjZ8LZBZYI7cDWeNRHD1taOPx
-	 In0POdG8ranCOsD6u2MnJDjgKZncejLiBh7Ig/66eWmwDXknQt9Q7DpLo3BH4AdUfAA8d
-	 xYtKlCp4YpjxQPvh+JRlhH3ZtmpJZKYsZAN1clc0Fz0gQNhoD+fMP40wXyeqtcFaBSGu0
-	 MMWW7dAXMyBDBx6xKFXmAAwpctYipc2FVRE/XS+gvNfiV5CJp51ilQs2H+/RNM+6dYXMi
-	 S7a/2tf7/UcJqxZVbyVzTKpq7LLx+9EEhxtt1wOfC5N5R43inU8tmwD3CPss4IY319w==
+	t=1798584695;
+	b=BZQD1Dixqqlg6Y4TbP3AfT19jtZPSNUSCGxgDxud8Dc6PJF4v/pxmK+Qw1w37hv1jaQm
+	 oIcnypDQG4fPCTGAHaY+nwUUTCG7AlP2gdaawyT8XogENdussQKY6p0Y7SD+Dm8w2p9GW
+	 b+sQ3nNFL+pd49gC5V5ZuLvqV3WaZac/zVmNcsIWLV4Df5zfoat5ov8jC29uWt658EozL
+	 b7c1oWrG3u3Xtkp8gcjbnPLZccAaJ2vhfAgwAK8PGi7NgMwcKghXOO/9vgFrG0ozTxzb/
+	 mubP8OJWNWXatM8sJFG9q+Kdcz4JbysvDAIaezXtV3BZJeJ9LO+Lka8tK9xczalqx7A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798583103;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:Content-Language:From:To:Cc:References:Autocrypt:Organization:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=yQT4iIoxw0t7jLhgQByhy4KHBFneTQ6OjirB2vBkREA=;
-	b=CTCZnZ941uFdNRhrD/OxSx3y58oXCwlW8ynLFfm+5BwUqr3RCfpCKRRk5dkCBTJWF5hl
-	 ywwaQzj0+6RDY6yb8iSQ/TTIrxCZ4JspG/GQ+Nty/xLxBlwiA/Wl/fiSHmPbMPBegHkEQ
-	 14ZKRFD8Gaie0ud7v/AIGiEdT3Nqq/nFcW0tj15BNfs6PX1jsZxoiaZbfOkZ3YRCbZ9Mw
-	 W5vbteVhxK/yH3hG+2gaOKvNz+WsxKpQvkr5C0Zu086Gn0muKmFpZeK/zGbzEhUcTZIV4
-	 pGfyjPuGSgIhYkqWvIU2NuYDytIIeXZ1cziSKa13RB1bTGS/GEbPHvF85uj3RrajgOQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798584695;
+	h=Received:DKIM-Signature:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=hUD2sboXxSVV7HiElUKOQmnptkNIWX+A9zBXcPKVPkQ=;
+	b=i4pZ4bEuuk4/Yp4VQY5Fn9dJETauvJUcGbonR2GXlIgFzcFp9Dz+hKDHL//6Vpqmtvdp
+	 4H/Pky+ubanGi+/ZmXO7MAVCH5U4dNJ2PPtbuksfg+/KctUbjAvBkkuY+RgRqIgfczPxk
+	 pZZoxNezF7gXIYNBW7CkZx3TOUIDj9NVJgPgZvO+JIRoObJV7oDogbwZQSC3BBZcbYVXQ
+	 x7Zis0cJkz3HTySq6nMew2awL+XI0yjNJjPFi5Csd5RVIYOj85x1QnRjIA9FTtrtR+XMa
+	 QdHea31B8OVmn8FZHH0CxISD9V1sCEl58RJiBaAhwZdn7ufFX4+jUCCmaM8e2IhwCgw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DunW9jXS;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jMz3Sa8I;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48FC0606A31F
-	for <mptcp@lists.linux.dev>; Tue, 29 Dec 2026 22:25:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B886606A31F;
+	Tue, 29 Dec 2026 22:51:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DunW9jXS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 80BAC1F000D9;
-	Tue, 29 Dec 2026 22:25:01 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jMz3Sa8I
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 83CC11F000DA;
+	Tue, 29 Dec 2026 22:51:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798583102;
-	bh=yQT4iIoxw0t7jLhgQByhy4KHBFneTQ6OjirB2vBkREA=;
-	h=Date:Subject:From:To:Cc:References:In-Reply-To;
-	b=DunW9jXS44F4NT/g7TiMF7+3NdkLUXBrtoviHZ+2KZpsOY42X+Mz1+6DZqeLF0btp
-	 jZ8vkAoCTALyMxhZcMpx4/WwXiYyX1XOnihIIg8pK89sZ3t351C7zguYPvi2AkR+Ma
-	 MlnuMt+jqQTGLaecOs6gauNZGiDGHqXAB5oa3sfIOXpMHekol7NapMXxi740CIwc5O
-	 8G3hIXk1pCeUsZ5RhBl2TGTCwW4PkFsk0gn2h4R05NmQsf1GRBqN5R/Yavk6uTOzBm
-	 WGqWA+TATgfZ8WA7JIyOIkJOgGcT8tOz52yiNLFeMh7TzRKAnPf1nMThaNTNIw7C8n
-	 hSnA2f2D2NdGQ==
-Message-ID: <74e42de3-f0eb-44d8-a269-e35a67819e11@kernel.org>
-Date: Tue, 29 Dec 2026 23:24:59 +0100
+	s=k20260515; t=1798584695;
+	bh=hUD2sboXxSVV7HiElUKOQmnptkNIWX+A9zBXcPKVPkQ=;
+	h=From:Subject:Date:To:Cc;
+	b=jMz3Sa8I4VYHyOzJa8Es4oWW0EsCt4bplxmJlSLpAPjmdKCf+zBtk5rO87FP8+wjL
+	 Ij7TARNX5pwXubBgQA9mO3kIjjQK+4tZuGZXbiGdKcx/0gxPy8LisGqjz1WfMe3TYn
+	 hQIH7CpiBhQsigiVg8GWB06Laboq6u2Qx3rvuDPH1sEKpzrz4gDdGOG9ecChwuIB4H
+	 vbSprhX5rWiAuK/izhHT0zJQmPhWRle56XqL4Y0G6uKvUri5h4gp8mH29MjLqDiyjn
+	 yf72dopUv3TiRAyiCfyrblkTvtvsc/3SfuBjgTO1Dri574PtGrkAz6d+BTNNKkC5eJ
+	 4Qp7hI63JmBag==
+From: "Matthieu Baerts (NGI0)" <matttbe@kernel.org>
+Subject: [PATCH net 0/4] tcp: fix crashes when cloning a listener
+Date: Tue, 29 Dec 2026 23:51:03 +0100
+Message-Id: <20261229-net-tcp-ulp-listener-v1-0-ef9578898453@kernel.org>
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -51,104 +53,73 @@ List-Unsubscribe: <mailto:mptcp+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird Beta
-Subject: Re: [PATCH mptcp-net v4 00/19] mptcp: misc fixes: extract 1
-Content-Language: fr
-From: Matthieu Baerts <matttbe@kernel.org>
-To: Mat Martineau <martineau@kernel.org>, Geliang Tang <geliang@kernel.org>
-Cc: Tao Cui <cuitao@kylinos.cn>, Quanye Yang <quanyeyang@proton.me>,
- MPTCP Linux <mptcp@lists.linux.dev>
-References: <20261228-mptcp-cmason-fixes-extract1-v4-0-de3bfa0879d9@kernel.org>
- <d97a3261-d7e6-4c04-b2c5-f4ab6dde94f3@kernel.org>
-Autocrypt: addr=matttbe@kernel.org; keydata=
- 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
- lzVbFe7fduHbABmYz9cefQpO7wDE/Q==
-Organization: NGI0 Core
-In-Reply-To: <d97a3261-d7e6-4c04-b2c5-f4ab6dde94f3@kernel.org>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAFc5NGsC/yWMwQqDMBAFf0XeuQu6WNH+SulB42q3SBqyUQTx3
+ 5u2xxmYOWASVQy34kCUTU3fPkN1KeCevZ+FdMwMLrmpmDvykii5QOsSaFFL4iVSy1N/bbtyrAd
+ GTkOUSfff9o5c4PGXtg4vcek7xHl+AMW6f259AAAA
+X-Change-ID: 20261229-net-tcp-ulp-listener-82fa5890d4b2
+To: Mat Martineau <martineau@kernel.org>, Geliang Tang <geliang@kernel.org>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, 
+ Neal Cardwell <ncardwell@google.com>, Kuniyuki Iwashima <kuniyu@google.com>, 
+ Florian Westphal <fw@strlen.de>
+Cc: netdev@vger.kernel.org, mptcp@lists.linux.dev, 
+ "Matthieu Baerts (NGI0)" <matttbe@kernel.org>, stable@vger.kernel.org, 
+ Steffen Klassert <steffen.klassert@secunet.com>, 
+ Herbert Xu <herbert@gondor.apana.org.au>, 
+ Sabrina Dubroca <sd@queasysnail.net>, Yonghong Song <yhs@fb.com>, 
+ Andrii Nakryiko <andriin@fb.com>, Martin KaFai Lau <kafai@fb.com>, 
+ Alexei Starovoitov <ast@kernel.org>, bpf@vger.kernel.org
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1708; i=matttbe@kernel.org;
+ h=from:subject:message-id; bh=2f0eKphrtrZSdnccg8AlIhpOjA3siSJePrdjp5tpIEg=;
+ b=owGbwMvMwCVWo/Th0Gd3rumMp9WSGLJNLHMdHrydY/XKhInzJdfl7eyruN7VfXFJqN/erlfXJ
+ CR0O6m0o5SFQYyLQVZMkUW6LTJ/5vMq3hIvPwuYOaxMIEMYuDgFYCLP1zMyvPMNk1CRFMrbvtLK
+ 6X3GxuJfxxfoR67c9XiaiHB1rOsuboZ/RuK79vPOdSsLWzOpjXdf1yZ1tjWnmLekNoi+mKbf/iu
+ eDwA=
+X-Developer-Key: i=matttbe@kernel.org; a=openpgp;
+ fpr=E8CB85F76877057A6E27F77AF6B7824F4269A073
 
-On 29/12/2026 23:11, Matthieu Baerts wrote:
-> Because I have many other fixes to share, and the fixes are important,
-> I'm then going to apply this series and send it in two parts (ULP/MPTCP)
-> to netdev, I hope that's OK!
+A listener is cloned without its lock when accepting a connection: its
+ULP, or its congestion control, can be modified during the copy.
 
-First part done:
+- Patch 1: do not release the MPTCP context of the listener twice, when
+  its ULP has just been released. A fix for v5.7.
 
-New patches for t/upstream-net and t/upstream:
-- 78f41cf838bf: mptcp: don't release the listener's context twice
-- 04da004c2cc0: tcp: ulp: fix torn ops when cloning a listener
-- 62a5af50ce98: tcp: ulp: deny espintcp on a former listener
-- 82c75571d7f1: tcp: fix torn CC ops when cloning a listener
-- e38825e19065: mptcp: reset MP_JOIN subflows on simult connect
-- 424175d57db9: mptcp: fix MSG_PEEK after a partly peeked skb
-- d77f764fe66a: mptcp: forbid fallback when queuing an MP_JOIN
-- 6b1210c04f13: mptcp: keep mapping when flushing the join list
-- 510f2ffde06d: mptcp: close the subflows from the join list
-- 3bf10df9b017: mptcp: close subflows closed while in the join list
-- 17ad573e5eba: mptcp: detach refused MP_JOIN subflows from the socket
-- aac933ec22f8: mptcp: don't pass unmapped data before a reset
-- 7d38a2e3a226: mptcp: pm: userspace: don't set accept_subflow
-- 9272951f30fd: mptcp: pm: bound extra_subflows admission on userspace PM
-- 7f1c6ec3b0cc: mptcp: pm: tolerate extra_subflows reset on disconnect
-- 151a73dd1962: mptcp: pm: userspace: cap extra_subflows on Netlink
-subflow creation
-- 938ac02191ed: mptcp: pm: reset MPC endpoint ID on disconnect
-- b5478f97d44f: mptcp: pm: kernel: laminar: count used endp once
-- 3af11a8af09c: mptcp: pm: kernel: laminar: set ID 0 if needed
-- Results: e959942d1ac6..49bcbdc14117 (export-net)
-- Results: b6e50095b2f7..b9ec3d23740e (export)
+- Patch 2: do not use a pointer to the ULP ops cleared in the middle of
+  the copy, when closing an MPTCP listener. A fix for v5.6.
 
-Tests are now in progress:
+- Patch 3: refuse espintcp on a former listener: it might still be being
+  cloned, which this ULP doesn't support. A fix for v5.6.
 
-- export-net:
-https://github.com/multipath-tcp/mptcp_net-next/commit/1f1da66ab9e3bc391594eea9caf2802227bf31a2/checks
-- export:
-https://github.com/multipath-tcp/mptcp_net-next/commit/9318e104d29ded01cebe4102a62e0b650d363119/checks
+- Patch 4: similar to patch 2, but for the congestion control ops, when
+  switching from or to a BPF one. A fix for v5.6.
 
+I initially wrote Patch 2 because I found this issue while validating
+a229aea7c95a ("mptcp: diag: do not dump a released subflow context"),
+but then Sashiko/Clashiko found other existing and related issues that
+seemed valid to me, so here are the suggested fixes.
 
-Cheers,
-Matt
--- 
-Sponsored by the NGI0 Core fund.
+Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
+---
+Matthieu Baerts (NGI0) (4):
+      mptcp: don't release the listener's context twice
+      tcp: ulp: fix torn ops when cloning a listener
+      tcp: ulp: deny espintcp on a former listener
+      tcp: fix torn CC ops when cloning a listener
+
+ net/ipv4/inet_connection_sock.c |  6 ++++++
+ net/ipv4/tcp_ulp.c              |  7 +++++--
+ net/mptcp/subflow.c             | 16 +++++++++++++++-
+ 3 files changed, 26 insertions(+), 3 deletions(-)
+---
+base-commit: a786e9f71866ac875e994e166e555e1da57042c4
+base-tree: https://git.kernel.org/pub/scm/linux/kernel/git/netdev/net.git main
+change-id: 20261229-net-tcp-ulp-listener-82fa5890d4b2
+
+Best regards,
+--  
+Matthieu Baerts (NGI0) <matttbe@kernel.org>
 
