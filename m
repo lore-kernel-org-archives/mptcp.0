@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798546076;
-	b=q9GyB2N+EHZYgwQkJE8f3yo8RnaDprNZXi6Vgr+OwyGGGQt49JIu/e0FN/pdOBi59wOd
-	 LI2Y6jykU0xxYRugARe6471ftnXSlkcDE1tWKnLM3tL8s2FwA+2oMu/IdsyQTwRWR0Wqa
-	 WTuZ4ks5Lg0dydPTlBd+an52s3t3x7X5kboq4PCntWQUrxoga6F29oRhdcNzQzhwKjQ19
-	 oaKpnd4AHtpAhxAyKBt+HX5ktplWQR8OLm2IdIVq1AGtyu2QA7iJssEeMSt8ZvXfSW0Ul
-	 mAzUo3iaO7wIEBHNA6/H4ncQrbngf5TmqwDZff1RDsFc8KiVMtF9Lgg5EKrmIk4zjqg==
+	b=Z9Elz6+c0KjMbbT20iGbJsDUUGzqIsMXRcSDnbxMtPa8tYefWvlKlFk69HDgedsqui44
+	 bLoeefLdetxQ3cnEVzJDO6I5IjTyG2gq5cl08yeNSBRM9HTMgIsuV36ZFfqEi5N8v48xc
+	 YSRhDbnNUeo1GzjtlWpl7Madcjfu9FOKzJY/iuOIQYG+TJtW7MNDtmsk3D8EURyYRcK34
+	 VhmakQ+0tqI3HL5T+eO7k0Cq//Dl345vSCWCHWLK+1YJwy8BbWfaE1aZtSKBaiPLyfEYJ
+	 BuZoZVvYAzimabbRMvC7X73hxzjA9IyRVi3SSmCffi1uySJyasf0/EWIMwQCFl9pD2A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798546076;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=9rZbQSomu3b1vDF3VE+dUyQZDO2SBOWDuvqIQXH2vx4=;
-	b=LgIKR4pXKSxNJwXanGj00qDik2MIwo9hhf4C7u7a0GcHmBvxsHdfoQ+Lit4pEOWsB/bx
-	 SshB6xPjlCHmVAs89x8gIEmr483pySMGByDj+d92gLcdBdyPxWziBMMqqWeIUVBzFWuq7
-	 koAIysdsFMi/tCj889tOK5VH/YX96oq6yTodUDVNCa+JlASWSlVCZGu3/jHwE9cQnBqJP
-	 tNDXXgRq41LctDdq34C+TyTmLG9UpVBIeCZwGuRzb8IanZ+niyrCoOn5Drh4N7Eg4CDrz
-	 hvtmH1hvER9fyzh6r9MxtcBThJEJil5AsDCh51STm40h1jRZxCku3BlqXUTlKqWihug==
+	bh=iGFeEstKJ52WMQpVjR4Q13OrRQZ3HaKvaEZh+NpqXbo=;
+	b=anBGroHrnZHO3eJM6Tw/Ix3vGm6oU5Z4PlTr7hUQeyGSaUq6d2AFDoDan/OPXRijUE+L
+	 jFZ0mp+GAaGwdm+3wkZ/WWkv0BhYDNk2T7rQl30wHpn+oaEZuWah9Wu7Q3QjhEVh1rtmG
+	 2T1oxzKTDm8szYrh9bhC+2Az0qLB2apPO6XwS2BAMiDUz7HZmmJsrXVCd2t/dJ5HHfp7k
+	 IHxZT2Wa2DL+WRTXLUt8zVBUOeraZZsge90acWfkiXwHvQuht1YsKaj8dUn87w30XdvqV
+	 gH2SRnufqB14sX+0eHE3nUFArRsRxdkN6ZZbfo2gxcF4HBYAKx6oP4+UmeAYTkpqTIg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PXRdc19h;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="gj+1fs/x";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E20FE606A330
-	for <mptcp@lists.linux.dev>; Tue, 29 Dec 2026 12:07:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF3CD606A31F
+	for <mptcp@lists.linux.dev>; Tue, 29 Dec 2026 12:07:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PXRdc19h
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 586801F000E8;
-	Tue, 29 Dec 2026 12:07:55 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gj+1fs/x
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2B0151F000D9;
+	Tue, 29 Dec 2026 12:07:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798546075;
-	bh=9rZbQSomu3b1vDF3VE+dUyQZDO2SBOWDuvqIQXH2vx4=;
+	s=k20260515; t=1798546076;
+	bh=iGFeEstKJ52WMQpVjR4Q13OrRQZ3HaKvaEZh+NpqXbo=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=PXRdc19hIABPyYrPlUXztuxRU1aLTALNXvIVNzco6NQZDlKT6SiTB+7XNMO3iQuvR
-	 4rNDaiHMoB/1N/9aE1VzN13f245uHlE64OB/AiAfsTniOvNaLUgCLPjVtdqhgXwXTJ
-	 LsAdtQIsx+IVTQpDYAABNuLL1Zs/ev4PQI7YM76qrc820meU12UIbesC9FPMFAFDh3
-	 DRyh+CTWdNO5tYCTGfNpxzXRNIJIRjNPyxNfZfHScJOCo9P+KuF0mdIhHmxW73xwYD
-	 Z2vZdppM1V2yOp0pQZrgj+4Ar6B++m29CpOUaOqlveJ32Ao5jgISZ1crdyWc2+UNoj
-	 Qlx/uGcaAEo9A==
+	b=gj+1fs/xkeHqmiAvoo55eZPIQlMKSZXU8dCWls05boQCA8EKchG2cc9dpq0gPtrsm
+	 3TU2im/VCa7fad8fWSZhbMrSyWP35mIJpbBrK0vveqA0PYsZskrIgalGxfUQuUW0Wo
+	 bawAeYhTnIQnw9KmimHEjTBvqlrt1s2LeESSq9gvzazRBhl8ZdPVP1tRDZqxrfSffk
+	 f/qLTygpiG9j9xk+p8RCvvWfTdkBhDrck//2b6UnlfqS2VJTl7H84hERN2x66Kf/iZ
+	 H8roc/b9J/BatVBwpqA3zmiPkjw6VzZXcUbTFjc4z2qZpFJTNt+AFPpN9M+1XZZK5L
+	 pg7EK/OthPYfg==
 From: "Matthieu Baerts (NGI0)" <matttbe@kernel.org>
-Date: Tue, 29 Dec 2026 13:06:17 +0100
-Subject: [PATCH mptcp-next mptcp-net v10 12/19] mptcp: pm: count
- re-announced addr only once
+Date: Tue, 29 Dec 2026 13:06:18 +0100
+Subject: [PATCH mptcp-next mptcp-net v10 13/19] mptcp: pm: userspace: keep
+ known addr on connect error
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -55,88 +55,140 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261229-mptcp-pm-userspace-id0-case-v10-12-446ff86ebfbd@kernel.org>
+Message-Id: <20261229-mptcp-pm-userspace-id0-case-v10-13-446ff86ebfbd@kernel.org>
 References: <20261229-mptcp-pm-userspace-id0-case-v10-0-446ff86ebfbd@kernel.org>
 In-Reply-To: <20261229-mptcp-pm-userspace-id0-case-v10-0-446ff86ebfbd@kernel.org>
 To: MPTCP Linux <mptcp@lists.linux.dev>
 Cc: "Matthieu Baerts (NGI0)" <matttbe@kernel.org>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2723; i=matttbe@kernel.org;
- h=from:subject:message-id; bh=aPAWwNBLTGs+7SM4nJAPs8zhBWPUT77GWqLl+/fmiTA=;
- b=kA0DAAoWfCLwwvNHCpcByyZiAGszoouh+QlfYNJi1TZoY1juT/yz70itMjpU6OTgZR+1y6Plv
- oh1BAAWCgAdFiEEG4ZZb5nneg10Sk44fCLwwvNHCpcFAmszoosACgkQfCLwwvNHCpf5qgD9Euko
- p5nbXUhQaQwiKAPF87OA0sh/5hG3umKNG9quSbEA/2CIEpRTfEEclb4abcm+7xyhkMpmZ7mxXhO
- dC3nT5doD
+X-Developer-Signature: v=1; a=openpgp-sha256; l=4940; i=matttbe@kernel.org;
+ h=from:subject:message-id; bh=JAisBv+7XKW6VAVt79Ny7PVypdOO9+F6Q3uOkPP73rg=;
+ b=kA0DAAoWfCLwwvNHCpcByyZiAGszooyhNhjs/rq7k6xW3Vg7zxKmuM5lRSZ9XeTV1TvN2Ui4B
+ oh1BAAWCgAdFiEEG4ZZb5nneg10Sk44fCLwwvNHCpcFAmszoowACgkQfCLwwvNHCpeO8gEAr/6T
+ kkQZGR5qwVdvgvw6iJjAbzETQeHtS8nvmYoKbO4BAMmvi970xQGrfCar3wxKpGKhjxHggvlZ4kr
+ zlBluEFkB
 X-Developer-Key: i=matttbe@kernel.org; a=openpgp;
  fpr=E8CB85F76877057A6E27F77AF6B7824F4269A073
 
-With the userspace PM, the same address can be announced again, to send
-a new ADD_ADDR. Each time, the add_addr_signaled counter was
-incremented, but it is only decremented once, when this address is
-removed. After that, the counter exposed to the userspace,
-mptcpi_add_addr_signal, is wrong until the end of the connection.
+When a new subflow cannot be created, the entry linked to its local
+address was removed from the list, even if it was already there before:
+this address could have been announced, or be used by another subflow.
+After that, it is no longer possible to remove it, and to send a RM_ADDR
+to the other peer. MPTCP_PM_CMD_REMOVE then fails with:
 
-Instead, only increment it when a new entry is added to the list of
-announced addresses. No changes for the in-kernel PM: an address is
-never announced again without having been removed before.
+  netlink error -22 (Invalid argument)
 
-This issue was found by an AI code review agent, and can be reproduced
-by announcing the same address twice, then removing it. After that, no
-address is announced, but 'ss -iM' still reports:
+Only remove the entry if it has been added for this new subflow. In this
+case, the entry still has to be removed: the other peer doesn't know
+this address ID, and the userspace daemon can use it again with another
+address.
 
-  add_addr_signal:1
+This issue was found by an AI code review agent (Clashiko), and can be
+reproduced by creating a second subflow from the same address, but to an
+unreachable one.
 
-Fixes: 77e4b94a3de6 ("mptcp: update userspace pm infos")
+Fixes: 24430f8bf516 ("mptcp: add address into userspace pm list")
 Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
 ---
-Not handled, and not new: the counter wraps with 256 addresses, no error
-if the ADD_ADDR cannot be queued, and no WRITE_ONCE() for this counter
-of 1 byte, only read without the lock for the stats. The possible race
-with the timer is fixed by "mptcp: pm: ADD_ADDR rtx: always stop the
-timer before freeing".
-v8: new. For mptcp-next: not urgent, only the exposed info is wrong.
+An ID0 entry added here, i.e. after a RM_ADDR, is still kept after an
+error: until the ID0 exception is dropped in a following patch.
+Not handled, and not new: in theory, an MP_JOIN received for this
+address could use the new ID just before the error. But the other peer
+would have to pick, at this precise moment, an address that is not
+announced.
+Not handled, and not new: when using any address (0.0.0.0), the entry of
+the address picked by the route is kept after an error, e.g. in memory
+pressure.
+v6: new, Geliang's patch was no longer removing new entries after an
+    error. (Clashiko)
+v9: adapted to the changes in the previous patches.
 ---
- net/mptcp/pm.c           | 1 +
- net/mptcp/pm_kernel.c    | 1 -
- net/mptcp/pm_userspace.c | 1 -
- 3 files changed, 1 insertion(+), 2 deletions(-)
+ net/mptcp/pm_userspace.c | 23 +++++++++++++++--------
+ 1 file changed, 15 insertions(+), 8 deletions(-)
 
-diff --git a/net/mptcp/pm.c b/net/mptcp/pm.c
-index b5ed5b21f2e2..813bf9ffd349 100644
---- a/net/mptcp/pm.c
-+++ b/net/mptcp/pm.c
-@@ -451,6 +451,7 @@ bool mptcp_pm_announced_alloc(struct mptcp_sock *msk,
- 		return false;
- 
- 	list_add(&add_entry->list, &msk->pm.anno_list);
-+	msk->pm.add_addr_signaled++;
- 
- 	add_entry->addr = *addr;
- 	add_entry->sock = msk;
-diff --git a/net/mptcp/pm_kernel.c b/net/mptcp/pm_kernel.c
-index 5aa085009ecd..8e1f4599f36a 100644
---- a/net/mptcp/pm_kernel.c
-+++ b/net/mptcp/pm_kernel.c
-@@ -398,7 +398,6 @@ static void mptcp_pm_create_subflow_or_signal_addr(struct mptcp_sock *msk)
- 			return;
- 
- 		__clear_bit(endp_id, msk->pm.id_avail_bitmap);
--		msk->pm.add_addr_signaled++;
- 
- 		mptcp_pm_announce_addr(msk, &local.addr, false);
- 		mptcp_pm_addr_send_ack(msk);
 diff --git a/net/mptcp/pm_userspace.c b/net/mptcp/pm_userspace.c
-index 759a054ef519..ae7227a254d4 100644
+index ae7227a254d4..825ea9a28353 100644
 --- a/net/mptcp/pm_userspace.c
 +++ b/net/mptcp/pm_userspace.c
-@@ -292,7 +292,6 @@ int mptcp_pm_nl_announce_doit(struct sk_buff *skb, struct genl_info *info)
- 	spin_lock_bh(&msk->pm.lock);
+@@ -53,7 +53,7 @@ mptcp_userspace_pm_lookup_addr(struct mptcp_sock *msk,
  
- 	if (mptcp_pm_announced_alloc(msk, &addr_val.addr)) {
--		msk->pm.add_addr_signaled++;
- 		mptcp_pm_announce_addr(msk, &addr_val.addr, false);
- 		mptcp_pm_addr_send_ack(msk);
+ static int mptcp_userspace_pm_append_new_local_addr(struct mptcp_sock *msk,
+ 						    struct mptcp_pm_addr_entry *entry,
+-						    bool needs_id)
++						    bool needs_id, bool *is_new)
+ {
+ 	DECLARE_BITMAP(id_bitmap, MPTCP_PM_MAX_ADDR_ID + 1);
+ 	struct sock *sk = (struct sock *)msk;
+@@ -108,6 +108,8 @@ static int mptcp_userspace_pm_append_new_local_addr(struct mptcp_sock *msk,
+ 		/* The initial ID0 is not counted, like with the in-kernel PM */
+ 		if (!is_init_id0(e))
+ 			msk->pm.local_addr_used++;
++		if (is_new)
++			*is_new = true;
+ 		ret = e->addr.id;
+ 	} else if (addr_match && id_match) {
+ 		ret = entry->addr.id;
+@@ -182,7 +184,7 @@ static int mptcp_pm_userspace_get_local_id(struct mptcp_sock *msk,
+ 	/* Same ID for all the subflows using this address */
+ 	skc->addr.port = 0;
+ 
+-	return mptcp_userspace_pm_append_new_local_addr(msk, skc, true);
++	return mptcp_userspace_pm_append_new_local_addr(msk, skc, true, NULL);
+ }
+ 
+ static bool mptcp_pm_userspace_get_priority(struct mptcp_sock *msk,
+@@ -282,7 +284,8 @@ int mptcp_pm_nl_announce_doit(struct sk_buff *skb, struct genl_info *info)
+ 		goto announce_err;
  	}
+ 
+-	err = mptcp_userspace_pm_append_new_local_addr(msk, &addr_val, false);
++	err = mptcp_userspace_pm_append_new_local_addr(msk, &addr_val, false,
++						       NULL);
+ 	if (err < 0) {
+ 		NL_SET_ERR_MSG_ATTR(info->extack, addr,
+ 				    "did not match address and id");
+@@ -395,6 +398,7 @@ int mptcp_pm_nl_subflow_create_doit(struct sk_buff *skb, struct genl_info *info)
+ 	struct nlattr *raddr, *laddr;
+ 	struct mptcp_pm_local local;
+ 	struct mptcp_sock *msk;
++	bool is_new = false;
+ 	int err = -EINVAL;
+ 	struct sock *sk;
+ 
+@@ -444,7 +448,8 @@ int mptcp_pm_nl_subflow_create_doit(struct sk_buff *skb, struct genl_info *info)
+ 		goto create_err;
+ 	}
+ 
+-	err = mptcp_userspace_pm_append_new_local_addr(msk, &entry, false);
++	err = mptcp_userspace_pm_append_new_local_addr(msk, &entry, false,
++						       &is_new);
+ 	if (err < 0) {
+ 		NL_SET_ERR_MSG_ATTR(info->extack, laddr,
+ 				    "did not match address and id");
+@@ -459,9 +464,11 @@ int mptcp_pm_nl_subflow_create_doit(struct sk_buff *skb, struct genl_info *info)
+ 	if (err) {
+ 		GENL_SET_ERR_MSG_FMT(info, "connect error: %d", err);
+ 
+-		spin_lock_bh(&msk->pm.lock);
+-		mptcp_userspace_pm_delete_local_addr(msk, &entry);
+-		spin_unlock_bh(&msk->pm.lock);
++		if (is_new) {
++			spin_lock_bh(&msk->pm.lock);
++			mptcp_userspace_pm_delete_local_addr(msk, &entry);
++			spin_unlock_bh(&msk->pm.lock);
++		}
+ 	}
+ 
+ release_sock:
+@@ -754,7 +761,7 @@ int mptcp_pm_userspace_add_id0(struct mptcp_sock *msk, const struct sock *ssk)
+ 	mptcp_local_address((struct sock_common *)ssk, &entry.addr);
+ 	entry.addr.port = 0; /* msk port */
+ 
+-	return mptcp_userspace_pm_append_new_local_addr(msk, &entry, false);
++	return mptcp_userspace_pm_append_new_local_addr(msk, &entry, false, NULL);
+ }
+ 
+ static struct mptcp_pm_ops mptcp_pm_userspace = {
 
 -- 
 2.55.0
