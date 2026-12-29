@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798586916;
-	b=3SjpuzsB8Fi+wh95QzdXg5oQH2cV5Rm5QgmhxlPtEuZ7AeD2hXgdQG3FzLsWLTAiSF4b
-	 sjA5Hk9nhbTHm3mHU+20Tldjc2USiy3aX8DIbrlQg2CeeAd0k9xstsaKLxWW2zDh4umfx
-	 lDGvj85nsiLSbXLshKZjhsqcd9fU+zlCqSXuSRVpGwXtE+WLSaknpO1tt7dUQGMlsaNEJ
-	 ncC8ANhTqWMvhCbaBCVjvgo412BfYePQw9cesrjYh33hCLuqNagDBogNnqONqpGVtdIKk
-	 NPBDghw6+jgQXyd1TmBbXFfuqj90KPjLUIFu8IhwxIVGMOLXJ0K7ZFMV/uT39DQc7bg==
+	t=1798586919;
+	b=KfwWZrFxqSr0MtE8bfZ+sjcpeJi+PoQ8nCCxYclKEVhWiTcE84aO6tA4NGv7dRDNjJbQ
+	 JdSpYdWRdBsYC3g6j03Z4teq6eQGfzvPYqHODT7wc07rpAaquHv1WFz/lEFtVM5lOwXuS
+	 ageIpVPCE31xSi90cBD8x3hZxb1JxGibJlHqlo6K7xSa0KtoEQJYEPf5xqytaLC0uHGzT
+	 E1D+uiqkCNcweA53rhITeomyyEQvvINehjMgAzcte2PZ5C4ZCe7XcdLCMtqoNvV+B5Rgi
+	 4XTYL1JgCx4fUBqcbY6azjh5xqZo9EqMMrirg9uE7yOk0L2CvABYIVm2aB/UEElpkOQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798586916;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798586919;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=MrbZghZOH0q3PibidqbaP9vg6KBIzvpSugJX+JVq9ZM=;
-	b=vnff+UtFmymmi8No4IY7AusvnynUTeGx+yivVQrJOh2IBu7KW7h1Ez8M5R9+pX4cVka7
-	 cb1IRITKFWtPRsDBNNQSl3ksj1QPqxYkvQouji0ZyUqJF2HmT5iVvGNWgCnoFusIr7cSE
-	 cBq0+m8D7aS8fKyXDBH0w3Lu27C7/c8YgoeqOhyrK/aGshln8jpCelb/I1qQTumF9W4wB
-	 foKioioRZsahMuvznHwjyIAmyk1owaa9thlbP+LobZ56JacO+WDsZeS+sD0r63MTr1Mrj
-	 YHaZXsVOEtibDIWkQlJT9LFijwfmywdzg/XszXYokimdexewtfznomiK4ULZOtf9MIA==
+	bh=gaaaETBrYBQf6h/u3wYE6JtXkmJQzmDDJ7ebanWtR2U=;
+	b=TS4JfOUbhFWh7fKsYb70TtLyan0V63phw1a4ghLd2snGHBvsixFncHKTkbSRvUczaiVw
+	 wdViFUXq8QRzPIw7YHaArs5YNjtZjdZflJeq5fB0rs2aQwlqzlbW+lRoTG817ESflFykN
+	 nGWRNZTJRfLbg1Ii02vHC6GALcHJpoe85BdE4elqebLzL8amJI5ypSkH3PjcgJK1WwpxT
+	 BC6SpTj/oSiiQjHAmqQ8lwHo2+Qxe3Jr6gE4DmJEzqpBoVc9qKCWFu492zmyhphccQJOF
+	 m3zXHT/dV61aKH+qDCRZEAU1u0HJFZIGN6M2qxnea93Cr55TtSwxvMJmRM+IhajD1og==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jFYxLo3l;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kQpznB5s;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 747F5606A31F;
-	Tue, 29 Dec 2026 23:28:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1563D606A31F;
+	Tue, 29 Dec 2026 23:28:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jFYxLo3l
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BAE151F000DC;
-	Tue, 29 Dec 2026 23:28:33 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kQpznB5s
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6D5C61F000D9;
+	Tue, 29 Dec 2026 23:28:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798586916;
-	bh=MrbZghZOH0q3PibidqbaP9vg6KBIzvpSugJX+JVq9ZM=;
+	s=k20260515; t=1798586918;
+	bh=gaaaETBrYBQf6h/u3wYE6JtXkmJQzmDDJ7ebanWtR2U=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=jFYxLo3lCJ4PVpTEVtBsiW6ml8SW1XfwAsVP0Dx1SpeEpKUFMoYIkqQElCZFkqoK1
-	 8mWieGpc5GR8ys7WY18XaspAe168D3A8JAYy+MLbx9HCIO3nE91hy3wAB0e5Z1JcQH
-	 MvRekTxYp9bOILVl2cBbKHvcExQJgjHahUArZ4Ff+JtMObHlsCu+y5uj7l/OOuXnXf
-	 y1iDBXoaVU52/3QeIsaZb8rCLns/rlun4b2n151OTp+drSrcAP3lEWGIL3EGZQoWfq
-	 ed7+B2RML6wRZK5vTKvk8o6W7oiYJUKBF/reGxMSAtM/lasR1yjBQ1UKRaU13hHH7c
-	 cRWaB3lWh969g==
+	b=kQpznB5saCDbGS/K7qKKWaCzk3vfdIKV6qK8stUj1WnhkV4ioB21u8bj4WP6hIkEZ
+	 0NeqjRk4mn3ysAOCYt0Mnk2+Rwl6deggr9mKZAsHzXvI7YgRqeDm3V9Xe2IxfCpHX6
+	 KtARuqOrmw7ByubsDNhAcW7YFWbb0FPbn1Uav6gd4DSMn7Ek5GTERs8QUT3P8JVJTo
+	 ytahpNiUcLq+U+719EAYJ6DKmqmlmdtZ4K3FpUqZqs3MhzDHvwShle5Q8hrIkH7SeM
+	 syQ/5IW45/69bIzyH2n3Ev414nHHLIpCwTUGX+ui/CS3fBMunUuLHV32sGQ106Zfr7
+	 y69GAG5L1cnzQ==
 From: "Matthieu Baerts (NGI0)" <matttbe@kernel.org>
-Date: Wed, 30 Dec 2026 00:28:09 +0100
-Subject: [PATCH net 01/11] mptcp: reset MP_JOIN subflows on simult connect
+Date: Wed, 30 Dec 2026 00:28:10 +0100
+Subject: [PATCH net 02/11] mptcp: fix MSG_PEEK after a partly peeked skb
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -54,7 +54,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261230-net-mptcp-misc-fixes-7-5-rc1-v1-1-ab56669a26ee@kernel.org>
+Message-Id: <20261230-net-mptcp-misc-fixes-7-5-rc1-v1-2-ab56669a26ee@kernel.org>
 References: <20261230-net-mptcp-misc-fixes-7-5-rc1-v1-0-ab56669a26ee@kernel.org>
 In-Reply-To: <20261230-net-mptcp-misc-fixes-7-5-rc1-v1-0-ab56669a26ee@kernel.org>
 To: Mat Martineau <martineau@kernel.org>, Geliang Tang <geliang@kernel.org>, 
@@ -65,136 +65,63 @@ To: Mat Martineau <martineau@kernel.org>, Geliang Tang <geliang@kernel.org>,
 Cc: netdev@vger.kernel.org, mptcp@lists.linux.dev, 
  "Matthieu Baerts (NGI0)" <matttbe@kernel.org>, stable@vger.kernel.org
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=5751; i=matttbe@kernel.org;
- h=from:subject:message-id; bh=BOTo6KM2xFLJgWJA5zcAskAJc8bYs5opXQdK7m1SzXM=;
- b=owGbwMvMwCVWo/Th0Gd3rumMp9WSGLJNnIT7Y67cENIJ+pg721tdeecE1uSkv0U352kEyqlYF
- LLYySh3lLIwiHExyIopski3RebPfF7FW+LlZwEzh5UJZAgDF6cATGTzbYb/ro2if6sTIjlbLFl2
- PA/hipA24HBtvtg5QeiO7YmotX6SDH84w36HHn5UMlFycrVA0M8SeeVmab5IoYnvLUU+F5l/WcI
- LAA==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2142; i=matttbe@kernel.org;
+ h=from:subject:message-id; bh=qOTO9NKWd8aQmVQp04nk/G682V0lOMS8w3fs8v/z/bQ=;
+ b=owGbwMvMwCVWo/Th0Gd3rumMp9WSGLJNnEQKH9yIWzSDb/2+iY3nr3XuUL7Js/N0MZvMQqELx
+ lW/nlwt7ChlYRDjYpAVU2SRbovMn/m8irfEy88CZg4rE8gQBi5OAZiIUicjQ/Oqujr27RPbYmQV
+ mOdUOE96UGK59OE+i9s+l864cQYc+s/wPyjVQT/m1avYas5HkjKLd5Zx7r56LX9azIl50bxhfCv
+ Z2AA=
 X-Developer-Key: i=matttbe@kernel.org; a=openpgp;
  fpr=E8CB85F76877057A6E27F77AF6B7824F4269A073
 
-When the SYN of a new MP_JOIN subflow is answered with a SYN instead of
-a SYN-ACK, TCP handles it as a simultaneous connect, and the subflow is
-established without the MP_JOIN handshake: the peer's HMAC, normally
-checked by subflow_finish_connect() when receiving the SYN-ACK, is never
-received. This function is only called on the next packet, and then
-resets the subflow, but the packet establishing the subflow is processed
-before: with data, or urgent data, a warning was triggered in
-subflow_data_ready(). Without MPTCP options, or with a reset, in reply
-to the SYN or after the crossed SYN, the whole MPTCP connection could
-fall back to TCP, depending on the peer's sequence number, while it
-could still have other subflows.
+When recvmsg() with MSG_PEEK needs another pass, e.g. after having moved
+the data from the backlog, the data already peeked is skipped. If this
+data ends in the middle of an skb, e.g. the last one peeked, extended
+since then by coalescing, the following skbs were skipped too, entirely
+or partly, because the length of the data skipped in the first skb was
+not counted: the peeked data was then corrupted.
 
-The peer, or an attacker on the path of this new subflow, could then
-trigger this warning, or force a fallback to TCP. More importantly, its
-data and MPTCP options were accepted, while it never proved that it
-knows the keys of this connection. Reset such subflows as soon as they
-reach the ESTABLISHED state, before processing the packet, as done when
-the SYN-ACK has no MP_JOIN option, and ignore the MPTCP options received
-before. Subflows closed in the meantime never reach this state: reset
-them when receiving the next packet.
+This issue was likely causing a subtest from mptcp_connect_sendfile.sh
+to fail, e.g. on NIPA, with a debug kernel. In the "saveWithPeek" mode,
+the client saves the data peeked before reading it: the received file
+had the same size, but not the same content.
 
-This issue has been found by an AI code review agent (Sashiko), while
-reviewing another fix, and confirmed with new Packetdrill tests: after
-an ADD_ADDR, an MPTCP client creates a new subflow, and the peer replies
-with a SYN, then an ACK with data, urgent data or without MPTCP options,
-or a reset; or directly with a reset. Without this patch, the data was
-passed to the application, and the warning was triggered:
+  # 46 ns1 MPTCP -> ns1 (10.0.1.1:10043      ) TCP       (duration   264ms) [FAIL] file received by client does not match (in, out):
 
-  WARNING: net/mptcp/subflow.c:1634 at subflow_data_ready+0x11d/0x1a0, CPU#0: packetdrill/205
-  Call Trace:
-   <TASK>
-   tcp_data_queue (net/ipv4/tcp_input.c:5791)
-   tcp_rcv_state_process (net/ipv4/tcp_input.c:7706)
-   tcp_v4_do_rcv (net/ipv4/tcp_ipv4.c:1925)
-   tcp_v4_rcv (net/ipv4/tcp_ipv4.c:2310)
-   (...)
+The root cause has been confirmed with a debug patch holding the MPTCP
+socket lock for 200ms after the first MSG_PEEK pass in recvmsg(): 1000
+bytes are peeked, then 1000 bytes are received and coalesced with them,
+and 60000 more bytes in other skbs. Without this patch, only 60000 bytes
+were peeked instead of 62000, and they were different from the data read
+after:
 
-And the connection fell back to TCP, e.g. after a reset:
+  peek repro: peeked 60000 bytes, DIFFERENT data
 
-  mp_join_client_syn_rst_seq1.pkt:32: error executing `test $(nstat -azj | jq '.kernel.MPTcpExtMPCapableDataFallback') -eq 0` command: non-zero status 1
+To fix this, count the data skipped in the first skb, so that the next
+ones are not skipped.
 
-Note for the backports: MPTCP_MIB_MPJOINSYNACKNOMPJOIN has been added in
-v7.3, and reset_reason in v5.13: the lines using them can be dropped
-before. In v5.15 and older, the check in subflow_state_change() has to
-be added before the one for the simultaneous connect: the latter would
-make the whole connection fall back to TCP.
-
-Fixes: ec3edaa7ca6c ("mptcp: Add handling of outgoing MP_JOIN requests")
+Fixes: 8e04ce45a8db ("mptcp: fix MSG_PEEK stream corruption")
 Cc: stable@vger.kernel.org
 Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
 ---
-Note: the comments about MPTCP_MIB_MPJOINSYNACKNOMPJOIN are still valid:
-here too, no SYN-ACK with MP_JOIN has been processed.
-
-Note: the packet causing the reset can still send a SIGURG if it has a
-new urgent pointer. This is not new, and harmless: it is the same when
-the SYN-ACK has no MP_JOIN option.
-
-Note: after a fallback to TCP, check_fully_established() is no longer
-called. This is harmless: tcp_shutdown() waits for the ESTABLISHED
-state, where the subflow is reset, and a subflow closed before that no
-longer passes data to the MPTCP socket.
-
-Note: two resets can be sent if a subflow being closed receives new
-data. Harmless, and the same with the other resets sent from
-check_fully_established().
-
-Note: "mptcp: get the reset reason in reply to an MP_JOIN" is going to
-be sent to net-next later: the reason given by the peer when it resets
-the subflow in reply to the SYN is still ignored, this is not new.
-
-Note: "mptcp: keep the first byte after a simult connect" and "mptcp:
-move to ESTABLISHED after a simult connect" are going to be sent to -net
-later. They fix two other issues with the initial subflow: its first
-received byte is dropped, and the MPTCP socket stays in SYN_SENT until
-the next packet.
+Note: a peek racing with another reader consuming the same data is still
+not handled, as before: TCP reports it as an application bug.
 ---
- net/mptcp/options.c | 9 +++++++++
- net/mptcp/subflow.c | 9 +++++++++
- 2 files changed, 18 insertions(+)
+ net/mptcp/protocol.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/net/mptcp/options.c b/net/mptcp/options.c
-index ddf62c610397..4ac0f916e40d 100644
---- a/net/mptcp/options.c
-+++ b/net/mptcp/options.c
-@@ -1016,6 +1016,15 @@ static bool check_fully_established(struct mptcp_sock *msk, struct sock *ssk,
- 		goto check_notify;
- 	}
+diff --git a/net/mptcp/protocol.c b/net/mptcp/protocol.c
+index 5a138c81654e..47860d6ac74d 100644
+--- a/net/mptcp/protocol.c
++++ b/net/mptcp/protocol.c
+@@ -2249,6 +2249,7 @@ static int __mptcp_recvmsg_mskq(struct sock *sk, struct msghdr *msg,
+ 			delta = copied_total - total_data_len;
+ 			offset += delta;
+ 			data_len -= delta;
++			total_data_len += delta;
+ 		}
  
-+	/* no MP_JOIN handshake: only accept resets, e.g. in reply to the SYN */
-+	if (unlikely(subflow->request_join && !subflow->mp_join)) {
-+		if (TCP_SKB_CB(skb)->tcp_flags & TCPHDR_RST)
-+			return false;
-+		MPTCP_INC_STATS(sock_net(ssk), MPTCP_MIB_MPJOINSYNACKNOMPJOIN);
-+		subflow->reset_reason = MPTCP_RST_EMPTCP;
-+		goto reset;
-+	}
-+
- 	/* we must process OoO packets before the first subflow is fully
- 	 * established. OoO packets are instead a protocol violation
- 	 * for MP_JOIN subflows as the peer must not send any data
-diff --git a/net/mptcp/subflow.c b/net/mptcp/subflow.c
-index 0352a7ea8960..d9f88f73ab15 100644
---- a/net/mptcp/subflow.c
-+++ b/net/mptcp/subflow.c
-@@ -1987,6 +1987,15 @@ static void subflow_state_change(struct sock *sk)
- 
- 	__subflow_state_change(sk);
- 
-+	/* simult connect: the peer's HMAC was never checked */
-+	if (unlikely(subflow->request_join && !subflow->mp_join &&
-+		     sk->sk_state == TCP_ESTABLISHED)) {
-+		MPTCP_INC_STATS(sock_net(sk), MPTCP_MIB_MPJOINSYNACKNOMPJOIN);
-+		subflow->reset_reason = MPTCP_RST_EMPTCP;
-+		mptcp_subflow_reset(sk);
-+		return;
-+	}
-+
- 	/* Rx queue processing is unneeded, error reporting will take place at
- 	 * __mptcp_close_ssk() time and subflow reset can't happen in case of
- 	 * fallback: subflow_sched_work_if_closed() would be a no-op.
+ 		count = min_t(size_t, len - copied, data_len);
 
 -- 
 2.55.0
