@@ -1,57 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798547651;
-	b=CvlniWkwzG54OZtFStfoUbtZzcwUMrPtyC8iTxYD9wf6q53fRsYlsIKrh1Y/SqShxVn8
-	 K4iwi/aJRzMY2l9DFZ8qjAGVAtcNKkxGr3durevRzeZlnzZqkgBvN9mveHVJMAPwzT1/d
-	 j1LgPHV1UKxEbXDRhkwbHJxDJ2bVrWG+q5xrT99zMUxej/xe2Hsoc6ioKo3jMwlBHl+Nv
-	 k0Sgt39fhR+tMdQvQUs6y/6QKD6YUGhuBGefTJlkv3qNnk5GNZCMUm/OrUT6PcZzfLo7X
-	 Lb27rru4/T23329pLdkQ4xxnifZ9kLiU8DnS0/j0SqwWrBBlznvWXTQAw0Q8jqAmAqg==
+	t=1798550809;
+	b=KiV5OSiK3xRtn48LBVAdyzQj+gCQZVET+svMR0jfGzsKWvn5xY7BXzpv54bHCcXD8Dix
+	 mKy7ZdPy96AyexPRUyFL3aEv+9RiAePECgbc3K1mkS0sUjqPOx+idbIic0pEbbYNvGNt0
+	 0ompFwRv5smp40L5jsdI+r5GxeHkdu3MKM0tHzCbSmpjjuIpfQl2FA0gr7nh3vvPe7wfg
+	 HOaipvBiC2IGF4EpS+UVdSuSSAYblqclFEgXCegWdYQcn99MI6jO3jsjetYBi1Tx41hVB
+	 gHiaRTuHEzfXxgad0q2RFiWxcvgYBguirpef22Bxh8UPECSnQAcWqWKEBLAp1p+kJaA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798547651;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=NbhUmsJ7wD1HZJs4VQjZAgqFfsOjfzMk+1aRyg00FwM=;
-	b=FFG/gc0B+5N5+oY/lwVb4eoZSaAxLyw5N9Le4B98pvmVwa9UJFMXDS5v56o1N/nBY5+3
-	 KcI/E6HsrwiEDTmgCzRFNajLPO+JoDkY0oZsPhaRqvkvYgW6kjsdu5bGNoF42Lj9/iYNc
-	 Ur3gWOunJ25xbw9BLIlIwGhhaF2xKva5vnosOkO8z87dz/HNyf4FJ8fQpOWP4okrnepe0
-	 OPbpG8OppLiOA2vtNssPoaNJZ5iCj/Q8N3vxkQ0gzHgdnJxC14dcHFiFDAoQGFIEZTxDu
-	 zvthkzZSHY7N7zemldhfyBrmufMH+chD51zmXFi/x3beGhFERskwY60MZKNY3iczDdA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798550809;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Reply-To:
+	 In-Reply-To:References:Subject:Message-ID:Content-Transfer-Encoding:
+	 Date:MIME-Version:Content-Type;
+	bh=xhknBYPxUQl6OOGV6t5zGyjlgbGdzsLAQREtbXcbS0o=;
+	b=JBgW3A44WgpH3VQqgZ9XyIJ4no99xI7D++Lganp+ARmRH2wWsr+F1kzrJIw2obrQwXT6
+	 gJG2swaA6ZRcoi3bsoDeGoqMlfmQkL31X9yGHjcYpP/3ntJXIQV4QRl2hstC5gZIq9Fwd
+	 mwyJ1cmbWy+fFJnbGOponYXst65pOADDpp3IjnlvwHbMGpbkUc/1kIe7Cv/uZY3QsBYHW
+	 yvXj2L1hblF6mVWtmc992VGi7fuBynrNDhTNq7KHVQyInbdApaNDK1UUqZw9dLdhCvOQ4
+	 OuuxEy4Gcbk9UtovMhO2PY0mr2rtVdjJkSh0uvAxlVJljC5ERf1KNUl21CV7FMxwu6A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="IBg8ap/O";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MjmfwiYv;
+	arc=none smtp.remote-ip=209.85.210.51
+Received: from mail-ot1-f51.google.com (mail-ot1-f51.google.com [209.85.210.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FDE9606A31F
-	for <mptcp@lists.linux.dev>; Tue, 29 Dec 2026 12:34:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85D11606A31F
+	for <mptcp@lists.linux.dev>; Tue, 29 Dec 2026 13:26:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 85D11606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IBg8ap/O
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8AD631F000D9;
-	Tue, 29 Dec 2026 12:34:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798547650;
-	bh=NbhUmsJ7wD1HZJs4VQjZAgqFfsOjfzMk+1aRyg00FwM=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=IBg8ap/O/7oS+5bdgHVNDOHMAYlUtOb02RVqeLNb+8hmvpHtw038Uqkzz691yEKSP
-	 ZeFDVOst0Qx38P2d9nRk+0vEVZicIONZ6NAk9L8o2odN68HVY02V3lAcoq6O0uiN3c
-	 8qosdnFdH7p/eCfssKJujyvkyrCmJT7adUg+hw0ICgkq46OtGFieqcnqv+L/b+JXFy
-	 jVNUjCWbvL+4Wq8AfX1q+DHPA9abn6egeX3O00Ve27Z4ICKPQ0e7rzhfHFCqh8EUBI
-	 LQzxWk1TyHJ+X+21Mh+9+H0qvQOhQ2JMKuZYHNVpFmPTuV9QX1V4w1ZV88xTXS4LDe
-	 xMrb76c19ufXw==
-Message-ID: <sashiko-outbox-291519@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH mptcp-next v8 9/9] mptcp: pm: kernel: no cmd after a
- disconnect
-Reply-To: sashiko-reviews@lists.linux.dev
-To: =?utf-8?b?TWF0dGhpZXUgQmFlcnRzIChOR0kwKQ==?= <matttbe@kernel.org>, "MPTCP
- Linux" <mptcp@lists.linux.dev>
-In-Reply-To: <20261229-mptcp-reset-mpj-early-v8-9-97918e12732b@kernel.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MjmfwiYv
+Received: by mail-ot1-f51.google.com with SMTP id 46e09a7af769-86652a70a63so4139432a34.1
+        for <mptcp@lists.linux.dev>; Tue, 29 Dec 2026 05:26:49 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798550808; x=1799155608; darn=lists.linux.dev;
+        h=content-type:mime-version:date:content-transfer-encoding:message-id
+         :subject:references:in-reply-to:reply-to:cc:to:from:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=xhknBYPxUQl6OOGV6t5zGyjlgbGdzsLAQREtbXcbS0o=;
+        b=MjmfwiYv9NSYDyJZ5pgg2hxyVy0zC8LSMCrdU2IKaU1oJUGUHyhppFkd83CnuygWc9
+         ehmNIqZtL+b393Dtr5NjDCODB9Db+TLN1mr658+/RRQ2SHHQ7pVNrUni/qcARzb87rn7
+         36GoU3ZOBlNF6prgvrlXeaqjn2XDlKXGRbxwI6NTcJTN0/u3q4phoWLuPHJ/Irfd91kO
+         1sVSyH4hOh3v2pfIoGzHF7owUMfsDk3CImDBm/1K5OCnsWjmhfknUhQT7/72WzGoMcrC
+         bHMhVL+LTQb7PliSCMQUvntH2L4GBFQQ5cWmTIuUs6kvTR5jpFFZGElrRQYexjzd+Vu0
+         u8TA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798550808; x=1799155608;
+        h=content-type:mime-version:date:content-transfer-encoding:message-id
+         :subject:references:in-reply-to:reply-to:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=xhknBYPxUQl6OOGV6t5zGyjlgbGdzsLAQREtbXcbS0o=;
+        b=mEgi8vI8OpQ5eWBDMVJIbAI/8dqNMrAv2VJrzjHLo3HvGUtasiXIXf9SEHcKWA6p1W
+         rxkjDI8eHgH5rYQbn2erwQCxXyacb39ry9L82dWPsAjdvAamDRH9ISuU8J7Lm6jqZZH7
+         4Oexgm/67hJ3ItDU9CurckWrgYtr7HJuf0L0WJJSYYQMKvRaegBCF9U7nbIR4rmXGYQN
+         qABI5PoynHQlCJ7JA1b65YeaizRdpabmjg9pqvd0d7MfX5dtBv0B1cJpC/ZRotYRAt2G
+         ui5IfOxq9HCAg/vrW5Y+tmWc2EF7hcwbIl5NVFsKYtXuDvgqtwEcKdFgfj01rzv7GjTu
+         +UEg==
+X-Gm-Message-State: AB4q+uF3YsCboeAv+aq5+Vzsv6uaTeNCHQ3epJwGh9j1h515JdGOuc8F
+	DE1neod/tGisH5RFpAEVCGz3D2TiBG7VJ0nbEj3CJHGa9fG/aY7u5ZCr4ajO
+X-Gm-Gg: AZFdTZeUYBy32r7Gfytawt0veKfvtAGoD0nbqx9bGP0lPNDNwaUSzzParLrOBOMsf81
+	x+nEp+JFwVcQLZxvs/tcrZOaWs+qIZSXEsYjB/juhckLOn4MG1sUjSoag/UW+vhV5spuQr8h3+8
+	uoRZgqQKGQO1jr5CSIwZc0PG7ue/XDXT1ymqEZ4f7QGT29uf7PRHeAeT7C2sf2n5soxAObEMa/z
+	sZWPpbEStadEPlzKBB0Vlqp00Kxj1em8Y1OX4DPPq7RzxwZO4L0ttCGX+nMJxmIKvxpUNweR2Gr
+	8Dyv08CsYLVGcBJluzzShO9X2JmkButV9cu2EHmWBva6/xF5rXXmDBQSzMBJE6qJQLqxwCGBC0Q
+	QjhRhlIuS63N05OMrktq4if8TpR4qy/xw+4gxBfTQFuP0PieFXv3T21yoBuGyS7ltBco4iPbtyd
+	7GoIqvyqbgOxpETgC+wRI5NZOXWwY70cDnJ1gM4uKBMRznE0HknIKtLTpikkaVxv6hOBvallmcT
+	HWBCurj/l4/IEYJRemEUPwL11tF6zWeXi2ByelP/K49vFwOUUI5eKfqQnbHXmEaKdDezFqvmRFH
+	/GmAkoNhwzClbWF5C2ax/M6hh1JBavYSzP2ghSfTaZh5kSvKlPaohDeppEQWkw==
+X-Received: by 2002:a05:6808:150e:b0:587:604f:7978 with SMTP id 5614622812f47-589a0594cc4mr20214041b6e.8.1798550808428;
+        Tue, 29 Dec 2026 05:26:48 -0800 (PST)
+Received: from github.com ([20.59.251.78])
+        by smtp.gmail.com with ESMTPSA id 5614622812f47-58565cad355sm21475320b6e.5.2026.12.29.05.26.47
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 29 Dec 2026 05:26:47 -0800 (PST)
+From: MPTCP CI <wpasupplicant.patchew@gmail.com>
+To: Matthieu Baerts <matttbe@kernel.org>
+Cc: mptcp@lists.linux.dev
+Reply-To: mptcp@lists.linux.dev
+In-Reply-To: <20261229-mptcp-reset-mpj-early-v8-0-97918e12732b@kernel.org>
 References: <20261229-mptcp-reset-mpj-early-v8-0-97918e12732b@kernel.org>
- <20261229-mptcp-reset-mpj-early-v8-9-97918e12732b@kernel.org>
-Content-Type: text/plain; charset=utf-8
+Subject: Re: [PATCH mptcp-net mptcp-next v8 0/9] mptcp: reset fully_estab
+ after fallback & reject MPJ earlier
+Message-ID: <595adb40-a23e-a0a2-6d53-4c078a06cc2b@gmail.com>
 Content-Transfer-Encoding: quoted-printable
+Date: Tue, 29 Dec 2026 13:26:46 +0000
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -61,84 +98,62 @@ List-Unsubscribe: <mailto:mptcp+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 29 Dec 2026 12:34:10 +0000
+Content-Type: text/plain; charset=utf-8
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] mptcp: missing post-lock PM type check in
-  mptcp_pm_nl_lock_sock()
---
+Hi Matthieu,
 
-commit 8a9321dcc7b8c19cbc968417731649c69a51f55c
-Author: Matthieu Baerts (NGI0) <matttbe@kernel.org>
+Thank you for your modifications, that's great!
 
-mptcp: pm: kernel: no cmd after a disconnect
+Our CI did some validations and here is its report:
 
-This commit adds a mptcp_pm_nl_lock_sock() helper and uses it across the
-in-kernel PM netlink loops so that commands are not applied to a new
-connection after a concurrent disconnect and reconnect.
+- KVM Validation: normal (except selftest_mptcp_join): Success! =E2=9C=85
+- KVM Validation: normal (only selftest_mptcp_join): Success! =E2=9C=85
+- KVM Validation: debug (except selftest_mptcp_join): Success! =E2=9C=85
+- KVM Validation: debug (only selftest_mptcp_join): Success! =E2=9C=85
+- KVM Validation: btf-normal (only bpftest_all): Success! =E2=9C=85
+- KVM Validation: btf-debug (only bpftest_all): Success! =E2=9C=85
+- Perf: Unstable: regression:sched-bbr regression:sched-cpu-preempt =
+regression:sched-loss(3) regression:sched-rmem regression:sched-rr(3) =
+regression:sched-serverlim(3) regression:sched-weak-secondary(4) =
+validation:sched-loss =E2=9A=A0=EF=B8=8F  (5 improvements, 114 new outliers=
+ to review)
+- Task: https://github.com/multipath-tcp/mptcp_net-next/actions=
+/runs/52521084682
 
-> diff --git a/net/mptcp/pm_kernel.c b/net/mptcp/pm_kernel.c
-> index 2cb3eb16c6222..54d05470e018a 100644
-> --- a/net/mptcp/pm_kernel.c
-> +++ b/net/mptcp/pm_kernel.c
-> @@ -1002,6 +1002,23 @@ static bool mptcp_pm_kernel_get_priority(struct mp=
-tcp_sock *msk,
->  	return backup;
->  }
-> =20
-> +/* Only if not disconnected in the meantime: not for the next connection=
- */
-> +static bool mptcp_pm_nl_lock_sock(struct mptcp_sock *msk)
-> +{
-> +	struct sock *sk =3D (struct sock *)msk;
-> +	u32 token =3D READ_ONCE(msk->token);
-> +
-> +	if (!READ_ONCE(msk->fully_established) || !mptcp_pm_is_kernel(msk))
-> +		return false;
-> +
-> +	lock_sock(sk);
-> +	if (token && token =3D=3D msk->token && READ_ONCE(msk->fully_establishe=
-d))
-> +		return true;
-> +
-> +	release_sock(sk);
-> +	return false;
-> +}
+Initiator: Patchew Applier
+Commits: https://github.=
+com/multipath-tcp/mptcp_net-next/commits/33994029fcde
+Patchwork: https://patchwork.kernel.org/project/mptcp/list/?=
+series=3D1256113
 
-[Severity: Medium]
-Can mptcp_pm_nl_lock_sock() still return true for a non-kernel PM socket
-because mptcp_pm_is_kernel(msk) is not re-checked after lock_sock(sk)?
 
-Before lock_sock(sk), there is no barrier ordering READ_ONCE(msk->token)
-before the lockless reads of msk->fully_established and msk->pm.pm_type.
-On a weakly ordered CPU, if the netns PM sysctl was changed to a userspace
-or BPF PM, the loads can reorder across a concurrent disconnect and
-reconnect:
+If there are some issues, you can reproduce them using =
+the same environment as
+the one used by the CI thanks to a docker image, e.=
+g.:
 
-CPU0                               CPU1
-----                               ----
-mptcp_pm_nl_lock_sock()
-  [reordered] fully_established -> true
-  [reordered] mptcp_pm_is_kernel() -> true
-                                   mptcp_disconnect()
-                                     mptcp_destroy_common() (token =3D 0)
-                                     mptcp_pm_data_reset() (non-kernel PM)
-                                   mptcp_connect() (token =3D T2)
-                                   ... -> fully_established =3D true
-  token =3D READ_ONCE(msk->token) -> T2
-  lock_sock(sk)
-  token =3D=3D msk->token              <-- passes on non-kernel PM socket
+    $ cd [kernel source code]
+    $ docker run -v "${PWD}:${PWD}:rw" =
+-w "${PWD}" --privileged --rm -it \
+        --pull always =
+mptcp/mptcp-upstream-virtme-docker:latest \
+        auto-normal
 
-The caller then runs in-kernel PM logic on a non-kernel PM socket whose
-id_avail_bitmap was never initialized by mptcp_pm_kernel_init().  This can
-corrupt PM counters and trigger WARN_ON_ONCE(msk->pm.local_addr_used =3D=3D=
- 0)
-in __mark_subflow_endp_available().
+For more details:
 
-Re-checking mptcp_pm_is_kernel(msk) under lock_sock(sk) prevents running
-in-kernel PM operations on a non-kernel PM socket.
+    https://github.com/multipath-tcp/mptcp-upstream-virt=
+me-docker
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261229-mptcp-rese=
-t-mpj-early-v8-0-97918e12732b@kernel.org?part=3D9
+
+Please note that despite all the efforts that have been already=
+ done to have a
+stable tests suite when executed on a public CI like here, =
+it is possible some
+reported issues are not due to your modifications. =
+Still, do not hesitate to
+help us improve that ;-)
+
+Cheers,
+MPTCP GH Action bot
+Bot operated by Matthieu Baerts (NGI0 =
+Core)
