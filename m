@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798546444;
-	b=v2rCJyAqEJOc1sy0QG681LVWNS5UP+utQhIkGatugj7TDDbgUHV9gqBx0bIT+YKZ/hk2
-	 iJ/kmAkNxamQDm8XNH1/3cKWVclb2zO32p+FNheNmntiL9uk3RU5TaWmulh8pZEp5dhSD
-	 X4DRXk5PZlzg8reDiPciLTR4704fBdx32BEulb3VXsXncc9vpPavbVm/qIlq+dVMuWCNV
-	 5F3uTSBp/gEoZuy9j7AKbnhRxpOHIqBjuKZrDcM1O8iPZKqLbyYBwYjkkbrJRsCZ/FJbc
-	 7AwL+WDoqgP26zi8w7CV0heZp7GFR6MGzudeh20l2w9qSoCR8J+NSwkdMtQ9G5eWDoA==
+	t=1798546445;
+	b=v3ooZ91rnqGzgvAKSg5CZYqIW35gJ7raJasYhaL1yO+4grbRrXWO05OcAog/SPLX8keY
+	 QeJ7Ji2dutvwwm5qwz7Ywu4eRC9BGGJ0uth5M4lMmxJCaRMb0kRitmHSH1NK0uzYr6M0Z
+	 Vk08TlbGbsb91pE1Tjc2gsQElWExULgMJK8mPHAZASL9Sw8R4mm4verRYDgR5qSptcVzH
+	 b5t/emCEnF9/15T8Cm76NZnBm0kRpRLlRtCfOqQhQsFUVb5tzgbFpmHkVOk6qLO1Lx114
+	 Hu9PBwpwEqBAVIB/toEKQbGkb1baZRjttY8S/8wCYLNoLDoB0/hZs8dts0WbWzj1sbA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798546444;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798546445;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=0fg2a6K/PRsU4CS4z0BYo3h/hUTTAK0QMOQpc1GuvxQ=;
-	b=aZbwjkPwj9l7CbtRQdrrxfL0BO5T+QWQ60ftW72LaUCSaawHHEzg1u7SxtLW6kZy9PjN
-	 IVSfxEQXDmrX1nUslddK9eiHKC5c/m8ZfHs+hGwP4JCUti1QufDQwGbQBlbqlKyFUzGwM
-	 4wWDeAyVANhABI4NcgBxBrEOossZaISyrP7bAxw4wbhOXsRHW6UBUHkTg2IuFTkMcS+uU
-	 KoD2B2hk4jdT5rubIN5YMZA0NBJRo5ofSdC7Hilhc9WmmdyQNwosfac+owUq/GqFXvE5K
-	 ZiVTAO3x3z3ctOvdNQhliE2Da1iSquv2Ng68FFoVP+2dckPueZxsm18mEarj408rzSA==
+	bh=kHN2hVTlN7IQgnunA31eK6tmxtEqfXAiLBquC5Ni8sU=;
+	b=VnjBGzO8VXBdk3Kqjd83Xr74+D/MnfgLeo1a+uv/BRLjQOG3EVfczVz6s9Va+wQbWFWA
+	 EFlAVGiE5ZNOuvo7mAlw12tAUqQspqIgnsGxzOsiFl2EU9cfizNnpM3a9HOLszHecMSUH
+	 oYZm744jJbWuk9it2+iu+AcwkZk4IpOwqaBOdxLa0GXF6KNYeAh4qIPbv9TIJsSy037F/
+	 W295014DambTJVnzD4UO12kK1t2qywU7Jl06h//cIaW4dwHh898bCOdQ+wB+bCkIbSj4R
+	 5n0NpRD6CQOhLYELi1IPjIvfiw9XYsj9UM16NdpKrpahuO0OmhzYlO1adRSW32X1LGA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fs9PdaKs;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TO6JUGsd;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 218E2606A31F
-	for <mptcp@lists.linux.dev>; Tue, 29 Dec 2026 12:14:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F0C6606A31F
+	for <mptcp@lists.linux.dev>; Tue, 29 Dec 2026 12:14:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fs9PdaKs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4185B1F000D9;
-	Tue, 29 Dec 2026 12:14:03 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TO6JUGsd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5F8C51F000D9;
+	Tue, 29 Dec 2026 12:14:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798546444;
-	bh=0fg2a6K/PRsU4CS4z0BYo3h/hUTTAK0QMOQpc1GuvxQ=;
+	s=k20260515; t=1798546445;
+	bh=kHN2hVTlN7IQgnunA31eK6tmxtEqfXAiLBquC5Ni8sU=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=Fs9PdaKshmqzKSS7IaghnnKHc9aGsNxbC77i6zwikcYE39P7y2zUzhBGFSHzqRY9k
-	 AHUFNtuxgtjSvCU31VCS8IoalVgMDwO8xkFbf7/tfSWi5lTjHaOv5PySH6J0Hp2OYQ
-	 1VJiH/qEemLUyECWIk9W+sQXJdMyKfQii2VXLXgQlVBUjiiB0CGovvtWB162EktXBh
-	 axC82Pl7ZpALMRSKZTTJQqlfjZd+Z7HVX6A4juIW5NwIe4gnBBx8dxmmj0lTp7VCV2
-	 YuFjORhkA9bW8gCdh54T1veeQ7iMbL36dUsRa/0RgHEgES5b//rIL1jXC76negSXAG
-	 lyc927re6qnDQ==
+	b=TO6JUGsdTc1w+aSNv6fe5oRjiz0P1fN9nnWCgL76oAXKeIVruKsYi7A0PPXms5r6p
+	 84unKjyOqBzuGKDy3vE/agLZckbGCodNT8hleRmsD4TmkCUP0N8WWLxd2Oo/Cu5Fgt
+	 YtUJhndI89Amx+hVKFAj9gFO9f0nwBXaWR4tvXu4UWIZ3ot0B+jUi7vpTgAdPb0a1G
+	 j7RLiUF1oyJLPpE3FdTqvwgcPw32xG7GuCsSMxdkj0t93VyZyODRJPQr/BljTHa8Lh
+	 PUfjWJpW1W+Yqge52rF819AAjYNYecOF0ia1yJ+eZZZIb9NJcSyvPoYIJYtQuMngkJ
+	 9wF7jFtliLkWg==
 From: "Matthieu Baerts (NGI0)" <matttbe@kernel.org>
-Date: Tue, 29 Dec 2026 13:12:21 +0100
-Subject: [PATCH mptcp-net mptcp-next v8 1/9] mptcp: pm: kernel: no endp
- used before fully estab
+Date: Tue, 29 Dec 2026 13:12:22 +0100
+Subject: [PATCH mptcp-net mptcp-next v8 2/9] mptcp: syncookies: retry if
+ token bucket is full
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -55,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261229-mptcp-reset-mpj-early-v8-1-97918e12732b@kernel.org>
+Message-Id: <20261229-mptcp-reset-mpj-early-v8-2-97918e12732b@kernel.org>
 References: <20261229-mptcp-reset-mpj-early-v8-0-97918e12732b@kernel.org>
 In-Reply-To: <20261229-mptcp-reset-mpj-early-v8-0-97918e12732b@kernel.org>
 To: MPTCP Linux <mptcp@lists.linux.dev>
@@ -63,85 +63,96 @@ Cc: Chenguang Zhao <chenguang.zhao@linux.dev>,
  Gang Yan <gang.yan@linux.dev>, 
  "Matthieu Baerts (NGI0)" <matttbe@kernel.org>
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2984; i=matttbe@kernel.org;
- h=from:subject:message-id; bh=7lf1+HQzqoUNT3ZIOSIkQ/7fgbaht39tEET02s7ZSl4=;
- b=owGbwMvMwCVWo/Th0Gd3rumMp9WSGLKNlzC6fJfQl9ONc3NvmVa7rb6ypM5aWn6Xst7Rjjfhq
- gzXn9h0lLIwiHExyIopski3RebPfF7FW+LlZwEzh5UJZAgDF6cATGSzHiPD78rl+XIHD6RZdV//
- Lef2yL6vfPKKyXnLrr0R+5f5w0trFcMfbvbz3prm87/rWEpWfVhu32W6unXDnpcKWil3mn49D9j
- JDgA=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3356; i=matttbe@kernel.org;
+ h=from:subject:message-id; bh=7P3Bk/z89CdNtl6Q8GxNJFibBwNLhXNZ7cBs/19GOHU=;
+ b=owGbwMvMwCVWo/Th0Gd3rumMp9WSGLKNlzC1lzGWXe2+sW/r/BL7OPHTS5dW1tudFOn0rt+25
+ G3UE+s1HaUsDGJcDLJiiizSbZH5M59X8ZZ4+VnAzGFlAhnCwMUpABPJ/MLwz2b5VuHsP9p73mdV
+ 27dMfPXwlIyj1sUDTBzv8x1FDv7+fY3hnzbvmpbaP46W08xEfbhL04/ztlRXmW9ktKu/vdSdV8S
+ YAwA=
 X-Developer-Key: i=matttbe@kernel.org; a=openpgp;
  fpr=E8CB85F76877057A6E27F77AF6B7824F4269A073
 
-An ADD_ADDR can be received out of order before the connection is fully
-established, e.g. when the previous data packet from the peer has been
-lost. In this case, the in-kernel PM cannot create new subflows, but it
-was still marking some endpoints as used before trying: the 'subflow'
-ones in the C-flag case, or when they are also 'laminar'. They were then
-no longer used as expected for this connection, e.g. when receiving
-another ADD_ADDR in the C-flag case.
+With SYN cookies, the token of a new connection is not reserved when
+receiving the SYN: only a check is done, to know if it is already used.
+But when receiving the ACK, this token is also refused if its bucket is
+full. In this case, the ACK is dropped, like the first data packet and
+its retransmissions: the client is connected, but its data never reach
+the server. This can happen on servers with a lot of connections: a
+bucket is limited to 4 tokens, and there is one per MB of memory, up to
+64K.
 
-Only send the ADD_ADDR echo in this case: no subflows can be created at
-this point. The endpoints are looked at later, once the connection is
-fully established, or when receiving another ADD_ADDR for the 'subflow'
-ones in the C-flag case. The same goes for half-closed connections,
-where marking the endpoints as used was only visible in
-mptcpi_local_addr_used, except that the endpoint linked to the initial
-subflow is still looked at: an MP_PRIO might have to be sent.
+Also check that when receiving the SYN: another key is then used, or the
+connection falls back to TCP after a few attempts, as without SYN
+cookies. There is still a small window where this bucket can be filled
+by other connections before receiving the ACK, similar to the one where
+another connection can use the same token.
 
-This issue has been found by an AI code review agent (Clashiko), while
-reviewing a patch skipping the connections not fully established when
-removing endpoints. It has been reproduced with Packetdrill in the
-C-flag case: no MP_JOIN was sent after receiving another ADD_ADDR, and
-'local_addr_used:1' was reported by ss on a half-closed connection.
+This issue has been found by an AI code review agent (Clashiko). It has
+been reproduced with tcp_syncookies=2, on a host with a small amount of
+memory, and a lot of established connections: some of the new clients
+were connected, but their data were retransmitted without being
+received.
 
-Note for the backports: in v6.12 and older, there is a conflict, because
-mptcp_mpc_endpoint_setup() is not called here, and the ACK is sent with
-mptcp_pm_nl_addr_send_ack(). Only the second check is then needed: it
-can simply be added right after this call, in pm_netlink.c in v6.6 and
-older.
-
-Fixes: 4b1ff850e0c1 ("mptcp: pm: in-kernel: usable client side with C-flag")
+Fixes: c83a47e50d8f ("mptcp: subflow: add mptcp_subflow_init_cookie_req helper")
 Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
 ---
-For -net.
-
-v8: more accurate comment, and commit message for the C-flag case.
-    (Clashiko)
-v7:
- - Still look at the endpoint linked to the initial subflow, e.g. to
-   send an MP_PRIO: later if not fully established yet, or directly if
-   half-closed. (Clashiko)
-v6:
- - Also skip half-closed connections. (Clashiko)
- - Comment: drop "yet": now also used after a fallback. (Clashiko)
+v8: new, for a pre-existing issue found by Clashiko, while reviewing
+    "mptcp: subflow: split subflow_check_req()". For -net.
 ---
- net/mptcp/pm_kernel.c | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+ net/mptcp/token.c | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
 
-diff --git a/net/mptcp/pm_kernel.c b/net/mptcp/pm_kernel.c
-index 5aa085009ecd..28513491dc91 100644
---- a/net/mptcp/pm_kernel.c
-+++ b/net/mptcp/pm_kernel.c
-@@ -695,8 +695,19 @@ static void mptcp_pm_nl_add_addr_received(struct mptcp_sock *msk)
- 	remote = msk->pm.remote;
- 	mptcp_pm_announce_addr(msk, &remote, true);
- 	mptcp_pm_addr_send_ack(msk);
-+
-+	/* Too early to create subflows: only echo this ADD_ADDR */
-+	if (!READ_ONCE(msk->fully_established)) {
-+		WRITE_ONCE(msk->pm.work_pending, true);
-+		return;
-+	}
-+
- 	mptcp_mpc_endpoint_setup(msk);
+diff --git a/net/mptcp/token.c b/net/mptcp/token.c
+index 3429b43a9f7c..0cb3b11169df 100644
+--- a/net/mptcp/token.c
++++ b/net/mptcp/token.c
+@@ -127,7 +127,7 @@ int mptcp_token_new_request(struct request_sock *req)
+ 	}
  
-+	/* No subflows can be created: don't mark endpoints as used */
-+	if (!mptcp_is_fully_established(sk))
-+		return;
-+
- 	if (has_subflow_daddr(msk, &remote))
- 		return;
+ 	hlist_nulls_add_head_rcu(&subflow_req->token_node, &bucket->req_chain);
+-	bucket->chain_len++;
++	WRITE_ONCE(bucket->chain_len, bucket->chain_len + 1);
+ 	spin_unlock_bh(&bucket->lock);
+ 	return 0;
+ }
+@@ -174,7 +174,7 @@ int mptcp_token_new_connect(struct sock *ssk)
  
+ 	WRITE_ONCE(msk->token, subflow->token);
+ 	__sk_nulls_add_node_rcu((struct sock *)msk, &bucket->msk_chain);
+-	bucket->chain_len++;
++	WRITE_ONCE(bucket->chain_len, bucket->chain_len + 1);
+ 	spin_unlock_bh(&bucket->lock);
+ 	sock_prot_inuse_add(sock_net(sk), sk->sk_prot, 1);
+ 	return 0;
+@@ -266,6 +266,10 @@ bool mptcp_token_exists(u32 token)
+ 	rcu_read_lock();
+ 	bucket = token_bucket(token);
+ 
++	/* Refused later on, when adding it: see __token_bucket_busy() */
++	if (!token || READ_ONCE(bucket->chain_len) >= TOKEN_MAX_CHAIN_LEN)
++		goto found;
++
+ again:
+ 	sk_nulls_for_each_rcu(sk, pos, &bucket->msk_chain) {
+ 		msk = mptcp_sk(sk);
+@@ -415,7 +419,7 @@ void mptcp_token_destroy_request(struct request_sock *req)
+ 	pos = __token_lookup_req(bucket, subflow_req->token);
+ 	if (pos == subflow_req) {
+ 		hlist_nulls_del_init_rcu(&pos->token_node);
+-		bucket->chain_len--;
++		WRITE_ONCE(bucket->chain_len, bucket->chain_len - 1);
+ 	}
+ 
+ unlock:
+@@ -443,7 +447,7 @@ void mptcp_token_destroy(struct mptcp_sock *msk)
+ 	pos = __token_lookup_msk(bucket, msk->token);
+ 	if (!WARN_ON_ONCE(pos != msk)) {
+ 		__sk_nulls_del_node_init_rcu((struct sock *)pos);
+-		bucket->chain_len--;
++		WRITE_ONCE(bucket->chain_len, bucket->chain_len - 1);
+ 	}
+ 	spin_unlock_bh(&bucket->lock);
+ 	WRITE_ONCE(msk->token, 0);
 
 -- 
 2.55.0
