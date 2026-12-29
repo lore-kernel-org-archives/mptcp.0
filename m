@@ -1,47 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.134
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798571237;
-	b=whbsCyhXwlgi6C666OsSuxYqT+3FHgupHuEaVB0jRL/Zq3eA2bw0Dg66oxptEn/56iU+
-	 BCqFFxgBAozUEk1arl4Kdd2WRB38piUT4/5YOWjzEIt3zqWP5b7CF3KlgMZcxewjeis+m
-	 RwqEhqnCtmnbFnIFK5z+q9wKk72g6LUkAP8zmNCMSkZJVXW2ilpOBx+g4bAopShhkYQlP
-	 jjvQAWqGZTz6GZmb038jqGGcxrPCLuEj+SnXs3MX+Y21HEie7EL1VNYJmvSMfi0AJcTjI
-	 UcvEmMb99iSTz3o3ubPuhy7ecw5zmnBz1dClNM6/tqp7gI9jZC3m030PQ4DSGcUUMMQ==
+	t=1798580362;
+	b=T+xoTTVaIGnbJGOYMyR1QCvww2w4NRiE9unIANsZ06DNxtbINfXfwgdOkvuwaXoKjgez
+	 voKWIxKvzs8gAG+OTUPIn1UHWTh4IbGlAdMmLMTxJYU2TrRK2Ms5Q/89kZF9AhKiHw/+M
+	 EhOKDnufp6OcjD+NsLwYWejPE9Zz2nY+6WIms0rCzGNlwCZwQl2TwoerZ61HsxK354n6q
+	 i5M9Bz4ndSk0PkXhC0xsdPvlV8FLabl5sWNjdl4/BUFCoatPZ9+4SFwNdv0TWE7U5u1OS
+	 jtrNEEwF6Tr7kMiY5Uv3e3PsK9jR3V7hHlO5jf87P9qVKSoNIUxAkndIQhNEewUcMjw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798571237;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:From:To:Cc:References:Content-Language:Autocrypt:Organization:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=YBY4bEKclgjoNmbntPsPbh5110fn3zdNOe05FIH6Y4s=;
-	b=MdQ8C5Ifp8lbLJCnpYVFsIU5UDAQUe5iLHAiKy8n3nKdn3Bzm//HYQ1Z04jsl/rJ7X/c
-	 J9WyzDYbsHqSlo3P5z4DwoLu62SLOYeOljN1gZEmj+cyy2nbDDGh5l9ZwhYg7hCEh5Urj
-	 Q8dCT4r4h0gQJuEULv/auF7Pz8RDYHP2e8n/EstjYYLqKdJRZnpsEOnV+ZxSyJCF7K10s
-	 mVE+tJY5JjI0aFCUMVpWulUpRovs0ISjeTXbBGX1px//Ip7MjSTjzk7B63DlScE2w+XPz
-	 pieJhdpeacDUfw8lVRMKdlP/iZ4L6MMQLeYxJPzT0ZB0RE+ldbl33UuHPXZS1Jj3CCA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798580362;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=qZRj3Q8ABXcG4T4EwhaVaIE4LquDMztdF+Iw7Qb2LiM=;
+	b=b+Lh/znmrzAu6K1nBnD/q5Lmp9QsM8uOWmL6o78hXJKhRaF0r7HuY3/d93o8SnbGrPFM
+	 rYwCSxfSyF587TOzjqNhSkeeH5nUemd9+obmohDDYGkN3cql4CXIDllE7jDCHVUdmTJwh
+	 HA2eZ0jIL2B2FO59aKADYvMwfe6nLMTXBU8ULwyDoBbfYdAYA51sNqR9D6sRpTkhFTAyB
+	 qLuFsV8wtO1/ScpZjhgBpNcmUJ2ebWW/iXeIkagzOmbgUEwxfMivzC+tbwzl0SYtffM+U
+	 6ImKbqbux8RmTyZIIu5RSBYgZn6YAZnaxygm4anT9f081B4lx16RVqL/hzPs1V4G2Pw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jqccOeJc;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IhZJYLws;
+	arc=none smtp.remote-ip=74.125.227.134
+Received: from mail-pj2-f6.google.com (mail-pj2-f6.google.com [74.125.227.134])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B8C6606A335
-	for <mptcp@lists.linux.dev>; Tue, 29 Dec 2026 19:07:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92873606A31F
+	for <mptcp@lists.linux.dev>; Tue, 29 Dec 2026 21:39:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 92873606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jqccOeJc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 21CCB1F000D9;
-	Tue, 29 Dec 2026 19:07:15 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798571236;
-	bh=YBY4bEKclgjoNmbntPsPbh5110fn3zdNOe05FIH6Y4s=;
-	h=Date:Subject:From:To:Cc:References:In-Reply-To;
-	b=jqccOeJcRuM6mwaX6nyikiFYdCc8V66yqdaOp9jyrbxNk9LqqwYbAgZzSIfaSpdOm
-	 Oe5mcaOoBnMtddfcs8lT7iu3lJDalYvvT1+hH1HVldgkuaaXBewWm/FtoCVu9CsNWO
-	 XQCiju5Tp+QVewGI55DUK+B9fWwmQz3QDFVBuoN2uRb99/WrKr3DnJhCOk7ZdJF2oa
-	 FCuTxH21xAgswMsLI4Wbzepygms+61Rlxfpkojb2Xf3GHwMPpPzdJ5lrxIP792YcIl
-	 kHsNG9d/7hMl81DF3/g/lu5Rol7FVw6KaTA0ry6QvPIryziT8jkZMAX3m4xEah46Kt
-	 r4cWf655Gsyjw==
-Message-ID: <0f883d8b-f041-43d9-9905-ecfea7e229ca@kernel.org>
-Date: Tue, 29 Dec 2026 20:07:14 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IhZJYLws
+Received: by mail-pj2-f6.google.com with SMTP id d9443c01a7336-2f7c86c0c7aso18894075ad.0
+        for <mptcp@lists.linux.dev>; Tue, 29 Dec 2026 13:39:21 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798580361; x=1799185161; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=qZRj3Q8ABXcG4T4EwhaVaIE4LquDMztdF+Iw7Qb2LiM=;
+        b=IhZJYLwshMUuirDSo3iE/R8UYkQvLB/QjEk/5Jbuut/Z7z+/xhwREePb73bAgr39Aj
+         JR6wqBIJhOWtt0LesAWEinie/jKtk4OnE27ibjla+ehDl+rV9U1qoLbh19CuaZzlojxL
+         GErtVBIO2oOOx+vEkewgUsKHLvkFH/IFc5ro5jCPCd9kOE1PnpsvJaJv775iVUXaKRKw
+         +mLIqgIRBv8LNpwhiUbr77k5+L0I+vWdev+WLx/351JWKsYe240ux4TDPrX5fVMGWVFd
+         0scary2EglKR6zypJ1BRuEkvmlSG8lPkwS+3RSEXQCmU9lOAXIeHNaIFFHiqjUyH00yf
+         mQHg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798580361; x=1799185161;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=qZRj3Q8ABXcG4T4EwhaVaIE4LquDMztdF+Iw7Qb2LiM=;
+        b=eb0Rsob7pqlEbRRK72OPdCmsayFigPESvgBBoQiR6FSj0j7FVj8QVCW2XmGcy2Rw27
+         5TwtoGd95B6y/rmCBN/h9+QN9Wh454qyNqrr/Yu/6E7LPXTriDRCEot6S8fC3t+nf8i0
+         QOYei7cj/1M4NYGg26TbIqxbmx4OQP7DYuPZuPbONP4Wxpqa3x+0wv+msXr0RZvtLUH+
+         wvKphS4fwNS2KX8HGd77Y4rdZtt/NKzrBB6qj/5V3L6tifid6EUGFpzQp+mtRQTsHjIe
+         dQFMx0ZUegVmeoCt6wr9zVBttW2IiO/5/CyMuxyAp0lQUXf3QBYDfigpkXZ0LlGdNqvl
+         eSkA==
+X-Gm-Message-State: AB4q+uFUSPHqqFK4V36IcfmKnuNYd9BGcSQcEhf42JGCnawDJtOi+bkK
+	3VXMWbBUcLxIRRnrvxaVAfx/1zsH1aHVLZgR78AtEM6FlFaPKo7sTyfYFejjhPoxBKUFTw==
+X-Gm-Gg: AZFdTZc9dSwbhAvHhbVADZ8w9hm1Ndhv2hA371GRWAEMcZkx+vtnbomJwVi1swXTnLq
+	/3nxiJ+30TXz7+DJGHDu71cVpfIPNl802S8LmBcqNEzcWzohlKlhGo1l9saYLaVhGdejiaAwheG
+	xsCETX2Y3zJhkQN8Igj/ODsnl2fgMQ5U1aqYvsgPTLcfVAX83KQzdNI1Um4Qj0a9mIjWi0igJI4
+	Q+FYb/pda9dmpTwIrfvlb9vm7GGPI2DuQsXE517PhRV2g3saVUyrDEtbnxLa/vTYiTfpfOMG3IC
+	m5cUMZ5h2WrFXygmMd7AZ/miSFEM//FFUCOB4eQIx8dIWLG99y24qDE0rT5gJy0S/2RMgzsS2ok
+	5G8V3PUONaLs1fQ4JgwXfkdj1o2zf8EsQ+H72T5964CUbRRNRqUFtjDpHGIonEH6mLBgI61JIlc
+	sHEVwtn10ht0OmGrKWfigrHnwrHQDM1i6HKfUdfvEyhhJPWVZfNuL+wpVQYqIuJqd8n6RuBgaN8
+	WoCMQVapEdgl+wWIiOKg6X9u0zj8q6G2vlNKOUOnsqHMIcjpaxuKqhMXvtU/S/QMIvXFfvHo+2N
+	HjbwFgCr2j8YmmPm8EM3X9OmaiZpVUdvWI3sVeHQZQDXLfItvmr4No4oJvPK9MRrvyxGzMpl1g4
+	A48t5DeQtP8iDkAIafdSc/J4sz5Z1YRPNA9Jwhkfz3mtge0Dz75xzi13/tRV5Pt5mgs5xQmupMe
+	rr5Vhei329aGmGzrUnEOWmHZ/RXfAblhr1bBIToPcOxb2r8xsXVZbNOh1UNG51j3zo
+X-Received: by 2002:a17:903:2284:b0:2f7:3736:6c7b with SMTP id d9443c01a7336-2f772110c91mr183831115ad.7.1798580360850;
+        Tue, 29 Dec 2026 13:39:20 -0800 (PST)
+Received: from localhost.localdomain (111-242-155-113.dynamic-ip.hinet.net. [111.242.155.113])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f5a0f80c0asm207855085ad.49.2026.12.29.13.39.19
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 29 Dec 2026 13:39:20 -0800 (PST)
+From: Hungyu Lin <dennylin0707@gmail.com>
+To: mptcp@lists.linux.dev
+Cc: dennylin0707@gmail.com
+Subject: [PATCH mptcp-net v2] mptcp: apply cgroup sock_create settings to the first subflow
+Date: Tue, 29 Dec 2026 21:39:01 +0000
+Message-ID: <20261229213901.15625-1-dennylin0707@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -51,72 +93,76 @@ List-Unsubscribe: <mailto:mptcp+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird Beta
-Subject: Re: [PATCH mptcp-net] mptcp: avoid underflow when growing subflow
- rcvbuf
-From: Matthieu Baerts <matttbe@kernel.org>
-To: Lin Lei <llleigoing@gmail.com>
-Cc: MPTCP Linux <mptcp@lists.linux.dev>
-References: <20261129085228.2007714-1-llleigoing@gmail.com>
- <3d0b3220-0627-4656-9b33-21e9be2c89e8@kernel.org>
-Content-Language: fr
-Autocrypt: addr=matttbe@kernel.org; keydata=
- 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
- lzVbFe7fduHbABmYz9cefQpO7wDE/Q==
-Organization: NGI0 Core
-In-Reply-To: <3d0b3220-0627-4656-9b33-21e9be2c89e8@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 29/12/2026 19:58, Matthieu Baerts wrote:
->> Fixes: aa251c84636c ("tcp: fix too slow tcp_rcvbuf_grow() action")
+"ip vrf exec" attaches a BPF_CGROUP_INET_SOCK_CREATE program that binds
+each new AF_INET and AF_INET6 socket to the VRF device. Such a program
+can also set the mark and the priority. It is not run for kernel sockets,
+so with MPTCP it only changes the MPTCP socket, and not the first
+subflow, created later with sock_create_kern(). Nothing fixes this up
+afterwards, unless an option like SO_KEEPALIVE was set before: the
+options are copied only if setsockopt_seq differs, and it starts at 0 on
+both sides.
 
-I forgot to add: Please keep this tag, but can you target "mptcp-next"
-for the v2? This only affects the performance, in uncommon setups: if we
-follow the netdev rules, this is not urgent, no need to have it in -net now.
+A process without any privilege, started with "ip vrf exec red", can then
+use IPPROTO_MPTCP to connect to a host that is not reachable from this
+VRF. And by default, an MPTCP listener on the wildcard address started
+there accepts connections from the default VRF instead of its own. Go
+servers are affected: Go listens with MPTCP by default since version
+1.24.
 
-Cheers,
-Matt
+With MPTCP, users are likely to see these errors first: after "ip vrf exec
+red", connect() to a host of this VRF fails, e.g. with "Network is
+unreachable", and two servers cannot listen on the wildcard address with
+the same port in two different VRFs: "Address already in use".
+
+When a subflow is created, copy the three fields that such a program can
+write directly. The device of additional subflows is still the one given
+by the path manager.
+
+Since v6.19, with commit 5ed17896a09e ("bpf: Support bpf_setsockopt() for
+BPF_CGROUP_INET_SOCK_CREATE."), such a program can also set socket
+options. The ones not stored in these three fields are still not applied
+to the first subflow: this can be fixed later on.
+
+Found by an automated code scan. Reproduced and tested in QEMU.
+
+Note for the backports: from v5.9 to v6.3, the first subflow is created
+before the program runs, so a different fix is needed.
+
+Fixes: 2303f994b3e1 ("mptcp: Associate MPTCP context with TCP socket")
+Cc: stable@vger.kernel.org # v6.4+
+Signed-off-by: Hungyu Lin <dennylin0707@gmail.com>
+---
+v2:
+ - Target mptcp-net, and add Cc: stable.
+ - Add a comment, and use READ_ONCE() for sk->sk_priority. (Matthieu)
+ - Commit message: mention the errors seen by users, the limitation with
+   bpf_setsockopt(), and how the issue was found and reproduced.
+   (Matthieu)
+ - v1: https://lore.kernel.org/mptcp/20261226011200.12888-1-dennylin0707@gmail.com/
+
+ net/mptcp/subflow.c | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/net/mptcp/subflow.c b/net/mptcp/subflow.c
+index 0352a7ea8960..489b8369ae2f 100644
+--- a/net/mptcp/subflow.c
++++ b/net/mptcp/subflow.c
+@@ -1907,6 +1907,11 @@ int mptcp_subflow_create_socket(struct sock *sk, unsigned short family,
+ 	/* the newly created socket has to be in the same cgroup as its parent */
+ 	mptcp_attach_cgroup(sk, sf->sk);
+ 
++	/* cgroup sock_create progs set them without updating setsockopt_seq */
++	sf->sk->sk_bound_dev_if = sk->sk_bound_dev_if;
++	sf->sk->sk_priority = READ_ONCE(sk->sk_priority);
++	sf->sk->sk_mark = sk->sk_mark;
++
+ 	/* kernel sockets do not by default acquire net ref, but TCP timer
+ 	 * needs it.
+ 	 * Update ns_tracker to current stack trace and refcounted tracker.
+
+base-commit: b9bf12f58c31662c9744b4ac2daa15c8b524ed13
 -- 
-Sponsored by the NGI0 Core fund.
+2.43.0
 
