@@ -1,95 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.47
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798585255;
-	b=XXTU/Ual0XiEHmiipyZ3bcsI4KdfiJAiTdoQ5uX9fe7E6x+h2O24+wlQaGzj3LWt8JAp
-	 BzAa2YG6T0Lr65JCrbFl0R4YjboGuY6xPhg6/bIbTzU/6vSs9c2mSoEw04XR5VLE05ml6
-	 2pOR/mB+r8Ie+mzEnz0ZQ6AUIZMAr0fH0sggGMGfvkncieHVyvRSHepgvJGFENPQiR9TL
-	 UmuHKtSNqbLG29cFLvwzKgwD4sabMrckJBVFDcuxHJNPMMWxkCA6GIF9l5swFwSSQPTBw
-	 98IsOpJ1PMwoiC2uR2bfGFFXrggPYac9wuIHRNomPAMtnXaUbpc1fLlt3TnpUzkb75w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798585255;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Reply-To:
-	 In-Reply-To:References:Subject:Message-ID:Content-Transfer-Encoding:
-	 Date:MIME-Version:Content-Type;
-	bh=ZjvdFPgVKGUucNa/8UWOSwJoMDy6Lzy0knUWqxHSooA=;
-	b=WJj46rRhA/y/b2fB3uHaCj+Fnn2Y5A64Q59Kqg6LFLk5QsRiQ90bBwgzXuTtYOdS+kRM
-	 I9BTO6kzkwRtaFSf9LafbAMDng4pyAaklM4IM8z/j1iV6A571628cbwW0WME8z4DOA2fv
-	 fqr0F0fyxT1zqZ4g+sbGqlRcOUyvmfZ8qj+X07MUSLSkTKSsSgYaVYMMDfNoJksdX1DB+
-	 /2xgK9kSOUPiVOUJhkj2qZR6AsMxExZM5MtnMtgnJw7Cz+UILdBnqg8433Si9pY1K1b2e
-	 NIoZUbFnZlzh/7COG0EwppHy0TlOuv1CKfAVRrJLCjws1+qiBaLZTMwqycRWb/B8TDQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=n6+DZL+w;
-	arc=none smtp.remote-ip=209.85.216.47
-Received: from mail-pj1-f47.google.com (mail-pj1-f47.google.com [209.85.216.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=136.143.169.13
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798585499;
+	b=ExoR7tGua4b322B5OSdYqbk/JlPwVh18jzzNwNPA+V0/LgVYVwbsT46li/XN4+MvgUWg
+	 1TLgl/MD/RHAX3TeLGuYZBInP6RdMqhP5trkemL508ccUYFN6HQTTk1mgxmkqspBk6wZd
+	 FTcfMdnmn/oqepvBGMVuQP3TTmLRbSRX7ftOGSph0h0BJVhDYhSvja5vQLHUDY2EbNVIF
+	 KtimhyTVPN7TPsI+7F8R5zz2ky/613tG0OxK+iXSPXmjbYtdAjszcitq2xctGuqzjbG4Y
+	 XsuewfTlFQcWxkotOrhGM0br/daXfKH/q8us6MxYdgrEE/HICoZtjnNSsalAkbkAMuw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798585499;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ZohoMailClient;
+	bh=b2Zhc9J0pXSpAGxQ/yOao1bK3opQQPQi366hjE2oqos=;
+	b=xVRM21wXrNxXWhMkV9xm4bExm0ym10meD6NoCW2w+sLh4iHudneceosl650/2qbTEGYN
+	 njKRRxWj0rX0LQId6mQAVnsyRqoRsLievxx4vGmXMmYnw81QuHxKLvOoH3f3caOESv4+g
+	 WkrKbk2ghbm0IfzHjReXpOvAFwSJM14GFD+rIktiPxVpkPv2fjnH6xDS2yRSQwmZcB8Pv
+	 FI52BZlj3OqetKuUk2jfzir3zrh+iYCzwDqcIgx4pql1Tp5QDTMZTeAYEzJyfdbRBRlSJ
+	 90FIDIC4ZHXSKPtkpbfxQGart+sFhhnGqqxzgJA5/o7kRTM/rOhoBpfiHxkPJPfQlYg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=lucianonery.dev;
+	spf=pass smtp.mailfrom=lucianonery.dev;
+	dkim=pass header.d=lucianonery.dev header.i=@lucianonery.dev header.a=rsa-sha256 header.s=zmail header.b=LrBaLwmR;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=136.143.169.13
+Received: from sender-op-o13.zoho.eu (sender-op-o13.zoho.eu [136.143.169.13])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBFD9606A31F
-	for <mptcp@lists.linux.dev>; Tue, 29 Dec 2026 23:00:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BBFD9606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1743E606A31F
+	for <mptcp@lists.linux.dev>; Tue, 29 Dec 2026 23:04:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1743E606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lucianonery.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lucianonery.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=n6+DZL+w
-Received: by mail-pj1-f47.google.com with SMTP id 98e67ed59e1d1-3bba3afdf60so3546081a91.0
-        for <mptcp@lists.linux.dev>; Tue, 29 Dec 2026 15:00:54 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798585254; x=1799190054; darn=lists.linux.dev;
-        h=content-type:mime-version:date:content-transfer-encoding:message-id
-         :subject:references:in-reply-to:reply-to:cc:to:from:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=ZjvdFPgVKGUucNa/8UWOSwJoMDy6Lzy0knUWqxHSooA=;
-        b=n6+DZL+weI33HsT7jc2v1ks2vJZW7hlr9SqA8VdsFTL0UXHNWhQz0hSS7gLG7oMabS
-         b44D3NWLQkgFasMYnhjzUewfe9Ssjq2JeFPwtKlmKLGvgR28eMzVYncGUo9aGm3Kz2S4
-         kxGCdWaiL9tfOMy2kJ11ay8Rbx8F2FKJ1Ql9TFtNepfhpoevMMVLVvR4DK9N4bocqhsZ
-         GjhDA8dNJodIj24jC1y1Ox1S/xHI5MISxZgsRTbwNuKnwNuFFNej54gnLDf1pIWW98Th
-         MGuEE3+pqsKOuCnAbfVCY6u1dY4W136T3CckV3kr145mBon1e24aqpTNhA/mg0Pjve6V
-         nkqw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798585254; x=1799190054;
-        h=content-type:mime-version:date:content-transfer-encoding:message-id
-         :subject:references:in-reply-to:reply-to:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ZjvdFPgVKGUucNa/8UWOSwJoMDy6Lzy0knUWqxHSooA=;
-        b=wB0Rn+8axYCNUwsOk1LJSWXRRsF8wFxuKM6GM9V7qosto3h+teSWQDMoGzUHtds001
-         PAEo/3mZNSZCmvxtiEIszSc981wNfXdAku4r/hVByXYd1gJ+UD4a5wiy8pgIIlPPLL6p
-         wwhZPNdeVV3l+MQSFICbiRz5zIrsuLgdKBYh7h9/X6Cjyn7BgFHDcnW76mQpULLqwRjl
-         pSO2H++6OwFIVX8VXJ6DZMjfJYY31n6xy4zYQn8j+lDoYUg/qx+SQxuV8DA/CASRbKIz
-         BsdBTWqixGv33hggp/PkwmHmtTwtE1JvP2xycR8kUInS43HxETzsgd3L5RbaAKllDt1f
-         aEtg==
-X-Gm-Message-State: AB4q+uHnHVkxxtKwKRNRaEkD5iJAVsa4a47hASjolIM6SxP7snuiZFsD
-	B1qptvJAWD+UBAEtKFpGpVgFm4NekB9BIvJ89DpsQJtsR1/O1DmApP9KkCPZ
-X-Gm-Gg: AZFdTZcDdNvcCAYxqmuJQ85aYe9Bk91L6u1md3TIMgDsP90oVJ0UmMA3jM8MxMJE1re
-	WTMdJ3cW8G5N6jP+PAA0rHxYxp1p2sa/my2m0otoQYO4NVvKbXEuQ7X5/0I3OmgW1lZixkp1o8X
-	5RiEppG5lXiSIbRJiS/teahfhyUlkdgzsffhKUTBlZG4cGOFcDo5Cs8htat9OjzECFEV4kD3D7o
-	frb1CQukXYcS3MVhsnR6p5OlEzufcfrADeJhRrfX2xTJikyCEcuvP+iXFC3OZmPVvOV9qvsblSZ
-	dfaloBHs76dyz5ZpfemhRx6SyEUNDr+GYkRCJkyJ6Q/kySf6g0GpIW4D0E0sK/HCTl6ZMox4TP6
-	jhYpAziFjkG+vHk0QJS2VpEB157kJVWLQlyfPFR+A/Rz5X47h7GdM6Lsq9syemH6uDBgttQJRaL
-	5FbpevMb8uO3Wk/OnubzcCTMQhfw4EphccaGOVc8nlmQ13VQwDPPspBiquRmQY/2FeWw3NivndX
-	5dew80i9NqZy6LzyuLxMCahgEyMtB6YP2GoCiJAUpLAOfoCWlFyrw4pGBY0KmBYZooAEEmbxamD
-	w7V+MUn4p2l8fX3Xxz54BFJDtkN9chL2oK56Jkdx186LHX4mqXTChPdjxq8Fu4BCr6lRkkDlMdp
-	bHQCjMftBv6eE9PU/3dW6axnqA/ub4sMYB9gDivPJpJjmti0n5Z82rbiptbtAtA==
-X-Received: by 2002:a17:90b:4a12:b0:3b9:7cd0:2eac with SMTP id 98e67ed59e1d1-3bbbb0e89bbmr17562063a91.9.1798585253903;
-        Tue, 29 Dec 2026 15:00:53 -0800 (PST)
-Received: from github.com (ec2-3-42-157-136.us-west-2.compute.amazonaws.com. [3.42.157.136])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bbf8da3b87sm33779183a91.6.2026.12.29.15.00.53
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 15:00:53 -0800 (PST)
-From: MPTCP CI <wpasupplicant.patchew@gmail.com>
-To: Hungyu Lin <dennylin0707@gmail.com>
-Cc: mptcp@lists.linux.dev
-Reply-To: mptcp@lists.linux.dev
-In-Reply-To: <20261229213901.15625-1-dennylin0707@gmail.com>
-References: <20261229213901.15625-1-dennylin0707@gmail.com>
-Subject: Re: [PATCH mptcp-net v2] mptcp: apply cgroup sock_create settings
- to the first subflow
-Message-ID: <796a59e9-6d79-a9ee-1695-afb8e83533a1@gmail.com>
-Content-Transfer-Encoding: quoted-printable
-Date: Tue, 29 Dec 2026 23:00:52 +0000
+	dkim=pass (1024-bit key, unprotected) header.d=lucianonery.dev header.i=@lucianonery.dev header.a=rsa-sha256 header.s=zmail header.b=LrBaLwmR
+ARC-Seal: i=1; a=rsa-sha256; t=1798585488; cv=none; 
+	d=zohomail.eu; s=zohoarc; 
+	b=BE0du1JgsUs4Juz5EV14GYNZDNlDyy7gmsRgwuI0UN78ZVMtmlY+dX0+DcdZf0GRVOUNEyBdnec06d8sEN4qYeQuooOtNfprTk44M5fvkntrRpsud5W1bqM/ogScSaed9xa/tJOIsrv2JZHYd8Sg+dpGBnRlhoRMfb5WZRIJUqk=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.eu; s=zohoarc; 
+	t=1798585488; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=b2Zhc9J0pXSpAGxQ/yOao1bK3opQQPQi366hjE2oqos=; 
+	b=RPoQzTRznLJqrDbQpRWoGLUN8eLMyYciMKs4wDa7yLSZe6mUQzQ090XI3ovSxGSm/2fkevNBlQ5S8JUtEmJFQjqNh8sZPyYQlv/jOZLNK/DzUiQrEH6LUkun6PwQQhG/cEddk1aRv2NzawDMEbSSafmne2AmGhB+fKjBLAHPy50=
+ARC-Authentication-Results: i=1; mx.zohomail.eu;
+	dkim=pass  header.i=lucianonery.dev;
+	spf=pass  smtp.mailfrom=luciano@lucianonery.dev;
+	dmarc=pass header.from=<luciano@lucianonery.dev>
+DKIM-Signature: a=rsa-sha256; b=LrBaLwmR74HiSCNpjv20tpJ3NNLRR2mQVgxpCAfPXVpQ5nkylrl6eCI5DDyta4RYq0MPOTl9sBVijxhs8ud+cEwgrN+bzGsOApXmx4opcBYluLwiknb5VzmjNZDcIME+vq5K1qdrIKX3a31TF16ZnsZ50NAOGos2dYP0WviiKRY=; c=relaxed/relaxed; s=zmail; d=lucianonery.dev; v=1; bh=b2Zhc9J0pXSpAGxQ/yOao1bK3opQQPQi366hjE2oqos=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zoho.eu with SMTPS id 1798585486709649.2050907387647;
+	Wed, 30 Dec 2026 00:04:46 +0100 (CET)
+Message-ID: <28d7c0e1-b62c-4aa5-a295-76a79c7cbe46@lucianonery.dev>
+Date: Wed, 30 Dec 2026 00:04:45 +0100
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -99,60 +58,28 @@ List-Unsubscribe: <mailto:mptcp+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH mptcp-net] mptcp: diag: fix listeners missing from the
+ dump
+To: Matthieu Baerts <matttbe@kernel.org>
+Cc: martineau@kernel.org, geliang@kernel.org, fw@strlen.de,
+ mptcp@lists.linux.dev, stable@vger.kernel.org
+References: <20261227213640.1851610-1-luciano@lucianonery.dev>
+ <3114260e-5e02-4e93-a903-609f318344a9@kernel.org>
+ <17146e90-3685-4c75-9d24-dbeb039cd7c6@kernel.org>
+Content-Language: en-US
+From: Luciano Nery <luciano@lucianonery.dev>
+In-Reply-To: <17146e90-3685-4c75-9d24-dbeb039cd7c6@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-ZohoMailClient: External
 
-Hi Hungyu,
+hi Matthieu
 
-Thank you for your modifications, that's great!
+> I just applied this patch in our tree (fixes for -next) without the
+> mentioned line above:
 
-Our CI did some validations and here is its report:
+thanks for the review and for applying it, im new to contributing to the
+linux kernel so i appreciate it, and removing that line is fine with me
 
-- KVM Validation: normal (except selftest_mptcp_join): Success! =E2=9C=85
-- KVM Validation: normal (only selftest_mptcp_join): Success! =E2=9C=85
-- KVM Validation: debug (except selftest_mptcp_join): Success! =E2=9C=85
-- KVM Validation: debug (only selftest_mptcp_join): Success! =E2=9C=85
-- KVM Validation: btf-normal (only bpftest_all): Success! =E2=9C=85
-- KVM Validation: btf-debug (only bpftest_all): Success! =E2=9C=85
-- Perf: Unstable: regression:sched-loss regression:sched-rmem =
-regression:sched-rr validation:sched-loss =E2=9A=A0=EF=B8=8F  (106 new =
-outliers to review)
-- Task: https://github.com/multipath-tcp/mptcp_net-next=
-/actions/runs/52622296246
-
-Initiator: Patchew Applier
-Commits: https://github.com/multipath-tcp/mptcp_net-next/commits/3fcfdfe1cd=
-8a
-Patchwork: https://patchwork.kernel.org/project/mptcp/list/?=
-series=3D1256503
-
-
-If there are some issues, you can reproduce them using =
-the same environment as
-the one used by the CI thanks to a docker image, e.=
-g.:
-
-    $ cd [kernel source code]
-    $ docker run -v "${PWD}:${PWD}:rw" =
--w "${PWD}" --privileged --rm -it \
-        --pull always =
-mptcp/mptcp-upstream-virtme-docker:latest \
-        auto-normal
-
-For more details:
-
-    https://github.com/multipath-tcp/mptcp-upstream-virt=
-me-docker
-
-
-Please note that despite all the efforts that have been already=
- done to have a
-stable tests suite when executed on a public CI like here, =
-it is possible some
-reported issues are not due to your modifications. =
-Still, do not hesitate to
-help us improve that ;-)
-
-Cheers,
-MPTCP GH Action bot
-Bot operated by Matthieu Baerts (NGI0 =
-Core)
+Luciano
