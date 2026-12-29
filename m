@@ -1,48 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798584708;
-	b=BIMxEcTk1BHzyzwqoCvihaAKNaN6JGFzNlEpXH8rq6A+0ii4686MM7XmaGH2BGpBZbSz
-	 qIwOvJ40lvsyfLMBotKMxzB/OVViqeJz8RLf4vxxagHuNZggQXWHZblZ3K+OABoGXGJF7
-	 2o+AJ2InZ2FXupGUveHoFs24XFbUcwXVDHBGRzOPvTcy/E8BVtUGqej+SrpaMoF2uZngk
-	 i+xcMVqd6L1nExV1o3d7sEhKbjgPf1xLbv0OC8MZaa/G/myFsNzzu/Hya31ITZnei+rwA
-	 ora9QuV99SYLJPKO/SZWL2jKh8gdodKcJLsxJvFnmMdviRpETCaPUQ5Ikwg4O34yUMQ==
+	t=1798585255;
+	b=XXTU/Ual0XiEHmiipyZ3bcsI4KdfiJAiTdoQ5uX9fe7E6x+h2O24+wlQaGzj3LWt8JAp
+	 BzAa2YG6T0Lr65JCrbFl0R4YjboGuY6xPhg6/bIbTzU/6vSs9c2mSoEw04XR5VLE05ml6
+	 2pOR/mB+r8Ie+mzEnz0ZQ6AUIZMAr0fH0sggGMGfvkncieHVyvRSHepgvJGFENPQiR9TL
+	 UmuHKtSNqbLG29cFLvwzKgwD4sabMrckJBVFDcuxHJNPMMWxkCA6GIF9l5swFwSSQPTBw
+	 98IsOpJ1PMwoiC2uR2bfGFFXrggPYac9wuIHRNomPAMtnXaUbpc1fLlt3TnpUzkb75w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798584708;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=/9I2zZZXAxq5FIddKJkrmOVnv498DVCTyRYzGd5GR28=;
-	b=NvpLzGhm1C20A+kcIKK8VbV+J+8/xjsoLR1umPxDOJjjnHvEpBIje6zIN/1IL2Wbj0ZZ
-	 BMr2utzYAN5XKUxfW4qhfBmGzgWpwsTDFA36FY4vGqN5XtCNb3yjF/ChHEOXVFfNRPhmn
-	 WCkqanazKo3Zy98/tHwXWkZdeaqde/qqj10KyBZJ1J0v3f5GavSLNoH0ci01s4oyH5wwZ
-	 czsSHvgcF1ucHCuP10ausQDEV17ygNCcQQ1nC3Uofr40ZD+HR+3DP2ausEGNnr4f20Y3y
-	 ae3+Z3Pp9VXYQGOXweoM5xi6wpm1h8nFEnr+5i+XDslroUl+m5usCRIjpmM8IAZ+RSA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798585255;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Reply-To:
+	 In-Reply-To:References:Subject:Message-ID:Content-Transfer-Encoding:
+	 Date:MIME-Version:Content-Type;
+	bh=ZjvdFPgVKGUucNa/8UWOSwJoMDy6Lzy0knUWqxHSooA=;
+	b=WJj46rRhA/y/b2fB3uHaCj+Fnn2Y5A64Q59Kqg6LFLk5QsRiQ90bBwgzXuTtYOdS+kRM
+	 I9BTO6kzkwRtaFSf9LafbAMDng4pyAaklM4IM8z/j1iV6A571628cbwW0WME8z4DOA2fv
+	 fqr0F0fyxT1zqZ4g+sbGqlRcOUyvmfZ8qj+X07MUSLSkTKSsSgYaVYMMDfNoJksdX1DB+
+	 /2xgK9kSOUPiVOUJhkj2qZR6AsMxExZM5MtnMtgnJw7Cz+UILdBnqg8433Si9pY1K1b2e
+	 NIoZUbFnZlzh/7COG0EwppHy0TlOuv1CKfAVRrJLCjws1+qiBaLZTMwqycRWb/B8TDQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BBxX0QY7;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=n6+DZL+w;
+	arc=none smtp.remote-ip=209.85.216.47
+Received: from mail-pj1-f47.google.com (mail-pj1-f47.google.com [209.85.216.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F449606A682;
-	Tue, 29 Dec 2026 22:51:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBFD9606A31F
+	for <mptcp@lists.linux.dev>; Tue, 29 Dec 2026 23:00:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BBFD9606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BBxX0QY7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 884601F000DC;
-	Tue, 29 Dec 2026 22:51:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798584707;
-	bh=/9I2zZZXAxq5FIddKJkrmOVnv498DVCTyRYzGd5GR28=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=BBxX0QY7CfPkOAYt2TPDEv71Gqt6YLHLnhe3SfYeUL6Nza9/srDWorQmI3mVRyLV2
-	 6pAt+AIqwcEdV8uq0Mb1TFDchnHgAjmM6ndSovbr9m0mmXTibI79xgFt9QLfSkzKAS
-	 8Ot6Fsopgqns+wcI775qyqmdRmh5Ku98Q4KLJZ1/Mi5QXPWSYEO9VJKF6l4IlZc3gw
-	 w1LJMB4hp9TG7ZBxmvkrLpaY6Jl0vngzHn6/ZLsFxl3nPTuyl0QOFKGx0fu/e1MuBz
-	 gMMEThMBLvd1SkoZ1WktdrpzVMoO6Cih9vAhibQHLuj3CKUUFxItalRDAoa8kXMTVr
-	 E11Q81FLThFmg==
-From: "Matthieu Baerts (NGI0)" <matttbe@kernel.org>
-Date: Tue, 29 Dec 2026 23:51:07 +0100
-Subject: [PATCH net 4/4] tcp: fix torn CC ops when cloning a listener
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=n6+DZL+w
+Received: by mail-pj1-f47.google.com with SMTP id 98e67ed59e1d1-3bba3afdf60so3546081a91.0
+        for <mptcp@lists.linux.dev>; Tue, 29 Dec 2026 15:00:54 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798585254; x=1799190054; darn=lists.linux.dev;
+        h=content-type:mime-version:date:content-transfer-encoding:message-id
+         :subject:references:in-reply-to:reply-to:cc:to:from:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=ZjvdFPgVKGUucNa/8UWOSwJoMDy6Lzy0knUWqxHSooA=;
+        b=n6+DZL+weI33HsT7jc2v1ks2vJZW7hlr9SqA8VdsFTL0UXHNWhQz0hSS7gLG7oMabS
+         b44D3NWLQkgFasMYnhjzUewfe9Ssjq2JeFPwtKlmKLGvgR28eMzVYncGUo9aGm3Kz2S4
+         kxGCdWaiL9tfOMy2kJ11ay8Rbx8F2FKJ1Ql9TFtNepfhpoevMMVLVvR4DK9N4bocqhsZ
+         GjhDA8dNJodIj24jC1y1Ox1S/xHI5MISxZgsRTbwNuKnwNuFFNej54gnLDf1pIWW98Th
+         MGuEE3+pqsKOuCnAbfVCY6u1dY4W136T3CckV3kr145mBon1e24aqpTNhA/mg0Pjve6V
+         nkqw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798585254; x=1799190054;
+        h=content-type:mime-version:date:content-transfer-encoding:message-id
+         :subject:references:in-reply-to:reply-to:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ZjvdFPgVKGUucNa/8UWOSwJoMDy6Lzy0knUWqxHSooA=;
+        b=wB0Rn+8axYCNUwsOk1LJSWXRRsF8wFxuKM6GM9V7qosto3h+teSWQDMoGzUHtds001
+         PAEo/3mZNSZCmvxtiEIszSc981wNfXdAku4r/hVByXYd1gJ+UD4a5wiy8pgIIlPPLL6p
+         wwhZPNdeVV3l+MQSFICbiRz5zIrsuLgdKBYh7h9/X6Cjyn7BgFHDcnW76mQpULLqwRjl
+         pSO2H++6OwFIVX8VXJ6DZMjfJYY31n6xy4zYQn8j+lDoYUg/qx+SQxuV8DA/CASRbKIz
+         BsdBTWqixGv33hggp/PkwmHmtTwtE1JvP2xycR8kUInS43HxETzsgd3L5RbaAKllDt1f
+         aEtg==
+X-Gm-Message-State: AB4q+uHnHVkxxtKwKRNRaEkD5iJAVsa4a47hASjolIM6SxP7snuiZFsD
+	B1qptvJAWD+UBAEtKFpGpVgFm4NekB9BIvJ89DpsQJtsR1/O1DmApP9KkCPZ
+X-Gm-Gg: AZFdTZcDdNvcCAYxqmuJQ85aYe9Bk91L6u1md3TIMgDsP90oVJ0UmMA3jM8MxMJE1re
+	WTMdJ3cW8G5N6jP+PAA0rHxYxp1p2sa/my2m0otoQYO4NVvKbXEuQ7X5/0I3OmgW1lZixkp1o8X
+	5RiEppG5lXiSIbRJiS/teahfhyUlkdgzsffhKUTBlZG4cGOFcDo5Cs8htat9OjzECFEV4kD3D7o
+	frb1CQukXYcS3MVhsnR6p5OlEzufcfrADeJhRrfX2xTJikyCEcuvP+iXFC3OZmPVvOV9qvsblSZ
+	dfaloBHs76dyz5ZpfemhRx6SyEUNDr+GYkRCJkyJ6Q/kySf6g0GpIW4D0E0sK/HCTl6ZMox4TP6
+	jhYpAziFjkG+vHk0QJS2VpEB157kJVWLQlyfPFR+A/Rz5X47h7GdM6Lsq9syemH6uDBgttQJRaL
+	5FbpevMb8uO3Wk/OnubzcCTMQhfw4EphccaGOVc8nlmQ13VQwDPPspBiquRmQY/2FeWw3NivndX
+	5dew80i9NqZy6LzyuLxMCahgEyMtB6YP2GoCiJAUpLAOfoCWlFyrw4pGBY0KmBYZooAEEmbxamD
+	w7V+MUn4p2l8fX3Xxz54BFJDtkN9chL2oK56Jkdx186LHX4mqXTChPdjxq8Fu4BCr6lRkkDlMdp
+	bHQCjMftBv6eE9PU/3dW6axnqA/ub4sMYB9gDivPJpJjmti0n5Z82rbiptbtAtA==
+X-Received: by 2002:a17:90b:4a12:b0:3b9:7cd0:2eac with SMTP id 98e67ed59e1d1-3bbbb0e89bbmr17562063a91.9.1798585253903;
+        Tue, 29 Dec 2026 15:00:53 -0800 (PST)
+Received: from github.com (ec2-3-42-157-136.us-west-2.compute.amazonaws.com. [3.42.157.136])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bbf8da3b87sm33779183a91.6.2026.12.29.15.00.53
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 29 Dec 2026 15:00:53 -0800 (PST)
+From: MPTCP CI <wpasupplicant.patchew@gmail.com>
+To: Hungyu Lin <dennylin0707@gmail.com>
+Cc: mptcp@lists.linux.dev
+Reply-To: mptcp@lists.linux.dev
+In-Reply-To: <20261229213901.15625-1-dennylin0707@gmail.com>
+References: <20261229213901.15625-1-dennylin0707@gmail.com>
+Subject: Re: [PATCH mptcp-net v2] mptcp: apply cgroup sock_create settings
+ to the first subflow
+Message-ID: <796a59e9-6d79-a9ee-1695-afb8e83533a1@gmail.com>
+Content-Transfer-Encoding: quoted-printable
+Date: Tue, 29 Dec 2026 23:00:52 +0000
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -52,98 +99,60 @@ List-Unsubscribe: <mailto:mptcp+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261229-net-tcp-ulp-listener-v1-4-ef9578898453@kernel.org>
-References: <20261229-net-tcp-ulp-listener-v1-0-ef9578898453@kernel.org>
-In-Reply-To: <20261229-net-tcp-ulp-listener-v1-0-ef9578898453@kernel.org>
-To: Mat Martineau <martineau@kernel.org>, Geliang Tang <geliang@kernel.org>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, 
- Neal Cardwell <ncardwell@google.com>, Kuniyuki Iwashima <kuniyu@google.com>, 
- Florian Westphal <fw@strlen.de>
-Cc: netdev@vger.kernel.org, mptcp@lists.linux.dev, 
- "Matthieu Baerts (NGI0)" <matttbe@kernel.org>, stable@vger.kernel.org, 
- Yonghong Song <yhs@fb.com>, Andrii Nakryiko <andriin@fb.com>, 
- Martin KaFai Lau <kafai@fb.com>, Alexei Starovoitov <ast@kernel.org>, 
- bpf@vger.kernel.org
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2877; i=matttbe@kernel.org;
- h=from:subject:message-id; bh=9tksmqWNrsWEzes3+1fRSkNjWEgJMJxq4HqGyrcuc9s=;
- b=owGbwMvMwCVWo/Th0Gd3rumMp9WSGLJNLAtez6+Kv/zvSeSeuAbtU2fD6rjjau82n9nkKjPL2
- eRAWs3cjlIWBjEuBlkxRRbptsj8mc+reEu8/Cxg5rAygQxh4OIUgIloH2f475HJdMlxk73lAq09
- N5d/NjGbtkHyyGHl+eGL2h4v5cw4W8vwP6gwtvPQ7sbPui8SdqsqlTAmNd8NjjwhHcyv0641U/g
- 7PwA=
-X-Developer-Key: i=matttbe@kernel.org; a=openpgp;
- fpr=E8CB85F76877057A6E27F77AF6B7824F4269A073
+Content-Type: text/plain; charset=utf-8
 
-A listener is cloned without its lock when accepting a connection. Its
-congestion control can then be changed during the copy: the new socket
-can get one half of the pointer to the previous ops, and the other half
-from the new one. The kernel then crashes when using it.
+Hi Hungyu,
 
-The ops from the kernel image and its modules usually have the same
-upper half: this should only happen when switching from or to a BPF one,
-allocated dynamically.
+Thank you for your modifications, that's great!
 
-To fix this, read this pointer from the listener again, in one go.
+Our CI did some validations and here is its report:
 
-This issue has been found by an AI code review agent (Clashiko), while
-reviewing a similar fix for the ULP ops, and confirmed with a debug
-patch registering a congestion control allocated dynamically, as with
-BPF. A listener was switching between it and Reno in a loop, while
-clients were connecting to it:
+- KVM Validation: normal (except selftest_mptcp_join): Success! =E2=9C=85
+- KVM Validation: normal (only selftest_mptcp_join): Success! =E2=9C=85
+- KVM Validation: debug (except selftest_mptcp_join): Success! =E2=9C=85
+- KVM Validation: debug (only selftest_mptcp_join): Success! =E2=9C=85
+- KVM Validation: btf-normal (only bpftest_all): Success! =E2=9C=85
+- KVM Validation: btf-debug (only bpftest_all): Success! =E2=9C=85
+- Perf: Unstable: regression:sched-loss regression:sched-rmem =
+regression:sched-rr validation:sched-loss =E2=9A=A0=EF=B8=8F  (106 new =
+outliers to review)
+- Task: https://github.com/multipath-tcp/mptcp_net-next=
+/actions/runs/52622296246
 
-  BUG: unable to handle page fault for address: ffffffff02992af0
-  Oops: Oops: 0000 [#1] SMP NOPTI
-  RIP: 0010:tcp_ca_openreq_child (include/linux/bpf.h:2497 net/ipv4/tcp_minisocks.c:524)
-  Call Trace:
-   <IRQ>
-   tcp_v4_syn_recv_sock (net/ipv4/tcp_ipv4.c:1781)
-   tcp_check_req (net/ipv4/tcp_minisocks.c:942)
-   tcp_v4_rcv (net/ipv4/tcp_ipv4.c:2228)
-   ip_protocol_deliver_rcu (net/ipv4/ip_input.c:207 (discriminator 2))
-   (...)
+Initiator: Patchew Applier
+Commits: https://github.com/multipath-tcp/mptcp_net-next/commits/3fcfdfe1cd=
+8a
+Patchwork: https://patchwork.kernel.org/project/mptcp/list/?=
+series=3D1256503
 
-Note for the backports: before commit 55250b83b02a ("inet: reduce
-inet_csk_clone_lock() indent level"), in v6.15, this code was in a
-nested block: the new lines have to be added just after the call to
-inet_sk_set_state(), with one more tab.
 
-Fixes: 0baf26b0fcd7 ("bpf: tcp: Support tcp_congestion_ops in bpf")
-Cc: stable@vger.kernel.org
-Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
----
-Cc: Yonghong Song <yhs@fb.com>
-Cc: Andrii Nakryiko <andriin@fb.com>
-Cc: Martin KaFai Lau <kafai@fb.com>
-Cc: Alexei Starovoitov <ast@kernel.org>
-Cc: bpf@vger.kernel.org
+If there are some issues, you can reproduce them using =
+the same environment as
+the one used by the CI thanks to a docker image, e.=
+g.:
 
-Note: a BPF program attached to the inet_csk_clone LSM hook can set the
-CC of the new socket before tcp_ca_openreq_child(): a reference which
-has not been taken yet is then released. This is not new, and not linked
-to a listener modified during the copy.
----
- net/ipv4/inet_connection_sock.c | 3 +++
- 1 file changed, 3 insertions(+)
+    $ cd [kernel source code]
+    $ docker run -v "${PWD}:${PWD}:rw" =
+-w "${PWD}" --privileged --rm -it \
+        --pull always =
+mptcp/mptcp-upstream-virtme-docker:latest \
+        auto-normal
 
-diff --git a/net/ipv4/inet_connection_sock.c b/net/ipv4/inet_connection_sock.c
-index d4185f561d3b..07bc242c8833 100644
---- a/net/ipv4/inet_connection_sock.c
-+++ b/net/ipv4/inet_connection_sock.c
-@@ -1267,6 +1267,9 @@ struct sock *inet_csk_clone_lock(const struct sock *sk,
- 	newicsk->unhashed_state = 0;
- 	inet_sk_set_state(newsk, TCP_SYN_RECV);
- 
-+	/* the CC of the listener might have been changed during the copy */
-+	newicsk->icsk_ca_ops = READ_ONCE(inet_csk(sk)->icsk_ca_ops);
-+
- 	/* a closing listener might have cleared its ops during the copy */
- 	if (newicsk->icsk_ulp_ops)
- 		newicsk->icsk_ulp_ops = READ_ONCE(inet_csk(sk)->icsk_ulp_ops);
+For more details:
 
--- 
-2.55.0
+    https://github.com/multipath-tcp/mptcp-upstream-virt=
+me-docker
 
+
+Please note that despite all the efforts that have been already=
+ done to have a
+stable tests suite when executed on a public CI like here, =
+it is possible some
+reported issues are not due to your modifications. =
+Still, do not hesitate to
+help us improve that ;-)
+
+Cheers,
+MPTCP GH Action bot
+Bot operated by Matthieu Baerts (NGI0 =
+Core)
