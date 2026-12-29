@@ -1,49 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798584695;
-	b=BZQD1Dixqqlg6Y4TbP3AfT19jtZPSNUSCGxgDxud8Dc6PJF4v/pxmK+Qw1w37hv1jaQm
-	 oIcnypDQG4fPCTGAHaY+nwUUTCG7AlP2gdaawyT8XogENdussQKY6p0Y7SD+Dm8w2p9GW
-	 b+sQ3nNFL+pd49gC5V5ZuLvqV3WaZac/zVmNcsIWLV4Df5zfoat5ov8jC29uWt658EozL
-	 b7c1oWrG3u3Xtkp8gcjbnPLZccAaJ2vhfAgwAK8PGi7NgMwcKghXOO/9vgFrG0ozTxzb/
-	 mubP8OJWNWXatM8sJFG9q+Kdcz4JbysvDAIaezXtV3BZJeJ9LO+Lka8tK9xczalqx7A==
+	t=1798584698;
+	b=nL+fmapWTrx+yiLr3Dt/jUJjZXy39bX14UJkGzEj6MtDzaZ7vi8tNo1H4Oo4y6CHqZ0B
+	 0gtlqIWozlqUi7KsjfZ+HZJFfIrf8SFyyHaE5PpwpNw/eme7e03OHxi7xj/OcDM39qH1D
+	 pj3VTos5aV5KRQS2qIDNbghvSGHN/CQpApbdGWEern8sFzwkTdoj5p/evsepb/G1Z5dj3
+	 MPQrVT/0OoK5+rDXtPapAkhmMnXJoVqUq2lyliPD6eAoIUnvMSfbXphgvOknvIxMxoub2
+	 IT8iiSl8fSUrq8rPTRYwZ9IhX7gMIc0qIWQwFLo2RYfhxSCTT2okx+mQJvNfrqOj5xQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798584695;
-	h=Received:DKIM-Signature:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=hUD2sboXxSVV7HiElUKOQmnptkNIWX+A9zBXcPKVPkQ=;
-	b=i4pZ4bEuuk4/Yp4VQY5Fn9dJETauvJUcGbonR2GXlIgFzcFp9Dz+hKDHL//6Vpqmtvdp
-	 4H/Pky+ubanGi+/ZmXO7MAVCH5U4dNJ2PPtbuksfg+/KctUbjAvBkkuY+RgRqIgfczPxk
-	 pZZoxNezF7gXIYNBW7CkZx3TOUIDj9NVJgPgZvO+JIRoObJV7oDogbwZQSC3BBZcbYVXQ
-	 x7Zis0cJkz3HTySq6nMew2awL+XI0yjNJjPFi5Csd5RVIYOj85x1QnRjIA9FTtrtR+XMa
-	 QdHea31B8OVmn8FZHH0CxISD9V1sCEl58RJiBaAhwZdn7ufFX4+jUCCmaM8e2IhwCgw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798584698;
+	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=LssYciBNtDimP+iL89+vkZ2bQF8/ADi2FcStDVoUo8Q=;
+	b=2GX2Q3lebn2+BXNoZhC8O5WX56vavy6wSpF0akkYZLhVovCJZRtXgiRjWgsld3xiqpXp
+	 JK/Mi1rYOunw5xV0d+IFhSMz3jX0GZgJiczV3LIkkKdKsGV7XR/hmGFAQXR9Y+pkQVLs2
+	 zXFY92vuS21OuHrpq65gsPvRYePrDQt8Xy2uEnJgCWKNCTxxmr51bX9m8c3QIcS+lL3qk
+	 TKqXOBY0SjpcZWc9aPoYR23nZkTmeGDriJ2sdznhlo6eabgcBbxAWmL4isNreFExHDRgz
+	 C2vRc79UxwEcNwrnJpXFshZpvnEgC7XYTJLis9k10NCrUw+2a6dl3NfupgLtjgYEoww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jMz3Sa8I;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UAUj9A2e;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B886606A31F;
-	Tue, 29 Dec 2026 22:51:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C011606A31F;
+	Tue, 29 Dec 2026 22:51:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jMz3Sa8I
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 83CC11F000DA;
-	Tue, 29 Dec 2026 22:51:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UAUj9A2e
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 945F21F000D9;
+	Tue, 29 Dec 2026 22:51:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798584695;
-	bh=hUD2sboXxSVV7HiElUKOQmnptkNIWX+A9zBXcPKVPkQ=;
-	h=From:Subject:Date:To:Cc;
-	b=jMz3Sa8I4VYHyOzJa8Es4oWW0EsCt4bplxmJlSLpAPjmdKCf+zBtk5rO87FP8+wjL
-	 Ij7TARNX5pwXubBgQA9mO3kIjjQK+4tZuGZXbiGdKcx/0gxPy8LisGqjz1WfMe3TYn
-	 hQIH7CpiBhQsigiVg8GWB06Laboq6u2Qx3rvuDPH1sEKpzrz4gDdGOG9ecChwuIB4H
-	 vbSprhX5rWiAuK/izhHT0zJQmPhWRle56XqL4Y0G6uKvUri5h4gp8mH29MjLqDiyjn
-	 yf72dopUv3TiRAyiCfyrblkTvtvsc/3SfuBjgTO1Dri574PtGrkAz6d+BTNNKkC5eJ
-	 4Qp7hI63JmBag==
+	s=k20260515; t=1798584698;
+	bh=LssYciBNtDimP+iL89+vkZ2bQF8/ADi2FcStDVoUo8Q=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc;
+	b=UAUj9A2eNLaBK/0O6uPY7jLiWQXOFqOYAibtFbDH4wOy/EOlvbVk4zgbNXdJKiHES
+	 ZvLQ1cRaq7SCbCGWLH7+2H5WdhtUbe9p1mxv8ggxoH7QXLmVQLLG30VySowBn0XCxd
+	 XoywUGJB/Kf+RTVUtdYqbc7OnnKfHUarm4luyR9ny0YeLb6GEWB6wkSisZ7B+vvWLz
+	 yGQn+n0ieHK5HQuL/7tUVgFzb2PUzZz4xvTgWMoX856EImGKhvJYJV2r1qXorhoFQy
+	 MPoRvR4AfLjyYVn7pYoHgTcg4h0SJwQaz2+FUoU2xU74MZmx68ZcGt28SBnk9g8SqS
+	 0WSApzx0icqmg==
 From: "Matthieu Baerts (NGI0)" <matttbe@kernel.org>
-Subject: [PATCH net 0/4] tcp: fix crashes when cloning a listener
-Date: Tue, 29 Dec 2026 23:51:03 +0100
-Message-Id: <20261229-net-tcp-ulp-listener-v1-0-ef9578898453@kernel.org>
+Date: Tue, 29 Dec 2026 23:51:04 +0100
+Subject: [PATCH net 1/4] mptcp: don't release the listener's context twice
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -55,10 +54,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAFc5NGsC/yWMwQqDMBAFf0XeuQu6WNH+SulB42q3SBqyUQTx3
- 5u2xxmYOWASVQy34kCUTU3fPkN1KeCevZ+FdMwMLrmpmDvykii5QOsSaFFL4iVSy1N/bbtyrAd
- GTkOUSfff9o5c4PGXtg4vcek7xHl+AMW6f259AAAA
-X-Change-ID: 20261229-net-tcp-ulp-listener-82fa5890d4b2
+Message-Id: <20261229-net-tcp-ulp-listener-v1-1-ef9578898453@kernel.org>
+References: <20261229-net-tcp-ulp-listener-v1-0-ef9578898453@kernel.org>
+In-Reply-To: <20261229-net-tcp-ulp-listener-v1-0-ef9578898453@kernel.org>
 To: Mat Martineau <martineau@kernel.org>, Geliang Tang <geliang@kernel.org>, 
  "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
  Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
@@ -66,60 +64,113 @@ To: Mat Martineau <martineau@kernel.org>, Geliang Tang <geliang@kernel.org>,
  Neal Cardwell <ncardwell@google.com>, Kuniyuki Iwashima <kuniyu@google.com>, 
  Florian Westphal <fw@strlen.de>
 Cc: netdev@vger.kernel.org, mptcp@lists.linux.dev, 
- "Matthieu Baerts (NGI0)" <matttbe@kernel.org>, stable@vger.kernel.org, 
- Steffen Klassert <steffen.klassert@secunet.com>, 
- Herbert Xu <herbert@gondor.apana.org.au>, 
- Sabrina Dubroca <sd@queasysnail.net>, Yonghong Song <yhs@fb.com>, 
- Andrii Nakryiko <andriin@fb.com>, Martin KaFai Lau <kafai@fb.com>, 
- Alexei Starovoitov <ast@kernel.org>, bpf@vger.kernel.org
+ "Matthieu Baerts (NGI0)" <matttbe@kernel.org>, stable@vger.kernel.org
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1708; i=matttbe@kernel.org;
- h=from:subject:message-id; bh=2f0eKphrtrZSdnccg8AlIhpOjA3siSJePrdjp5tpIEg=;
- b=owGbwMvMwCVWo/Th0Gd3rumMp9WSGLJNLHMdHrydY/XKhInzJdfl7eyruN7VfXFJqN/erlfXJ
- CR0O6m0o5SFQYyLQVZMkUW6LTJ/5vMq3hIvPwuYOaxMIEMYuDgFYCLP1zMyvPMNk1CRFMrbvtLK
- 6X3GxuJfxxfoR67c9XiaiHB1rOsuboZ/RuK79vPOdSsLWzOpjXdf1yZ1tjWnmLekNoi+mKbf/iu
- eDwA=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=4016; i=matttbe@kernel.org;
+ h=from:subject:message-id; bh=rElcCViyxMqtFkqsMJ22lnAk0M5dmrT4DjsHqzhRvNA=;
+ b=owGbwMvMwCVWo/Th0Gd3rumMp9WSGLJNLPP0ZmoLik//sXc2s/9X+byMO3PfO38vPnHxZX/8X
+ P6PlRqXO0pZGMS4GGTFFFmk2yLzZz6v4i3x8rOAmcPKBDKEgYtTACayP4+RYe1Xr6w/To+urp1/
+ X8a6w4Pzz0alVz+F3YMzM7ZwXPoU2sXwP5N37iPnNRNezD64+NmXgCjFqmmZiz23KSYY30wq/KT
+ QwwoA
 X-Developer-Key: i=matttbe@kernel.org; a=openpgp;
  fpr=E8CB85F76877057A6E27F77AF6B7824F4269A073
 
-A listener is cloned without its lock when accepting a connection: its
-ULP, or its congestion control, can be modified during the copy.
+When accepting a connection, the listener is cloned without its lock: it
+can be closed at the same time. If its ULP has just been released, it is
+not cloned, and the new subflow keeps a pointer to the subflow context
+of the listener.
 
-- Patch 1: do not release the MPTCP context of the listener twice, when
-  its ULP has just been released. A fix for v5.7.
+If the connection then falls back to TCP, because the third ACK has no
+MPTCP options, this context was released as if it was the one of the new
+subflow: it was removed from a list, and freed, a second time.
 
-- Patch 2: do not use a pointer to the ULP ops cleared in the middle of
-  the copy, when closing an MPTCP listener. A fix for v5.6.
+To fix this, handle this case like when the context of the new subflow
+cannot be allocated: it is no longer an MPTCP subflow. The original
+sk_prot might have already been restored on the listener before the
+copy: don't modify it then, not to use the IPv4 one with IPv6 sockets.
+Similarly, an IPv4 client must not save its ops in the context of an
+IPv6 listener: they could then be used with an IPv6 client.
 
-- Patch 3: refuse espintcp on a former listener: it might still be being
-  cloned, which this ULP doesn't support. A fix for v5.6.
+This issue has been found while working on the next commit, and
+confirmed by closing MPTCP listeners in a loop, while MPTCP clients are
+connecting to them, and a firewall is removing the MPTCP options from
+the third ACKs:
 
-- Patch 4: similar to patch 2, but for the congestion control ops, when
-  switching from or to a BPF one. A fix for v5.6.
+  Oops: general protection fault, probably for non-canonical address 0xdead000000000108: 0000 [#1] SMP NOPTI
+  RIP: 0010:mptcp_subflow_drop_ctx (include/linux/list.h:264 include/linux/list.h:275 net/mptcp/subflow.c:839)
+  Call Trace:
+   <IRQ>
+   subflow_syn_recv_sock (net/mptcp/subflow.c:1059)
+   tcp_check_req (net/ipv4/tcp_minisocks.c:942)
+   tcp_v4_rcv (net/ipv4/tcp_ipv4.c:2228)
+   ip_protocol_deliver_rcu (net/ipv4/ip_input.c:207 (discriminator 2))
+   (...)
 
-I initially wrote Patch 2 because I found this issue while validating
-a229aea7c95a ("mptcp: diag: do not dump a released subflow context"),
-but then Sashiko/Clashiko found other existing and related issues that
-seemed valid to me, so here are the suggested fixes.
+Note for the backports: sk_prot is only overridden since commit
+b19bc2945b40 ("mptcp: implement delegated actions"), in v5.12: the
+modification in mptcp_subflow_ops_undo_override() is not needed before.
 
+Fixes: 4c8941de781c ("mptcp: avoid flipping mp_capable field in syn_recv_sock()")
+Cc: stable@vger.kernel.org
 Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
 ---
-Matthieu Baerts (NGI0) (4):
-      mptcp: don't release the listener's context twice
-      tcp: ulp: fix torn ops when cloning a listener
-      tcp: ulp: deny espintcp on a former listener
-      tcp: fix torn CC ops when cloning a listener
+Note: if the listener is cloned after the release of its ULP, but before
+its ops are cleared, the new subflow keeps the original sk_prot. This is
+not new, and harmless, also with an MP_JOIN: cloned from a listener
+already marked as shut down, the new subflow is closed by TCP as soon as
+it is established.
 
- net/ipv4/inet_connection_sock.c |  6 ++++++
- net/ipv4/tcp_ulp.c              |  7 +++++--
- net/mptcp/subflow.c             | 16 +++++++++++++++-
- 3 files changed, 26 insertions(+), 3 deletions(-)
+Note: a BPF program can also read this context while it is being
+released: this is not new, and fixed by "mptcp: bpf: fix NULL deref and
+UAF in bpf_mptcp_sock_from_subflow()", under review:
+https://lore.kernel.org/20261209100009.1798191-2-kalpan.jani@mpiricsoftware.com
 ---
-base-commit: a786e9f71866ac875e994e166e555e1da57042c4
-base-tree: https://git.kernel.org/pub/scm/linux/kernel/git/netdev/net.git main
-change-id: 20261229-net-tcp-ulp-listener-82fa5890d4b2
+ net/mptcp/subflow.c | 16 +++++++++++++++-
+ 1 file changed, 15 insertions(+), 1 deletion(-)
 
-Best regards,
---  
-Matthieu Baerts (NGI0) <matttbe@kernel.org>
+diff --git a/net/mptcp/subflow.c b/net/mptcp/subflow.c
+index 0352a7ea8960..1729c4db5f77 100644
+--- a/net/mptcp/subflow.c
++++ b/net/mptcp/subflow.c
+@@ -937,6 +937,12 @@ static struct sock *subflow_syn_recv_sock(const struct sock *sk,
+ 	if (child && *own_req) {
+ 		struct mptcp_subflow_context *ctx = mptcp_subflow_ctx(child);
+ 
++		/* ULP not cloned: the listener has just been closed */
++		if (unlikely(ctx == listener)) {
++			subflow_ulp_fallback(child, listener);
++			ctx = NULL;
++		}
++
+ 		tcp_rsk(req)->drop_req = false;
+ 
+ 		if (!subflow_child_get_net(child)) {
+@@ -1681,6 +1687,14 @@ void mptcpv6_handle_mapped(struct sock *sk, bool mapped)
+ 	if (likely(icsk->icsk_af_ops == target))
+ 		return;
+ 
++	/* ULP not cloned: don't modify the context of the closed listener */
++	if (unlikely(subflow->tcp_sock != sk)) {
++		target = icsk->icsk_af_ops;
++		subflow_ulp_fallback(sk, subflow);
++		WRITE_ONCE(icsk->icsk_af_ops, target);
++		return;
++	}
++
+ 	subflow->icsk_af_ops = icsk->icsk_af_ops;
+ 	WRITE_ONCE(icsk->icsk_af_ops, target);
+ }
+@@ -1875,8 +1889,8 @@ static void mptcp_subflow_ops_undo_override(struct sock *ssk)
+ #if IS_ENABLED(CONFIG_MPTCP_IPV6)
+ 	if (ssk->sk_prot == &tcpv6_prot_override)
+ 		ssk->sk_prot = &tcpv6_prot;
+-	else
+ #endif
++	if (ssk->sk_prot == &tcp_prot_override)
+ 		ssk->sk_prot = &tcp_prot;
+ }
+ 
+
+-- 
+2.55.0
 
