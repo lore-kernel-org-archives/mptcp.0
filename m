@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798567739;
-	b=rQ19bAo1nMnw0TvkbsLHAED53+jyKvcIqxOSl/jVGsW0zJ++PSt/KFsv7VudUd8ceNL/
-	 7aFr+ihyHeFKrkShDBdvFElyRv33UhBockAJAdiVHaI+fF1UxOYisqridv086ClJj6iC6
-	 v0CB6IssYUrw5EXiB0Q4C3MNX2R4MnZ5osvcLIcte4lkoaiZKNRLUowZmz91mNuzCAUfo
-	 Ua3Cv9mWy/H4g+bXhDkVIKkAnOAuEGtmuQcrtkZQDQlTcJCnR85kszXJGfPOyPTYhWNgS
-	 f9sAz3YbHP3cRGKz0SGowFdSlgw5y3MfJXavJfh6QbZy/j3D5+ykK0LJCo1cmDWSH/g==
+	t=1798568373;
+	b=C8cf2WKFxTp3J+5Ly8wVeDvZGex3CIh8tAEuR1YRIS3q9g5EevG6QdeNdYfRjWJlTwDE
+	 pK5kjjv/AuvSPc8qkqZXViVzNWQxw7HYU19V8XDdRebzqM403X6Jl1PhMgNLlN1Qviszm
+	 QMa3OW7Bv/9moSm+faKYqXKli5On1dIOciwTh9eKJbfxDL/qByO1ArP2NbuiZE+YDD0KS
+	 kmZkyJSVbyo4DKnzVS5J8RfpcqJoMW6N+EZAgaBjidQsCi8nZzi3b7gncasSIgiejR4BC
+	 wrdu5Oq+rysbrDYGyy7HzznEp9fbT72tVnr9veUYbe9N+3m0+URmtRMPtpcK6UFjPDA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798567739;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798568373;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:Content-Language:To:References:From:Cc:Autocrypt:Organization:
+	 Subject:Content-Language:To:Cc:References:From:Autocrypt:Organization:
 	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=iCPtWDxWKWedngx1MYRs+Sei78wLRBHoLz5WcOzw84U=;
-	b=NY/lkfyWBQPN7i6XiVmUFHoMLWTCtAPZ571suJ6DKS5a+B/OJrVrNJFNm/VRaCaU12W1
-	 2EM4h6w4BKp2mo5FTtcmdLVJ8vkFfd9/SkHmlqHnqf3JgVPpGsZAe3yGmcBD9oiFCsFro
-	 hoQxcr+5TUfSd7trRdg0ahtjLZTeE2izDHx+cvq6uoKY3Gr36n9B809N4T+P6o6fmMhX9
-	 RaIgKq/aD5Yvu6PnQhCH7At+uOVRH/cdoeUjRBNxk4BUH1fx+JhS5VP4ZCfzVWakUMx+3
-	 ois2MPZD2+YjCu4dSTp6ki5QfG5jUAf5IgRJDBnqpNJXWksWlMsCIZ2ych/6GZ0le8g==
+	bh=8HYEwDjK9nNGHJ/N8MCW54pb7ygffO0Ou3rsNYUUElQ=;
+	b=ifXzh2jWakrNFaPvLx3E5QwLBja4RT77zrJqZKdL4w7fWesB3sNsrS5WvpBA1hm/hJiQ
+	 Qqj0D5N7uCuUo2Rm0YSSj5qLrV+Y1hBSQXIiEUJbS5DUj/WVjk4zqBunDtMRQluFNNZdw
+	 WgJX5z0D5Nehb/x7kFZn1hK9AFfMm05EnPr1ycs+MTgX4BX64re8gAwUkvJSsJY0GusiJ
+	 UO6u5PwEe7xEtIo5cZg0fi6uwaNZ/8UE3h99pnJJT8bG2SmVEwGTjt4F/W3isvYwkbGKP
+	 JY8NnuLsQduiCb4/ck0073oL9wN2vGAIqiD87WUdjhDUxnbtvr8utwA2q3DeP8GlIoA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Coc/gCNH";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MQy0Cium;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C621A606A6A8
-	for <mptcp@lists.linux.dev>; Tue, 29 Dec 2026 18:08:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 351FF606A31F
+	for <mptcp@lists.linux.dev>; Tue, 29 Dec 2026 18:19:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Coc/gCNH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D85D41F000DA;
-	Tue, 29 Dec 2026 18:08:58 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MQy0Cium
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 84C271F000D9;
+	Tue, 29 Dec 2026 18:19:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798567739;
-	bh=iCPtWDxWKWedngx1MYRs+Sei78wLRBHoLz5WcOzw84U=;
-	h=Date:Subject:To:References:From:Cc:In-Reply-To;
-	b=Coc/gCNHpElNx4ZRP4lu5U+gLseNtOyuMQ/rrlfHlXVbqgCGD9K8jPKIYdpJoMQtO
-	 LJxL3tNxEN/ft7AtNb+gVumk0Xe21GH6cePMp0Psm82dMYCkZxt8dD044zL7yvyB14
-	 bAGGjASClP77YCxW9G2mQn2Fm0stZRXGy7myG7lIuHPMDtC5Qcq+29Yn/FUrCGKY8a
-	 cjqkXifse1tTFn2Ys1LarfpUCajBGSBG1CPgNnYsdXxZ7ppMbHskSnjOnuwRSaYi1m
-	 99BrkZx23h35TVluKViim0O+NppM34yzNPbsINUonXumBLtYWe5Y36wNJAV8bGdvfg
-	 T3L5Cu107jK7Q==
-Message-ID: <eb505230-8c74-4f1b-95c6-9acb9034e88c@kernel.org>
-Date: Tue, 29 Dec 2026 19:08:57 +0100
+	s=k20260515; t=1798568373;
+	bh=8HYEwDjK9nNGHJ/N8MCW54pb7ygffO0Ou3rsNYUUElQ=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=MQy0CiumbKpFOWMjtGBe/i9dVPxD5b55UXRaUzmBO+UQIGE2w+iOLELs0zLl7ZKtw
+	 VUe9TxtDMCJ4KecWq+qX4twzIXSt4NlqZB6n24Th5NgrXZA3NnfFYF4LvX1nqyoLuH
+	 MlAk6SN0mhnZX11CnNJWn99Zbb6xE9AL6kD+gUzAOfp9Ta4/zHle36ar/KPFKUslPp
+	 2epFkQKyhk23JuyBAyOScsUobrrKmuyBGB3/COA19qqviem+QrIa00SeaGvmC45Geq
+	 r/WjybXmtcDoW/MomVAdNMQhRbhTqNaYMrgQUdQewE/Ebi7Kz8zWcAbv/tZO5t/fT6
+	 m8mkR+yVnQohA==
+Message-ID: <a9527380-7cf6-4bc3-8990-2e823ad08ecd@kernel.org>
+Date: Tue, 29 Dec 2026 19:19:29 +0100
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -52,14 +52,14 @@ List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird Beta
-Subject: Re: [PATCH mptcp-next 2/2] mptcp: sched: change scheduler sysctl
- atomically
+Subject: Re: [PATCH mptcp-net v3] mptcp: protect listener backlog reads in
+ diagnostics
 Content-Language: fr
-To: Gang Yan <gang.yan@linux.dev>
-References: <20261223075540.102789-1-gang.yan@linux.dev>
- <20261223075540.102789-3-gang.yan@linux.dev>
+To: Cen Zhang <zzzccc427@gmail.com>
+Cc: martineau@kernel.org, geliang@kernel.org, mptcp@lists.linux.dev,
+ gang.yan@linux.dev, baijiaju1990@gmail.com, jjzuming@gmail.com
+References: <pm-mptcp-objects-candidate-0066-v6-36c93fb39222b9c59043@gmail.com>
 From: Matthieu Baerts <matttbe@kernel.org>
-Cc: mptcp@lists.linux.dev
 Autocrypt: addr=matttbe@kernel.org; keydata=
  xsFNBFXj+ekBEADxVr99p2guPcqHFeI/JcFxls6KibzyZD5TQTyfuYlzEp7C7A9swoK5iCvf
  YBNdx5Xl74NLSgx6y/1NiMQGuKeu+2BmtnkiGxBNanfXcnl4L4Lzz+iXBvvbtCbynnnqDDqU
@@ -104,98 +104,78 @@ Autocrypt: addr=matttbe@kernel.org; keydata=
  JY6dglzGKnCi/zsmp2+1w559frz4+IC7j/igvJGX4KDDKUs0mlld8J2u2sBXv7CGxdzQoHaz
  lzVbFe7fduHbABmYz9cefQpO7wDE/Q==
 Organization: NGI0 Core
-In-Reply-To: <20261223075540.102789-3-gang.yan@linux.dev>
+In-Reply-To: <pm-mptcp-objects-candidate-0066-v6-36c93fb39222b9c59043@gmail.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-Hi Gang,
+Hi Cen,
 
-On 23/12/2026 08:55, Gang Yan wrote:
-> The per-netns scheduler name is stored as an inline char[] buffer and
-> updated via strscpy() from the sysctl handler. A concurrent reader (e.g.
-> mptcp_init_sock() resolving the default scheduler) can observe a
-> half-written name, which is also flagged by KCSAN. READ_ONCE() does not
-> help here as it cannot read a multi-byte string atomically.
+(-Cc Eric)
 
-Can you please add that this is only possible with the BPF schedulers?
-Without them, "default" can only be replaced by "default".
+On 29/10/2026 07:45, Cen Zhang wrote:
+> mptcp_diag_get_info() reports the accept queue of a listening MPTCP
+> socket by reading msk->first. The token based dump and the exact token
+> query only hold a reference on the MPTCP socket, which pins neither the
+> first subflow nor the listener hash bucket, and __mptcp_close_ssk()
+> drops the last reference on the first subflow before clearing
+> msk->first.
 
-Also, do you have the KCSAN report? If yes, can you please add it here?
-(decoded stacktrace) If not, I think it is better to drop this part of
-the sentence to avoid confusions.
+Thank you for the v3, and for your patience!
 
-> Following the tcp_congestion_control() model, store a pointer to the
-> immutable struct mptcp_sched_ops instead of the name string. A pointer
-> store is a single atomic word, so readers always observe a consistent
-> value, and mptcp_get_scheduler() can now return the ops directly
-> instead of going through mptcp_sched_find() again.  As for
-> tcp_congestion_control(), an unregistered scheduler stays pinned by
-> the netns default and keeps being selected until the sysctl is
-> rewritten or the netns is destroyed.
+The code looks good to me: I can reproduce the use-after-free but only
+with delays added to widen the race window, and both changes are needed
+to fix it. I only have comments about the commit message and the comment
+in the code.
 
-That's fine, but it might be surprising when working on a BPF scheduler:
-after having replaced it by a new version with the same name, the new
-sockets continue to use the old one, until the sysctl is set again. Is
-there something written about that in the docs for TCP CC? (I didn't
-check.) If yes, maybe we should do the same in the "scheduler" entry of
-Documentation/networking/mptcp-sysctl.rst?
+> An application can disconnect a connected MPTCP socket with AF_UNSPEC,
+> which removes the token but retains the first subflow, listen on it
+> again and close it. A dump that obtained the MPTCP socket before the
+> disconnect then reads the backlog of a freed TCP listener:
 
-> Note that selecting a scheduler
-> now pins its provider for the lifetime of the namespace -- the module,
-> or the struct_ops map for a BPF scheduler: it cannot be unloaded
-> until the sysctl is rewritten or the namespace is destroyed, and the
-> initial namespace is never destroyed.
-> 
-> Fixes: e3b2870b6d22 ("mptcp: add a new sysctl scheduler")
-
-(Same, can be dropped.)
-
-> Closes: https://github.com/multipath-tcp/mptcp_net-next/issues/626
-
-Better to use Link: and use Closes when the PM part is fixed as well.
+(Note: this listen() is now refused with EINVAL, since commit
+8cc3aef0cb19 ("tcp: Do not allow buggy transitions between ehash and
+lhash2."). The 7.2.0-rc5 based kernel used for your report doesn't have
+this commit.)
 
 (...)
 
-> diff --git a/net/mptcp/ctrl.c b/net/mptcp/ctrl.c
-> index 11472e20fa6f..b0deb1651550 100644
-> --- a/net/mptcp/ctrl.c
-> +++ b/net/mptcp/ctrl.c
+> Assisted-by: LLM
+
+As Gang said, this tag can be dropped: it has been removed from the
+documentation, and checkpatch.pl now complains about it.
+
+But the commit message has to say how the issue was discovered, and if
+the kernel had to be modified to reproduce it, e.g. by adding delays
+[1]. Can you please tell me how you found it, and how you got this KASAN
+report? (i.e. with or without added delays?)
+
+[1] https://docs.kernel.org/process/maintainer-netdev.html#bug-fixes
 
 (...)
 
->  unsigned int mptcp_add_addr_v6_port_drop_ts(const struct net *net)
-> @@ -113,23 +121,34 @@ static void mptcp_pernet_set_defaults(struct mptcp_pernet *pernet)
->  	pernet->allow_join_initial_addr_port = 1;
->  	pernet->stale_loss_cnt = 4;
->  	pernet->pm_type = MPTCP_PM_TYPE_KERNEL;
-> -	strscpy(pernet->scheduler, "default", sizeof(pernet->scheduler));
-> +
-> +	if (bpf_try_module_get(&mptcp_sched_default, mptcp_sched_default.owner))
-> +		RCU_INIT_POINTER(pernet->scheduler, &mptcp_sched_default);
-
-Note that the default scheduler is always built in, like Reno with TCP:
-no need to take a reference on it, and pernet->scheduler is never NULL.
-The checks for NULL, and the new error path in mptcp_net_init(), could
-then be dropped.
-
-(...)
-
-> diff --git a/net/mptcp/protocol.h b/net/mptcp/protocol.h
-> index f9853860ed60..c8e5b5c72fa8 100644
-> --- a/net/mptcp/protocol.h
-> +++ b/net/mptcp/protocol.h
-
-(...)
-
-> @@ -1197,6 +1197,8 @@ int mptcp_pm_remove_addr(struct mptcp_sock *msk, const struct mptcp_rm_list *rm_
+> diff --git a/net/mptcp/protocol.c b/net/mptcp/protocol.c
+> index 4335eb8f9f2d..efc6d4db5bbc 100644
+> --- a/net/mptcp/protocol.c
+> +++ b/net/mptcp/protocol.c
+> @@ -2720,11 +2720,14 @@ static void __mptcp_close_ssk(struct sock *sk, struct sock *ssk,
+>  	__mptcp_subflow_error_report(sk, ssk);
+>  	release_sock(ssk);
 >  
->  /* the default path manager, used in mptcp_pm_unregister */
->  extern struct mptcp_pm_ops mptcp_pm_kernel;
-> +/* the default scheduler, used as the per-netns default and fallback */
-> +extern struct mptcp_sched_ops mptcp_sched_default;
+> -	sock_put(ssk);
+> -
+> +	/* the diag code reads msk->first under RCU only: clear it before
+> +	 * dropping the reference that keeps the subflow alive
+> +	 */
 
-(Detail) This is in the "path manager" section: can you please move it
-next to the other scheduler declarations, i.e. before mptcp_sched_find?
+Gang suggested dropping this comment. I would prefer to keep it, because
+the order matters, and nothing else here says so. But one line is
+enough, e.g.:
+
+  /* read under RCU by diag: clear it before dropping the reference */
+
+
+No need to send a v4: once I have your answer, I can do all these
+modifications when applying the patch, if you are OK with that.
 
 Cheers,
 Matt
