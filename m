@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798567730;
-	b=lhPCiDzguWbg/LeBIKSH6sOn8fPq9Tx2uKT+ZKAqDTe71n8AvbQhgi5uiJCtJb2NoY+J
-	 4EqDXTFL85ygcFD0E2JAz91lHguY/vrxSPIzCm2nlJ5CL8QTPt5978DfqeTLAtrYTt2zQ
-	 PHVABjmTZa4fzuMr/IZRo/7tMYXjeYxAu7bg6cyr4SOy9D9KAPCIbKOsb8VPZyd2/cU7n
-	 lPMzfJMzrorTi+UXZbKYonDjuYOAgvA0hL1ckA8qM+6lrnBnLaqmi88K/PfJUv9ZD3//U
-	 GygCKVuWvXRuAbB8jO9tPZSQlNXwqNFsnwkA8MlKc/w2tcbDTUts5UxgDP1H6YDy8lQ==
+	t=1798567739;
+	b=rQ19bAo1nMnw0TvkbsLHAED53+jyKvcIqxOSl/jVGsW0zJ++PSt/KFsv7VudUd8ceNL/
+	 7aFr+ihyHeFKrkShDBdvFElyRv33UhBockAJAdiVHaI+fF1UxOYisqridv086ClJj6iC6
+	 v0CB6IssYUrw5EXiB0Q4C3MNX2R4MnZ5osvcLIcte4lkoaiZKNRLUowZmz91mNuzCAUfo
+	 Ua3Cv9mWy/H4g+bXhDkVIKkAnOAuEGtmuQcrtkZQDQlTcJCnR85kszXJGfPOyPTYhWNgS
+	 f9sAz3YbHP3cRGKz0SGowFdSlgw5y3MfJXavJfh6QbZy/j3D5+ykK0LJCo1cmDWSH/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798567730;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798567739;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:Content-Language:To:References:From:Cc:Autocrypt:Organization:
 	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=2q58sHnQW1QIfhnlOCQqdnC9+5HQZqKC29V7HDvsf/Y=;
-	b=JIsWlSF32tOZ6uihpMPSwCLma0whU5L8lXZFR0YbqCeJf6l3WHxlZYkULr5U17UkaTE6
-	 yZV2N4ORV+33TwVhsf/6XetL8I5oKtgM+YTdm1gIKHyMrZ4pbDQiTyhEDV6aJsir5JVjU
-	 o5Na46b4TKmySyap5i3w/eRWIWHDS7CoUpg0KSnnYDAqg9YRa0MUx4X0M9LbTIUjklrFr
-	 IPEVUyRYiK6DkhtLJ0V7OrprOnjHBBBxlPlfoOEj5Be1yQn0hMnrbfX6gCo7gaMJiCwIf
-	 0YTTqpis0M6cYrU9b4Z3hBliZm0eARCcpE9eDdENcYbaK/zZK5kEIYqTKisWZ7N8rKQ==
+	bh=iCPtWDxWKWedngx1MYRs+Sei78wLRBHoLz5WcOzw84U=;
+	b=NY/lkfyWBQPN7i6XiVmUFHoMLWTCtAPZ571suJ6DKS5a+B/OJrVrNJFNm/VRaCaU12W1
+	 2EM4h6w4BKp2mo5FTtcmdLVJ8vkFfd9/SkHmlqHnqf3JgVPpGsZAe3yGmcBD9oiFCsFro
+	 hoQxcr+5TUfSd7trRdg0ahtjLZTeE2izDHx+cvq6uoKY3Gr36n9B809N4T+P6o6fmMhX9
+	 RaIgKq/aD5Yvu6PnQhCH7At+uOVRH/cdoeUjRBNxk4BUH1fx+JhS5VP4ZCfzVWakUMx+3
+	 ois2MPZD2+YjCu4dSTp6ki5QfG5jUAf5IgRJDBnqpNJXWksWlMsCIZ2ych/6GZ0le8g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LMiXSVAV;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Coc/gCNH";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74077606A31F
-	for <mptcp@lists.linux.dev>; Tue, 29 Dec 2026 18:08:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C621A606A6A8
+	for <mptcp@lists.linux.dev>; Tue, 29 Dec 2026 18:08:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LMiXSVAV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7A8F21F000DA;
-	Tue, 29 Dec 2026 18:08:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Coc/gCNH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D85D41F000DA;
+	Tue, 29 Dec 2026 18:08:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798567730;
-	bh=2q58sHnQW1QIfhnlOCQqdnC9+5HQZqKC29V7HDvsf/Y=;
+	s=k20260515; t=1798567739;
+	bh=iCPtWDxWKWedngx1MYRs+Sei78wLRBHoLz5WcOzw84U=;
 	h=Date:Subject:To:References:From:Cc:In-Reply-To;
-	b=LMiXSVAVSS+PoDTndPWJVyUJCYY7FGG1uinuR9mt5fdqmyhDn8Z12XXA7YJjfHcCB
-	 th6bCqijruskeAIFAJGFQnSrhtyqCcE65diZ5Ua2IPPGhUsRNI+UCfDaHosnpmpA2J
-	 SlNWE4wQkU6W7I/zIUJZEaIdFcXTsNvgQGCW3Ys3P3GNRBtlDviYOFnkLECX/db0B9
-	 hPX3ihcILt9chAjOZJ/5/2MgeRd+qPsR+zf5t+DG9dNutrfrXuMCorHlPEr8SsT6MB
-	 V6BdlTOUil9wr79CJ4D9gz5cakUdVUnd32g+0fT/aQHk+dRver4v0LdTXtJx2zK5F1
-	 3NTeW9vJsKKVw==
-Message-ID: <e4fabd77-19fe-4e9d-bf47-49c3023d990a@kernel.org>
-Date: Tue, 29 Dec 2026 19:08:47 +0100
+	b=Coc/gCNHpElNx4ZRP4lu5U+gLseNtOyuMQ/rrlfHlXVbqgCGD9K8jPKIYdpJoMQtO
+	 LJxL3tNxEN/ft7AtNb+gVumk0Xe21GH6cePMp0Psm82dMYCkZxt8dD044zL7yvyB14
+	 bAGGjASClP77YCxW9G2mQn2Fm0stZRXGy7myG7lIuHPMDtC5Qcq+29Yn/FUrCGKY8a
+	 cjqkXifse1tTFn2Ys1LarfpUCajBGSBG1CPgNnYsdXxZ7ppMbHskSnjOnuwRSaYi1m
+	 99BrkZx23h35TVluKViim0O+NppM34yzNPbsINUonXumBLtYWe5Y36wNJAV8bGdvfg
+	 T3L5Cu107jK7Q==
+Message-ID: <eb505230-8c74-4f1b-95c6-9acb9034e88c@kernel.org>
+Date: Tue, 29 Dec 2026 19:08:57 +0100
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -52,12 +52,12 @@ List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird Beta
-Subject: Re: [PATCH mptcp-next 1/2] mptcp: sched: fallback to the default
- scheduler
+Subject: Re: [PATCH mptcp-next 2/2] mptcp: sched: change scheduler sysctl
+ atomically
 Content-Language: fr
 To: Gang Yan <gang.yan@linux.dev>
 References: <20261223075540.102789-1-gang.yan@linux.dev>
- <20261223075540.102789-2-gang.yan@linux.dev>
+ <20261223075540.102789-3-gang.yan@linux.dev>
 From: Matthieu Baerts <matttbe@kernel.org>
 Cc: mptcp@lists.linux.dev
 Autocrypt: addr=matttbe@kernel.org; keydata=
@@ -104,43 +104,98 @@ Autocrypt: addr=matttbe@kernel.org; keydata=
  JY6dglzGKnCi/zsmp2+1w559frz4+IC7j/igvJGX4KDDKUs0mlld8J2u2sBXv7CGxdzQoHaz
  lzVbFe7fduHbABmYz9cefQpO7wDE/Q==
 Organization: NGI0 Core
-In-Reply-To: <20261223075540.102789-2-gang.yan@linux.dev>
+In-Reply-To: <20261223075540.102789-3-gang.yan@linux.dev>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
 Hi Gang,
 
 On 23/12/2026 08:55, Gang Yan wrote:
-> mptcp_init_sched() returns -EBUSY when the module reference on the
-> selected scheduler cannot be taken.  The scheduler is looked up without
-> taking a reference on it, and the reference is taken later in
-> mptcp_init_sched(): in between, a concurrent unregistration of a BPF
-> struct_ops scheduler can drop the last reference on it, making a plain
-> socket() fail with -EBUSY.
+> The per-netns scheduler name is stored as an inline char[] buffer and
+> updated via strscpy() from the sysctl handler. A concurrent reader (e.g.
+> mptcp_init_sock() resolving the default scheduler) can observe a
+> half-written name, which is also flagged by KCSAN. READ_ONCE() does not
+> help here as it cannot read a multi-byte string atomically.
 
-Here, can you also mention the accepted connections?
-mptcp_sk_clone_init() calls mptcp_init_sched() as well, but ignores the
-error: the new msk then keeps the scheduler of the listener, copied by
-sk_clone_lock(), without a reference on it. In other words, this
-scheduler can be freed while it is still used.
+Can you please add that this is only possible with the BPF schedulers?
+Without them, "default" can only be replaced by "default".
 
-From what I see in the code, this can only happen if the scheduler has
-been unregistered, and if the listener has the last reference on it, and
-is closed at the same time. The window is small, but the consequences
-are worse than this -EBUSY, and your patch fixes that too.
+Also, do you have the KCSAN report? If yes, can you please add it here?
+(decoded stacktrace) If not, I think it is better to drop this part of
+the sentence to avoid confusions.
 
-> Fall back to the default scheduler instead, warning as done for the
-> path manager in mptcp_pm_ops_init() -- taking a reference on the
-> fallback as well, since mptcp_release_sched() puts it
-> unconditionally.  The helper cannot fail anymore: make it void.
+> Following the tcp_congestion_control() model, store a pointer to the
+> immutable struct mptcp_sched_ops instead of the name string. A pointer
+> store is a single atomic word, so readers always observe a consistent
+> value, and mptcp_get_scheduler() can now return the ops directly
+> instead of going through mptcp_sched_find() again.  As for
+> tcp_congestion_control(), an unregistered scheduler stays pinned by
+> the netns default and keeps being selected until the sysctl is
+> rewritten or the netns is destroyed.
+
+That's fine, but it might be surprising when working on a BPF scheduler:
+after having replaced it by a new version with the same name, the new
+sockets continue to use the old one, until the sysctl is set again. Is
+there something written about that in the docs for TCP CC? (I didn't
+check.) If yes, maybe we should do the same in the "scheduler" entry of
+Documentation/networking/mptcp-sysctl.rst?
+
+> Note that selecting a scheduler
+> now pins its provider for the lifetime of the namespace -- the module,
+> or the struct_ops map for a BPF scheduler: it cannot be unloaded
+> until the sysctl is rewritten or the namespace is destroyed, and the
+> initial namespace is never destroyed.
 > 
-> Fixes: 1730b2b2c5a5 ("mptcp: add sched in mptcp_sock")
+> Fixes: e3b2870b6d22 ("mptcp: add a new sysctl scheduler")
 
-Can you please remove the "Fixes" tag from both patches? "mptcp-next" is
-the right prefix: as you mentioned in August, only the default scheduler
-can be used in Linus' tree, and taking a reference on it never fails.
-The BPF schedulers are only in the MPTCP tree for the moment, so there
-is nothing to fix in the stable versions.
+(Same, can be dropped.)
+
+> Closes: https://github.com/multipath-tcp/mptcp_net-next/issues/626
+
+Better to use Link: and use Closes when the PM part is fixed as well.
+
+(...)
+
+> diff --git a/net/mptcp/ctrl.c b/net/mptcp/ctrl.c
+> index 11472e20fa6f..b0deb1651550 100644
+> --- a/net/mptcp/ctrl.c
+> +++ b/net/mptcp/ctrl.c
+
+(...)
+
+>  unsigned int mptcp_add_addr_v6_port_drop_ts(const struct net *net)
+> @@ -113,23 +121,34 @@ static void mptcp_pernet_set_defaults(struct mptcp_pernet *pernet)
+>  	pernet->allow_join_initial_addr_port = 1;
+>  	pernet->stale_loss_cnt = 4;
+>  	pernet->pm_type = MPTCP_PM_TYPE_KERNEL;
+> -	strscpy(pernet->scheduler, "default", sizeof(pernet->scheduler));
+> +
+> +	if (bpf_try_module_get(&mptcp_sched_default, mptcp_sched_default.owner))
+> +		RCU_INIT_POINTER(pernet->scheduler, &mptcp_sched_default);
+
+Note that the default scheduler is always built in, like Reno with TCP:
+no need to take a reference on it, and pernet->scheduler is never NULL.
+The checks for NULL, and the new error path in mptcp_net_init(), could
+then be dropped.
+
+(...)
+
+> diff --git a/net/mptcp/protocol.h b/net/mptcp/protocol.h
+> index f9853860ed60..c8e5b5c72fa8 100644
+> --- a/net/mptcp/protocol.h
+> +++ b/net/mptcp/protocol.h
+
+(...)
+
+> @@ -1197,6 +1197,8 @@ int mptcp_pm_remove_addr(struct mptcp_sock *msk, const struct mptcp_rm_list *rm_
+>  
+>  /* the default path manager, used in mptcp_pm_unregister */
+>  extern struct mptcp_pm_ops mptcp_pm_kernel;
+> +/* the default scheduler, used as the per-netns default and fallback */
+> +extern struct mptcp_sched_ops mptcp_sched_default;
+
+(Detail) This is in the "path manager" section: can you please move it
+next to the other scheduler declarations, i.e. before mptcp_sched_find?
 
 Cheers,
 Matt
