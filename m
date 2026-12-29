@@ -1,49 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798546447;
-	b=Ctb8cZDQ23TpXJdkAUR25Is80wwFD/bT+pRqkG4EwtoUDXkPQ2Yudf6u4C85JcJjfBYw
-	 LaR9gDomkRTulyVHD/BNxqA9Ex6Rk/STWch7DaDCnQ1y6ER7RXxGUmpf8uvluXx9PBITx
-	 wv/WgUMMjqnaE5gvbh+yV+qw3YlyxL8tBPfTNG5ebv5D/sau77jOVlVgC8+Xtmqfh/q6Z
-	 iAhhoo8jqOUqMMLVFmDiGuBPslIrTM3oWDAazeGXXXgMpfEtc08PgYo3kMzPe+nUsDkUf
-	 XbH32mtNU0kFZqQeIMLb7HwVEQV9F7+9t6PS4dDxH8/Miw0BwG4hgt9GC7JJesJ0zfQ==
+	t=1798546448;
+	b=YLrZa6h3DC+fX73HvzWRv+T5llh4IR7JGPKzbVlOom0FPfi5+ZNgveb7kh1OOIMoy9c7
+	 /OZ4dCYkIBXfbs1S6JAAWUFK0tVNSma9S/U/FFDI5vxiRorODohDUUcTmSQ5YptJjn+j+
+	 XvykSafDQQvIo1/U7G82Zyz7fn1RInQEQsyMnyVlJkEsQcbHLXW9xBfUkoKZMCG/ORod2
+	 IeoRbXSYq+ws60bt4uZwBiGcn7hxDJ7cgEwQ725PoH3F5ICdvlgiZj0U8jHmKNAkmHCTv
+	 zifC39WoYwiFFpToAPVFtMCjPZ2lziRh9dXsSL3WwawIiv3ntqbdJ9ZRWYRQy0BPfMw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798546447;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798546448;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=xCvAAvY+W+v42ePajPb5lXutwsHBZmFcvVDc/7KKdrE=;
-	b=xeFfxZKv10hcvUArYrf4JAQH1yHfK1K0I2kcsBV6kCAL9tOEMP3/x2To+qkNyMR7GZhQ
-	 ZYd5NzK4XIlREG3maRZaOt0rSB97cjzXvl2iDrYF6nWlFu5PKrGrBgv6lz+Emm6raJPqO
-	 lUK9AAbA9FdHp8dfdvXVDXVNhJws8xAaLlS09/mvIJRUy7aCLCABqimiq5Pr5UX0Oj/he
-	 Mg50hWasPcxvApT7vHexMfXD+AnequQ5PbdVE4UAZ40DsKFnsP+6InfvcrVCanOf+aHn8
-	 Y4xzZeGruAO/4YpypAon4NRSmxAh/Zek9VxN109AlMX/jmdQKzzfmUwiOBy8H0b+kSw==
+	bh=I0rLzCEw1wB4koOhuDVMcr6Ms+96uUrAG906u8Qka0k=;
+	b=rh5IwOHbVU18P6gnlamizHrh5WeGhB+S9J3Ps7U3nb8LlpbBFbf2ggcYvLCItJ3hO1w7
+	 EaORvTAYzYmNnhifW1KXmAuDwsG9he84+aTZto54kXMspawuprZrLj06ivjvUfoJNQI8A
+	 gPA0mSA8GK3aHJL+JsckR07qvIdMVzc6smh6h8kRkfhQ5UXOksqLTeaAElz87jmpuI6wQ
+	 LuBwyceg/EnRskN9+FqIx54GAHbXfjVeSGjcSYUhtrg8ssxpC54LotSSdXZa4jTBzviRk
+	 o3KLSBGcfur5A05sP/Bo5cueJ86iGRXsDq702D9xU67lweI/yORo5M5RxKZJMOSUlxg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FOqXwnh1;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j6xz7otK;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B7A9606A31F
-	for <mptcp@lists.linux.dev>; Tue, 29 Dec 2026 12:14:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA8F3606A31F
+	for <mptcp@lists.linux.dev>; Tue, 29 Dec 2026 12:14:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FOqXwnh1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9BBB31F000DB;
-	Tue, 29 Dec 2026 12:14:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j6xz7otK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B9DB81F000D9;
+	Tue, 29 Dec 2026 12:14:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798546447;
-	bh=xCvAAvY+W+v42ePajPb5lXutwsHBZmFcvVDc/7KKdrE=;
+	s=k20260515; t=1798546448;
+	bh=I0rLzCEw1wB4koOhuDVMcr6Ms+96uUrAG906u8Qka0k=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=FOqXwnh1k3cnfKG0gQa1lydFAHhT4STaLeM/nUgxLbMuXWrJWMykg0jICee9zUc/e
-	 Cy7FKWvmHFAXDBdL5KAO7xqePQ8XW36a5V5VDL9PahZXXgswNhKecjAam+Z0qigG50
-	 tJxWt0jJbsHvn9QHa+o7kImirw5Z+BV8WKIyeU07aCFd4+it/EcikllKDMyemfaJAR
-	 iaTZfM51UnlRYcRFqTP5HT7Jq2Hhe6TA67KJdllAyNxdZPyhvuYq10G+mfeTMAY+Jp
-	 LELwQouI63jDDrrfJUtDhmix7DjVbHrdmBvt5vsbHNOPjsm4XdSrTelylx5/qToUhK
-	 hhH/DorcoA/Iw==
+	b=j6xz7otK+spf1hI4NATskel0quvIP83wlUZONEU2Y7TcNxdc249qWeBJt9ZeYoJD9
+	 KKEDHj49lI9UebPmKkKqCrl9Z+6c+QU0wYbesO2YHC9KsPe1bfX7+I0anMSdv0Pq0y
+	 wFCKfNwZ0r8z4FIlH/hMJJrQzpnuNGo5UAUQASoyMbCQ8kKieigIkrnHkAQk0/dXcI
+	 J142TIxbULw5hXcnJhs8W0yTkEC9U7OJSXYIBFZrD8lWhs5TTR1iE2fR8qfQ7vxamV
+	 Mv9JeARDuT/Q17Ap1kqPojviJvBod8UdV07kS+7lDIZqeturNeJs40x+Q6GzrRQZ3z
+	 Z3qrtf1QWIqsw==
 From: "Matthieu Baerts (NGI0)" <matttbe@kernel.org>
-Date: Tue, 29 Dec 2026 13:12:24 +0100
-Subject: [PATCH mptcp-next v8 4/9] mptcp: no longer fully_established after
- a fallback
+Date: Tue, 29 Dec 2026 13:12:25 +0100
+Subject: [PATCH mptcp-next v8 5/9] mptcp: reject MP_JOIN earlier
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -55,7 +54,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261229-mptcp-reset-mpj-early-v8-4-97918e12732b@kernel.org>
+Message-Id: <20261229-mptcp-reset-mpj-early-v8-5-97918e12732b@kernel.org>
 References: <20261229-mptcp-reset-mpj-early-v8-0-97918e12732b@kernel.org>
 In-Reply-To: <20261229-mptcp-reset-mpj-early-v8-0-97918e12732b@kernel.org>
 To: MPTCP Linux <mptcp@lists.linux.dev>
@@ -63,119 +62,178 @@ Cc: Chenguang Zhao <chenguang.zhao@linux.dev>,
  Gang Yan <gang.yan@linux.dev>, 
  "Matthieu Baerts (NGI0)" <matttbe@kernel.org>
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=4750; i=matttbe@kernel.org;
- h=from:subject:message-id; bh=XGOo973c58htSAAVV7IJy9zqplLtjsrg56UZrKB7WZE=;
- b=owGbwMvMwCVWo/Th0Gd3rumMp9WSGLKNl7CI3t64UGvTdKXS1Ez/fybVrUIe/pt+nZ50UWFfq
- H3pBJ+NHaUsDGJcDLJiiizSbZH5M59X8ZZ4+VnAzGFlAhnCwMUpABPx/cPIcCElhFNoWdayky4m
- UpsDzHTYROad3Loui/lv2ZI1v4ykfjH8D3PgStC11qhefsty2n8P6V0ftqVPU01NPfqPx/Bih9A
- aTgA=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=7173; i=matttbe@kernel.org;
+ h=from:subject:message-id; bh=hvAAcXcZuBjC0bqV/OVWuoy7m480VEoKvsNIqTTNbYo=;
+ b=owGbwMvMwCVWo/Th0Gd3rumMp9WSGLKNl7BkX2nbtfv405t1vrUz49g2v/3+yqz9cgTrrGdZq
+ dP4/02w7ChlYRDjYpAVU2SRbovMn/m8irfEy88CZg4rE8gQBi5OAZiIqA/Df8eCrb97RZbYv2YK
+ sq3uuCc58aJd3o5WrtasHe9frli4MZzhv9fp46U1T338j6/Ys3LO3senfnDZhvq8aTxRyMe8TCn
+ vJAcA
 X-Developer-Key: i=matttbe@kernel.org; a=openpgp;
  fpr=E8CB85F76877057A6E27F77AF6B7824F4269A073
 
-When a fallback is done, the MPTCP_FALLBACK_DONE bit is set, which is
-protected by the fallback lock. That's good, but while at it, the msk
-fully established state can also be reset, to easily prevent some
-operations.
+When a SYN + MP_JOIN is received, it is good to check directly if the
+MP_JOIN is allowed, then checking that later at the establishment of the
+new subflow.
 
-This is mainly an optimisation to bail early in some situations: with
-the PM, or when receiving an MP_JOIN. This is not a protection that
-requires locks to avoid races: the fallback lock and other variables are
-there for that.
+This avoids situations where the 3WHS is done, then the joined subflow
+is rejected.
 
-Some effects are visible after a fallback: the userspace PM now gets
--ENOTCONN when creating a subflow, instead of sending a SYN + MP_JOIN
-failing later, and the MP_JOIN subflows still being established are now
-rejected with a counter: MPJoinNotEstablished on the active side, and
-MPJoinRejected on the passive side.
+This changes the behaviour, and the new behaviour is tracked with the
+MPJoinDisallowed MIB counter. It is also used instead of MPJoinRejected
+with SYN cookies, where joins were already rejected early.
+MPJoinRejected is now only used for joins rejected after the SYN+ACK,
+e.g. when the limits are reached in the meantime. This is also the case
+when this early check cannot see that they are reached: because of
+subflows created locally, or if they have been lowered.
+
+Joins received before the connection is fully established are also
+rejected early now, as it was already done with SYN cookies. Before,
+they were only accepted if the connection got fully established during
+the 3WHS of the new subflow.
+
+When a join to another port is rejected early, this port is no longer
+checked: MPJoinPortSynRx or MismatchPortSynRx is then not incremented.
+
+Note that the MPTCP Join selftests need to be adapted: they expect such
+joins to be rejected later. See the next patch.
 
 Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
 ---
 v8:
- - Also mention the fallback in the description of MPJoinNotEstablished,
-   and in a comment. (Clashiko)
- - Note (Clashiko): with the userspace PM, the entry of a known address
-   is removed after this new -ENOTCONN, as with the other errors: fixed
-   by "mptcp: pm: userspace: keep known addr on connect error", in
-   another series.
- - Note (Clashiko): MPJoinNotEstablished is only checked on the passive
-   side by the selftests: pre-existing.
-v6:
- - Commit message: drop the reset reason: not sent after a fallback.
- - Note (Clashiko): the comment in mptcp_pm_nl_add_addr_received() is
-   now updated in patch 1. The MPC endpoint is set before the check in
-   mptcp_pm_create_subflow_or_signal_addr(): needed for the half-closed
-   connections.
- - Note (Sashiko): fully_established could be set again if another
-   subflow is being processed during the fallback: very unlikely, and
-   then the behaviour is the same as before this patch.
-v4: mention the visible effects, and update two comments. (Clashiko)
+ - MPJoinDisallowed description: no RST with SYN cookies. (Clashiko)
+ - Commit message: mention the joins still rejected after the SYN+ACK,
+   and the counters linked to the ports. (Clashiko)
+ - Note (Clashiko): with the userspace PM, accept_subflow could be set
+   by mistake: fixed by "mptcp: pm: userspace: don't set
+   accept_subflow", in another series.
+v5:
+ - Commit message: MPJoinRejected is now only used for joins rejected
+   after the SYN+ACK, also in its description. (Clashiko)
+v4:
+ - Move the selftests modifications to the next patch. (Geliang)
+ - Comments: mention the checks done later, and the not fully
+   established case in the MIB description. (Clashiko)
+v3:
+ - Mention joins rejected early before the connection is fully
+   established. (Sashiko)
+ - Note: msk->allow_subflows is not checked early: if it is cleared
+   while waiting for the infinite mapping after an MP_FAIL, the join is
+   still rejected later on, which is rare and fine.
+v2:
+ - Explain that mptcp_can_accept_new_subflow() is racy, but OK. (Paolo)
+ - no more special case for syncookie, switch to new counter.
+ - s/MPJoinDisallow/MPJoinDisallowed/ (+ ed). (Sashiko)
 ---
- net/mptcp/mib.h       | 2 +-
- net/mptcp/pm_kernel.c | 2 +-
- net/mptcp/protocol.c  | 3 ++-
- net/mptcp/subflow.c   | 2 +-
- 4 files changed, 5 insertions(+), 4 deletions(-)
+ net/mptcp/mib.c     |  1 +
+ net/mptcp/mib.h     |  3 ++-
+ net/mptcp/subflow.c | 30 +++++++++++++++++++-----------
+ 3 files changed, 22 insertions(+), 12 deletions(-)
 
+diff --git a/net/mptcp/mib.c b/net/mptcp/mib.c
+index 608cb568897c..b1710082bbca 100644
+--- a/net/mptcp/mib.c
++++ b/net/mptcp/mib.c
+@@ -34,6 +34,7 @@ static const struct snmp_mib mptcp_snmp_list[] = {
+ 	SNMP_MIB_ITEM("MPJoinAckNoCtx", MPTCP_MIB_MPJOINACKNOCTX),
+ 	SNMP_MIB_ITEM("MPJoinRejected", MPTCP_MIB_JOINREJECTED),
+ 	SNMP_MIB_ITEM("MPJoinNotEstablished", MPTCP_MIB_MPJOINNOTESTABLISHED),
++	SNMP_MIB_ITEM("MPJoinDisallowed", MPTCP_MIB_MPJOINDISALLOWED),
+ 	SNMP_MIB_ITEM("MPJoinSynTx", MPTCP_MIB_JOINSYNTX),
+ 	SNMP_MIB_ITEM("MPJoinSynTxCreatSkErr", MPTCP_MIB_JOINSYNTXCREATSKERR),
+ 	SNMP_MIB_ITEM("MPJoinSynTxBindErr", MPTCP_MIB_JOINSYNTXBINDERR),
 diff --git a/net/mptcp/mib.h b/net/mptcp/mib.h
-index 34a065b9e8dd..756bbf11b7cb 100644
+index 756bbf11b7cb..f530bbc15b05 100644
 --- a/net/mptcp/mib.h
 +++ b/net/mptcp/mib.h
-@@ -28,7 +28,7 @@ enum linux_mptcp_mib_field {
+@@ -27,8 +27,9 @@ enum linux_mptcp_mib_field {
+ 	MPTCP_MIB_JOINACKMAC,		/* HMAC was wrong on ACK + MP_JOIN */
  	MPTCP_MIB_MPJOINACKNOMPJOIN,	/* MP_RST: missing MP_JOIN in ACK */
  	MPTCP_MIB_MPJOINACKNOCTX,	/* MP_RST: no subflow context on ACK */
- 	MPTCP_MIB_JOINREJECTED,		/* The PM rejected the JOIN request */
--	MPTCP_MIB_MPJOINNOTESTABLISHED,	/* MP_RST: JOIN on not-fully-established msk */
-+	MPTCP_MIB_MPJOINNOTESTABLISHED,	/* RST: JOIN on not-fully-established msk, or after a fallback */
+-	MPTCP_MIB_JOINREJECTED,		/* The PM rejected the JOIN request */
++	MPTCP_MIB_JOINREJECTED,		/* JOIN rejected after the SYN/ACK */
+ 	MPTCP_MIB_MPJOINNOTESTABLISHED,	/* RST: JOIN on not-fully-established msk, or after a fallback */
++	MPTCP_MIB_MPJOINDISALLOWED,	/* JOIN rejected at SYN time: not-fully-established msk or PM */
  	MPTCP_MIB_JOINSYNTX,		/* Sending a SYN + MP_JOIN */
  	MPTCP_MIB_JOINSYNTXCREATSKERR,	/* Not able to create a socket when sending a SYN + MP_JOIN */
  	MPTCP_MIB_JOINSYNTXBINDERR,	/* Not able to bind() the address when sending a SYN + MP_JOIN */
-diff --git a/net/mptcp/pm_kernel.c b/net/mptcp/pm_kernel.c
-index 28513491dc91..bdaf600d907f 100644
---- a/net/mptcp/pm_kernel.c
-+++ b/net/mptcp/pm_kernel.c
-@@ -696,7 +696,7 @@ static void mptcp_pm_nl_add_addr_received(struct mptcp_sock *msk)
- 	mptcp_pm_announce_addr(msk, &remote, true);
- 	mptcp_pm_addr_send_ack(msk);
- 
--	/* Too early to create subflows: only echo this ADD_ADDR */
-+	/* Too early, or after a fallback: only echo this ADD_ADDR */
- 	if (!READ_ONCE(msk->fully_established)) {
- 		WRITE_ONCE(msk->pm.work_pending, true);
- 		return;
-diff --git a/net/mptcp/protocol.c b/net/mptcp/protocol.c
-index abaacbfbf07c..3175cdf9b3ae 100644
---- a/net/mptcp/protocol.c
-+++ b/net/mptcp/protocol.c
-@@ -94,6 +94,7 @@ bool __mptcp_try_fallback(struct mptcp_sock *msk, int fb_mib)
- 		return false;
- 	}
- 
-+	WRITE_ONCE(msk->fully_established, false);
- 	msk->allow_subflows = false;
- 	set_bit(MPTCP_FALLBACK_DONE, &msk->flags);
- 	clear_bit(MPTCP_RTX_ENABLED, &msk->flags);
-@@ -4327,7 +4328,7 @@ bool mptcp_finish_join(struct sock *ssk)
- 
- 	pr_debug("msk=%p, subflow=%p\n", msk, subflow);
- 
--	/* mptcp socket already closing? */
-+	/* mptcp socket already closing, or after a fallback? */
- 	if (!mptcp_is_fully_established(parent)) {
- 		MPTCP_INC_STATS(sock_net(parent), MPTCP_MIB_MPJOINNOTESTABLISHED);
- 		subflow->reset_reason = MPTCP_RST_EMPTCP;
 diff --git a/net/mptcp/subflow.c b/net/mptcp/subflow.c
-index 0352a7ea8960..08b428f9c902 100644
+index 08b428f9c902..522f7e4a72c0 100644
 --- a/net/mptcp/subflow.c
 +++ b/net/mptcp/subflow.c
-@@ -1731,7 +1731,7 @@ int __mptcp_subflow_connect(struct sock *sk, const struct mptcp_pm_local *local,
- 	u32 remote_token;
- 	int addrlen;
+@@ -117,7 +117,8 @@ static void subflow_req_create_thmac(struct mptcp_subflow_request_sock *subflow_
+ 	subflow_req->thmac = get_unaligned_be64(hmac);
+ }
  
--	/* The userspace PM sent the request too early? */
-+	/* Too early, e.g. from the userspace PM, or after a fallback? */
- 	if (!mptcp_is_fully_established(sk))
- 		goto err_out;
+-static struct mptcp_sock *subflow_token_join_request(struct request_sock *req)
++static struct mptcp_sock *subflow_token_join_request(struct request_sock *req,
++						     u8 *reason)
+ {
+ 	struct mptcp_subflow_request_sock *subflow_req = mptcp_subflow_rsk(req);
+ 	struct mptcp_sock *msk;
+@@ -126,12 +127,24 @@ static struct mptcp_sock *subflow_token_join_request(struct request_sock *req)
+ 	msk = mptcp_token_get_sock(sock_net(req_to_sk(req)), subflow_req->token);
+ 	if (!msk) {
+ 		SUBFLOW_REQ_INC_STATS(req, MPTCP_MIB_JOINNOTOKEN);
++		*reason = MPTCP_RST_EMPTCP;
++		return NULL;
++	}
++
++	/* Racy check: done again when creating the subflow, then the PM and
++	 * the fallback are checked at finish_join time.
++	 */
++	if (!mptcp_can_accept_new_subflow(msk)) {
++		SUBFLOW_REQ_INC_STATS(req, MPTCP_MIB_MPJOINDISALLOWED);
++		*reason = MPTCP_RST_EPROHIBIT;
++		sock_put((struct sock *)msk);
+ 		return NULL;
+ 	}
  
+ 	local_id = mptcp_pm_get_local_id(msk, (struct sock_common *)req);
+ 	if (local_id < 0) {
+ 		SUBFLOW_REQ_INC_STATS(req, MPTCP_MIB_MPJOINNOIDFOUND);
++		*reason = MPTCP_RST_EMPTCP;
+ 		sock_put((struct sock *)msk);
+ 		return NULL;
+ 	}
+@@ -255,17 +268,19 @@ static int subflow_check_req(struct request_sock *req,
+ 			SUBFLOW_REQ_INC_STATS(req, MPTCP_MIB_TOKENFALLBACKINIT);
+ 
+ 	} else if (opt_mp_join && listener->request_mptcp) {
++		u8 reason;
++
+ 		subflow_req->ssn_offset = TCP_SKB_CB(skb)->seq;
+ 		subflow_req->mp_join = 1;
+ 		subflow_req->backup = mp_opt.backup;
+ 		subflow_req->remote_id = mp_opt.join_id;
+ 		subflow_req->token = mp_opt.token;
+ 		subflow_req->remote_nonce = mp_opt.nonce;
+-		subflow_req->msk = subflow_token_join_request(req);
++		subflow_req->msk = subflow_token_join_request(req, &reason);
+ 
+ 		/* Can't fall back to TCP in this case. */
+ 		if (!subflow_req->msk) {
+-			subflow_add_reset_reason(skb, MPTCP_RST_EMPTCP);
++			subflow_add_reset_reason(skb, reason);
+ 			return -EPERM;
+ 		}
+ 
+@@ -283,15 +298,8 @@ static int subflow_check_req(struct request_sock *req,
+ 
+ 		subflow_req_create_thmac(subflow_req);
+ 
+-		if (unlikely(req->syncookie)) {
+-			if (!mptcp_can_accept_new_subflow(subflow_req->msk)) {
+-				SUBFLOW_REQ_INC_STATS(req, MPTCP_MIB_JOINREJECTED);
+-				subflow_add_reset_reason(skb, MPTCP_RST_EPROHIBIT);
+-				return -EPERM;
+-			}
+-
++		if (unlikely(req->syncookie))
+ 			subflow_init_req_cookie_join_save(subflow_req, skb);
+-		}
+ 
+ 		pr_debug("token=%u, remote_nonce=%u msk=%p\n", subflow_req->token,
+ 			 subflow_req->remote_nonce, subflow_req->msk);
 
 -- 
 2.55.0
