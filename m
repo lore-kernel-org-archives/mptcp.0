@@ -1,94 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798611272;
-	b=nSWc6PH3jxNH2zFLd50qzhk7i+Apv4M/aqaVED2z50hET2JvNdbYCyWVqcw1xtTckRS4
-	 5nbV1igl5KEPHEFxgKH7aKtxuOUC8/OCBtBg1qsrZ6bPO0UNUmM2YD3oau7XP+RosQtAC
-	 Fo4H1YdmIEk4DwxCo37Fg7iF/L4LvOZJ4B4MtAIuXY+aq9ZWrG9r9r7SP7LbcxZ+O/YDm
-	 aLPpAMwGyIBsbMnr1UUC7bJyz2VefQvGcNbmL+7r0WpfRa3YShyqwhWpYGDeluQJ5pAxp
-	 GixeiQ/LBT26Vo1mvtOJaSPZhvck7iOyroFgcs4rQggo0oULU4NANLBrefB3QaY5hJQ==
+	t=1798613162;
+	b=qlmMEsr9ip3aq4PZWMLCZNJBYRhp0lUv/MsE+7HikvcFmIcyJD3ym+iclIMkcsIJHfSO
+	 XZ+GEulSy/EyeRDCJvrd6E/o0czzPh0cMfMHJc2U28PQ35Xpe2otsjqgJNovFFpbP/TDa
+	 jUoP0cE6tGVj6WNn/0MApzr6kVRAR0+TPMf2nqoyceTEPmSJBuqrGdQleJhFrH/NzJBRM
+	 yY+0mW2U0juXTN9SBqr9Z5WqO2pdDN7v83uzLdm9lRjTseFIcCgK9NHcTE2waL0GVGmFC
+	 QuBfBhpOJUtjHAUNGqDTqJYOfHg9jN+wn1y7k0K94hj9a4yLmccnOgrS3VfiIbmNj4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798611272;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Reply-To:
-	 In-Reply-To:References:Subject:Message-ID:Content-Transfer-Encoding:
-	 Date:MIME-Version:Content-Type;
-	bh=ofQWH18QHgca0G+pDQ7PiEctVg0m6kgtyuh22uq5ww0=;
-	b=LzZpTgg5lBLZsqXZ3rjGL/oLPLhx6PX1rVHEtt/aWfCuHr2CrrkWPsIOeS/jhaXTo6qi
-	 6hNB/s6U9VAAq0UbSXNxa5E4G2or5BAaU9wE2Jv+wcbROtuzlp7rceVRM3volTklba9XE
-	 BxXBuHSbh0mLcHLW6bGTdlQ1ujE0bTz9sk3mOEe1+2vEy7JbBS0GHUZG2OKoDEa6GAHhl
-	 5TldXRRMWVwQDp3QAOk57D7tS8HZrIXUAYTMI93yxnoQTbFoyaF8YF4SYuHQAnR7Bq3r0
-	 PHELX9uw/HfHdUcn2SFpwNpqR9UZGWhg/Xk7zIWvm8fQ98/pno0kEN4G+ebxc6q2xyA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798613162;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Mime-Version:Content-Transfer-Encoding:
+	 Content-Type:Message-Id:References:In-Reply-To:Subject:Cc:To:From:
+	 Date;
+	bh=NBAYBqZNvadP5tvuSjdLPYYFrQbMbUdQOWoMsoduvG8=;
+	b=y66pWs8HEtBL8ZGeLZJszpHp6J2K3QqlO601V9JPIRmnwHczcOpUde02WhFB4P3ejDcw
+	 O2oQGX4g51101DBcZembckSChccCxXDjsNL6NtYtuvDO8otr+AFJtcII3IVGKprPQjgMz
+	 IpPEYRa76tmePX9RJsRgqb1Y2jSVtgeMFg8MylkgcaDRKVVNkXdeOI1GtQDnbC/LEZj/3
+	 GvQdCN9fJ5iZ9mXzLuVaS5c7kygmjBxmDty17T/kqgbC1yQs13WzLoygbqUu1nlN4KO+z
+	 NtQAB3OlmL5uVG+g1sewha8fZHcMktuumLZo9UBa4CaxaVhICVNorSqDwY+7tIXW/AQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=E2neiSFG;
-	arc=none smtp.remote-ip=209.85.219.41
-Received: from mail-qv1-f41.google.com (mail-qv1-f41.google.com [209.85.219.41])
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=PgN80uw8;
+	arc=none smtp.remote-ip=95.215.58.124
+Received: from out-124.mta1.migadu.com (out-124.mta1.migadu.com [95.215.58.124])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AC5E606A682
-	for <mptcp@lists.linux.dev>; Wed, 30 Dec 2026 06:14:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6AC5E606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30B55606A335
+	for <mptcp@lists.linux.dev>; Wed, 30 Dec 2026 06:46:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 30B55606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=E2neiSFG
-Received: by mail-qv1-f41.google.com with SMTP id 6a1803df08f44-924848d319bso63310916d6.3
-        for <mptcp@lists.linux.dev>; Tue, 29 Dec 2026 22:14:32 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798611271; x=1799216071; darn=lists.linux.dev;
-        h=content-type:mime-version:date:content-transfer-encoding:message-id
-         :subject:references:in-reply-to:reply-to:cc:to:from:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=ofQWH18QHgca0G+pDQ7PiEctVg0m6kgtyuh22uq5ww0=;
-        b=E2neiSFGyqlFj2jomXlR9EuG5J+vgWX/XIFK1USX8F6NGq4mWD4uDLdBNIcUN/F+dH
-         NOtrBC2HZYYrjV7VDFZUm95onN7PAx1MBaR9RrQf3OISLomZCQaMyOKE+8yY47Af+8m7
-         ZXwuE5mz4YqwkZpjuK4fTcPzfxqBohi+L5WdNlLQ+X1mV9E11g//W9jBN8LjcIy2bsDP
-         mCXLwQ6D/BWdDe6RwOPJApy+PKxdly5mmyIcO1oZ1YUrbrIhvY50MkOWS7GbWbpdlaqW
-         op3Q0Vb45Uq+2CC8+8i3A430wNurqAnNXuUTWRssoHqjHivpKoDq+I2ln1F/uuI3oYKn
-         taVw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798611271; x=1799216071;
-        h=content-type:mime-version:date:content-transfer-encoding:message-id
-         :subject:references:in-reply-to:reply-to:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ofQWH18QHgca0G+pDQ7PiEctVg0m6kgtyuh22uq5ww0=;
-        b=JRVY2GGQ7SIyEqaZQ/UPD0F1/MfXk+4RyA7hjxWbA9MNkJOiIAH7P20GzNyxPgzA8J
-         eSX57bge0m1J0KcHippHbCOVl2myq9EsOn9eyeAJHjwcw044xmD3sNEQtR9QBBoqi54P
-         NVmcbJTmGpoc9PDdnXPlB3J2G2j7xQl2ZYRW60QGrz29Uldvjj0IAmB9Vyxa4bvufLBv
-         jJBS9y6CgmSV1sNzq7jp4pHH3UIsMQos098ClYISJ/DbsONFhhCsTHQSjCwH0kZMrULJ
-         tsiuza8pQv2C3i79nAVWz/9hCYNv7yvYUZGET2RI2weDnKU5BMbe3Fs2OsXe/mEM8v3a
-         +dqw==
-X-Gm-Message-State: AB4q+uEIlq+k8WnmkpQDqoGzGDyrWBwZUKUBE3zCYPytvcYjRUaAXO1I
-	0VR2hU8KUpkuXzJU7EiamULk1G4E2xPsxMpSflHByW8L83j16mQ085E=
-X-Gm-Gg: AZFdTZce+7hC2yWyIzYzlF/X0IlkCAZtMe+x89CXOpPugCzX32yupJvhAjHXSljmzVM
-	MBybh/tDbI2BJ5JEEELyt+DQJFDA4DqZdCUr9MNrcifl6Jvj08KHssSP6hNJKUmEOGNHXgFbjhd
-	5cBhUlqSrXEno064tFsOnIUKkssb15lqctysaL8DZ343sR/U6xi+ATS8wIh0/KlWydB7GexlEUe
-	h56vG+tLJ5B+zySYUulSmET3RUoN1CXwZ0OIVsnfokZLVwfte/2d64woFrSKJatxZKr4Jfv9woQ
-	uiqIcZHVqeuieoy/LTMgacwLW9hvSEX25rizuKps9I7WerimlKwyfgETc2TUGE7g+Q44h4RczNJ
-	vEiWNLo25yH1UL3SR0yF9H63rNRJ7l+07kuAQPYSDYr25a8D/b346r7dH4L/mL62xHdtMB29nFI
-	ekvE9nTT+8rH45qSzYTLuo66+YHBfawrbtBNxC7ZEsKBi0hswm2Cao+YjO6Yrv4r4pBwRnahjTm
-	iSJUch2J7G5AQ6Ajak03nZNubOpNVyXJuRPHeQyLMqrr3UYPEllin4K2iJd4efWCrC6O4VMZiVS
-	ogruJbnKwpdytgxYn6VzZKzeXeDVC6wFvLBkya3U9gdAVrbfscgG/yfxOlb0xuUo
-X-Received: by 2002:ad4:5f0c:0:b0:926:55a2:b9ce with SMTP id 6a1803df08f44-92655a2bb0amr387277536d6.45.1798611271220;
-        Tue, 29 Dec 2026 22:14:31 -0800 (PST)
-Received: from github.com ([74.235.103.134])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9264d17a024sm200439236d6.34.2026.12.29.22.14.30
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 22:14:30 -0800 (PST)
-From: MPTCP CI <wpasupplicant.patchew@gmail.com>
-To: Lin Lei <llleigoing@gmail.com>
-Cc: mptcp@lists.linux.dev
-Reply-To: mptcp@lists.linux.dev
-In-Reply-To: <20261230044731.453042-1-llleigoing@gmail.com>
-References: <20261230044731.453042-1-llleigoing@gmail.com>
-Subject: Re: [PATCH mptcp-next v2] mptcp: use the MPTCP estimate for
- subflow rcvbuf growth
-Message-ID: <f11301c9-0b11-dec5-ed20-d384ab754386@gmail.com>
-Content-Transfer-Encoding: quoted-printable
-Date: Wed, 30 Dec 2026 06:14:30 +0000
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=PgN80uw8
+X-Envelope-To: mptcp@lists.linux.dev
+DKIM-Signature: a=rsa-sha256; bh=P8E5fACqGpKn4ATiEa8ThmuMr0C6CO6hQ1KO8wlSugA=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1798613158; v=1; x=1799217958;
+ b=PgN80uw8wcGHeov/xgPMPqiEvymrzMRXhsdLVRkAWakJVdcVSvgm7NXfclMSUR7Ek1scy8nG
+ QCgsAiMZtD+48J44dk7h9Qjoldf/gAYeYIyWqkMOI5mERSj0x5wd78q+uDUe9aV8DqaXjRSGqNo
+ RKu31YrOLN7T+6vnRRty9GM8=
+X-Envelope-To: mptcp@lists.linux.dev
+Received: by smtp.migadu.com with ESMTPS id bb8b244cc02f5ea8;
+	Wed, 30 Dec 2026 06:45:58 +0000
+X-Mizu-Trace-ID: bb8b244cc02f5ea8
+X-Migadu-Flow: FLOW_OUT
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -97,62 +55,143 @@ List-Subscribe: <mailto:mptcp+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:mptcp+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
 Content-Type: text/plain; charset=utf-8
-
-Hi Lin,
-
-Thank you for your modifications, that's great!
-
-Our CI did some validations and here is its report:
-
-- KVM Validation: normal (except selftest_mptcp_join): Success! =E2=9C=85
-- KVM Validation: normal (only selftest_mptcp_join): Success! =E2=9C=85
-- KVM Validation: debug (except selftest_mptcp_join): Success! =E2=9C=85
-- KVM Validation: debug (only selftest_mptcp_join): Success! =E2=9C=85
-- KVM Validation: btf-normal (only bpftest_all): Success! =E2=9C=85
-- KVM Validation: btf-debug (only bpftest_all): Success! =E2=9C=85
-- Perf: Unstable: regression:sched-baseline regression:sched-bbr =
-regression:sched-dc regression:sched-rmem(4) regression:sched-serverlim =
-validation:sched-loss =E2=9A=A0=EF=B8=8F  (1 improvements, 83 new outliers =
-to review)
-- Task: https://github.com/multipath-tcp/mptcp_net-next/actions/=
-runs/52684191740
-
-Initiator: Patchew Applier
-Commits: https://github.=
-com/multipath-tcp/mptcp_net-next/commits/f15f4a7a8c38
-Patchwork: https://patchwork.kernel.org/project/mptcp/list/?=
-series=3D1256655
+Message-Id: <DNXV5G6IIFDW.ADEGFFCTPSHI@alps0.migadu.com>
+References: <20261230-net-mptcp-misc-fixes-7-5-rc1-v1-0-ab56669a26ee@kernel.org>
+In-Reply-To: <20261230-net-mptcp-misc-fixes-7-5-rc1-v1-0-ab56669a26ee@kernel.org>
+Subject: Re: [PATCH net 00/11] mptcp: misc fixes for v7.5-rc1
+Cc: <netdev@vger.kernel.org>, <mptcp@lists.linux.dev>,
+ <stable@vger.kernel.org>
+To: "Matthieu Baerts (NGI0)" <matttbe@kernel.org>
+From: <gang.yan@linux.dev>
+Date: Wed, 30 Dec 2026 06:45:54 +0000
 
 
-If there are some issues, you can reproduce them using =
-the same environment as
-the one used by the CI thanks to a docker image, e.=
-g.:
 
-    $ cd [kernel source code]
-    $ docker run -v "${PWD}:${PWD}:rw" =
--w "${PWD}" --privileged --rm -it \
-        --pull always =
-mptcp/mptcp-upstream-virtme-docker:latest \
-        auto-normal
+On 2026/12/30 07:28, Matthieu Baerts (NGI0) wrote:
+> Here are some unrelated fixes for v7.5-rc1 (or newer):
+>=20
+> - Patch 1: reset MP_JOIN subflows established with a crossed SYN, as the
+>   HMAC of the peer has never been checked. A fix for v5.7.
+>=20
+> - Patch 2: fix corrupted data with MSG_PEEK after a partly peeked skb. A
+>   fix for a fix introduced in v6.18 and backported to v6.6.
+>=20
+> - Patches 3-4: avoid a fallback, a warning, or a reset with subflows in
+>   the join list. Fixes for a fix introduced in v6.4, backported to v6.1.
+>=20
+> - Patches 5-6: close the subflows from the join list, instead of leaking
+>   or forgetting them. Fixes for v5.17, backported to v5.15.
+>=20
+> - Patch 7: detach the MP_JOIN subflows refused when closing the socket,
+>   to avoid a use-after-free. A fix for v6.19.
+>=20
+> - Patch 8: drop the data without mapping when resetting a subflow. A fix
+>   for a fix introduced in v6.12 and backported to v5.10.
+>=20
+> - Patch 9: userspace PM: keep refusing MP_JOINs when there is no daemon.
+>   A fix for a fix introduced in v6.4 and backported to v6.1.
+>=20
+> - Patches 10-11: userspace PM: limit the number of accepted MP_JOINs,
+>   and avoid a warning after a disconnect. Fixes for v7.3.
+>=20
+> Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
+> ---
+> Matthieu Baerts (NGI0) (8):
+>       mptcp: reset MP_JOIN subflows on simult connect
+>       mptcp: fix MSG_PEEK after a partly peeked skb
+>       mptcp: forbid fallback when queuing an MP_JOIN
+>       mptcp: keep mapping when flushing the join list
+>       mptcp: close subflows closed while in the join list
+>       mptcp: detach refused MP_JOIN subflows from the socket
+>       mptcp: don't pass unmapped data before a reset
+>       mptcp: pm: userspace: don't set accept_subflow
+>=20
+> Tao Cui (3):
+>       mptcp: close the subflows from the join list
+>       mptcp: pm: bound extra_subflows admission on userspace PM
+>       mptcp: pm: tolerate extra_subflows reset on disconnect
+>=20
+>  net/mptcp/options.c      |  9 ++++++
+>  net/mptcp/pm.c           | 14 ++++-----
+>  net/mptcp/pm_userspace.c |  3 +-
+>  net/mptcp/protocol.c     | 79 ++++++++++++++++++++++++++++++++++++------=
+------
+>  net/mptcp/protocol.h     | 14 +++++++--
+>  net/mptcp/subflow.c      |  9 ++++++
+>  6 files changed, 98 insertions(+), 30 deletions(-)
+> ---
+> base-commit: a786e9f71866ac875e994e166e555e1da57042c4
+> base-tree: https://git.kernel.org/pub/scm/linux/kernel/git/netdev/net.git=
+ main
+> change-id: 20261229-net-mptcp-misc-fixes-7-5-rc1-affdbc69d63e
+>=20
 
-For more details:
+Hi, Matthieu,
 
-    https://github.com/multipath-tcp/mptcp-upstream-virt=
-me-docker
+Thanks for preparing and sharing these fixes.
+
+Although they are described as unrelated fixes, I believe patches 5-7 are v=
+ery likely related
+to issue #583 [1]:
+
+I have a local reproducer for this issue and have been iterating on patches=
+ to fix it completly
+with our local Sashiko reviews.
+=20
+The kmem_leak reported by my local reprocer is like:
+'''
+unreferenced object 0xffff888108888c40 (size 2968):
+  comm "softirq", pid 0, jiffies 4294700115
+  hex dump (first 32 bytes):
+    0a 00 01 02 0a 00 01 01 00 00 00 00 97 3c 10 27  .............<.'
+    02 00 07 11 00 00 00 00 00 00 00 00 00 00 00 00  ................
+  backtrace (crc 23754ae2):
+    kmem_cache_alloc_noprof+0x3d5/0x620
+    sk_prot_alloc.isra.0+0x56/0x1d0
+    sk_clone+0x4c/0x1240
+    mptcp_sk_clone_init+0x32/0xe10
+    subflow_syn_recv_sock+0xb99/0x15b0
+    tcp_check_req+0x604/0x26d0
+    tcp_v4_rcv+0xc91/0x2cb0
+    ip_protocol_deliver_rcu+0x96/0x460
+    ip_local_deliver_finish+0x375/0x610
+    ip_local_deliver+0x174/0x460
+    ip_rcv+0x423/0x4a0
+    __netif_receive_skb_one_core+0x14f/0x1b0
+    process_backlog+0x424/0x1450
+    __napi_poll+0x9d/0x3a0
+    net_rx_action+0x4f6/0xed0
+    handle_softirqs+0x212/0x980
+...
+'''
+Very similar to [1].
+
+The issue is related to a passive MP_JOIN completing while the msk socket i=
+s owned by a user
+thread. The subflow is then deferred through join_list, but the teardown pa=
+th can miss it or
+refuse it without properly completing the subflow cleanup.
+
+I applied patches 5-7 and tested them with the local reproducer. The test p=
+assed and I could no
+longer reproduce the kmemleak report.
+
+It is great to see these fixes included.
+
+Tested-by: Gang Yan <gang.yan@linux.dev>
+
+Thanks
+Gang
+
+[1] https://github.com/multipath-tcp/mptcp_net-next/issues/583
 
 
-Please note that despite all the efforts that have been already=
- done to have a
-stable tests suite when executed on a public CI like here, =
-it is possible some
-reported issues are not due to your modifications. =
-Still, do not hesitate to
-help us improve that ;-)
-
-Cheers,
-MPTCP GH Action bot
-Bot operated by Matthieu Baerts (NGI0 =
-Core)
+> Best regards,
+> -- =20
+> Matthieu Baerts (NGI0) <matttbe@kernel.org>
+>=20
+>=20
+>=20
