@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798675156;
-	b=nOZLlWjJYtoLRR0MTRkqhCiwfyS7ukvqdhwK16G2VMw4xoIqOF5fnkbJtEdGvRWfa14j
-	 F9Tr5nRegfDdm8OygC2zWWfIlrFgBh4bkLsG6fXlLbLLYiT4bGL03D6LG8EmzmTbM+GJF
-	 7W5cj487YadzezhMjHVE8lVl6tv2yvy+kzv/l+UFK1hTCqoaA4bXy+/ZBw2QrFJ5iTM5H
-	 1pbFQ3nndmS4LRJaqh/RIsOKnfCyrzO4+VGepVeBO0T0OiPklWeYdNlazTxbTtik4aEny
-	 7nGfaHqfHIuv4kXZ2VRujN+zcoYDznhKHlqA0uO3FUNxrIX4lDlgzZmpgamsspJecVw==
+	t=1798675157;
+	b=ppqdsSbd2rmrnbpkxzFOtY4uLscoC0psxJDlSvNLEhez274hovfwuIMLJjNR7OTn9kB8
+	 884l91BeFblieBhalJhz6Z3qNxqZC2tgLqI09lBBkNqTeZSoXJORHZIsmw03E2uz7yivg
+	 HKQGlOR1QhKC60PhyDVQSow0YF/A0+2WmacgjS+cA1aB/IleS1w2rSYA6a8A5liMW4FRG
+	 0rJsOObi5ssXUSQGIzBjn/GmHF36fsE5w3VUQAh6Gs7+h59uf7CH71s+EHh4ll90Xgdzt
+	 edu5ZSNhJj1RFqd2OXCHh8mvpyM2ENX50MnqAX0hsLLnakGhUpxXoTuPEq88D7K9CnQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798675156;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798675157;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=FILL9zogb4pKbGNMx5J+mpbF0KUBSc7GsDtc3q+V9zI=;
-	b=Lf5kagkl5QmuIavD3ICzfdW2a0hZ/c+JZrykMUeS5Xx7aqanziWSAxQl8TLUCQNZuhKX
-	 la9452YXmGL6dWKLqgsee4f978lrQD8oEwme5s7vbhb2LcYCzgEVPoaHwj5GhvKRQ8foe
-	 0rir5Zqf4N7mZdZjaPwHVmYsop7dbA9YPnsOAZsvvBdzK5BhlqiOOTIusMFmaOo7+YD6y
-	 wFMy2oGI9xrWhpZUlAqDn1s6V4hxCo3tQRmxM69EXsgvZ2FJzuEbXjhNupYtM45kVw+De
-	 6rARDlugpylQEoGS9u7SctBZsvfIysGI6ET14GyPZ8ZR03Begcq5mHdYHMQhgiC+r7Q==
+	bh=nl24CfEsKIsNLqIq5ZOFg2CzljTm+QVCLEhvLddQYXI=;
+	b=ziQnskkSAUL9LAioRByfFj+BbasFvsQZQAQlyVU1jowT885zkHWyY496cPcXctHjUVmG
+	 Z0izEB20BBAD3+HPQmZrWvyE84mOmIwSLgytvLTXxM4Ip1QGUf6GEHYUHPRrZj6OAuoZ2
+	 Rmo+aUSPT3n9v8OkPwp0xhiZpLiLYqhTc+nT5jXPsbBT/PsZdzu6CJ25Vk8qW+yo/jU8A
+	 GQQ9c23msplYRwskzyGlb4Wi11tkR9dDX0oIE5ucYNA1/TmumVzt5OiZfodjetjyvpOEy
+	 +1QRGazd93QcFOAKIRd72sDP5zf2OAL1I2fuLnhlrx+lPs/gsdfrC/ARrPFKXTd8umw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UEha+gMv;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GX4GIee4;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51C1C606A68C;
-	Wed, 30 Dec 2026 23:59:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 908BB606A693;
+	Wed, 30 Dec 2026 23:59:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UEha+gMv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 302581F000DA;
-	Wed, 30 Dec 2026 23:59:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GX4GIee4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 843CD1F000DA;
+	Wed, 30 Dec 2026 23:59:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798675156;
-	bh=FILL9zogb4pKbGNMx5J+mpbF0KUBSc7GsDtc3q+V9zI=;
+	s=k20260515; t=1798675157;
+	bh=nl24CfEsKIsNLqIq5ZOFg2CzljTm+QVCLEhvLddQYXI=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=UEha+gMvteKUt8FIRpyRoMmz+60Rn9yKSZ7qCyv5RXN4gC1nk2JJp9DqaS1BNwJiu
-	 UurjM6yo8p2goj88aIKgTm0IrTRdGnWoda0twQetlk1/RdRPuJOYoTYon0cID4Gvv5
-	 hxZ00qXg4mexy3osZt28K0XCiTCZ4jnGYTf9VweCs5AiB/5XotahAwzOuI+BlA7ZVm
-	 uhVxLz1twTm3bSR7u259UCB0xlg44Q2zD8r2G8N3GSMad/ICAzrG8eNF98wRrTZVa8
-	 2NHm+rlMB61S4X0egx64JxXQMytLFxQHgB7lYOrnYxSBXsCVj5NA8anZ7H7U5z8Z4n
-	 3fvL3HLyAqFLg==
-Subject: Re: [PATCH net 08/11] mptcp: don't pass unmapped data before a reset
+	b=GX4GIee4VwVV5KP7FCrZktHmRH/HUmQ6wjxI+TfYIWq+rPVNuKPmcM5m6mqdZDv5c
+	 TFZKt9kcg+/Gwno/D50aM6aCUr/ELcwonj1hbQD2c+ELm/TmXU1o05fG4/KIWmvYTs
+	 mmTwkmS6GDEORKogGQMHDA1godkJ6T1UvAbLMuK5SAm4lALcR8f0xj598gbUw/nrrx
+	 dDIoLCCU3uMvvdndYHrNLYS5vjFd/qFKwlcO+4KXOkCT9+PCxkmf36hjBHR3Gdt49o
+	 YP5pLOBXQ2KsUYdrVrc8CoB6QM+9XF/KafKZfo3MU8DIfz+dJOFK3xUElHWLLHpK+n
+	 HBKiG0UX1WsJg==
+Subject: Re: [PATCH net 09/11] mptcp: pm: userspace: don't set accept_subflow
 From: netdev-bot+sashiko@kernel.org
 To: matttbe@kernel.org
 Cc: martineau@kernel.org, geliang@kernel.org, davem@davemloft.net,
  edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
  horms@kernel.org, fw@strlen.de, cuitao@kylinos.cn, netdev@vger.kernel.org,
  mptcp@lists.linux.dev, stable@vger.kernel.org
-Date: Wed, 30 Dec 2026 23:59:14 +0000
-Message-ID: <179867515474.2435140.10967049912695982730@kernel.org>
-In-Reply-To: <20261230-net-mptcp-misc-fixes-7-5-rc1-v1-8-ab56669a26ee@kernel.org>
-References: <20261230-net-mptcp-misc-fixes-7-5-rc1-v1-8-ab56669a26ee@kernel.org>
-X-sashiko-severity: Low
+Date: Wed, 30 Dec 2026 23:59:16 +0000
+Message-ID: <179867515613.2435140.1794032751400865984@kernel.org>
+In-Reply-To: <20261230-net-mptcp-misc-fixes-7-5-rc1-v1-9-ab56669a26ee@kernel.org>
+References: <20261230-net-mptcp-misc-fixes-7-5-rc1-v1-9-ab56669a26ee@kernel.org>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: mptcp@lists.linux.dev
@@ -64,182 +64,112 @@ List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-Low priority / nit picks for your consideration:
+Critical: 0 · High: 0 · Medium: 1 · Low: 0
+
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
 Unanswered issues:
-- [Low] The 'Note for the backports' in the commit message says the skb
-  unlink and map_seq rework is needed 'in v6.1 and older, without…
-
-Pre-existing issues:
-- [Medium] This problem wasn't introduced by this patch, but in
-  __mptcp_move_skbs_from_subflow(), the out-of-order check before a DSS…
-- [Medium] This problem wasn't introduced by this patch, but in
-  __mptcp_move_skbs_from_subflow(), when an skb going past its mapping…
-- [Low] This problem wasn't introduced by this patch, but the description
-  of MPTCP_MIB_DSSCORRUPTIONRESET in net/mptcp/mib.h ('DSS corruption…
+- [Medium] accept_subflow can still be set to true on a userspace-PM msk
+  after this patch, through a narrow race between a refused MP_JOIN and…
 
 --
 
-mptcp: don't pass unmapped data before a reset
+mptcp: pm: userspace: don't set accept_subflow
 
-When received data goes past the end of its mapping, this commit tries the
-fallback to TCP before passing the data to the MPTCP socket, and drops the
-data if the subflow is reset instead. The fallback is also refused when the
-data is out of order at the MPTCP level, except when the MPTCP socket is owned
-by the user.
+This commit stops __mptcp_pm_close_subflow() from setting accept_subflow when
+the userspace PM is used, by adding an mptcp_pm_is_kernel() check. Previously,
+a failed subflow creation via Netlink could set it, and with SYN cookies and
+no listening daemon, later MP_JOIN requests got a SYN-ACK and were only
+refused at the third ACK.
 
-> Note for the backports: in v6.1 and older, without mptcp_init_skb(), the
-> skb has to be removed from the subflow queue, and its map_seq set,
-> before this check, instead of in __mptcp_move_skb(): the reset purges
-> this queue, and map_seq is used to find out-of-order data.
-
-[Severity: Low]
-Is "v6.1 and older" the right range here?
-
-The v6.6.137 and v6.12.85 tags don't have mptcp_init_skb() either. In both,
-__mptcp_move_skb() in net/mptcp/protocol.c still does the __skb_unlink() and
-sets MPTCP_SKB_CB(skb)->map_seq.
-
-If the new check is placed before __mptcp_move_skb() in these trees without
-the rework, map_seq would be read before being set, and kfree_skb() would free
-an skb still linked on ssk->sk_receive_queue.
-
-These tags are a few months old, so mptcp_init_skb() may have been backported
-since then. Could the range be confirmed?
-
-The own_msk parameter used by the new check in
-__mptcp_move_skbs_from_subflow() is also missing in v6.18.20 and older. Would
-it be worth mentioning that in the note as well?
-
-> diff --git a/net/mptcp/protocol.c b/net/mptcp/protocol.c
-> index 17737c1c341e9..464d6f66a074d 100644
-> --- a/net/mptcp/protocol.c
-> +++ b/net/mptcp/protocol.c
-> @@ -744,9 +744,10 @@ static void mptcp_check_data_fin(struct sock *sk)
->  	}
->  }
->  
-> -static void mptcp_dss_corruption(struct mptcp_sock *msk, struct sock *ssk)
-> +static void mptcp_dss_corruption(struct mptcp_sock *msk, struct sock *ssk,
-> +				 bool ooo)
+> diff --git a/net/mptcp/protocol.h b/net/mptcp/protocol.h
+> index 64a186438c620..724dd670bbeb2 100644
+> --- a/net/mptcp/protocol.h
+> +++ b/net/mptcp/protocol.h
+> @@ -1296,7 +1296,8 @@ u8 mptcp_pm_get_limit_extra_subflows(const struct mptcp_sock *msk);
+>  static inline void __mptcp_pm_close_subflow(struct mptcp_sock *msk)
 >  {
-> -	if (!mptcp_try_fallback(ssk, MPTCP_MIB_DSSCORRUPTIONFALLBACK)) {
-> +	if (ooo || !mptcp_try_fallback(ssk, MPTCP_MIB_DSSCORRUPTIONFALLBACK)) {
->  		MPTCP_INC_STATS(sock_net(ssk), MPTCP_MIB_DSSCORRUPTIONRESET);
-
-[Severity: Low]
-This isn't a bug introduced by this patch, but does the description of this
-counter in net/mptcp/mib.h still match when mptcp_dss_corruption() increments
-it?
-
-	MPTCP_MIB_DSSCORRUPTIONRESET,	/* DSS corruption detected, MPJ subflow reset */
-
-mptcp_dss_corruption() doesn't check that ssk is an MP_JOIN subflow. The
-initial MP_CAPABLE subflow is also reset and counted when mptcp_try_fallback()
-refuses the fallback, e.g. with a non-empty msk->out_of_order_queue, and now
-when ooo is true.
-
-The counter is also incremented before calling mptcp_subflow_reset() in
-net/mptcp/subflow.c, which can return early:
-
-	if (ssk->sk_state == TCP_CLOSE)
-		return;
-
-Can a reset then be counted when none is sent?
-
->  		mptcp_subflow_reset(ssk);
->  	}
-> @@ -842,6 +843,21 @@ static bool __mptcp_move_skbs_from_subflow(struct mptcp_sock *msk,
->  			size_t len = skb->len - offset;
->  
->  			mptcp_init_skb(ssk, skb, offset, len);
-> +			seq += len;
-> +
-> +			if (unlikely(map_remaining < len)) {
-> +				bool ooo = own_msk &&
-> +					   after64(MPTCP_SKB_CB(skb)->map_seq,
-> +						   msk->ack_seq);
+>  	if (!WARN_ON_ONCE(msk->pm.extra_subflows == 0) &&
+> -	    --msk->pm.extra_subflows < mptcp_pm_get_limit_extra_subflows(msk))
+> +	    --msk->pm.extra_subflows < mptcp_pm_get_limit_extra_subflows(msk) &&
+> +	    mptcp_pm_is_kernel(msk))
+>  		WRITE_ONCE(msk->pm.accept_subflow, true);
 
 [Severity: Medium]
-This is a pre-existing issue, but can the receive side of a single-subflow
-connection stall when own_msk is false here?
+Can accept_subflow still be set to true on a userspace PM msk if a refused
+MP_JOIN races with a disconnect?
 
-The commit message says that out-of-order data is not checked when the MPTCP
-socket is owned by the user, as before. In this case, the remaining protection
-is this test in net/mptcp/protocol.c:__mptcp_try_fallback():
+The new mptcp_pm_is_kernel() check in __mptcp_pm_close_subflow() relies on
+pm_type being stable under pm->lock, but mptcp_pm_data_reset() rewrites it
+without taking that lock:
 
-	if (!RB_EMPTY_ROOT(&msk->out_of_order_queue))
-		return false;
+net/mptcp/pm.c:mptcp_pm_data_reset() {
+	...
+	memset(&pm->reset, 0, sizeof(pm->reset));
+	pm->rm_list_tx.nr = 0;
+	pm->rm_list_rx.nr = 0;
+	WRITE_ONCE(pm->pm_type, pm_type);
 
-It doesn't look at the backlog or at the current skb. It is also not
-serialised with the socket owner: mptcp_move_skbs() releases the data lock
-before moving the spooled skbs.
+	if (pm_type == MPTCP_PM_TYPE_KERNEL) {
+		...
+		WRITE_ONCE(pm->accept_subflow, subflows_allowed);
+	...
+}
 
-Could this sequence happen?
+MPTCP_PM_TYPE_KERNEL is 0, so between the memset() and the WRITE_ONCE() a
+userspace PM msk looks like an in-kernel PM one.
 
-mptcp_data_ready(), with the msk owned by the user
-  __mptcp_move_skbs_from_subflow(msk, ssk, false)
-    __mptcp_add_backlog()
-      backlog_len > limit: a first skb is dropped, but tp->copied_seq
-      still advances
-    the next skb has map_remaining < len
-      ooo is false, and the fallback succeeds across the gap
-      __mptcp_add_backlog() queues the skb
+mptcp_finish_join() can call mptcp_pm_close_subflow() after
+mptcp_data_unlock(), without owning the msk socket lock. If the join is
+refused because mptcp_disconnect() has already moved the msk out of
+TCP_ESTABLISHED, could this happen?
 
-later, when the backlog is processed:
-  __mptcp_move_skb()
-    map_seq is after msk->ack_seq
-      mptcp_data_queue_ofo()
+CPU1                                  CPU2
+mptcp_disconnect()                    mptcp_finish_join()
+                                        mptcp_pm_close_subflow()
+                                          spin_lock_bh(&msk->pm.lock)
+                                          --msk->pm.extra_subflows
+  mptcp_pm_data_reset()
+    memset(&pm->reset, 0, ...)
+                                          mptcp_pm_is_kernel() is true
+                                          accept_subflow = true
+    WRITE_ONCE(pm->pm_type, pm_type)
 
-The next dummy mappings, set in net/mptcp/subflow.c:subflow_check_data_avail(),
-follow the TCP sequence numbers and keep the same gap. Would msk->ack_seq then
-never advance?
+With the userspace PM, the reset doesn't write accept_subflow again after the
+memset(), so the stale value would stay on the msk if the socket is reused.
 
-> +
-> +				DEBUG_NET_WARN_ON_ONCE(1);
-> +				mptcp_dss_corruption(msk, ssk, ooo);
+Once that msk is fully established again, mptcp_can_accept_new_subflow() would
+return true without a listening daemon:
 
-[Severity: Medium]
-This is a pre-existing issue, but can the EOF be missed if the skb going past
-its mapping also carries a TCP FIN, and the fallback succeeds here?
+net/mptcp/subflow.c:mptcp_can_accept_new_subflow() {
+	return mptcp_is_fully_established((void *)msk) &&
+		((mptcp_pm_is_userspace(msk) &&
+		  mptcp_userspace_pm_active(msk)) ||
+		 READ_ONCE(msk->pm.accept_subflow));
+}
 
-The whole skb is then passed to the msk by __mptcp_move_skbs_from_subflow(),
-while subflow->map_data_len still only covers the mapped part. If this is the
-last skb, net/mptcp/subflow.c:subflow_sched_work_if_closed() emulates a
-DATA_FIN at the old end of the mapping:
+With SYN cookies, that looks like the same symptom as in the commit message: a
+SYN-ACK is sent, and the join is only refused at the third ACK.
 
-	mptcp_update_rcv_data_fin(msk, subflow->map_seq +
-				      subflow->map_data_len, true))
+The Netlink creation failure from the commit message does look fixed, as
+__mptcp_subflow_connect() and mptcp_disconnect() both run under the msk socket
+lock. The race above was found by code inspection and was not reproduced.
 
-This is below msk->ack_seq, so this check in
-net/mptcp/protocol.c:mptcp_pending_data_fin() never matches:
+The unlocked reset is older than this patch, and the note below the "---" line
+says that "mptcp: pm: take pm->lock in mptcp_pm_data_reset()" will be sent to
+net-next later. Since this patch is tagged for stable, would it make sense to
+have that locking change backported as well, so that stable trees don't keep
+this gap?
 
-	if (READ_ONCE(msk->ack_seq) == rcv_data_fin_seq) {
-
-mptcp_update_rcv_data_fin() also returns early when msk->rcv_data_fin is
-already set, so the sequence number is not corrected later.
-
-Would RCV_SHUTDOWN and SOCK_DONE then never be set from this FIN, leaving a
-blocking reader waiting? __mptcp_close_subflow() skips a subflow in
-TCP_CLOSE_WAIT after a fallback, so the worker doesn't seem to recover from
-this.
-
-The notes below the --- line mention that "mptcp: fallback: map the data past
-its mapping" is going to be sent to -net later. Is this the case it is meant
-to fix?
-
-> +				/* reset: don't pass unmapped data */
-> +				if (!__mptcp_check_fallback(msk)) {
-> +					kfree_skb(skb);
-> +					goto next;
-> +				}
-> +			}
-
-[ ... ]
+>  }
+>
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261230-net-mptcp-misc-fixes-7-5-rc1-v1-0-ab56669a26ee%40kernel.org
