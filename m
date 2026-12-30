@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798655760;
-	b=KEJ0nPssoxfuf3T9Oehj3d2LTa5U2TkxBRLU89KFhy/RDuwHlOef7RStTZqJm1owpSqF
-	 ZiAfnVD4ruEPDP0YXGtmwv+r2r6TVr3fUYV1/XhDZplBy4azttzCDEpJ2dweBE4gdk8s0
-	 8ei8ElwDwFu23CnGxD8QuFQiN/7wq0phCxzI/v8cdCOaLhOCOc95zOe1yvtodYSu/o7IS
-	 tocsrRDiCmT7uriTooofAdeD7Cr2wkS0QERrly/a49Lec/ok7wwHlqf8u86/dZSNdw0Pc
-	 UYi/dUV0NQk/24lQ7Q8LIgOS6X31Hc/JCcY9tqvAGkIZy+5GX6LnZ+G1JB3gIl0cDwQ==
+	t=1798655761;
+	b=VldCMwHkuG/cmM/wbFkPWJfv7GbOezDUO/ysGuOPdLjPttj6TCAFpdIBrmy5hnsjcrS+
+	 lJORCsBnsFDIGsfbQBOX85Xeo/22StorLuqGAviNlTVdOs7j3qFcGdebI/qznTCd1c4RJ
+	 YiZ9MG9TuPYFCbjSt1/XhkqKRuAZ9ndllGay5V0BwTSqqNiFIKqbywXlOCHV7OVa8i3aO
+	 I6vJCkjMt6KyT+B4OBPOHICXhc9Bad5YSQvd0atwjqe0o5owkD1W5tTQeRNGBUoFR1/Xg
+	 VqxuEPrrwbrPUMpibOIE+3N0ZhxI1bG6nibaRyH5t6w+VuuhVdVHwlba4ip5q4SVK3Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798655760;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798655761;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=QRcpxCaXDQ8LAqXKbS7Ycoav5+K5ZmLfVAXE6O0YN2E=;
-	b=b4EK91o/sdrCpY+0O15wCuuyXX5Kyi5Wy8M6P/DSvi2RReWfwUIwwQaG2sR9z11b869F
-	 +xt5nn9gVyTz9BzpM2AbJ0wysZFBm73g3E7GC+oNivSrfpux2Od9qHYYGn0O8p2QszKlV
-	 PpYjL2o+JX4vfkvkxlpS9PGz4yvDahRHXmC0HfBypfK2hOeL9cwQ2f4CM0KCF2re/eLm1
-	 X0MksiQg/ojzgfm83HYag9t78f9sffQBojh3qx2M/g4qr4cUPFndZYDBXBA1L/R33qoGl
-	 aOhwHTiG/BLmJyqYMyofzy+MubtQJPyoUy4Q+giSpxWScSegMqyTPPGpmWqc2MoeTnA==
+	bh=iV76jUtiwpGqr3npU8GIijMwi3OkTlo7Rz2EKO9ftIY=;
+	b=wpkn4HoAdX4XdOegA5fqSokZG9/pEFx8HMuZ14MRAGIWDE43AqYFvt/9iB8ADc5jUwaR
+	 7032T+LPSd+gRtqKChwKZZc0qn06Fk+KEBUVuqjeaN5v7w7QgyHe/IrZm86WgF2h7LPem
+	 3FjjevhTU/4ygYpDQid+3b3IFQKMLsov70N+7ASdHjbB0avyZh66+cCQebCBEoVzjLVmK
+	 Hs29qzf6l01YXcbASPpaZGrVylNSN/MRCedOeOlWCcc5DADhGx10Vl7rZbv/5zM46Wyuc
+	 /c5IMhOIJgsRe9DcQopgiGFScyU8ukJ0jVQ/TgEHT62lAjQjzrYOFw3PsKNmHeyzDEA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qsznykg6;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i0VgWaMu;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DFF2606A31F
-	for <mptcp@lists.linux.dev>; Wed, 30 Dec 2026 18:36:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CCF4606A31F
+	for <mptcp@lists.linux.dev>; Wed, 30 Dec 2026 18:36:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qsznykg6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 631CC1F00934;
-	Wed, 30 Dec 2026 18:35:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i0VgWaMu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7E0191F0093A;
+	Wed, 30 Dec 2026 18:36:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798655760;
-	bh=QRcpxCaXDQ8LAqXKbS7Ycoav5+K5ZmLfVAXE6O0YN2E=;
+	s=k20260515; t=1798655761;
+	bh=iV76jUtiwpGqr3npU8GIijMwi3OkTlo7Rz2EKO9ftIY=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=Qsznykg65XP2i1tyP+TVP5VKWdD9z7Zt8wkgAyoW/HLMbwhida1ZLDtPc3uUScV+p
-	 FJIeeuwnbK5+UhYuR5O/tSfl/FJJQRTVd496/rmLD5JSG5JeV8CjTIuPAuVaa07qYV
-	 PZdDVF0NNT3MHYXiZ2eMupd8txdMUJ9mSPtQ8jXjOpLT06j9GUtc5pSMVNbn7l+rnS
-	 L9SdfcPe2EuFYw6V/9XD8CU/S85RDJMsf0H729L88nN/Ubwn9v7VRS3v4ZSeDNzJXB
-	 YUNmx2FJLFXb5skliF7+Ub7Aqwz8v3ngoQ6xpy7JYRCGLFf7Uk1hrAk3gqDTdBcyPL
-	 ZMCrybVTCKOaA==
+	b=i0VgWaMuCHili7Soph51MgwT+MNVYrUZLqO3mTPHMa423T3Nhvn5p3JPw6EClZtwn
+	 T8/iXLfjvi9YKomHbUVWeuDb4hBnGlRqIf79CC14ijdgXTQcEWaPspy9VXzxvtWXnh
+	 6A/vV66WeeUZiz45PHFkvmgWR+DyOVEmLMVymN8vn928huIiEmeWQxhEpWBy3DnhVc
+	 C9kFgAdWyM8VBeElwloNjZzCwAUyGy9SQocMb644qJQ4p2zXsIXJ5/dT+/nY7wlT3x
+	 tuUfFTlZb8VeL6HY8Aw4g7H+4yHIiu2RRzmT0/HiTBo6ozW16GoP5vmRG5gvvt8dfS
+	 BTubCEh8IevfA==
 From: "Matthieu Baerts (NGI0)" <matttbe@kernel.org>
-Date: Wed, 30 Dec 2026 19:35:32 +0100
-Subject: [PATCH mptcp-net mptcp-next v9 03/13] mptcp: syncookies: fall back
- if token is refused
+Date: Wed, 30 Dec 2026 19:35:33 +0100
+Subject: [PATCH mptcp-next v9 04/13] mptcp: check MP_JOIN port before
+ getting an ID
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -55,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261230-mptcp-reset-mpj-early-v9-3-1d4dd1835388@kernel.org>
+Message-Id: <20261230-mptcp-reset-mpj-early-v9-4-1d4dd1835388@kernel.org>
 References: <20261230-mptcp-reset-mpj-early-v9-0-1d4dd1835388@kernel.org>
 In-Reply-To: <20261230-mptcp-reset-mpj-early-v9-0-1d4dd1835388@kernel.org>
 To: MPTCP Linux <mptcp@lists.linux.dev>
@@ -63,79 +63,134 @@ Cc: Chenguang Zhao <chenguang.zhao@linux.dev>,
  Gang Yan <gang.yan@linux.dev>, 
  "Matthieu Baerts (NGI0)" <matttbe@kernel.org>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2712; i=matttbe@kernel.org;
- h=from:subject:message-id; bh=ec8rq814UsnduxthCCUoYzbgkcyS6r3yls93XWoo4xw=;
- b=owGbwMvMwCVWo/Th0Gd3rumMp9WSGLJN/VlkLrHHZKWlV0+LqlHQLv42S2vjsSLPDzZ18+Ri0
- h5oP7vcUcrCIMbFICumyCLdFpk/83kVb4mXnwXMHFYmkCEMXJwCMJG++YwMXWuc1VcobosQ2tUR
- dHKuxtTJR6eWqLD9/2fIErzH5r/8YUaG7hS1zycnxcyZX/CLLS/HKlb6icNvLt2n7AyOE5l2mvb
- zAAA=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=5017; i=matttbe@kernel.org;
+ h=from:subject:message-id; bh=Jrhpmytz0lHjlCjJLBNPd9CvclvR9uSJrVyM2lmYp8E=;
+ b=owGbwMvMwCVWo/Th0Gd3rumMp9WSGLJN/VkenUgVZboldWvldonVz0+9zco5NTfuv9RG2Tkd7
+ 26rNhse6ihlYRDjYpAVU2SRbovMn/m8irfEy88CZg4rE8gQBi5OAZiIixAjQyfL7KPPlvk352s5
+ Nee1HNd/d7dA0K70zIf55Xt7j+1RmMrIMOXbBd6EhVN0VMKkObWnWhVFX/fXPLq6NLmvX0onanI
+ mMwA=
 X-Developer-Key: i=matttbe@kernel.org; a=openpgp;
  fpr=E8CB85F76877057A6E27F77AF6B7824F4269A073
 
-With SYN cookies, the token of a new connection is not reserved when
-receiving the SYN. When receiving the ACK, it can then be refused, e.g.
-because it is now used by another connection, or because its bucket is
-full. In this case, the ACK was dropped, like the first data packet and
-its retransmissions: the client was connected, but its data never
-reached the server. This can happen on servers with a lot of
-connections: a bucket is limited to 4 tokens, and there is one per MB of
-memory, up to 64K.
+When receiving an MP_JOIN, the PM is asked for the ID of the local
+address. If this address is not known yet, a new entry is allocated with
+an unused ID. This was done before checking the port, so also for an
+MP_JOIN that was then rejected, because its port has not been announced.
 
-Fall back to TCP instead, as initially planned according to the commit
-mentioned below: the client also falls back when it receives a packet
-without MPTCP options.
+A peer could then use all the IDs with rejected MP_JOINs, one per local
+address it can reach:
+
+- With the in-kernel PM, an implicit endpoint was created for each of
+  them, for the whole netns, and kept after the end of the connection:
+  it was then not possible to add other endpoints.
+
+- With the userspace PM, this is limited to the connection, but the
+  daemon could no longer use these IDs for its own addresses.
+
+Check the port first, not to modify the PM for a rejected MP_JOIN. In
+case of error, the msk is now always released in the destructor, as it
+was already done when the port was rejected.
 
 This issue has been found by an AI code review agent (Clashiko). It has
-been reproduced with tcp_syncookies=2, on a host with a small amount of
-memory, and a lot of established connections: some of the new clients
-were connected, but their data were retransmitted without being
-received.
+been reproduced with a server accepting connections to all the addresses
+of a prefix, and another MPTCP socket listening on a port that has not
+been announced: after MP_JOINs to this port, and to different addresses,
+all rejected as expected, adding an endpoint was refused:
 
-Note for the backports: in v5.10, there is a conflict, because 'err' is
-also used by __subflow_init_req(), and MPFallbackTokenInit does not
-exist: no need to increment another counter.
+  # ip mptcp endpoint add 10.0.2.1 signal
+  Error: too many addresses or duplicate one: -34.
 
-Fixes: c83a47e50d8f ("mptcp: subflow: add mptcp_subflow_init_cookie_req helper")
+Note for the backports: the MPJoinNoIdFound counter is only there since
+commit 3420c0fd7e5d ("mptcp: add per-event MIB counters for
+MPTCP_RST_EMPTCP resets") in v7.3: this line has to be dropped in the
+older versions. The modified comment is not there in v5.15.
+
+Fixes: 5bc56388c74f ("mptcp: add port number check for MP_JOIN")
 Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
 ---
-For -net.
+For -next: only with MPTCP sockets listening on different ports.
+Not handled, and not new: this is still possible with an accepted port,
+because the ID is then needed for the SYN+ACK.
+When applied on top of "mptcp: pm: kernel: use announced ID for initial
+addr:port", from another series: there is no conflict, but the announced
+ID should not be overwritten. mptcp_pm_get_local_id() should then only
+be called without announced ID, or with the userspace PM.
+With SYN cookies, an ID is also used if no more subflows are accepted:
+this is fixed by "mptcp: reject MP_JOIN earlier", later in this series.
 
-v9: fall back to TCP when receiving the ACK: only checking the bucket
-    when receiving the SYN was not enough. This check is now in another
-    patch, for -next. (Clashiko)
-v8: new, for a pre-existing issue found by Clashiko, while reviewing
-    "mptcp: subflow: split subflow_check_req()".
+v9: new, for a pre-existing issue found by Clashiko, while reviewing
+    "mptcp: pm: userspace: lookup: match port in priority", in another
+    series.
 ---
- net/mptcp/subflow.c | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+ net/mptcp/subflow.c | 27 ++++++++++++++-------------
+ 1 file changed, 14 insertions(+), 13 deletions(-)
 
 diff --git a/net/mptcp/subflow.c b/net/mptcp/subflow.c
-index b285bf8a7d3c..dc4a73d7baff 100644
+index dc4a73d7baff..d6042b6b25ac 100644
 --- a/net/mptcp/subflow.c
 +++ b/net/mptcp/subflow.c
-@@ -308,7 +308,6 @@ int mptcp_subflow_init_cookie_req(struct request_sock *req,
+@@ -121,7 +121,6 @@ static struct mptcp_sock *subflow_token_join_request(struct request_sock *req)
+ {
  	struct mptcp_subflow_request_sock *subflow_req = mptcp_subflow_rsk(req);
- 	struct mptcp_options_received mp_opt;
- 	bool opt_mp_capable, opt_mp_join;
--	int err;
+ 	struct mptcp_sock *msk;
+-	int local_id;
  
- 	subflow_init_req(req, sk_listener);
- 	mptcp_get_options(skb, &mp_opt);
-@@ -325,9 +324,11 @@ int mptcp_subflow_init_cookie_req(struct request_sock *req,
- 			return -EINVAL;
+ 	msk = mptcp_token_get_sock(sock_net(req_to_sk(req)), subflow_req->token);
+ 	if (!msk) {
+@@ -129,15 +128,6 @@ static struct mptcp_sock *subflow_token_join_request(struct request_sock *req)
+ 		return NULL;
+ 	}
  
- 		subflow_req->local_key = mp_opt.rcvr_key;
--		err = mptcp_token_new_request(req);
--		if (err)
--			return err;
-+		/* Token not available since the SYN+ACK: fall back to TCP */
-+		if (mptcp_token_new_request(req)) {
-+			SUBFLOW_REQ_INC_STATS(req, MPTCP_MIB_TOKENFALLBACKINIT);
-+			return 0;
+-	local_id = mptcp_pm_get_local_id(msk, (struct sock_common *)req);
+-	if (local_id < 0) {
+-		SUBFLOW_REQ_INC_STATS(req, MPTCP_MIB_MPJOINNOIDFOUND);
+-		sock_put((struct sock *)msk);
+-		return NULL;
+-	}
+-	subflow_req->local_id = local_id;
+-	subflow_req->request_bkup = mptcp_pm_is_backup(msk, (struct sock_common *)req);
+-
+ 	return msk;
+ }
+ 
+@@ -255,6 +245,8 @@ static int subflow_check_req(struct request_sock *req,
+ 			SUBFLOW_REQ_INC_STATS(req, MPTCP_MIB_TOKENFALLBACKINIT);
+ 
+ 	} else if (opt_mp_join && listener->request_mptcp) {
++		int local_id;
++
+ 		subflow_req->ssn_offset = TCP_SKB_CB(skb)->seq;
+ 		subflow_req->mp_join = 1;
+ 		subflow_req->backup = mp_opt.backup;
+@@ -281,6 +273,17 @@ static int subflow_check_req(struct request_sock *req,
+ 			SUBFLOW_REQ_INC_STATS(req, MPTCP_MIB_JOINPORTSYNRX);
+ 		}
+ 
++		local_id = mptcp_pm_get_local_id(subflow_req->msk,
++						 (struct sock_common *)req);
++		if (local_id < 0) {
++			SUBFLOW_REQ_INC_STATS(req, MPTCP_MIB_MPJOINNOIDFOUND);
++			subflow_add_reset_reason(skb, MPTCP_RST_EMPTCP);
++			return -EPERM;
 +		}
++		subflow_req->local_id = local_id;
++		subflow_req->request_bkup = mptcp_pm_is_backup(subflow_req->msk,
++							       (struct sock_common *)req);
++
+ 		subflow_req_create_thmac(subflow_req);
  
- 		subflow_req->mp_capable = 1;
- 		subflow_req->ssn_offset = TCP_SKB_CB(skb)->seq - 1;
+ 		if (unlikely(req->syncookie)) {
+@@ -2226,9 +2229,7 @@ static void subflow_ulp_clone(const struct request_sock *req,
+ 		WRITE_ONCE(new_ctx->remote_id, subflow_req->remote_id);
+ 		new_ctx->token = subflow_req->token;
+ 
+-		/* the subflow req id is valid, fetched via subflow_check_req()
+-		 * and subflow_token_join_request()
+-		 */
++		/* the subflow req id is valid, set by subflow_check_req() */
+ 		subflow_set_local_id(new_ctx, subflow_req->local_id);
+ 	}
+ }
 
 -- 
 2.55.0
