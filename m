@@ -1,57 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798673355;
-	b=aJn5jK1zxHQL/XL8dqVzuSwvY/ohWu94C08e0yBEjnvl++nWYtQJF4262zpw6hJvGy9/
-	 lr0t9yZGjZr2DwRLJzSRNgNu8PMcOmYOu5f5jmEOZFP14JOT68JW8qDB9gBX9tWZQTcm1
-	 8l7XSr76zoCnb1IKN6Cj1mtMNQ+gqCoTndCTdPa1SJ2+nzml9IOv5FrIuQXmYpWYRkFdP
-	 z3rg0sZQ6GsH8BLLex8Vx8rTQ4mLVZIcd720G7M/+oywC0tOQzKGsh4fG9xJBXxy4O0Ci
-	 Dbd+Xct77+M35Bp89kiNbSHr5sXmfO4CO1etvPXAO43KxyqXELSMQelR/Ap4gp6rjJw==
+	t=1798675153;
+	b=5RmjTIIR9+h0EID5KA2Yqh4mbNJ90/QpHSaHfPQQYrxtBDP3s77bRJ+h3oebPc/5MEnq
+	 zNEDPSgixpRt0cuObodt0GvOURLa/aaOYSnMaj/lHzuR6dJu3QDYDLVl/qsDbbaPBYUwH
+	 yXhV/dlzUnniVvxgNGLZhk/Xi4lMRq0ojAp8rkBcWrRDQpB83QTNseJNrANNw6yCmVEfo
+	 PZYnoXkNXlsr1R3UcR5NHNPgSST9qys/gwukQPwCXlQT09EawcXaOLDQRI4rhO0gOeYFu
+	 UPdJu4TEHlWQ/qWvaRXTw5jC3YaNTiFo4HLhCdHFSh3xaC9QdnArfdpBt6BsZ95gXTQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798673355;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=wCXqLEzWdpJP+ztfLQ1gRIXwDXAeID/+S/DQklrpDVo=;
-	b=jKh0aYFYXYCNVzJlNAKwWJsaf/BA9yylxxEONBHZztZ6UZ1SLAnULz+7VDHR8NZJpFoL
-	 pYoRkF2MXhE68rf6gqEOHcC2DfJC6eH4stkl8gyErWZFK3Glyx89fyrL2hqHCpirpmRSK
-	 rdONy2Y5eH+XezphAG8gBvHf9vbRdt0QkW0DwJ4BWkl4hIFX3+vQ9oyeutcYflJYPw9c9
-	 23dlIGYCb7ceth70Pt7Un9WJ/JwVV9iCMBJkcEeCi1xNEt7Ssd+WkUX/8ybRnXU0rhOGy
-	 NRsze+uMrv9+uyrcBOuc8GbgwF62mant5Wh6Xn4Ioe3pI0ibkmOAeZ/k1Vlopqu9b9A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798675153;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=aa8f6KV92MkjdMXc0N6/7Nw2kna+6EZ/4FJiVCHWxl8=;
+	b=IV4qa6Uae4doP4/ofhrRjEfefV35G0P39/NNr+psHsLqOkdYEGFchFULrJbUOjeZyqcA
+	 QfbaK/DTNMG1V3twx+Qjwr9UiQUp+sIk6V2slnzLMS8+kCjV+dcKqzwoJVp/6pvODI/8i
+	 DaJas2F4ByD+0N0KZJZpLleX//Ruesn+oS08t3rkPndgmUj8Up+i74NoFFpB+9ANyOYEQ
+	 JzCo7/4a94aaBJPbyx+M+VCcply7GBnFvgFbeUGd34A8+bSXzvgXS+TOeuJFUwHReDE9v
+	 wTB7aqMqgQLczs3pIihgmpU+D2ZsFlt+1xCyjtPydnq41kfqutCdZ5wbloQ5JtTm6fQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aJqdfgn7;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="lje/Ni3Y";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCE8B606A31F
-	for <mptcp@lists.linux.dev>; Wed, 30 Dec 2026 23:29:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AAAE5606A31F;
+	Wed, 30 Dec 2026 23:59:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aJqdfgn7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 962DE1F000DA;
-	Wed, 30 Dec 2026 23:29:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lje/Ni3Y
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8909E1F000DA;
+	Wed, 30 Dec 2026 23:59:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798673355;
-	bh=wCXqLEzWdpJP+ztfLQ1gRIXwDXAeID/+S/DQklrpDVo=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=aJqdfgn7iZUvcQdwdTkSc3UiFGQrs7vK7NQ5dAACOLGnIwG7GLUVGjpAicJXAMb9+
-	 iR4v3B3fFm6IeWJKCB0n0vsJq2ybA2Vtn/n6Li1rIXrwDOrTgJyVmFpD6Rk3xbDDiq
-	 oqyvGxpSphfdq3E6UcJEHsFB9TzP67Y0XyxMfhZRr7KJ0zbICGmrT597fNIAPe/kSK
-	 E+qSrHLiQMIqi8Yu/kxVk3a02JRBlOjgrcXZuQN2/xP3832KsEHKxf6rAGdwMbAORa
-	 XBCMTwteLE9yshrHB5PmGxI6YiqIDRvExtU2WcOATBDbI+IcrZJZST/UcZeYuyXimw
-	 ldFKXlp/v/dCg==
-Message-ID: <sashiko-outbox-293410@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net 11/11] mptcp: pm: tolerate extra_subflows reset on
- disconnect
-Reply-To: sashiko-reviews@lists.linux.dev
-To: =?utf-8?b?TWF0dGhpZXUgQmFlcnRzIChOR0kwKQ==?= <matttbe@kernel.org>
-Cc: mptcp@lists.linux.dev
-In-Reply-To: <20261230-net-mptcp-misc-fixes-7-5-rc1-v1-11-ab56669a26ee@kernel.org>
-References: <20261230-net-mptcp-misc-fixes-7-5-rc1-v1-0-ab56669a26ee@kernel.org>
- <20261230-net-mptcp-misc-fixes-7-5-rc1-v1-11-ab56669a26ee@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1798675153;
+	bh=aa8f6KV92MkjdMXc0N6/7Nw2kna+6EZ/4FJiVCHWxl8=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=lje/Ni3YcyM5b28gWUWigGWU0C1c7SZhP5FGb2nBEIqNFHKoofUGad+HNLg+mkWSS
+	 wpXtvP/m4DC1UM6zGAgWuCK5mfgocyIBvmPoGq5oad5t6Icg0rZz64CBBz3P+9XdWw
+	 vTLKcUxSxCKFqzThDM/LVokwP2XcLOTguLOhfR/o6EKJzr21yNMCVck6UHHn0p1GJL
+	 hlGts8THqNa+uvo7+Jbwzk+kHNh6zsef9oT4hAHZe0Rxv3fEozusgdgA6DAkKP9oSW
+	 n9l2rDYGnVw1M2DuRJuyzg3pO6ll4e6Ep/M0Sq6cc77qXL05swZVF34xO6mI4U3Z0c
+	 SG49K0fWuR3hg==
+Subject: Re: [PATCH net 01/11] mptcp: reset MP_JOIN subflows on simult connect
+From: netdev-bot+sashiko@kernel.org
+To: matttbe@kernel.org
+Cc: martineau@kernel.org, geliang@kernel.org, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
+ horms@kernel.org, fw@strlen.de, cuitao@kylinos.cn, netdev@vger.kernel.org,
+ mptcp@lists.linux.dev, stable@vger.kernel.org
+Date: Wed, 30 Dec 2026 23:59:12 +0000
+Message-ID: <179867515210.2435140.17488578973868438005@kernel.org>
+In-Reply-To: <20261230-net-mptcp-misc-fixes-7-5-rc1-v1-1-ab56669a26ee@kernel.org>
+References: <20261230-net-mptcp-misc-fixes-7-5-rc1-v1-1-ab56669a26ee@kernel.org>
+X-sashiko-severity: Low
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -61,86 +63,101 @@ List-Unsubscribe: <mailto:mptcp+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 30 Dec 2026 23:29:15 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] mptcp: disconnect-reconnect race bypasses
-  __mptcp_pm_close_subflow() guard
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
+
+Low priority / nit picks for your consideration:
+
+Unanswered issues:
+- [Low] The patch increments MPTCP_MIB_MPJOINSYNACKNOMPJOIN
+  ("MPJoinSynAckNoMPJoin") in two places where no SYN/ACK needs to have…
+
 --
 
-commit 7c3c1a3fa7742d84f9bfbcc6ece9bcd6ce215958
-Author: Tao Cui <cuitao@kylinos.cn>
+mptcp: reset MP_JOIN subflows on simult connect
 
-mptcp: pm: tolerate extra_subflows reset on disconnect
+This commit resets outgoing MP_JOIN subflows that reach the ESTABLISHED state
+through a TCP simultaneous connect, because the peer's HMAC was never checked.
+Subflows closed before reaching that state are reset when the next packet is
+received, and MPTCP options received before the MP_JOIN handshake are ignored.
 
-This commit takes the msk socket lock before accounting a subflow in
-mptcp_pm_nl_subflow_create_doit(), shares __mptcp_pm_close_subflow() with
-the userspace PM, and replaces the WARN_ON_ONCE() in
-__mptcp_pm_close_subflow() with a rate-limited warning skipped when the
-socket is in TCP_CLOSE.
-
-Link: https://github.com/multipath-tcp/mptcp_net-next/issues/629
+> diff --git a/net/mptcp/options.c b/net/mptcp/options.c
+> index ddf62c610397a..4ac0f916e40dc 100644
+> --- a/net/mptcp/options.c
+> +++ b/net/mptcp/options.c
+> @@ -1016,6 +1016,15 @@ static bool check_fully_established(struct mptcp_sock *msk, struct sock *ssk,
+>  		goto check_notify;
+>  	}
+>  
+> +	/* no MP_JOIN handshake: only accept resets, e.g. in reply to the SYN */
+> +	if (unlikely(subflow->request_join && !subflow->mp_join)) {
+> +		if (TCP_SKB_CB(skb)->tcp_flags & TCPHDR_RST)
+> +			return false;
+> +		MPTCP_INC_STATS(sock_net(ssk), MPTCP_MIB_MPJOINSYNACKNOMPJOIN);
+> +		subflow->reset_reason = MPTCP_RST_EMPTCP;
+> +		goto reset;
+> +	}
+> +
 
 [ ... ]
 
-> diff --git a/net/mptcp/protocol.h b/net/mptcp/protocol.h
-> index d2af8dd0b723d..40158d14f8c94 100644
-> --- a/net/mptcp/protocol.h
-> +++ b/net/mptcp/protocol.h
-> @@ -1298,8 +1298,14 @@ u8 mptcp_pm_get_limit_extra_subflows(const struct =
-mptcp_sock *msk);
->  /* called under PM lock */
->  static inline void __mptcp_pm_close_subflow(struct mptcp_sock *msk)
->  {
-> -	if (!WARN_ON_ONCE(msk->pm.extra_subflows =3D=3D 0) &&
-> -	    --msk->pm.extra_subflows < mptcp_pm_get_limit_extra_subflows(msk) &&
-> +	if (unlikely(msk->pm.extra_subflows =3D=3D 0)) {
-> +		/* the counters might have been reset by a disconnect */
-> +		if (inet_sk_state_load((struct sock *)msk) !=3D TCP_CLOSE)
-> +			pr_warn_ratelimited("extra_subflows underflow, msk=3D%p\n",
-> +					    msk);
+> diff --git a/net/mptcp/subflow.c b/net/mptcp/subflow.c
+> index 0352a7ea8960f..d9f88f73ab157 100644
+> --- a/net/mptcp/subflow.c
+> +++ b/net/mptcp/subflow.c
+> @@ -1987,6 +1987,15 @@ static void subflow_state_change(struct sock *sk)
+>  
+>  	__subflow_state_change(sk);
+>  
+> +	/* simult connect: the peer's HMAC was never checked */
+> +	if (unlikely(subflow->request_join && !subflow->mp_join &&
+> +		     sk->sk_state == TCP_ESTABLISHED)) {
+> +		MPTCP_INC_STATS(sock_net(sk), MPTCP_MIB_MPJOINSYNACKNOMPJOIN);
+
+[Severity: Low]
+This isn't a functional bug, but should the descriptions of
+MPTCP_MIB_MPJOINSYNACKNOMPJOIN be widened now that it is also incremented
+when no SYN/ACK has been received?
+
+Before this patch, the only increment was in subflow_finish_connect(), when a
+SYN/ACK arrived without the MP_JOIN option. The two new increments cover
+other cases:
+
+- subflow_state_change(), when an outgoing MP_JOIN SYN is answered with a
+  bare SYN, and a following ACK moves the subflow to TCP_ESTABLISHED
+
+- check_fully_established() in net/mptcp/options.c, on the next packet
+  without RST, when the subflow was closed before reaching TCP_ESTABLISHED
+
+The existing descriptions only mention the SYN/ACK case. In
+net/mptcp/mib.h:
+
+	MPTCP_MIB_MPJOINSYNACKNOMPJOIN,	/* MP_RST: missing MP_JOIN in SYN/ACK */
+
+And in chk_join_nr() in tools/testing/selftests/net/mptcp/mptcp_join.sh:
+
+	# availability.  Fixed namespaces: the *SynAck* one fires on the
+	# client receiving the SYN/ACK, the others on the server.
+
+The patch notes say these comments are still valid because "no SYN-ACK with
+MP_JOIN has been processed". That premise matches the code, but the text of
+the comments reads more narrowly, especially "fires on the client receiving
+the SYN/ACK".
+
+As it stands, the counter value doesn't distinguish a SYN/ACK without MP_JOIN
+from a simultaneous connect that skipped the MP_JOIN handshake.
+
+Could the two comments be updated to mention the simultaneous connect case,
+or would a separate counter be preferable?
+
+> +		subflow->reset_reason = MPTCP_RST_EMPTCP;
+> +		mptcp_subflow_reset(sk);
 > +		return;
 > +	}
-> +	if (--msk->pm.extra_subflows < mptcp_pm_get_limit_extra_subflows(msk) &&
->  	    mptcp_pm_is_kernel(msk))
->  		WRITE_ONCE(msk->pm.accept_subflow, true);
->  }
 
-[Severity: Medium]
-Can a disconnect followed by a reconnect bypass this TCP_CLOSE check and
-still trigger the warning or corrupt extra_subflows?
+[ ... ]
 
-In mptcp_finish_join(), mptcp_pm_close_subflow() runs in softirq without
-holding lock_sock(parent) or mptcp_data_lock(parent).  A local application
-reusing the socket via connect(AF_UNSPEC) and connect() can transition the
-socket out of TCP_CLOSE before the decrement runs:
-
-CPU0 (process)                      CPU1 (softirq)
-                                    mptcp_finish_join()
-                                      mptcp_pm_allow_new_subflow()
-                                        extra_subflows++
-mptcp_disconnect()
-  mptcp_set_state(sk, TCP_CLOSE)
-  mptcp_pm_data_reset()
-    extra_subflows =3D 0
-                                      mptcp_data_lock(parent)
-                                      ret =3D false
-                                      mptcp_data_unlock(parent)
-mptcp_connect()
-  mptcp_set_state(sk, TCP_SYN_SENT)
-                                      mptcp_pm_close_subflow(msk)
-                                        state !=3D TCP_CLOSE  <-- warns
-
-When extra_subflows is still 0, inet_sk_state_load() sees TCP_SYN_SENT (or
-TCP_LISTEN / TCP_ESTABLISHED) and emits a spurious pr_warn_ratelimited()
-warning.
-
-If the reconnected session has already incremented extra_subflows before
-mptcp_pm_close_subflow() runs, the decrement corrupts the new connection's
-counter instead, which can prematurely set accept_subflow to true for the
-kernel PM and later cause an underflow warning when that subflow closes.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261230-net-mptcp-=
-misc-fixes-7-5-rc1-v1-0-ab56669a26ee@kernel.org?part=3D11
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261230-net-mptcp-misc-fixes-7-5-rc1-v1-0-ab56669a26ee%40kernel.org
