@@ -1,55 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798662230;
-	b=j0lp6mPqlGNO9w7mc+03ch9fjOR95OcckTkjT6RdhmaCCvbldqocBmmaKItCP5pryte0
-	 TKV38Mwww7n0HrSvQwCBMZkxP4vuhfdtZJ7E89pvvZfBa48/p2dl8GjsK8UZKdchQOAr4
-	 Fd4WulgzaJYn1BXSqY+T2KbSkii0i+ZT+cvi5p6am7rq9w/C8gKf4VjGCRRB3YFU++mNW
-	 4A/zyZKmLMIL3xQF+LxM3j16/lajm5zna33WzIytDi+CdP/BzCfrbywST9mLEHXv19bxl
-	 u1YfEOP9F2q8pE76P5Za9skptCNAwfmAoQySAw5ZLJ/sDJ1SdJNUqXBK4WneiSHoDVA==
+	t=1798664013;
+	b=dpLqn4pyHicunzJcnAE9zQHT1eqWu2K5aL6C8dw8UD9P8zoJ6c7iZV0/1TXQY1pTjE6/
+	 3rHu/N+wTD9eHr5AdyMJEGNr0YL7uyLi3w8WZ3HCPa2xzOiTd/xZQbjWx81fGpaUMYLKA
+	 sMUDkVCNaciuI21oH7aBTfdtRxdL3HOCdZI2roB3fwohT7QA98wLiw69D06ZFW7Lf+6+c
+	 gg+cqtKrfr8Yw09aZiiFgT8RZEqFL9xap/EoqZKO/rSfND/XIAsl4sjepdi0avyHCrOhn
+	 nCN+5fGm2kZgjYbi2GxMIaG0ph02ZGtehfmzlv1Z5CNV3HyrJXDw3B0QkL90rWm4Wug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798662230;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=SVSlM0kVkK+U8KGuY/CAAVn6BszSu1zTKbs3rQz+epw=;
-	b=P/pa8zXVNtbmQ1sHTX68f9MY2/8H2hd2i5wt7zu2ZOo8cKsNX4HrExPoQurphovMYJ/m
-	 tXNBw0G4DZtm4QbX4vfS0yXa2QNXAyp9lJY5NxM59zXvhDbkYXQTGaSeRyaEwWE0kMZRK
-	 nVUFK1Z464n4zdULzyhRIeLkc4WmgPzQMN9i2Yj3jSLWK6eFPgFhqxaov9hwwZdQL+ivv
-	 OwN4yvgHgDMDshJuE8EjhWgEjtMJ58LQvD49eYWtiCADQt96N8jAyqmOIet85O0fghBm8
-	 xvh/tbVksq7iaRB/peXNocaufrrd/kgJAXD1K8BmfewB4M8QKcLdfo95NDltqnUN0Mw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798664013;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:User-Agent;
+	bh=w+WcK4a/X2bx3e88FaGs6cQ2d9qcbDzd0AwabGs9bQU=;
+	b=qoxMXxhF3iFjHu3yqSJ0n2BwQiCtUOsIN0W5bjbXgeLjLpmrN/ITrDO5lEeGYvI02ynp
+	 WS9JyoADBAK+77y16xj3r1IDmhww9fBeYNYDfYwDoZs6zCaXA5VzmfBU710F98AUFjSAe
+	 wuDfUUBE6anVErwG/p+15NXj60ATASZBDc0miUuO5Rxc0RoZVvpuymg4w0YN/uSCj3BOy
+	 tqPO9j6ouJmJfMfcZ9OEHdF5MbYbE22rrY17wtb2UY+9K/sIKO5XulH00bXYPdokOttcG
+	 ZurrXEpkmiGa1nglhCpwDtltnI+hs7MkcX/vdZ6jZPOcIWiXrMMdpXCcygKvOIiFcNQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bV6J+Um5;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=gNv7LyXo;
+	arc=none smtp.remote-ip=192.198.163.9
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.9])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36187606A31F
-	for <mptcp@lists.linux.dev>; Wed, 30 Dec 2026 20:23:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D2D8606A31F;
+	Wed, 30 Dec 2026 20:53:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4D2D8606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bV6J+Um5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B346B1F000DA;
-	Wed, 30 Dec 2026 20:23:49 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798662229;
-	bh=SVSlM0kVkK+U8KGuY/CAAVn6BszSu1zTKbs3rQz+epw=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=bV6J+Um5ZbeNchV21L1cJQasq5oBWyU4CtpeyFgRsH/iJe+85q7JFT3tu1TbCk6xj
-	 4YBBnrV+GhuVMoibI+NLHisyqxmoeDl4ug/KOv3nA3Rg7sV5cdD/BWP+fcNdlgqkBF
-	 O4cI3OTpxlPfKvFCU2pXPOdncNVU1IwoJ+lZsGOypt4PT7pCyELikhFKB0xryFtXiQ
-	 pI5g0336ZvdVLy/Q0AGmsK7IyuZqEpzT/W3gbGPCsG34xZQzqecfweNbKAk8YZK6PP
-	 XgDpPSQ+uQyQrYHrY1IixCZPV+ABHVbmUQ8tyWNNyQlM39EcwZ4rVG5Rge7bly+HyW
-	 NnCnm1Lx2wVgA==
-Message-ID: <sashiko-outbox-293291@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] selftests: mptcp: diag: Wait for all listeners
-Reply-To: sashiko-reviews@lists.linux.dev
-To: =?utf-8?b?UmljYXJkbyBCLiBNYXJsacOocmUgKFNVU0Up?= <ricardo@marliere.net>
-Cc: mptcp@lists.linux.dev
-In-Reply-To: <20261230-selftests-net-mptcp-diag_listeners-v1-1-8d1c0549a848@marliere.net>
-References: <20261230-selftests-net-mptcp-diag_listeners-v1-1-8d1c0549a848@marliere.net>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=gNv7LyXo
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798664012; x=1830200012;
+  h=date:from:to:cc:subject:message-id;
+  bh=w+WcK4a/X2bx3e88FaGs6cQ2d9qcbDzd0AwabGs9bQU=;
+  b=gNv7LyXoBh/G29iiDNJQnJ7Ss+2vPA5gOq5k5P8J+vseTRXNHLwxflT5
+   PkojCtN1xCQ2CWXzEZSmxS3c3m67wXwmwKXZ0i5s7oRp+A1wg8GV8sZQD
+   K6Cottq3Go6PC6XBi0fMzvMYNWk33cWwFaAKmt5qmMt7oAYaHSajFVhQd
+   FA/OXi6xLhyWkQRSNQdE8Mb7CHI/lTROVpzT0Mu4Urmjt87reRln7vrSG
+   zJZGMvd2iBkRudNzRc/+gjg2B99t4KqR8IjYeAcCqzBMQ/EaWKeWyxzNx
+   y3mxCz59lEc+w1DOX7eIhH2ZmSNXNppViVcMqBFyiA8q2G3JFPWSoymDK
+   A==;
+X-CSE-ConnectionGUID: JCEl4jDCSKiYVBGB7lg07w==
+X-CSE-MsgGUID: P/4xH2lqQqmBla9QcuNLOw==
+X-IronPort-AV: E=McAfee;i="6800,10657,12011"; a="7463909"
+X-IronPort-AV: E=Sophos;i="6.29,136,1794902400"; 
+   d="scan'208";a="7463909"
+Received: from orviesa005.jf.intel.com ([10.64.159.145])
+  by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Dec 2026 12:53:31 -0800
+X-CSE-ConnectionGUID: y9Az+aVfTBCLZhv4+LOLoA==
+X-CSE-MsgGUID: iB8GbN/nQpaEdltvL5ImPA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,136,1794902400"; 
+   d="scan'208";a="20425595"
+Received: from igk-lkp-server01.igk.intel.com (HELO 1c8c54a0c63c) ([10.211.93.152])
+  by orviesa005.jf.intel.com with ESMTP; 30 Dec 2026 12:53:30 -0800
+Received: from kbuild by 1c8c54a0c63c with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xj0fo-00000000039-0PHs;
+	Wed, 30 Dec 2026 20:53:28 +0000
+Date: Wed, 30 Dec 2026 21:53:13 +0100
+From: kernel test robot <lkp@intel.com>
+To: Matthieu Baerts <matttbe@kernel.org>
+Cc: oe-kbuild-all@lists.linux.dev, mptcp@lists.linux.dev
+Subject: [mptcp:export 1/52] .b4-config: warning: ignored by one of
+ the .gitignore files
+Message-ID: <20261230214920.OhtBHynS-lkp@intel.com>
+User-Agent: s-nail v14.9.25
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -58,50 +79,25 @@ List-Subscribe: <mailto:mptcp+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:mptcp+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Date: Wed, 30 Dec 2026 20:23:49 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] selftests: mptcp: missing Fixes trailer for commit f05d2283d111
---
+tree:   https://github.com/multipath-tcp/mptcp_net-next.git export
+head:   c921906c341a05bda61babf63acb4b742d03549a
+commit: 09cd36832e6663e192c48cb3d677489c4466736f [1/52] DO-NOT-MERGE: git markup: net
+config: arc-defconfig (https://download.01.org/0day-ci/archive/20261230/20261230214920.OhtBHynS-lkp@intel.com/config)
+compiler: arc-linux-gcc (GCC) 16.2.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261230/20261230214920.OhtBHynS-lkp@intel.com/reproduce)
 
-commit ec0df225056640fa05a2a2f0169ef25e78d16b1f
-Author: Ricardo B. Marli=C3=A8re (SUSE) <ricardo@marliere.net>
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261230214920.OhtBHynS-lkp@intel.com/
 
-> selftests: mptcp: diag: Wait for all listeners
->
-> The "many listener sockets" check starts 100 mptcp_connect servers in the
-> background and only waits for the last port to listen before counting the
-> listening sockets. The servers are independent processes, so the earlier
-> ones are not guaranteed to be listening when the last one is. On a loaded
-> or low-CPU machine, ss then reports fewer than 100 sockets and both "many
-> listener sockets" subtests fail, e.g.:
->
->   31 many listener sockets - mptcp      [FAIL] expected 100 found 88
->   32 many listener sockets - subflows   [FAIL] expected 100 found 98
->
-> Commit f05d2283d111 ("selftests: mptcp: diag: avoid extra waiting")
-> replaced a wait for each port with this wait for the last one, since
-> listing all sockets once per port is slow enough on debug kernels for the
-> listeners to reach their poll timeout.
->
-> Instead, count the listening TCP sockets with one ss call every 100 ms
-> until all servers are listening, for at most 10 seconds.
->
-> This was reproduced in a VM with a single vCPU and CPU load, with 2
-> failures in 10 runs. With the script and three busy loops pinned to a
-> single CPU, the old check failed 1 of 5 runs and the new one passed 15 of
-> 15.
->
-> Signed-off-by: Ricardo B. Marli=C3=A8re (SUSE) <ricardo@marliere.net>
+All warnings (new ones prefixed by >>):
 
-[Severity: Low]
-This fixes a test race introduced when waiting for only the last listening
-port.  Should this include:
+>> .b4-config: warning: ignored by one of the .gitignore files
+   .git_markup: warning: ignored by one of the .gitignore files
+   Documentation/.renames.txt: warning: ignored by one of the .gitignore files
 
-  Fixes: f05d2283d111 ("selftests: mptcp: diag: avoid extra waiting")
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261230-selftests-=
-net-mptcp-diag_listeners-v1-1-8d1c0549a848@marliere.net?part=3D1
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
