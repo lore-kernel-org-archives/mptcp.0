@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798634731;
-	b=tqUQGKH8MfMclgFsf29dc/6xZXkDE1qtnR4+k1bWLw9fk4vF2VzE4f0fsL81dVJfOjaY
-	 XSBE3XKGS9jEwWrHP6oFvl0VSsfV4/XEJiuPvsBsdT7+PLQFeqoIEkNsqYIfVWqJsBqWw
-	 Gck02Jq5Tz//RwLgN837/5w3gkSracrWfwCNuOlKAOoBZd16xMMlpNURl43zQbCOlQPmg
-	 shaIftUseLUoYqzLPvZ8QSQKN9eskcQlO03dwrOkD6G2ykpyDVeFPkpr6QW4wrHyC3bdh
-	 2UsC1dYY7+mDbEyYI5ZeD5eg/jSKDotZ2stI8jR51Sn0iuBSe/UC/IfwY+wkPHKgX8Q==
+	b=amfKz5GhuBaWHu7n8RGJPOXYbg2QfLT9ycJBIw3jUGK5V9D1A4Ya3b6eHjLbO/0xx5fw
+	 Nsuc2pGBJvS1gFVud70WhRlQ8B2x1nHKgtesqrNJQ7cukJFzF53BqN5by5jmr4pWupo8q
+	 0C4AQEseSX7FyI6v7tE7ld2xuDkGXOZH9I/Ax4JTB4jrP9sZ7zsKNyQki9Aj79nh6w6od
+	 a0WCl4mRFPelaivKEu/co3goXK4HA5aHw3EInFb8S84BdQMOaIVBP50Q+Djiqx3f79uWN
+	 PprpccqW/w7ViGOi+wF0r8xc4TPfM9E5lkZ+K0611kVXH/sLRGlrFFYTdyuFDP7ta3A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798634731;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=2IQqIeJ/o4FevB3Cr8AUVqxhUwNsmVZcohyZBnDQQyY=;
-	b=Op5E4Qu6YUGVKWdawHZDyk0/kqxSe/g/KamZ//zHdf6SNG34B9CkA0IUiBj90FX+4STS
-	 zk5k5m9ECRQ8Q1hSdBlbHH2MqWpBNg16kBBXLdSQaIqyIW14Rxaw26qAxQx4X8AptrDp2
-	 RioCbB9R3RBCpnnP/b1kNqoYnQ9SijSjVnC3tOJDReJejCUg2hm+BANZTLodzHkdeYy5L
-	 j4rG0J6ga/WHFLgfywZCiau2cCZkiTQ3S1sC7TULmZQjQnVrsY0/IIf0c1+093jrxdGQV
-	 M5AeY/efX8tsyL3jXJ/XJ72trZVd0Q8hPpvaqaJbH8s7+yiqxmcTbi3Ht8cRyKsDFmQ==
+	bh=HAygFi6zUCQMibR4PjJp/OnFgRn0t/eFxnIb0LbN9KA=;
+	b=LvGPRq0fwhzznMo5E0B+mesaWX1kPuX8RAzr5WxL5M/uK5YqocYKtYNj8Hn7a6BZaRek
+	 DJ9bCqqpwau65vNcIYSR339lTNXrTvmpS6gxP2cF/rK0b6QJkPo6kvN+DU2WkWCQZgMEz
+	 ePJeAMXGGz24T/VWjMhPKkWE7mlprRNIFS9ZImByCdfZ2kNxZ9l+OxqhQRYjDJxTX7ZZ6
+	 FAuJ13yJWPo4wuCDheQuA9OEmUj7Hu4lMGMvNI/CxYLOBbFgyG730o7B93Y9DBkw+1afp
+	 ZketDFR+MPBC+tN8SOcVqzF1zhJ5yJvZV7Wdd/BhIXta587WPN1vgopSPnHZWumTVzQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QatguAe0;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HkqRQxri;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B76E606A682
-	for <mptcp@lists.linux.dev>; Wed, 30 Dec 2026 12:45:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B7AA606A683
+	for <mptcp@lists.linux.dev>; Wed, 30 Dec 2026 12:45:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QatguAe0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CB82F1F000DA;
-	Wed, 30 Dec 2026 12:45:30 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HkqRQxri
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 09B6A1F000DB;
+	Wed, 30 Dec 2026 12:45:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798634731;
-	bh=2IQqIeJ/o4FevB3Cr8AUVqxhUwNsmVZcohyZBnDQQyY=;
+	s=k20260515; t=1798634730;
+	bh=HAygFi6zUCQMibR4PjJp/OnFgRn0t/eFxnIb0LbN9KA=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=QatguAe056FlG1LAXeO72RfP86NtTjHufDHIv28t5EF1iKdyS7nrTVcgl2O0MER1J
-	 8ylR70r/QnP5swFdNorlQnctZBtZXxPIsqPhzWj1spqR9MILJFqGDrMsfLC8MqZrN7
-	 XOp2kU6VKaSaqUBA9wjA1tmnX2RrYG/o7+xKEHiil23LFWeQg4065mgSlhRUO+Vn+M
-	 uLjwg7fHynv8X0MUAhW4XsFDMFIjQpL6ups5ZUKHKOShXdoPQ9W/zcMvRF3ZoaQOfW
-	 jgV+LGv1ZfEWbE+a4JsSoHoUrDJ+zoRuDUzZEt1kA/b43J0ZA0PXj77OmDm+9/aBdJ
-	 c2CmOI3z+UDLQ==
-Subject: Re: [PATCH mptcp-net v4 05/19] mptcp: reset MP_JOIN subflows on
- simult connect
+	b=HkqRQxriuv4UTf8djgMLzbHX6kRsxLFxlZQGY7qrRS95nMQZaeeX9KNBgleO0l0Lx
+	 XSEPFPjhwepcMDsALFkMndvCsk0SkBKR2b6V1+ZJaNuMaob1A5I/rWZXw8NUB9bHwV
+	 z20+XD1DARqtnNh53S/sJWF5aHWnsQkSkq/NNp/PpbjoKxkRAzpLNVfJNvmKXtPnuG
+	 pzPVcWQmF9BVX/DInDdmcuE3Im0qkPEMW45ECT/4UitJ7FrxyZ/sPycvw1pYaOwzwQ
+	 EemtS0ortjfaEPgQbxIp6qy1S/tICGK3z6TufrWivWnk6B+yISkivmEVEGX4nwgPMK
+	 SjlbHDUPnB++g==
+Subject:
+ Re: [PATCH mptcp-net v4 03/19] tcp: ulp: deny espintcp on a former listener
 From: netdev-bot+sashiko@kernel.org
 To: matttbe@kernel.org
 Cc: mptcp@lists.linux.dev, kuba@kernel.org
-Date: Wed, 30 Dec 2026 12:45:30 +0000
-Message-ID: <179863473039.3131.5836618544153341118@kernel.org>
-In-Reply-To: <20261228-mptcp-cmason-fixes-extract1-v4-5-de3bfa0879d9@kernel.org>
-References: <20261228-mptcp-cmason-fixes-extract1-v4-5-de3bfa0879d9@kernel.org>
-X-sashiko-severity: Low
+Date: Wed, 30 Dec 2026 12:45:29 +0000
+Message-ID: <179863472949.3131.12466176714701163526@kernel.org>
+In-Reply-To: <20261228-mptcp-cmason-fixes-extract1-v4-3-de3bfa0879d9@kernel.org>
+References: <20261228-mptcp-cmason-fixes-extract1-v4-3-de3bfa0879d9@kernel.org>
+X-sashiko-severity: High
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: mptcp@lists.linux.dev
@@ -62,140 +62,152 @@ List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-Low priority / nit picks for your consideration:
+Critical: 0 · High: 1 · Medium: 0 (1) · Low: 0
 
-- [Low] The commit message understates the impact of the bug it fixes.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [High] The fix is incomplete: the race between a lockless listener
+  clone and espintcp initialisation is still reachable through a socket…
 
 Pre-existing issues:
-- [Low] The in-tree descriptions of MPTCP_MIB_MPJOINSYNACKNOMPJOIN
-  ('MPJoinSynAckNoMPJoin') do not literally cover the two increments…
+- [Medium] This problem wasn't introduced by this patch, but the patch
+  adds another way to reach it.
 
 --
 
-mptcp: reset MP_JOIN subflows on simult connect
+tcp: ulp: deny espintcp on a former listener
 
-This commit resets outgoing MP_JOIN subflows that reach the ESTABLISHED state
-through a simultaneous connect, where the peer's HMAC is never checked. It
-also resets subflows closed before being established when they receive their
-next packet, unless that packet is itself a reset.
+This commit refuses a ULP without a clone callback on a socket whose
+unhashed_state is TCP_LISTEN, in addition to sockets currently in TCP_LISTEN.
+The goal is to stop espintcp from being attached to a listener that was shut
+down while it is still being cloned without its lock.
 
-> When the SYN of a new MP_JOIN subflow is answered with a SYN instead of
-> a SYN-ACK, TCP handles it as a simultaneous connect, and the subflow is
-> established without the MP_JOIN handshake: the peer's HMAC, normally
-> checked by subflow_finish_connect() when receiving the SYN-ACK, is never
-> received.
+> diff --git a/net/ipv4/tcp_ulp.c b/net/ipv4/tcp_ulp.c
+> index 8bc0ec5b8a83b..3c9f4fefca128 100644
+> --- a/net/ipv4/tcp_ulp.c
+> +++ b/net/ipv4/tcp_ulp.c
+> @@ -144,8 +144,10 @@ static int __tcp_set_ulp(struct sock *sk, const struct tcp_ulp_ops *ulp_ops)
+>  	if (sk->sk_socket)
+>  		clear_bit(SOCK_SUPPORT_ZC, &sk->sk_socket->flags);
 
-[ ... ]
+[Severity: Medium]
+This is a pre-existing issue, but should SOCK_SUPPORT_ZC only be cleared once
+the ULP has been accepted?
 
-> The peer, or an attacker on the path of this new subflow, could then
-> trigger this warning, or force a fallback to TCP. Reset such subflows as
-> soon as they reach the ESTABLISHED state, before processing the packet,
-> as done when the SYN-ACK has no MP_JOIN option, and ignore the MPTCP
-> options received before.
+In __tcp_set_ulp() in net/ipv4/tcp_ulp.c, the bit is cleared before the checks
+that can still refuse the ULP, and the error path does not restore it:
 
-[Severity: Low]
-This isn't a bug in the code, but does this paragraph understate the impact of
-the issue being fixed?
+out_err:
+	module_put(ulp_ops->owner);
+	return err;
 
-It lists the warning in subflow_data_ready() and the forced fallback to TCP.
-Before this patch, could MPTCP options from a peer whose HMAC was never
-checked also be applied to the whole MPTCP connection?
+The new unhashed_state condition adds another way to get there:
 
-__mptcp_subflow_connect() sets remote_key_valid before the handshake, and
-ssn_offset is still 0 after a crossed SYN. If the peer picks SYN sequence 0,
-the ACK establishing the subflow has seq == ssn_offset + 1. If that ACK also
-carries a DSS with a DATA_ACK, this check in check_fully_established() is
-true:
+    listen()
+    shutdown()
+        inet_unhash() sets unhashed_state = TCP_LISTEN
+    setsockopt(TCP_ULP, "espintcp")
+        clear_bit(SOCK_SUPPORT_ZC)
+        returns -ENOTCONN, no ULP attached
+    listen() succeeds again
 
-	if (subflow->remote_key_valid &&
-	    (((mp_opt->suboptions & OPTION_MPTCP_DSS) && mp_opt->use_ack) ||
-	...
-		goto set_fully_established;
+__inet_accept() in net/ipv4/af_inet.c only sets the bit on an accepted socket
+if the listening socket has it:
 
-MPTCP_JOINED and subflow->fully_established are then set, and
-mptcp_incoming_options() goes on to process the rest of the packet:
+	if (test_bit(SOCK_SUPPORT_ZC, &sock->flags))
+		set_bit(SOCK_SUPPORT_ZC, &newsock->flags);
 
-	if (mp_opt.suboptions & OPTION_MPTCP_RM_ADDR)
-		mptcp_pm_rm_addr_received(msk, &mp_opt.rm_list);
-	...
-	if (mp_opt.use_ack)
-		ack_update_msk(msk, sk, skb, &mp_opt);
+Would io_sendmsg_zc() in io_uring/net.c then return -EOPNOTSUPP on every
+connection accepted later, even though these are plain TCP sockets?
 
-A DATA_FIN or a data mapping would be handled there as well. With a pure ACK,
-neither the warning nor the fallback would be seen.
+The notes below the changelog mention this behaviour, and a separate patch for
+mptcp-next: "tcp: ulp: keep zerocopy after a refused ULP".
 
-ADD_ADDR (without echo) and MP_FASTCLOSE still need a valid HMAC or key, and
-the DATA_ACK and mappings have to match the current sequence space.
-
-The only hint is "ignore the MPTCP options received before". Could the commit
-message say explicitly that MPTCP options, and possibly data, could be
-accepted without the MP_JOIN HMAC being verified, to help with prioritising
-the backports?
-
-> diff --git a/net/mptcp/options.c b/net/mptcp/options.c
-> index 9964e049a12f8..5dfa29f9e35dc 100644
-> --- a/net/mptcp/options.c
-> +++ b/net/mptcp/options.c
-> @@ -1016,6 +1016,15 @@ static bool check_fully_established(struct mptcp_sock *msk, struct sock *ssk,
->  		goto check_notify;
->  	}
 >  
-> +	/* no MP_JOIN handshake: only accept resets, e.g. in reply to the SYN */
-> +	if (unlikely(subflow->request_join && !subflow->mp_join)) {
-> +		if (TCP_SKB_CB(skb)->tcp_flags & TCPHDR_RST)
-> +			return false;
-> +		MPTCP_INC_STATS(sock_net(ssk), MPTCP_MIB_MPJOINSYNACKNOMPJOIN);
+> +	/* a former listener might still be being cloned, without its lock */
+>  	err = -ENOTCONN;
+> -	if (!ulp_ops->clone && sk->sk_state == TCP_LISTEN)
+> +	if (!ulp_ops->clone &&
+> +	    (sk->sk_state == TCP_LISTEN || icsk->unhashed_state == TCP_LISTEN))
+>  		goto out_err;
 
-[ ... ]
+[Severity: High]
+Can the same race still be reached through a socket that is only briefly a
+listener, when its unhashed_state holds an old ehash state?
 
-> diff --git a/net/mptcp/subflow.c b/net/mptcp/subflow.c
-> index 1729c4db5f770..b285bf8a7d3c8 100644
-> --- a/net/mptcp/subflow.c
-> +++ b/net/mptcp/subflow.c
-> @@ -2001,6 +2001,15 @@ static void subflow_state_change(struct sock *sk)
->  
->  	__subflow_state_change(sk);
->  
-> +	/* simult connect: the peer's HMAC was never checked */
-> +	if (unlikely(subflow->request_join && !subflow->mp_join &&
-> +		     sk->sk_state == TCP_ESTABLISHED)) {
-> +		MPTCP_INC_STATS(sock_net(sk), MPTCP_MIB_MPJOINSYNACKNOMPJOIN);
+A socket that was connected, then disconnected with connect(AF_UNSPEC), has
+unhashed_state set to e.g. TCP_ESTABLISHED. If listen() is then called on it,
+inet_csk_listen_start() in net/ipv4/inet_connection_sock.c publishes
+TCP_LISTEN before the transition is refused:
 
-[Severity: Low]
-This is a pre-existing issue and was not introduced by this patch, but could
-the description of this counter be extended to cover the case where no SYN/ACK
-was received?
+	inet_sk_state_store(sk, TCP_LISTEN);
+	err = sk->sk_prot->get_port(sk, inet->inet_num);
+	if (!err) {
+		...
+		err = sk->sk_prot->hash(sk);
 
-net/mptcp/mib.h has:
+The refusal only comes later, from inet_hash() in net/ipv4/inet_hashtables.c:
 
-	MPTCP_MIB_MPJOINSYNACKNOMPJOIN,	/* MP_RST: missing MP_JOIN in SYN/ACK */
+	if (unlikely(inet_csk(sk)->unhashed_state &&
+		     inet_csk(sk)->unhashed_state != TCP_LISTEN))
+		return -EINVAL;
 
-and the comment in mptcp_join.sh says:
+The state then goes back to TCP_CLOSE, and unhashed_state is not modified.
 
-	# availability.  Fixed namespaces: the *SynAck* one fires on the
-	# client receiving the SYN/ACK, the others on the server.
+With server Fast Open enabled, could this sequence happen?
 
-The increments in subflow_state_change() and check_fully_established() can
-both fire after a crossed SYN. Someone reading MPJoinSynAckNoMPJoin in nstat
-could then conclude that MP_JOIN was stripped from a SYN/ACK.
+CPU0
+tcp_v4_rcv()
+    finds sk in the ehash for a SYN, takes a reference
 
-The counter was already incremented in this case before the patch: after a
-crossed SYN, the first packet handled by tcp_rcv_established() reaches
-subflow_finish_connect() via sk_rx_dst_set(), and no MP_JOIN SYN/ACK option
-is found there.
+CPU1
+connect(AF_UNSPEC)
+    unhashed_state = TCP_ESTABLISHED
+listen()
+    inet_csk_listen_start()
+        sk_state = TCP_LISTEN
 
-The notes below the commit message also mention that no SYN-ACK with MP_JOIN
-has been processed here, so this is only about the wording of the two
-comments.
+CPU0
+    sees sk->sk_state == TCP_LISTEN
+    tcp_v4_do_rcv(), without the socket lock
+        tcp_conn_request()
+            tcp_try_fastopen()
+                tcp_v4_syn_recv_sock()
+                    inet_csk_clone_lock()
 
-> +		subflow->reset_reason = MPTCP_RST_EMPTCP;
-> +		mptcp_subflow_reset(sk);
-> +		return;
-> +	}
+CPU1
+        inet_hash() returns -EINVAL
+        sk_state = TCP_CLOSE
+setsockopt(TCP_ULP, "espintcp")
+    neither state is TCP_LISTEN, so the ULP is accepted
+    espintcp_init_sk() runs while CPU0 is still cloning sk
+
+inet_csk_listen_stop() drains the accept queue on the listen() error path, but
+it doesn't appear to wait for a clone in progress.
+
+A request socket created during one such transient listen(), and completed by
+an ACK through tcp_check_req() during another one, looks like a second route
+that does not need Fast Open.
+
+Would this lead to the two failures described in the commit message? Those are
+the NULL clone call in inet_clone_ulp(), or a child inheriting icsk_ulp_data
+and espintcp_destruct() without the ops, then freeing the context still used
+by the parent.
+
+This comes from reading the code and has not been reproduced. The window looks
+narrow, but no lock, grace period or state check seems to exclude it.
+
+Could inet_csk_listen_start() refuse a socket with a non-zero unhashed_state
+other than TCP_LISTEN before calling inet_sk_state_store(sk, TCP_LISTEN)?
+tcp_v4_connect() already has a similar early check for the opposite
+transition.
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261228-mptcp-cmason-fixes-extract1-v4-0-de3bfa0879d9%40kernel.org
