@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798655770;
-	b=eee+PT37inYISqg2V4d6cIY7Z2x6t+MnVKJb6te7eln9PalGw7ZSKvLvWmrxBTZr3cyQ
-	 B1fN7/DfzSGM1Ul1lI/3jR6cONMIPXWUXW6IjSa/wSan50Pr0LQMrkfHCSqGYltSzCLCS
-	 mN+X+/1hnBzNmMuNM82S9xrJJH6L0LlqNC5lMvhdxt0MJKmLMZqkhVKlT+CwIi2erC0AN
-	 vw2OIXogEz8uth+kilyS3QN1Zyvctgx6mMbO8zTXzh5JmZm6VpbFoIrY5TYaKVNDLRn9z
-	 5izqoTkR2WwrlxpWCMKKDkOVJ5ciMVc5EU85Um97OBSHYq1ZSuyqZWqXB3WhglsyFUQ==
+	t=1798655771;
+	b=e5VxPcAgrTCzZtcIzOyN2iwsTGgCzRGQZ/qhjmcXgPUzM+5stpQehpKVAeOGYui7QepG
+	 fSRniRwEz7ETzRRqB3ek0LhtW7zQ5u71w6eXtGRdikZh64rsUTVR59FF8Hylv5Ut6/LTs
+	 qiEypb1XBKKg+VP4blmjLADejrZVmPOKy8fpWx108bmQi/HLuieh20n0pnOlXlgZxaJpx
+	 Foe/2ejrZqxzyBAUHb5Oiv2SjenJUG8farou62/D0Mvb3B7p+JbCj0no19B6B2FNsdJ9D
+	 jPUn8pMgLC3jJZKGp4/c2sT95O6PvCL6R/6PFfnu/mpx9vmumC95STlWdksKCP8P8YQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798655770;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798655771;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=1XMkqEmTiv6TIuPEccMGTZFTdqykgoPtfa3xBXfoQ5s=;
-	b=Ip7dYmKNt+MnXYGlZ1cg2os95mPguUtYSr0lrLV6MLSUeB80BQKPvVTC/x5u3bcT4D4q
-	 RIVC5bNYh07MBrEbokKLfX0axgq2ZLl8CKsuPYM8ybayxX/+R+xEAwPFAb4MeP7nB434b
-	 m5cxWLIRYtp18oJEXDKh97X3ra6HW478bvTrFjOkHjBBEV+0XLQlIKKqJmKxKIk8K3gZw
-	 uc5rMNtZeOtK4ruXHRFCZmSM+VOwODRWPd2ydWCIuxJLfnmMmsC00HK+F7cX5ltiaou1Q
-	 FUu8GAYBdtIB5xAGxTaogi9CAHhc2XN8w6dN6MCKd6b+OmTgrFEISwYNcURcsZLHVyQ==
+	bh=Jg/l8gb4ZP0fcpdwdr7TO7wQeSY8FPgeg69PMxTmXhk=;
+	b=r0xb55v2vKWCiT1eOE+GzeNVv8owsQoC+3CP6dNXnPgDxdKzeYfh9J0Ge/d7pdsbhU6I
+	 lC0T+LeYDKzLGU0CJRvWXowiYQwZsqkHVBKij05o3PvALUPwjE88RAM0HZasyp60p1WhU
+	 G2I9rgQzzYm8Q9OmROyCliORIKmrFfEGQKjkyXr3ir6lWOEUyHnCPRI9DACs/Eie45YaE
+	 LiBqm79UOCiNGMCozvSmjSpK5sLvkoYsAQmiykZHq7dWslu6u2tMjmmrdyIzN7H8Yhp6s
+	 dqjvsFjIkKJ95I/60BvBpsicd4AQgMtb2hJRwVmy07+DGLbb2AXXpkGI+nROU4+Wx5A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UPI8TMmg;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="T8/9rBmB";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44E8A606A31F
-	for <mptcp@lists.linux.dev>; Wed, 30 Dec 2026 18:36:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6089B606A31F
+	for <mptcp@lists.linux.dev>; Wed, 30 Dec 2026 18:36:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UPI8TMmg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 671CD1F000CE;
-	Wed, 30 Dec 2026 18:36:09 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T8/9rBmB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 822791F000C2;
+	Wed, 30 Dec 2026 18:36:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798655770;
-	bh=1XMkqEmTiv6TIuPEccMGTZFTdqykgoPtfa3xBXfoQ5s=;
+	s=k20260515; t=1798655771;
+	bh=Jg/l8gb4ZP0fcpdwdr7TO7wQeSY8FPgeg69PMxTmXhk=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=UPI8TMmg3Y9G49KUaw46L3ZChvKneTJNtmoBKlphas67l2dNvVpqYe44p8yzsrNyZ
-	 w0NLQmqQfa4LhooWXxMyWZn1SQTBXHZmpi24Wx35hqv+I2c3nzTh3m4QBrsH5xQufE
-	 T20NwJLMaRRScCOU2cczIAZVyqQx/di6GjCMN1i2wEzWaDazckWDwmEYib1KSiqr4P
-	 Z/31ij/RvbPQjezqPFSFrU2au8Jb7QEldoa7tody/x1XFrciSNW4OvAKiZEsfd3YKB
-	 /aGvzMV2SFLcb+peujvyjXc96xRiidHUrGyN6+o9yNvl6IwLheS7YVhmJ+IkJSSp8V
-	 CWs5rI8NTinXg==
+	b=T8/9rBmBl6gsfy/mqCpXMuBK+uATcJr/gcV9YT8i+FZNvBTk18CyZZe9be0W1V7IO
+	 QO0K1PIQpyMTlm1snJH5Sw7Xz3Xk0tW9dRmCrlnAHT2KUBw+bKlABLroL0EpvxDbU/
+	 gw/t/Vp6kzKblo2KkYzcS0q9SywVkYrhaL+zeRDnzlpn+83H7Qzi9eIiXIY1YbQeCR
+	 yk6MaHgAJ2dDHU4P0Ap0TCCTgFtq3gU1vL9ZwHBzgN5D2ejl62I5UysxigazbCyTg7
+	 +dc2RI4fMy1yKIn/o1X898zdi28tGxRzMoxs3aWZrupaoqvG8CoDYPw6y5I6Bg7VKf
+	 kfSZscop9Xpaw==
 From: "Matthieu Baerts (NGI0)" <matttbe@kernel.org>
-Date: Wed, 30 Dec 2026 19:35:41 +0100
-Subject: [PATCH mptcp-next v9 12/13] mptcp: subflow: split
- subflow_check_req()
+Date: Wed, 30 Dec 2026 19:35:42 +0100
+Subject: [PATCH mptcp-next v9 13/13] mptcp: pm: kernel: skip not fully
+ established msk
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -55,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261230-mptcp-reset-mpj-early-v9-12-1d4dd1835388@kernel.org>
+Message-Id: <20261230-mptcp-reset-mpj-early-v9-13-1d4dd1835388@kernel.org>
 References: <20261230-mptcp-reset-mpj-early-v9-0-1d4dd1835388@kernel.org>
 In-Reply-To: <20261230-mptcp-reset-mpj-early-v9-0-1d4dd1835388@kernel.org>
 To: MPTCP Linux <mptcp@lists.linux.dev>
@@ -63,283 +63,153 @@ Cc: Chenguang Zhao <chenguang.zhao@linux.dev>,
  Gang Yan <gang.yan@linux.dev>, 
  "Matthieu Baerts (NGI0)" <matttbe@kernel.org>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=9067; i=matttbe@kernel.org;
- h=from:subject:message-id; bh=UkYAgrkHErTqF+RBPy/+DHP2cSVEtvlEAvm8gKSCAZ4=;
- b=owGbwMvMwCVWo/Th0Gd3rumMp9WSGLJN/blKTsrOUzzsk/1NlVHw6SqWFfdcrtusEBGZ62xnG
- 9fnkvyuo5SFQYyLQVZMkUW6LTJ/5vMq3hIvPwuYOaxMIEMYuDgFYCLuDowMe2K4Dq2xu7iZd9oN
- nszCTr7pa1xfXT8WVRY+j1lR8fWxcIZ/ult/PFBhiczJXHL7/S9394lvRM5tUDt8dO9TbjmhgNn
- qDAA=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=6139; i=matttbe@kernel.org;
+ h=from:subject:message-id; bh=eBbXqrOOGiTvfXLkhy8Ipb4fSZ7f2cGBi/6gZrouYiU=;
+ b=owGbwMvMwCVWo/Th0Gd3rumMp9WSGLJN/bnf+O4LmOR/IezkUZ7Tui2lHz3nTtnrsXLn9MzbK
+ 9oD1q//21HKwiDGxSArpsgi3RaZP/N5FW+Jl58FzBxWJpAhDFycAjARcy5Ghq4QnxufqvijbXt2
+ BLoKt8zv/MgvtCpxaZSFnf/9DS7LuBj+JweEzIl8mrXviWiJdtNll88LomJ0dgRtMZ7rmvX1w9I
+ IRgA=
 X-Developer-Key: i=matttbe@kernel.org; a=openpgp;
  fpr=E8CB85F76877057A6E27F77AF6B7824F4269A073
 
-subflow_check_req() is quite long, and hard to read: move the code
-handling the MP_CAPABLE and the MP_JOIN to two dedicated helpers.
+When iterating over each MPTCP connection after having removed MPTCP
+endpoints, or changed their flags, there is no need to operate on
+connections that are not fully established: not ready yet, or after a
+fallback to TCP.
 
-subflow_token_join_request() is no longer needed: it was now only
-looking for the token.
+We can then safely skip those, as it was already done when adding new
+endpoints: no endpoints are marked as used before the connection is
+fully established, and they are then all looked at, e.g. to send an
+MP_PRIO if the one used by the initial subflow is now a backup one.
 
-This is a pure refactoring, no behavioural changes intended.
+In this case, the lock is not needed, except if the PM was not going to
+look at the endpoints, because there were none to use when the
+connection was created: this has to be changed with the lock, not to
+miss anything. The memory barrier is there for the same reason: a
+connection becoming fully established at the same time has to look at
+the modified endpoints.
+
+After a fallback, a pending ADD_ADDR retransmission is no longer
+cancelled when removing the endpoint, but it is now stopped by its timer
+in this case.
+
+When removing the ID 0 endpoint, the initial subflow of a connection not
+fully established yet is then no longer closed, nor later. Such
+connections are usually fully established once data have been exchanged.
+After a fallback, the connection is no longer closed either when
+removing the ID 0 endpoint, or the one used by the initial subflow, or
+when changing its fullmesh flag, as with plain TCP connections.
+
+Note that the connection state is not checked: it might still be
+interesting to do some signalling while the connection is half closed.
 
 Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
 ---
-v9: rebased on top of the previous patches: the msk is now only released
-    in the destructor in case of errors, also before this patch.
-v8: more accurate comments. (Clashiko)
-v3: keep the original order of the checks. (Clashiko)
-v2: new. (Paolo)
+v9:
+ - The endpoints are now looked at once fully established: the change of
+   the backup flag could be lost before. (Clashiko, Sashiko)
+ - The lockless check is now only used when this is already planned, and
+   with a memory barrier. If not, this is done with the lock. (Clashiko,
+   Sashiko)
+ - Now the last patch, only modifying the helper added by the fix.
+ - Note (Sashiko): the barrier in schedule_work() is also there if the
+   work is already queued: test_and_set_bit() is always fully ordered.
+v8:
+ - Commit message: also mention the fullmesh flag. (Clashiko)
+ - Note (Clashiko, Sashiko): same as before for the lockless check, and
+   the changes done just before being fully established.
+ - Note (Clashiko): a stale mpc_endpoint_id after a disconnect is fixed
+   by "mptcp: pm: reset MPC endpoint ID on disconnect", in another
+   series.
+v7:
+ - Commit message: the pending ADD_ADDR after a fallback is now handled
+   by the new patch 2. (Clashiko)
+ - Note (Clashiko): same as before for the lockless check without memory
+   barrier: only for a connection becoming fully established at the same
+   time, harmless, and not worth an extra barrier or lock.
+v6:
+ - Commit message: why the lockless check, without memory barrier, is
+   OK. (Clashiko)
+ - Note (Sashiko): the case of a disconnect just after this check is
+   handled by the next patch.
+v5:
+ - Commit message: no endpoints marked as used before being fully
+   established (thanks to the new patch 1), the ID 0 removal is not
+   done later, and the pending ADD_ADDR after a fallback. (Clashiko)
+ - Note (Clashiko): same as in v4 for the lockless check.
+ - Commit message: after a fallback, the connection is no longer closed
+   when removing the ID 0 endpoint, and the ADD_ADDR timer is only
+   stopped at the close.
+v4:
+ - Mention the ID 0 endpoint removal case. (Paolo)
+ - Note (Sashiko, Clashiko): the same applies to an ADD_ADDR received
+   out of order before, and to the lockless check done without barrier:
+   this window can only be slightly extended, as when adding endpoints.
+   Not worth an extra lock.
+v3:
+ - Keep the fully_established check when adding endpoints: the
+   mpc_endpoint_id still needs to be updated for half closed
+   connections. (Clashiko)
+ - Reword the title and the commit message accordingly. (Clashiko)
+ - Note: as when adding endpoints, the changes done during the short
+   window before a connection is fully established are not applied to
+   it, even later on: rare, and only for this connection.
+v2: don't check the connection state, except for new subflow/ADD_ADDR.
 ---
- net/mptcp/subflow.c | 213 ++++++++++++++++++++++++++++------------------------
- 1 file changed, 113 insertions(+), 100 deletions(-)
+ net/mptcp/pm_kernel.c | 19 ++++++++++++-------
+ 1 file changed, 12 insertions(+), 7 deletions(-)
 
-diff --git a/net/mptcp/subflow.c b/net/mptcp/subflow.c
-index bd44243f99be..5323713d9085 100644
---- a/net/mptcp/subflow.c
-+++ b/net/mptcp/subflow.c
-@@ -113,7 +113,7 @@ static bool mptcp_subflows_allowed(const struct mptcp_sock *msk)
- 					    mptcp_pm_get_limit_extra_subflows(msk);
- }
+diff --git a/net/mptcp/pm_kernel.c b/net/mptcp/pm_kernel.c
+index e6fbf1e0d93b..652e4cc00fb5 100644
+--- a/net/mptcp/pm_kernel.c
++++ b/net/mptcp/pm_kernel.c
+@@ -1020,11 +1020,20 @@ static bool mptcp_pm_nl_lock_sock(struct mptcp_sock *msk)
+ 	struct sock *sk = (struct sock *)msk;
+ 	u32 token = READ_ONCE(msk->token);
  
--/* validate received token and create truncated hmac and nonce for SYN-ACK */
-+/* create truncated hmac and nonce for SYN-ACK */
- static void subflow_req_create_thmac(struct mptcp_subflow_request_sock *subflow_req)
- {
- 	struct mptcp_sock *msk = subflow_req->msk;
-@@ -129,20 +129,6 @@ static void subflow_req_create_thmac(struct mptcp_subflow_request_sock *subflow_
- 	subflow_req->thmac = get_unaligned_be64(hmac);
- }
+-	if (!mptcp_pm_is_kernel(msk))
++	if (!mptcp_pm_is_kernel(msk) || __mptcp_check_fallback(msk))
++		return false;
++
++	/* The endpoints will already be looked at once fully established: the
++	 * barrier pairs with the implied one in schedule_work()
++	 */
++	smp_mb();
++	if (!READ_ONCE(msk->fully_established) &&
++	    READ_ONCE(msk->pm.work_pending))
+ 		return false;
  
--static struct mptcp_sock *subflow_token_join_request(struct request_sock *req)
--{
--	struct mptcp_subflow_request_sock *subflow_req = mptcp_subflow_rsk(req);
--	struct mptcp_sock *msk;
--
--	msk = mptcp_token_get_sock(sock_net(req_to_sk(req)), subflow_req->token);
--	if (!msk) {
--		SUBFLOW_REQ_INC_STATS(req, MPTCP_MIB_JOINNOTOKEN);
--		return NULL;
--	}
--
--	return msk;
--}
--
- static void subflow_init_req(struct request_sock *req, const struct sock *sk_listener)
- {
- 	struct mptcp_subflow_request_sock *subflow_req = mptcp_subflow_rsk(req);
-@@ -180,10 +166,113 @@ static int subflow_reset_req_endp(struct request_sock *req, struct sk_buff *skb)
- 	return -EPERM;
- }
+ 	lock_sock(sk);
+-	if (token && token == msk->token && mptcp_pm_is_kernel(msk))
++	if (token && token == msk->token && mptcp_pm_is_kernel(msk) &&
++	    !mptcp_pm_nl_too_early(msk))
+ 		return true;
  
-+static int subflow_check_req_mp_join(struct request_sock *req,
-+				     const struct sock *sk_listener,
-+				     struct sk_buff *skb,
-+				     struct mptcp_options_received *mp_opt)
-+{
-+	struct mptcp_subflow_request_sock *subflow_req = mptcp_subflow_rsk(req);
-+	int local_id;
-+
-+	subflow_req->ssn_offset = TCP_SKB_CB(skb)->seq;
-+	subflow_req->mp_join = 1;
-+	subflow_req->backup = mp_opt->backup;
-+	subflow_req->remote_id = mp_opt->join_id;
-+	subflow_req->token = mp_opt->token;
-+	subflow_req->remote_nonce = mp_opt->nonce;
-+	/* Released in subflow_req_destructor(), or moved to the new subflow */
-+	subflow_req->msk = mptcp_token_get_sock(sock_net(req_to_sk(req)),
-+						subflow_req->token);
-+
-+	/* Can't fall back to TCP in this case. */
-+	if (!subflow_req->msk) {
-+		SUBFLOW_REQ_INC_STATS(req, MPTCP_MIB_JOINNOTOKEN);
-+		subflow_add_reset_reason(skb, MPTCP_RST_EMPTCP);
-+		return -EPERM;
-+	}
-+
-+	if (!mptcp_subflows_allowed(subflow_req->msk)) {
-+		SUBFLOW_REQ_INC_STATS(req, MPTCP_MIB_MPJOINDISALLOWED);
-+		subflow_add_reset_reason(skb, MPTCP_RST_EPROHIBIT);
-+		return -EPERM;
-+	}
-+
-+	if (subflow_use_different_sport(subflow_req->msk, sk_listener)) {
-+		pr_debug("syn inet_sport=%d %d\n",
-+			 ntohs(inet_sk(sk_listener)->inet_sport),
-+			 ntohs(inet_sk((struct sock *)subflow_req->msk)->inet_sport));
-+		if (!mptcp_pm_announced_has_ssk(subflow_req->msk, sk_listener)) {
-+			SUBFLOW_REQ_INC_STATS(req, MPTCP_MIB_MISMATCHPORTSYNRX);
-+			subflow_add_reset_reason(skb, MPTCP_RST_EPROHIBIT);
-+			return -EPERM;
-+		}
-+		SUBFLOW_REQ_INC_STATS(req, MPTCP_MIB_JOINPORTSYNRX);
-+	}
-+
-+	local_id = mptcp_pm_get_local_id(subflow_req->msk,
-+					 (struct sock_common *)req);
-+	if (local_id < 0) {
-+		SUBFLOW_REQ_INC_STATS(req, MPTCP_MIB_MPJOINNOIDFOUND);
-+		subflow_add_reset_reason(skb, MPTCP_RST_EMPTCP);
-+		return -EPERM;
-+	}
-+	subflow_req->local_id = local_id;
-+	subflow_req->request_bkup = mptcp_pm_is_backup(subflow_req->msk,
-+						       (struct sock_common *)req);
-+
-+	subflow_req_create_thmac(subflow_req);
-+
-+	if (unlikely(req->syncookie))
-+		subflow_init_req_cookie_join_save(subflow_req, skb);
-+
-+	pr_debug("token=%u, remote_nonce=%u msk=%p\n", subflow_req->token,
-+		 subflow_req->remote_nonce, subflow_req->msk);
-+
-+	return 0;
-+}
-+
-+static int subflow_check_req_mp_capable(struct request_sock *req,
-+					struct sk_buff *skb)
-+{
-+	struct mptcp_subflow_request_sock *subflow_req = mptcp_subflow_rsk(req);
-+	int err, retries = MPTCP_TOKEN_MAX_RETRIES;
-+
-+	subflow_req->ssn_offset = TCP_SKB_CB(skb)->seq;
-+again:
-+	do {
-+		get_random_bytes(&subflow_req->local_key,
-+				 sizeof(subflow_req->local_key));
-+	} while (subflow_req->local_key == 0);
-+
-+	if (unlikely(req->syncookie)) {
-+		mptcp_crypto_key_sha(subflow_req->local_key,
-+				     &subflow_req->token,
-+				     &subflow_req->idsn);
-+		if (mptcp_token_busy(subflow_req->token)) {
-+			if (retries-- > 0)
-+				goto again;
-+			SUBFLOW_REQ_INC_STATS(req, MPTCP_MIB_TOKENFALLBACKINIT);
-+		} else {
-+			subflow_req->mp_capable = 1;
-+		}
-+		return 0;
-+	}
-+
-+	err = mptcp_token_new_request(req);
-+	if (err == 0)
-+		subflow_req->mp_capable = 1;
-+	else if (retries-- > 0)
-+		goto again;
-+	else
-+		SUBFLOW_REQ_INC_STATS(req, MPTCP_MIB_TOKENFALLBACKINIT);
-+
-+	return 0;
-+}
-+
- /* Init mptcp request socket.
-  *
-- * Returns an error code if a JOIN has failed and a TCP reset
-- * should be sent.
-+ * Returns an error code if the request has to be rejected, e.g. a JOIN has
-+ * failed, and a TCP reset should be sent.
-  */
- static int subflow_check_req(struct request_sock *req,
- 			     const struct sock *sk_listener,
-@@ -225,91 +314,15 @@ static int subflow_check_req(struct request_sock *req,
- 		return subflow_reset_req_endp(req, skb);
- 	}
+ 	release_sock(sk);
+@@ -1041,22 +1050,18 @@ static int mptcp_nl_add_subflow_or_signal_addr(struct net *net,
+ 		struct sock *sk = (struct sock *)msk;
+ 		struct mptcp_addr_info mpc_addr;
  
--	if (opt_mp_capable && listener->request_mptcp) {
--		int err, retries = MPTCP_TOKEN_MAX_RETRIES;
-+	if (!listener->request_mptcp)
-+		return 0;
+-		if (__mptcp_check_fallback(msk) || !mptcp_pm_nl_lock_sock(msk))
++		if (!mptcp_pm_nl_lock_sock(msk))
+ 			goto next;
  
--		subflow_req->ssn_offset = TCP_SKB_CB(skb)->seq;
--again:
--		do {
--			get_random_bytes(&subflow_req->local_key, sizeof(subflow_req->local_key));
--		} while (subflow_req->local_key == 0);
-+	if (opt_mp_capable)
-+		return subflow_check_req_mp_capable(req, skb);
+ 		/* if the endp linked to the init sf is re-added with a != ID */
+ 		mptcp_local_address((struct sock_common *)msk, &mpc_addr);
+ 		mpc_addr.port = 0; /* entries for ID0 don't have a port */
  
--		if (unlikely(req->syncookie)) {
--			mptcp_crypto_key_sha(subflow_req->local_key,
--					     &subflow_req->token,
--					     &subflow_req->idsn);
--			if (mptcp_token_busy(subflow_req->token)) {
--				if (retries-- > 0)
--					goto again;
--				SUBFLOW_REQ_INC_STATS(req, MPTCP_MIB_TOKENFALLBACKINIT);
--			} else {
--				subflow_req->mp_capable = 1;
--			}
--			return 0;
--		}
+-		if (mptcp_pm_nl_too_early(msk))
+-			goto unlock;
 -
--		err = mptcp_token_new_request(req);
--		if (err == 0)
--			subflow_req->mp_capable = 1;
--		else if (retries-- > 0)
--			goto again;
--		else
--			SUBFLOW_REQ_INC_STATS(req, MPTCP_MIB_TOKENFALLBACKINIT);
--
--	} else if (opt_mp_join && listener->request_mptcp) {
--		int local_id;
--
--		subflow_req->ssn_offset = TCP_SKB_CB(skb)->seq;
--		subflow_req->mp_join = 1;
--		subflow_req->backup = mp_opt.backup;
--		subflow_req->remote_id = mp_opt.join_id;
--		subflow_req->token = mp_opt.token;
--		subflow_req->remote_nonce = mp_opt.nonce;
--		subflow_req->msk = subflow_token_join_request(req);
--
--		/* Can't fall back to TCP in this case. */
--		if (!subflow_req->msk) {
--			subflow_add_reset_reason(skb, MPTCP_RST_EMPTCP);
--			return -EPERM;
--		}
--
--		if (!mptcp_subflows_allowed(subflow_req->msk)) {
--			SUBFLOW_REQ_INC_STATS(req, MPTCP_MIB_MPJOINDISALLOWED);
--			subflow_add_reset_reason(skb, MPTCP_RST_EPROHIBIT);
--			return -EPERM;
--		}
--
--		if (subflow_use_different_sport(subflow_req->msk, sk_listener)) {
--			pr_debug("syn inet_sport=%d %d\n",
--				 ntohs(inet_sk(sk_listener)->inet_sport),
--				 ntohs(inet_sk((struct sock *)subflow_req->msk)->inet_sport));
--			if (!mptcp_pm_announced_has_ssk(subflow_req->msk, sk_listener)) {
--				SUBFLOW_REQ_INC_STATS(req, MPTCP_MIB_MISMATCHPORTSYNRX);
--				subflow_add_reset_reason(skb, MPTCP_RST_EPROHIBIT);
--				return -EPERM;
--			}
--			SUBFLOW_REQ_INC_STATS(req, MPTCP_MIB_JOINPORTSYNRX);
--		}
--
--		local_id = mptcp_pm_get_local_id(subflow_req->msk,
--						 (struct sock_common *)req);
--		if (local_id < 0) {
--			SUBFLOW_REQ_INC_STATS(req, MPTCP_MIB_MPJOINNOIDFOUND);
--			subflow_add_reset_reason(skb, MPTCP_RST_EMPTCP);
--			return -EPERM;
--		}
--		subflow_req->local_id = local_id;
--		subflow_req->request_bkup = mptcp_pm_is_backup(subflow_req->msk,
--							       (struct sock_common *)req);
--
--		subflow_req_create_thmac(subflow_req);
--
--		if (unlikely(req->syncookie))
--			subflow_init_req_cookie_join_save(subflow_req, skb);
--
--		pr_debug("token=%u, remote_nonce=%u msk=%p\n", subflow_req->token,
--			 subflow_req->remote_nonce, subflow_req->msk);
--	}
-+	if (opt_mp_join)
-+		return subflow_check_req_mp_join(req, sk_listener, skb,
-+						 &mp_opt);
+ 		spin_lock_bh(&msk->pm.lock);
+ 		if (mptcp_addresses_equal(addr, &mpc_addr, addr->port))
+ 			msk->mpc_endpoint_id = addr->id;
+ 		mptcp_pm_create_subflow_or_signal_addr(msk);
+ 		spin_unlock_bh(&msk->pm.lock);
+-unlock:
+ 		release_sock(sk);
  
- 	return 0;
- }
+ next:
 
 -- 
 2.55.0
