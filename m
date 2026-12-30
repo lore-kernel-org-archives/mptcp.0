@@ -1,49 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798655771;
-	b=e5VxPcAgrTCzZtcIzOyN2iwsTGgCzRGQZ/qhjmcXgPUzM+5stpQehpKVAeOGYui7QepG
-	 fSRniRwEz7ETzRRqB3ek0LhtW7zQ5u71w6eXtGRdikZh64rsUTVR59FF8Hylv5Ut6/LTs
-	 qiEypb1XBKKg+VP4blmjLADejrZVmPOKy8fpWx108bmQi/HLuieh20n0pnOlXlgZxaJpx
-	 Foe/2ejrZqxzyBAUHb5Oiv2SjenJUG8farou62/D0Mvb3B7p+JbCj0no19B6B2FNsdJ9D
-	 jPUn8pMgLC3jJZKGp4/c2sT95O6PvCL6R/6PFfnu/mpx9vmumC95STlWdksKCP8P8YQ==
+	t=1798656589;
+	b=RebnHcQKaUn73gAHbLZ4EZSS7dMbs5njIpDyWWu/34uX7S8keJ2bl43HkY/1P9nNv/h8
+	 yo3HMWTsgiFJcLTo4C+vWbqwPaeF30AS9TNjzP+Pou+CnQVmahOgGRdFAjU/AEnw/eris
+	 CgQgqIMnklxg125GNMOTcne8FcbmgBb/4Rtv8inpwF/AP7x4IiG9wfZ1fl2GXzMkMc3Yv
+	 tQTrRaJ5HAKpeEk+epxJstEU7g/hokEV0tFZMfRvFU2l9jzavr1pN+n/l1XOdCCmHW1+m
+	 Ii6ZhDU7ZrJ4bhTKr+/bTwNDOb5YnD7babOCnJq3P2gVBiVdQLuyssQsy9X2Nc4FDXA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798655771;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=Jg/l8gb4ZP0fcpdwdr7TO7wQeSY8FPgeg69PMxTmXhk=;
-	b=r0xb55v2vKWCiT1eOE+GzeNVv8owsQoC+3CP6dNXnPgDxdKzeYfh9J0Ge/d7pdsbhU6I
-	 lC0T+LeYDKzLGU0CJRvWXowiYQwZsqkHVBKij05o3PvALUPwjE88RAM0HZasyp60p1WhU
-	 G2I9rgQzzYm8Q9OmROyCliORIKmrFfEGQKjkyXr3ir6lWOEUyHnCPRI9DACs/Eie45YaE
-	 LiBqm79UOCiNGMCozvSmjSpK5sLvkoYsAQmiykZHq7dWslu6u2tMjmmrdyIzN7H8Yhp6s
-	 dqjvsFjIkKJ95I/60BvBpsicd4AQgMtb2hJRwVmy07+DGLbb2AXXpkGI+nROU4+Wx5A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798656589;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=Xeh9YlH4u1YGCfxS6YKb+SEGrUrz0mp0xFGTh/Eu2u0=;
+	b=VCzq5ZbKaLeMOw6T6MHg/7milSpSN/VpElLPGEpT4hb2zC/3jTgDSIA7qkHszXDNDI+I
+	 lDCjO7Z96W562qvm35agBbzH7FZcp+7Jp4eiowwjeboHV6nKfkQM9xiFUB4mPXciHUD5u
+	 hC8bmfu7RmngS1ezCiCGJCpCHleh10WN8T+tItw2jnbCd013P4oLr19JRMdN9GNKGXoLL
+	 m3JDBeIS22ZYehK2Ode6rjC75En5IqKXeNAzZNDHXU1a3+snj24QZB6adxzU///8NCRvm
+	 VnEi6ULhtqgNKH405/V+s87JMc1Fbd/17S0Z71d85x+2hWPQGbUugDOmpT+Fj5e0gxg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="T8/9rBmB";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gw7iYQse;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6089B606A31F
-	for <mptcp@lists.linux.dev>; Wed, 30 Dec 2026 18:36:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2F25606A31F
+	for <mptcp@lists.linux.dev>; Wed, 30 Dec 2026 18:49:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T8/9rBmB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 822791F000C2;
-	Wed, 30 Dec 2026 18:36:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gw7iYQse
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9D6491F000DB;
+	Wed, 30 Dec 2026 18:49:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798655771;
-	bh=Jg/l8gb4ZP0fcpdwdr7TO7wQeSY8FPgeg69PMxTmXhk=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=T8/9rBmBl6gsfy/mqCpXMuBK+uATcJr/gcV9YT8i+FZNvBTk18CyZZe9be0W1V7IO
-	 QO0K1PIQpyMTlm1snJH5Sw7Xz3Xk0tW9dRmCrlnAHT2KUBw+bKlABLroL0EpvxDbU/
-	 gw/t/Vp6kzKblo2KkYzcS0q9SywVkYrhaL+zeRDnzlpn+83H7Qzi9eIiXIY1YbQeCR
-	 yk6MaHgAJ2dDHU4P0Ap0TCCTgFtq3gU1vL9ZwHBzgN5D2ejl62I5UysxigazbCyTg7
-	 +dc2RI4fMy1yKIn/o1X898zdi28tGxRzMoxs3aWZrupaoqvG8CoDYPw6y5I6Bg7VKf
-	 kfSZscop9Xpaw==
-From: "Matthieu Baerts (NGI0)" <matttbe@kernel.org>
-Date: Wed, 30 Dec 2026 19:35:42 +0100
-Subject: [PATCH mptcp-next v9 13/13] mptcp: pm: kernel: skip not fully
- established msk
+	s=k20260515; t=1798656589;
+	bh=Xeh9YlH4u1YGCfxS6YKb+SEGrUrz0mp0xFGTh/Eu2u0=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=Gw7iYQseBpNKorGrLx/I8K/w3+IHZv4CobrbQ7oUSCKJcsj9YwfdxLiA65GpsTzB1
+	 jF9UYuMp7C9bGBu/ugI3aEek7TsMxVuXuSEDLKpdTrMEbAfz8xCzhEx+W1ztQhGQWB
+	 81iusyhcq/rs2Uvf4Dr806KqR/dwJubmokNo2qT8ojQIj3ec5RFxuKV/D6vCOCuDPe
+	 o6MNkEWBmj3r2jA0GoYMM06qW/PCdX6v2FzFvjdPoEAG2fuTIHN4QVykpvjt3qV8sz
+	 Cv+iE69B7wwFIHv4qJMFlRmzONfweAY8rnBajN/eEQHmLl1UIWMBwwdYKZ//1VLRj8
+	 ADsPY3dqpvoiA==
+Message-ID: <sashiko-outbox-293211@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH mptcp-next v9 06/13] mptcp: pm: kernel: use endp added
+ before fully estab
+Reply-To: sashiko-reviews@lists.linux.dev
+To: =?utf-8?b?TWF0dGhpZXUgQmFlcnRzIChOR0kwKQ==?= <matttbe@kernel.org>, "MPTCP
+ Linux" <mptcp@lists.linux.dev>
+In-Reply-To: <20261230-mptcp-reset-mpj-early-v9-6-1d4dd1835388@kernel.org>
+References: <20261230-mptcp-reset-mpj-early-v9-0-1d4dd1835388@kernel.org>
+ <20261230-mptcp-reset-mpj-early-v9-6-1d4dd1835388@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -53,164 +61,136 @@ List-Unsubscribe: <mailto:mptcp+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261230-mptcp-reset-mpj-early-v9-13-1d4dd1835388@kernel.org>
-References: <20261230-mptcp-reset-mpj-early-v9-0-1d4dd1835388@kernel.org>
-In-Reply-To: <20261230-mptcp-reset-mpj-early-v9-0-1d4dd1835388@kernel.org>
-To: MPTCP Linux <mptcp@lists.linux.dev>
-Cc: Chenguang Zhao <chenguang.zhao@linux.dev>, 
- Gang Yan <gang.yan@linux.dev>, 
- "Matthieu Baerts (NGI0)" <matttbe@kernel.org>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=6139; i=matttbe@kernel.org;
- h=from:subject:message-id; bh=eBbXqrOOGiTvfXLkhy8Ipb4fSZ7f2cGBi/6gZrouYiU=;
- b=owGbwMvMwCVWo/Th0Gd3rumMp9WSGLJN/bnf+O4LmOR/IezkUZ7Tui2lHz3nTtnrsXLn9MzbK
- 9oD1q//21HKwiDGxSArpsgi3RaZP/N5FW+Jl58FzBxWJpAhDFycAjARcy5Ghq4QnxufqvijbXt2
- BLoKt8zv/MgvtCpxaZSFnf/9DS7LuBj+JweEzIl8mrXviWiJdtNll88LomJ0dgRtMZ7rmvX1w9I
- IRgA=
-X-Developer-Key: i=matttbe@kernel.org; a=openpgp;
- fpr=E8CB85F76877057A6E27F77AF6B7824F4269A073
+Date: Wed, 30 Dec 2026 18:49:49 +0000
 
-When iterating over each MPTCP connection after having removed MPTCP
-endpoints, or changed their flags, there is no need to operate on
-connections that are not fully established: not ready yet, or after a
-fallback to TCP.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] mptcp: pm: missed endpoint when MPTCP_SYNC_STATE is deferred
+  under lock_sock()
+- [Low] mptcp: pm: mptcp_pm_nl_too_early() leaves work_pending stuck
+  true
+--
 
-We can then safely skip those, as it was already done when adding new
-endpoints: no endpoints are marked as used before the connection is
-fully established, and they are then all looked at, e.g. to send an
-MP_PRIO if the one used by the initial subflow is now a backup one.
+commit 77dfa0ffa4dc16e3bc17a389cc0de8c2fe44f901
+Author: Matthieu Baerts (NGI0) <matttbe@kernel.org>
 
-In this case, the lock is not needed, except if the PM was not going to
-look at the endpoints, because there were none to use when the
-connection was created: this has to be changed with the lock, not to
-miss anything. The memory barrier is there for the same reason: a
-connection becoming fully established at the same time has to look at
-the modified endpoints.
+mptcp: pm: kernel: use endp added before fully estab
 
-After a fallback, a pending ADD_ADDR retransmission is no longer
-cancelled when removing the endpoint, but it is now stopped by its timer
-in this case.
+This commit changes mptcp_nl_add_subflow_or_signal_addr() to mark
+msk->pm.work_pending via a new mptcp_pm_nl_too_early() helper when an
+endpoint is added before a connection is fully established, so the
+endpoint is picked up once establishment completes.
 
-When removing the ID 0 endpoint, the initial subflow of a connection not
-fully established yet is then no longer closed, nor later. Such
-connections are usually fully established once data have been exchanged.
-After a fallback, the connection is no longer closed either when
-removing the ID 0 endpoint, or the one used by the initial subflow, or
-when changing its fullmesh flag, as with plain TCP connections.
+> diff --git a/net/mptcp/pm_kernel.c b/net/mptcp/pm_kernel.c
+> index 76f07a510dc7f..427c5867df629 100644
+> --- a/net/mptcp/pm_kernel.c
+> +++ b/net/mptcp/pm_kernel.c
+> @@ -1000,6 +1000,20 @@ static bool mptcp_pm_kernel_get_priority(struct mp=
+tcp_sock *msk,
+>  	return backup;
+>  }
+> =20
+> +/* The endpoints will only be looked at once fully established */
+> +static bool mptcp_pm_nl_too_early(struct mptcp_sock *msk)
+> +{
+> +	bool too_early;
+> +
+> +	spin_lock_bh(&msk->pm.lock);
+> +	too_early =3D !READ_ONCE(msk->fully_established);
+> +	if (too_early)
+> +		WRITE_ONCE(msk->pm.work_pending, true);
+> +	spin_unlock_bh(&msk->pm.lock);
+> +
+> +	return too_early;
+> +}
 
-Note that the connection state is not checked: it might still be
-interesting to do some signalling while the connection is half closed.
+[Severity: Low]
+Can setting msk->pm.work_pending unconditionally here leave it stuck true
+for the rest of the connection?
 
-Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
----
-v9:
- - The endpoints are now looked at once fully established: the change of
-   the backup flag could be lost before. (Clashiko, Sashiko)
- - The lockless check is now only used when this is already planned, and
-   with a memory barrier. If not, this is done with the lock. (Clashiko,
-   Sashiko)
- - Now the last patch, only modifying the helper added by the fix.
- - Note (Sashiko): the barrier in schedule_work() is also there if the
-   work is already queued: test_and_set_bit() is always fully ordered.
-v8:
- - Commit message: also mention the fullmesh flag. (Clashiko)
- - Note (Clashiko, Sashiko): same as before for the lockless check, and
-   the changes done just before being fully established.
- - Note (Clashiko): a stale mpc_endpoint_id after a disconnect is fixed
-   by "mptcp: pm: reset MPC endpoint ID on disconnect", in another
-   series.
-v7:
- - Commit message: the pending ADD_ADDR after a fallback is now handled
-   by the new patch 2. (Clashiko)
- - Note (Clashiko): same as before for the lockless check without memory
-   barrier: only for a connection becoming fully established at the same
-   time, harmless, and not worth an extra barrier or lock.
-v6:
- - Commit message: why the lockless check, without memory barrier, is
-   OK. (Clashiko)
- - Note (Sashiko): the case of a disconnect just after this check is
-   handled by the next patch.
-v5:
- - Commit message: no endpoints marked as used before being fully
-   established (thanks to the new patch 1), the ID 0 removal is not
-   done later, and the pending ADD_ADDR after a fallback. (Clashiko)
- - Note (Clashiko): same as in v4 for the lockless check.
- - Commit message: after a fallback, the connection is no longer closed
-   when removing the ID 0 endpoint, and the ADD_ADDR timer is only
-   stopped at the close.
-v4:
- - Mention the ID 0 endpoint removal case. (Paolo)
- - Note (Sashiko, Clashiko): the same applies to an ADD_ADDR received
-   out of order before, and to the lockless check done without barrier:
-   this window can only be slightly extended, as when adding endpoints.
-   Not worth an extra lock.
-v3:
- - Keep the fully_established check when adding endpoints: the
-   mpc_endpoint_id still needs to be updated for half closed
-   connections. (Clashiko)
- - Reword the title and the commit message accordingly. (Clashiko)
- - Note: as when adding endpoints, the changes done during the short
-   window before a connection is fully established are not applied to
-   it, even later on: rare, and only for this connection.
-v2: don't check the connection state, except for new subflow/ADD_ADDR.
----
- net/mptcp/pm_kernel.c | 19 ++++++++++++-------
- 1 file changed, 12 insertions(+), 7 deletions(-)
+mptcp_pm_nl_add_addr_doit() calls mptcp_nl_add_subflow_or_signal_addr()
+even for endpoints with neither MPTCP_PM_ADDR_FLAG_SIGNAL nor
+MPTCP_PM_ADDR_FLAG_SUBFLOW (such as a laminar endpoint).  Unlike
+mptcp_pm_kernel_init(), mptcp_pm_nl_too_early() sets work_pending anyway.
 
-diff --git a/net/mptcp/pm_kernel.c b/net/mptcp/pm_kernel.c
-index e6fbf1e0d93b..652e4cc00fb5 100644
---- a/net/mptcp/pm_kernel.c
-+++ b/net/mptcp/pm_kernel.c
-@@ -1020,11 +1020,20 @@ static bool mptcp_pm_nl_lock_sock(struct mptcp_sock *msk)
- 	struct sock *sk = (struct sock *)msk;
- 	u32 token = READ_ONCE(msk->token);
- 
--	if (!mptcp_pm_is_kernel(msk))
-+	if (!mptcp_pm_is_kernel(msk) || __mptcp_check_fallback(msk))
-+		return false;
-+
-+	/* The endpoints will already be looked at once fully established: the
-+	 * barrier pairs with the implied one in schedule_work()
-+	 */
-+	smp_mb();
-+	if (!READ_ONCE(msk->fully_established) &&
-+	    READ_ONCE(msk->pm.work_pending))
- 		return false;
- 
- 	lock_sock(sk);
--	if (token && token == msk->token && mptcp_pm_is_kernel(msk))
-+	if (token && token == msk->token && mptcp_pm_is_kernel(msk) &&
-+	    !mptcp_pm_nl_too_early(msk))
- 		return true;
- 
- 	release_sock(sk);
-@@ -1041,22 +1050,18 @@ static int mptcp_nl_add_subflow_or_signal_addr(struct net *net,
- 		struct sock *sk = (struct sock *)msk;
- 		struct mptcp_addr_info mpc_addr;
- 
--		if (__mptcp_check_fallback(msk) || !mptcp_pm_nl_lock_sock(msk))
-+		if (!mptcp_pm_nl_lock_sock(msk))
- 			goto next;
- 
- 		/* if the endp linked to the init sf is re-added with a != ID */
- 		mptcp_local_address((struct sock_common *)msk, &mpc_addr);
- 		mpc_addr.port = 0; /* entries for ID0 don't have a port */
- 
--		if (mptcp_pm_nl_too_early(msk))
--			goto unlock;
--
- 		spin_lock_bh(&msk->pm.lock);
- 		if (mptcp_addresses_equal(addr, &mpc_addr, addr->port))
- 			msk->mpc_endpoint_id = addr->id;
- 		mptcp_pm_create_subflow_or_signal_addr(msk);
- 		spin_unlock_bh(&msk->pm.lock);
--unlock:
- 		release_sock(sk);
- 
- next:
+Once fully established, mptcp_pm_create_subflow_or_signal_addr() leaves
+the endpoint's bit set in msk->pm.id_avail_bitmap.  While extra_subflows
+is below limit_extra_subflows, mptcp_pm_nl_check_work_pending() still
+matches that bit in pernet->id_bitmap and never clears pm->work_pending.
 
--- 
-2.55.0
+That permanently bypasses the !READ_ONCE(pm->work_pending) fast paths in
+mptcp_pm_subflow_established(), mptcp_pm_subflow_check_next(), and
+mptcp_pm_add_addr_echoed(), scheduling no-op PM work on later subflow
+events.
 
+[ ... ]
+
+> @@ -1010,8 +1024,7 @@ static int mptcp_nl_add_subflow_or_signal_addr(stru=
+ct net *net,
+>  		struct sock *sk =3D (struct sock *)msk;
+>  		struct mptcp_addr_info mpc_addr;
+> =20
+> -		if (!READ_ONCE(msk->fully_established) ||
+> -		    mptcp_pm_is_userspace(msk))
+> +		if (mptcp_pm_is_userspace(msk) || __mptcp_check_fallback(msk))
+>  			goto next;
+> =20
+>  		/* if the endp linked to the init sf is re-added with a !=3D ID */
+> @@ -1019,11 +1032,15 @@ static int mptcp_nl_add_subflow_or_signal_addr(st=
+ruct net *net,
+>  		mpc_addr.port =3D 0; /* entries for ID0 don't have a port */
+> =20
+>  		lock_sock(sk);
+> +		if (mptcp_pm_nl_too_early(msk))
+> +			goto unlock;
+> +
+>  		spin_lock_bh(&msk->pm.lock);
+>  		if (mptcp_addresses_equal(addr, &mpc_addr, addr->port))
+>  			msk->mpc_endpoint_id =3D addr->id;
+>  		mptcp_pm_create_subflow_or_signal_addr(msk);
+>  		spin_unlock_bh(&msk->pm.lock);
+> +unlock:
+>  		release_sock(sk);
+
+[Severity: Medium]
+Can a newly added endpoint still be missed if MPTCP_SYNC_STATE is deferred
+while lock_sock(sk) is held here?
+
+CPU0                                  CPU1 (<softirq>)
+mptcp_nl_add_subflow_or_signal_addr()
+  lock_sock(sk)
+                                      subflow_finish_connect()
+                                        mptcp_propagate_state()
+                                          set MPTCP_SYNC_STATE
+                                          /* sk_state stays TCP_SYN_SENT */
+                                      check_fully_established()
+                                        msk->fully_established =3D true
+                                        mptcp_pm_fully_established()
+                                          /* work_pending is false */
+                                          set MPTCP_PM_ALREADY_ESTABLISHED
+  mptcp_pm_nl_too_early()
+    /* fully_established is true */
+    return false
+  mptcp_pm_create_subflow_or_signal_addr()
+    if (!mptcp_is_fully_established(sk))
+      return;  <-- sk_state !=3D TCP_ESTABLISHED
+  release_sock(sk)
+    mptcp_release_cb()
+      __mptcp_sync_state(sk, TCP_ESTABLISHED)
+
+Because lock_sock(sk) is now taken while sk_state is TCP_SYN_SENT, an
+incoming SYN+ACK defers the TCP_ESTABLISHED transition via
+MPTCP_SYNC_STATE.  If the first DSS-ACK or ADD_ADDR arrives before
+mptcp_pm_nl_too_early(), msk->fully_established becomes true first.
+
+mptcp_pm_nl_too_early() then returns false, and
+mptcp_pm_create_subflow_or_signal_addr() returns early because
+mptcp_is_fully_established(sk) checks for TCP_ESTABLISHED.  When
+mptcp_release_cb() later applies TCP_ESTABLISHED, PM work is not scheduled.
+
+With MPTCP_PM_ALREADY_ESTABLISHED already set and pm->work_pending false,
+the newly added endpoint is never used by this connection.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261230-mptcp-rese=
+t-mpj-early-v9-0-1d4dd1835388@kernel.org?part=3D6
