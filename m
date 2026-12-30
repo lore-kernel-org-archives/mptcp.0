@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798657230;
-	b=VhC5qWGYSMez4Sy7gtVz3uxeKgb/1z6NBUWcbj0bQ0yvccNFEJi/uNF6mJT5gDSWekBx
-	 3nLKa11EOWgk1QRor3ToqHae5WH2J8X+Sl5kScF5cpuGVc4TTR/2isf5hgp8+QOKQsAqx
-	 R3WfOrBsKg5DOxQgwd8kOcekK8Frhu9Htm6wuqmJVbZ2dhazWWon/G7IGP26vlliMl7gy
-	 rK1AdEC0fMWlzUV4voMaWkWSHzf+kKxsI4EvU12KmDEmehGDaXRIpWwTNvaMJgEWok1DT
-	 1xLeA6EJDq5cIbFBlknbkXwwoWsOpj5DIIDKcLp2pC+ZGVxyXg6gpH3mG88+pXriqAw==
+	t=1798657312;
+	b=zahZz02G9MZWW1kizzpO7Jte8NlqmhQcXKQq5R2lZIDkYYYv1tnTgsLDEWUJl9xLFCxl
+	 A5rrTDQc1OsdwA45x7UHxusFf9M7GG60MzTzLuiGte4mSSSC3+SiS52eB5G6nviskgEdn
+	 ivj2CVakBSIHj2okqzmSO23xInN6wTqbZ9XwML7coIcc7VamSP6pcM4JsCRQxlQSJozVl
+	 gaQCI6nyZv8w/vthOB+9gggHQi62qRMMMZ+2XXwIAjicaJ72Lu01M2SKvAskr2ctThOqj
+	 fw9Rw609hchDiU2bRg61Do3PNOs7+sgq/jgkeyv62qNKnU+qB30WP16xT2Xg4dafvlg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798657230;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798657312;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=66Dso4ut8uxn4CmyeTgHjIVEBBCXfciAK+psgBK3LBc=;
-	b=cEDOH6c+PtT+63B8tNIgTyv5aB8k4Twfp4YfFIrdgB9ay3AJ7OWytgvsM/2W+M33TUYo
-	 oCuoPhgQmA5xzAN52YjzxaXvwmeOSZM51XaoWyXm5MdS6qo8/gg3elsQ39ePeVdfQJkv7
-	 eB7tZllY/DWk2zar5Al2+0fWaxbK2O7GYtwreBEEnCDPlCtoTFOsLJ7M+OZOvo4stQPaL
-	 2o/ttkfbED0KUthvU0aap+wOyLiUcn32UQYgnFjBfuLvTcVVqYS2P+/88N1YlVzLy5f/+
-	 ZpzFJUTJ8Gt8ndocRaKoZif+OUtGhFJMDpWoBNB57ijxZyoebofgkIGjn2yGjsYznaw==
+	bh=bTP0EiRaYQCApQ+SQRp9NWMuvvvUn+109Diz9IoWE8M=;
+	b=KwP9FBkBG8PUbzln2thxzg7A7m3OKk/SG8SLZgCnV6dEKXsQgOT4jDMUgIdUPnwNoaFf
+	 5j/sQGHW2faxzw+Vf8yGzGAWUDFsysf9W2SUJd2Aek2j3fLXSEguo2ECv9TrPBfPi9j1J
+	 RNPE6N4R2TF2Jk5NiXtFBBZSNpyWTtDN4fojNlQh/THz88nxq1jIxA/yVD9lZmE16qDi2
+	 7w6XvmV4dcMMJStLHqR87vIHRXqZSuHFSAZ1QgFdwF3jrXNP+c6VWLTbvuwv0oSjlZvk4
+	 fmUw9J5LhLzNRUs/+y0vdpN1ITBQcWp+1X4XF9PWNOEvU/wyg8kIi1J7dT8DlKJZRiQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V2Qr+6qt;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LmPDaG06;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4387D606A31F
-	for <mptcp@lists.linux.dev>; Wed, 30 Dec 2026 19:00:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A85E9606A683
+	for <mptcp@lists.linux.dev>; Wed, 30 Dec 2026 19:01:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V2Qr+6qt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0E8BC1F000DB;
-	Wed, 30 Dec 2026 19:00:30 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LmPDaG06
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 701BE1F000DB;
+	Wed, 30 Dec 2026 19:01:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798657230;
-	bh=66Dso4ut8uxn4CmyeTgHjIVEBBCXfciAK+psgBK3LBc=;
+	s=k20260515; t=1798657312;
+	bh=bTP0EiRaYQCApQ+SQRp9NWMuvvvUn+109Diz9IoWE8M=;
 	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=V2Qr+6qtFeYkd17f2WonYZHBgD0rBqavAE8uvV9VSjPAFQGzvroxvHn7CEO/ehd/l
-	 qZAVpsGKUtrsK8Q5XCxbkCx3DkDmDGWhSx1Ncdpsxy69r6qUAW/7jgV5nkkQN/vW4V
-	 cUt9cL+Ksvcj+XYBdqB6354BrdmYKzCKrKxbzI8kQPergM8h1fw/XQtlpuNOlzUF0p
-	 01hoGPIZdO5mWBcwXZznvmnONCYw+/CblBCsGkLTd3ExOWzeFUTFQynzubTybsL/Mq
-	 OicrwSgn3ibnCFxxI4Z25W9O2eg5iRUrUjp2G9BUCKKlTsJ/EeBZn3hfCNBCXjcLBs
-	 Gjs3tseIZoWow==
-Message-ID: <sashiko-outbox-293229@kernel.org>
+	b=LmPDaG06IIv0Olf0S538DRkLvKUDjttmRRHlqFXjjvq1M/clsxQKHj10Cy1hBsccP
+	 s0Ver0yhaIpQt7KUX8xDr9VbAfn+FYuXHh2qHstHbxpKnJobRRdAWR4RK9Y+jW6dAT
+	 JzaE7PmMAjdlvTkqyNYYG0c+Z+tbJ/ODTnp+JVmpwjRIJPMb4fwafpw7sI1Ta6b4Yq
+	 aMxbV33Z1kldfZuXAe4M0eWS0KdQLjhrQGQhNFYYCKc+s2+OdUnAX7V3gqopsQ8zEn
+	 H140GgU+b72ShzfRsKOB/PvBGMRa8uoOASNhKL4ruDTnvMpGX1BDKJb0X4MTk+YxF8
+	 MO6FbW1nEp4fw==
+Message-ID: <sashiko-outbox-293231@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH mptcp-next mptcp-net v11 10/21] mptcp: check the port
- the MP_JOIN was sent to
+Subject: Re: [PATCH mptcp-next mptcp-net v11 14/21] mptcp: pm: count
+ re-announced addr only once
 Reply-To: sashiko-reviews@lists.linux.dev
 To: =?utf-8?b?TWF0dGhpZXUgQmFlcnRzIChOR0kwKQ==?= <matttbe@kernel.org>, "MPTCP
  Linux" <mptcp@lists.linux.dev>
-In-Reply-To: <20261230-mptcp-pm-userspace-id0-case-v11-10-22f201fcdea3@kernel.org>
+In-Reply-To: <20261230-mptcp-pm-userspace-id0-case-v11-14-22f201fcdea3@kernel.org>
 References: <20261230-mptcp-pm-userspace-id0-case-v11-0-22f201fcdea3@kernel.org>
- <20261230-mptcp-pm-userspace-id0-case-v11-10-22f201fcdea3@kernel.org>
+ <20261230-mptcp-pm-userspace-id0-case-v11-14-22f201fcdea3@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: mptcp@lists.linux.dev
@@ -61,70 +61,44 @@ List-Unsubscribe: <mailto:mptcp+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 30 Dec 2026 19:00:29 +0000
+Date: Wed, 30 Dec 2026 19:01:50 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] mptcp: MP_JOIN to port 0 under TPROXY matches port-less
-  ADD_ADDR entries
+- [Low] mptcp: u8 wraparound of add_addr_signaled in
+  mptcp_pm_announced_alloc()
 --
 
-commit 408ba57c985d3ab4c44924742e037af5dd1ea9ee
+commit eb8bcdc686566ee6ba1931ee8e26aec21d7abf2a
 Author: Matthieu Baerts (NGI0) <matttbe@kernel.org>
 
-mptcp: check the port the MP_JOIN was sent to
+mptcp: pm: count re-announced addr only once
 
-This commit changes MP_JOIN port validation in subflow_check_req() and
-subflow_syn_recv_sock() to inspect the request and child sockets instead of
-the listening socket, so that the destination address and port of the
-incoming packet are checked against announced addresses.
+This commit moves the increment of msk->pm.add_addr_signaled into
+mptcp_pm_announced_alloc() so that re-announcing an already-tracked
+address does not increment the counter again.
 
-> diff --git a/net/mptcp/subflow.c b/net/mptcp/subflow.c
-> index aecc758a3373d..4a76a43991ed4 100644
-> --- a/net/mptcp/subflow.c
-> +++ b/net/mptcp/subflow.c
-
-[ ... ]
-
-> @@ -269,13 +269,13 @@ static int subflow_check_req(struct request_sock *r=
-eq,
->  			return -EPERM;
->  		}
+> diff --git a/net/mptcp/pm.c b/net/mptcp/pm.c
+> index ae1fef681fbcc..f146d1887328d 100644
+> --- a/net/mptcp/pm.c
+> +++ b/net/mptcp/pm.c
+> @@ -455,6 +455,7 @@ bool mptcp_pm_announced_alloc(struct mptcp_sock *msk,
+>  		return false;
 > =20
-> -		if (subflow_use_different_sport(subflow_req->msk, sk_listener)) {
-> +		if (subflow_use_different_sport(subflow_req->msk, req_to_sk(req))) {
->  			int local_id;
-> =20
->  			pr_debug("syn inet_sport=3D%d %d\n",
-> -				 ntohs(inet_sk(sk_listener)->inet_sport),
-> +				 inet_rsk(req)->ir_num,
->  				 ntohs(inet_sk((struct sock *)subflow_req->msk)->inet_sport));
-> -			local_id =3D mptcp_pm_announced_get_id(subflow_req->msk, sk_listener);
-> +			local_id =3D mptcp_pm_announced_get_id(subflow_req->msk, req_to_sk(re=
-q));
->  			if (local_id < 0) {
->  				SUBFLOW_REQ_INC_STATS(req, MPTCP_MIB_MISMATCHPORTSYNRX);
->  				subflow_add_reset_reason(skb, MPTCP_RST_EPROHIBIT);
+>  	list_add(&add_entry->list, &msk->pm.anno_list);
+> +	msk->pm.add_addr_signaled++;
 
-[Severity: Medium]
-Can an MP_JOIN to destination port 0 under TPROXY now match a port-less
-ADD_ADDR entry in msk->pm.anno_list?
+[Severity: Low]
+Can msk->pm.add_addr_signaled wrap around from 255 to 0 here?
 
-Port-less ADD_ADDR entries are stored in msk->pm.anno_list with
-entry->addr.port =3D=3D 0 to indicate that no alternate port was announced.
-Previously, mptcp_pm_announced_get_id() received sk_listener, whose bound
-port is always non-zero, so saddr.port could never be 0.
+Since commit "mptcp: pm: userspace: allow announcing ID0 addr",
+mptcp_pm_nl_announce_doit() allows announcing ID 0 alongside IDs 1..255,
+so up to 256 distinct entries can be on msk->pm.anno_list at once.
 
-With req_to_sk(req), ir_num comes from tcp_hdr(skb)->dest, which TPROXY
-and tcp_conn_request() allow to be 0.  A peer sending an MP_JOIN SYN to
-port 0 on an announced address gets saddr.port =3D=3D 0 in
-mptcp_local_address(), matching the port-less entry in anno_list.
-
-subflow_syn_recv_sock() repeats the same lookup on child (whose sk_num is
-also 0), accepting the subflow on unannounced port 0 instead of rejecting
-it with MPTCP_RST_EPROHIBIT.  Rejecting saddr.port =3D=3D 0 in
-mptcp_pm_announced_get_id() would prevent this regression.
+Because add_addr_signaled is a u8, announcing the 256th address wraps it
+to 0, so mptcp_diag_fill_info() reports mptcpi_add_addr_signal as 0.
+Removing an announced address then underflows it back to 255.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261230-mptcp-pm-u=
-serspace-id0-case-v11-0-22f201fcdea3@kernel.org?part=3D10
+serspace-id0-case-v11-0-22f201fcdea3@kernel.org?part=3D14
