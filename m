@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798621958;
-	b=Ib8v77ryOSeyngxWJOBZ2N0Mnjy/myPLEUizvT1kq7/hTbNWtc8WQFw+5IoaqEvPoore
-	 mk1fcYx+6udMkftmgdEJl0KoDjVvGLdQOZfoYbmL6OdxoZCoOeHjUB5ZsKnR7xs1Muyx3
-	 pn+aeqc3PJMfqGtbQM4XYPEKUFGgntbr4+SVl4zFx9EmdRvH5C27i9KjofbIBI7kv6drB
-	 GxS3L+bFsUh0uN0mLORpZLKdSMEAvIYenY2GwCOXrSOeWOXazuLZWkdTf5n2o3CM6/mek
-	 SjBZ3Ud5CbDmdbtxIPqPQG/yaB6Ux05B0wHNPXHiQf28kRWrmQcPnq9LnUSspa+W2CA==
+	t=1798621959;
+	b=Plku7Rb3pN8FJM0j4ZEycQVkKgqBA+Dgwc3GsNOapeOkQMi0MQF8XsykmXwUp8B8Lqb3
+	 ED5ugExATxMQVWC9q5MG7+BUvQbsvk6MWglxSPHeA0zegMZWpc53UjUDKUPGEhY+B51hL
+	 nS1ze+NgFg5d8xMjlpNtUbEhTEM9An+4v8irVOpG/MCoGb3tmz6B4YFeFcbGfa4C1KH4y
+	 xu6ds/3GaKheuBXqIywI1DiWtgIQVkmkp1CsuGXQpMY/bZLsfoSlN8zclpNavO3CIMWC2
+	 VuXlwd1JxiLs/3EJypu9SlxjuvvA0TzCA0RZKAUsq2U3QgG+KBgmMgqI1lFZY2v1j1Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798621958;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798621959;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=P4M2vqWitPTCzUQP2ZDzxEVdQFe2k09aSTxJ5heshho=;
-	b=B0CdX/s4uUCYfp6AFfvVzt5LIW/BRo/FEkr5Sq9GiNsAtmOW1vVuKffh1c/EGwcYaom3
-	 Kn0Y0ZQsl/Hig5D4/PH/cp8FvgDQ+K9+e7hZpwZ1Cx69xdOu0SQZZxzQ0QhFk8d7e7w3U
-	 ZKEPgJvQmhxJfUJQ62hRDf2tVKSakiRe8IBOFFZf+lPXcgNwJh/YOV2OXa/5d/FLsHfzb
-	 1FEUCIOucM5knGZ960lg2K7bBduaI+4YhT4+4G+T2WsP1vJNgkDfAm2+KWnxYbUMtTi1s
-	 JJOLVUZO4A6E0vlkxocIb3uGp7GRxbJxWnGl4t36bULA5kXo+U56b6f4EG704Bv7JEA==
+	bh=bUTNrLohy4kYXl/WFZ8pW1b0x4Tl0n03MAg8bBuV/iE=;
+	b=QXwm+JR0WolTj+aZKO9pK+kq5VCPetPu66jGza4k9He9jlTR4DjTE1QxnbLNM61Kq+PP
+	 dg8MfMsoL5BF/9tmCOCoEAHTZLWlK95YpWoy/M7ryUfnO6VxiojfD+3pSBcNUaN1fhDTO
+	 g5lsOkb68JPHjmOqFowTGfpTRb/sLC0dLSwH035gs9O4rqGjm2SyxMUWEWmuO7jZ7bH63
+	 PaWddajCz1P5gvmDdkFjphWIutPD2LghlKDwh6RG6EQvZFSjRJUEaJY5WivAVLtP4M4s9
+	 mnKv9chIYzd5j8IHWdu6xZ5i/Go408aP7/XZp1AMzij/BZvPWE5bxJj99xQYhBBZclg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XcM0+6s8;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UpevIVIU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0E18606A31F
-	for <mptcp@lists.linux.dev>; Wed, 30 Dec 2026 09:12:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5E9E606A31F
+	for <mptcp@lists.linux.dev>; Wed, 30 Dec 2026 09:12:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XcM0+6s8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 399B31F000DA;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UpevIVIU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0B96A1F000DB;
 	Wed, 30 Dec 2026 09:12:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798621958;
-	bh=P4M2vqWitPTCzUQP2ZDzxEVdQFe2k09aSTxJ5heshho=;
+	s=k20260515; t=1798621959;
+	bh=bUTNrLohy4kYXl/WFZ8pW1b0x4Tl0n03MAg8bBuV/iE=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=XcM0+6s8nmLSkBH3WujBpA7M6iHAtytYFXu/TWnDFzLPAGJ+7Nw4GmvxuoOElcRVj
-	 M33tfRj2+U+A6pzC3dpnDNRbZEL4XGS3aD9p51hPI7Xh83XppCfPQh6gpN6MmnXJd2
-	 +r0jafryGqErDQJolE96a4HTUPx3S2IslU1eMZBFy+Y8bbC6hFoTn4bhxlHX4AIUun
-	 btjXemIQew8RD38056OGYhoFvfb8J9lsBajxxHzaECqZ/IoePhdAELaHcE59y4D8jI
-	 9c6GsTPJHG4Bo8mPURCxhCHGEloOsQ6NuTxL2N7crdFA+pkGfx5vONpshdmwU3nj6b
-	 FwuPs2C/T/C5g==
+	b=UpevIVIUAsta+wUV6AWSoG9KnWybSHtLCWag+Tbc6Sc+U0AoCscyy9pLte2ndAG2t
+	 ZSLKCNgctlEZeam9J6lgnNpZscdkvQ1fN3dNOI+W8XHbbNwoFfP+pg12W1LBwO7pVQ
+	 wBuT0mlANNp6hbwJP1VZqSmJJcP4MTEE8m/HAnlDO9Tua7TPQcxY8ve5hc8CErKpxB
+	 pHrJxmkDJTf4g5mJIhF3d7aMmBIb8w8rM54eD8gGXM8xzwF95MLNHAr7lLvdYj21fL
+	 Q47dPnWIFGiWk8Es5mXdiWuM454xDcYNTxYjTbffPAi/gcPQK9GQIbBRRbcZZfOFgr
+	 CIGyYJXmLC5Pg==
 From: "Matthieu Baerts (NGI0)" <matttbe@kernel.org>
-Date: Wed, 30 Dec 2026 10:12:17 +0100
-Subject: [PATCH mptcp-net v2 2/8] mptcp: don't drop small skbs in the
- backlog
+Date: Wed, 30 Dec 2026 10:12:18 +0100
+Subject: [PATCH mptcp-net v2 3/8] mptcp: csum: update the send head after a
+ rtx
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -55,95 +55,77 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261230-mptcp-rcv-small-skbs-v2-2-13c35b87e269@kernel.org>
+Message-Id: <20261230-mptcp-rcv-small-skbs-v2-3-13c35b87e269@kernel.org>
 References: <20261230-mptcp-rcv-small-skbs-v2-0-13c35b87e269@kernel.org>
 In-Reply-To: <20261230-mptcp-rcv-small-skbs-v2-0-13c35b87e269@kernel.org>
 To: MPTCP Linux <mptcp@lists.linux.dev>
 Cc: "Matthieu Baerts (NGI0)" <matttbe@kernel.org>
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3162; i=matttbe@kernel.org;
- h=from:subject:message-id; bh=rbUYL5xboQd1i/p9SVO+UQvYa1yPMzNJXl6iE434nMI=;
- b=owGbwMvMwCVWo/Th0Gd3rumMp9WSGLJNTv3LNAx/ErvCuuTpzFqDbpawRybTiowaz36dMHm5h
- vEsKY2+jlIWBjEuBlkxRRbptsj8mc+reEu8/Cxg5rAygQxh4OIUgIm4rGZk+BGnOudC1MeoHfNK
- F1crijM4r+bMZQ1PmXO4SHztCs/liUAVm/55V32Jjz9SsHHFjBOZLw+tPZz/sZad26vOjd/VR4U
- DAA==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2549; i=matttbe@kernel.org;
+ h=from:subject:message-id; bh=IgryajjO03x9tjUkIpUWnmfv9Ih7F0+FN72awIkfD8M=;
+ b=owGbwMvMwCVWo/Th0Gd3rumMp9WSGLJNTv3zdUh9Od/m6mdXkUMNK1b3aa0otyh6GMZcKlFzN
+ ion4d/5jlIWBjEuBlkxRRbptsj8mc+reEu8/Cxg5rAygQxh4OIUgIlMnszwP0lZlW2+980Giz2J
+ tmVrjttmN9y03eBldN6S22656JbcWwz/jH8sXHKHTeRe8Xa9hni2/x9Fbz2Z/ft5AEOq9bM/CRl
+ reQA=
 X-Developer-Key: i=matttbe@kernel.org; a=openpgp;
  fpr=E8CB85F76877057A6E27F77AF6B7824F4269A073
 
-When the socket is owned by the user, the data received by the subflows
-is queued in the backlog. Its limit depends on sk_rcvbuf: as for the
-receive queue, small skbs can reach it well before the end of the
-announced window. The data is then dropped, while it has already been
-acked by the subflows: only MPTCP-level retransmissions can recover it.
+With checksums, an MPTCP-level retransmission resends a whole fragment,
+including the data that has not been sent yet. Then snd_nxt is updated,
+but not the send head: it still points to this fragment, while there is
+nothing left to send in it.
 
-This can happen when the socket is owned for a while, e.g. if the reader
-is preempted. sk_rcvbuf should not be modified without owning the
-socket: use the value it could be raised to instead, up to tcp_rmem[2],
-with the same conditions as in the previous commit. As before, the
-memory used by the receive queue is not taken into account here: data
-can still be dropped later if both are really big at the same time.
+The next push fixes that, but the peer can ack everything before, e.g.
+if a subflow is stuck with a full send buffer, and the retransmission
+has been done on a backup one. There is then a warning, and the acked
+data is not freed, so the application might not be able to send more:
 
-This issue has been found by an AI code review agent (Clashiko), and
-reproduced with messages of 20 bytes, and a real-time task regularly
-preempting the reader for 20 ms: thousands of skbs were dropped, and the
-transfer was then stuck, or a lot slower.
+  WARNING: net/mptcp/protocol.c:1245 at __mptcp_clean_una+0x83c/0x11a0, CPU#2: packetdrill/326
+  RIP: 0010:__mptcp_clean_una (net/mptcp/protocol.c:1245 (discriminator 2))
+  Call Trace:
+   <TASK>
+   ack_update_msk (net/mptcp/options.c:1193)
+   mptcp_incoming_options (net/mptcp/options.c:1364)
+   tcp_data_queue (net/ipv4/tcp_input.c:5720 (discriminator 2))
+   tcp_rcv_established (net/ipv4/tcp_input.c:6988)
+   tcp_v4_do_rcv (net/ipv4/tcp_ipv4.c:1913)
+   tcp_v4_rcv (net/ipv4/tcp_ipv4.c:2320)
+   [...]
 
-Fixes: e0e4d56b0505 ("mptcp: explicitly drop over memory limits")
+This issue has been found by Sashiko, an AI code review agent, and
+reproduced with a new Packetdrill test.
+
+Note for the backports: before commit 96d846e3e2a7 ("mptcp: let the
+retrans scheduler do its job"), in v7.3, snd_nxt was updated once, after
+the loop on the subflows: the new lines can be added just after that.
+
+Fixes: d1918b36edca ("mptcp: fix retransmission loop when csum is enabled")
 Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
 ---
-v2: new, for an issue spotted by Clashiko.
-
-Note: mptcp_max_rcvbuf() is only called when the previous limit has been
-reached: no impact on the fast path.
+Notes:
+ - This is a lot easier to trigger with the last patch of this series,
+   which adds new data to the fragments already sent.
+ - Clashiko: the other issues when new data is sent by a retransmission
+   are fixed later in this series, for mptcp-next: a DATA_ACK ignored,
+   the counters, and a pending DATA_FIN only sent at the next timeout.
 ---
- net/mptcp/protocol.c | 23 ++++++++++++++++-------
- 1 file changed, 16 insertions(+), 7 deletions(-)
+ net/mptcp/protocol.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
 diff --git a/net/mptcp/protocol.c b/net/mptcp/protocol.c
-index bc24c6354e2b..8423cebd9844 100644
+index 8423cebd9844..9bf4dccdf16d 100644
 --- a/net/mptcp/protocol.c
 +++ b/net/mptcp/protocol.c
-@@ -297,16 +297,24 @@ static bool mptcp_can_ingest(const struct sock *sk)
- 	       __mptcp_check_fallback(mptcp_sk(sk));
- }
+@@ -3274,6 +3274,9 @@ static void __mptcp_retrans(struct sock *sk)
+ 		sent_seq = dfrag->already_sent + dfrag->data_seq;
+ 		if (after64(sent_seq, msk->snd_nxt))
+ 			WRITE_ONCE(msk->snd_nxt, sent_seq);
++		if (dfrag == msk->first_pending &&
++		    dfrag->already_sent == dfrag->data_len)
++			msk->first_pending = mptcp_send_next(sk);
  
-+static int mptcp_max_rcvbuf(const struct sock *sk)
-+{
-+	int rcvbuf = READ_ONCE(sk->sk_rcvbuf);
-+
-+	if (READ_ONCE(sk->sk_userlocks) & SOCK_RCVBUF_LOCK ||
-+	    tcp_under_memory_pressure(sk) ||
-+	    sk_memory_allocated(sk) >= sk_prot_mem_limits(sk, 0))
-+		return rcvbuf;
-+
-+	return max(rcvbuf, READ_ONCE(sock_net(sk)->ipv4.sysctl_tcp_rmem[2]));
-+}
-+
- /* "Inspired" by tcp_clamp_window(): avoid dropping data already acked by TCP */
- static void mptcp_clamp_window(struct sock *sk)
- {
--	int rmem = min(sk_rmem_alloc_get(sk),
--		       READ_ONCE(sock_net(sk)->ipv4.sysctl_tcp_rmem[2]));
-+	int rmem = min(sk_rmem_alloc_get(sk), mptcp_max_rcvbuf(sk));
- 
--	if (sk->sk_rcvbuf < rmem &&
--	    !(sk->sk_userlocks & SOCK_RCVBUF_LOCK) &&
--	    !tcp_under_memory_pressure(sk) &&
--	    sk_memory_allocated(sk) < sk_prot_mem_limits(sk, 0))
-+	if (sk->sk_rcvbuf < rmem)
- 		WRITE_ONCE(sk->sk_rcvbuf, rmem);
- }
- 
-@@ -791,7 +799,8 @@ static void __mptcp_add_backlog(struct sock *sk,
- 	limit = READ_ONCE(sk->sk_rcvbuf);
- 	limit += (limit >> 1) + 64 * 1024;
- 	limit = min_t(u64, limit, UINT_MAX);
--	if (msk->backlog_len > limit && !__mptcp_check_fallback(msk)) {
-+	if (msk->backlog_len > limit && !__mptcp_check_fallback(msk) &&
-+	    msk->backlog_len > mptcp_max_rcvbuf(sk)) {
- 		__MPTCP_INC_STATS(sock_net(sk), MPTCP_MIB_BACKLOGDROP);
- 		kfree_skb_reason(skb, SKB_DROP_REASON_SOCKET_BACKLOG);
- 		return;
+ 		/* Attempt the next fragment only if the current one is
+ 		 * completely retransmitted.
 
 -- 
 2.55.0
