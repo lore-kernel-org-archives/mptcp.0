@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798656662;
-	b=kBy/rjKThPEVNOm6hGxVgmH4I8SRyv8yCQonwNEp+C/hjlIS9yK0i4Nv8XexMR6C0DGe
-	 8QqA8A+N/9ZI7FNUt1E/P+hr+RkrE73Q2zr5UphiSlnmIsAwSLNdNlwhLNCA+LZodYQad
-	 JQPEdvx7Ot2OYQPOUuY4g/0yiOcf4PdEsIAqGBtfx+spdOxoW5p6HTtSG05QmZyiY9aUc
-	 Ls7V9CYsq2QiH/kFdm5xS1ZdVn7T7IR6hgM0uLyEC5q8ewFkroADeP0oIvKo1eSVnacI+
-	 eZQJxzzI9ugX6zxBiutUX6b6cUht7h4Q8tbLjbCB+7/kEzYzYM9AutneYFbOLp79vPA==
+	t=1798656803;
+	b=ppre9ox335+hoZDekxgVSsb9EzoAJ8LzmgldJ5YB0Qh34bmblG1CqMzTfVglmZHDv5TB
+	 BwzoZkLUQf/3/O/mzt0NzfgAkquuQV8qjjwZ9vhFF1Ls5fU3vBfnh9pU0Dy/kIOq2jtxL
+	 O6wnk+wC4oRUS5ntS1smR0MPDNYxUYSjPp+5O06L4NUUIIZNZQLivQxvuVM5y7yDh1U2y
+	 DPAQlN0shcDH8Jz2LEKIGO+McAwo+QNwukv03UcYrtM53TeUXXgHBaWJZJSZpJkQvTYq8
+	 a35hBOlVwx8i6X835KtxQW6wISbVNawNEKfsLEPFfWYy2kNXTWh/+fxTzc6MKyBtCrA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798656662;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798656803;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=Sm1wj4zKjrAeKjLZJsVDu1//wayAix5tPsWDXSGics8=;
-	b=1YSfXT03igl6D2mg5Vb6jmBcHq689k0TQM2YA3rg2JjFyGm8FtlJoEI7FJPrKxXv/77P
-	 DLaJvrGSYjv4BzyWMeXKM9cFRuW5aaWXjz8xYU/T6ysx2cfnlCkxD0f86xgolik0KlPBO
-	 1yzpeAJa5idpMK3p63l7bWvnektHpb0aDP6lM6bz8wd3K8rc+HLEl2793yn1hh2bBVp86
-	 dtslBA2tYP/hgX0lTvbQiX2yNo8a00/bcAJXINsp1WFWLHWKq+WpxmqnU/o0kFyWjUCuE
-	 8XFwoyaEtYVa1UVN6v4F/WP8uxvdL+KDhugpij0wFQGSpPoOILSKfFNIzk4DY/T2icw==
+	bh=O1npPUozhKODmMOXqzuwuLY+x5Yp6UD4vgylQtu2WDs=;
+	b=eCQJXG3gySfSpEkKoSLIt3ZuFgsimRYmlNAn3p6r4zRgfso7hIk7QZ8SSvyG0JT5cOCL
+	 aPk/HjWVLrSvL5M/E/FBVj/zU2yjn/0aSB5DuHqMCqSgVUj4p3Kd+NAatPJMDxrmflcPL
+	 ziucE57dwfnY+4v8cr+UUjonaxGXeOrvt4v0gXBGSUJm1/sXyt+rY4tXrNIkKDkwOdc47
+	 0IjtsdXtpvk+rh9KSvou/+19BNzeCyRnrm1k+Ba2lhRMfXqPsLHCfIrYstkfYie8vt94C
+	 4hIIkLiXnznJ+waIsHuKM8DY/7ESZYoZWiX1VU1UPsGCIHsqdEacAxT0eZd2494ZacA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jtYbCrw2;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V9jAuY7c;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E469A606A683
-	for <mptcp@lists.linux.dev>; Wed, 30 Dec 2026 18:51:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4751B606A31F
+	for <mptcp@lists.linux.dev>; Wed, 30 Dec 2026 18:53:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jtYbCrw2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AE0201F000DA;
-	Wed, 30 Dec 2026 18:51:01 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V9jAuY7c
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 00F701F000DA;
+	Wed, 30 Dec 2026 18:53:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798656661;
-	bh=Sm1wj4zKjrAeKjLZJsVDu1//wayAix5tPsWDXSGics8=;
+	s=k20260515; t=1798656803;
+	bh=O1npPUozhKODmMOXqzuwuLY+x5Yp6UD4vgylQtu2WDs=;
 	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=jtYbCrw2quOS6M0pmFTunzEqJzoQ4Q357xBFCqHDYxnXTmYQrjrz0qi3AE7T0aWwR
-	 SSGI/ozmj9QjxRL30FOSVCUubjq3ku9SFRyd9LkC/iqytUE7s4cwYCKBsF6dXP9cpx
-	 atgn0c3xA+p76aqykd8p3Yz4SefgY2FdBS4V2zsVyT8wt+ep6y+Y6t8U8fFsoRnw9Y
-	 eQeVyBN5UeXMi6aeey7sLhVWIJzesGTDl/reOhRDrp4SrvgOP/l78tZJIRF//+diq6
-	 q4JiZt31rzBFX1lHZGCB+F4OWM4LSAaUIXkzJkyCChFhUeBN60Y/Q0L4VJUO+3DZax
-	 t9T1OjXszBr+w==
-Message-ID: <sashiko-outbox-293213@kernel.org>
+	b=V9jAuY7ciloAr0VTkj0REHQSLnpuxgvN/J2IcXKaSY8oCCWvoJ+KhLqOKQPjB1flP
+	 BLBZhdwYW2HbVg4IEKWL4zP/h1OoRFQm6ZDu2tGnv0PNlQSUPrhCuaNPYwKQrJLGG6
+	 xYaCCBxhImZtwr+mwJ6XJ7N4czheC3jh5ifR7NHEyA3IhXgx0OqZYqof4osBVYBTJI
+	 RV1sZhOScpJcVW6Ss7mPSmgxmy5CrmZk63o0dRNylXPhE4w9hQ0vedt3UmQu6F5S6b
+	 J+BZI3dTQlkfiaMrxRZ4kE910q8xeHD+0LbJVtJn5Rxusep/sG75Chew7rSF+VL9oj
+	 KnGhh+4gd4Uzw==
+Message-ID: <sashiko-outbox-293216@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH mptcp-net mptcp-next v9 02/13] mptcp: pm: kernel:
- C-flag: use announced endp
+Subject: Re: [PATCH mptcp-net mptcp-next v9 01/13] mptcp: pm: kernel: fix
+ ADD_ADDR before fully estab
 Reply-To: sashiko-reviews@lists.linux.dev
 To: =?utf-8?b?TWF0dGhpZXUgQmFlcnRzIChOR0kwKQ==?= <matttbe@kernel.org>, "MPTCP
  Linux" <mptcp@lists.linux.dev>
-In-Reply-To: <20261230-mptcp-reset-mpj-early-v9-2-1d4dd1835388@kernel.org>
+In-Reply-To: <20261230-mptcp-reset-mpj-early-v9-1-1d4dd1835388@kernel.org>
 References: <20261230-mptcp-reset-mpj-early-v9-0-1d4dd1835388@kernel.org>
- <20261230-mptcp-reset-mpj-early-v9-2-1d4dd1835388@kernel.org>
+ <20261230-mptcp-reset-mpj-early-v9-1-1d4dd1835388@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: mptcp@lists.linux.dev
@@ -61,184 +61,86 @@ List-Unsubscribe: <mailto:mptcp+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 30 Dec 2026 18:51:01 +0000
+Date: Wed, 30 Dec 2026 18:53:22 +0000
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] mptcp: C-flag check skips fullmesh subflows when
-  add_addr_accepted is 0
-- [Medium] mptcp: pm.lock drop race bypasses limit_add_addr_accepted on
-  C-flag
-- [Medium] mptcp: repeated C-flag ADD_ADDR amplifies subflow socket
-  creation
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [High] mptcp: deferred ADD_ADDR allows rejected ADD_ADDR to overwrite
+  pm.remote
 --
 
-commit 507b1d50c91963078589f1c26e5020fec0e228f2
+commit 5a201bdbfce1ed60bd306a3349ee5fe8781d034d
 Author: Matthieu Baerts (NGI0) <matttbe@kernel.org>
 
-mptcp: pm: kernel: C-flag: use announced endp
+mptcp: pm: kernel: fix ADD_ADDR before fully estab
 
-This commit extends mptcp_pm_add_addr_c_flag_case() to also apply when
-add_addr_accepted is 0, and updates fill_local_addresses_vec_c_flag() and
-fill_local_addresses_vec_fullmesh() to consider subflow endpoints that were
-already announced as signal endpoints.
+This commit defers processing MPTCP_PM_ADD_ADDR_RECEIVED in
+__mptcp_pm_kernel_worker() until msk->fully_established is set, and
+skips endpoint allocation in mptcp_pm_nl_add_addr_received() when the
+socket is not fully established.
 
 > diff --git a/net/mptcp/pm_kernel.c b/net/mptcp/pm_kernel.c
-> index 8cb5c7771eceb..76f07a510dc7f 100644
+> index 15c15718e9821..8cb5c7771eceb 100644
 > --- a/net/mptcp/pm_kernel.c
 > +++ b/net/mptcp/pm_kernel.c
 
 [ ... ]
 
-> @@ -595,28 +593,32 @@ fill_local_addresses_vec_c_flag(struct mptcp_sock *=
-msk,
->  {
->  	u8 limit_extra_subflows =3D mptcp_pm_get_limit_extra_subflows(msk);
->  	struct pm_nl_pernet *pernet =3D pm_nl_get_pernet_from_msk(msk);
-> -	u8 endp_subflow_max =3D mptcp_pm_get_endp_subflow_max(msk);
->  	struct sock *sk =3D (struct sock *)msk;
-> +	struct mptcp_pm_addr_entry *entry;
->  	struct mptcp_pm_local *local;
->  	int i =3D 0;
+> @@ -1633,8 +1637,13 @@ void __mptcp_pm_kernel_worker(struct mptcp_sock *m=
+sk)
+>  	struct mptcp_pm_data *pm =3D &msk->pm;
 > =20
-> -	while (msk->pm.local_addr_used < endp_subflow_max) {
-> -		local =3D &locals[i];
-> -
-> -		if (!select_local_address(pernet, msk, local))
-> -			break;
-> -
-> -		__clear_bit(local->addr.id, msk->pm.id_avail_bitmap);
-> +	rcu_read_lock();
-> +	list_for_each_entry_rcu(entry, &pernet->endp_list, list) {
-> +		bool is_id0 =3D entry->addr.id =3D=3D msk->mpc_endpoint_id;
-> =20
-> -		if (local->addr.id =3D=3D msk->mpc_endpoint_id)
-> +		if (!(entry->flags & MPTCP_PM_ADDR_FLAG_SUBFLOW))
->  			continue;
-> =20
-> -		/* Increment before checking families, similar to non C-flag */
-> -		msk->pm.local_addr_used++;
-> +		/* Already marked as used if announced: also a 'signal' endp */
-> +		if (__test_and_clear_bit(entry->addr.id,
-> +					 msk->pm.id_avail_bitmap) && !is_id0)
-> +			msk->pm.local_addr_used++;
-> =20
-> -		if (!mptcp_pm_addr_families_match(sk, &local->addr, remote))
-> +		if (is_id0 ||
-> +		    !mptcp_pm_addr_families_match(sk, &entry->addr, remote))
->  			continue;
-> =20
-> +		local =3D &locals[i];
-> +		local->addr =3D entry->addr;
-> +		local->flags =3D entry->flags;
-> +		local->ifindex =3D entry->ifindex;
-> +
->  		msk->pm.extra_subflows++;
->  		i++;
-> =20
-> @@ -624,6 +626,7 @@ fill_local_addresses_vec_c_flag(struct mptcp_sock *ms=
-k,
->  		    i =3D=3D locals_size)
->  			break;
+>  	if (pm->status & BIT(MPTCP_PM_ADD_ADDR_RECEIVED)) {
+> -		pm->status &=3D ~BIT(MPTCP_PM_ADD_ADDR_RECEIVED);
+> -		mptcp_pm_nl_add_addr_received(msk);
+> +		if (READ_ONCE(msk->fully_established)) {
+> +			pm->status &=3D ~BIT(MPTCP_PM_ADD_ADDR_RECEIVED);
+> +			mptcp_pm_nl_add_addr_received(msk);
+> +		} else {
+> +			/* No subflows possible yet: once fully established */
+> +			WRITE_ONCE(pm->work_pending, true);
+> +		}
 >  	}
-> +	rcu_read_unlock();
-> =20
->  	return i;
->  }
+>  	if (pm->status & BIT(MPTCP_PM_ESTABLISHED)) {
+>  		pm->status &=3D ~BIT(MPTCP_PM_ESTABLISHED);
 
-[Severity: Medium]
-Can a C-flag peer force repeated subflow socket creation here when
-limit_add_addr_accepted is 0?
+[Severity: High]
+Can a rejected ADD_ADDR overwrite msk->pm.remote while
+MPTCP_PM_ADD_ADDR_RECEIVED is deferred here?
 
-fill_local_addresses_vec_c_flag() no longer skips endpoints whose
-id_avail_bitmap bit is already cleared, and mptcp_pm_add_addr_c_flag_case()
-stays true as long as add_addr_accepted is 0.  If a peer sends ADD_ADDR with
-an unroutable or invalid address (such as multicast or broadcast), each
-__mptcp_subflow_connect() fails synchronously and calls
-mptcp_pm_close_subflow(), leaving extra_subflows unwound and
-add_addr_accepted at 0.
+Before the connection is fully established, a peer can send an accepted
+out-of-order ADD_ADDR (such as id=3D0 matching the initial remote address),
+storing it in pm->remote with MPTCP_PM_ADD_ADDR_RECEIVED armed while
+MPTCP_ADD_ADDR_ECHO stays clear.
 
-Every subsequent ADD_ADDR then re-enters mptcp_pm_nl_add_addr_received()
-under lock_sock(sk) and repeats up to min(limit_extra_subflows, 8) full
-socket create, bind, SHA-256, connect, and teardown cycles instead of just
-echoing an ADD_ADDR ACK.  Alternating ADD_ADDR and RM_ADDR also resets
-add_addr_accepted to 0 and reopens the same path.
+If the peer then sends a rejected out-of-order ADD_ADDR (such as id=3D0 with
+a different IP and port) before an in-order packet arrives,
+mptcp_pm_add_addr_received() takes the echo-only branch without checking
+MPTCP_PM_ADD_ADDR_RECEIVED:
 
-> diff --git a/net/mptcp/protocol.h b/net/mptcp/protocol.h
-> index 9b0abbc6ad4ce..f6074729aa830 100644
-> --- a/net/mptcp/protocol.h
-> +++ b/net/mptcp/protocol.h
-> @@ -1317,7 +1317,8 @@ static inline void mptcp_pm_close_subflow(struct mp=
-tcp_sock *msk)
->  static inline bool mptcp_pm_add_addr_c_flag_case(struct mptcp_sock *msk)
->  {
->  	return READ_ONCE(msk->pm.remote_deny_join_id0) &&
-> -	       msk->pm.local_addr_used =3D=3D 0 &&
-> +	       (msk->pm.local_addr_used =3D=3D 0 ||
-> +		msk->pm.add_addr_accepted =3D=3D 0) &&
->  	       mptcp_pm_get_limit_add_addr_accepted(msk) =3D=3D 0 &&
->  	       msk->pm.extra_subflows < mptcp_pm_get_limit_extra_subflows(msk);
->  }
+net/mptcp/pm.c:mptcp_pm_add_addr_received() {
+	...
+	} else if ((addr->id =3D=3D 0 && !mptcp_pm_is_init_remote_addr(msk, addr))=
+ ||
+		   (addr->id > 0 && !READ_ONCE(pm->accept_addr) &&
+		    !mptcp_pm_add_addr_c_flag_case(msk))) {
+		mptcp_pm_announce_addr(msk, addr, true);
+		mptcp_pm_add_addr_send_ack(msk);
+	} else if (mptcp_pm_schedule_work(msk, MPTCP_PM_ADD_ADDR_RECEIVED)) {
+		pm->remote =3D *addr;
+	...
+}
 
-[Severity: Medium]
-Does adding msk->pm.add_addr_accepted =3D=3D 0 cause
-mptcp_pm_create_subflow_or_signal_addr() to skip fullmesh subflow creation?
+Because MPTCP_ADD_ADDR_ECHO is clear, mptcp_pm_announce_addr() writes
+msk->pm.remote =3D *addr, clobbering the deferred address.  Once an in-order
+packet sets msk->fully_established, mptcp_pm_nl_add_addr_received() echoes
+the rejected address again and connects to it via fill_local_address_any().
 
-With default limit_add_addr_accepted =3D=3D 0, limit_extra_subflows >=3D 2,=
- a
-signal+subflow endpoint, and a subflow+fullmesh endpoint against a C-flag
-peer, announcing the signal+subflow endpoint sets local_addr_used to 1.
-When the peer joins it via an incoming MP_JOIN from a non-zero remote ID,
-add_addr_accepted stays 0 and mptcp_pm_nl_subflow_established() calls
-mptcp_pm_create_subflow_or_signal_addr().
-
-Before this patch, local_addr_used =3D=3D 1 made
-mptcp_pm_add_addr_c_flag_case() return false so
-fill_remote_addresses_fullmesh() could create the fullmesh subflow to the
-non-zero remote ID.  Now mptcp_pm_create_subflow_or_signal_addr() exits
-early whenever add_addr_accepted is 0, which also stops
-mptcp_pm_nl_fullmesh() from recreating subflows after toggling FULLMESH.
-
-[Severity: Medium]
-Can a back-to-back ADD_ADDR race with the pm.lock drop in
-mptcp_pm_nl_add_addr_received() and bypass limit_add_addr_accepted =3D=3D 0?
-
-With limit_add_addr_accepted =3D=3D 0, limit_extra_subflows =3D=3D 2, and o=
-ne
-subflow endpoint, add_addr_accepted stays 0 across the pm.lock drop around
-__mptcp_subflow_connect().  Because __mptcp_pm_kernel_worker() already
-cleared MPTCP_PM_ADD_ADDR_RECEIVED, a second ADD_ADDR arriving in softirq
-sees mptcp_pm_add_addr_c_flag_case() return true and queues itself:
-
-kworker                           <softirq>
-__mptcp_pm_kernel_worker()
-  clear MPTCP_PM_ADD_ADDR_RECEIVED
-  mptcp_pm_nl_add_addr_received()
-    fill_local_addresses_vec_c_flag()
-      /* add_addr_accepted =3D=3D 0 */
-    spin_unlock_bh(&msk->pm.lock)
-                                  mptcp_pm_add_addr_received(addr2)
-                                    spin_lock_bh(&pm->lock)
-                                    mptcp_pm_add_addr_c_flag_case()
-                                      /* true: add_addr_accepted =3D=3D 0 */
-                                    mptcp_pm_schedule_work()
-                                      /* queues addr2 */
-                                    spin_unlock_bh(&pm->lock)
-    __mptcp_subflow_connect(addr1)
-    spin_lock_bh(&msk->pm.lock)
-    msk->pm.add_addr_accepted++
-  /* rescheduled for addr2 */
-  mptcp_pm_nl_add_addr_received()
-    fill_local_addresses_vec()
-      fill_local_address_any()    <-- bypasses limit_add_addr_accepted
-
-When the rescheduled worker runs for addr2, mptcp_pm_nl_add_addr_received()
-does not re-check accept_addr or mptcp_pm_add_addr_c_flag_case().
-fill_local_addresses_vec() sees c_flag_case =3D=3D false and falls through =
-to
-fill_local_address_any(), creating an IPADDRANY subflow to addr2 despite
-limit_add_addr_accepted =3D=3D 0 and incrementing add_addr_accepted to 2.
+This loses the original ADD_ADDR and lets a remote peer trigger outbound
+TCP SYN connections to arbitrary same-family targets, bypassing the id=3D0
+check, limit_add_addr_accepted=3D0, and limit_extra_subflows=3D0.  Avoid
+overwriting pm->remote while MPTCP_PM_ADD_ADDR_RECEIVED is pending.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261230-mptcp-rese=
-t-mpj-early-v9-0-1d4dd1835388@kernel.org?part=3D2
+t-mpj-early-v9-0-1d4dd1835388@kernel.org?part=3D1
