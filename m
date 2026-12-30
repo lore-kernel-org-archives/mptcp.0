@@ -1,96 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=189.12.113.213
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798661382;
-	b=krSLRW9PiFkaHTwIpKXqUc152zKe+mEcr0C0P8xySDhuyOFEOpJAyfGsRr7JYhmI01SY
-	 Mh2ckoR/7PLrJVtedK4M79BnTrTgw5I4uRIpIa5gn5RJ/Z35jEUKiZqPGJ0rd+W2g2bLq
-	 kL/qFMMKvpP6OIWgtkRlvmYIkmQWd1OMyD78OrDb95tgQOdqTLm8173QyWWJ0oXwO7M9f
-	 4fVfHoukSKOiFVJyu+r/Kck+0zH6HF1Dh7GN1R0XOiH2cF1BoM9kqFMVPETBEXUmWcNjj
-	 W8DQOZyF64fRHPYaxqFO/jOrpsLSLlCNunnoTS0GRAdLwQ+gLuYzDdzXvIkFaq++OtA==
+	t=1798661910;
+	b=arFB4irvy03ReJ7YhgJ7fQXwbuEXuTBoTgVuRXrRk9u9PmIG1DhyQA8om8nig2Xjt0ND
+	 m4Muua+TT/nLO1tVE1/G7mz5edpxV2Svkqat8EuKFpd4MK6obHTBaDASYI9QPSXdQsBRc
+	 F6LWN0mzIZTCOeR7b4ZqYBZbAMmRib7wow4qXIoHBVV5F06yN3vlEerHtUlCCbHkJ7XXs
+	 Xpzenn3b3APpDxlx5o0GwEkZi6J16LCa6/USv3M0BlF7TO82joKhKBYRsTz4tb5UNvoIZ
+	 QeGSZLX/h5EnygFDc8KLVNDlSECswg7mGpjbMi0SNeuo7Ekn0/32/+P5JJjGmfI7e/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798661382;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Reply-To:
-	 In-Reply-To:References:Subject:Message-ID:Content-Transfer-Encoding:
-	 Date:MIME-Version:Content-Type;
-	bh=JisiaShVl+O7lqzgPtfcjOobk9TmPP0hbL4Pyht/v28=;
-	b=DFIPPjGahQUaLfpzjWINMNW1MCE/Sgao2Q3US9bylEq1RCkBUjn3tMAfbaufaueZdckg
-	 rm+WkxHgUJHeTRBr2DP9buxX0RpO+pDQWMXiY37W5T84TOP1b5CmhMHz8yQLmPOeDrArd
-	 x5gSOFmpmy652yOzeEfv7x9GWB/irm7oZJMF0+g4IPMRyeaGHHP8JJaryWNmZSUEj1qM3
-	 hcTgJYppZnr2GWK6viY0+jAVHDLTRlbBCCglaH7JO4NnY1ncRksNyX8pXpPG8ld5JAqep
-	 LAL07MgsUBj2jfB2SblfXhAnYmwESGOlrdPIwzuAhubSa9VsLr4ppDLyYGhJ7VjGozQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798661910;
+	h=DMARC-Filter:Received:DKIM-Signature:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Last-TLS-Session-Version;
+	bh=46jUhQzoPXiZObfKZwPJjUDqC4BlbrRGxeAZtj4o1Gs=;
+	b=d0h0hl1NjA+5letkKvPrbVMrtpDiJKNPRFPDhkifi4VoyY+I3S3WfBW4PNzDlLN4n7nw
+	 Repd8tZqthS+RB29hrSWPUMyZ/8KjN+y5P26nYlTITbX85r6BnqVId0/D56rwHPnTxOob
+	 OMkNwkENjU6O8xsxGl6jGd/J/LJUPKNwIQZ+wkhp+BDUYn/IKt2k5/qu6emBo3KIcXAWd
+	 qOKE4o+THzNB171cnoFm/RGMoMHDLgG5DfvRvBLxOfepERBvIfLw7ZowWDHEDuUtk5faB
+	 TIcM98Y45ou93GeOvfHRGVMbdNQ1iwEFPH8yU4jkoAC7u4X5ctfHLwwfrB0TMzQrgbA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=O7WQVBME;
-	arc=none smtp.remote-ip=209.85.222.170
-Received: from mail-qk1-f170.google.com (mail-qk1-f170.google.com [209.85.222.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=marliere.net;
+	spf=pass smtp.mailfrom=marliere.net;
+	dkim=pass header.d=marliere.net header.i=@marliere.net header.a=rsa-sha256 header.s=dkim header.b=lxjlRzy1;
+	arc=none smtp.remote-ip=189.12.113.213
+Received: from mail.marliere.net (srv2254331.hstgr.cloud [189.12.113.213])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A797606A688
-	for <mptcp@lists.linux.dev>; Wed, 30 Dec 2026 20:09:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1A797606A688
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F0F6606A683
+	for <mptcp@lists.linux.dev>; Wed, 30 Dec 2026 20:18:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F0F6606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=marliere.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=marliere.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=O7WQVBME
-Received: by mail-qk1-f170.google.com with SMTP id af79cd13be357-94bc68130cfso774381185a.2
-        for <mptcp@lists.linux.dev>; Wed, 30 Dec 2026 12:09:41 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798661381; x=1799266181; darn=lists.linux.dev;
-        h=content-type:mime-version:date:content-transfer-encoding:message-id
-         :subject:references:in-reply-to:reply-to:cc:to:from:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=JisiaShVl+O7lqzgPtfcjOobk9TmPP0hbL4Pyht/v28=;
-        b=O7WQVBMExpTivll3dIq4S/xcLahPn5qyq++Flk+mbslYrRm0GbRqhEby7lNu1fUujv
-         8lK1JyTw6PDPCa30h2WXcxWX2hVIfacRFZyJQDGvrRJrDitf76of++O2u0laPw8MHZ11
-         CDOkmu5BOWdDd3PT57ntykTXCzHpiE3hlt49T+Q9RtvHJq6XnWs1g/DBJYU7X+OEQ5TQ
-         8b7p7Kte8ZkLHJrHh0bm3bin4Tl0RssDdpBAAZh0jPo7yHs/UIzBpoZhAjG2AzgMfLtK
-         24ifJts7zJhZ7/VIyUyaP/cg7fhlmEEpa2p7wX+Hth2ulPOTm8jwVUAIp9wwZfJ1pjis
-         7OsA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798661381; x=1799266181;
-        h=content-type:mime-version:date:content-transfer-encoding:message-id
-         :subject:references:in-reply-to:reply-to:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=JisiaShVl+O7lqzgPtfcjOobk9TmPP0hbL4Pyht/v28=;
-        b=Bwz0T4hP5QT34bVubtTVkhDKKf2QgOndGFWgMh6kFVjDDGb5T0soM4XXs2NGreIzrl
-         wyHpMl3pTsQFQwGtke7s+pUcRaJWIKr2WA03ksTIN9vmxFrczkEDYRg4QpJH8LjYkaa0
-         AJ8S6JXV4dBe5DuU+7d4lrZMOFZ6RXQMTRsE4fcnkwkjBopCsysfR4uPFgvH5kOmkOCX
-         Uc+p1C+FkhbzhzJY/oYOS88bXYzwd2NcJoebmY7LIoj075SkTZQVXSFe1WSRFcRVmUHU
-         Rji5lBV0jrsQ0KoLmryeknr7P5elmoBLxYf99peOLC1qvaVZBf4/ChQ3EwDXkL9Thv24
-         GfMQ==
-X-Gm-Message-State: AB4q+uEBcrPCfpdLvKHL+DvYEdC50s9cxHWEtkVa9ifmxREMAzS9K9W+
-	HRkvPde4WcqW9k+Hv/kV4NcNIeuoIiQbfk6b5l9zI0JnI4gbudyhG8rkI/P/
-X-Gm-Gg: AZFdTZcq3Ae5EgvNpVwE6K7mQ9XTlQokrX6eFs2at/v5VY5FEj4/mSHIf0eF/AJpuCK
-	2Jq2AZaWRgGqooJlSKo5iJ18x4/a7DaTMTZikk9RRHOSSECFbpI9CMx4pb50GjhxpVwi3Y/Y09C
-	2wFUB5YUvJ+B5b7WEapxT5RNh8yDU3s5b0Gr5yfF/pWOsY3hib5uTQdVbebU6PbrZnYxlf1AKnC
-	5S2wkGX/h//zVZAGx5cFhDxnTlY9LA446fEVrqeOqrCOE800vb4vrYchulz3LG1yxCPV8ZLAdLq
-	DnSDTp34GRNnOmU/aBWfrf6c4lSXvdC6nv+f8kLuEWTa7XxTOo0yom8iqFyEiz5Fl+JD4nX11ls
-	ueJ6pCXPaYzAn2YRLr8QjWVO+o2JWUlMaGzWPPrmYA1g8+yG0TNMnNzzFI3wJ/D65rXNgT7Gf8f
-	WxxCR9B1KtVi7BSkrCKgZx5TB5bmjRXXkJKO4hno4yYUx6vXYyJvq+LfbamvLoJzzgQe8VScMhY
-	pGZBOUL0+QJg0gY/NsKgmCKNhOOvX2724njcXUn7XlWdd9LI9A6/cqlNxZEVFoAlgbheI2AJteP
-	g/kt9sjfVraOD3+i/ufj79f0z6tCeYr8eMPdJ9KbQvurDJKrE+Md06o/lKnjzw==
-X-Received: by 2002:a05:620a:3915:b0:94c:95d5:df3 with SMTP id af79cd13be357-9562c00416fmr5141863985a.24.1798661380983;
-        Wed, 30 Dec 2026 12:09:40 -0800 (PST)
-Received: from github.com ([48.217.61.26])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-951df42b27csm2628995785a.20.2026.12.30.12.09.40
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 12:09:40 -0800 (PST)
-From: MPTCP CI <wpasupplicant.patchew@gmail.com>
-To: Geliang Tang <tanggeliang@kylinos.cn>
-Cc: mptcp@lists.linux.dev
-Reply-To: mptcp@lists.linux.dev
-In-Reply-To:
- <20261230-mptcp-pm-userspace-id0-case-v11-0-22f201fcdea3@kernel.org>
-References:
- <20261230-mptcp-pm-userspace-id0-case-v11-0-22f201fcdea3@kernel.org>
-Subject: Re: [PATCH mptcp-net v11 00/21] mptcp: pm: userspace: properly
- deal with the ID0 case
-Message-ID: <e0a8c284-8547-a94a-7175-9ef5889ca91d@gmail.com>
-Content-Transfer-Encoding: quoted-printable
-Date: Wed, 30 Dec 2026 20:09:40 +0000
+	dkim=pass (2048-bit key, unprotected) header.d=marliere.net header.i=@marliere.net header.a=rsa-sha256 header.s=dkim header.b=lxjlRzy1
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id B5140E34E5;
+	Wed, 30 Dec 2026 20:18:24 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=marliere.net;
+	s=dkim; t=1798661906;
+	h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding; bh=46jUhQzoPXiZObfKZwPJjUDqC4BlbrRGxeAZtj4o1Gs=;
+	b=lxjlRzy11z+0hS/1bRqWCuVNEgWNBvQQu+4Hd1nVAYHHR+5lsw2YwVKRxTNED1Cqbn0PXL
+	CVT2kQ14fBTeTtM/FOHZj2AU0xOf8F4K2z+M7rouCRJFxt5bHAhImzsFR5e6ZZxb1tT2aA
+	1sUCiD4hGYGJn4Kf+VRVIu9fU0nzKqcZ57NEvrXYhLUSpmYnbRr/JuVTG+yiP4IJtElZyT
+	b5nbGx8JKa4yStBoV3AlLxGCLhutoMYvCT/tDFOZ2Rv+H5eSkvGwOycXa2uaZHaifg+whQ
+	mThT0nKtT1m3V3XC0Bi+d/fiFmazu4wxy//JKQHBkWFcOxqKGFbnkKgvKowKaA==
+From: =?utf-8?q?Ricardo_B=2E_Marli=C3=A8re_=28SUSE=29?= <ricardo@marliere.net>
+Date: Wed, 30 Dec 2026 17:18:21 -0300
+Subject: [PATCH] selftests: mptcp: diag: Wait for all listeners
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -100,60 +57,100 @@ List-Unsubscribe: <mailto:mptcp+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+Message-Id: <20261230-selftests-net-mptcp-diag_listeners-v1-1-8d1c0549a848@marliere.net>
+X-B4-Tracking: v=1; b=H4sIAAxnNWsC/yXN3QrCMAyG4VsZOTa4djrBW5Eh/cm2yKylqSKM3
+ bvtPHw/wpMVhBKTwLVZIdGHhV+hhDo04GYTJkL2pUG3ule6a1FoGTNJFgyU8Rmzi+jZTPeFJVO
+ gJOjU6eL6TrVnb6BAMdHI3/3Jbfi3vO2DXK5yvbBGCG0ywc112tVj8WHbfnGAMd2iAAAA
+X-Change-ID: 20261230-selftests-net-mptcp-diag_listeners-c147c63105da
+To: Matthieu Baerts <matttbe@kernel.org>, 
+ Mat Martineau <martineau@kernel.org>, Geliang Tang <geliang@kernel.org>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, 
+ Shuah Khan <shuah@kernel.org>
+Cc: netdev@vger.kernel.org, mptcp@lists.linux.dev, 
+ linux-kselftest@vger.kernel.org, 
+ =?utf-8?q?Ricardo_B=2E_Marli=C3=A8re_=28SUSE=29?= <ricardo@marliere.net>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openssh-sha256; t=1798661904; l=2551;
+ i=ricardo@marliere.net; h=from:subject:message-id;
+ bh=/Cs/VhxVbZob+8Z5/uZEQZ+2Xgh/unLhf1HGjVJh10M=;
+ b=U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgguRCc5X8/UX9M40lkMnr//aFGOhce
+ x5ezt8MFNUFlqYAAAAGcGF0YXR0AAAAAAAAAAZzaGE1MTIAAABTAAAAC3NzaC1lZDI1NTE5AAAA
+ QHsJmyyLjNCvaIZf4QR+qPc2P00raQkaYf8txT9tBzEpFfSfBnoK8GtiCVmU/MZtXrIUYKxU8F0
+ gdB1qltIY5go=
+X-Developer-Key: i=ricardo@marliere.net; a=openssh;
+ fpr=SHA256:pzhe0fJpYLz+3cZ33FFPhIfaUElk9CXPFFXmalIH+1g
+X-Last-TLS-Session-Version: TLSv1.3
 
-Hi Geliang,
+The "many listener sockets" check starts 100 mptcp_connect servers in the
+background and only waits for the last port to listen before counting the
+listening sockets. The servers are independent processes, so the earlier
+ones are not guaranteed to be listening when the last one is. On a loaded
+or low-CPU machine, ss then reports fewer than 100 sockets and both "many
+listener sockets" subtests fail, e.g.:
 
-Thank you for your modifications, that's great!
+  31 many listener sockets - mptcp      [FAIL] expected 100 found 88
+  32 many listener sockets - subflows   [FAIL] expected 100 found 98
 
-Our CI did some validations and here is its report:
+Commit f05d2283d111 ("selftests: mptcp: diag: avoid extra waiting")
+replaced a wait for each port with this wait for the last one, since
+listing all sockets once per port is slow enough on debug kernels for the
+listeners to reach their poll timeout.
 
-- KVM Validation: normal (except selftest_mptcp_join): Success! =E2=9C=85
-- KVM Validation: normal (only selftest_mptcp_join): Success! =E2=9C=85
-- KVM Validation: debug (except selftest_mptcp_join): Success! =E2=9C=85
-- KVM Validation: debug (only selftest_mptcp_join): Success! =E2=9C=85
-- KVM Validation: btf-normal (only bpftest_all): Success! =E2=9C=85
-- KVM Validation: btf-debug (only bpftest_all): Success! =E2=9C=85
-- Perf: Unstable: regression:sched-bbr(4) regression:sched-clientlim =
-regression:sched-weak-secondary(2) validation:sched-weak-secondary =
-=E2=9A=A0=EF=B8=8F  (1 improvements, 83 new outliers to review)
-- Task: https://github.com/multipath-tcp/mptcp_net-next/actions/runs/528188=
-48951
+Instead, count the listening TCP sockets with one ss call every 100 ms
+until all servers are listening, for at most 10 seconds.
 
-Initiator: Patchew Applier
-Commits: https://github.=
-com/multipath-tcp/mptcp_net-next/commits/8dc8781cffbe
-Patchwork: https://patchwork.kernel.org/project/mptcp/list/?=
-series=3D1257286
+This was reproduced in a VM with a single vCPU and CPU load, with 2
+failures in 10 runs. With the script and three busy loops pinned to a
+single CPU, the old check failed 1 of 5 runs and the new one passed 15 of
+15.
 
+Signed-off-by: Ricardo B. Marlière (SUSE) <ricardo@marliere.net>
+---
+ tools/testing/selftests/net/mptcp/diag.sh | 14 +++++++++++++-
+ 1 file changed, 13 insertions(+), 1 deletion(-)
 
-If there are some issues, you can reproduce them using =
-the same environment as
-the one used by the CI thanks to a docker image, e.=
-g.:
+diff --git a/tools/testing/selftests/net/mptcp/diag.sh b/tools/testing/selftests/net/mptcp/diag.sh
+index 27cbda68144e..f4773d4c5dfd 100755
+--- a/tools/testing/selftests/net/mptcp/diag.sh
++++ b/tools/testing/selftests/net/mptcp/diag.sh
+@@ -92,6 +92,18 @@ chk_listener_nr()
+ 	__chk_nr "ss -nlHtON $ns | wc -l" "$expected" "$msg - subflows"
+ }
+ 
++# The servers start in the background, wait until all of them are listening.
++wait_listener_nr()
++{
++	local expected=$1
++	local i
++
++	for i in $(seq 100); do
++		[ "$(ss -nlHtON $ns | wc -l)" -ge "$expected" ] && return
++		sleep 0.1
++	done
++}
++
+ wait_msk_nr()
+ {
+ 	local condition="grep -c token:"
+@@ -433,7 +445,7 @@ for I in $(seq 1 $NR_SERVERS); do
+ 	ip netns exec $ns ./mptcp_connect -p $((I + 20001)) \
+ 		-t ${timeout_poll} -l 0.0.0.0 >/dev/null 2>&1 &
+ done
+-mptcp_lib_wait_local_port_listen $ns $((NR_SERVERS + 20001))
++wait_listener_nr $NR_SERVERS
+ 
+ chk_listener_nr $NR_SERVERS "many listener sockets"
+ 
 
-    $ cd [kernel source code]
-    $ docker run -v "${PWD}:${PWD}:rw" =
--w "${PWD}" --privileged --rm -it \
-        --pull always =
-mptcp/mptcp-upstream-virtme-docker:latest \
-        auto-normal
+---
+base-commit: a522a9955927556602df5ed2d8be68cd72531f16
+change-id: 20261230-selftests-net-mptcp-diag_listeners-c147c63105da
 
-For more details:
+Best regards,
+--  
+Ricardo B. Marlière (SUSE) <ricardo@marliere.net>
 
-    https://github.com/multipath-tcp/mptcp-upstream-virt=
-me-docker
-
-
-Please note that despite all the efforts that have been already=
- done to have a
-stable tests suite when executed on a public CI like here, =
-it is possible some
-reported issues are not due to your modifications. =
-Still, do not hesitate to
-help us improve that ;-)
-
-Cheers,
-MPTCP GH Action bot
-Bot operated by Matthieu Baerts (NGI0 =
-Core)
