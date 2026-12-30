@@ -1,52 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.57
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798614274;
-	b=zOBz9+FTktWRtZdQ8SDapRrsiC9TxboNj6rsaE/YH+aK6D2B6fr70WpgZengxJaIDlBB
-	 j6I4hwtQBokavBY4g457MqqKmaAljBW+cB38Rr4lftc6Qnfoylf1zamtvsfAzOW81M0ux
-	 d5U82cnRxLiUMPCdPT2eNluGtI9Ey09FJVgBX5c2/5VWC+hBfwCMUOXVK/HVi04BOcGFA
-	 r3NIAEWktEllytz/ZZhp4EotIeS4SIhJ+RfPVKHNhq0jJZL4oPp12BE0NraqiDgfw07G5
-	 /Y6fPBHPpT5oKPwQI3m4CZAPMVuMyk7USLuEWWdNkasjHVWxtI7/eKdIF7e3TTjuO6g==
+	t=1798619931;
+	b=14sCEdDiwZWBkqW5xjKdXTOs7COZhG/k7/X4XR6t3PVB358IbNhdjIFu5kJ5GFJykIBr
+	 5HALryG+R6hpdBHLgDiHBXGMIwhlOcDViSSwePQ/pt9H7F17shiYMkdpYDGT4m0M0pkEy
+	 oBFzGnj9CqvInaRZgl+ZdJEIip1lSYxCqEmfijfA0vvQBKZYYiPcCrnR2SgLv7Nlk9kHl
+	 Fc/U8Km4tXKKP+hfZSJT16xu0fC9DvY0LyEy6OsAGZ42ga9iQviqMAkK6Ije46a+dqg/3
+	 OxYoY11DSxxseyUA687Vr/0v33RxQE/YO9W3v6VvI7lIdnnuB/gjJe8583f+IBzxLrA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798614274;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Mime-Version:Content-Transfer-Encoding:
-	 Content-Type:Message-Id:References:In-Reply-To:Subject:Cc:To:From:
-	 Date;
-	bh=Z2rgXb43l5/XKeP5tkFCYtIVO1MbJRA8PdWuVpHA8HA=;
-	b=lvFeRW46FT98d0zybHAn3cpnYzH2SzSI0jxOPfYhHRRE8a70QsAHwDGC5nfxG95lJQBU
-	 pAQBCkHBHfVEcK1noL95Ziu5kWyuTAwnv/nEadv24zBjT+lmUTQX5nMS7LE9VYB/fy5sK
-	 q7uTSAlxVIk/ET4+rEpLqNYZ0DKmR7Xu+dY0Gt44nSG62iIXFKmHM7sUNHJayNkc2qZp2
-	 sj3c2vxkcnOQaI57u9uEc5v+Yih8eFCL0T6sCOCQC3mrQGxDaoHmcbnjIo8Wz7GQQANZF
-	 zUQUl1+/tEbnYhPiSyxaA9z4uxXviS4m+q6RE0lApaYTa4Sz5JSUmCtGFkgvHyEkdyw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798619931;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=K1hTJwOWCAvJzeFTfXiXmTIzfrDcMO4gV8XaULyN8E0=;
+	b=cDW+vmHX+3AWCAOkS6F6krJ8NUhS/fnh2O4DMlzWygu77ekD9EDmrCvl8CK6F1ziWTnz
+	 3kdcUice9Fv+kyu3yiI2T1RQ5mtZlheFrbXzkYUSOZ8lGYAqYxzIPUpVuCyqDFtsgjY0S
+	 W+W1CP5ldfCLhWQEkG+vLSiU796kxTg+ENW4xQoS9PI3xlq7ykCm9IKWcYYyCtr/JrGZe
+	 zrbinOGE2oWcQncDT+BPRv9okE5WTUvjHwbfE6N4ABvdjnQTQJ3OFMz5iTwzV4OQEqdDZ
+	 xUgirajzz1o/u9il5b25IOf5pWo1E73rk0bP4zWhOi4C31x3wZdaV3U4CRpQym9FULw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=eu8JBYor;
-	arc=none smtp.remote-ip=95.215.58.57
-Received: from out-57.mta1.migadu.com (out-57.mta1.migadu.com [95.215.58.57])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UbIeDhU5;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A195F606A682
-	for <mptcp@lists.linux.dev>; Wed, 30 Dec 2026 07:04:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A195F606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8323F606A31F
+	for <mptcp@lists.linux.dev>; Wed, 30 Dec 2026 08:38:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=eu8JBYor
-X-Envelope-To: mptcp@lists.linux.dev
-DKIM-Signature: a=rsa-sha256; bh=Z/H5utC6RIUq6Q4nEGzdv0HZ+wUsKoqanez6aB6rtH4=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798614271; v=1; x=1799219071;
- b=eu8JBYorf2MeTbIvd4VUaEY4PU1+M20LkEjWPyDWDz+VxwHeywGP9sV089Jo2PEmfvdkJYck
- y0prtcai1Pa10LZR6Mix/egSbl74S97g3gHCuXOzi/VdsFG5dBvtZEUqJ6eV+O8G1IucJ5qivp4
- y6JGxgNIALlNIvEqNKivoPI8=
-X-Envelope-To: mptcp@lists.linux.dev
-Received: by smtp.migadu.com with ESMTPS id 495262f6eb08f3b0;
-	Wed, 30 Dec 2026 07:04:31 +0000
-X-Mizu-Trace-ID: 495262f6eb08f3b0
-X-Migadu-Flow: FLOW_OUT
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UbIeDhU5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0CD6C1F000DD;
+	Wed, 30 Dec 2026 08:38:50 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798619931;
+	bh=K1hTJwOWCAvJzeFTfXiXmTIzfrDcMO4gV8XaULyN8E0=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=UbIeDhU5hoD7GrXpsOuJyhuaPGWNFLBgSnPFWpvfbV++51aIKtTy0VkVQRYpBIHBG
+	 xSBZmAmSz7BhEdig7R2PHPLqeRXJigPsmBPbatQ2wecphUzQIwN9RlhXY9qaLnLgei
+	 ESsXMyBGgB+eJgwpD6IhNtjyIPSHNYKOSWbTJpg6QNUsp1MmLR0OLmGsD1vzpbo6ac
+	 2ghrgiG+N5k54b7jzGhb3Ch3QkTmN8Y+28i5ynjD1q8Lec6B/aB5jbPZ8puF03XTmq
+	 0g3/lJ2jSXNPHILm5inIyH8/2Kmx2CoaVNwcaWHWJnb8Mgyz8Jch4kBO+V1894ONXS
+	 ODaYuFEWntL5A==
+Subject: Re: [PATCH mptcp-net 1/4] mptcp: grow rcvbuf before dropping data
+From: netdev-bot+sashiko@kernel.org
+To: matttbe@kernel.org
+Cc: mptcp@lists.linux.dev, kuba@kernel.org
+Date: Wed, 30 Dec 2026 08:38:50 +0000
+Message-ID: <179861993054.3131.7246475258754702064@kernel.org>
+In-Reply-To: <20261228-mptcp-rcv-small-skbs-v1-1-1975cdfb2435@kernel.org>
+References: <20261228-mptcp-rcv-small-skbs-v1-1-1975cdfb2435@kernel.org>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -55,164 +59,181 @@ List-Subscribe: <mailto:mptcp+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:mptcp+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=utf-8
-Message-Id: <DNXVJPG65YFA.20UJNQG589ZIM@alps1.migadu.com>
-References: <DNXV5G6IIFDW.ADEGFFCTPSHI@alps0.migadu.com>
-In-Reply-To: <DNXV5G6IIFDW.ADEGFFCTPSHI@alps0.migadu.com>
-Subject: Re: [PATCH net 00/11] mptcp: misc fixes for v7.5-rc1
-Cc: <netdev@vger.kernel.org>, <mptcp@lists.linux.dev>,
- <stable@vger.kernel.org>
-To: "Matthieu Baerts (NGI0)" <matttbe@kernel.org>
-From: <gang.yan@linux.dev>
-Date: Wed, 30 Dec 2026 07:04:31 +0000
+MIME-Version: 1.0
 
+Thank you for your contribution! Sashiko AI review found 3 potential
+issue(s) to consider.
 
+Critical: 0 · High: 1 · Medium: 1 · Low: 1
 
-On 2026/12/30 14:45, gang.yan@linux.dev wrote:
->=20
->=20
-> On 2026/12/30 07:28, Matthieu Baerts (NGI0) wrote:
-> > Here are some unrelated fixes for v7.5-rc1 (or newer):
-> >=20
-> > - Patch 1: reset MP_JOIN subflows established with a crossed SYN, as th=
-e
-> >   HMAC of the peer has never been checked. A fix for v5.7.
-> >=20
-> > - Patch 2: fix corrupted data with MSG_PEEK after a partly peeked skb. =
-A
-> >   fix for a fix introduced in v6.18 and backported to v6.6.
-> >=20
-> > - Patches 3-4: avoid a fallback, a warning, or a reset with subflows in
-> >   the join list. Fixes for a fix introduced in v6.4, backported to v6.1=
-.
-> >=20
-> > - Patches 5-6: close the subflows from the join list, instead of leakin=
-g
-> >   or forgetting them. Fixes for v5.17, backported to v5.15.
-> >=20
-> > - Patch 7: detach the MP_JOIN subflows refused when closing the socket,
-> >   to avoid a use-after-free. A fix for v6.19.
-> >=20
-> > - Patch 8: drop the data without mapping when resetting a subflow. A fi=
-x
-> >   for a fix introduced in v6.12 and backported to v5.10.
-> >=20
-> > - Patch 9: userspace PM: keep refusing MP_JOINs when there is no daemon=
-.
-> >   A fix for a fix introduced in v6.4 and backported to v6.1.
-> >=20
-> > - Patches 10-11: userspace PM: limit the number of accepted MP_JOINs,
-> >   and avoid a warning after a disconnect. Fixes for v7.3.
-> >=20
-> > Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
-> > ---
-> > Matthieu Baerts (NGI0) (8):
-> >       mptcp: reset MP_JOIN subflows on simult connect
-> >       mptcp: fix MSG_PEEK after a partly peeked skb
-> >       mptcp: forbid fallback when queuing an MP_JOIN
-> >       mptcp: keep mapping when flushing the join list
-> >       mptcp: close subflows closed while in the join list
-> >       mptcp: detach refused MP_JOIN subflows from the socket
-> >       mptcp: don't pass unmapped data before a reset
-> >       mptcp: pm: userspace: don't set accept_subflow
-> >=20
-> > Tao Cui (3):
-> >       mptcp: close the subflows from the join list
-> >       mptcp: pm: bound extra_subflows admission on userspace PM
-> >       mptcp: pm: tolerate extra_subflows reset on disconnect
-> >=20
-> >  net/mptcp/options.c      |  9 ++++++
-> >  net/mptcp/pm.c           | 14 ++++-----
-> >  net/mptcp/pm_userspace.c |  3 +-
-> >  net/mptcp/protocol.c     | 79 ++++++++++++++++++++++++++++++++++++----=
---------
-> >  net/mptcp/protocol.h     | 14 +++++++--
-> >  net/mptcp/subflow.c      |  9 ++++++
-> >  6 files changed, 98 insertions(+), 30 deletions(-)
-> > ---
-> > base-commit: a786e9f71866ac875e994e166e555e1da57042c4
-> > base-tree: https://git.kernel.org/pub/scm/linux/kernel/git/netdev/net.g=
-it main
-> > change-id: 20261229-net-mptcp-misc-fixes-7-5-rc1-affdbc69d63e
-> >=20
->=20
-> Hi, Matthieu,
->=20
-> Thanks for preparing and sharing these fixes.
->=20
-> Although they are described as unrelated fixes, I believe patches 5-7 are=
- very likely related
-> to issue #583 [1]:
->=20
-> I have a local reproducer for this issue and have been iterating on patch=
-es to fix it completly
-> with our local Sashiko reviews.
-> =20
-> The kmem_leak reported by my local reprocer is like:
-> '''
-> unreferenced object 0xffff888108888c40 (size 2968):
->   comm "softirq", pid 0, jiffies 4294700115
->   hex dump (first 32 bytes):
->     0a 00 01 02 0a 00 01 01 00 00 00 00 97 3c 10 27  .............<.'
->     02 00 07 11 00 00 00 00 00 00 00 00 00 00 00 00  ................
->   backtrace (crc 23754ae2):
->     kmem_cache_alloc_noprof+0x3d5/0x620
->     sk_prot_alloc.isra.0+0x56/0x1d0
->     sk_clone+0x4c/0x1240
->     mptcp_sk_clone_init+0x32/0xe10
->     subflow_syn_recv_sock+0xb99/0x15b0
->     tcp_check_req+0x604/0x26d0
->     tcp_v4_rcv+0xc91/0x2cb0
->     ip_protocol_deliver_rcu+0x96/0x460
->     ip_local_deliver_finish+0x375/0x610
->     ip_local_deliver+0x174/0x460
->     ip_rcv+0x423/0x4a0
->     __netif_receive_skb_one_core+0x14f/0x1b0
->     process_backlog+0x424/0x1450
->     __napi_poll+0x9d/0x3a0
->     net_rx_action+0x4f6/0xed0
->     handle_softirqs+0x212/0x980
-> ...
-> '''
-> Very similar to [1].
->=20
-> The issue is related to a passive MP_JOIN completing while the msk socket=
- is owned by a user
-> thread. The subflow is then deferred through join_list, but the teardown =
-path can miss it or
-> refuse it without properly completing the subflow cleanup.
->=20
-> I applied patches 5-7 and tested them with the local reproducer. The test=
- passed and I could no
-> longer reproduce the kmemleak report.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Sorry for the confusion in my previous reply.=20
+- [High] The clamp is applied only in mptcp_try_rmem_schedule().
+- [Medium] mptcp_clamp_window() raises only the msk-level sk_rcvbuf and
+  leaves every subflow's sk_rcvbuf and window_clamp unchanged.
+- [Low] mptcp_clamp_window() is meant only to raise sk_rcvbuf, but it can
+  lower it.
 
-What I meant was that Patch 3, Patch 5, and Patch 6 are closely related
-to issue #583, and tested this whole series in export branch:
+--
 
-- Patch 3: mptcp: forbid fallback when queuing an MP_JOIN
-- Patch 5: mptcp: close the subflows from the join list
-- Patch 6: mptcp: close subflows closed while in the join list
+mptcp: grow rcvbuf before dropping data
 
->=20
-> It is great to see these fixes included.
->=20
-> Tested-by: Gang Yan <gang.yan@linux.dev>
->=20
-> Thanks
-> Gang
->=20
-> [1] https://github.com/multipath-tcp/mptcp_net-next/issues/583
->=20
->=20
-> > Best regards,
-> > -- =20
-> > Matthieu Baerts (NGI0) <matttbe@kernel.org>
-> >=20
-> >=20
-> >=20
->=20
->=20
+This commit adds mptcp_clamp_window(), modelled on tcp_clamp_window(), which
+raises the msk sk_rcvbuf to sk_rmem_alloc, up to tcp_rmem[2], when the
+receive buffer limit is exceeded. It is called from mptcp_try_rmem_schedule()
+before pruning the out-of-order queue, so that data already acked by the
+subflows is kept instead of dropped.
+
+Closes: https://github.com/multipath-tcp/mptcp_net-next/issues/651
+
+> diff --git a/net/mptcp/protocol.c b/net/mptcp/protocol.c
+> index abaacbfbf07ca..d449ff02a7dca 100644
+> --- a/net/mptcp/protocol.c
+> +++ b/net/mptcp/protocol.c
+
+[ ... ]
+
+> @@ -297,9 +298,25 @@ static bool mptcp_can_ingest(const struct sock *sk)
+>  	       __mptcp_check_fallback(mptcp_sk(sk));
+>  }
+>  
+> +/* "Inspired" by tcp_clamp_window(): avoid dropping data already acked by TCP */
+> +static void mptcp_clamp_window(struct sock *sk)
+> +{
+> +	int rmem2 = READ_ONCE(sock_net(sk)->ipv4.sysctl_tcp_rmem[2]);
+> +
+> +	if (sk->sk_rcvbuf < rmem2 &&
+> +	    !(sk->sk_userlocks & SOCK_RCVBUF_LOCK) &&
+> +	    !tcp_under_memory_pressure(sk) &&
+> +	    sk_memory_allocated(sk) < sk_prot_mem_limits(sk, 0))
+> +		WRITE_ONCE(sk->sk_rcvbuf, min(sk_rmem_alloc_get(sk), rmem2));
+
+[Severity: Medium]
+Can raising only the msk sk_rcvbuf here prevent later autotuning from growing
+the subflows?
+
+mptcp_clamp_window() leaves the sk_rcvbuf and window_clamp of each subflow
+unchanged. In net/mptcp/protocol.c, mptcp_rcv_space_adjust() only grows the
+subflows when the msk buffer itself grows:
+
+	if (mptcp_rcvbuf_grow(sk, copied)) {
+		/* Make subflows follow along. ... */
+		mptcp_for_each_subflow(msk, subflow) {
+			...
+				tcp_rcvbuf_grow(ssk, copied);
+
+and mptcp_rcvbuf_grow() returns true only in this case:
+
+	rcvbuf = min_t(u32, mptcp_space_from_win(sk, rcvwin), cap);
+	if (rcvbuf > sk->sk_rcvbuf) {
+
+If the reader pauses while small skbs arrive, the clamp can inflate the msk
+sk_rcvbuf. When a bulk transfer follows, any autotuning target at or below
+that value returns false and the subflow loop is skipped.
+
+The subflow rcv_ssthresh then stays bounded by the old window_clamp in
+tcp_grow_window(), and __tcp_select_window() still caps the advertised window
+at rcv_ssthresh, whatever mptcp_space() reports.
+
+If the clamp reaches tcp_rmem[2], the condition can't be true again on that
+connection unless the sysctl is raised, because the target has the same cap.
+
+mptcp_set_rcvlowat() in net/mptcp/sockopt.c has a similar early return before
+its subflow updates:
+
+	if (space <= sk->sk_rcvbuf)
+		return 0;
+
+Should the subflows be updated separately from the msk comparison? The
+limitation is mentioned in the notes below the "---" line, but those are lost
+when the patch is applied.
+
+[Severity: Low]
+Could this store also lower sk_rcvbuf?
+
+The over-limit check in mptcp_can_ingest() and the value stored by
+mptcp_clamp_window() come from two separate reads of sk_rmem_alloc, and the
+new value is not compared with the current sk_rcvbuf.
+
+With TX timestamping enabled, __mptcp_subflow_splice_errqueue() charges error
+queue skbs to the msk. mptcp_recvmsg() handles MSG_ERRQUEUE before
+lock_sock(), so those skbs can be freed concurrently:
+
+CPU0                                 CPU1
+mptcp_try_rmem_schedule()
+  mptcp_can_ingest()
+    sk_rmem_alloc > sk_rcvbuf
+                                     mptcp_recvmsg(MSG_ERRQUEUE)
+                                       inet_recv_error()
+                                         sock_rmem_free()
+                                           atomic_sub(skb->truesize,
+                                                      &sk->sk_rmem_alloc)
+  mptcp_clamp_window()
+    sk_rcvbuf = lower sk_rmem_alloc
+
+The second mptcp_can_ingest() call then succeeds with the smaller buffer.
+
+Would it be better to read sk_rmem_alloc once, and store it only when it is
+larger than the current sk_rcvbuf?
+
+> +}
+> +
+>  static bool mptcp_try_rmem_schedule(struct sock *sk, const struct sk_buff *skb)
+>  {
+>  	if (!mptcp_can_ingest(sk)) {
+> +		mptcp_clamp_window(sk);
+
+[Severity: High]
+Is the backlog path still able to drop acked data in the scenario described
+in the commit message?
+
+The commit message says:
+
+    these drops are then only possible when memory is short, with SO_RCVBUF
+    set, or at tcp_rmem[2].
+
+The clamp is only applied here, in mptcp_try_rmem_schedule(). When the msk is
+owned by the user, the skbs take another path first:
+
+mptcp_data_ready()
+  __mptcp_move_skbs_from_subflow(msk, ssk, false)
+    __mptcp_add_backlog()
+
+For non-fallback sockets, __mptcp_add_backlog() in net/mptcp/protocol.c drops
+against the current sk_rcvbuf, without trying to raise it:
+
+	limit = READ_ONCE(sk->sk_rcvbuf);
+	limit += (limit >> 1) + 64 * 1024;
+	limit = min_t(u64, limit, UINT_MAX);
+	if (msk->backlog_len > limit && !__mptcp_check_fallback(msk)) {
+		__MPTCP_INC_STATS(sock_net(sk), MPTCP_MIB_BACKLOGDROP);
+		kfree_skb_reason(skb, SKB_DROP_REASON_SOCKET_BACKLOG);
+		return;
+	}
+
+At that point the subflow has already advanced rcv_nxt in tcp_queue_rcv(), and
+__mptcp_move_skbs_from_subflow() advances tp->copied_seq whether or not the
+skb was kept. Only an MPTCP-level retransmission can then recover the data.
+
+With a 128 KB sk_rcvbuf, the limit is 256 KB of truesize. At the ratio given
+in the commit message (13 KB of data filling 128 KB), about 26 KB of similar
+data arriving while the msk lock is held would reach it. That doesn't need
+SO_RCVBUF or memory pressure, and can be well below tcp_rmem[2].
+
+Should __mptcp_add_backlog() also try to grow sk_rcvbuf before dropping, or
+should the commit message be narrowed? The backlog exception is currently
+only mentioned in the notes below the "---" line.
+
+> +		if (mptcp_can_ingest(sk))
+> +			return true;
+> +
+>  		mptcp_prune_ofo_queue(sk, skb);
+>  		return mptcp_can_ingest(sk);
+>  	}
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261228-mptcp-rcv-small-skbs-v1-0-1975cdfb2435%40kernel.org
