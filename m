@@ -1,50 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798655757;
-	b=DHv44A+cS7hJ60Ykx6JmiRQI0BgYRIoTKd/Mwg4blB9HrSIsbJDyPh9RF6VvCC0bXguJ
-	 U30i+eAJJ6Od1P8r/mh4h9bFj1+LpNFZ5oMoYMl+grBTMssBsAYPLESI4TtVJzVbdobvj
-	 T7txF0UWs7vL4OJzDECh65WcZhWCmDc/bGrwnk2hUtMhVdXGgHtC2bXUhBXcRWRTdU2bN
-	 NMsLXVLJjP2YUSQV0+r+f5vTz8QPRHhfmBRUeuZjT7CEWR+uG7ob98vhwREn4wHWYF0T0
-	 argVg5O1kPBqo/L4tfaZ4LSIDPYc1EdDFQqPSzfnCfNssT6WbCIndlS5UyLb0g65aKg==
+	t=1798655758;
+	b=toGewC54mx8GuOjbdLJQBSLe+dkHdl+57F3nrL1x0kQj5owrz/CfPmQIRfCGVrGvKpmF
+	 OVxKNehdVqjb2l54dQl9UmF5Z3/JF0jzQ4zBKuljTOt2Eeq2Vvvys4pmwpwA0HeyplQ2N
+	 Yo04+6ZsC0n0Mae8EiDAU3K8mP0ARWUhznSS/bjFMzqEoEpZitOF8akyJZWPXFS9Rr5GW
+	 C/Z3DRTaP68HPpeIpVhtfmHs5oTtOUAvmkh8YRPV6MqTC0Ilio4lYDQtzqqhY6Rin1hRT
+	 pTQllxsJLS6/Q2U441/dSBMuTr+hHwDA7ZE+6LEiUluv86czsqSkNVw+0wjVXVRB9YA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798655757;
-	h=Received:DKIM-Signature:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=5E63+LeWsv47PHGySj3AheXBtxFC8rtQIZavUIPiYf8=;
-	b=jEMZgfWLmMHoXwzLdXn7QD5AwJiXuWzAnX+reQ+kr1GVlNXWSRLkq4Crdmmr5nv2gooS
-	 p5uDLctSK/+y5lYYZWW2pI9shqDX//jowhJsX2PTU5Vd/2fne0LeE2QZLZKejmIilME87
-	 A5tyZsouhyQzkUWlkuloK0Fq9HMq/BnNYUiPgeMrz0YVXVN5r4Zz813ICUyjvmEhXOHzh
-	 PmxHb2vTpcPIj7KEV+Qdz/UHmoLIpM09UZJnC479qmZa80LKnZ7WdROrBCIGsJjGxmIFD
-	 wIWQ6ZmIBfjncSY91oRQCw1K22MOU7coV260zgCFtesnPATvkg26V4GQdz2MqSFzDgQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798655758;
+	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=dLIYvo7tdt9Q2JMwLpPljL8/zxQNBxzlKcD0I2fsNXQ=;
+	b=NEPd2vilgt8wFGC1X+lbs3BrrfTezSOTXBNWcZH//6pFSaKFxaJu5BQZ1tgRNb+++4eG
+	 CTXGsAJVwX/43ON/TfiNGK8Y+cH8UusfeYuDhvK0I5ihAoXixBYi4LEc2s5e6cHv+26EE
+	 N88nmElTI7ezL/YuhTJpORy4XzgwtslRM5Mz/JKaHwDP68aJw03bZu7BymdIfc/xgG7Gc
+	 KaRotlONtz40g+NygPiroe0B45Cpc39VIBMG1VYz+2Av8OZSkvpqzqDfXo1+3a7ChCGKm
+	 HlT9ROdG4RpLjhGmDa1cupJk0AuCxcohLGzjybumgyLuTaeezaTKY4C3aavjrfoEVcA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Px+sKAtp;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="k/XciZlo";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32C41606A31F
-	for <mptcp@lists.linux.dev>; Wed, 30 Dec 2026 18:35:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 430A1606A31F
+	for <mptcp@lists.linux.dev>; Wed, 30 Dec 2026 18:35:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Px+sKAtp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 116B71F000C2;
-	Wed, 30 Dec 2026 18:35:55 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k/XciZlo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2D1671F000CE;
+	Wed, 30 Dec 2026 18:35:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798655756;
-	bh=5E63+LeWsv47PHGySj3AheXBtxFC8rtQIZavUIPiYf8=;
-	h=From:Subject:Date:To:Cc;
-	b=Px+sKAtpP8i+dRMPW4qr320KHdSgPbbUrncNYw15lHNTBRJmlg0IuPKByTEfGDtzg
-	 Ug2wroOH7fwlKVUrJ7ixhCPZwUt5okHYyR/ckLF4EdQQv7CfYDkmySCQf6CccscXBI
-	 LHOa0P6uqJ8sPz+hKh3gDMpZg3Ah2JL+M2wdneKUsCPhqSQsVjCbCTxdkHM6+ArY0R
-	 zDoSHwr8YLbS4T2kMcB2Lm8fWifob5g4sw3RnL4Tc8hQgLInHiHCtZIAI8HBhJ0hiQ
-	 gcXzT/vfIvCHeZVEBH0pWVuXSjsrjqyS3a9IyEqg5sZgFGeDMNQJfr/03pyeGEIp5L
-	 G6GZBawf1Io8w==
+	s=k20260515; t=1798655757;
+	bh=dLIYvo7tdt9Q2JMwLpPljL8/zxQNBxzlKcD0I2fsNXQ=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc;
+	b=k/XciZlo9pWiEri76NjqzjhalnELQ2yTlEoDNar9hXdOF7JFqpr4eXmIBlrfnpbfp
+	 AoU4itnqcHxmBx/USlcPB1lmZZhLnM3wteLnRyIZniSEME2Qa55DVapksEJuLFCwYl
+	 7bmg9RfMERH+L+2TRpMahY77KNq+d3PdKYyjlPXBNuRJOtjwMetJiZyS7i3Q+r/N/6
+	 JOs/EeOcxQFMVhxTMeHvLQhnocbXvl18q3BEfE6M+60DYMr/f2Os4l96RT8mEXpac4
+	 3pkE4tmrROKo1KV8+ppQjHUkyS1XrE5YrlGZhno9ZluAIeKzxSu4nODeDrhgjTBIJD
+	 YEg2djkCRcQ1w==
 From: "Matthieu Baerts (NGI0)" <matttbe@kernel.org>
-Subject: [PATCH mptcp-net mptcp-next v9 00/13] mptcp: reset fully_estab
- after fallback & reject MPJ earlier
-Date: Wed, 30 Dec 2026 19:35:29 +0100
-Message-Id: <20261230-mptcp-reset-mpj-early-v9-0-1d4dd1835388@kernel.org>
+Date: Wed, 30 Dec 2026 19:35:30 +0100
+Subject: [PATCH mptcp-net mptcp-next v9 01/13] mptcp: pm: kernel: fix
+ ADD_ADDR before fully estab
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -56,196 +55,113 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/4XRwW7DIAwA0F+pOI8JGwJhp/3HtEMA06br0opkU
- asq/z6SSlumCO2Ghf1sy3fWU2qpZy+7O0s0tn177nJgn3bMH5puT7wNOWYoUIsaFP+8DP7CE/U
- 05PeRU5NONx68N0EFiyFalmsviWJ7Xdw39ijp6Dqw98df/+WO5IcZnrMPbT+c020ZYoSl5p9+I
- 3DBpW9kzopWGfX6Qamj0/M57ZcmI/4wIKQoMZgZKyKAlRZRyw0jfxmEqsTIzFTgvNPGkzdxw6g
- 1Y0qMykwDBkgHjy76DVOtGCwuVWXGR0KroQ4N4obRawZKjM5MaJRQlapDTbBhzJqRJcZkxqE2l
- YtaSdxeql4ztsTU86WMhTwIGonuDzNN0zfl4eSpygIAAA==
-X-Change-ID: 20260814-mptcp-reset-mpj-early-dcc7d4d92df9
+Message-Id: <20261230-mptcp-reset-mpj-early-v9-1-1d4dd1835388@kernel.org>
+References: <20261230-mptcp-reset-mpj-early-v9-0-1d4dd1835388@kernel.org>
+In-Reply-To: <20261230-mptcp-reset-mpj-early-v9-0-1d4dd1835388@kernel.org>
 To: MPTCP Linux <mptcp@lists.linux.dev>
 Cc: Chenguang Zhao <chenguang.zhao@linux.dev>, 
  Gang Yan <gang.yan@linux.dev>, 
  "Matthieu Baerts (NGI0)" <matttbe@kernel.org>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=8358; i=matttbe@kernel.org;
- h=from:subject:message-id; bh=/E4UPNlcCSCOHtE7hk8jKhol3zr2JUY0L8iaCZMIYqA=;
- b=owGbwMvMwCVWo/Th0Gd3rumMp9WSGLJN/Zmqaw8weyU8Z1gzfcny3SvUN2T9rxaZeauweZV/y
- quGLf1JHaUsDGJcDLJiiizSbZH5M59X8ZZ4+VnAzGFlAhnCwMUpABOxVGBkWPf0/8e97+9d/Nqv
- XKeWYFLjwBKUd8K+7oDfbbmoMCs7Loa/YrJOBhFuE3+1uDhPeuly72HJBI1AJgtOR668n1MsN9z
- nBwA=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3973; i=matttbe@kernel.org;
+ h=from:subject:message-id; bh=WPvUo3uvl043q2R4rZ8NXAjeClCibrzUNLETPMJ1U28=;
+ b=owGbwMvMwCVWo/Th0Gd3rumMp9WSGLJN/Znmv92iWtTUbrZU4PDh5x807/xRF3zJar1dfunHI
+ 7vkk1MLO0pZGMS4GGTFFFmk2yLzZz6v4i3x8rOAmcPKBDKEgYtTACYSepaRYbZfz5SQdCP7gh/v
+ Lgp/F0g6e6Ynnq9Y1+YfV79TvbjEO4b/zkzyP/znvgtY5cmy1kP98tRZ+Ryzw+e9V59zYIlS+jl
+ WLgA=
 X-Developer-Key: i=matttbe@kernel.org; a=openpgp;
  fpr=E8CB85F76877057A6E27F77AF6B7824F4269A073
 
-Bailing out early when we can: reset the fully established when a
-fallback is done, then reject the MPJ earlier, and finally stop
-processing connections early with the in-kernel PM. Plus one refactoring
-patch.
+An ADD_ADDR can be received out of order before the connection is fully
+established, e.g. when the previous data packet from the peer has been
+lost. The in-kernel PM cannot create new subflows at this point, but it
+was still sending the echo: the peer doesn't send this ADD_ADDR again,
+and no subflows were created to this address, even later on. Also, some
+endpoints were marked as used before trying: the 'subflow' ones in the
+C-flag case, or when they are also 'laminar'. They were then not used
+for the next ADD_ADDR either.
 
-Patch 1 is a fix for -net, for an issue found while reviewing patch 13:
-an ADD_ADDR received out of order, before being fully established, was
-echoed, but never used. A fix for v5.9.
+Handle this ADD_ADDR, and send the echo, only once the connection is
+fully established.
 
-Patch 2 is also a fix for -net, for an issue found while reviewing patch
-1: with the C-flag, no subflows were created if a 'subflow' endpoint was
-also a 'signal' one. A fix for v6.18.
+An ADD_ADDR received by a half-closed connection is still echoed, and
+the endpoint linked to the initial subflow is still looked at: an
+MP_PRIO might have to be sent. But no other endpoints are then marked as
+used: no subflows can be created either.
 
-Patch 3 is the last fix for -net, for an issue found while reviewing
-patch 12: with SYN cookies, on servers with a lot of connections, new
-clients could be connected, but stuck. A fix for v5.9.
+This issue has been found by an AI code review agent (Clashiko), while
+reviewing a patch skipping the connections not fully established when
+removing endpoints. It has been reproduced with Packetdrill: no MP_JOIN
+was sent once the connection was fully established, nor after receiving
+another ADD_ADDR in the C-flag case, and 'local_addr_used:1' was
+reported by ss on a half-closed connection.
 
-Patches 4-7 are also fixes, but not urgent, for issues found during the
-reviews:
+Note for the backports: the ADD_ADDR status is handled in
+mptcp_pm_nl_work() in v6.12 and older -- in pm_netlink.c in v6.6 and
+older -- and in pm_work(), in protocol.c, in v5.10. There,
+mptcp_mpc_endpoint_setup() is not called when receiving an ADD_ADDR: the
+second check can be added after having sent the echo. It is not needed
+in v5.10, without the C-flag case.
 
-- Patch 4: a peer could use all the address IDs with MP_JOINs rejected
-  because of their port. A fix for v5.12.
-
-- Patch 5: the retransmission timer of a pending ADD_ADDR was not
-  stopped after a fallback. A fix for v5.18.
-
-- Patch 6: an endpoint added before a connection is fully established
-  was not always used by this connection. A fix for v5.12.
-
-- Patch 7: when a socket is disconnected, then reused, while the
-  endpoints are being modified, the change could be applied to the next
-  connection, and break it. A fix for v5.17.
-
-Patch 8 is linked to patch 3: not to fall back to TCP when it can be
-avoided.
-
-Maybe the ninth patch should be backported? Eventually the tenth,
-eleventh and thirteenth ones if we find related issues? (That's why I
-put the refactoring patch after.)
-
+Fixes: b93df08ccda3 ("mptcp: explicitly track the fully established status")
 Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
 ---
-Changes in v9:
-- Patch 1: the ADD_ADDR is now used once fully established, instead of
-  only being echoed: new title and commit message. (Clashiko)
-- Patch 2: new, for -net, for a pre-existing issue spotted by Clashiko:
-  'signal' + 'subflow' endpoint with the C-flag.
-- Patch 3: now for the ACK: fall back to TCP, instead of dropping it. The
-  check done with the SYN is in patch 8, for -next. (Clashiko)
-- Patch 4: new, for a pre-existing issue spotted by Clashiko: address ID
-  used by a rejected MPJ.
-- Patch 6: new, for a pre-existing issue found when checking comments
-  about patch 13: endpoints added before being fully established.
-- Patch 7: moved here, as it no longer depends on patch 13.
-- Patch 9: the comment in pm_kernel.c is no longer modified. (Clashiko)
-- Patch 10: no longer reject the MPJ earlier when the limit is reached:
-  subflows being replaced by new ones were rejected. (Clashiko)
-- Patch 11: simplified accordingly.
-- Patch 12: a pure refactoring, thanks to patch 4.
-- Patch 13: the endpoints are now looked at once fully established, not
-  to lose a change of the backup flag. (Clashiko, Sashiko)
-- Patches 1, 5, 7, 9, 11: notes about what is not handled.
-- Link to v8: https://patch.msgid.link/20261229-mptcp-reset-mpj-early-v8-0-97918e12732b@kernel.org
+For -net.
 
-Changes in v8:
-- Rebased on top of "mptcp: pm: ADD_ADDR rtx: always stop the timer
-  before freeing": patch 3 depends on it. (Clashiko, Sashiko)
-- Patch 1: more accurate comment and commit message. (Clashiko)
-- Patch 2: new, for -net, for an issue spotted by Clashiko: SYN cookies
-  with a lot of connections.
-- Patches 4-5, 7-8: comments, commit messages and notes. (Clashiko)
-- Patch 6: only tolerate extra SYN+ACK with SYN cookies on older
-  kernels. (Clashiko)
-- Patch 9: use a new helper in all the loops, also checking the type of
-  PM: the previous patch 9 is no longer needed. (Clashiko, Sashiko)
-- Link to v7: https://patch.msgid.link/20261223-mptcp-reset-mpj-early-v7-0-b2675bf64324@kernel.org
-
-Changes in v7:
-- Patch 1: still look at the endpoint linked to the initial subflow,
-  e.g. to send an MP_PRIO. (Clashiko)
-- Patch 2: new, for an issue spotted by Clashiko: the ADD_ADDR timer not
-  stopped after a fallback.
-- Patch 7: commit message: the ADD_ADDR timer is now stopped by patch 2,
-  and a note about the memory barrier. (Clashiko)
-- Patch 8: also skip the next connection if it is already established.
-  (Clashiko)
-- Link to v6: https://patch.msgid.link/20261221-mptcp-reset-mpj-early-v6-0-da404548d8e1@kernel.org
-
-Changes in v6:
-- Patch 1: also skip half-closed connections. (Clashiko)
-- Patch 2: notes for the other comments. (Clashiko, Sashiko)
-- Patch 6: commit message: why the lockless check, without memory
-  barrier, is OK. (Clashiko)
-- Patch 7: new, for an issue spotted by Sashiko: an RM_ADDR sent with
-  the next connection after a disconnect.
-- Link to v5: https://patch.msgid.link/20261220-mptcp-reset-mpj-early-v5-0-cfe29618da22@kernel.org
-
-Changes in v5:
-- Patch 1: new, for -net, for an issue spotted by Clashiko: endpoints
-  marked as used when an ADD_ADDR is received before being fully
-  established.
-- Patch 3: commit message and MIB description: MPJoinRejected is now
-  only used after the SYN+ACK. (Clashiko)
-- Patch 6: commit message: no endpoints marked as used before being
-  fully established, the ID 0 removal is not done later, and the
-  pending ADD_ADDR after a fallback (Clashiko). Also mention that the
-  connection is no longer closed when removing the ID 0 endpoint after
-  a fallback.
-- Link to v4: https://patch.msgid.link/20261217-mptcp-reset-mpj-early-v4-0-a171e6dc2bfc@kernel.org
-
-Changes in v4:
-- Patch 1: commit msg: the visible effects, and updated comments.
-  (Clashiko)
-- Patch 2: the selftests are now in patch 3 (Geliang), and comments: the
-  checks done later, and the not fully established case. (Clashiko)
-- Patch 3: new, split from patch 2 (Geliang), and only tolerate joins
-  rejected after the SYN+ACK when other joins are accepted, the only
-  racy case. (Sashiko)
-- Patch 5: mention the ID 0 endpoint removal case (Paolo), and a note
-  for the other comments from Sashiko and Clashiko.
-- Link to v3: https://patch.msgid.link/20261215-mptcp-reset-mpj-early-v3-0-51bcb67cec7f@kernel.org
-
-Changes in v3:
-- Patch 2: selftests: support joins rejected after the SYN+ACK, the
-  early check being racy (Clashiko), and mention the not fully
-  established case (Sashiko).
-- Patch 3: keep the original order of the checks. (Clashiko)
-- Patch 4: no longer change the check when adding endpoints, and reword
-  the commit message. (Clashiko)
-- Link to v2: https://patch.msgid.link/20261030-mptcp-reset-mpj-early-v2-0-90f119392263@kernel.org
-
-Changes in v2:
-- patch 2: why the new racy check is OK, +ed, support old kernels & synC
-- patch 3: new
-- patch 4: safer approach
-- patch 5: new
-- Link to v1: https://patch.msgid.link/20260814-mptcp-reset-mpj-early-v1-0-3ca3260f9474@kernel.org
-
+v9:
+ - The ADD_ADDR is now kept until the connection is fully established,
+   then echoed and used. In v8, it was only echoed, and never used. New
+   title, message, and Fixes tag. (Clashiko)
+ - Note (Sashiko): another ADD_ADDR received while this one is pending is
+   dropped, and an RM_ADDR is handled first. Not new, it was already the
+   case when waiting for the worker, but it can now last a bit longer:
+   the peer sends the ADD_ADDR again, and an address removed that early
+   is rare, and only causes a useless MP_JOIN.
+v8: more accurate comment, and commit message for the C-flag case.
+    (Clashiko)
+v7:
+ - Still look at the endpoint linked to the initial subflow, e.g. to
+   send an MP_PRIO: later if not fully established yet, or directly if
+   half-closed. (Clashiko)
+v6:
+ - Also skip half-closed connections. (Clashiko)
+ - Comment: drop "yet": now also used after a fallback. (Clashiko)
 ---
-Matthieu Baerts (NGI0) (13):
-      [mptcp-net] mptcp: pm: kernel: fix ADD_ADDR before fully estab
-      [mptcp-net] mptcp: pm: kernel: C-flag: use announced endp
-      [mptcp-net] mptcp: syncookies: fall back if token is refused
-      mptcp: check MP_JOIN port before getting an ID
-      mptcp: pm: stop ADD_ADDR rtx after a fallback
-      mptcp: pm: kernel: use endp added before fully estab
-      mptcp: pm: kernel: no cmd after a disconnect
-      mptcp: syncookies: retry if token bucket is full
-      mptcp: no longer fully_established after a fallback
-      mptcp: reject MP_JOIN earlier
-      selftests: mptcp: join: adapt to MPJ rejected earlier
-      mptcp: subflow: split subflow_check_req()
-      mptcp: pm: kernel: skip not fully established msk
+ net/mptcp/pm_kernel.c | 13 +++++++++++--
+ 1 file changed, 11 insertions(+), 2 deletions(-)
 
- net/mptcp/mib.c                                 |   1 +
- net/mptcp/mib.h                                 |   5 +-
- net/mptcp/pm.c                                  |   4 +-
- net/mptcp/pm_kernel.c                           | 119 ++++++++----
- net/mptcp/protocol.c                            |   3 +-
- net/mptcp/protocol.h                            |   5 +-
- net/mptcp/subflow.c                             | 238 +++++++++++++-----------
- net/mptcp/token.c                               |  23 ++-
- tools/testing/selftests/net/mptcp/mptcp_join.sh |  28 ++-
- 9 files changed, 266 insertions(+), 160 deletions(-)
----
-base-commit: b9ec3d23740e087b79ac413204ba95bdd168c478
-change-id: 20260814-mptcp-reset-mpj-early-dcc7d4d92df9
+diff --git a/net/mptcp/pm_kernel.c b/net/mptcp/pm_kernel.c
+index 15c15718e982..8cb5c7771ece 100644
+--- a/net/mptcp/pm_kernel.c
++++ b/net/mptcp/pm_kernel.c
+@@ -699,6 +699,10 @@ static void mptcp_pm_nl_add_addr_received(struct mptcp_sock *msk)
+ 	mptcp_pm_addr_send_ack(msk);
+ 	mptcp_mpc_endpoint_setup(msk);
+ 
++	/* No subflows can be created: don't mark endpoints as used */
++	if (!mptcp_is_fully_established(sk))
++		return;
++
+ 	if (has_subflow_daddr(msk, &remote))
+ 		return;
+ 
+@@ -1633,8 +1637,13 @@ void __mptcp_pm_kernel_worker(struct mptcp_sock *msk)
+ 	struct mptcp_pm_data *pm = &msk->pm;
+ 
+ 	if (pm->status & BIT(MPTCP_PM_ADD_ADDR_RECEIVED)) {
+-		pm->status &= ~BIT(MPTCP_PM_ADD_ADDR_RECEIVED);
+-		mptcp_pm_nl_add_addr_received(msk);
++		if (READ_ONCE(msk->fully_established)) {
++			pm->status &= ~BIT(MPTCP_PM_ADD_ADDR_RECEIVED);
++			mptcp_pm_nl_add_addr_received(msk);
++		} else {
++			/* No subflows possible yet: once fully established */
++			WRITE_ONCE(pm->work_pending, true);
++		}
+ 	}
+ 	if (pm->status & BIT(MPTCP_PM_ESTABLISHED)) {
+ 		pm->status &= ~BIT(MPTCP_PM_ESTABLISHED);
 
-Best regards,
---  
-Matthieu Baerts (NGI0) <matttbe@kernel.org>
+-- 
+2.55.0
 
