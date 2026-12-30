@@ -1,57 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798675157;
-	b=ppqdsSbd2rmrnbpkxzFOtY4uLscoC0psxJDlSvNLEhez274hovfwuIMLJjNR7OTn9kB8
-	 884l91BeFblieBhalJhz6Z3qNxqZC2tgLqI09lBBkNqTeZSoXJORHZIsmw03E2uz7yivg
-	 HKQGlOR1QhKC60PhyDVQSow0YF/A0+2WmacgjS+cA1aB/IleS1w2rSYA6a8A5liMW4FRG
-	 0rJsOObi5ssXUSQGIzBjn/GmHF36fsE5w3VUQAh6Gs7+h59uf7CH71s+EHh4ll90Xgdzt
-	 edu5ZSNhJj1RFqd2OXCHh8mvpyM2ENX50MnqAX0hsLLnakGhUpxXoTuPEq88D7K9CnQ==
+	t=1798675158;
+	b=AmFL4y3YeaDvlRKsrL5yp7HFItQMc19k/j3mzwYZHZomtmaoLLeRjTqRQd8DqjhqrG3p
+	 Q8Lg5dHcejx+RuYvTzOwWKIOHQdQBYwhjbT5VHMIvDwV6HwsI/DqLyykOWp2vXSSrJ4xn
+	 l5UUXPy/RBfh51Xse7xxNbwXaoRbT9BXud6u/9T44srxnHWcxSCM6ehdbfCzj0+nea3UB
+	 EiBkW7CdsaycjG/5F9B8wy+6LFzaTIrHPgf1II6Lg2rFiVPc2bpHzMx2RXC6MYFUYywpO
+	 eeMQrau8w5tt409Zt8GDCQptuAf6In/1sk2+09LSfzcAcZAAAyJs4LYa7I5QXqxs2bg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798675157;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798675158;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=nl24CfEsKIsNLqIq5ZOFg2CzljTm+QVCLEhvLddQYXI=;
-	b=ziQnskkSAUL9LAioRByfFj+BbasFvsQZQAQlyVU1jowT885zkHWyY496cPcXctHjUVmG
-	 Z0izEB20BBAD3+HPQmZrWvyE84mOmIwSLgytvLTXxM4Ip1QGUf6GEHYUHPRrZj6OAuoZ2
-	 Rmo+aUSPT3n9v8OkPwp0xhiZpLiLYqhTc+nT5jXPsbBT/PsZdzu6CJ25Vk8qW+yo/jU8A
-	 GQQ9c23msplYRwskzyGlb4Wi11tkR9dDX0oIE5ucYNA1/TmumVzt5OiZfodjetjyvpOEy
-	 +1QRGazd93QcFOAKIRd72sDP5zf2OAL1I2fuLnhlrx+lPs/gsdfrC/ARrPFKXTd8umw==
+	bh=UTnSeGOfqO8bbeBeHL1WKzeWDYpgg2V4/jl/2Ua3gUI=;
+	b=NirjtG5H2SlSg+f/Tmg9yvA0i2o/N2EJ/SlteQ314tnlUY4AIXXcvxJkSQpk7oEe0ZP+
+	 rXRVxmxKCudh1XqNMKKqu8kDF9hVOTpTFtuh+sHsRA83j7eom2tmn7BkIiNPDR+wpWJZK
+	 Z2exFeWPOSuRMtWs3Ld84qqnURKOjTyrilnLz0Ar4lI92YGp3eAMqhihrNJgfkwrSrGVh
+	 2DKHduETrNSb9P/LMiT7Euoz9F6Iv2ptU5m0ViMFS9F7SRY+yMJtOgMoscB7P2R3zMjE3
+	 n3Kbe5Cz1qHsfVoeaVpwXd0M/SmCbOoJQ++lfwMKd6bc35L/+3txx0nGzz9x8XTyB7w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GX4GIee4;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rfrfe96V;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 908BB606A693;
-	Wed, 30 Dec 2026 23:59:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF86F606A69A;
+	Wed, 30 Dec 2026 23:59:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GX4GIee4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 843CD1F000DA;
-	Wed, 30 Dec 2026 23:59:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rfrfe96V
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D00501F000DA;
+	Wed, 30 Dec 2026 23:59:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798675157;
-	bh=nl24CfEsKIsNLqIq5ZOFg2CzljTm+QVCLEhvLddQYXI=;
+	s=k20260515; t=1798675158;
+	bh=UTnSeGOfqO8bbeBeHL1WKzeWDYpgg2V4/jl/2Ua3gUI=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=GX4GIee4VwVV5KP7FCrZktHmRH/HUmQ6wjxI+TfYIWq+rPVNuKPmcM5m6mqdZDv5c
-	 TFZKt9kcg+/Gwno/D50aM6aCUr/ELcwonj1hbQD2c+ELm/TmXU1o05fG4/KIWmvYTs
-	 mmTwkmS6GDEORKogGQMHDA1godkJ6T1UvAbLMuK5SAm4lALcR8f0xj598gbUw/nrrx
-	 dDIoLCCU3uMvvdndYHrNLYS5vjFd/qFKwlcO+4KXOkCT9+PCxkmf36hjBHR3Gdt49o
-	 YP5pLOBXQ2KsUYdrVrc8CoB6QM+9XF/KafKZfo3MU8DIfz+dJOFK3xUElHWLLHpK+n
-	 HBKiG0UX1WsJg==
-Subject: Re: [PATCH net 09/11] mptcp: pm: userspace: don't set accept_subflow
+	b=Rfrfe96Vs7gZ4vqxU5cRh/y0FQDEIsg2a9Z49qoDnp8HoMgsDt/nbEGzCZQz1aEGm
+	 z1z4/Qzq4re7nLSlQHNdCYS7gGj1HFYYnEiZA+qe6tbDougMT+9pXd0mEcu1o+lK1l
+	 Mzu760q9PaVfuBc/VmoN5EfpsfUJJqnFiDtziZK4KJcyvloe7OT09xEnTVKeW/1Qif
+	 W+xqjEN1Edfkzy6OJ6mr97+npL6SWF2yCCsiWKz3ZOJCzVCkca1xsVHOXR8tdDB7H6
+	 QgOFiMmt83QJJZr67kbGmqKbu+6iv5q6q3g4Q3Y/WKwemHUnykpOsUXJD++vp0p9tS
+	 pDnT9HpbmsmlQ==
+Subject:
+ Re: [PATCH net 11/11] mptcp: pm: tolerate extra_subflows reset on disconnect
 From: netdev-bot+sashiko@kernel.org
 To: matttbe@kernel.org
 Cc: martineau@kernel.org, geliang@kernel.org, davem@davemloft.net,
  edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
  horms@kernel.org, fw@strlen.de, cuitao@kylinos.cn, netdev@vger.kernel.org,
  mptcp@lists.linux.dev, stable@vger.kernel.org
-Date: Wed, 30 Dec 2026 23:59:16 +0000
-Message-ID: <179867515613.2435140.1794032751400865984@kernel.org>
-In-Reply-To: <20261230-net-mptcp-misc-fixes-7-5-rc1-v1-9-ab56669a26ee@kernel.org>
-References: <20261230-net-mptcp-misc-fixes-7-5-rc1-v1-9-ab56669a26ee@kernel.org>
-X-sashiko-severity: Medium
+Date: Wed, 30 Dec 2026 23:59:17 +0000
+Message-ID: <179867515738.2435140.12738424440338208094@kernel.org>
+In-Reply-To: <20261230-net-mptcp-misc-fixes-7-5-rc1-v1-11-ab56669a26ee@kernel.org>
+References: <20261230-net-mptcp-misc-fixes-7-5-rc1-v1-11-ab56669a26ee@kernel.org>
+X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: mptcp@lists.linux.dev
@@ -64,112 +65,230 @@ List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 0
-
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Low priority / nit picks for your consideration:
 
 Unanswered issues:
-- [Medium] accept_subflow can still be set to true on a userspace-PM msk
-  after this patch, through a narrow race between a refused MP_JOIN and…
+- [Low] The new TCP_CLOSE test in __mptcp_pm_close_subflow()
+  (net/mptcp/protocol.h:1303) does not cover an MP_JOIN that is…
+
+Pre-existing issues:
+- [Medium] This problem wasn't introduced by this patch, but
+  mptcp_pm_nl_subflow_create_doit() (net/mptcp/pm_userspace.c:432) still…
+- [Medium] This problem wasn't introduced by this patch, but
+  mptcp_pm_data_reset() (net/mptcp/pm.c:1200) clears extra_subflows with…
+- [Medium] This problem wasn't introduced by this patch, but
+  mptcp_pm_nl_subflow_create_doit() resolves the token, checks that the…
+- [Medium] This problem wasn't introduced by this patch, but when
+  __mptcp_subflow_connect() fails, mptcp_pm_nl_subflow_create_doit()…
 
 --
 
-mptcp: pm: userspace: don't set accept_subflow
+mptcp: pm: tolerate extra_subflows reset on disconnect
 
-This commit stops __mptcp_pm_close_subflow() from setting accept_subflow when
-the userspace PM is used, by adding an mptcp_pm_is_kernel() check. Previously,
-a failed subflow creation via Netlink could set it, and with SYN cookies and
-no listening daemon, later MP_JOIN requests got a SYN-ACK and were only
-refused at the third ACK.
+This commit replaces the WARN_ON_ONCE() guards on the extra_subflows
+decrement with a clamp and a rate-limited message, which is skipped when the
+msk is in TCP_CLOSE. It also takes the msk socket lock before accounting a
+subflow created via Netlink, and reuses mptcp_pm_close_subflow() for the
+userspace PM.
 
-> diff --git a/net/mptcp/protocol.h b/net/mptcp/protocol.h
-> index 64a186438c620..724dd670bbeb2 100644
-> --- a/net/mptcp/protocol.h
-> +++ b/net/mptcp/protocol.h
-> @@ -1296,7 +1296,8 @@ u8 mptcp_pm_get_limit_extra_subflows(const struct mptcp_sock *msk);
->  static inline void __mptcp_pm_close_subflow(struct mptcp_sock *msk)
->  {
->  	if (!WARN_ON_ONCE(msk->pm.extra_subflows == 0) &&
-> -	    --msk->pm.extra_subflows < mptcp_pm_get_limit_extra_subflows(msk))
-> +	    --msk->pm.extra_subflows < mptcp_pm_get_limit_extra_subflows(msk) &&
-> +	    mptcp_pm_is_kernel(msk))
->  		WRITE_ONCE(msk->pm.accept_subflow, true);
+Link: https://github.com/multipath-tcp/mptcp_net-next/issues/629
+
+> diff --git a/net/mptcp/pm_userspace.c b/net/mptcp/pm_userspace.c
+> index fab16d953dbfe..55e431b051a17 100644
+> --- a/net/mptcp/pm_userspace.c
+> +++ b/net/mptcp/pm_userspace.c
+> @@ -426,11 +426,12 @@ int mptcp_pm_nl_subflow_create_doit(struct sk_buff *skb, struct genl_info *info)
+>  	local.flags = entry.flags;
+>  	local.ifindex = entry.ifindex;
+>  
+> +	lock_sock(sk);
+> +
 
 [Severity: Medium]
-Can accept_subflow still be set to true on a userspace PM msk if a refused
-MP_JOIN races with a disconnect?
+This is a pre-existing issue, but can this command act on a different
+connection from the one identified by the requested token?
 
-The new mptcp_pm_is_kernel() check in __mptcp_pm_close_subflow() relies on
-pm_type being stable under pm->lock, but mptcp_pm_data_reset() rewrites it
-without taking that lock:
+mptcp_pm_nl_subflow_create_doit() does these steps before lock_sock(), and
+none of them is revalidated once the lock is held:
 
-net/mptcp/pm.c:mptcp_pm_data_reset() {
-	...
-	memset(&pm->reset, 0, sizeof(pm->reset));
-	pm->rm_list_tx.nr = 0;
-	pm->rm_list_rx.nr = 0;
-	WRITE_ONCE(pm->pm_type, pm_type);
+    mptcp_userspace_pm_get_sock()
+        mptcp_token_get_sock()
+        mptcp_pm_is_userspace()
+    mptcp_userspace_pm_append_new_local_addr()
 
-	if (pm_type == MPTCP_PM_TYPE_KERNEL) {
-		...
-		WRITE_ONCE(pm->accept_subflow, subflows_allowed);
-	...
-}
+If another thread disconnects and reconnects the msk in between, the only
+later check is this one in __mptcp_subflow_connect():
 
-MPTCP_PM_TYPE_KERNEL is 0, so between the memset() and the WRITE_ONCE() a
-userspace PM msk looks like an in-kernel PM one.
+    if (!mptcp_is_fully_established(sk))
+        goto err_out;
 
-mptcp_finish_join() can call mptcp_pm_close_subflow() after
-mptcp_data_unlock(), without owning the msk socket lock. If the join is
-refused because mptcp_disconnect() has already moved the msk out of
-TCP_ESTABLISHED, could this happen?
+It passes once the new connection is fully established, so the subflow would
+be created there with addresses chosen for the previous connection.
 
-CPU1                                  CPU2
-mptcp_disconnect()                    mptcp_finish_join()
-                                        mptcp_pm_close_subflow()
-                                          spin_lock_bh(&msk->pm.lock)
-                                          --msk->pm.extra_subflows
-  mptcp_pm_data_reset()
-    memset(&pm->reset, 0, ...)
-                                          mptcp_pm_is_kernel() is true
-                                          accept_subflow = true
-    WRITE_ONCE(pm->pm_type, pm_type)
+mptcp_pm_data_reset() may also have selected the kernel PM for the new
+connection. In that case, would the unconditional increment below bypass the
+kernel PM's extra subflow limit?
 
-With the userspace PM, the reset doesn't write accept_subflow again after the
-memset(), so the stale value would stay on the msk if the socket is reused.
+The patch notes mention a follow-up for net-next, "mptcp: pm: userspace: no
+cmd after a disconnect". Is it expected to cover the case where the PM type
+changed too?
 
-Once that msk is fully established again, mptcp_can_accept_new_subflow() would
-return true without a listening daemon:
+>  	spin_lock_bh(&msk->pm.lock);
+>  	msk->pm.extra_subflows++;
 
-net/mptcp/subflow.c:mptcp_can_accept_new_subflow() {
-	return mptcp_is_fully_established((void *)msk) &&
-		((mptcp_pm_is_userspace(msk) &&
-		  mptcp_userspace_pm_active(msk)) ||
-		 READ_ONCE(msk->pm.accept_subflow));
-}
+[Severity: Medium]
+This isn't a bug introduced by this patch, but can this increment in
+mptcp_pm_nl_subflow_create_doit() wrap the u8 extra_subflows counter?
 
-With SYN cookies, that looks like the same symptom as in the commit message: a
-SYN-ACK is sent, and the join is only refused at the third ACK.
+The MP_JOIN path in mptcp_pm_allow_new_subflow() has a limit for the same
+counter, but there is no equivalent check here:
 
-The Netlink creation failure from the commit message does look fixed, as
-__mptcp_subflow_connect() and mptcp_disconnect() both run under the msk socket
-lock. The race above was found by code inspection and was not reproduced.
+    ret = pm->extra_subflows < MPTCP_PM_MAX_EXTRA_SUBFLOWS;
+    if (ret)
+        pm->extra_subflows++;
 
-The unlocked reset is older than this patch, and the note below the "---" line
-says that "mptcp: pm: take pm->lock in mptcp_pm_data_reset()" will be sent to
-net-next later. Since this patch is tagged for stable, would it make sense to
-have that locking change backported as well, so that stable trees don't keep
-this gap?
+With 255 accounted extra subflows on one userspace PM msk, the u8 total
+computed in mptcp_diag_fill_info() truncates to 0:
 
+    info->mptcpi_subflows_total = info->mptcpi_extra_subflows +
+        __mptcp_has_initial_subflow(msk);
+
+The next MPTCP_PM_CMD_SUBFLOW_CREATE then wraps extra_subflows itself to 0.
+If that creation fails, the zero check in __mptcp_pm_close_subflow() returns
+early and the previous count is not restored.
+
+After the wrap, mptcp_pm_allow_new_subflow() accepts more MP_JOINs from the
+peer despite the subflows already present. Closing the older subflows while
+the msk is not in TCP_CLOSE would also print the new "extra_subflows
+underflow" message, although the cause is an overflow here.
+
+The patch notes mention that "mptcp: pm: userspace: cap extra_subflows on
+Netlink subflow creation" will be sent to -net later. Would it make sense to
+have it in the same series as this patch?
+
+>  	spin_unlock_bh(&msk->pm.lock);
+>  
+> -	lock_sock(sk);
+>  	err = __mptcp_subflow_connect(sk, &local, &addr_r);
+>  	release_sock(sk);
+
+[Severity: Medium]
+This is a pre-existing issue, but does the error path right after this
+release_sock() remove a local address entry that the request did not create?
+
+When __mptcp_subflow_connect() fails, mptcp_pm_nl_subflow_create_doit()
+always does:
+
+    mptcp_userspace_pm_delete_local_addr(msk, &entry);
+
+mptcp_userspace_pm_append_new_local_addr() returns a non-negative ID both for
+a newly allocated entry and for an existing one:
+
+    } else if (addr_match && id_match) {
+        ret = entry->addr.id;
+    }
+
+The caller cannot tell the two cases apart. If a second creation from a known
+local address fails, for example towards an unreachable remote, the entry
+added by an earlier announce or subflow is freed and local_addr_used is
+decremented.
+
+The cleanup also runs after release_sock(). If the msk is disconnected and
+reused in between, could it remove a matching entry added for the next
+connection?
+
+The patch notes mention a follow-up for net-next, "mptcp: pm: userspace: keep
+known addr on connect error". Will it also cover the cleanup being done
+outside the socket lock?
+
+> diff --git a/net/mptcp/protocol.h b/net/mptcp/protocol.h
+> index d2af8dd0b723d..40158d14f8c94 100644
+> --- a/net/mptcp/protocol.h
+> +++ b/net/mptcp/protocol.h
+> @@ -1298,8 +1298,14 @@ u8 mptcp_pm_get_limit_extra_subflows(const struct mptcp_sock *msk);
+>  /* called under PM lock */
+>  static inline void __mptcp_pm_close_subflow(struct mptcp_sock *msk)
+>  {
+> -	if (!WARN_ON_ONCE(msk->pm.extra_subflows == 0) &&
+> -	    --msk->pm.extra_subflows < mptcp_pm_get_limit_extra_subflows(msk) &&
+> +	if (unlikely(msk->pm.extra_subflows == 0)) {
+> +		/* the counters might have been reset by a disconnect */
+> +		if (inet_sk_state_load((struct sock *)msk) != TCP_CLOSE)
+> +			pr_warn_ratelimited("extra_subflows underflow, msk=%p\n",
+> +					    msk);
+
+[Severity: Low]
+Is the TCP_CLOSE test in __mptcp_pm_close_subflow() enough if the msk has
+already started a new connect() when the MP_JOIN is refused?
+
+In mptcp_finish_join(), the increment and the matching decrement are in
+separate pm->lock sections, with no socket lock held across them:
+
+CPU0 (softirq)                      CPU1
+mptcp_finish_join()
+  mptcp_pm_allow_new_subflow()
+    extra_subflows++
+                                    mptcp_disconnect()
+                                      mptcp_set_state(sk, TCP_CLOSE)
+                                      mptcp_pm_data_reset()
+                                    mptcp_connect()
+                                      mptcp_set_state(sk, TCP_SYN_SENT)
+  join refused, the state is not
+  TCP_ESTABLISHED
+  mptcp_pm_close_subflow()
+    extra_subflows == 0
+    state != TCP_CLOSE
+    pr_warn_ratelimited()
+
+If the new connection has already accounted a subflow, its count is
+decremented instead, and a later legitimate close can print the message.
+
+The commit message says the message is kept "to leave a trace of any imbalance
+we would still not know about". The patch notes mention that the counter can
+be wrong by one after a disconnect and a reconnection, but not that this
+known case can also print the message.
+
+Could the commit message or the comment above mention it?
+
+> +		return;
+> +	}
+> +	if (--msk->pm.extra_subflows < mptcp_pm_get_limit_extra_subflows(msk) &&
+
+[Severity: Medium]
+This isn't a bug introduced by this patch, but can the zero check and this
+decrement in __mptcp_pm_close_subflow() race with the reset done by
+mptcp_disconnect()?
+
+mptcp_pm_data_reset() clears the counter without taking pm->lock:
+
+    memset(&pm->reset, 0, sizeof(pm->reset));
+
+An MP_JOIN handled in softirq by mptcp_finish_join() only holds pm->lock when
+updating extra_subflows, while mptcp_disconnect() only holds the msk socket
+lock when resetting it.
+
+If the old value N is loaded before the memset() and written back after it, a
+stale N-1 survives the reset. The increment in mptcp_pm_allow_new_subflow()
+can leave N+1 in the same way.
+
+If the compiler reloads the field after the zero check, could the decrement
+also turn 0 into 255?
+
+If the socket is then reused, a counter at or above the limit makes the PM
+refuse all extra subflows for the new connection, and no message is printed.
+
+The patch notes say that "mptcp: pm: take pm->lock in mptcp_pm_data_reset()"
+will be sent to net-next later, and that the counter can still be wrong by
+one. Since the error can be larger than one here, would it be worth having
+that change together with this fix?
+
+>  	    mptcp_pm_is_kernel(msk))
+>  		WRITE_ONCE(msk->pm.accept_subflow, true);
 >  }
->
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261230-net-mptcp-misc-fixes-7-5-rc1-v1-0-ab56669a26ee%40kernel.org
