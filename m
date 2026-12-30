@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798621962;
-	b=rRTlRrQOZfs0u/Gpws5l6nTOw+T8rAsDsQrzqvg3HA0HPF3XzrXixr3nSsCubfwdnHSw
-	 TG4komXwogFw75KRZR9tlC8t1NSbtERg6GrCQ95U5SmzjS8XvjWXSEOEtpTc1SQxjpDLh
-	 y4ul/fJGCD5LekwismGmu7fFND4F0FQThGetg6bsmOvvgIsgT2KH97KHS58vqJp2PnD/R
-	 p2I5yq11TT8c/pWTEeYyEaseCppTVuAqxXWvANF9Afh+cbqmsxa7dXGLDNDMZHXchsWic
-	 j0Sv+l8UkKmRig+XWJGYejRInsJgX1zPl0bJg0dmQzWJflzLoZLMvL2w0bKYmm8I2zQ==
+	b=brcGBnBVnGx0FOqVdvj9h1gOf+liQFUQZks5nxoBd74l7JEfs/jb5tMNuNCY7zFKzsvm
+	 wBpArDLGe7vAa2QvWU0mrreuUcg4+eZwyYaslB/1W8lOyeIcVaAJencJtCICbPd+fKmWx
+	 o0wAkIDXtiZrIo6j9RplE8lc9tTmI6TXS+8GNPxZQFB434SesIsGI9KVln5ydsjWyGwSR
+	 3DzdOwFQWXDCgG1tfmlYEU2DTG9lWajsSsTmJO7RbGZKMtewBZP1n53+s/ig/83rytbLm
+	 qS7PvqaQ4NPKkEi/oBZdvkkuG0+/c/Ea2x03bwzCg6/Qdq2t6x6mPrgVmemgXUO+QcQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798621962;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=CN+zzKQRVJMe+njCOTLFyd9XXAo1nlRExMk2M5gCnms=;
-	b=5L0AZ2irJzQWMEyE47vTE6g94mp5QoaQFFQbFEI/nnygd1esfx84q2rGmHsBwvt0u4fU
-	 v/Who5h2A6skS5RY2R9ELnAC1Ucyp2+ufoG2kRZRbUKaCTb7JeoOV4pPzUl0WxGFUI653
-	 JQy7kcgKCEeA8IVFELLPi+5gGXZ8uRyHx/g0rFm/8eEWsDkacuNftfpizrzD50Z/H42Te
-	 tJ2TGiGV6S9prKdFazCvEulFdSSbIb7mb9Y94DR5/C2vt0Ta41DlgUhRcxoji0tY0O8tq
-	 18lxmcHH361sgg8/pIZC3pwWli5k4JtD3GGrh9+/fz9iVoTEelHTm1NFnlBYPbtaprw==
+	bh=QexE6g3JetBiZjtUExs4zk+SZ2tMP+caswWlB5bfmw0=;
+	b=k5+uvE9KPkJoirxevj5Bg6m4PHC43ouh9glQqeXYPXanUu8cslEvnkI9ZyClQ7/80ByM
+	 bYEylWd4ZjCg9RdaHdNmd+Q+X32NyLiOZQGdtJV6ty+aLu6khRzgAzaX1s9ojBKF1v+z9
+	 vt5V66cWd5STD0nnRQnr66FWTk8cyc0b1rsdB8SnsP3p12IcVtwAcUPS29gh+yO074S9Q
+	 avpW9VUxjrL+cFQR6+6cAAjmY/XpRfu8XFnFpPH31SEI7wNW/Qy7CT+EsxBRx65dSV/vo
+	 8uBsHzcXfHJkyQL+7Tq69mKED7e43zzEK/tfmWul+eurT5Jq43zegCjTb704Hhu38zg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iIUKcrAV;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eq2jVLvQ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A9A7606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFBB7606A689
 	for <mptcp@lists.linux.dev>; Wed, 30 Dec 2026 09:12:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iIUKcrAV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 75B571F000E4;
-	Wed, 30 Dec 2026 09:12:41 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eq2jVLvQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 47B191F008B5;
+	Wed, 30 Dec 2026 09:12:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798621961;
-	bh=CN+zzKQRVJMe+njCOTLFyd9XXAo1nlRExMk2M5gCnms=;
+	s=k20260515; t=1798621962;
+	bh=QexE6g3JetBiZjtUExs4zk+SZ2tMP+caswWlB5bfmw0=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=iIUKcrAVS8h3XJmU68+gbw9SJEq8Mv6qYIQ6WWqHfGyGnZ+utd08XRRl6vZ4Y+Pep
-	 Mvg3qTR/Cs0Ziz4QfggePMIKmCBVDFYL+Zevy8JqK2tI7svR0l5dGKiW/XyKGIU/pb
-	 VBsTduI6jq7L0p0sfT7Lgk9MbIkpE/QM/MXCZuSlYErYY5rnYkEa0chfeKZYWAijCM
-	 OGZRZEQaCXL8H2BZ27dVcDyvmNPbfebXwF/yulUCQ/OoqDqC0Sy11EJ5FuNxrJP5He
-	 UwCJBry4mlEYuPQb4ka0SMuD48m7NWag60qaE+ZRDZ+WzV7SHgfgUCOVRrUhycxfZN
-	 SPOFo2V66vRnw==
+	b=eq2jVLvQJUpnMp2T41nUlNUd/UpSJR0dBFd1Gsee74ZgZ3bmvbYyr9jK0WGrd2I/M
+	 gtHK/sOOExbcgyqEET7qq6A8I0pjdhPh/N1rX25ZPhy4diF2PjH5pJ0O/KO1Y0gP0y
+	 glAaSGBHd2Ny2zOy/wJzOy0W0QzjpzFcJF9uq72gZ+fni2hHQ6BRVTMpnIBbrEAaXV
+	 M2WUCMbVrwd+KWViSzVy4m+oxqZMB9qi4g/lleAntEQWDAX+T1tv22UHDyKKKB6sIb
+	 wKd/1SC/oo7outHWh3PdpUcQZLJGAYK143o5+cIvU3p+8Qps0hCV/weKler0QOuBN2
+	 r8SXt8kD/bP9w==
 From: "Matthieu Baerts (NGI0)" <matttbe@kernel.org>
-Date: Wed, 30 Dec 2026 10:12:21 +0100
-Subject: [PATCH mptcp-next mptcp-net v2 6/8] mptcp: csum: update snd_nxt
- before a rtx
+Date: Wed, 30 Dec 2026 10:12:22 +0100
+Subject: [PATCH mptcp-next mptcp-net v2 7/8] mptcp: csum: send the DATA_FIN
+ after a rtx
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -55,142 +55,57 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261230-mptcp-rcv-small-skbs-v2-6-13c35b87e269@kernel.org>
+Message-Id: <20261230-mptcp-rcv-small-skbs-v2-7-13c35b87e269@kernel.org>
 References: <20261230-mptcp-rcv-small-skbs-v2-0-13c35b87e269@kernel.org>
 In-Reply-To: <20261230-mptcp-rcv-small-skbs-v2-0-13c35b87e269@kernel.org>
 To: MPTCP Linux <mptcp@lists.linux.dev>
 Cc: "Matthieu Baerts (NGI0)" <matttbe@kernel.org>
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=4393; i=matttbe@kernel.org;
- h=from:subject:message-id; bh=ZGFEoxOnw9TqRRf6cIhAdZqolM7fWvUvND960it+yVY=;
- b=owGbwMvMwCVWo/Th0Gd3rumMp9WSGLJNTjPEflOJMti9h4f7Z0Ni6gP35bwRy7cYu8x6aOkav
- v/dg6f6HaUsDGJcDLJiiizSbZH5M59X8ZZ4+VnAzGFlAhnCwMUpABMRUWf4H3t1YfqOQzd8T4bk
- P12UdyLooAjz26jt13L2rPxYUxJolMXwV2592CTxhhVyz0sM/9x7eyXYnkPs4ZF9uocrndXfHvL
- tYwcA
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1599; i=matttbe@kernel.org;
+ h=from:subject:message-id; bh=A6ovLSiLktvp9s+LHZx3YgLL1IPyV77hId5nRtOTg48=;
+ b=owGbwMvMwCVWo/Th0Gd3rumMp9WSGLJNTjOGTwn64jXxiLngQhXD1xY3g1dnHZ7FK7q37Npf0
+ 3dbA1c1d5SyMIhxMciKKbJIt0Xmz3xexVvi5WcBM4eVCWQIAxenAExENoXhfz5H7i2/1DYZNkWR
+ Z1uvxy5+8eMaq6Eev63exgsWB85OdGNkOMSuv+VRjcmsAzuf3HLUUbW6zjX5ZxLL4m9mGbl9fNe
+ beQA=
 X-Developer-Key: i=matttbe@kernel.org; a=openpgp;
  fpr=E8CB85F76877057A6E27F77AF6B7824F4269A073
 
-With checksums, an MPTCP-level retransmission can also send new data,
-but snd_nxt was only updated after having released the subflow. If the
-peer quickly acks this new data, the DATA_ACK is after snd_nxt: it is
-then ignored, and the acked data is kept in the send buffer until
-another DATA_ACK, e.g. after another retransmission.
+With checksums, an MPTCP-level retransmission can also send the last
+pending data. If the application has already closed its side, the
+DATA_FIN was waiting for that, but it was then only sent at the next
+timeout: the peer has to wait for it to see the end of the connection.
 
-Update snd_nxt just before sending this data, as done with a push. The
-new data is then also counted in bytes_sent, and no longer in
-bytes_retrans.
+As done after a push, send the DATA_FIN when nothing else is pending.
 
-This issue has been found by an AI code review agent (Clashiko). It has
-been confirmed with a debug patch counting the ignored DATA_ACKs: there
-was one per connection when the data sent on a blackholed path was
-retransmitted on another one.
+This issue has been found by an AI code review agent (Sashiko), and
+reproduced with a new Packetdrill test:
+
+  dss_csum_retrans_data_fin_server.pkt:43: error handling packet: timing error: expected outbound packet in relative time range +0.000000~+0.050000 sec but happened at +0.207914 sec
 
 Fixes: d1918b36edca ("mptcp: fix retransmission loop when csum is enabled")
 Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
 ---
-v2: new, for issues spotted by Clashiko.
+v2: new, for an issue spotted by Sashiko and Clashiko.
 ---
- net/mptcp/protocol.c | 41 ++++++++++++++++++++++-------------------
- 1 file changed, 22 insertions(+), 19 deletions(-)
+ net/mptcp/protocol.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
 diff --git a/net/mptcp/protocol.c b/net/mptcp/protocol.c
-index c14a664087db..eaa43515378e 100644
+index eaa43515378e..b42d4721511f 100644
 --- a/net/mptcp/protocol.c
 +++ b/net/mptcp/protocol.c
-@@ -1835,18 +1835,8 @@ static void mptcp_push_release(struct sock *ssk, struct mptcp_sendmsg_info *info
- 	release_sock(ssk);
- }
- 
--static void mptcp_update_post_push(struct mptcp_sock *msk,
--				   struct mptcp_data_frag *dfrag,
--				   u32 sent)
-+static void mptcp_update_snd_nxt(struct mptcp_sock *msk, u64 snd_nxt_new)
- {
--	u64 snd_nxt_new = dfrag->data_seq;
--
--	dfrag->already_sent += sent;
--
--	msk->snd_burst -= sent;
--
--	snd_nxt_new += dfrag->already_sent;
--
- 	/* snd_nxt_new can be smaller than snd_nxt in case mptcp
- 	 * is recovering after a failover. In that event, this re-sends
- 	 * old segments.
-@@ -1862,6 +1852,17 @@ static void mptcp_update_post_push(struct mptcp_sock *msk,
- 	}
- }
- 
-+static void mptcp_update_post_push(struct mptcp_sock *msk,
-+				   struct mptcp_data_frag *dfrag,
-+				   u32 sent)
-+{
-+	dfrag->already_sent += sent;
-+
-+	msk->snd_burst -= sent;
-+
-+	mptcp_update_snd_nxt(msk, dfrag->data_seq + dfrag->already_sent);
-+}
-+
- void mptcp_check_and_set_pending(struct sock *sk)
- {
- 	if (mptcp_send_head(sk)) {
-@@ -3195,7 +3196,9 @@ static int __mptcp_push_retrans(struct sock *sk, struct mptcp_data_frag *dfrag,
- 
- 			lock_sock(ssk);
- 
--			/* limit retransmission to the bytes already sent on some subflows */
-+			/* limit retransmission to the bytes already sent on
-+			 * some subflows, or to a whole fragment with csum
-+			 */
- 			info.sent = offset;
- 			info.limit = READ_ONCE(msk->csum_enabled) ? dfrag->data_len :
- 								    dfrag->already_sent;
-@@ -3225,6 +3228,9 @@ static int __mptcp_push_retrans(struct sock *sk, struct mptcp_data_frag *dfrag,
- 			}
- 			if (copied) {
- 				len = max(copied, len);
-+				/* with csum, new data can be sent and acked */
-+				mptcp_update_snd_nxt(msk, dfrag->data_seq +
-+							  info.sent);
- 				tcp_push(ssk, 0, info.mss_now, tcp_sk(ssk)->nonagle,
- 					 info.size_goal);
- 				msk->allow_infinite_fallback = false;
-@@ -3242,8 +3248,8 @@ static void __mptcp_retrans(struct sock *sk)
- 	struct mptcp_sock *msk = mptcp_sk(sk);
- 	struct mptcp_subflow_context *subflow;
- 	struct mptcp_data_frag *dfrag;
--	u64 retrans_seq, sent_seq;
- 	bool need_retrans;
-+	u64 retrans_seq;
- 	int err, len;
- 
- 	mptcp_pm_chk_stale(msk);
-@@ -3257,6 +3263,7 @@ static void __mptcp_retrans(struct sock *sk)
- 	mptcp_data_unlock(sk);
- 
- 	for (;;) {
-+		u64 snd_nxt = msk->snd_nxt;
- 		bool already_acked;
- 
- 		err = mptcp_sched_get_retrans(msk);
-@@ -3275,14 +3282,10 @@ static void __mptcp_retrans(struct sock *sk)
- 			goto clear_scheduled;
- 
- 		retrans_seq += len;
--		msk->bytes_retrans += len;
-+		/* With csum enabled, retransmission can send new data. */
-+		msk->bytes_retrans += len - (msk->snd_nxt - snd_nxt);
+@@ -3287,8 +3287,10 @@ static void __mptcp_retrans(struct sock *sk)
  		dfrag->already_sent = max_t(u16, dfrag->already_sent,
  					    retrans_seq - dfrag->data_seq);
--
--		/* With csum enabled, retransmission can send new data. */
--		sent_seq = dfrag->already_sent + dfrag->data_seq;
--		if (after64(sent_seq, msk->snd_nxt))
--			WRITE_ONCE(msk->snd_nxt, sent_seq);
  		if (dfrag == msk->first_pending &&
- 		    dfrag->already_sent == dfrag->data_len)
+-		    dfrag->already_sent == dfrag->data_len)
++		    dfrag->already_sent == dfrag->data_len) {
  			msk->first_pending = mptcp_send_next(sk);
++			mptcp_check_send_data_fin(sk);
++		}
+ 
+ 		/* Attempt the next fragment only if the current one is
+ 		 * completely retransmitted.
 
 -- 
 2.55.0
