@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798656604;
-	b=xvCsmziPcHTJbtszlYo6YpXcCrQLp9eU9stUBXfazu9tucTe/MLzfWbyIpUrpZt7B4Dp
-	 GzWtAkY+M+rG7R6u896oU2/bg1Hh/46xxLtb+FYUmEGxuyovkAOKwM/dzPuhf9Sz6+eK5
-	 Omut4jkdg0Tyf9trB+pyD5ZaiUY2zOEYbHOLiDa91EwGP6044897xutdGgsFcpS05SD4o
-	 tcKmmHb6wtPAGthvv0tp5eIs7nT6DN8XkvxpNXNXl5zVsU3X4Ld4bJouucNqAtTFH8AIy
-	 Dhh5PSOGs7HTIZ8ggoX7ReqlA9rMB77+5H8RUmRmB4SO5WX1s9ft7Elk2H0QNdCSStg==
+	b=Ibnm1xEUyfTVYWpddzGjVeaBIw8Bpxk/7VmcVSKqcERgrFamx2kz4yYTS1B11gFvNhom
+	 AQ0xeM+0OYVSBiepLChI2/txtURRauWhV4YV11VKVpAcsCswviuIcs058NRfQt+cmHZ6D
+	 jjQj5ZuN0n9Y4pCSN+oqlG7i6GKCm1XJHfkRx+yCvNEn2omE84go/hS8ul2icfY0wbdVX
+	 BuKklZx8C3zZp9obRxuLqMhEzKOqu1lXa/Ca0x2nlMI1Zo2WPXkhVpHR2JrB214zgvMCz
+	 WAWMH9yemqpJRmNpxS5s+8L56ZGejDLbO1+hVT/wuaGzfz+vZIyBbWsvmB/NDE3w73Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798656604;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=0ihfKpxWfqTarBw1AheZRB8cYAOpcD3UBJugdWyA9t4=;
-	b=tOTrbZ93me4vRQvQdECCdxjOdR5Zk3ffxxPY66RL8kbf703Klju/dHgJdbVPH4H8eTkh
-	 YsXV06HEPfEbkprht1EBEmtXTs03OWZ2sfM023mF33x8ETmIkAQUY7M8kT5DTo/dStYN1
-	 q9kGTBIrS4sG93WIUtVSTrHjU7fUyiZCXltzF8sRk9zXxj+2cs50lfKfRU5epzFRbDE0s
-	 Ib1eSpOCPfgdv1gTRXek0oXb68uoXGdYoCa8hEaUA3/v8Yvn79aE1ens+gwA/9ATBHxPF
-	 TFZb+40yG6yKckrp6kbWZgR6W4/+xsZDIDqu7bLLRxUBoJkI24M3UOUgE3bQ8gPPTAg==
+	bh=tefmxij+J8uOkp8aziwj/lAAZc7Bn9X9gDafdS9CI6M=;
+	b=et4y9lu6CtzSN0lICYKl/fg1V8s7dT3Uj6dRZh/XbS6RNcnkJNo4WoYzegnxJ5BBO8jd
+	 G4qSa8yXRc5ETycUzUuQ6KhhlFuoeqyuti8U7XMzwDeOtr9bbUr5Qvm2oPIzTmOAR1Iek
+	 JouHHN7GRKCNLN3+Ekg0/L+Pyjac3938yPmZJVAPPUi/X1hXhs9Cw0zqhfRSgoYgsWkIy
+	 X5Zwb/EpGUVzDqwQqUdYQNhtRe4jp0w54Aye5dpEmGKdlqZHKxJVI9nilFHQ8i0tSbwvM
+	 vH0CY4cnx4ZBBQ5t3hTohxCJxar694sELMUR+TnxsgyBbz1/cbWAB4koArs4PDaffYA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VGPqgsHZ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LVj3yeAJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E24EB606A31F
-	for <mptcp@lists.linux.dev>; Wed, 30 Dec 2026 18:50:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3D93606A31F
+	for <mptcp@lists.linux.dev>; Wed, 30 Dec 2026 18:50:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VGPqgsHZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 569581F000DA;
-	Wed, 30 Dec 2026 18:50:03 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LVj3yeAJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2A1AB1F000DA;
+	Wed, 30 Dec 2026 18:50:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798656603;
-	bh=0ihfKpxWfqTarBw1AheZRB8cYAOpcD3UBJugdWyA9t4=;
+	s=k20260515; t=1798656604;
+	bh=tefmxij+J8uOkp8aziwj/lAAZc7Bn9X9gDafdS9CI6M=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=VGPqgsHZSBhkRoiVmsU2+ixLMjjx8zUPgNPvfpr9zLUIu1lZxa+zc2pc24UCxp/UH
-	 3Hf0Btb9EBvjMs5wPi3NZ6nIPlH5M7eFjJxoc8WeSBU1UogZNPggIXdxFPGL69z01D
-	 tnuAoIvYCdThwctVNOQhgiplVzKZp8fQt0rV7SWmo6e58tj6dKF43vry3qabhFbmsK
-	 DHWjj301R9iEhDbklIjCb0HEh+nl7/jxDRqa6fhxQWRSRolKChe7k8qPanFWLl2sxO
-	 iQE55NTzZUqPfgc3KZThaiTFgWGeu8W5Y9PH1u5/Wt6GEOr+JZ7iJTP0XfdWkbVQOx
-	 avhwRxFc8zjqw==
+	b=LVj3yeAJX2Wd9Nkh1NoYOmeiOKWTudXhWwvcNODWm+AAPHJHI1luRCooHdHsnodq1
+	 2nAc/G7f3jJAfNdmHKW2+hzBVQkggOE2aGt7JrW9PhB+Uel6oxiRTK/JDLCHFReg4R
+	 oFLNY0Zt7l7b98L5Rw0ebVLIQyjjLRcrm6+Ajq4rLk2OqGT7kvfG8y7gOowgs7uUEN
+	 C9vqkrH6HknUTaFaHv4iBawnOPYcLrQT8xvlIhd5rlWIbUV6YggOA0N1u4iUJK5vFD
+	 9c5gVOgFcwN7camhwXYAJJPLaYYhHrjeG8O1M1bNyvT2tQzJtOzYRUZlL3Hsz8R9f4
+	 FmSdnGreIyaLA==
 From: "Matthieu Baerts (NGI0)" <matttbe@kernel.org>
-Date: Wed, 30 Dec 2026 19:49:42 +0100
-Subject: [PATCH mptcp-next mptcp-net v11 09/21] mptcp: pm: kernel: use
- announced ID for initial addr:port
+Date: Wed, 30 Dec 2026 19:49:43 +0100
+Subject: [PATCH mptcp-next mptcp-net v11 10/21] mptcp: check the port the
+ MP_JOIN was sent to
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -55,147 +55,100 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261230-mptcp-pm-userspace-id0-case-v11-9-22f201fcdea3@kernel.org>
+Message-Id: <20261230-mptcp-pm-userspace-id0-case-v11-10-22f201fcdea3@kernel.org>
 References: <20261230-mptcp-pm-userspace-id0-case-v11-0-22f201fcdea3@kernel.org>
 In-Reply-To: <20261230-mptcp-pm-userspace-id0-case-v11-0-22f201fcdea3@kernel.org>
 To: MPTCP Linux <mptcp@lists.linux.dev>
 Cc: "Matthieu Baerts (NGI0)" <matttbe@kernel.org>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=5508; i=matttbe@kernel.org;
- h=from:subject:message-id; bh=MVBY2JVJgrIIvPZ83/roJsirog507uGvWzDcr8llfNo=;
- b=owGbwMvMwCVWo/Th0Gd3rumMp9WSGLJNg7zf7SlO7IkLfiKlpcaazHmR5c88496NP/Xl9FOTL
- jFp+wl1lLIwiHExyIopski3RebPfF7FW+LlZwEzh5UJZAgDF6cATOToNUaGZtfnos/yGHsVp9gs
- ERaZ6O5SX+7x5XnGV7VrMw9u9n8oxvBXqFNlQ9KehV+qt6bwnSrdfOmG/aX2rOXHT94X/D9LVfE
- JCwA=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3749; i=matttbe@kernel.org;
+ h=from:subject:message-id; bh=TzUWitPt5cBgnJ0aT6SKF41tOLOP3AOFBIFOm6FhHFc=;
+ b=owGbwMvMwCVWo/Th0Gd3rumMp9WSGLJNg7yZDhgbK9pPuJypk5SZIfRy0UnrObu4FFx3JYU11
+ Mx57bm6o5SFQYyLQVZMkUW6LTJ/5vMq3hIvPwuYOaxMIEMYuDgFYCIHAxgZlkcEKj5axvIpy+7C
+ 1c2bjGMn7N9iUOjz7ETStFsJF6u23WD4p/XpR9AEN4fkSV86rzVNORzN7Hb+v2fdZVkJRgPlLJb
+ zPAA=
 X-Developer-Key: i=matttbe@kernel.org; a=openpgp;
  fpr=E8CB85F76877057A6E27F77AF6B7824F4269A073
 
-The initial address can also be announced with another port, and then
-with its own ID. But when an MP_JOIN to this port was received, the ID 0
-was used in the reply: the port was ignored when comparing the local
-address with the initial one.
+An MP_JOIN to another port than the initial one is only accepted if this
+address and port have been announced. This was checked with the address
+and port of the listening socket, which might not be the ones the
+MP_JOIN has been sent to:
 
-The other peer then links this subflow to the ID 0. When this address is
-no longer announced, the RM_ADDR contains the ID from the ADD_ADDR,
-which is not linked to any subflow: this one was not closed, on both
-sides.
+- If the listening socket is bound to any address (0.0.0.0 or ::), the
+  announced address was never found, and the MP_JOINs to this port were
+  rejected. Only the userspace PM is affected: with the in-kernel one,
+  the listening socket for this port is created by the kernel, and
+  always bound to the address of the endpoint.
 
-Instead, use the ID this address and port have been announced with. An
-MP_JOIN to another port is only accepted if this port has been
-announced: this check now also gives the right ID. This is not needed
-with the userspace PM: its ID is already taken from the list of local
-addresses, where the announced one might no longer be.
+- With a transparent proxy (TPROXY), the listening socket can use
+  another port: all the MP_JOINs were then rejected, even the ones to
+  the initial address and port.
 
-This issue has been found by an AI code review agent (Clashiko). It can
-be reproduced by adding a signal endpoint with the initial address and
-another port, then removing it once the subflow to this port has been
-created.
+Instead, use the address and port the MP_JOIN has been sent to.
 
-Note for the backports: this patch depends on "mptcp: pm: userspace: no
-ID0 exception for RM_ADDR", for the userspace PM. In v6.12 and older,
-the modified helper is named mptcp_pm_sport_in_anno_list(), and it is in
-pm_kernel.c in v6.12, and in pm_netlink.c in v6.6 and older. It can use
-the lookup helper, named mptcp_lookup_anno_list_by_saddr() there.
+The first issue has been found by an AI code review agent (Clashiko),
+and the second one by another one (Sashiko), when reviewing a first
+version of this fix. Both have been reproduced: MismatchPortSynRx was
+incremented for each MP_JOIN.
+
+Note for the backports: there is a conflict without the previous commit
+("mptcp: pm: kernel: use announced ID for initial addr:port"): the same
+parameters have to be modified, but the helper has another name there,
+mptcp_pm_announced_has_ssk(), or mptcp_pm_sport_in_anno_list() in v6.12
+and older.
 
 Fixes: 5bc56388c74f ("mptcp: add port number check for MP_JOIN")
 Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
 ---
-v9: new, for a pre-existing issue found by Clashiko. For mptcp-next: not
-    urgent.
-v10: get the ID when checking that the port has been announced, instead
-     of looking at the list twice. (Clashiko, Sashiko)
-v11: notes (Clashiko): the ID is not compared again when receiving the
-     3rd ACK: it can only be different if the endpoint has just been
-     replaced, and the peer closes this subflow with the RM_ADDR. This
-     is validated by a new Packetdrill test, instead of a selftest.
+v11: new, for pre-existing issues found by Clashiko and Sashiko. For
+     mptcp-next: not urgent.
 ---
- net/mptcp/pm.c       | 18 +++++++-----------
- net/mptcp/protocol.h |  2 +-
- net/mptcp/subflow.c  | 10 ++++++++--
- 3 files changed, 16 insertions(+), 14 deletions(-)
+ net/mptcp/subflow.c | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
-diff --git a/net/mptcp/pm.c b/net/mptcp/pm.c
-index 7eddf0c2d744..ae1fef681fbc 100644
---- a/net/mptcp/pm.c
-+++ b/net/mptcp/pm.c
-@@ -199,25 +199,21 @@ bool mptcp_pm_announced_remove(struct mptcp_sock *msk,
- 	return ret;
- }
- 
--bool mptcp_pm_announced_has_ssk(struct mptcp_sock *msk, const struct sock *ssk)
-+/* Return the ID announced with the address and port used by ssk, or -1 */
-+int mptcp_pm_announced_get_id(struct mptcp_sock *msk, const struct sock *ssk)
- {
- 	struct mptcp_pm_add_addr *entry;
- 	struct mptcp_addr_info saddr;
--	bool ret = false;
-+	int id;
- 
- 	mptcp_local_address((struct sock_common *)ssk, &saddr);
- 
- 	spin_lock_bh(&msk->pm.lock);
--	list_for_each_entry(entry, &msk->pm.anno_list, list) {
--		if (mptcp_addresses_equal(&entry->addr, &saddr, true)) {
--			ret = true;
--			goto out;
--		}
--	}
--
--out:
-+	entry = mptcp_pm_announced_lookup(msk, &saddr);
-+	id = entry ? entry->addr.id : -1;
- 	spin_unlock_bh(&msk->pm.lock);
--	return ret;
-+
-+	return id;
- }
- 
- static void __mptcp_pm_send_ack(struct mptcp_sock *msk,
-diff --git a/net/mptcp/protocol.h b/net/mptcp/protocol.h
-index c13089217cdd..0cd3c85dbeb4 100644
---- a/net/mptcp/protocol.h
-+++ b/net/mptcp/protocol.h
-@@ -1186,7 +1186,7 @@ bool mptcp_pm_announced_alloc(struct mptcp_sock *msk,
- 			      const struct mptcp_addr_info *addr);
- bool mptcp_pm_announced_remove(struct mptcp_sock *msk,
- 			       const struct mptcp_addr_info *addr);
--bool mptcp_pm_announced_has_ssk(struct mptcp_sock *msk, const struct sock *ssk);
-+int mptcp_pm_announced_get_id(struct mptcp_sock *msk, const struct sock *ssk);
- bool mptcp_pm_has_subflow_saddr(const struct mptcp_sock *msk,
- 				const struct mptcp_addr_info *saddr);
- int mptcp_pm_nl_set_flags(struct mptcp_pm_addr_entry *local,
 diff --git a/net/mptcp/subflow.c b/net/mptcp/subflow.c
-index b285bf8a7d3c..aecc758a3373 100644
+index aecc758a3373..4a76a43991ed 100644
 --- a/net/mptcp/subflow.c
 +++ b/net/mptcp/subflow.c
-@@ -270,14 +270,20 @@ static int subflow_check_req(struct request_sock *req,
+@@ -158,7 +158,7 @@ static void subflow_init_req(struct request_sock *req, const struct sock *sk_lis
+ 
+ static bool subflow_use_different_sport(struct mptcp_sock *msk, const struct sock *sk)
+ {
+-	return inet_sk(sk)->inet_sport != inet_sk((struct sock *)msk)->inet_sport;
++	return sk->sk_num != ((struct sock *)msk)->sk_num;
+ }
+ 
+ static void subflow_add_reset_reason(struct sk_buff *skb, u8 reason)
+@@ -269,13 +269,13 @@ static int subflow_check_req(struct request_sock *req,
+ 			return -EPERM;
  		}
  
- 		if (subflow_use_different_sport(subflow_req->msk, sk_listener)) {
-+			int local_id;
-+
+-		if (subflow_use_different_sport(subflow_req->msk, sk_listener)) {
++		if (subflow_use_different_sport(subflow_req->msk, req_to_sk(req))) {
+ 			int local_id;
+ 
  			pr_debug("syn inet_sport=%d %d\n",
- 				 ntohs(inet_sk(sk_listener)->inet_sport),
+-				 ntohs(inet_sk(sk_listener)->inet_sport),
++				 inet_rsk(req)->ir_num,
  				 ntohs(inet_sk((struct sock *)subflow_req->msk)->inet_sport));
--			if (!mptcp_pm_announced_has_ssk(subflow_req->msk, sk_listener)) {
-+			local_id = mptcp_pm_announced_get_id(subflow_req->msk, sk_listener);
-+			if (local_id < 0) {
+-			local_id = mptcp_pm_announced_get_id(subflow_req->msk, sk_listener);
++			local_id = mptcp_pm_announced_get_id(subflow_req->msk, req_to_sk(req));
+ 			if (local_id < 0) {
  				SUBFLOW_REQ_INC_STATS(req, MPTCP_MIB_MISMATCHPORTSYNRX);
  				subflow_add_reset_reason(skb, MPTCP_RST_EPROHIBIT);
- 				return -EPERM;
- 			}
-+			/* The userspace PM has already given the right ID */
-+			if (!mptcp_pm_is_userspace(subflow_req->msk))
-+				subflow_req->local_id = local_id;
- 			SUBFLOW_REQ_INC_STATS(req, MPTCP_MIB_JOINPORTSYNRX);
- 		}
+@@ -1022,11 +1022,11 @@ static struct sock *subflow_syn_recv_sock(const struct sock *sk,
+ 			WRITE_ONCE(subflow_req->msk, NULL);
+ 			ctx->conn = (struct sock *)owner;
  
-@@ -1020,7 +1026,7 @@ static struct sock *subflow_syn_recv_sock(const struct sock *sk,
+-			if (subflow_use_different_sport(owner, sk)) {
++			if (subflow_use_different_sport(owner, child)) {
  				pr_debug("ack inet_sport=%d %d\n",
- 					 ntohs(inet_sk(sk)->inet_sport),
+-					 ntohs(inet_sk(sk)->inet_sport),
++					 ntohs(inet_sk(child)->inet_sport),
  					 ntohs(inet_sk((struct sock *)owner)->inet_sport));
--				if (!mptcp_pm_announced_has_ssk(owner, sk)) {
-+				if (mptcp_pm_announced_get_id(owner, sk) < 0) {
+-				if (mptcp_pm_announced_get_id(owner, sk) < 0) {
++				if (mptcp_pm_announced_get_id(owner, child) < 0) {
  					SUBFLOW_REQ_INC_STATS(req, MPTCP_MIB_MISMATCHPORTACKRX);
  					subflow_add_reset_reason(skb, MPTCP_RST_EPROHIBIT);
  					goto dispose_child;
