@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798622952;
-	b=wOtOei1V/ulwYalHjha9sEQhVOVljhCtZFDJfXVi41qPztYO82oQHVWuh1jM7rJokBXn
-	 sos+FLOIAv/jRG8Hd5HgXlerjiYzbawvdB0cP8I/9hLL68+tbC3dxtCsQbwL2kYjCthZT
-	 RZTcXHC9qW5VDFNBCJ8nW1U06S6rlITC4NxKb2W++qUkyHfyBg5D0FMAEXWjD8H+Vmi7d
-	 RVY4DjBYQZIKMWsqAUZaIWKU6t51ZayuN6pofjnH1sNZzJbQkrRBchCvKMZiuF/Aj/1KL
-	 IYVeKoJTWc31NBzt7Ensaa1Q9ETYxTZIYOZfQQrekwQeWhmr00TTVlSPL5Mq0NYj83A==
+	t=1798622978;
+	b=NEAeDe3X783ZyI/4XTCX2Te0vWy2N4+B5G8PweVnmBubxmWmLpl+UELn4lolgcXWapb6
+	 8BYcZBfScEcS2M7qqXL9/VjbG7W0f4qJh7yzr3MxlUXBKY08b43E58p71IAlzAZdOQoiS
+	 g0HFLzCo6fOdwD6TEHCwCsVpbuI/QyC3sVa8fwgAaNrittiDWVHKPWjeGOtvmFP1JuRWC
+	 3yEn8fgjaua5YF7QsLB0p6hBOIJ/6o8resaLZafebndPGUbk1Q1xwhD+p96oiby6UO5Uq
+	 4sKemEutQVOawJ6EqkaESgF+9cKmNyZ3iJBsQcjXmaofsiPP32K/EhOWtUO47jErqBg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798622952;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798622978;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=za7Fik97Em401+s6eomy36ll2xgG374CCOXwXMRg+y8=;
-	b=1AtHq535AuZvMsRggW2ubHeapKJ44YT1tqNAP/3Glzs1mcVcv9JjptC0I3K1KyDYk1Db
-	 qlyUEHrVWXTALhQrKzY021RwiCoCx/0rvtyGq9s21ZBZPPEOyHKCySN/BCoAsP7ac3HZV
-	 p14/MC2xsFKX4FTHoaNkHeokIPyAI8Vm5g1YhnOe4sOWX5NliQhrrd9/5CdTh5S4HWoh8
-	 SeVc4Do4CYwu3RYmR7h+5xqMRJ8m0uLrjaum/UsX0s76ElvQfTs/LuFDIL95u6ir2LCgb
-	 t0dxPyhi3eXilyn0J4ikZe35q7OGlK4w2FDop7WOP8gKxJyD4oHngxMjx2XStPhwbCw==
+	bh=hNbVx9z0FvjklND1fGu87gPNIkzx6qIzag+obGvFO/c=;
+	b=imDXBg1CaDrp02GtbRcuaUJ4u+F94nAzTbyYhgBLPE84SHQ1GOYOHu5teqk34tXsieGJ
+	 BvtESWWHEuOhtNicfgwt4nH1EaN7SDTpmzdGkCor1uUxhFZwzoLP6MGDzdII33X3GuA7U
+	 Foex+11AbXKyWZKHAOc3DNIxwqdJxd2jftf02VyYfKAlt3NY4GJhA9yCp9Ea6fmZhWpLn
+	 zYxTh0hOKUI8woggE/Mwn+PObeBOVQyfNk90jltYYDU4cxKPcK0oRNU6wd1Z229y5UyMX
+	 yD0VXv/IypoFVt9wrMQrp0Lis87hcyBSmjtHc8oP9Ek6ZgSsXJ/gIzmyy9icdMIVV5g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nYuPR6e1;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DzHWwLBO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60DF1606A68B
-	for <mptcp@lists.linux.dev>; Wed, 30 Dec 2026 09:29:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF513606A689
+	for <mptcp@lists.linux.dev>; Wed, 30 Dec 2026 09:29:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nYuPR6e1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DC0C21F000DD;
-	Wed, 30 Dec 2026 09:29:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DzHWwLBO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 828261F000DA;
+	Wed, 30 Dec 2026 09:29:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798622952;
-	bh=za7Fik97Em401+s6eomy36ll2xgG374CCOXwXMRg+y8=;
+	s=k20260515; t=1798622978;
+	bh=hNbVx9z0FvjklND1fGu87gPNIkzx6qIzag+obGvFO/c=;
 	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=nYuPR6e16TpMqhRevm8UWnBxwNym/vibzQTGbOiRuBTGYDimRRTvUFKK8qWesVZ35
-	 4W8rK0NF5WlIB6MK8YTzBaMb/3JhYs2S3yAHS3KApD23JR+W4c/ZCzSR3Idxnay3cl
-	 PiEIg5JTART4qcwnLoexoHYYmX10vwF1YJE60tPkt+jnO7y7EeRM59G3OaU3g0qnvw
-	 5ff4yIcdnezUPc0eXSCgOt37ixRkC/lQ9DSijB+b4t7vK9d8pGnNi7i8+c/97hP1+f
-	 JdQjwznYmejwVLFP/fi4ZaadQs29I6X9EKo60tCgAfqqNzHSV9XdBUq+jOqX6ULepJ
-	 gWLyeOCpcLKLg==
-Message-ID: <sashiko-outbox-292603@kernel.org>
+	b=DzHWwLBOgfYiXToLpwo6pubmpNgd9IAsTKNpSWMDdbiR128gSYovfgbe8JbnwkeoO
+	 YgGkZHCkOSqwocK9H6ZoGz+0/AQiw2wDoIzmNC4gztcPquL0fxcnjf31fI2flJEK4t
+	 EEi9E8H4jXSI4mwirfykS8YWF7ZV7yD8BanjQQ3FO3+ebYCFC/mdMOFZtYNOXMoPma
+	 37V/VP2DmTJ+Q6qYaHSBJp2zuTFGdHZWuGPNVVJWOF94Te8wNzPtznufrFUL0Cdmfb
+	 hd4Jk/tquYfTxkUYCeYVHz+tFd6hgYOTDYpg19hh1sl1H0tGCRALS/p2MDQPFEqM8E
+	 behMahpabHWuw==
+Message-ID: <sashiko-outbox-292604@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH mptcp-net v2 1/8] mptcp: grow rcvbuf before dropping
- data
+Subject: Re: [PATCH mptcp-net v2 2/8] mptcp: don't drop small skbs in the
+ backlog
 Reply-To: sashiko-reviews@lists.linux.dev
 To: =?utf-8?b?TWF0dGhpZXUgQmFlcnRzIChOR0kwKQ==?= <matttbe@kernel.org>, "MPTCP
  Linux" <mptcp@lists.linux.dev>
-In-Reply-To: <20261230-mptcp-rcv-small-skbs-v2-1-13c35b87e269@kernel.org>
+In-Reply-To: <20261230-mptcp-rcv-small-skbs-v2-2-13c35b87e269@kernel.org>
 References: <20261230-mptcp-rcv-small-skbs-v2-0-13c35b87e269@kernel.org>
- <20261230-mptcp-rcv-small-skbs-v2-1-13c35b87e269@kernel.org>
+ <20261230-mptcp-rcv-small-skbs-v2-2-13c35b87e269@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: mptcp@lists.linux.dev
@@ -61,81 +61,96 @@ List-Unsubscribe: <mailto:mptcp+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 30 Dec 2026 09:29:11 +0000
+Date: Wed, 30 Dec 2026 09:29:38 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] mptcp: mptcp_clamp_window() defeats fast-path check in
-  mptcp_cleanup_rbuf()
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Low] mptcp: data race on sk_userlocks in mptcp_max_rcvbuf()
+- [Low] mptcp: data race on sk_memcg during accept() in
+  mptcp_max_rcvbuf()
 --
 
-commit bae525752c969608a7bd696696044a3ebb73e5d7
-Author: Pierre-Yves Le Borgne <pylaterreur@gmail.com>
+commit 4bddfd188ef35a29726e60a1accccd3308676d40
+Author: Matthieu Baerts (NGI0) <matttbe@kernel.org>
 
-mptcp: grow rcvbuf before dropping data
+mptcp: don't drop small skbs in the backlog
 
-This commit adds mptcp_clamp_window() to raise sk->sk_rcvbuf up to
-sk_rmem_alloc (capped at tcp_rmem[2]) before pruning out-of-order data or
-dropping incoming skbs, and updates mptcp_rcvbuf_grow() so subflow receive
-buffers still follow autotuning even when sk->sk_rcvbuf is already large
-enough.
+This commit extracts mptcp_max_rcvbuf() from mptcp_clamp_window() and uses
+it in __mptcp_add_backlog() so incoming small skbs are not dropped from the
+backlog while sk_rcvbuf could still grow up to tcp_rmem[2].
 
 > diff --git a/net/mptcp/protocol.c b/net/mptcp/protocol.c
-> index af757fec53a27..bc24c6354e2b3 100644
+> index bc24c6354e2b3..8423cebd9844c 100644
 > --- a/net/mptcp/protocol.c
 > +++ b/net/mptcp/protocol.c
-
-[ ... ]
-
-> @@ -297,9 +297,26 @@ static bool mptcp_can_ingest(const struct sock *sk)
+> @@ -297,16 +297,24 @@ static bool mptcp_can_ingest(const struct sock *sk)
 >  	       __mptcp_check_fallback(mptcp_sk(sk));
 >  }
 > =20
-> +/* "Inspired" by tcp_clamp_window(): avoid dropping data already acked b=
-y TCP */
-> +static void mptcp_clamp_window(struct sock *sk)
+> +static int mptcp_max_rcvbuf(const struct sock *sk)
 > +{
-> +	int rmem =3D min(sk_rmem_alloc_get(sk),
-> +		       READ_ONCE(sock_net(sk)->ipv4.sysctl_tcp_rmem[2]));
+> +	int rcvbuf =3D READ_ONCE(sk->sk_rcvbuf);
 > +
-> +	if (sk->sk_rcvbuf < rmem &&
-> +	    !(sk->sk_userlocks & SOCK_RCVBUF_LOCK) &&
-> +	    !tcp_under_memory_pressure(sk) &&
-> +	    sk_memory_allocated(sk) < sk_prot_mem_limits(sk, 0))
-> +		WRITE_ONCE(sk->sk_rcvbuf, rmem);
-> +}
+> +	if (READ_ONCE(sk->sk_userlocks) & SOCK_RCVBUF_LOCK ||
 
-[Severity: Medium]
-Can raising sk->sk_rcvbuf here without updating subflow tp->window_clamp
-defeat the fast-path check in mptcp_cleanup_rbuf()?
+[Severity: Low]
+Can READ_ONCE(sk->sk_userlocks) race with unmarked writes to
+sk->sk_userlocks in net/core/sock.c?
 
-Once small skbs grow sk->sk_rcvbuf to at least twice ssk->sk_rcvbuf and
-the reader drains the queue, __mptcp_space(sk) reflects the larger
-sk->sk_rcvbuf.  Meanwhile, msk->old_wspace tracks tp->rcv_wnd, which
-stays capped by tp->window_clamp in __tcp_select_window().
+__mptcp_add_backlog() calls mptcp_max_rcvbuf() under mptcp_data_lock(sk)
+while sock_owned_by_user(sk) is true.  Concurrently, a thread holding
+lock_sock(sk) for setsockopt(SO_RCVBUF) updates sk->sk_userlocks without
+WRITE_ONCE():
 
-net/mptcp/protocol.c:mptcp_cleanup_rbuf() {
-	...
-	cleanup =3D (space > 0) && (space >=3D (old_space << 1)) && copied;
-	rx_empty =3D !sk_rmem_alloc_get(sk) && copied;
+CPU0                                    CPU1
+setsockopt(SO_RCVBUF)
+  lock_sock(sk)
+  ...
+  __sock_set_rcvbuf()
+    sk->sk_userlocks |=3D
+      SOCK_RCVBUF_LOCK
+                                        mptcp_data_ready()
+                                          mptcp_data_lock(sk)
+                                          ...
+                                          __mptcp_add_backlog()
+                                            mptcp_max_rcvbuf()
+                                              READ_ONCE(sk->sk_userlocks)
+                                                <-- data race
 
-	mptcp_for_each_subflow(msk, subflow) {
-		struct sock *ssk =3D mptcp_subflow_tcp_sock(subflow);
+This triggers a KCSAN data race report.  Annotating the writers in
+__sock_set_rcvbuf() and sk_setsockopt() with WRITE_ONCE() would resolve it.
 
-		if (cleanup || mptcp_subflow_could_cleanup(ssk, rx_empty))
-			mptcp_subflow_cleanup_rbuf(ssk, copied);
-	}
-}
+> +	    tcp_under_memory_pressure(sk) ||
 
-With space >=3D (old_space << 1) stuck true, every mptcp_recvmsg() with
-copied > 0 disables bottom halves and takes lock_sock_fast(ssk) on every
-subflow, even though __tcp_cleanup_rbuf() sends no ACK once tp->rcv_wnd
-is near tp->window_clamp.
+[Severity: Low]
+Can tcp_under_memory_pressure() race with mem_cgroup_sk_alloc() on
+sk->sk_memcg during accept()?
 
-On small-record or moderate-rate streams where autotuning never lifts
-tp->window_clamp above space / 2, this per-subflow locking and softirq
-contention persists indefinitely.
+For a passive connection, the initial subflow is already attached before
+mptcp_stream_accept() takes lock_sock(newsk) and calls __inet_accept().
+If incoming small skbs push the backlog past limit while
+mem_cgroup_sk_alloc() is assigning newsk->sk_memcg, __mptcp_add_backlog()
+can call tcp_under_memory_pressure() concurrently:
+
+CPU0                                    CPU1
+mptcp_stream_accept()
+  lock_sock(newsk)
+  __inet_accept()
+    mem_cgroup_sk_alloc()
+      newsk->sk_memcg =3D memcg
+                                        mptcp_data_ready()
+                                          mptcp_data_lock(newsk)
+                                          ...
+                                          __mptcp_add_backlog()
+                                            mptcp_max_rcvbuf()
+                                              tcp_under_memory_pressure()
+                                                mem_cgroup_from_sk()
+                                                  <-- data race
+
+Both the store in mem_cgroup_sk_alloc() and the loads in
+mem_cgroup_from_sk() are unmarked, causing a KCSAN data race on a pointer
+that mem_cgroup_sk_under_memory_pressure() immediately dereferences.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261230-mptcp-rcv-=
-small-skbs-v2-0-13c35b87e269@kernel.org?part=3D1
+small-skbs-v2-0-13c35b87e269@kernel.org?part=3D2
