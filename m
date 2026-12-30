@@ -1,96 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.20
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798666342;
-	b=VM7A7Lya8dvCcneEGvzlDraGou5OVb7wdQNU9P+5LfSrlMUdHd1Wz/UH+75+EFKU6xf8
-	 nUpo7+z3p5X1KVRiFIr5nnpt/ESFOolZk2DPbCy0/pckR99AKDZBJsoSsodlABi4eRMy+
-	 OfP8PsC2XcYMUf07DGh25WiIJtOExEr99sJb2h2Xi2MwmB8clZUS1f18f6dpuGghl0FFi
-	 MamZGi18PdY7TNGeOAI2HvLSolsYkUsAmlbbEkWlKqhTYMt+UYQ++Hja26NvjLivGE0jQ
-	 FuCwEqyAQLKsF/dIb9GDmuGX6YFt0/Vj1l++Lzrjl18I4u9oZIRBt2aznv35apiqKMw==
+	t=1798667135;
+	b=VVNyjzg7WGrZCTHdJI8p1OQ3vMB1Q9kn+taA58nB7IWVI4VE3LxYXnBfqmf89SkzrZ6o
+	 H/dhtzYmllwc4+JCCyN498KpwfY/Lc7CBbglZFsHJqe2tPIXiwco5DB0Ifr97PxgDQO5x
+	 g6S33qSUVk0QYenvkxZTMVFAt5nwdtggXDPxgiIHI/qy/HxjgfYxb8rVETo/yYYucepDI
+	 7Tj4cxkEaT5CjbmFZvQvOWqXeAz/g3riNr5NMViqezsxovlR1dTkKRPRh7bDS4H73DVDH
+	 aoJfYO/f4DAW1EiXDtS5rq8Q9CSM25LV1EF7h7dOCaWI+kp5fun1oTB8dEDI1lpu6sw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798666342;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Reply-To:
-	 In-Reply-To:References:Subject:Message-ID:Content-Transfer-Encoding:
-	 Date:MIME-Version:Content-Type;
-	bh=J5njc3OwpDE+2+3bI5jebnKhZhX7CfTNvi+PzjvnvQQ=;
-	b=DUkxF3tCMfj2MWB3IPFNtH/1BgRte68klwL2tNJ61EFazaY8Y+0jd0MDVI2vrBk1L8nk
-	 N8CF1OB8IAwXzhgOObkkjbexHow9ManDlCTzqqb+bmd2CYwiWbAuYbQRQAgOqVu6HPBHu
-	 jE7cVIAT2GMe42LLscTwUMNcPNy9WB1jxpcxBppWysWeV7tia+Vjyyn3975bGpLam/tVh
-	 fVI/SQqUsp7WroPxmpK6JL7IcocmLzXA2oSqDY9SO86oloDv4QeVB4G3Vt70z98ShSb5/
-	 +4tD5y5RCfyfc2zsvLfw3Kab3A7MI31gvpkm2shp0EW37GLO+oKsketzCLkdFBJcJNQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798667135;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:User-Agent;
+	bh=2ICNMRhgEwyky/oekLEGPO4RNLaLyosDcGxMfuLMQI8=;
+	b=mfZnFny83qnBU1vXdgwi41pcWXeR7p4cb68eJqgtQqcrbAzhq8WVDdtWEib2FQ2j+oQL
+	 plvemzozaWb/xE8MjinHoorb5hEXbSWKYp7o8nAZ4ww/r1fjhHRNJRVCZkbOMZhm2rbwE
+	 +zeCT4OOjqcVVx90a7EGFk2tGbap5CoUjMWcn7tQfe2F9GUorBT0SMdm2DG0wvud4rJUX
+	 n/JgqLDMCmMuGLcdNmpn78/iOLnMkLexPGQS2ejHCH5cAp1t0M6xQknFE3a+CxRgWMhzg
+	 Ce0QEokKO7hVdzsCpn9stfp1OUVEIHypGNM/YGhcBQMgFbyYU1sXzphrkLs4Bx9dp9w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="D3Gz/YEn";
-	arc=none smtp.remote-ip=209.85.219.51
-Received: from mail-qv1-f51.google.com (mail-qv1-f51.google.com [209.85.219.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=T3datcZP;
+	arc=none smtp.remote-ip=198.175.65.20
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.20])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D940606A31F
-	for <mptcp@lists.linux.dev>; Wed, 30 Dec 2026 21:32:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3D940606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF686606A685;
+	Wed, 30 Dec 2026 21:45:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DF686606A685
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=D3Gz/YEn
-Received: by mail-qv1-f51.google.com with SMTP id 6a1803df08f44-926556efd5eso95352196d6.2
-        for <mptcp@lists.linux.dev>; Wed, 30 Dec 2026 13:32:22 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=T3datcZP
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798666341; x=1799271141; darn=lists.linux.dev;
-        h=content-type:mime-version:date:content-transfer-encoding:message-id
-         :subject:references:in-reply-to:reply-to:cc:to:from:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=J5njc3OwpDE+2+3bI5jebnKhZhX7CfTNvi+PzjvnvQQ=;
-        b=D3Gz/YEnR5/SCVydUAaucLIALFjtja2P5sZ1qFzchZwVGSacl6q83lTAXw+U0I9WQ1
-         Of3JGZfkBUldQXwhim9h2ukbzYNld+Kr2jQl2Fq9Y3XxeDzWwkN/4Wnqx8OxK7LmK8fS
-         W+avnd6vzsLCeklABb6TGPsjzdjPaotMfKgpXy6F0nTXmdH0kmuRZh5NjGUHBX/B6uMu
-         p48ECd9Am2mLAQhToRvlXwNdXrYzrKyfGv82E/Iu6qGr1S0gOsGj65Jvtq0V6piTTaw4
-         2p0uFRSefhkGG93jpE/60TBlh1lSftJbGnTko4rvRdD0qKFIvEJJVsI+fkDFEyqpT1ZV
-         D4jQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798666341; x=1799271141;
-        h=content-type:mime-version:date:content-transfer-encoding:message-id
-         :subject:references:in-reply-to:reply-to:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=J5njc3OwpDE+2+3bI5jebnKhZhX7CfTNvi+PzjvnvQQ=;
-        b=tDvATyv7Ntud6wdmrEoFDqltK12blHfzbsy6NqVhEoqk+Xqdyq8HYEb7BxCP1AOPfK
-         nXO+1r4HBaNuh+PN4cOTjCcqUIEEfezuBkwxvW6MELFG2DJEpmeeSVYOdobI5Weaf4Bj
-         gqOBis+HNtV0fPOzqWpQ3svPSEQKomXq5WcWLQq5XtC8c3WuKfyRERZby2MC/Q5PHzFL
-         eLM2fO8mRRhaGRTaq5GnmSqNBYH7ucaeUExrEZqpFSSRZ7CPSiBi4KQcjDffG1m0aCn1
-         BOAoeIBZ8r4yLFNHOdBS3w+/5B0KVwCVhUqDKgk8wR5daGOlIgjhWFmntqBdkqvmKJd+
-         fscw==
-X-Gm-Message-State: AB4q+uF/XUMZEYHxaKnBu8XtwUnhaeiLL+zsx+SqFkPm5KUCFp5pVTts
-	9RkTBau16LenXiQt9kizymO2Qh/B4OPoMdt6M/ehDZ9SIL/aU3mRXLM=
-X-Gm-Gg: AZFdTZfFKq573ibjCFhx7zTMq631kuhjp1wNNg9gjWr0r0hrmHs4+3CGq2FtvGhLgtS
-	MzSKhZceK5PXmHXZ57e+6zpOt++nLG2/+qo2Kgy1ZHGWOTaLsvRUBMPpzaQG83I0+hbhxVoZYaD
-	hWZ3UZLU4JYOqS4CD0jzxjGkgFS76ayl6Qb9WKwarC0P6Bjo96EY9vi0oyaMpwBIKcrIntOy5JJ
-	nZI8wuKlEQULOgEXdEVWqYhJqgaYY6RnHGXvHrxBaXhKE7iBG/C4paZXNoQVoZyVA9+Nu44A9OV
-	kn+xNuKWfNIz3E+/yoKrCasPjLw3EbH7EDW9t8mQO2Boad2VeFgrx932sw/KRTeq4VOr+wSgMgZ
-	H4Orgvyt9+f6IS8RuRs7PMkQk0KCX4BbkOoPlPSNzh9TzySFhg8lM14t3+o9JhDnkZWAQ6Hi9EV
-	4uQCiSWnm9ZLSlzrtO/3hzk+wXMrsyRGLP6Xgu5L+hNHTdZ8CmtYxM2lRoqnvrsR4MteacUbHfr
-	e3X+OS4eA7chgjqfOknrRDUdBbywZ+16NpVdLH0PpHjTunLSDcudWiI/Zip/1MNiJcpZe0F3NQz
-	Yu/mtzruSJekf/bj1EazkmZVNKScacOD64nlMK3uD9p/F6XJ9hrolbA/KFSd8Gx8lqd5KJfQoy4
-	YsyV2vk88VTZdakGYdlO1Jlfo/k/Klw==
-X-Received: by 2002:a05:6214:492:b0:926:7953:fd23 with SMTP id 6a1803df08f44-9267953feb1mr225850636d6.39.1798666341019;
-        Wed, 30 Dec 2026 13:32:21 -0800 (PST)
-Received: from github.com (ec2-98-89-53-239.compute-1.amazonaws.com. [98.89.53.239])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9246ef4706csm287894056d6.42.2026.12.30.13.32.20
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 13:32:20 -0800 (PST)
-From: MPTCP CI <wpasupplicant.patchew@gmail.com>
-To: =?UTF-8?Q?Ricardo_B=2E_Marli=C3=A8re?= <ricardo@marliere.net>
-Cc: mptcp@lists.linux.dev
-Reply-To: mptcp@lists.linux.dev
-In-Reply-To:
- <20261230-selftests-net-mptcp-diag_listeners-v1-1-8d1c0549a848@marliere.net>
-References:
- <20261230-selftests-net-mptcp-diag_listeners-v1-1-8d1c0549a848@marliere.net>
-Subject: Re: [PATCH] selftests: mptcp: diag: Wait for all listeners
-Message-ID: <a74d18c9-61ef-1e3c-10d5-1beb72cb4f32@gmail.com>
-Content-Transfer-Encoding: quoted-printable
-Date: Wed, 30 Dec 2026 21:32:20 +0000
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798667135; x=1830203135;
+  h=date:from:to:cc:subject:message-id;
+  bh=2ICNMRhgEwyky/oekLEGPO4RNLaLyosDcGxMfuLMQI8=;
+  b=T3datcZP4Hew0klwvCKuCEd2atIQbEFepcOtNNtTCVJF0JUwpFMPYUGK
+   R8wkkyqc0spP/4meMixnjRf+MB2ZV8pUF2HUfv3MDitsT+39F3+fpyWXk
+   Da68ajeCtKFSqDAjy5Qp+O24mOPE1CTS60nKRA2RokzVC6yns3aDapSXO
+   rKdjuHaiIPjxhRTk+pOkp6/BKc54ZIoIwmAbtXXOA0BKrXzWiPTcF3X4p
+   kVXJsCCKorUKIyV/5OEoUFENIr+F84YekfiVWnVzppJ5w8wj6zSel1yTT
+   gcpiAQV/lEe9rZMaa96nUYnt1K+u6gVRKzTenxICrHENIptNTo1kM8VVa
+   A==;
+X-CSE-ConnectionGUID: 2M2ayMolS5SPDjwaZ2oCvQ==
+X-CSE-MsgGUID: iwrYdRToRrG55BMBOceLUw==
+X-IronPort-AV: E=McAfee;i="6800,10657,12011"; a="7633698"
+X-IronPort-AV: E=Sophos;i="6.29,136,1794902400"; 
+   d="scan'208";a="7633698"
+Received: from orviesa008.jf.intel.com ([10.64.159.148])
+  by orvoesa112.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Dec 2026 13:45:33 -0800
+X-CSE-ConnectionGUID: u+6MJrSlSgyf+RRbUmMvRA==
+X-CSE-MsgGUID: efaFE40ITBGftJo+zxB5/Q==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,136,1794902400"; 
+   d="scan'208";a="20620366"
+Received: from igk-lkp-server01.igk.intel.com (HELO 1c8c54a0c63c) ([10.211.93.152])
+  by orviesa008.jf.intel.com with ESMTP; 30 Dec 2026 13:45:31 -0800
+Received: from kbuild by 1c8c54a0c63c with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xj1U8-00000000045-3rXl;
+	Wed, 30 Dec 2026 21:45:28 +0000
+Date: Wed, 30 Dec 2026 22:44:57 +0100
+From: kernel test robot <lkp@intel.com>
+To: Matthieu Baerts <matttbe@kernel.org>
+Cc: oe-kbuild-all@lists.linux.dev, mptcp@lists.linux.dev,
+ matthieu.baerts@tessares.net
+Subject: [mptcp:export 25/52] .github/ISSUE_TEMPLATE/01-bug.yml:
+ warning: ignored by one of the .gitignore files
+Message-ID: <20261230224401.sLF8TRHA-lkp@intel.com>
+User-Agent: s-nail v14.9.25
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -99,58 +80,36 @@ List-Subscribe: <mailto:mptcp+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:mptcp+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
 
-Hi Ricardo,
+tree:   https://github.com/multipath-tcp/mptcp_net-next.git export
+head:   c921906c341a05bda61babf63acb4b742d03549a
+commit: 7231c34ecb093f2f9291b1198a5c89d603d7d145 [25/52] DO-NOT-MERGE: mptcp: add CI support
+config: x86_64-defconfig (https://download.01.org/0day-ci/archive/20261230/20261230224401.sLF8TRHA-lkp@intel.com/config)
+compiler: gcc-14 (Debian 14.2.0-19) 14.2.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261230/20261230224401.sLF8TRHA-lkp@intel.com/reproduce)
 
-Thank you for your modifications, that's great!
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261230224401.sLF8TRHA-lkp@intel.com/
 
-Our CI did some validations and here is its report:
+All warnings (new ones prefixed by >>):
 
-- KVM Validation: normal (except selftest_mptcp_join): Success! =E2=9C=85
-- KVM Validation: normal (only selftest_mptcp_join): Success! =E2=9C=85
-- KVM Validation: debug (except selftest_mptcp_join): Success! =E2=9C=85
-- KVM Validation: debug (only selftest_mptcp_join): Success! =E2=9C=85
-- KVM Validation: btf-normal (only bpftest_all): Success! =E2=9C=85
-- KVM Validation: btf-debug (only bpftest_all): Success! =E2=9C=85
-- Perf: Unstable: regression:sched-bidir(4) regression:sched-rmem =
-regression:sched-serverlim(2) validation:sched-loss(2) =E2=9A=A0=EF=B8=8F  =
-(7 improvements, 82 new outliers to review)
-- Task: https://github.=
-com/multipath-tcp/mptcp_net-next/actions/runs/52835362300
+   .b4-config: warning: ignored by one of the .gitignore files
+   .git_markup: warning: ignored by one of the .gitignore files
+   .github/FUNDING.yml: warning: ignored by one of the .gitignore files
+>> .github/ISSUE_TEMPLATE/01-bug.yml: warning: ignored by one of the .gitignore files
+>> .github/ISSUE_TEMPLATE/02-feature.yml: warning: ignored by one of the .gitignore files
+>> .github/ISSUE_TEMPLATE/03-question.yml: warning: ignored by one of the .gitignore files
+>> .github/dependabot.yml: warning: ignored by one of the .gitignore files
+   .github/workflows/build-validation.yml: warning: ignored by one of the .gitignore files
+   .github/workflows/checkpatch.yml: warning: ignored by one of the .gitignore files
+   .github/workflows/notif.yml: warning: ignored by one of the .gitignore files
+   .github/workflows/stable.yml: warning: ignored by one of the .gitignore files
+   .github/workflows/tests.yml: warning: ignored by one of the .gitignore files
+   .github/workflows/update-tg-tree.yml: warning: ignored by one of the .gitignore files
+   Documentation/.renames.txt: warning: ignored by one of the .gitignore files
 
-Initiator: Patchew Applier
-Commits: https://github.com/multipath-tcp/mptcp_=
-net-next/commits/8b3456c01fe7
-Patchwork: https://patchwork.kernel.=
-org/project/mptcp/list/?series=3D1257345
-
-
-If there are some issues, you =
-can reproduce them using the same environment as
-the one used by the CI =
-thanks to a docker image, e.g.:
-
-    $ cd [kernel source code]
-    $ docker run -v "${PWD}:${PWD}:rw" -w "${PWD}" --privileged --rm -it \
-        --pull always mptcp/mptcp-upstream-virtme-docker:latest \
-        auto-normal
-
-For more details:
-
-    https://github.=
-com/multipath-tcp/mptcp-upstream-virtme-docker
-
-
-Please note that despite =
-all the efforts that have been already done to have a
-stable tests suite when executed on a public CI like here, it is possible =
-some
-reported issues are not due to your modifications. Still, do not =
-hesitate to
-help us improve that ;-)
-
-Cheers,
-MPTCP GH Action bot
-Bot operated by Matthieu Baerts (NGI0 Core)
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
