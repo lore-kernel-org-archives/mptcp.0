@@ -1,77 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.20
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798667135;
-	b=VVNyjzg7WGrZCTHdJI8p1OQ3vMB1Q9kn+taA58nB7IWVI4VE3LxYXnBfqmf89SkzrZ6o
-	 H/dhtzYmllwc4+JCCyN498KpwfY/Lc7CBbglZFsHJqe2tPIXiwco5DB0Ifr97PxgDQO5x
-	 g6S33qSUVk0QYenvkxZTMVFAt5nwdtggXDPxgiIHI/qy/HxjgfYxb8rVETo/yYYucepDI
-	 7Tj4cxkEaT5CjbmFZvQvOWqXeAz/g3riNr5NMViqezsxovlR1dTkKRPRh7bDS4H73DVDH
-	 aoJfYO/f4DAW1EiXDtS5rq8Q9CSM25LV1EF7h7dOCaWI+kp5fun1oTB8dEDI1lpu6sw==
+	t=1798673355;
+	b=aJn5jK1zxHQL/XL8dqVzuSwvY/ohWu94C08e0yBEjnvl++nWYtQJF4262zpw6hJvGy9/
+	 lr0t9yZGjZr2DwRLJzSRNgNu8PMcOmYOu5f5jmEOZFP14JOT68JW8qDB9gBX9tWZQTcm1
+	 8l7XSr76zoCnb1IKN6Cj1mtMNQ+gqCoTndCTdPa1SJ2+nzml9IOv5FrIuQXmYpWYRkFdP
+	 z3rg0sZQ6GsH8BLLex8Vx8rTQ4mLVZIcd720G7M/+oywC0tOQzKGsh4fG9xJBXxy4O0Ci
+	 Dbd+Xct77+M35Bp89kiNbSHr5sXmfO4CO1etvPXAO43KxyqXELSMQelR/Ap4gp6rjJw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798667135;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent;
-	bh=2ICNMRhgEwyky/oekLEGPO4RNLaLyosDcGxMfuLMQI8=;
-	b=mfZnFny83qnBU1vXdgwi41pcWXeR7p4cb68eJqgtQqcrbAzhq8WVDdtWEib2FQ2j+oQL
-	 plvemzozaWb/xE8MjinHoorb5hEXbSWKYp7o8nAZ4ww/r1fjhHRNJRVCZkbOMZhm2rbwE
-	 +zeCT4OOjqcVVx90a7EGFk2tGbap5CoUjMWcn7tQfe2F9GUorBT0SMdm2DG0wvud4rJUX
-	 n/JgqLDMCmMuGLcdNmpn78/iOLnMkLexPGQS2ejHCH5cAp1t0M6xQknFE3a+CxRgWMhzg
-	 Ce0QEokKO7hVdzsCpn9stfp1OUVEIHypGNM/YGhcBQMgFbyYU1sXzphrkLs4Bx9dp9w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798673355;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=wCXqLEzWdpJP+ztfLQ1gRIXwDXAeID/+S/DQklrpDVo=;
+	b=jKh0aYFYXYCNVzJlNAKwWJsaf/BA9yylxxEONBHZztZ6UZ1SLAnULz+7VDHR8NZJpFoL
+	 pYoRkF2MXhE68rf6gqEOHcC2DfJC6eH4stkl8gyErWZFK3Glyx89fyrL2hqHCpirpmRSK
+	 rdONy2Y5eH+XezphAG8gBvHf9vbRdt0QkW0DwJ4BWkl4hIFX3+vQ9oyeutcYflJYPw9c9
+	 23dlIGYCb7ceth70Pt7Un9WJ/JwVV9iCMBJkcEeCi1xNEt7Ssd+WkUX/8ybRnXU0rhOGy
+	 NRsze+uMrv9+uyrcBOuc8GbgwF62mant5Wh6Xn4Ioe3pI0ibkmOAeZ/k1Vlopqu9b9A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=T3datcZP;
-	arc=none smtp.remote-ip=198.175.65.20
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.20])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aJqdfgn7;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF686606A685;
-	Wed, 30 Dec 2026 21:45:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DF686606A685
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCE8B606A31F
+	for <mptcp@lists.linux.dev>; Wed, 30 Dec 2026 23:29:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=T3datcZP
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798667135; x=1830203135;
-  h=date:from:to:cc:subject:message-id;
-  bh=2ICNMRhgEwyky/oekLEGPO4RNLaLyosDcGxMfuLMQI8=;
-  b=T3datcZP4Hew0klwvCKuCEd2atIQbEFepcOtNNtTCVJF0JUwpFMPYUGK
-   R8wkkyqc0spP/4meMixnjRf+MB2ZV8pUF2HUfv3MDitsT+39F3+fpyWXk
-   Da68ajeCtKFSqDAjy5Qp+O24mOPE1CTS60nKRA2RokzVC6yns3aDapSXO
-   rKdjuHaiIPjxhRTk+pOkp6/BKc54ZIoIwmAbtXXOA0BKrXzWiPTcF3X4p
-   kVXJsCCKorUKIyV/5OEoUFENIr+F84YekfiVWnVzppJ5w8wj6zSel1yTT
-   gcpiAQV/lEe9rZMaa96nUYnt1K+u6gVRKzTenxICrHENIptNTo1kM8VVa
-   A==;
-X-CSE-ConnectionGUID: 2M2ayMolS5SPDjwaZ2oCvQ==
-X-CSE-MsgGUID: iwrYdRToRrG55BMBOceLUw==
-X-IronPort-AV: E=McAfee;i="6800,10657,12011"; a="7633698"
-X-IronPort-AV: E=Sophos;i="6.29,136,1794902400"; 
-   d="scan'208";a="7633698"
-Received: from orviesa008.jf.intel.com ([10.64.159.148])
-  by orvoesa112.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Dec 2026 13:45:33 -0800
-X-CSE-ConnectionGUID: u+6MJrSlSgyf+RRbUmMvRA==
-X-CSE-MsgGUID: efaFE40ITBGftJo+zxB5/Q==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,136,1794902400"; 
-   d="scan'208";a="20620366"
-Received: from igk-lkp-server01.igk.intel.com (HELO 1c8c54a0c63c) ([10.211.93.152])
-  by orviesa008.jf.intel.com with ESMTP; 30 Dec 2026 13:45:31 -0800
-Received: from kbuild by 1c8c54a0c63c with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xj1U8-00000000045-3rXl;
-	Wed, 30 Dec 2026 21:45:28 +0000
-Date: Wed, 30 Dec 2026 22:44:57 +0100
-From: kernel test robot <lkp@intel.com>
-To: Matthieu Baerts <matttbe@kernel.org>
-Cc: oe-kbuild-all@lists.linux.dev, mptcp@lists.linux.dev,
- matthieu.baerts@tessares.net
-Subject: [mptcp:export 25/52] .github/ISSUE_TEMPLATE/01-bug.yml:
- warning: ignored by one of the .gitignore files
-Message-ID: <20261230224401.sLF8TRHA-lkp@intel.com>
-User-Agent: s-nail v14.9.25
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aJqdfgn7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 962DE1F000DA;
+	Wed, 30 Dec 2026 23:29:15 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798673355;
+	bh=wCXqLEzWdpJP+ztfLQ1gRIXwDXAeID/+S/DQklrpDVo=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=aJqdfgn7iZUvcQdwdTkSc3UiFGQrs7vK7NQ5dAACOLGnIwG7GLUVGjpAicJXAMb9+
+	 iR4v3B3fFm6IeWJKCB0n0vsJq2ybA2Vtn/n6Li1rIXrwDOrTgJyVmFpD6Rk3xbDDiq
+	 oqyvGxpSphfdq3E6UcJEHsFB9TzP67Y0XyxMfhZRr7KJ0zbICGmrT597fNIAPe/kSK
+	 E+qSrHLiQMIqi8Yu/kxVk3a02JRBlOjgrcXZuQN2/xP3832KsEHKxf6rAGdwMbAORa
+	 XBCMTwteLE9yshrHB5PmGxI6YiqIDRvExtU2WcOATBDbI+IcrZJZST/UcZeYuyXimw
+	 ldFKXlp/v/dCg==
+Message-ID: <sashiko-outbox-293410@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH net 11/11] mptcp: pm: tolerate extra_subflows reset on
+ disconnect
+Reply-To: sashiko-reviews@lists.linux.dev
+To: =?utf-8?b?TWF0dGhpZXUgQmFlcnRzIChOR0kwKQ==?= <matttbe@kernel.org>
+Cc: mptcp@lists.linux.dev
+In-Reply-To: <20261230-net-mptcp-misc-fixes-7-5-rc1-v1-11-ab56669a26ee@kernel.org>
+References: <20261230-net-mptcp-misc-fixes-7-5-rc1-v1-0-ab56669a26ee@kernel.org>
+ <20261230-net-mptcp-misc-fixes-7-5-rc1-v1-11-ab56669a26ee@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -80,36 +60,87 @@ List-Subscribe: <mailto:mptcp+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:mptcp+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
+Date: Wed, 30 Dec 2026 23:29:15 +0000
 
-tree:   https://github.com/multipath-tcp/mptcp_net-next.git export
-head:   c921906c341a05bda61babf63acb4b742d03549a
-commit: 7231c34ecb093f2f9291b1198a5c89d603d7d145 [25/52] DO-NOT-MERGE: mptcp: add CI support
-config: x86_64-defconfig (https://download.01.org/0day-ci/archive/20261230/20261230224401.sLF8TRHA-lkp@intel.com/config)
-compiler: gcc-14 (Debian 14.2.0-19) 14.2.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261230/20261230224401.sLF8TRHA-lkp@intel.com/reproduce)
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] mptcp: disconnect-reconnect race bypasses
+  __mptcp_pm_close_subflow() guard
+--
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261230224401.sLF8TRHA-lkp@intel.com/
+commit 7c3c1a3fa7742d84f9bfbcc6ece9bcd6ce215958
+Author: Tao Cui <cuitao@kylinos.cn>
 
-All warnings (new ones prefixed by >>):
+mptcp: pm: tolerate extra_subflows reset on disconnect
 
-   .b4-config: warning: ignored by one of the .gitignore files
-   .git_markup: warning: ignored by one of the .gitignore files
-   .github/FUNDING.yml: warning: ignored by one of the .gitignore files
->> .github/ISSUE_TEMPLATE/01-bug.yml: warning: ignored by one of the .gitignore files
->> .github/ISSUE_TEMPLATE/02-feature.yml: warning: ignored by one of the .gitignore files
->> .github/ISSUE_TEMPLATE/03-question.yml: warning: ignored by one of the .gitignore files
->> .github/dependabot.yml: warning: ignored by one of the .gitignore files
-   .github/workflows/build-validation.yml: warning: ignored by one of the .gitignore files
-   .github/workflows/checkpatch.yml: warning: ignored by one of the .gitignore files
-   .github/workflows/notif.yml: warning: ignored by one of the .gitignore files
-   .github/workflows/stable.yml: warning: ignored by one of the .gitignore files
-   .github/workflows/tests.yml: warning: ignored by one of the .gitignore files
-   .github/workflows/update-tg-tree.yml: warning: ignored by one of the .gitignore files
-   Documentation/.renames.txt: warning: ignored by one of the .gitignore files
+This commit takes the msk socket lock before accounting a subflow in
+mptcp_pm_nl_subflow_create_doit(), shares __mptcp_pm_close_subflow() with
+the userspace PM, and replaces the WARN_ON_ONCE() in
+__mptcp_pm_close_subflow() with a rate-limited warning skipped when the
+socket is in TCP_CLOSE.
 
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+Link: https://github.com/multipath-tcp/mptcp_net-next/issues/629
+
+[ ... ]
+
+> diff --git a/net/mptcp/protocol.h b/net/mptcp/protocol.h
+> index d2af8dd0b723d..40158d14f8c94 100644
+> --- a/net/mptcp/protocol.h
+> +++ b/net/mptcp/protocol.h
+> @@ -1298,8 +1298,14 @@ u8 mptcp_pm_get_limit_extra_subflows(const struct =
+mptcp_sock *msk);
+>  /* called under PM lock */
+>  static inline void __mptcp_pm_close_subflow(struct mptcp_sock *msk)
+>  {
+> -	if (!WARN_ON_ONCE(msk->pm.extra_subflows =3D=3D 0) &&
+> -	    --msk->pm.extra_subflows < mptcp_pm_get_limit_extra_subflows(msk) &&
+> +	if (unlikely(msk->pm.extra_subflows =3D=3D 0)) {
+> +		/* the counters might have been reset by a disconnect */
+> +		if (inet_sk_state_load((struct sock *)msk) !=3D TCP_CLOSE)
+> +			pr_warn_ratelimited("extra_subflows underflow, msk=3D%p\n",
+> +					    msk);
+> +		return;
+> +	}
+> +	if (--msk->pm.extra_subflows < mptcp_pm_get_limit_extra_subflows(msk) &&
+>  	    mptcp_pm_is_kernel(msk))
+>  		WRITE_ONCE(msk->pm.accept_subflow, true);
+>  }
+
+[Severity: Medium]
+Can a disconnect followed by a reconnect bypass this TCP_CLOSE check and
+still trigger the warning or corrupt extra_subflows?
+
+In mptcp_finish_join(), mptcp_pm_close_subflow() runs in softirq without
+holding lock_sock(parent) or mptcp_data_lock(parent).  A local application
+reusing the socket via connect(AF_UNSPEC) and connect() can transition the
+socket out of TCP_CLOSE before the decrement runs:
+
+CPU0 (process)                      CPU1 (softirq)
+                                    mptcp_finish_join()
+                                      mptcp_pm_allow_new_subflow()
+                                        extra_subflows++
+mptcp_disconnect()
+  mptcp_set_state(sk, TCP_CLOSE)
+  mptcp_pm_data_reset()
+    extra_subflows =3D 0
+                                      mptcp_data_lock(parent)
+                                      ret =3D false
+                                      mptcp_data_unlock(parent)
+mptcp_connect()
+  mptcp_set_state(sk, TCP_SYN_SENT)
+                                      mptcp_pm_close_subflow(msk)
+                                        state !=3D TCP_CLOSE  <-- warns
+
+When extra_subflows is still 0, inet_sk_state_load() sees TCP_SYN_SENT (or
+TCP_LISTEN / TCP_ESTABLISHED) and emits a spurious pr_warn_ratelimited()
+warning.
+
+If the reconnected session has already incremented extra_subflows before
+mptcp_pm_close_subflow() runs, the decrement corrupts the new connection's
+counter instead, which can prematurely set accept_subflow to true for the
+kernel PM and later cause an underflow warning when that subflow closes.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261230-net-mptcp-=
+misc-fixes-7-5-rc1-v1-0-ab56669a26ee@kernel.org?part=3D11
