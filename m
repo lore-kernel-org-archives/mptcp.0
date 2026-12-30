@@ -1,57 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798656589;
-	b=RebnHcQKaUn73gAHbLZ4EZSS7dMbs5njIpDyWWu/34uX7S8keJ2bl43HkY/1P9nNv/h8
-	 yo3HMWTsgiFJcLTo4C+vWbqwPaeF30AS9TNjzP+Pou+CnQVmahOgGRdFAjU/AEnw/eris
-	 CgQgqIMnklxg125GNMOTcne8FcbmgBb/4Rtv8inpwF/AP7x4IiG9wfZ1fl2GXzMkMc3Yv
-	 tQTrRaJ5HAKpeEk+epxJstEU7g/hokEV0tFZMfRvFU2l9jzavr1pN+n/l1XOdCCmHW1+m
-	 Ii6ZhDU7ZrJ4bhTKr+/bTwNDOb5YnD7babOCnJq3P2gVBiVdQLuyssQsy9X2Nc4FDXA==
+	t=1798656596;
+	b=2HCMuVeZ8oDoD21s6xTPmG1jmHB4gAMO4iv/hfH1EKtNvbcqOKF0ONbAdnGzhCIdDy2+
+	 jOqxU0kTSbBffbwjdYg8i3K2G0cj1+glt2Lyd6VhHCBKbooL1qSfdLt6V6bDX8xGJ7OEm
+	 PIlR/7wsNggo6WWz6YEUU3Ol4Mh/RpZd/RTS4kkH3kwX1qqA5pqbj8wMMrU0uA9UfFsix
+	 oAQEmJiOOuSvMRRL/lfW1wo9Qd7Yfgbs8slt0Ywxw6iz7eymSDFSJSzsqzrqHuwCY7WHh
+	 CsyWzBz+6YsReeeGZJgPhSHlvRMkOzuTLajvEDR9EjqB51pUqb4hE6gy6jwtNNtYLIw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798656589;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=Xeh9YlH4u1YGCfxS6YKb+SEGrUrz0mp0xFGTh/Eu2u0=;
-	b=VCzq5ZbKaLeMOw6T6MHg/7milSpSN/VpElLPGEpT4hb2zC/3jTgDSIA7qkHszXDNDI+I
-	 lDCjO7Z96W562qvm35agBbzH7FZcp+7Jp4eiowwjeboHV6nKfkQM9xiFUB4mPXciHUD5u
-	 hC8bmfu7RmngS1ezCiCGJCpCHleh10WN8T+tItw2jnbCd013P4oLr19JRMdN9GNKGXoLL
-	 m3JDBeIS22ZYehK2Ode6rjC75En5IqKXeNAzZNDHXU1a3+snj24QZB6adxzU///8NCRvm
-	 VnEi6ULhtqgNKH405/V+s87JMc1Fbd/17S0Z71d85x+2hWPQGbUugDOmpT+Fj5e0gxg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798656596;
+	h=Received:DKIM-Signature:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=KK90aKqhrs+Fo1WR+Y/dmAcIPrRjuzPRndw/SK+KbfI=;
+	b=MRuPJ0cvftzWAMa0YWzIS3Bkp8GyStQcypRfUDNhLAo9qOofvaqGZ8k4ny+2eBvToeqo
+	 iy9jPGqmdT6su2VNyYWeYu6KrL7oRMeF1P2TZyd23Xa+jgTNjbMKBz8NtUMPcL9LGao0i
+	 ko0mF6Q2NrPFH2Pnt5v3tLaxD3nfg5COHWUIxhCjnN6aE6OuXh76jvRYkCatharqj9buS
+	 jkB4qIwqOJcQyVhbDqaAP5HyJ4WtiYFKPJumeoYruVFtGakHjwGQbS3lnSSugeS7fXTny
+	 mHqw4Fw27AhvHp6Xhl7KkIvutxA0wunjGVvrzfLReBByd26PsBOw1/oweV1CqGLayPg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gw7iYQse;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="SLrH+ZK/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2F25606A31F
-	for <mptcp@lists.linux.dev>; Wed, 30 Dec 2026 18:49:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA4AA606A31F
+	for <mptcp@lists.linux.dev>; Wed, 30 Dec 2026 18:49:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gw7iYQse
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9D6491F000DB;
-	Wed, 30 Dec 2026 18:49:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SLrH+ZK/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ABA261F000DA;
+	Wed, 30 Dec 2026 18:49:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798656589;
-	bh=Xeh9YlH4u1YGCfxS6YKb+SEGrUrz0mp0xFGTh/Eu2u0=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=Gw7iYQseBpNKorGrLx/I8K/w3+IHZv4CobrbQ7oUSCKJcsj9YwfdxLiA65GpsTzB1
-	 jF9UYuMp7C9bGBu/ugI3aEek7TsMxVuXuSEDLKpdTrMEbAfz8xCzhEx+W1ztQhGQWB
-	 81iusyhcq/rs2Uvf4Dr806KqR/dwJubmokNo2qT8ojQIj3ec5RFxuKV/D6vCOCuDPe
-	 o6MNkEWBmj3r2jA0GoYMM06qW/PCdX6v2FzFvjdPoEAG2fuTIHN4QVykpvjt3qV8sz
-	 Cv+iE69B7wwFIHv4qJMFlRmzONfweAY8rnBajN/eEQHmLl1UIWMBwwdYKZ//1VLRj8
-	 ADsPY3dqpvoiA==
-Message-ID: <sashiko-outbox-293211@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH mptcp-next v9 06/13] mptcp: pm: kernel: use endp added
- before fully estab
-Reply-To: sashiko-reviews@lists.linux.dev
-To: =?utf-8?b?TWF0dGhpZXUgQmFlcnRzIChOR0kwKQ==?= <matttbe@kernel.org>, "MPTCP
- Linux" <mptcp@lists.linux.dev>
-In-Reply-To: <20261230-mptcp-reset-mpj-early-v9-6-1d4dd1835388@kernel.org>
-References: <20261230-mptcp-reset-mpj-early-v9-0-1d4dd1835388@kernel.org>
- <20261230-mptcp-reset-mpj-early-v9-6-1d4dd1835388@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1798656596;
+	bh=KK90aKqhrs+Fo1WR+Y/dmAcIPrRjuzPRndw/SK+KbfI=;
+	h=From:Subject:Date:To:Cc;
+	b=SLrH+ZK/WTDIpQ38y3HSxv87XhGAdbffp12qiD3ABiZCiMDAT4LOc053C1juFS4kR
+	 wNtFmpYGnbDDTORettK3cCpKBQem8WA7yWsfQJi6MMldI3K068jLNbU1UQQZoHwcFq
+	 5XlpgQcqK0lDjOztd3GZAB0/rnaAC4q3kglfyE3HwQP277hYhbcBPwgbZxytPVWVwi
+	 +5Y/6HS0afsthoj9FHAO8EIlP7cWIm5HEfhZupfwlYhacPOOGzUNuuHB/Irn2Kqzry
+	 /KUDYBw5KL4THZMTUBa4uC9Aqh9+QdFM+XAp91uVao6Ohko0W2kW4NeYPKVatbhz5H
+	 6KXjrZ0HYIW0w==
+From: "Matthieu Baerts (NGI0)" <matttbe@kernel.org>
+Subject: [PATCH mptcp-net v11 00/21] mptcp: pm: userspace: properly deal
+ with the ID0 case
+Date: Wed, 30 Dec 2026 19:49:33 +0100
+Message-Id: <20261230-mptcp-pm-userspace-id0-case-v11-0-22f201fcdea3@kernel.org>
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -61,136 +54,225 @@ List-Unsubscribe: <mailto:mptcp+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 30 Dec 2026 18:49:49 +0000
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/4XSzU7DMAwH8FdBORPkuPnkxHsgDmnibAXWVW1Xg
+ aa9O2mHWFGk7pjG/vkfuWc2UN/QwJ4fzqynqRmaY5sPQjw+sLD37Y54E/MHhoAaDEp+6MbQ8e7
+ AT7l16HyYK4AHPxBPYGTSUmodLMtC11Nqvhb+lV0bWxrZ2/VqONXvFMZZn4v3zTAe++8lyiSWl
+ t+hZnPoJDhwZ41JgN7Vnl4+qG/p8+nY75ZRE94wC3obw4wl8sKCJRGUKbBqjd1JVmUskgNrlXQ
+ OZYHJP0wAum1MZkwpBVonL9FhgakbhuLOM9WcLAmvbIwZdAWm15jdxvS8AANYRV+rUJULMCsMx
+ TZmMuYTOVRQ2RBKzK4x3MZsxmQi9GS1UhQKzK2x7Z97chmrMVYxFwtSdYEJWGt31ilgziZ1SlZ
+ Tner4j7tcLj/XIRBSnAMAAA==
+X-Change-ID: 20260724-mptcp-pm-userspace-id0-case-f074f64466c8
+To: MPTCP Linux <mptcp@lists.linux.dev>
+Cc: "Matthieu Baerts (NGI0)" <matttbe@kernel.org>, 
+ Gang Yan <gang.yan@linux.dev>, Geliang Tang <geliang@kernel.org>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=10422; i=matttbe@kernel.org;
+ h=from:subject:message-id; bh=awoc1sokjqKeLTmmVyZR/HXlmSTlpQNMvGfxavSr2+g=;
+ b=owGbwMvMwCVWo/Th0Gd3rumMp9WSGLJNg1z1j1j28qgbsj+SC17+dvFORotv2lpX7D8cVtx68
+ /3T43LzOkpZGMS4GGTFFFmk2yLzZz6v4i3x8rOAmcPKBDKEgYtTACaiH83wP895f8il7yrTp5yw
+ szrM7nrMM4rxsN4mpawz0nfl/k4wncbwv2hNSkzyvPrUk7c5D4TtYTugIBqt77vE64fF7QeHX2k
+ F8QMA
+X-Developer-Key: i=matttbe@kernel.org; a=openpgp;
+ fpr=E8CB85F76877057A6E27F77AF6B7824F4269A073
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] mptcp: pm: missed endpoint when MPTCP_SYNC_STATE is deferred
-  under lock_sock()
-- [Low] mptcp: pm: mptcp_pm_nl_too_early() leaves work_pending stuck
-  true
---
+In MPTCP, the local address and port used by the initial subflow have
+the ID "0". It means that when this address and port are used for some
+operations -- e.g. creating a new subflow -- they should be linked to
+the ID0, and no other addresses and ports can get this special ID while
+the initial IP address and port is used.
 
-commit 77dfa0ffa4dc16e3bc17a389cc0de8c2fe44f901
-Author: Matthieu Baerts (NGI0) <matttbe@kernel.org>
+Instead of dealing with the ID0 case as an exception, add it to the
+local addr list, and deal with it like the others, with minor
+exceptions. That way, it seems easier to maintain instead of adding new
+exceptions at a few places, at the cost of a few more bytes, which seems
+OK in this mode.
 
-mptcp: pm: kernel: use endp added before fully estab
+The first patch fixes the lookup of local addresses with a specific
+port, before the next one adds the initial address to the list. The next
+ones adapt the dump and the selftests, ignore the closed subflows when
+removing an address, and remove the exceptions.
 
-This commit changes mptcp_nl_add_subflow_or_signal_addr() to mark
-msk->pm.work_pending via a new mptcp_pm_nl_too_early() helper when an
-endpoint is added before a connection is fully established, so the
-endpoint is picked up once establishment completes.
+The last patches, from the ninth one, are for mptcp-next: fixes for the
+ID of the initial address announced with another port, the MP_JOINs when
+the listening socket is not bound to the same address and port, the
+commands received after a disconnect, a selftests helper, the
+local_addr_used and add_addr_signaled counters, the address entries when
+a subflow cannot be created, and the errors not reported by the
+selftests tool, a small cleanup, then Geliang's patches, only removing
+an address entry when the userspace daemon asks for it, and adapting the
+selftests accordingly.
 
-> diff --git a/net/mptcp/pm_kernel.c b/net/mptcp/pm_kernel.c
-> index 76f07a510dc7f..427c5867df629 100644
-> --- a/net/mptcp/pm_kernel.c
-> +++ b/net/mptcp/pm_kernel.c
-> @@ -1000,6 +1000,20 @@ static bool mptcp_pm_kernel_get_priority(struct mp=
-tcp_sock *msk,
->  	return backup;
->  }
-> =20
-> +/* The endpoints will only be looked at once fully established */
-> +static bool mptcp_pm_nl_too_early(struct mptcp_sock *msk)
-> +{
-> +	bool too_early;
-> +
-> +	spin_lock_bh(&msk->pm.lock);
-> +	too_early =3D !READ_ONCE(msk->fully_established);
-> +	if (too_early)
-> +		WRITE_ONCE(msk->pm.work_pending, true);
-> +	spin_unlock_bh(&msk->pm.lock);
-> +
-> +	return too_early;
-> +}
+Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
+---
+Changes in v11:
+- Rebased: conflicts with the new limit of subflows with the userspace
+  PM.
+- Patch 1: same lock for the lookup and the new entry. (Clashiko,
+  Sashiko)
+- Patch 6: new, for an issue spotted by Clashiko: RM_ADDR queued for a
+  closed subflow.
+- Patch 7: same lock, and only one allocation, when adding the ID0 entry
+  back, and commit message. (Clashiko, Sashiko)
+- Patch 10: new, for pre-existing issues spotted by Clashiko and
+  Sashiko: MP_JOINs rejected if the listening socket is on 0.0.0.0, with
+  the userspace PM, or with a transparent proxy.
+- Patches 7-9, 11, 19: notes about what is not handled.
+- Link to v10: https://patch.msgid.link/20261229-mptcp-pm-userspace-id0-case-v10-0-446ff86ebfbd@kernel.org
 
-[Severity: Low]
-Can setting msk->pm.work_pending unconditionally here leave it stuck true
-for the rest of the connection?
+Changes in v10:
+- Patch 6: don't use the ID0 for the initial address if it is now linked
+  to another one. (Clashiko, Sashiko)
+- Patch 8: get the ID when checking the port, instead of looking at the
+  list twice. (Clashiko, Sashiko)
+- Patch 9: also when getting and dumping addresses. (Clashiko)
+- Patch 15: mention the token in the usage, and use memcpy(). (Clashiko)
+- Patches 1, 4-7, 9-12, 14-15, 17: notes about what is not handled.
+- Link to v9: https://patch.msgid.link/20261224-mptcp-pm-userspace-id0-case-v9-0-b2d3d2611e5b@kernel.org
 
-mptcp_pm_nl_add_addr_doit() calls mptcp_nl_add_subflow_or_signal_addr()
-even for endpoints with neither MPTCP_PM_ADDR_FLAG_SIGNAL nor
-MPTCP_PM_ADDR_FLAG_SUBFLOW (such as a laminar endpoint).  Unlike
-mptcp_pm_kernel_init(), mptcp_pm_nl_too_early() sets work_pending anyway.
+Changes in v9:
+- Patch 1: no port for the entries added by the kernel, not to use a new
+  ID for each subflow. (Clashiko)
+- Patch 2: describe what happens when using the ID0 with another
+  address. (Clashiko)
+- Patch 5: use the same helper to add the initial ID0 entry, not to add
+  an address twice. (Clashiko)
+- Patch 6: add the ID0 entry back when a new subflow is using the
+  initial address, or use the new ID of this address. (Clashiko)
+- Patch 8: new, for mptcp-next: in-kernel PM: use the right ID when the
+  initial address is announced with another port. (Clashiko)
+- Patch 9: new, for mptcp-next: don't apply a command to the next
+  connection after a disconnect. (Clashiko)
+- Patch 10: also wait in the other subtests destroying a subflow.
+  (Clashiko)
+- Patch 14: more checks, and name the validated commits. (Clashiko)
+- Patch 15: new, for mptcp-next: report the dump errors. (Clashiko)
+- Patch 17: describe what happens to the flags, and update the Netlink
+  specs. (Clashiko)
+- Patch 18: also check that no RM_ADDR is sent. (Clashiko)
+- Patch 19: mark the test as failed after an error, without exiting.
+  (Clashiko)
+- Patches 3-4, 6-7, 11-13, 17: notes about what is not handled.
+- Link to v8: https://patch.msgid.link/20261222-mptcp-pm-userspace-id0-case-v8-0-4fe2ae8655ec@kernel.org
 
-Once fully established, mptcp_pm_create_subflow_or_signal_addr() leaves
-the endpoint's bit set in msk->pm.id_avail_bitmap.  While extra_subflows
-is below limit_extra_subflows, mptcp_pm_nl_check_work_pending() still
-matches that bit in pernet->id_bitmap and never clears pm->work_pending.
+Changes in v8:
+- Patch 7: only accept the ID0 if it is explicitly set, and without a
+  port. (Clashiko, Sashiko)
+- Patch 8: also wait for the peer to close the destroyed subflow.
+  (Sashiko)
+- Patch 10: new, for mptcp-next: fix the add_addr_signaled counter when
+  an address is announced again.
+- Patch 14: only add a new entry if the connection is established, not
+  to remove the initial ID0 one after an error. (Clashiko, Sashiko)
+- Patch 15: don't exit while the test is still running in background.
+  (Clashiko, Sashiko)
+- Link to v7: https://patch.msgid.link/20261221-mptcp-pm-userspace-id0-case-v7-0-afe925038cce@kernel.org
 
-That permanently bypasses the !READ_ONCE(pm->work_pending) fast paths in
-mptcp_pm_subflow_established(), mptcp_pm_subflow_check_next(), and
-mptcp_pm_add_addr_echoed(), scheduling no-op PM work on later subflow
-events.
+Changes in v7:
+- Patch 2: no second ID0 entry when the userspace daemon already added
+  one before the "created" event (Clashiko, Sashiko), and describe the
+  changes visible to this daemon.
+- Patches 4, 6-7, 9, 14: clarify the commit messages. (Clashiko)
+- Patch 8: also wait for the sender to close its subflow. (Clashiko,
+  Sashiko)
+- Patch 13: describe the issue and the change of behaviour. (Clashiko)
+- Patch 15: support older kernels. (Clashiko, Sashiko)
+- Link to v6: https://patch.msgid.link/20261218-mptcp-pm-userspace-id0-case-v6-0-97023dab5c3e@kernel.org
 
-[ ... ]
+Changes in v6:
+- Patch 2: accept a local port when creating a subflow with the ID0.
+  (Clashiko, Sashiko)
+- Patches 5-7: clarify a comment and the commit messages, including the
+  cases of a missing ID0 entry. (Clashiko, Sashiko)
+- Patch 9: new, for mptcp-next: Gang's fix for the local_addr_used
+  counter, with an exception for the ID0: (Clashiko)
+  https://patch.msgid.link/20260723-localaddr-v1-1-ce84b865594a@kylinos.cn
+- Patches 10-11: new, for mptcp-next: keep the known addresses when a
+  subflow cannot be created, and extend the selftests. (Clashiko)
+- Patch 13: keep the helper to remove a new entry after an error, and
+  new title. (Clashiko)
+- Patch 14: support older kernels. (Clashiko)
+- Patch 15: reworded, no RM_ADDR is sent, and new title. (Clashiko)
+- Link to v5: https://patch.msgid.link/20261216-mptcp-pm-userspace-id0-case-v5-0-df1a58dd66f9@kernel.org
 
-> @@ -1010,8 +1024,7 @@ static int mptcp_nl_add_subflow_or_signal_addr(stru=
-ct net *net,
->  		struct sock *sk =3D (struct sock *)msk;
->  		struct mptcp_addr_info mpc_addr;
-> =20
-> -		if (!READ_ONCE(msk->fully_established) ||
-> -		    mptcp_pm_is_userspace(msk))
-> +		if (mptcp_pm_is_userspace(msk) || __mptcp_check_fallback(msk))
->  			goto next;
-> =20
->  		/* if the endp linked to the init sf is re-added with a !=3D ID */
-> @@ -1019,11 +1032,15 @@ static int mptcp_nl_add_subflow_or_signal_addr(st=
-ruct net *net,
->  		mpc_addr.port =3D 0; /* entries for ID0 don't have a port */
-> =20
->  		lock_sock(sk);
-> +		if (mptcp_pm_nl_too_early(msk))
-> +			goto unlock;
-> +
->  		spin_lock_bh(&msk->pm.lock);
->  		if (mptcp_addresses_equal(addr, &mpc_addr, addr->port))
->  			msk->mpc_endpoint_id =3D addr->id;
->  		mptcp_pm_create_subflow_or_signal_addr(msk);
->  		spin_unlock_bh(&msk->pm.lock);
-> +unlock:
->  		release_sock(sk);
+Changes in v5:
+- Patch 1: moved first, for the bisection. (Sashiko)
+- Patch 2: restore the needs_id exception, and keep the ID0 entry when a
+  subflow is destroyed, or failed to be created. (Clashiko)
+- Patches 3-4: moved after patch 2 for the bisection, clarify the dump
+  behaviour, and check the failure in the selftest. (Clashiko)
+- Patch 5: only skip the increment: ID0 entries are no longer deleted.
+- Patches 6-7: RM_ADDR patch moved before the announce one, and name the
+  dependency in both. (Clashiko, Sashiko)
+- Patch 8: new, for mptcp-next: fix a selftests helper. (Sashiko)
+- Patch 9: for mptcp-next, without Fixes tag: a cleanup. (Clashiko)
+- Patches 10-12: new, Geliang's patches, with a conflict resolved in
+  patch 10, no wait for an RM_ADDR that is not sent in patch 11, and
+  reworded commit messages:
+  https://patch.msgid.link/cover.1782513313.git.tanggeliang@kylinos.cn
+- Link to v4: https://patch.msgid.link/20261029-mptcp-pm-userspace-id0-case-v4-0-555066fa4292@kernel.org
 
-[Severity: Medium]
-Can a newly added endpoint still be missed if MPTCP_SYNC_STATE is deferred
-while lock_sock(sk) is held here?
+Changes in v4:
+- patch 2: avoid two iterations (Geliang)
+- patch 3: move the declaration of the new helper to one line (Geliang)
+- Link to v3: https://patch.msgid.link/20260807-mptcp-pm-userspace-id0-case-v3-0-de9088549924@kernel.org
 
-CPU0                                  CPU1 (<softirq>)
-mptcp_nl_add_subflow_or_signal_addr()
-  lock_sock(sk)
-                                      subflow_finish_connect()
-                                        mptcp_propagate_state()
-                                          set MPTCP_SYNC_STATE
-                                          /* sk_state stays TCP_SYN_SENT */
-                                      check_fully_established()
-                                        msk->fully_established =3D true
-                                        mptcp_pm_fully_established()
-                                          /* work_pending is false */
-                                          set MPTCP_PM_ALREADY_ESTABLISHED
-  mptcp_pm_nl_too_early()
-    /* fully_established is true */
-    return false
-  mptcp_pm_create_subflow_or_signal_addr()
-    if (!mptcp_is_fully_established(sk))
-      return;  <-- sk_state !=3D TCP_ESTABLISHED
-  release_sock(sk)
-    mptcp_release_cb()
-      __mptcp_sync_state(sk, TCP_ESTABLISHED)
+Changes in v3:
+- patch 1: split exceptions + set msk port to 0 like before this series
+- patches 2-3: new: from patch 1 + fix
+- patch 6: use new is_init_id0 helper
+- patch 8: avoid conflicts with WIP BPF MPTCP PM patches
+- Link to v2: https://patch.msgid.link/20260806-mptcp-pm-userspace-id0-case-v2-0-fea1808e1c57@kernel.org
 
-Because lock_sock(sk) is now taken while sk_state is TCP_SYN_SENT, an
-incoming SYN+ACK defers the TCP_ESTABLISHED transition via
-MPTCP_SYNC_STATE.  If the first DSS-ACK or ADD_ADDR arrives before
-mptcp_pm_nl_too_early(), msk->fully_established becomes true first.
+Changes in v2:
+- patch 1: commit msg + local_addr_used and needs_id exceptions
+- patch 2: commit msg
+- Link to v1: https://patch.msgid.link/20260727-mptcp-pm-userspace-id0-case-v1-0-9877f02a9bae@kernel.org
 
-mptcp_pm_nl_too_early() then returns false, and
-mptcp_pm_create_subflow_or_signal_addr() returns early because
-mptcp_is_fully_established(sk) checks for TCP_ESTABLISHED.  When
-mptcp_release_cb() later applies TCP_ESTABLISHED, PM work is not scheduled.
+---
+Gang Yan (1):
+      [mptcp-next] mptcp: pm: userspace: decrement local_addr_used when remove
 
-With MPTCP_PM_ALREADY_ESTABLISHED already set and pm->work_pending false,
-the newly added endpoint is never used by this connection.
+Geliang Tang (3):
+      [mptcp-next] mptcp: pm: userspace: keep addr on subflow destroy
+      [mptcp-next] selftests: mptcp: join: explicitly remove userspace pm addresses
+      [mptcp-next] selftests: mptcp: userspace: clear local address entries
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261230-mptcp-rese=
-t-mpj-early-v9-0-1d4dd1835388@kernel.org?part=3D6
+Matthieu Baerts (NGI0) (17):
+      mptcp: pm: userspace: lookup: match port in priority
+      mptcp: pm: userspace: properly handle the ID0 case
+      mptcp: pm: userspace: don't dump initial ID0
+      selftests: mptcp: join: new ID0 subflow from the right IP
+      mptcp: pm: userspace: ID0 is not part of local_addr_used
+      mptcp: pm: ignore closed subflows when removing addr
+      mptcp: pm: userspace: no ID0 exception for RM_ADDR
+      mptcp: pm: userspace: allow announcing ID0 addr
+      [mptcp-next] mptcp: pm: kernel: use announced ID for initial addr:port
+      [mptcp-next] mptcp: check the port the MP_JOIN was sent to
+      [mptcp-next] mptcp: pm: userspace: no cmd after a disconnect
+      [mptcp-next] selftests: mptcp: join: fix userspace_pm_rm_addr helper
+      [mptcp-next] mptcp: pm: count re-announced addr only once
+      [mptcp-next] mptcp: pm: userspace: keep known addr on connect error
+      [mptcp-next] selftests: mptcp: join: check userspace PM local addr
+      [mptcp-next] selftests: mptcp: pm_nl_ctl: report dump errors
+      [mptcp-next] mptcp: pm: restrict in-kernel worker actions to this PM
+
+ Documentation/netlink/specs/mptcp_pm.yaml         |   6 +-
+ net/mptcp/pm.c                                    |  36 ++--
+ net/mptcp/pm_kernel.c                             |   1 -
+ net/mptcp/pm_userspace.c                          | 241 +++++++++++++---------
+ net/mptcp/protocol.h                              |   3 +-
+ net/mptcp/subflow.c                               |  20 +-
+ tools/testing/selftests/net/mptcp/mptcp_join.sh   |  74 +++++--
+ tools/testing/selftests/net/mptcp/pm_nl_ctl.c     |  17 +-
+ tools/testing/selftests/net/mptcp/userspace_pm.sh |  34 +++
+ 9 files changed, 293 insertions(+), 139 deletions(-)
+---
+base-commit: b9ec3d23740e087b79ac413204ba95bdd168c478
+change-id: 20260724-mptcp-pm-userspace-id0-case-f074f64466c8
+
+Best regards,
+--  
+Matthieu Baerts (NGI0) <matttbe@kernel.org>
+
