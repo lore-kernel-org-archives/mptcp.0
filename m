@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798712145;
-	b=x44kYTh9OW08uQvCvGwUlTmdtW6p7m/qwYhzq4LqGTuHBV1X8OGlXgzzq0YyejVXfWzP
-	 ZUie7MVDehodMNLCo2fH97jqtjtQEn30lS+7Vz/Bk28SiXcpMYOmh95FTGNstx4T5SKHl
-	 AfWzOYD9yOHfUN+awrqS1BFmm7k/k28fZRuHIZ/e00GEUh75XEjoo1qKVoxOIQc68eAnX
-	 yHdn1CMwYMN4aFyS0ZOVoD/v1U3aXv2CBGVb+xPBH5g1ztVh5ADSlcVCdxk7lqF5bbZ64
-	 mVBP+EZ+G88je/XbS/8z1JJg5VwJy9qT/Xw02Vm78kuftwzfTYpV5czV3KXUo/r0EmQ==
+	t=1798712148;
+	b=hKR2rULSl2fXmhw2TE7f5w7zoAYh/RQCwisQDc3pqV5RY80uQQK0nrY/10XvYr+sVNWA
+	 5XuXGoAJRIgvZsPRStleqvSVE+lkMbOccObXEvxKPt1ffxmb0OiTtmgTWOhMquzwB1ygt
+	 rPkWNCgq5VDK63hSE+V681B6yW2qnlrADEv5ug1AnjCAxEDYf6I/tSh/HNZ1MkQBzAJLU
+	 zUth1BIC220k+i1RmJ79iPHLf2L6AnlOGqDZfGXfd50zl/oGthdphqffgXHW63Ge8cxIA
+	 hNs+pz2uztTbqMbt0qfCBRm8LXmoFthYvR3Cpeelqg/+PUuzpILvLg530j53/r04tKQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798712145;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798712148;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:Content-Language:To:Cc:References:From:Autocrypt:Organization:
 	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=LK6t8zoibiLC+hZ5OCV27bsAZ07dbgneW+TQ9Hu17nY=;
-	b=ZFMWT+LLH0TOei1QM/An8Oz2WIwEJJmGZP6S6Kt9Ef0zccUvlGjpXZsgRyseRnRbTGEN
-	 i98VVTvFaGE6AIVuUf3OCTpUdACkR2bXvh85F8yVRtyAqbsrOAZUHh1JYbV5guZP3rsnY
-	 o4ZCW9TvTAQ0ynA8R8q9csMNRv0bZ3amNoGZTpwRgM+3xQ3EE1RgdM/c++OGzRXVFY9Yy
-	 JueLek0yz1R/T7IKY1j4Q0v4tSvtROhoh20/q/YhNc6DNYrfuGdcfvtkUb+kduKdqPj5k
-	 UGCMeUB7ldEdVMTTQYxEUf6xwZjiC+1mDscTuSFD4cmDbWX3RDhS8KM2xh9mDgooCdw==
+	bh=FOLURsOWUb8yrx1gz1kk5NtK1Jdfhr9IZsAilufaFN4=;
+	b=PON6PGcgE13HdV5eNDx4kn32601p+NtoZL+rI5blHB7b3X3QLr23a1KHnnODPkNCBLas
+	 shdKIbwCWJpTGW9JVH2MGz3bucDs6q+97eMvHqxBFEYxCrop0sG2w+R147l8AC6JnAdyf
+	 eVe+nUotMk5pLJW0nklqFcK73pGvTryAk4Zh/numeta7U8ygdX+xqdPK+Ior6YBbasJCR
+	 eSDcsYVEhF9aQc9IOua+3RmwjT5AhAp/tD1XIa2Jk93dkg+vev8QFx3NerVjCcJZVfTvW
+	 WIdiRecCQNX3Ww94Cl00iH7aRl/xKp3mzKMi7dOw9PMcr4Sbz2eHdVHOe2BNmnI7Wyg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OjKCWtyE;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="NRw/0UH8";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D843606A31F;
-	Thu, 31 Dec 2026 10:15:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 836DE606A31F;
+	Thu, 31 Dec 2026 10:15:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OjKCWtyE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9E7991F000DA;
-	Thu, 31 Dec 2026 10:15:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NRw/0UH8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3044E1F000DA;
+	Thu, 31 Dec 2026 10:15:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798712144;
-	bh=LK6t8zoibiLC+hZ5OCV27bsAZ07dbgneW+TQ9Hu17nY=;
+	s=k20260515; t=1798712148;
+	bh=FOLURsOWUb8yrx1gz1kk5NtK1Jdfhr9IZsAilufaFN4=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=OjKCWtyEZptmyHWlM05h0pRwPJT0IqFgYm9J5y+CFxq3kaBGXnEHXk55AqsdTY+R1
-	 GYyneEoQZVJ45tAbIslpQpFV54LBAnXXjhf4WMSl7Qm4D7t+TOPUySqked4ipk5b0v
-	 uDqO+U2HXHHRl4Vkf2QrATpNvmaXJad3cFRtqmy55BZJ73LqNp5wQFE5TzK58nIk8w
-	 eH6dX+/qIp2JykN7FqhMM4bghCpJeVpxZhk0vxDQeZuwecDjRmEDCQ4E6aelZMYTu7
-	 FYj0oeUgwygQc9p1UfOg5HksHQcvaPLShPch2d5pduGE1ZsJx2AMy+q9ZUgx6N/Wmv
-	 ghzoZQ9waTlnQ==
-Message-ID: <50404afb-acea-44e7-a8ee-4b50491e4193@kernel.org>
-Date: Thu, 31 Dec 2026 11:15:34 +0100
+	b=NRw/0UH8/6RInA3Wf2c+/BeQykzgli2znCFaCuRllgcv67S1C345xVt5ZChOBsyGB
+	 +qrGZIlrLUpkvzu9tPqkBZejfaLr0NJ+SPqNMC1zoilxebCp3QZRGWnAOZthN18jR6
+	 zh5RWulLmiHGuY06Jxh8qe4P33YwRZ3g4IAqWn+c0vzPm5sMcACjvmnMJmDxUcGpHT
+	 zpOYmLJDPepVhyUdqIgcEFklaq1atsKekuAwCCljYy48Q42Tproh0CYZ/3cYGyu/HS
+	 nMhxUaWkDrVpAXSozuzxZM0AM+UTwBw62XO3/I6vTx4NYS5YJGyQxMp/FKHAdtk+od
+	 y+CxsUnXSwRcg==
+Message-ID: <d61ea742-c97c-4f7d-baca-0a568c953846@kernel.org>
+Date: Thu, 31 Dec 2026 11:15:40 +0100
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -52,15 +52,15 @@ List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird Beta
-Subject: Re: [PATCH net 01/11] mptcp: reset MP_JOIN subflows on simult connect
+Subject: Re: [PATCH net 03/11] mptcp: forbid fallback when queuing an MP_JOIN
 Content-Language: fr
 To: netdev-bot+sashiko@kernel.org
 Cc: martineau@kernel.org, geliang@kernel.org, davem@davemloft.net,
  edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
  horms@kernel.org, fw@strlen.de, cuitao@kylinos.cn, netdev@vger.kernel.org,
  mptcp@lists.linux.dev, stable@vger.kernel.org
-References: <20261230-net-mptcp-misc-fixes-7-5-rc1-v1-1-ab56669a26ee@kernel.org>
- <179867515210.2435140.17488578973868438005@kernel.org>
+References: <20261230-net-mptcp-misc-fixes-7-5-rc1-v1-3-ab56669a26ee@kernel.org>
+ <179867515341.2435140.14268781714972869153@kernel.org>
 From: Matthieu Baerts <matttbe@kernel.org>
 Autocrypt: addr=matttbe@kernel.org; keydata=
  xsFNBFXj+ekBEADxVr99p2guPcqHFeI/JcFxls6KibzyZD5TQTyfuYlzEp7C7A9swoK5iCvf
@@ -106,7 +106,7 @@ Autocrypt: addr=matttbe@kernel.org; keydata=
  JY6dglzGKnCi/zsmp2+1w559frz4+IC7j/igvJGX4KDDKUs0mlld8J2u2sBXv7CGxdzQoHaz
  lzVbFe7fduHbABmYz9cefQpO7wDE/Q==
 Organization: NGI0 Core
-In-Reply-To: <179867515210.2435140.17488578973868438005@kernel.org>
+In-Reply-To: <179867515341.2435140.14268781714972869153@kernel.org>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
@@ -116,31 +116,63 @@ On 31/12/2026 00:59, netdev-bot+sashiko@kernel.org wrote:
 
 (...)
 
->> diff --git a/net/mptcp/subflow.c b/net/mptcp/subflow.c
->> index 0352a7ea8960f..d9f88f73ab157 100644
->> --- a/net/mptcp/subflow.c
->> +++ b/net/mptcp/subflow.c
->> @@ -1987,6 +1987,15 @@ static void subflow_state_change(struct sock *sk)
->>  
->>  	__subflow_state_change(sk);
->>  
->> +	/* simult connect: the peer's HMAC was never checked */
->> +	if (unlikely(subflow->request_join && !subflow->mp_join &&
->> +		     sk->sk_state == TCP_ESTABLISHED)) {
->> +		MPTCP_INC_STATS(sock_net(sk), MPTCP_MIB_MPJOINSYNACKNOMPJOIN);
+>> diff --git a/net/mptcp/protocol.c b/net/mptcp/protocol.c
+>> index 47860d6ac74d0..ee6710348ab0b 100644
+>> --- a/net/mptcp/protocol.c
+>> +++ b/net/mptcp/protocol.c
+>> @@ -4299,14 +4299,24 @@ bool mptcp_finish_join(struct sock *ssk)
+>>  			mptcp_sock_check_graft(parent, ssk);
+>>  		}
+>>  	} else {
+>> -		sock_hold(ssk);
+>> -		list_add_tail(&subflow->node, &msk->join_list);
+>> -		__set_bit(MPTCP_FLUSH_JOIN_LIST, &msk->cb_flags);
+>> +		/* its data can be received before flushing the join list */
+>> +		spin_lock_bh(&msk->fallback_lock);
 > 
 > [Severity: Low]
-> This isn't a functional bug, but should the descriptions of
-> MPTCP_MIB_MPJOINSYNACKNOMPJOIN be widened now that it is also incremented
-> when no SYN/ACK has been received?
+> This is a pre-existing issue, but should the comment on fallback_lock in
+> struct mptcp_sock name allow_subflows instead of allow_join?
+
+Yep, this will be fixed by a patch for net-next.
 
 (...)
 
-> Could the two comments be updated to mention the simultaneous connect case,
-> or would a separate counter be preferable?
+> [Severity: Medium]
+> Can this new refusal path in mptcp_finish_join() trigger the WARN_ON_ONCE()
+> in __mptcp_pm_close_subflow() when it races with mptcp_disconnect()?
 
-Neither: here too, no SYN/ACK with a valid MP_JOIN has been received,
-see the notes. And this case is too rare to have its own counter.
+(...)
+
+> This is resolved later in the series by "mptcp: pm: tolerate extra_subflows
+> reset on disconnect", as mentioned in the notes of this patch. Would it make
+> sense to have that patch before this one?
+
+Not needed: this warning has been added in v7.3, and patch 11 fixes the
+same commit. All the versions with this warning will then get both
+patches.
+
+(...)
+
+> [Severity: High]
+> This isn't a bug introduced by this patch, but can the ssk queued here be
+> left behind by mptcp_disconnect()?
+
+(...)
+
+> This is resolved at the end of the series by "mptcp: close the subflows from
+> the join list", which is mentioned in the notes of this patch for the
+> disconnect case.
+
+:-/
+
+Yep, this is fixed by patch 5.
+
+> [Severity: Low]
+> This is a pre-existing issue, but is this comment, moved here in
+> mptcp_finish_join(), accurate at this point of the series?
+
+No, but it is replaced by patch 7.
 
 Cheers,
 Matt
