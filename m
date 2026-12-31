@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798719430;
-	b=Nu5NGIcKNyZnEl6cPNbjzIlmaU7rDOQRPZ9TdIo5XZ/5UtAjVakTei2v6WdD9TrkJYBO
-	 vrE6cL3IOE9FuvdoBBDp4MI+wrKR8rFTudvb/0j17yqSOFGnSrVPVUrOsn8SgeljRLce5
-	 oeTWD9kbuNesIEHXy6ctc2X2EYfstkhqna4w4px1tVO9D03WMMWHWoEalTfX1sjNxVHwa
-	 uIMWX61mSMQZ6Qoh7uZ9mZHYRaqfHW2uZERJ3yOEuLzeLiiAvsC8uwSUqMCHtLgyXMLqC
-	 EGfzwAmIAE+/2X63wDcvhFeaTS/+hEluUBfMjga9aExruPi1Olj9/r5MlRbxz27YcHQ==
+	t=1798719609;
+	b=njFqQ5UWhj3AhvAtNlm8bj2xdDJIchH2Z0NJtp+a/QZFRk+1w3k9H67GQjuRMAvBXT72
+	 1UmkM2Req/nQtUd24Q3D1epglhM6kacja/1fQlL4Aehvs+FohOC7gL8VsC0SU/2RCpqlD
+	 BMrqYuaFmTqhU0sOBVsyIqf56oBDuPCXnbNRMC+b2oooKVemanm9LgObtcsVYsNLbrtF0
+	 dqwcP3395zsbxrwTJryDWq3nhJcFmcVqnNZKSgEDO6FY2i0NxwOE9cpdM9PvFLbCkqfLy
+	 kTgIsjaeA7o9sYKK6YBbQRmNgU/IG+A5lgETx41mA6RVmiefNx3rlGTTAbxxWy90ZVw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798719430;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798719609;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:Content-Language:From:To:Cc:References:Autocrypt:Organization:
+	 Subject:Content-Language:To:References:From:Cc:Autocrypt:Organization:
 	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=QQ7UlnphK3HhPAcqp196SJw2wsSqaBghjCYDxlX8xK4=;
-	b=zZaJUIqaSfDzpmizcZP58hrioQKhZqKFu4Mda7VPugsUjbrQ1TzqU4uVjaw7tjGMOQrc
-	 2uvwZ+/E6AjChPARLG16wS4i+Bor3WGe0OwwG66eVsPoaO6I3tjyF3x0K7ppU+5iJWhBu
-	 kQptiMyapP3/+VPW5eCoI+CDSNIsUwWBEA4VajCmknSZPfUaBhx7k62CXl7l6duxj9Fa2
-	 4Hbh/LZBavMqgaUcZkqy5R4As8dH3FFbiUsXUvLziSbgQr34QyKa+8IFCWre2pbirbMge
-	 vr9jJj9rr36RTZtXu52vrpORLiB4/ifMUxWOl8XKQKfSr7yL7XwRhTF8kNh/xVcEa1Q==
+	bh=NRh/tyvSzkmoWqGYG9PCh5wv8RdgvxkKBukBEqorZbU=;
+	b=gb9XO/yNHMzWS/wRqAEtRXcbJidAFWxfzBenj1cFzoZS7N9rtfhBID6mYeldeMEJwVe1
+	 Uds7q7dRvAZ+nVzRuo88K2f6j/y5phyNFVvzAYCE1/WHgg9y+umG5l+0yO13I2Lg7N1Vv
+	 WeEo2GP5S0p23vVrHWJZ4cGNPhdhBD0P9F8rkXM2vB9Mo6Dk4QAsAoiaQBFo3Bh6xBoUJ
+	 cR580KSms5dNSZeGGx7ZMwXt1O2nmm3XO3uS4+f97sCs22aWeI+yIe32zzS71QkKFIPrR
+	 E63ObrArKWyWLbrkYS2Gse0T9HYfuPLhWMuRytEKa1DaBfMD1WPuFCLhiiSmTUEVExQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VQkKuMUb;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QxSqcV0c;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC4F8606A31F
-	for <mptcp@lists.linux.dev>; Thu, 31 Dec 2026 12:17:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA88E606A31F
+	for <mptcp@lists.linux.dev>; Thu, 31 Dec 2026 12:20:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VQkKuMUb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9F9CF1F000DB;
-	Thu, 31 Dec 2026 12:17:09 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QxSqcV0c
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1085F1F000DA;
+	Thu, 31 Dec 2026 12:20:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798719430;
-	bh=QQ7UlnphK3HhPAcqp196SJw2wsSqaBghjCYDxlX8xK4=;
-	h=Date:Subject:From:To:Cc:References:In-Reply-To;
-	b=VQkKuMUbSFDYqx5IzVw4Tl2UtQrUf1FHFkA/EWahF6lLFs74EJwhrymCb5hhvtAl3
-	 Hropcq4HYXu4SkO9ZBgcDVzOTj308rkpk0qtgz1tpk1ZzRioC/aw1iIFgQTUwXg9ry
-	 PBT94ROhLIw+WUbMEIfnxwZXlZTq2xM5VlhmPql6GF7++XybDkGO8htTdsFtxA72fP
-	 1cBzBZuG7FjOw6eN0w7IDlDQaa+8NSrVc6nA1ra8zI33Y9LyUpM5ZV+vHXE8RREB8H
-	 zeZ2nNTYyyvmwjQVi36eFg2gW6BC6jm4QYcKaRTZd0CIujKgtlPjOS1H2jHPvyPVrr
-	 Tqch0KyyrVYUA==
-Message-ID: <f088bf8a-74c4-4430-bda4-dacd5ad8dce8@kernel.org>
-Date: Thu, 31 Dec 2026 13:17:07 +0100
+	s=k20260515; t=1798719608;
+	bh=NRh/tyvSzkmoWqGYG9PCh5wv8RdgvxkKBukBEqorZbU=;
+	h=Date:Subject:To:References:From:Cc:In-Reply-To;
+	b=QxSqcV0c5AFDKNUU+s9wm+EqjR/I8wbYHAOMLvARu4Ew2l+07Sj2qbYsC5XqX+AJc
+	 4kAWVVP6w+lZd0UvLGXOtFikMzcBFDWeW9Yrm5KFYBsrYfjhEpEPEvbLyGm4mIrPVz
+	 e0MnC0RIa1uOflCvptYmcc1SLLumF4qOutxmrFouLiOVOEBN+dX3KcAIrpgH4l6ShU
+	 QDLoZdG+AwYfNjJxCfOKhfOS0p+Jp7pB8yHo+vXux8+UUy/GwvBj7L6wriHYamd7Dw
+	 H8mhBmwnS04FN58LjOCenUPGpzyzS/hQX176yluoJObHXHVH7DlCimT556mhYxEGcC
+	 X+Jz6HPLcOwHg==
+Message-ID: <a02cd3e0-c932-439c-afaf-95292d95b40a@kernel.org>
+Date: Thu, 31 Dec 2026 13:20:06 +0100
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -52,15 +52,13 @@ List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird Beta
-Subject: Re: [PATCH mptcp-next v2] mptcp: reset sendmsg info when switching
- subflows
+Subject: Re: [PATCH mptcp-net v2] mptcp: apply cgroup sock_create settings to
+ the first subflow
 Content-Language: fr
+To: Hungyu Lin <dennylin0707@gmail.com>
+References: <20261229213901.15625-1-dennylin0707@gmail.com>
 From: Matthieu Baerts <matttbe@kernel.org>
-To: Minghui Zhang <zhangminghui01@kylinos.cn>
-Cc: Mat Martineau <martineau@kernel.org>, Geliang Tang <geliang@kernel.org>,
- mptcp@lists.linux.dev, Sashiko <sashiko-bot@kernel.org>
-References: <20261229092951.778075-1-zhangminghui01@kylinos.cn>
- <b254c5f2-d3fe-4b73-b7d9-80a70b3cf2b8@kernel.org>
+Cc: mptcp@lists.linux.dev
 Autocrypt: addr=matttbe@kernel.org; keydata=
  xsFNBFXj+ekBEADxVr99p2guPcqHFeI/JcFxls6KibzyZD5TQTyfuYlzEp7C7A9swoK5iCvf
  YBNdx5Xl74NLSgx6y/1NiMQGuKeu+2BmtnkiGxBNanfXcnl4L4Lzz+iXBvvbtCbynnnqDDqU
@@ -105,46 +103,25 @@ Autocrypt: addr=matttbe@kernel.org; keydata=
  JY6dglzGKnCi/zsmp2+1w559frz4+IC7j/igvJGX4KDDKUs0mlld8J2u2sBXv7CGxdzQoHaz
  lzVbFe7fduHbABmYz9cefQpO7wDE/Q==
 Organization: NGI0 Core
-In-Reply-To: <b254c5f2-d3fe-4b73-b7d9-80a70b3cf2b8@kernel.org>
+In-Reply-To: <20261229213901.15625-1-dennylin0707@gmail.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 31/12/2026 13:06, Matthieu Baerts wrote:
-> Hi Minghui,
-> 
-> On 29/12/2026 10:29, Minghui Zhang wrote:
->> BPF schedulers (currently only in the MPTCP tree) can mark several
->> subflows for one send; the in-kernel scheduler only picks one
->> sendable subflow at a time. If the previous subflow takes all the
->> data, or the next subflow cannot send, mss_now is not updated for the
->> next subflow. mptcp_push_release() may then call tcp_push() with the
->> previous MSS. The next subflow may still have queued data, so the
->> wrong MSS can be used.
->>
->> Reset mss_now after releasing the previous subflow and before locking
->> the next one. mptcp_push_release() skips tcp_push() when mss_now is 0.
->> size_goal needs no reset: it is not used when mss_now is 0, and
->> tcp_send_mss() sets both.
-> 
-> Thank you, it looks good to me:
-> 
-> Reviewed-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
-> 
-> Only the MSS is reset now, so I suggest changing the title to:
-> 
->   mptcp: reset the MSS when switching subflows
-> 
-> No need to send a v3 for that: I can do it when applying the patch.
+Hi Hungyu,
 
-Just did: new patches for t/upstream:
-- 6440609bc31a: mptcp: reset sendmsg info when switching subflows
-- 1f0298ba6d80: tg:msg: only the MSS is reset now
-- Results: 575cec6b058a..668f7c259966 (export)
+On 29/12/2026 22:39, Hungyu Lin wrote:
+> "ip vrf exec" attaches a BPF_CGROUP_INET_SOCK_CREATE program that binds
+> each new AF_INET and AF_INET6 socket to the VRF device. Such a program
+> can also set the mark and the priority. It is not run for kernel sockets,
+> so with MPTCP it only changes the MPTCP socket, and not the first
+> subflow, created later with sock_create_kern(). Nothing fixes this up
+> afterwards, unless an option like SO_KEEPALIVE was set before: the
+> options are copied only if setsockopt_seq differs, and it starts at 0 on
+> both sides.
 
-Tests are now in progress:
+Thank you for the v2, it looks good to me:
 
-- export:
-https://github.com/multipath-tcp/mptcp_net-next/commit/b05e5f1d9bc4672889a341318ea0cd7de163b9c8/checks
+Reviewed-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
 
 Cheers,
 Matt
