@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798712159;
-	b=cYRTU3Edzs03cOgNTeWalk/8pinlv9mZnj4oHU3b5/QKDAtH8ymB8y8uTDMMsWV2USQ4
-	 JtC9HaNO7QGqu8YfJp1JJ46hmvTk2OZGZELWBfP87EdUSODcCEVUROWdpfHYFCrj5sha1
-	 5kPrsAfDy1htA5zonC7VXK2S6C/70qlz1ffHC7O4MDYDL+WO1Ca0hFVqV7bQ0Cr7Jaoqi
-	 QZMw/2pwTIIIAI428A99D3cbGT0iLyCnw6D9WwSWCesZyLVsqRqWZdSDU8eqB3z9VPfw6
-	 5Ul7+D0ZXgtIhU6jF6yikVcC1tBrduAeVXkmWDdYAsStuJMbnjIRq03ifqLUTX7fYHA==
+	t=1798712168;
+	b=YMQJfBDXeum0I9EmCdbj0utbCsm6DHIEgNXN1SwvMlYKpTdi8fImzGdy4KQIBfOIeUEQ
+	 9A59MoCGpZ/TJzA/l9jEeYnyOo1z52J0JJCaFQKvwT+V1GTOTceHU52aScsDq4U8oIxTz
+	 KATsFO21h8qVOTvBP0DPHWWvY/c0exhe9t/RWTnxT1y9vTqI0g24Aeu7TbZwcpsA67KiS
+	 oR2HELFo5IxsM54YDWYn00ckgVMJq5pA6QensPPnzPE9Kw+ffOI21QvC2ovJpuGjq3tOE
+	 1morPbiLFqG4WUrV0RFFxCpc74FCjzMEuMayOUXDbQmya2TRbHuPc2RPuJQ3U4J9eMA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798712159;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798712168;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:Content-Language:To:Cc:References:From:Autocrypt:Organization:
 	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=X6fTWNKxawcjJqONtRT9lLlY7ikF8P75CxoUf4KgPCU=;
-	b=gG6DtiEz4KqiLvnFLflDXM3coLtw4l3sF4Djsj3pyzAwq8z6k/ul/7PxVOdZ4rCaBRcF
-	 KzZxvl3kju4Oh3krA1KOwll4jCcwkZM2kjIBuyw5J7U91nfF3LRlPK3gQR9j0/YJucBdg
-	 fWPWkrsCssMAx91Wp2I7nS5tzHTXrwmD/LXAd3TDHPYRtgrairEVy3mlo4aufZdVisWwy
-	 J6qFxmJl3ai2bWarfwmLDwBjvm1Mg6IWuh2lvQcg5lV5PASNlPfbFUrsIdq9LuDFdUqkr
-	 83sQ/ECQZdGQ6QGVwTQgc1NDj2xyKA1ZX84OmziWrvWz7EpFqoES9Jympx/HtbIntyQ==
+	bh=h02umfB6s41Hykd6/S+s1lcH8QyDgE736PC79Qh9AKQ=;
+	b=Aq8q41sM8dOoZUgaeS8Obsq31M8Pi9Lj9WmSCC8DdnjoPaEDJ6RnEyqL9BR8QxfGN0Jy
+	 oySggSfePJ8Ko920K/s/cbFeyh1OLi2T3+axh6vChLslJzD3OwXUvmB+UOZYFz28ped0A
+	 BDsJrsRg5DvoSrWjr0yvYGv6af6+/7LQx3WXh4Cn8SqKFyUyNUYcU2VD3VJtvdHBedfSU
+	 1NxGGmkJOiQONpNdgTQ9Gen/kgCErOANXHLzzfA/9HJMl6Zl/3zyJ3MzmbLSDLTt4xM8Y
+	 kJ4E6S0lnRiIWBYF5cGAw+AmbVouZM62CCDPcOPG1koa+aJK1f5tbFia84ls+4pM5Kg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oAkjrPRB;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vgdj7EiU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C5AD606A31F;
-	Thu, 31 Dec 2026 10:15:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40225606A683;
+	Thu, 31 Dec 2026 10:16:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oAkjrPRB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 50F021F000DB;
-	Thu, 31 Dec 2026 10:15:56 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vgdj7EiU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F1BFA1F000DE;
+	Thu, 31 Dec 2026 10:16:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798712159;
-	bh=X6fTWNKxawcjJqONtRT9lLlY7ikF8P75CxoUf4KgPCU=;
+	s=k20260515; t=1798712168;
+	bh=h02umfB6s41Hykd6/S+s1lcH8QyDgE736PC79Qh9AKQ=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=oAkjrPRBXAcYPk52RvqwXV8U9ilteH5Pp8Dg60I8OSYf3ajWmThKBvKJc/Kbh7PQq
-	 wJRX6WU+C0GBKtzZke8xeEluG5WXId+yuezbMd7K03OSMHOjXsy6vBNopra15UI2rb
-	 VoY9drVGH0ovWUH+wto2WFwjijGZDTvP+VcaogRlQ6Ll5ALbEbZ2J3Smq8XI6IKlvV
-	 iiAajDTBXvOhQX6vw1648PgOsyb53ulGzXMc3f4SfR9SZ3sjGoe5nTCriOeL8ImpnD
-	 8F0Eg5sLQO+UqwydC1ofqBoekbTZu0HWFUM+V0olYhzpVAayUPMxXQo4L+sjDb7u2K
-	 prv7R94XUdYfw==
-Message-ID: <0d6f14a9-c3fe-48c5-b465-548a288af5a8@kernel.org>
-Date: Thu, 31 Dec 2026 11:15:54 +0100
+	b=Vgdj7EiUzvUeEjOVhvCOM05mgUB+9ijMFrcqlL0C3aKJ8xq62Mpqtzmaoqph3WLR/
+	 w4s/K5zviATjGe4tKYFFktmN0vdjAf+OMjHNIPJBpBK604f+l7FaENCll7XliTOCMz
+	 RFbCM6E2c3YXdRr1gW+hQZ1QWUxyxdbFRR7bPqO2/zxtSlvAil/ObWuu/87UMknTXW
+	 WNZWquKAQM/wvVBCUH/NxFpLlQTnMPzSalXXok5PwywL9KkeYmKBs5Tp1t4iHDUxh9
+	 dasBhnwtUxylU5q6+Sn8HkTxWFlx7O5JkbX4g+oIAMWdHb6cug1BGWheUdMtbbpUac
+	 9VqzIBwjyOWAA==
+Message-ID: <530274e5-49d6-4f6b-b37d-6bd0928bf286@kernel.org>
+Date: Thu, 31 Dec 2026 11:16:03 +0100
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -52,15 +52,15 @@ List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird Beta
-Subject: Re: [PATCH net 08/11] mptcp: don't pass unmapped data before a reset
+Subject: Re: [PATCH net 09/11] mptcp: pm: userspace: don't set accept_subflow
 Content-Language: fr
 To: netdev-bot+sashiko@kernel.org
 Cc: martineau@kernel.org, geliang@kernel.org, davem@davemloft.net,
  edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
  horms@kernel.org, fw@strlen.de, cuitao@kylinos.cn, netdev@vger.kernel.org,
  mptcp@lists.linux.dev, stable@vger.kernel.org
-References: <20261230-net-mptcp-misc-fixes-7-5-rc1-v1-8-ab56669a26ee@kernel.org>
- <179867515474.2435140.10967049912695982730@kernel.org>
+References: <20261230-net-mptcp-misc-fixes-7-5-rc1-v1-9-ab56669a26ee@kernel.org>
+ <179867515613.2435140.1794032751400865984@kernel.org>
 From: Matthieu Baerts <matttbe@kernel.org>
 Autocrypt: addr=matttbe@kernel.org; keydata=
  xsFNBFXj+ekBEADxVr99p2guPcqHFeI/JcFxls6KibzyZD5TQTyfuYlzEp7C7A9swoK5iCvf
@@ -106,7 +106,7 @@ Autocrypt: addr=matttbe@kernel.org; keydata=
  JY6dglzGKnCi/zsmp2+1w559frz4+IC7j/igvJGX4KDDKUs0mlld8J2u2sBXv7CGxdzQoHaz
  lzVbFe7fduHbABmYz9cefQpO7wDE/Q==
 Organization: NGI0 Core
-In-Reply-To: <179867515474.2435140.10967049912695982730@kernel.org>
+In-Reply-To: <179867515613.2435140.1794032751400865984@kernel.org>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
@@ -116,58 +116,34 @@ On 31/12/2026 00:59, netdev-bot+sashiko@kernel.org wrote:
 
 (...)
 
-> [Severity: Low]
-> Is "v6.1 and older" the right range here?
+>> diff --git a/net/mptcp/protocol.h b/net/mptcp/protocol.h
+>> index 64a186438c620..724dd670bbeb2 100644
+>> --- a/net/mptcp/protocol.h
+>> +++ b/net/mptcp/protocol.h
+>> @@ -1296,7 +1296,8 @@ u8 mptcp_pm_get_limit_extra_subflows(const struct mptcp_sock *msk);
+>>  static inline void __mptcp_pm_close_subflow(struct mptcp_sock *msk)
+>>  {
+>>  	if (!WARN_ON_ONCE(msk->pm.extra_subflows == 0) &&
+>> -	    --msk->pm.extra_subflows < mptcp_pm_get_limit_extra_subflows(msk))
+>> +	    --msk->pm.extra_subflows < mptcp_pm_get_limit_extra_subflows(msk) &&
+>> +	    mptcp_pm_is_kernel(msk))
+>>  		WRITE_ONCE(msk->pm.accept_subflow, true);
 > 
-> The v6.6.137 and v6.12.85 tags don't have mptcp_init_skb() either. In both,
-> __mptcp_move_skb() in net/mptcp/protocol.c still does the __skb_unlink() and
-> sets MPTCP_SKB_CB(skb)->map_seq.
-> 
-> If the new check is placed before __mptcp_move_skb() in these trees without
-> the rework, map_seq would be read before being set, and kfree_skb() would free
-> an skb still linked on ssk->sk_receive_queue.
-> 
-> These tags are a few months old, so mptcp_init_skb() may have been backported
-> since then. Could the range be confirmed?
-
-The local tags need to be updated then... Yes, it is the right one:
-mptcp_init_skb() is in v6.12.93 and v6.6.143.
-
-> The own_msk parameter used by the new check in
-> __mptcp_move_skbs_from_subflow() is also missing in v6.18.20 and older. Would
-> it be worth mentioning that in the note as well?
-
-No: in these versions, the data is never moved while someone else owns
-the MPTCP socket. This condition can simply be dropped.
-
-(...)
-
-> [Severity: Low]
-> This isn't a bug introduced by this patch, but does the description of this
-> counter in net/mptcp/mib.h still match when mptcp_dss_corruption() increments
-> it?
-
-Close enough: not worth a patch.
-
 > [Severity: Medium]
-> This is a pre-existing issue, but can the receive side of a single-subflow
-> connection stall when own_msk is false here?
-
-Only in theory, see the notes: some data has to be dropped just before,
-because the backlog is over the limit.
+> Can accept_subflow still be set to true on a userspace PM msk if a refused
+> MP_JOIN races with a disconnect?
 
 (...)
 
-> [Severity: Medium]
-> This is a pre-existing issue, but can the EOF be missed if the skb going past
-> its mapping also carries a TCP FIN, and the fallback succeeds here?
+> The unlocked reset is older than this patch, and the note below the "---" line
+> says that "mptcp: pm: take pm->lock in mptcp_pm_data_reset()" will be sent to
+> net-next later. Since this patch is tagged for stable, would it make sense to
+> have that locking change backported as well, so that stable trees don't keep
+> this gap?
 
-(...)
-
-> The notes below the --- line mention that "mptcp: fallback: map the data past
-> its mapping" is going to be sent to -net later. Is this the case it is meant
-> to fix?
-Yep
+It can be backported: it has a Fixes tag. But this race is only
+theoretical, not new, and the MP_JOIN is still refused at the third ACK:
+no need to have this other patch in this series.
 
 Cheers,
 Matt
