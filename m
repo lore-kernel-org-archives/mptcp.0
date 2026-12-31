@@ -1,56 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798682726;
-	b=LgsTqczOPgL0LCqf49uH9d4ixPkdo0znDOR/yAC5Rsm1sZ9/ptOkeyjVbPpP/bEHa8oZ
-	 IvCneMK74EBi/Li17qFdfVPsF0KprB4ECwm32jEaA3NaUSKOIYxwe5JZkgbZnHUTe3fdd
-	 J9ZDUSOsURJ2mauIsBVD9oNo4KIfDDa9RKYDwwXqrbzyQBnfiCs41b+Md33TkhZiwdyY+
-	 KCvZeEuwUeFKc9YekqUvzCb99Es2reWhOW6OJweIvIExH9HfbwxwTGBSC0RZwGIbIJv5I
-	 dZqkU0YTlAilJi+PD2YIDYYAYyh7WsldDjzBjq3SdMhCcecPRh3HH1BrANo7Ara7R4w==
+	t=1798682727;
+	b=jFqNBGA/zGQ8sjEp3P5qf0yhOawXVY4N4wi4SAn63aNWigJmtAbwQ/HNgquuVb8ZNy0K
+	 41IW+wU82U2r+1VhC3V5Wj7n8EJxwepvUh2AoYmFR/vuftO32+B/gBysHRLy37eWHNgfg
+	 uDpjTtPthHzOvc2m7tKq/VggCA9BFXMPes7RY05IBjG4VcUo9YQx1NlWyfQ3GPoXViPzW
+	 +jPewcS32iXmv1NmAC7ZENRC58h8GlBf2iC/ezg5AirhXYbdxYKBVZ2y2KTplF84rUSZG
+	 I8PM9vbNe9w3URwx1dqoRRw2q7vAzz2+LFhHkB6ZTFlhwrMUUOZwpDABVxajX948Dwg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798682726;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798682727;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=UhfV00ge0GUZbjy3KLZgskKWFw5IwSjBu7T5P+o+YYE=;
-	b=wXR7tfEaK+dYvmzuqAmnlb0WJPQmlBdHIIFXMGUadmqRLl1724gPFay2GYA1higOSW7N
-	 7wYfBkMO2C8hP4P9ROpZLbxkEeEB3IPeHy8OWq4LJKETx9RCSdy33d+y/AalBYIDuEOZd
-	 Sgb/p3eyk9474TkaWdtzCorCoZR7BaLJH3b3s5SyGinbfjeSyzYqN9cKL/e1jRckeESok
-	 6qWN41YQGKFWooSwJH2vMZpmoRYkxG9Mo4mdh1GYGIwIPqKe4e8SYgAPc9iOIcLUZA8Vz
-	 HgQ5/yzTbHsVOElpJ7GhEXYqICYwF5cFDGyYvkqQ9nf27i00U1Vrdgx28DMlSBNTSzQ==
+	bh=VISYI3D5Js94PNfPlzKuAeDCkmAHvDgfdoAwjGxNhaU=;
+	b=PJbthwGdsjQHrVgBJXzPSDcDIpsZa0HG58xTWcncRmzI+CR/33qBzgm98co+JIbUqyWa
+	 y3WCWbyEZ/WwP9zqxEJCYy4OTOUoB1G7MY7kFQSDh6zGWGbU0yLpXRTVslKuR6NIjsmwG
+	 2bNhqxtjPs2+DkKdmNTvIiFD0kF96fW/9F9iQzAhpRjd2KBbe1qZfjrAscJEEq04MgUPV
+	 YdysGRm0pkzmfYzeFjj7Sa5VwnyqKV8Dvi+4opRBm2AotNhz+yQpHjL826PPmsS0uC0ra
+	 9AmWV+Kb42jH2zpFeXQ4KNSV+xqNNnx5Rrvc6RtBGjGYwy5pxLaLiSVHKZHudnqIsBg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Kw7Wnqwd;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WkYU8sOj;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79665606A31F
-	for <mptcp@lists.linux.dev>; Thu, 31 Dec 2026 02:05:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5191606A31F
+	for <mptcp@lists.linux.dev>; Thu, 31 Dec 2026 02:05:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Kw7Wnqwd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DA9301F000E4;
-	Thu, 31 Dec 2026 02:05:25 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WkYU8sOj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C45B21F000E4;
+	Thu, 31 Dec 2026 02:05:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798682726;
-	bh=UhfV00ge0GUZbjy3KLZgskKWFw5IwSjBu7T5P+o+YYE=;
+	s=k20260515; t=1798682727;
+	bh=VISYI3D5Js94PNfPlzKuAeDCkmAHvDgfdoAwjGxNhaU=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=Kw7WnqwdHrTCXejDMPbV2M3KrbiWUJa4TgCEe5dGgUOkJiyPlXQH2nnq1QrvSGYNP
-	 P8ZiU+6MKXY7Qm8u9U9SaF/D7HOnAvl10yuoS1cOE6TRQ2bpxDpxDbDXTcByrBqmcY
-	 tsTYL0eSn6+8NeG8mm30p5DLGfyCVKJnq2s/BKIdwTjPBC6MQLRIZ7g2dlpu5G+Y/K
-	 ZCe1vI6uRwvuRcWy2bAJwD7LvRiY9cehijBL36IMtK60VCFVGKctty7Gh72fX3k5GY
-	 uhyLill02+Lcxy09YMbYWUGUd7LsbuWYAhXvGFqgSifuqjDcKK02AORmHiHLe/ECJk
-	 bEB7VYxEAexzw==
-Subject: Re: [PATCH mptcp-next v8 4/9] mptcp: no longer fully_established
- after a fallback
+	b=WkYU8sOjqzxAToviaZawq5R3eJyJnXJOWjGMMgc54Iyrhg0hfqtOgIDqC3ERAJjF9
+	 eCFXeco+mS/bk70tQBxeKKwgUjj8c0su1H8Crxgtq1xDUt1vOCfUXD6tbrKiQComVg
+	 66Qke/Ak6FIygilN8rNUaygxvrIzvbGyUCt3TiNS7RRnkSdO0RV6A6Ya7so6v/hlaf
+	 e/eCFkZRUxobVB1VJmAGwaQJIZ01YQt2EC5CtncnQPr6sQH+5TCvSZlNqK++3pxowV
+	 IA2n/UM2rx/ypKV+Sldgz9A3Cd3DDSQUSpsVS6zea5butHrbp6pCfN3wyXAGhIkCIl
+	 nEAjvF2Q5dpsw==
+Subject: Re: [PATCH mptcp-next v8 5/9] mptcp: reject MP_JOIN earlier
 From: netdev-bot+sashiko@kernel.org
 To: matttbe@kernel.org
 Cc: mptcp@lists.linux.dev, chenguang.zhao@linux.dev, gang.yan@linux.dev,
  kuba@kernel.org
-Date: Thu, 31 Dec 2026 02:05:25 +0000
-Message-ID: <179868272544.3131.7445779314506518261@kernel.org>
-In-Reply-To: <20261229-mptcp-reset-mpj-early-v8-4-97918e12732b@kernel.org>
-References: <20261229-mptcp-reset-mpj-early-v8-4-97918e12732b@kernel.org>
-X-sashiko-severity: Low
+Date: Thu, 31 Dec 2026 02:05:26 +0000
+Message-ID: <179868272633.3131.10008795903904677077@kernel.org>
+In-Reply-To: <20261229-mptcp-reset-mpj-early-v8-5-97918e12732b@kernel.org>
+References: <20261229-mptcp-reset-mpj-early-v8-5-97918e12732b@kernel.org>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: mptcp@lists.linux.dev
@@ -63,243 +62,200 @@ List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+Thank you for your contribution! Sashiko AI review found 3 potential
+issue(s) to consider.
 
-Low priority / nit picks for your consideration:
+Critical: 0 · High: 0 · Medium: 1 · Low: 2 (1)
 
-- [Low] The commit message lists the visible effects after a fallback
-  only for the userspace PM and for MP_JOINs in progress.
-- [Low] The comment updated by this patch in
-  mptcp_pm_nl_add_addr_received() says "Too early, or after a fallback:…
-- [Low] At this commit, MPTCP_MIB_JOINREJECTED (MPJoinRejected) is still
-  described in net/mptcp/mib.h as "The PM rejected the JOIN request".
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Medium] The new check in subflow_token_join_request() turns a stale
+  pm.accept_subflow == false into a definitive RST at SYN time.
+- [Low] The new admission check in subflow_token_join_request() returns
+  before mptcp_pm_get_local_id().
+- [Low] At this commit, mptcp_join.sh still expects disallowed MP_JOINs
+  to receive a SYN+ACK and to be counted in MPJoinRejected.
 
 Pre-existing issues:
-- [Medium] This problem wasn't introduced by this patch, but the patch
-  adds a deterministic way to reach it.
-- [Medium] This problem wasn't introduced by this patch, but
-  chk_join_nr() in tools/testing/selftests/net/mptcp/mptcp_join.sh only…
+- [Low] This problem wasn't introduced by this patch, but the early check
+  relies on mptcp_can_accept_new_subflow(), which only reads the cached…
 
 --
 
-mptcp: no longer fully_established after a fallback
+mptcp: reject MP_JOIN earlier
 
-This commit clears msk->fully_established in __mptcp_try_fallback(), so that
-the PM and MP_JOIN paths can bail out early once a fallback has been done.
-The userspace PM now gets -ENOTCONN when creating a subflow after a fallback,
-and MP_JOIN subflows still being established are rejected with a counter.
+This commit checks whether an MP_JOIN is allowed when the SYN is received,
+instead of waiting for the establishment of the new subflow. Joins refused at
+that point are counted in the new MPJoinDisallowed MIB counter and reset with
+MPTCP_RST_EPROHIBIT, with or without SYN cookies.
 
-> diff --git a/net/mptcp/mib.h b/net/mptcp/mib.h
-> index 34a065b9e8dd7..756bbf11b7cb0 100644
-> --- a/net/mptcp/mib.h
-> +++ b/net/mptcp/mib.h
-> @@ -28,7 +28,7 @@ enum linux_mptcp_mib_field {
->  	MPTCP_MIB_MPJOINACKNOMPJOIN,	/* MP_RST: missing MP_JOIN in ACK */
->  	MPTCP_MIB_MPJOINACKNOCTX,	/* MP_RST: no subflow context on ACK */
->  	MPTCP_MIB_JOINREJECTED,		/* The PM rejected the JOIN request */
-
-[Severity: Low]
-This isn't a runtime bug, but should the description of
-MPTCP_MIB_JOINREJECTED be updated here as well?
-
-After a fallback, a passive MP_JOIN is now refused on the first condition of
-mptcp_can_accept_new_subflow(), before any PM state is looked at:
-
-net/mptcp/subflow.c:mptcp_can_accept_new_subflow() {
-	return mptcp_is_fully_established((void *)msk) &&
-    ...
-}
-
-subflow_syn_recv_sock() then increments MPTCP_MIB_JOINREJECTED, and the
-syncookie path in subflow_check_req() does the same, without the PM having
-rejected anything.
-
-This is resolved later in the series by "mptcp: reject MP_JOIN earlier",
-which changes the description to "JOIN rejected after the SYN/ACK".
-
-> -	MPTCP_MIB_MPJOINNOTESTABLISHED,	/* MP_RST: JOIN on not-fully-established msk */
-> +	MPTCP_MIB_MPJOINNOTESTABLISHED,	/* RST: JOIN on not-fully-established msk, or after a fallback */
+> diff --git a/net/mptcp/subflow.c b/net/mptcp/subflow.c
+> index 08b428f9c9021..522f7e4a72c0f 100644
+> --- a/net/mptcp/subflow.c
+> +++ b/net/mptcp/subflow.c
 
 [ ... ]
 
-> diff --git a/net/mptcp/pm_kernel.c b/net/mptcp/pm_kernel.c
-> index 28513491dc91b..bdaf600d907f5 100644
-> --- a/net/mptcp/pm_kernel.c
-> +++ b/net/mptcp/pm_kernel.c
-> @@ -696,7 +696,7 @@ static void mptcp_pm_nl_add_addr_received(struct mptcp_sock *msk)
->  	mptcp_pm_announce_addr(msk, &remote, true);
->  	mptcp_pm_addr_send_ack(msk);
->  
-> -	/* Too early to create subflows: only echo this ADD_ADDR */
-> +	/* Too early, or after a fallback: only echo this ADD_ADDR */
+> @@ -126,12 +127,24 @@ static struct mptcp_sock *subflow_token_join_request(struct request_sock *req)
+>  	msk = mptcp_token_get_sock(sock_net(req_to_sk(req)), subflow_req->token);
+>  	if (!msk) {
+>  		SUBFLOW_REQ_INC_STATS(req, MPTCP_MIB_JOINNOTOKEN);
+> +		*reason = MPTCP_RST_EMPTCP;
+> +		return NULL;
+> +	}
+> +
+> +	/* Racy check: done again when creating the subflow, then the PM and
+> +	 * the fallback are checked at finish_join time.
+> +	 */
+> +	if (!mptcp_can_accept_new_subflow(msk)) {
+
+[Severity: Medium]
+Can this check in subflow_token_join_request() (net/mptcp/subflow.c) refuse a
+valid replacement subflow when pm.accept_subflow is still false, but a slot is
+being released?
+
+When the peer closes a subflow with a FIN, RST or RM_ADDR, the softirq path
+only schedules the worker. The flag is set back to true later, once the worker
+holds the msk socket lock. With limit_extra_subflows=1 on the server and the
+single extra subflow being replaced:
+
+softirq, RM_ADDR and FIN for the old subflow:
+  mptcp_pm_rm_addr_received() / subflow_sched_work_if_closed()
+    mptcp_schedule_work()
+
+softirq, SYN + MP_JOIN for the new subflow:
+  subflow_check_req()
+    subflow_token_join_request()
+      mptcp_can_accept_new_subflow() returns false
+      MPJoinDisallowed is incremented, the SYN is reset
+
+mptcp_worker():
+  closes the old subflow
+    __mptcp_pm_close_subflow()
+      WRITE_ONCE(msk->pm.accept_subflow, true)
+
+A Linux client with two subflow endpoints seems able to trigger this by
+removing the one in use: the RM_ADDR, the FIN and the new SYN are then sent
+almost back-to-back. The same could happen if the SYN overtakes an RM_ADDR or
+a FIN sent on a slower path.
+
+Before this patch, without SYN cookies, the flag was only read when the third
+ACK was received, in subflow_syn_recv_sock(). That left at least one RTT for
+the worker to run.
+
+The comment says the check is done again when creating the subflow, but isn't
+that only true for a stale "allowed" value? A stale "disallowed" value leads
+to an immediate RST.
+
+It also looks like the client would not retry this path automatically, because
+mptcp_pm_create_subflow_or_signal_addr() marks the endpoint as used before
+connecting:
+
+	__clear_bit(local.addr.id, msk->pm.id_avail_bitmap);
+
+Could this case be handled, or at least described in the comment and the
+commit message?
 
 [Severity: Low]
-This has no runtime effect, but is the new comment in
-mptcp_pm_nl_add_addr_received() accurate for the fallback case?
+This isn't a bug introduced by this patch, but mptcp_can_accept_new_subflow()
+in net/mptcp/subflow.c only reads the cached pm.accept_subflow flag. Can this
+flag still be true when mptcp_pm_allow_new_subflow() will always refuse the
+join?
 
-If the msk falls back between the reception of the ADD_ADDR and the worker
-running, the ACK sent by mptcp_pm_addr_send_ack() doesn't seem to carry the
-echo. mptcp_established_options() returns before reaching
-mptcp_established_options_add_addr():
+In that case, the 3WHS completes and the subflow is only reset from
+mptcp_finish_join(), as before.
 
-net/mptcp/options.c:mptcp_established_options() {
-    ...
-	if (unlikely(__mptcp_check_fallback(msk) &&
-		     !mptcp_check_infinite_map(skb) &&
-		     (skb || !subflow->send_infinite_map)))
-		return 0;
-    ...
-}
+With the in-kernel PM, fill_remote_addr() increments pm.extra_subflows without
+clearing accept_subflow, and lowering limit_extra_subflows does not clear it
+either. mptcp_pm_allow_new_subflow() then leaves the flag set when the limit
+was already reached:
 
-The comment in mptcp_pm_add_addr_timer() also says the opposite:
+	ret = pm->extra_subflows < limit_extra_subflows;
+	if (ret && ++pm->extra_subflows == limit_extra_subflows)
+		WRITE_ONCE(pm->accept_subflow, false);
 
-	/* closed, or after a fallback: the ADD_ADDR can no longer be sent */
+The commit message already documents these two cases.
 
-Could the comment say that the ADD_ADDR is only echoed in the "too early"
-case, and that nothing more can be done after a fallback?
+With the userspace PM, __mptcp_pm_close_subflow() does not check the PM type,
+so a failed __mptcp_subflow_connect() can set accept_subflow to true. If the
+daemon then exits, the early check still lets the SYN through.
 
->  	if (!READ_ONCE(msk->fully_established)) {
->  		WRITE_ONCE(msk->pm.work_pending, true);
->  		return;
-> diff --git a/net/mptcp/protocol.c b/net/mptcp/protocol.c
-> index abaacbfbf07ca..3175cdf9b3ae2 100644
-> --- a/net/mptcp/protocol.c
-> +++ b/net/mptcp/protocol.c
-> @@ -94,6 +94,7 @@ bool __mptcp_try_fallback(struct mptcp_sock *msk, int fb_mib)
->  		return false;
+This second case is not in the commit message. The patch notes say it is fixed
+by "mptcp: pm: userspace: don't set accept_subflow", in another series. Would
+it be worth mentioning it in the commit message as well?
+
+> +		SUBFLOW_REQ_INC_STATS(req, MPTCP_MIB_MPJOINDISALLOWED);
+
+[Severity: Low]
+Will some mptcp_join.sh subtests fail if the kernel and the selftests are both
+at this exact commit?
+
+subflow_token_join_request() now rejects these joins before the SYN+ACK and
+increments MPJoinDisallowed. At this commit, chk_join_nr() in
+tools/testing/selftests/net/mptcp/mptcp_join.sh still compares join_syn_rej
+with the old counter:
+
+	count=$(mptcp_lib_get_counter ${ns1} "MPTcpExtMPJoinRejected")
+
+The subtests using join_syn_rej=1 are:
+
+  - single subflow, limited by server
+  - multiple subflows, limited by server
+  - subflows limited by server w cookies
+  - userspace pm type rejects join
+  - userspace pm type prevents mp_prio
+
+This is resolved later in the series by "selftests: mptcp: join: adapt to MPJ
+rejected earlier", and the commit message announces it, so only a one-commit
+bisection window remains.
+
+> +		*reason = MPTCP_RST_EPROHIBIT;
+> +		sock_put((struct sock *)msk);
+>  		return NULL;
 >  	}
 >  
-> +	WRITE_ONCE(msk->fully_established, false);
+>  	local_id = mptcp_pm_get_local_id(msk, (struct sock_common *)req);
+>  	if (local_id < 0) {
+>  		SUBFLOW_REQ_INC_STATS(req, MPTCP_MIB_MPJOINNOIDFOUND);
+> +		*reason = MPTCP_RST_EMPTCP;
 
 [Severity: Low]
-Should the commit message also mention an effect on the in-kernel PM? The
-paragraph starting with "Some effects are visible after a fallback" only
-covers the userspace PM and the MP_JOIN subflows still being established.
+This isn't a functional problem, but could the commit message also mention the
+effects of returning from subflow_token_join_request() (net/mptcp/subflow.c)
+before mptcp_pm_get_local_id() is called?
 
-With the flag cleared in __mptcp_try_fallback(), fallen-back connections are
-now skipped when an endpoint is added, and msk->mpc_endpoint_id is no longer
-updated:
+Two visible behaviours seem to change for a disallowed MP_JOIN received on an
+address which is not a known endpoint.
 
-net/mptcp/pm_kernel.c:mptcp_nl_add_subflow_or_signal_addr() {
-    ...
-		if (!READ_ONCE(msk->fully_established) ||
-		    mptcp_pm_is_userspace(msk))
-			goto next;
-    ...
-			msk->mpc_endpoint_id = addr->id;
-    ...
-}
+First, an implicit endpoint is no longer created. Before,
+mptcp_pm_kernel_get_local_id() added one to the netns endpoint list, using an
+address ID, even if the join was rejected afterwards:
 
-The removal path has no such check at this commit, and relies on
-mpc_endpoint_id to map the endpoint to the ID 0:
+	ret = mptcp_pm_nl_append_new_local_addr(pernet, entry, false);
 
-net/mptcp/pm_kernel.c:mptcp_nl_remove_subflow_and_signal_addr() {
-    ...
-		list.ids[0] = mptcp_endp_get_local_id(msk, addr);
-    ...
-}
+Second, the counter and the reset reason are different when this allocation
+would have failed, either with -ENOMEM or because the endpoint list is full:
 
-If an endpoint matching the local address of the initial subflow is added
-after the fallback and then deleted, is it expected that the connection is no
-longer closed, while it still is if the endpoint was added before the
-fallback?
-
-This difference is gone at the end of the series: "mptcp: pm: kernel: skip
-not fully established msk" makes the removal path skip these connections too,
-and documents it.
-
->  	msk->allow_subflows = false;
->  	set_bit(MPTCP_FALLBACK_DONE, &msk->flags);
->  	clear_bit(MPTCP_RTX_ENABLED, &msk->flags);
-> @@ -4327,7 +4328,7 @@ bool mptcp_finish_join(struct sock *ssk)
->  
->  	pr_debug("msk=%p, subflow=%p\n", msk, subflow);
->  
-> -	/* mptcp socket already closing? */
-> +	/* mptcp socket already closing, or after a fallback? */
->  	if (!mptcp_is_fully_established(parent)) {
->  		MPTCP_INC_STATS(sock_net(parent), MPTCP_MIB_MPJOINNOTESTABLISHED);
-
-[Severity: Medium]
-This is a pre-existing issue and was not introduced by this patch, but could
-the selftests also check this counter on the active side?
-
-When ns2 has sent a SYN + MP_JOIN and the msk falls back before the SYN/ACK
-arrives, subflow_finish_connect()->mptcp_finish_join() now increments
-MPJoinNotEstablished in ns2. chk_join_nr() only reads it in ns1, the listener
-side:
-
-tools/testing/selftests/net/mptcp/mptcp_join.sh:chk_join_nr() {
-    ...
-	count=$(mptcp_lib_get_counter ${ns1} "MPTcpExtMPJoinNotEstablished")
-    ...
-}
-
-chk_join_tx_nr() covers ns2, but only looks at the MPJoinSynTx counters. The
-test then passes whether or not the increment happens in ns2, and unexpected
-increments there are not reported.
-
-The v8 notes already mention this as pre-existing, and it is still the case
-at the end of the series.
-
->  		subflow->reset_reason = MPTCP_RST_EMPTCP;
-> diff --git a/net/mptcp/subflow.c b/net/mptcp/subflow.c
-> index 0352a7ea8960f..08b428f9c9021 100644
-> --- a/net/mptcp/subflow.c
-> +++ b/net/mptcp/subflow.c
-> @@ -1731,7 +1731,7 @@ int __mptcp_subflow_connect(struct sock *sk, const struct mptcp_pm_local *local,
->  	u32 remote_token;
->  	int addrlen;
->  
-> -	/* The userspace PM sent the request too early? */
-> +	/* Too early, e.g. from the userspace PM, or after a fallback? */
->  	if (!mptcp_is_fully_established(sk))
->  		goto err_out;
-
-[Severity: Medium]
-This isn't a bug introduced by this patch, but the patch adds a deterministic
-way to reach it: can a failing SUBFLOW_CREATE remove a local address entry
-that was registered by an earlier request?
-
-After a fallback, __mptcp_subflow_connect() now always returns -ENOTCONN
-here, and the caller deletes the entry unconditionally:
-
-net/mptcp/pm_userspace.c:mptcp_pm_nl_subflow_create_doit() {
-    ...
-	if (err) {
-		GENL_SET_ERR_MSG_FMT(info, "connect error: %d", err);
-
-		spin_lock_bh(&msk->pm.lock);
-		mptcp_userspace_pm_delete_local_addr(msk, &entry);
-		spin_unlock_bh(&msk->pm.lock);
-	}
-    ...
-}
-
-The caller can't tell whether this request created the entry, because
-mptcp_userspace_pm_append_new_local_addr() also returns the ID of an existing
-match:
-
-	} else if (addr_match && id_match) {
-		ret = entry->addr.id;
+	if (pernet->endpoints == MPTCP_PM_MAX_ADDR_ID) {
+		ret = -ERANGE;
+		goto out;
 	}
 
-The sequence would be:
+Such a join was counted in MPJoinNoIdFound and reset with MPTCP_RST_EMPTCP. It
+is now counted in MPJoinDisallowed and reset with MPTCP_RST_EPROHIBIT.
 
-  - userspace registers an address, via ANNOUNCE or a previous SUBFLOW_CREATE
-  - the msk falls back, and fully_established is cleared
-  - userspace sends SUBFLOW_CREATE with the same address and ID
-  - __mptcp_subflow_connect() returns -ENOTCONN
-  - the existing entry is removed from userspace_pm_local_addr_list, and
-    local_addr_used is decremented
+The commit message describes the similar effect on MPJoinPortSynRx and
+MismatchPortSynRx, but not these two.
 
-A later REMOVE for that ID then fails with -EINVAL.
+>  		sock_put((struct sock *)msk);
+>  		return NULL;
+>  	}
 
-The v8 notes say this is fixed by "mptcp: pm: userspace: keep known addr on
-connect error" in another series, which is not in the reviewed range. Could
-that fix be applied first, or the dependency be tracked?
+[ ... ]
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261229-mptcp-reset-mpj-early-v8-0-97918e12732b%40kernel.org
