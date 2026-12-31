@@ -1,68 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798680963;
-	b=ZyMGwR6Nqn+sX+C27Iwl4EJNL+NXaSY1cFXXn97DEjvxuBKiZyOPzcHT863zElgUxOg6
-	 iB4JOPLhnUyzVe4pZaDlBgAzUEcW9EmSl+m013CfCA6B13PTIzAO31u8rwVzdtXPm9U10
-	 kM9mAcTyn37E1eSURflsBKPTnKpepzzWMsiNPVfillsNC1aNGVFnmyVofLWbug6T1XJGE
-	 QbXySIDkIbmhHW81cHQnLDXVeu8TGMWgJ93pv3pVH4MUgNjV9YrjAdXnu7CEXcro0GHUz
-	 3gW6ioIVJpd86Xlyl6wsymfzhY+uT891EIzTmn2MrcCJlgr65KEzAugZfFKCX5/bwtA==
+	t=1798682724;
+	b=XsFoTP1mRNYBwRaxbEC/vDcyxJfFEK2XaiIJfkLFeMtLKnVJeZsY+S1jGD7HnQxeZ808
+	 rzhXAWyVgFHd0cV6/tDhOxG8VKcCIDP9pmK+QTpPmCDoV3e09oMukuVggz+Tuca2Yx3k6
+	 hJN9OtvIBw3s3KLPK7jPyrmx53CJjC5suU0BYwMmpjj9gKLBKGmopTJ+DC6XXrglLiNXV
+	 4ITVGTNJbpafkcJl1D4atpoGZ/fq1MEzuRKQywi4XLadRzsMCsU0jGxTxQsFu7nSOxI2A
+	 CJu4PsKo8kNWgb4qnlRbsO5tJKYwFggyPvQxXeOUQ41mwLVJRTTnD5IIxG0daDWaGtA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798680963;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=s8YaErImm11+AXNq4YEY2oeQ+fZIIyJQaJBZD7VgZIo=;
-	b=GWHaplOqCUUSwGqNE8WtaLYeWkS9NP6mnRKi3HjPt5FHSdYrHmlA7+vT1S1z+ncHQBni
-	 +WEaB2WXwiCs8ib9eLv3pXj/d9ZsbXvcHMUY5UTeVELEPsNhwZ6ZpRx+nPVQT/CEsfsE7
-	 TO7s8v203FlOHKhOFGiShWdw1EwYAaXUIy8V+Sacn4T43Iid0qHRru/0ndHmGo610YiEF
-	 74W1zqFTxuCNtp5Sw/81McQY5g9fHI0ijcjsctI6TPN1v1sQeEA5D1sR1l9DxMzURZYXg
-	 55k9RLnT2cVN19sxfBgYzKAHGXf+50XoLeVhovFD8mMKOwDm8M6DvlLt+SWgd6l+Mpw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798682724;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=a5ajIt4DvKL+Pcg8RvlfeHkBSEjGhO4r2N2W1hRHnjw=;
+	b=0BJ4bimfDjmzp66doeOmS9LzU8AqolV1xjZhpzACln2HNoJcK1AOaIrjQJVJ/Ev5sy3n
+	 3ZfJYqjFeXNZpFecGdkoRCym4chMKsFNh49Lr2/4V+9CY8fE4vwHnz6rBCLJOTroHYZbG
+	 Ny7SKO4Vl8iPyjEOYAF+aoRUpYwwUizWM/yUAcVWgp1Q3Q3fO8wprI0kHC7gLtTf+PYrV
+	 XS+/cmAIRQUXOOlF8PpYCgxPyIwnVhxBErX09xilgDxt3yRZnZiCe1nIIr7xSOEdjYm+w
+	 LFIGm7+f20lV8BP+WLDw2jn6MpNPiSkkkUiNPLytlCRtobBClHuv+MGsISyX0rBEnYQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=BNlZdv05;
-	arc=none smtp.remote-ip=91.218.175.131
-Received: from out-131.mta0.migadu.com (out-131.mta0.migadu.com [91.218.175.131])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SG6pJsLN;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DB6B606A684
-	for <mptcp@lists.linux.dev>; Thu, 31 Dec 2026 01:36:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4DB6B606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93224606A31F
+	for <mptcp@lists.linux.dev>; Thu, 31 Dec 2026 02:05:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=BNlZdv05
-X-Envelope-To: mptcp@lists.linux.dev
-DKIM-Signature: a=rsa-sha256; bh=F7oliltyEFfdymr/tgZUxptP12WVqzbtVMlWMa3QiM8=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798680960; v=1; x=1799285760;
- b=BNlZdv05F63mbcfi6XaPBpqezaJhnS9ebVQ2mLHpfpmbBic9pd8f+DH//WP0E3fM1I3ywKGD
- PrWvcnO3AQ7/o+Q6QyCdZcxs5DMiyruC2XgkfAW0F9YQ/qElGhfINXGDdd+QdE7COdijtiy9DDj
- jBTOEXdVjDlTj3dXRVG8rZt0=
-X-Envelope-To: mptcp@lists.linux.dev
-Received: by mta10.migadu.com with ESMTPS id 863e3c042aa99e29;
-	Thu, 31 Dec 2026 01:36:00 +0000
-X-Mizu-Trace-ID: 863e3c042aa99e29
-X-Migadu-Flow: FLOW_OUT
-Date: Thu, 31 Dec 2026 09:35:43 +0800
-From: Hangbin Liu <hangbin.liu@linux.dev>
-To: Ricardo =?iso-8859-1?B?Qi4gTWFybGnocmUgKFNVU0Up?= <ricardo@marliere.net>
-Cc: Matthieu Baerts <matttbe@kernel.org>,
-	Mat Martineau <martineau@kernel.org>,
-	Geliang Tang <geliang@kernel.org>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>, Shuah Khan <shuah@kernel.org>,
-	netdev@vger.kernel.org, mptcp@lists.linux.dev,
-	linux-kselftest@vger.kernel.org
-Subject: Re: [PATCH] selftests: mptcp: diag: Wait for all listeners
-Message-ID: <azWxb0DxK7ybjZzG@fedora>
-References: <20261230-selftests-net-mptcp-diag_listeners-v1-1-8d1c0549a848@marliere.net>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SG6pJsLN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 32F1C1F000DB;
+	Thu, 31 Dec 2026 02:05:24 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798682724;
+	bh=a5ajIt4DvKL+Pcg8RvlfeHkBSEjGhO4r2N2W1hRHnjw=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=SG6pJsLNAzhfIWPhO46UOihtiuXLUDXQ5H6OGbcpKNsJwENL6FeKU2NEXgI0bdj1R
+	 xGKs1NpG/ie4OHbjJNd03ukseYgeCJvgiyFipqXCB86HnduCz7k7R7/OHoett8Edpu
+	 z75oHj2sPF9iHjTNrnbJbBa5Hlg4WAXho0qnfV5AZ9ZvIdlFFYEKmnPFTzdrx52XLN
+	 mJCzADGfALN/zRzpAl0bchDUB4ZyS2TBltPoUMc0VgpiiCPleXWANN0GJsvf/PCQEn
+	 DnotQ3sXNZm0xHKj4NZOZ77to9YXE/RMepuXuVfEOjUEfr9Bf3ksajewuImkzTWhUF
+	 Banm8aN/oCwMQ==
+Subject: Re: [PATCH mptcp-net mptcp-next v8 1/9] mptcp: pm: kernel: no endp
+ used before fully estab
+From: netdev-bot+sashiko@kernel.org
+To: matttbe@kernel.org
+Cc: mptcp@lists.linux.dev, chenguang.zhao@linux.dev, gang.yan@linux.dev,
+ kuba@kernel.org
+Date: Thu, 31 Dec 2026 02:05:23 +0000
+Message-ID: <179868272375.3131.9848433898319895767@kernel.org>
+In-Reply-To: <20261229-mptcp-reset-mpj-early-v8-1-97918e12732b@kernel.org>
+References: <20261229-mptcp-reset-mpj-early-v8-1-97918e12732b@kernel.org>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -72,83 +62,203 @@ List-Unsubscribe: <mailto:mptcp+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261230-selftests-net-mptcp-diag_listeners-v1-1-8d1c0549a848@marliere.net>
 
-Hi Ricardo,
-On Wed, Dec 30, 2026 at 05:18:21PM -0300, Ricardo B. Marli�re (SUSE) wrote:
-> The "many listener sockets" check starts 100 mptcp_connect servers in the
-> background and only waits for the last port to listen before counting the
-> listening sockets. The servers are independent processes, so the earlier
-> ones are not guaranteed to be listening when the last one is. On a loaded
-> or low-CPU machine, ss then reports fewer than 100 sockets and both "many
-> listener sockets" subtests fail, e.g.:
-> 
->   31 many listener sockets - mptcp      [FAIL] expected 100 found 88
->   32 many listener sockets - subflows   [FAIL] expected 100 found 98
-> 
-> Commit f05d2283d111 ("selftests: mptcp: diag: avoid extra waiting")
-> replaced a wait for each port with this wait for the last one, since
-> listing all sockets once per port is slow enough on debug kernels for the
-> listeners to reach their poll timeout.
-> 
-> Instead, count the listening TCP sockets with one ss call every 100 ms
-> until all servers are listening, for at most 10 seconds.
-> 
-> This was reproduced in a VM with a single vCPU and CPU load, with 2
-> failures in 10 runs. With the script and three busy loops pinned to a
-> single CPU, the old check failed 1 of 5 runs and the new one passed 15 of
-> 15.
-> 
-> Signed-off-by: Ricardo B. Marli�re (SUSE) <ricardo@marliere.net>
-> ---
->  tools/testing/selftests/net/mptcp/diag.sh | 14 +++++++++++++-
->  1 file changed, 13 insertions(+), 1 deletion(-)
-> 
-> diff --git a/tools/testing/selftests/net/mptcp/diag.sh b/tools/testing/selftests/net/mptcp/diag.sh
-> index 27cbda68144e..f4773d4c5dfd 100755
-> --- a/tools/testing/selftests/net/mptcp/diag.sh
-> +++ b/tools/testing/selftests/net/mptcp/diag.sh
-> @@ -92,6 +92,18 @@ chk_listener_nr()
->  	__chk_nr "ss -nlHtON $ns | wc -l" "$expected" "$msg - subflows"
->  }
->  
-> +# The servers start in the background, wait until all of them are listening.
-> +wait_listener_nr()
-> +{
-> +	local expected=$1
-> +	local i
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
+
+Critical: 0 · High: 0 · Medium: 1 (2) · Low: 1
+
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Medium] In mptcp_pm_nl_add_addr_received()
+  (net/mptcp/pm_kernel.c:695-703), an ADD_ADDR handled before…
+- [Low] In mptcp_pm_nl_add_addr_received()
+  (net/mptcp/pm_kernel.c:699-703), the comment says the not-fully-…
+
+Pre-existing issues:
+- [Medium] This problem wasn't introduced by this patch, but in the
+  C-flag case, a local endpoint with both the 'signal' and 'subflow'…
+- [Medium] This problem wasn't introduced by this patch, but
+  msk->pm.remote is used both for the address of a pending ADD_ADDR echo…
+
+--
+
+mptcp: pm: kernel: no endp used before fully estab
+
+This commit makes the in-kernel PM only echo an ADD_ADDR received before the
+connection is fully established, instead of also marking endpoints as used
+while no subflows can be created. For half-closed connections, the endpoint
+linked to the initial subflow is still looked at, but no other endpoints are
+marked as used.
+
+> diff --git a/net/mptcp/pm_kernel.c b/net/mptcp/pm_kernel.c
+> index 5aa085009ecd9..28513491dc91b 100644
+> --- a/net/mptcp/pm_kernel.c
+> +++ b/net/mptcp/pm_kernel.c
+> @@ -695,8 +695,19 @@ static void mptcp_pm_nl_add_addr_received(struct mptcp_sock *msk)
+>  	remote = msk->pm.remote;
+>  	mptcp_pm_announce_addr(msk, &remote, true);
+>  	mptcp_pm_addr_send_ack(msk);
+
+[Severity: Medium]
+This is a pre-existing issue, not introduced by this patch, but can the wrong
+address be echoed here if a second ADD_ADDR is received while the first echo
+is being sent?
+
+msk->pm.remote holds both the address of the pending echo and the address of
+the next ADD_ADDR to be handled by the worker. MPTCP_PM_ADD_ADDR_RECEIVED has
+already been cleared by __mptcp_pm_kernel_worker() at this point, and pm.lock
+is released before the ACK is built:
+
+worker, handling address A
+mptcp_pm_nl_add_addr_received()
+  mptcp_pm_announce_addr()
+    msk->pm.remote = *addr;              <- A, echo bit set
+  mptcp_pm_addr_send_ack()
+    mptcp_pm_send_ack()
+      spin_unlock_bh(&msk->pm.lock);
+
+softirq, receiving address B
+mptcp_pm_add_addr_received()
+  mptcp_pm_schedule_work(msk, MPTCP_PM_ADD_ADDR_RECEIVED)
+  pm->remote = *addr;                    <- B, echo bit not checked
+
+worker, building the ACK
+mptcp_pm_add_addr_signal()
+  *addr = msk->pm.remote;                <- B is echoed instead of A
+
+The peer would then have to retransmit the ADD_ADDR for A.
+
 > +
-> +	for i in $(seq 100); do
-> +		[ "$(ss -nlHtON $ns | wc -l)" -ge "$expected" ] && return
-> +		sleep 0.1
-> +	done
-> +}
+> +	/* Too early to create subflows: only echo this ADD_ADDR */
+> +	if (!READ_ONCE(msk->fully_established)) {
+> +		WRITE_ONCE(msk->pm.work_pending, true);
+
+[Severity: Low]
+This isn't a bug, but could the comment also explain the work_pending write?
+
+The comment in mptcp_pm_nl_add_addr_received() says this branch will "only
+echo this ADD_ADDR", but the branch also overrides the value computed by
+mptcp_pm_kernel_init(), which can be false depending on the endpoints and
+limits. The commit message doesn't mention this write either.
+
+It looks required, because the early return skips mptcp_mpc_endpoint_setup(),
+and mptcp_pm_fully_established() in net/mptcp/pm.c only schedules the deferred
+work when the flag is set:
+
+	if (READ_ONCE(pm->work_pending) &&
+	    !(pm->status & BIT(MPTCP_PM_ALREADY_ESTABLISHED)))
+		mptcp_pm_schedule_work(msk, MPTCP_PM_ESTABLISHED);
+
+Without the write, mpc_endpoint_id would not be set, and the MP_PRIO for a
+backup endpoint would not be sent.
+
+"Too early" also doesn't describe the fallback case. A later patch in the
+series, "mptcp: no longer fully_established after a fallback", changes the
+comment to "Too early, or after a fallback: only echo this ADD_ADDR". The
+work_pending write is still not explained there. After a fallback,
+mptcp_established_options() in net/mptcp/options.c returns early, so the echo
+is not written either.
+
+Would something like this work?
+
+	/* Too early, or after a fallback: no subflows can be created. Set
+	 * work_pending to have the endpoint linked to the initial subflow
+	 * looked at once fully established.
+	 */
+
+> +		return;
+> +	}
+
+[Severity: Medium]
+Is the announced address lost when mptcp_pm_nl_add_addr_received() returns
+here before msk->fully_established is set?
+
+The echo has been queued, and __mptcp_pm_kernel_worker() cleared
+MPTCP_PM_ADD_ADDR_RECEIVED before calling this function. Nothing seems to
+record that this address still has to be used once the connection is fully
+established.
+
+The commit message says:
+
+    The endpoints are looked at later, once the connection is
+    fully established, or when receiving another ADD_ADDR for the 'subflow'
+    ones in the C-flag case.
+
+Will there be another ADD_ADDR if the peer has a single address to announce?
+On a Linux peer, receiving the echo stops the retransmissions:
+
+mptcp_pm_add_addr_echoed()
+  mptcp_pm_announced_del_timer()
+
+The work done later at establishment doesn't appear to make up for it in the
+C-flag case, because mptcp_pm_create_subflow_or_signal_addr() skips the
+subflow creation:
+
+	if (mptcp_pm_add_addr_c_flag_case(msk))
+		goto exit;
+
+For example, the server sets the C-flag, the client has 'subflow' endpoints
+and the default ADD_ADDR limit of 0, and the server's first data packet is
+lost or reordered, so that its only ADD_ADDR arrives first. Would the client
+then stay without additional subflows for the lifetime of the connection?
+
+The address was already lost before this patch, as __mptcp_subflow_connect()
+failed after the echo was sent. But a single ADD_ADDR sent right after the
+3WHS looks like the case that commit 4b1ff850e0c1 ("mptcp: pm: in-kernel:
+usable client side with C-flag") was written to support.
+
+Could the ADD_ADDR event be kept pending in this branch, to be handled once
+the connection is fully established? Another option might be to not echo it at
+this point, so that the peer retransmits it.
+
 > +
->  wait_msk_nr()
->  {
->  	local condition="grep -c token:"
-> @@ -433,7 +445,7 @@ for I in $(seq 1 $NR_SERVERS); do
->  	ip netns exec $ns ./mptcp_connect -p $((I + 20001)) \
->  		-t ${timeout_poll} -l 0.0.0.0 >/dev/null 2>&1 &
->  done
-> -mptcp_lib_wait_local_port_listen $ns $((NR_SERVERS + 20001))
-> +wait_listener_nr $NR_SERVERS
+>  	mptcp_mpc_endpoint_setup(msk);
 >  
+> +	/* No subflows can be created: don't mark endpoints as used */
+> +	if (!mptcp_is_fully_established(sk))
+> +		return;
+> +
 
-Does mptcp_lib_wait_local_port_listen $ns $((NR_CLIENTS + 10001))
-needs the same update?
+[Severity: Medium]
+This isn't a bug introduced by this patch, but can an endpoint still be marked
+as used without creating a subflow in the C-flag case, when it has both the
+'signal' and 'subflow' flags?
 
->  chk_listener_nr $NR_SERVERS "many listener sockets"
->  
-> 
-> ---
-> base-commit: a522a9955927556602df5ed2d8be68cd72531f16
-> change-id: 20261230-selftests-net-mptcp-diag_listeners-c147c63105da
-> 
-> Best regards,
-> --  
-> Ricardo B. Marli�re (SUSE) <ricardo@marliere.net>
-> 
+At establishment, mptcp_pm_create_subflow_or_signal_addr() in
+net/mptcp/pm_kernel.c announces such an endpoint, takes the C-flag exit, and
+increments local_addr_used:
+
+	if (mptcp_pm_add_addr_c_flag_case(msk))
+		goto exit;
+	[ ... ]
+exit:
+	[ ... ]
+	if (signal_and_subflow && local.addr.id)
+		msk->pm.local_addr_used++;
+
+mptcp_pm_add_addr_c_flag_case() requires local_addr_used to be 0, so it is
+false from then on. With the default ADD_ADDR limit of 0, accept_addr is false
+as well, and mptcp_pm_add_addr_received() only echoes the next ADD_ADDR.
+
+If the client also has a 'subflow'-only endpoint, and neither endpoint is
+linked to the initial subflow, does that second endpoint stay unused even
+though it is still available?
+
+When the local announcement is later echoed, the next PM pass also seems to
+mark this remaining endpoint as used, while fill_remote_addr() returns 0
+because joins to ID 0 are denied:
+
+	if (deny_id0)
+		return 0;
+
+>  	if (has_subflow_daddr(msk, &remote))
+>  		return;
+>
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261229-mptcp-reset-mpj-early-v8-0-97918e12732b%40kernel.org
