@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798712377;
-	b=jhYUxgKT5skARsntKkqHyBsTYZJdhL4MwUXaidXT6Kc5JMUFkGwD72ys1sWKI/BZjSFq
-	 M14YXXcDqgOZ4FUodvv9RdKaA0DcggNviTwqAkxGhx/Fz8jeQq255HhcusXvEaj5Qetwu
-	 lq1E1b4OfQ8jYeYkO/h3DCyFBZgQxgK2eTFJ9ltAL6Le43c+ZTkT15PXJWXCXrqo8aOHC
-	 TcluDmVNxNHH5C/oXCmeVKl/XKmNbjUkCjFU2qxaZ8XUxfq3SP4cPFu/P/eXSxNWiK5V7
-	 KwRJvOtWr/TAhLYDRx5JfujCzXDTmZHIv5MMbmgDHkUqm8bj0KrVO7rJpKnAFVBPK+Q==
+	t=1798714074;
+	b=3aCnXEAvftaIJaOsDmPw2FDjqIw+5jrQfoP9dXClt2u/xJFWNuwsD5DAwpVPj55P5klU
+	 FVif22W7HvwXRGfHaWIix6W6CHe936UUcILekJ/l/7r/FXkBMccGa3tAu3q7Vuk5Sbf2O
+	 TuJqWIo1CBlcYXB2bcCAyTqNKnMz/qC5EXa9Mymju/Dh+bZZvnmJUUpT6OfZRZsjRQD1c
+	 UhcBBJ/V/PNhHu6Uo2WWZTP7j/LnZOXcOgx5ZQaHGDwYmM4f654TJOm0zvzUgnNgYYlQT
+	 gbOZYhM3KUhuiaJAXNN8VJahVm6qoZOPzA9mvsk26GazdyLedEz+D21BUbr2S1e9IVw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798712377;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798714074;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:Content-Language:To:Cc:References:From:Autocrypt:Organization:
 	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=OoyM535jsQbZM99zD0SVJ6iYFJLswsWwaP7ul8irzRI=;
-	b=FCGr4FpFkQ9hrEswxpG0DjgcCOwc7BCnuN82HNe0Iylwx30fli7mH+GahhY2nx9bsIez
-	 QOMaW114kuRujx2TIZTE/6SS6KSNT5GWoNmk2Fc98w9J6NNvXnFUId5pIc8SGl6cbd48M
-	 fsK3M0ZXQqzhUT4l2wjbMulfbbj7OCsiretnfikyJUKqH6GlFJtoYg96zYJcYtEO0uZuK
-	 LFXC9tTrK0SC6TDChzjdR4Hs+n41na2LYP8RAmtYKNB4SPj8kvYEIL06h4X34abSZ9z51
-	 IIkYW+4+LkyZYCKA7Lp+/D0acR+UdsSBJrJMEA5G2+8c6bWUYPy9ZPgYKoZ3YliMEoA==
+	bh=xXI7lxUfnrqeOABLM+GyUXFUMM2qKfzVCv12EvSr0/w=;
+	b=SeKKZbd9CcALkgpRatskScpCfpg/VjAAg4hiq4Up2xfJ7qvedQ+pWriciOrpiIGosCqe
+	 WG3YXCvZPV1KFFYeH6Vj6lK4j0mUs2gpwywZKsneSmOK2yUJ340Fws7fA4aNakH9nxuQV
+	 gXutkFnhaHCLmuTm2wWMq/wCTlrgk3cQM2UQ/PkUPHTZJ3D5MnStdj6W4rjsWwizncw1W
+	 yfIDvihWqGof7ZijfsjOddK93qlJfHRFZT+HRtjOUy2HcJE7M1Dzfs9G6Elz3t3F8lvsA
+	 LgYQZbbBJ6iCA6aIR1DPaAXRBv9ppb3iU9/5jPTU9BYK1Tz43yooGQAIYkAT1OAO9xA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FJBzPPdL;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ZzrTdu5/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA6ED606A31F;
-	Thu, 31 Dec 2026 10:19:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4062606A31F;
+	Thu, 31 Dec 2026 10:47:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FJBzPPdL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5F1351F000DA;
-	Thu, 31 Dec 2026 10:19:34 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZzrTdu5/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0C4DD1F000DA;
+	Thu, 31 Dec 2026 10:47:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798712377;
-	bh=OoyM535jsQbZM99zD0SVJ6iYFJLswsWwaP7ul8irzRI=;
+	s=k20260515; t=1798714074;
+	bh=xXI7lxUfnrqeOABLM+GyUXFUMM2qKfzVCv12EvSr0/w=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=FJBzPPdLrnFhER0EUK47YrsMd31T529WrZl3iXZyuGxnDghUDJthWDFKUhUzGcL23
-	 E/bqCys35U8NmP1UXNLaYXt7bMevus/CpKJTBxwjYfIcz7JutpANVIx7yuioQX0b8k
-	 wYp2YBtQeqdCaorTTQhEiGJqhvY6HOCn0l++yfmT4hxa/KgWKJyfdcKHM9Ob/qdV+Y
-	 GucRVK27HFyd19db05ojg0EzIOBpfmOrEebz/Li2L2L7H9IeRrGO8/esnBKH0k6kYK
-	 gTG+XLnmd4QOBjTsP9KZmVT5to4+eFc+GYHz1D//W27w6dcTAs/VBjrMc90lYiBGF7
-	 FTFcFJtHBd8HQ==
-Message-ID: <48ec78a0-04ba-48ff-b6fa-e548bd20c191@kernel.org>
-Date: Thu, 31 Dec 2026 11:19:31 +0100
+	b=ZzrTdu5/rgEYXthSTDaXu3MPDs+46hFtZOKSmCryCt6kg0k7FQwksVy9zin92YzeR
+	 6loeMmsuuNcSGOAbKHf4EgTDkYxNCdtc6ojn0slR8ZhiDrVN19+p+RMs7vh2WKhx+t
+	 0wyhUfdV3WtSSV4L50yms+mY+Y/uAuc6FMw5AYTvftHF4Bi6E2zZwdwlESdFF+Jw8t
+	 wh6mXM6mmsoJIGhTSmJ3D83vrvFhfTNzkgu8tmKemDcSgohzSXx9dPMtiGS7khogRF
+	 guGScuGBcuIiry3+GCeQXYW3bcV6ytS3mHY11TS1DI/WchvewkIbcwhJisxErLK8Mz
+	 VijnVWRYNkBMQ==
+Message-ID: <46e45123-a45f-4418-8a03-efdaed7c5f10@kernel.org>
+Date: Thu, 31 Dec 2026 11:47:42 +0100
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -52,17 +52,28 @@ List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird Beta
-Subject: Re: [PATCH net 00/11] mptcp: misc fixes for v7.5-rc1
+Subject: Re: [PATCH bpf v3 1/2] bpf, lsm: fix bpf_setsockopt() on a half set
+ up child in inet_csk_clone
 Content-Language: fr
-To: netdev@vger.kernel.org
-Cc: Geliang Tang <geliang@kernel.org>, "David S. Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>,
- Florian Westphal <fw@strlen.de>, Tao Cui <cuitao@kylinos.cn>,
- mptcp@lists.linux.dev, stable@vger.kernel.org,
- Quanye Yang <quanyeyang@proton.me>, Mat Martineau <martineau@kernel.org>
-References: <20261230-net-mptcp-misc-fixes-7-5-rc1-v1-0-ab56669a26ee@kernel.org>
+To: Stanislav Fomichev <sdf.kernel@gmail.com>,
+ Jiayuan Chen <jiayuan.chen@linux.dev>
+Cc: bpf@vger.kernel.org, Eric Dumazet <edumazet@kernel.org>,
+ Neal Cardwell <ncardwell@google.com>, Kuniyuki Iwashima <kuniyu@google.com>,
+ "David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
+ Mat Martineau <martineau@kernel.org>, Geliang Tang <geliang@kernel.org>,
+ Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>,
+ Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>,
+ Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+ Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>,
+ Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>,
+ Emil Tsalapatis <emil@etsalapatis.com>,
+ Ihor Solodrai <ihor.solodrai@linux.dev>, Shuah Khan <shuah@kernel.org>,
+ Xu Kuohai <xukuohai@huawei.com>, Stanislav Fomichev <sdf@fomichev.me>,
+ netdev@vger.kernel.org, mptcp@lists.linux.dev,
+ linux-kselftest@vger.kernel.org
+References: <20261130041156.295524-1-jiayuan.chen@linux.dev>
+ <aw210V3gzbekQ0zu@devvm16445.scu0.facebook.com>
 From: Matthieu Baerts <matttbe@kernel.org>
 Autocrypt: addr=matttbe@kernel.org; keydata=
  xsFNBFXj+ekBEADxVr99p2guPcqHFeI/JcFxls6KibzyZD5TQTyfuYlzEp7C7A9swoK5iCvf
@@ -108,43 +119,75 @@ Autocrypt: addr=matttbe@kernel.org; keydata=
  JY6dglzGKnCi/zsmp2+1w559frz4+IC7j/igvJGX4KDDKUs0mlld8J2u2sBXv7CGxdzQoHaz
  lzVbFe7fduHbABmYz9cefQpO7wDE/Q==
 Organization: NGI0 Core
-In-Reply-To: <20261230-net-mptcp-misc-fixes-7-5-rc1-v1-0-ab56669a26ee@kernel.org>
+In-Reply-To: <aw210V3gzbekQ0zu@devvm16445.scu0.facebook.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-Hello,
+Hi Stan, Jiayuan,
 
-On 30/12/2026 00:28, Matthieu Baerts (NGI0) wrote:
-> Here are some unrelated fixes for v7.5-rc1 (or newer):
-> 
-> - Patch 1: reset MP_JOIN subflows established with a crossed SYN, as the
->   HMAC of the peer has never been checked. A fix for v5.7.
-> 
-> - Patch 2: fix corrupted data with MSG_PEEK after a partly peeked skb. A
->   fix for a fix introduced in v6.18 and backported to v6.6.
-> 
-> - Patches 3-4: avoid a fallback, a warning, or a reset with subflows in
->   the join list. Fixes for a fix introduced in v6.4, backported to v6.1.
-> 
-> - Patches 5-6: close the subflows from the join list, instead of leaking
->   or forgetting them. Fixes for v5.17, backported to v5.15.
-> 
-> - Patch 7: detach the MP_JOIN subflows refused when closing the socket,
->   to avoid a use-after-free. A fix for v6.19.
-> 
-> - Patch 8: drop the data without mapping when resetting a subflow. A fix
->   for a fix introduced in v6.12 and backported to v5.10.
-> 
-> - Patch 9: userspace PM: keep refusing MP_JOINs when there is no daemon.
->   A fix for a fix introduced in v6.4 and backported to v6.1.
-> 
-> - Patches 10-11: userspace PM: limit the number of accepted MP_JOINs,
->   and avoid a warning after a disconnect. Fixes for v7.3.
-TL;DR regarding the AI reviews: pointing at details or pre-existing
-issues (I added notes to avoid that, but it didn't work) which are
-already fixed on MPTCP tree (or mine).
+(sorry for the delay, I missed your question)
 
-So not blocking for me.
+On 30/11/2026 18:45, Stanislav Fomichev wrote:
+> On 11/30, Jiayuan Chen wrote:
+>> security_inet_csk_clone() is called at the end of inet_csk_clone_lock().
+>> The child is locked, which is why the hook is in
+>> bpf_lsm_locked_sockopt_hooks, but it is not set up yet. So
+>> bpf_setsockopt() from a lsm_cgroup prog is wrong there for:
+>>
+>>  - SO_KEEPALIVE, TCP_KEEPIDLE: arm the keepalive timer before
+>>    tcp_init_xmit_timers() sets it up.
+>>  - IPV6_TCLASS: writes to the ipv6_pinfo of the listener.
+>>  - TCP_CONGESTION: puts icsk->icsk_ca_ops, which the child holds no
+>>    reference on.
+
+(...)
+
+>> diff --git a/net/mptcp/subflow.c b/net/mptcp/subflow.c
+>> index 00677fb3efcd..a0fd3ce812c8 100644
+>> --- a/net/mptcp/subflow.c
+>> +++ b/net/mptcp/subflow.c
+>> @@ -1602,6 +1602,10 @@ static void subflow_write_space(struct sock *ssk)
+>>  {
+>>  	struct sock *sk = mptcp_subflow_ctx(ssk)->conn;
+>>  
+>> +	/* bpf_setsockopt() on a passive subflow that has no msk yet */
+> 
+> This one maybe reword to '/* bpf_setsockopt from security_inet_csk_clone */'?
+> (unless MPTCP people have some ideas how to make it work properly)
+
+@Stan: I don't have a better idea than this NULL check, and I think
+nothing is lost by returning early here, e.g.
+
+- SO_SNDBUF: the value is kept on the subflow, and the msk takes it into
+  account later
+
+- TCP_NOTSENT_LOWAT: sk_write_space() is only called to wake up writers,
+  and there are none yet
+
+Maybe setting "conn" before the LSM hook could help, but I don't think
+it is a good idea: it looks complex and wouldn't fit well here.
+
+(About the comment, I would keep the current one: a BPF CC can also
+reach this check without the LSM hook according to the commit message, no?)
+
+
+@Jiayuan: thank you for this fix! It looks like this NULL deref is a
+different bug, reachable since v5.15 without the LSM hook. Can you
+eventually fix it in a dedicated patch of this series, with only the
+second Fixes tag, please?
+
+That will also help the backports: this check can be applied as is,
+while moving the LSM hook needs more work in the stable versions still
+having DCCP and chtls.
+
+
+BTW, and not for this series: from what I see in the code (not tested),
+a BPF CC can also call bpf_tcp_send_ack() from set_state(), when it is
+called by tcp_ca_openreq_child(). If yes, mptcp_established_options()
+would then use the same NULL msk. But if I'm not mistaken, it doesn't
+look safe with plain TCP either: rcv_mss is still 0, so
+__tcp_select_window() would divide by 0 without window scaling, no?
+Should this helper be refused at this stage?
 
 Cheers,
 Matt
