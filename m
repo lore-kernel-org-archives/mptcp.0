@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798718803;
-	b=ciloCFPAb2zp0SNf9oF5Grqm5dB4Xs5tDdWOmBhICTkZ/Z+9Fle2NE0AxDTDRW2GL7I4
-	 3tJ/qyEPkm/WdYD8md8hFRmvSwqgs+Ghi8Zg2MspvkVtg99Rj+1XbAggzmRMWXXqWsqII
-	 6bxxRZngSY7X4l34K2T+H7RK4JFDi2NeTiEfHi5Zje+/G0WJ0VbY4u0lKtyuEpJHXOZdM
-	 /HoE94uhB7kqfB7qPwqZ5c1MuzBhzl/RgEcdYnpecofuO45H8zMuiYFUBpW2TKvuW5ltA
-	 VRz9FfwSrVrbqTfGAR08beBQVtfTL/0QdyJAl5dcq7fFH9P6HjwiWh1SmPW/ewGT9tQ==
+	t=1798719430;
+	b=Nu5NGIcKNyZnEl6cPNbjzIlmaU7rDOQRPZ9TdIo5XZ/5UtAjVakTei2v6WdD9TrkJYBO
+	 vrE6cL3IOE9FuvdoBBDp4MI+wrKR8rFTudvb/0j17yqSOFGnSrVPVUrOsn8SgeljRLce5
+	 oeTWD9kbuNesIEHXy6ctc2X2EYfstkhqna4w4px1tVO9D03WMMWHWoEalTfX1sjNxVHwa
+	 uIMWX61mSMQZ6Qoh7uZ9mZHYRaqfHW2uZERJ3yOEuLzeLiiAvsC8uwSUqMCHtLgyXMLqC
+	 EGfzwAmIAE+/2X63wDcvhFeaTS/+hEluUBfMjga9aExruPi1Olj9/r5MlRbxz27YcHQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798718803;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798719430;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:Content-Language:To:Cc:References:From:Autocrypt:Organization:
+	 Subject:Content-Language:From:To:Cc:References:Autocrypt:Organization:
 	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=U6WFJiuFahQ91YoRiJseIfAbAXm1qyR8Luj/9rZWqwI=;
-	b=Y3xlRS5fkkgsTQVBnZrWl+15/7z2KjF95EngWARVck/JMbF62SFbUf/7KX/khDNkIm/P
-	 WLDhnie5Y1m8FhOikNs1aCnsZ+v4tx4ijGEIm14iWaE9CCRISBJzfHax/3az8np6rnuN3
-	 QIaTWv6bOODmDJIgY7BTMh9kCLeqinHjKshroLSTMR6p4a7ly2MdBVe/owETXnNVphjC+
-	 Q30bGVXO9BotTLD3c8Mrj2wu/eEtYC3TPoPkY4T2btcVPk1x0is6unuAMd3cBzzYIzFIf
-	 r4JXFJUlPkqNR4ynvu65+e+99ZKiepR/TUasLdfXAOeLF/oerWhbxkb/uEe5DX7E/Fg==
+	bh=QQ7UlnphK3HhPAcqp196SJw2wsSqaBghjCYDxlX8xK4=;
+	b=zZaJUIqaSfDzpmizcZP58hrioQKhZqKFu4Mda7VPugsUjbrQ1TzqU4uVjaw7tjGMOQrc
+	 2uvwZ+/E6AjChPARLG16wS4i+Bor3WGe0OwwG66eVsPoaO6I3tjyF3x0K7ppU+5iJWhBu
+	 kQptiMyapP3/+VPW5eCoI+CDSNIsUwWBEA4VajCmknSZPfUaBhx7k62CXl7l6duxj9Fa2
+	 4Hbh/LZBavMqgaUcZkqy5R4As8dH3FFbiUsXUvLziSbgQr34QyKa+8IFCWre2pbirbMge
+	 vr9jJj9rr36RTZtXu52vrpORLiB4/ifMUxWOl8XKQKfSr7yL7XwRhTF8kNh/xVcEa1Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PIqmXFWO;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VQkKuMUb;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECC16606A686
-	for <mptcp@lists.linux.dev>; Thu, 31 Dec 2026 12:06:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC4F8606A31F
+	for <mptcp@lists.linux.dev>; Thu, 31 Dec 2026 12:17:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PIqmXFWO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A6CE21F000E8;
-	Thu, 31 Dec 2026 12:06:41 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VQkKuMUb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9F9CF1F000DB;
+	Thu, 31 Dec 2026 12:17:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798718802;
-	bh=U6WFJiuFahQ91YoRiJseIfAbAXm1qyR8Luj/9rZWqwI=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=PIqmXFWO4ARcOvG72kokPDTyNu73EsLR9HLxczIrajILO0hP6IwqsETtTukQ7CCZa
-	 lUy3kCffOHNkGFgRnr0C6eJM/75P5TNQZVYxdTk+/GXfE0gA8THc2Pd1OlPVqxPX95
-	 loEbjTGMsI70GM+1TRrdIAyIgvQyeoEKoc6/Pn5Vfpf84njHsW4ejXBMwQ3D7u6bTD
-	 8tvS2qWFrhRqvbyWNmw3nSFBMON5mey6C7Vc14vEh+/uSz01rfLYJNDdmpDs0z9tl9
-	 2SwTilI9TwaAJNevNET2k7aQrrrLXwTFVZqbHQCT8YfvJ2qwmD0EdH70TSWK0SQB0x
-	 EUXC10/PfnWsg==
-Message-ID: <b254c5f2-d3fe-4b73-b7d9-80a70b3cf2b8@kernel.org>
-Date: Thu, 31 Dec 2026 13:06:39 +0100
+	s=k20260515; t=1798719430;
+	bh=QQ7UlnphK3HhPAcqp196SJw2wsSqaBghjCYDxlX8xK4=;
+	h=Date:Subject:From:To:Cc:References:In-Reply-To;
+	b=VQkKuMUbSFDYqx5IzVw4Tl2UtQrUf1FHFkA/EWahF6lLFs74EJwhrymCb5hhvtAl3
+	 Hropcq4HYXu4SkO9ZBgcDVzOTj308rkpk0qtgz1tpk1ZzRioC/aw1iIFgQTUwXg9ry
+	 PBT94ROhLIw+WUbMEIfnxwZXlZTq2xM5VlhmPql6GF7++XybDkGO8htTdsFtxA72fP
+	 1cBzBZuG7FjOw6eN0w7IDlDQaa+8NSrVc6nA1ra8zI33Y9LyUpM5ZV+vHXE8RREB8H
+	 zeZ2nNTYyyvmwjQVi36eFg2gW6BC6jm4QYcKaRTZd0CIujKgtlPjOS1H2jHPvyPVrr
+	 Tqch0KyyrVYUA==
+Message-ID: <f088bf8a-74c4-4430-bda4-dacd5ad8dce8@kernel.org>
+Date: Thu, 31 Dec 2026 13:17:07 +0100
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -55,11 +55,12 @@ User-Agent: Mozilla Thunderbird Beta
 Subject: Re: [PATCH mptcp-next v2] mptcp: reset sendmsg info when switching
  subflows
 Content-Language: fr
+From: Matthieu Baerts <matttbe@kernel.org>
 To: Minghui Zhang <zhangminghui01@kylinos.cn>
 Cc: Mat Martineau <martineau@kernel.org>, Geliang Tang <geliang@kernel.org>,
  mptcp@lists.linux.dev, Sashiko <sashiko-bot@kernel.org>
 References: <20261229092951.778075-1-zhangminghui01@kylinos.cn>
-From: Matthieu Baerts <matttbe@kernel.org>
+ <b254c5f2-d3fe-4b73-b7d9-80a70b3cf2b8@kernel.org>
 Autocrypt: addr=matttbe@kernel.org; keydata=
  xsFNBFXj+ekBEADxVr99p2guPcqHFeI/JcFxls6KibzyZD5TQTyfuYlzEp7C7A9swoK5iCvf
  YBNdx5Xl74NLSgx6y/1NiMQGuKeu+2BmtnkiGxBNanfXcnl4L4Lzz+iXBvvbtCbynnnqDDqU
@@ -104,35 +105,46 @@ Autocrypt: addr=matttbe@kernel.org; keydata=
  JY6dglzGKnCi/zsmp2+1w559frz4+IC7j/igvJGX4KDDKUs0mlld8J2u2sBXv7CGxdzQoHaz
  lzVbFe7fduHbABmYz9cefQpO7wDE/Q==
 Organization: NGI0 Core
-In-Reply-To: <20261229092951.778075-1-zhangminghui01@kylinos.cn>
+In-Reply-To: <b254c5f2-d3fe-4b73-b7d9-80a70b3cf2b8@kernel.org>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-Hi Minghui,
-
-On 29/12/2026 10:29, Minghui Zhang wrote:
-> BPF schedulers (currently only in the MPTCP tree) can mark several
-> subflows for one send; the in-kernel scheduler only picks one
-> sendable subflow at a time. If the previous subflow takes all the
-> data, or the next subflow cannot send, mss_now is not updated for the
-> next subflow. mptcp_push_release() may then call tcp_push() with the
-> previous MSS. The next subflow may still have queued data, so the
-> wrong MSS can be used.
+On 31/12/2026 13:06, Matthieu Baerts wrote:
+> Hi Minghui,
 > 
-> Reset mss_now after releasing the previous subflow and before locking
-> the next one. mptcp_push_release() skips tcp_push() when mss_now is 0.
-> size_goal needs no reset: it is not used when mss_now is 0, and
-> tcp_send_mss() sets both.
+> On 29/12/2026 10:29, Minghui Zhang wrote:
+>> BPF schedulers (currently only in the MPTCP tree) can mark several
+>> subflows for one send; the in-kernel scheduler only picks one
+>> sendable subflow at a time. If the previous subflow takes all the
+>> data, or the next subflow cannot send, mss_now is not updated for the
+>> next subflow. mptcp_push_release() may then call tcp_push() with the
+>> previous MSS. The next subflow may still have queued data, so the
+>> wrong MSS can be used.
+>>
+>> Reset mss_now after releasing the previous subflow and before locking
+>> the next one. mptcp_push_release() skips tcp_push() when mss_now is 0.
+>> size_goal needs no reset: it is not used when mss_now is 0, and
+>> tcp_send_mss() sets both.
+> 
+> Thank you, it looks good to me:
+> 
+> Reviewed-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
+> 
+> Only the MSS is reset now, so I suggest changing the title to:
+> 
+>   mptcp: reset the MSS when switching subflows
+> 
+> No need to send a v3 for that: I can do it when applying the patch.
 
-Thank you, it looks good to me:
+Just did: new patches for t/upstream:
+- 6440609bc31a: mptcp: reset sendmsg info when switching subflows
+- 1f0298ba6d80: tg:msg: only the MSS is reset now
+- Results: 575cec6b058a..668f7c259966 (export)
 
-Reviewed-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
+Tests are now in progress:
 
-Only the MSS is reset now, so I suggest changing the title to:
-
-  mptcp: reset the MSS when switching subflows
-
-No need to send a v3 for that: I can do it when applying the patch.
+- export:
+https://github.com/multipath-tcp/mptcp_net-next/commit/b05e5f1d9bc4672889a341318ea0cd7de163b9c8/checks
 
 Cheers,
 Matt
