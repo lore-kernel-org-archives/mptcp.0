@@ -1,47 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798714074;
-	b=3aCnXEAvftaIJaOsDmPw2FDjqIw+5jrQfoP9dXClt2u/xJFWNuwsD5DAwpVPj55P5klU
-	 FVif22W7HvwXRGfHaWIix6W6CHe936UUcILekJ/l/7r/FXkBMccGa3tAu3q7Vuk5Sbf2O
-	 TuJqWIo1CBlcYXB2bcCAyTqNKnMz/qC5EXa9Mymju/Dh+bZZvnmJUUpT6OfZRZsjRQD1c
-	 UhcBBJ/V/PNhHu6Uo2WWZTP7j/LnZOXcOgx5ZQaHGDwYmM4f654TJOm0zvzUgnNgYYlQT
-	 gbOZYhM3KUhuiaJAXNN8VJahVm6qoZOPzA9mvsk26GazdyLedEz+D21BUbr2S1e9IVw==
+	t=1798714854;
+	b=TIKjBINfcgL+nUJ1TJo+LZoOZEYB9n2spWHs/EOhSlMhAy9ckGo7Yzc6Fiw37OqLLnWH
+	 mpUc5QxxeFcUEI/3dV1ii7V7IRva4FQ2+fop3+PXjYJdccIM1IoFwnIU0iPb2wm570dFG
+	 TF34xyCMcfIPWRsx/hZXTxAk5psNm01oJDEW2zAtZ62HAnP6+QoDFa2PlbUDE344uos/a
+	 My7T2ev70ik728RGnpeiOxXBu5GszB2x0vhlPGyblHLXiYHg6iLaTwJLk6hURo3aAy3l7
+	 +6R7gWirgKOkLRpkZ2M3zqPvZS+VoRVAqrmBMgW8zbptZ3Ko3OvRf4p3i0wjzrbXrSA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798714074;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:Content-Language:To:Cc:References:From:Autocrypt:Organization:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=xXI7lxUfnrqeOABLM+GyUXFUMM2qKfzVCv12EvSr0/w=;
-	b=SeKKZbd9CcALkgpRatskScpCfpg/VjAAg4hiq4Up2xfJ7qvedQ+pWriciOrpiIGosCqe
-	 WG3YXCvZPV1KFFYeH6Vj6lK4j0mUs2gpwywZKsneSmOK2yUJ340Fws7fA4aNakH9nxuQV
-	 gXutkFnhaHCLmuTm2wWMq/wCTlrgk3cQM2UQ/PkUPHTZJ3D5MnStdj6W4rjsWwizncw1W
-	 yfIDvihWqGof7ZijfsjOddK93qlJfHRFZT+HRtjOUy2HcJE7M1Dzfs9G6Elz3t3F8lvsA
-	 LgYQZbbBJ6iCA6aIR1DPaAXRBv9ppb3iU9/5jPTU9BYK1Tz43yooGQAIYkAT1OAO9xA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798714854;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Reply-To:
+	 In-Reply-To:References:Subject:Message-ID:Content-Transfer-Encoding:
+	 Date:MIME-Version:Content-Type;
+	bh=IZ364qFkQ7zAYuKO4PwbqAIZOlDFCusRcmM37VcfwTk=;
+	b=zh+8LyZt46pROZ3vebTsClzwjDllh3as+k4VW8B8OHoMOwpAoCr+DTfHE+S3pF49PG6C
+	 QHtIDVx3cZXaPcUqeWHqCTzY3Aid/YabE/cBWThP5ksheT6FZW3gqhL1JP0MP0AaCXEhj
+	 1uydjaq9+WtBb3b/SHHFU2M8iq8qSjflyyGSqM3SG50tK2csPVfl5C8eLM8LPw3GotjL3
+	 T9ckOstXpd/lx7LTddRdnsn2JiW+PCIUrsCQlXm0jSspsoivr+cdrFsAmg3F5k8x4CRvt
+	 XVncbUP15Dy4/mJKgeDejcEV2SDsuo5RAA2Az2yCxo9+xu2IaNBw77Uud/QeK8uUX6g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ZzrTdu5/";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=B6g6k2hb;
+	arc=none smtp.remote-ip=209.85.216.48
+Received: from mail-pj1-f48.google.com (mail-pj1-f48.google.com [209.85.216.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4062606A31F;
-	Thu, 31 Dec 2026 10:47:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 120B0606A31F
+	for <mptcp@lists.linux.dev>; Thu, 31 Dec 2026 11:00:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 120B0606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZzrTdu5/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0C4DD1F000DA;
-	Thu, 31 Dec 2026 10:47:47 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798714074;
-	bh=xXI7lxUfnrqeOABLM+GyUXFUMM2qKfzVCv12EvSr0/w=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=ZzrTdu5/rgEYXthSTDaXu3MPDs+46hFtZOKSmCryCt6kg0k7FQwksVy9zin92YzeR
-	 6loeMmsuuNcSGOAbKHf4EgTDkYxNCdtc6ojn0slR8ZhiDrVN19+p+RMs7vh2WKhx+t
-	 0wyhUfdV3WtSSV4L50yms+mY+Y/uAuc6FMw5AYTvftHF4Bi6E2zZwdwlESdFF+Jw8t
-	 wh6mXM6mmsoJIGhTSmJ3D83vrvFhfTNzkgu8tmKemDcSgohzSXx9dPMtiGS7khogRF
-	 guGScuGBcuIiry3+GCeQXYW3bcV6ytS3mHY11TS1DI/WchvewkIbcwhJisxErLK8Mz
-	 VijnVWRYNkBMQ==
-Message-ID: <46e45123-a45f-4418-8a03-efdaed7c5f10@kernel.org>
-Date: Thu, 31 Dec 2026 11:47:42 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=B6g6k2hb
+Received: by mail-pj1-f48.google.com with SMTP id 98e67ed59e1d1-3bcb13eb3a3so1550183a91.0
+        for <mptcp@lists.linux.dev>; Thu, 31 Dec 2026 03:00:53 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798714853; x=1799319653; darn=lists.linux.dev;
+        h=content-type:mime-version:date:content-transfer-encoding:message-id
+         :subject:references:in-reply-to:reply-to:cc:to:from:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=IZ364qFkQ7zAYuKO4PwbqAIZOlDFCusRcmM37VcfwTk=;
+        b=B6g6k2hb7szV6+O57EaFYRb5FeRuiSb7KGAgayUl4VxwbkwCYa6mi53cxaRVCoAOin
+         YQ/aCIY8ZDr40TjS/TMllSYVeJ1JcG6m9hIPjtMQF5HBcoIDof/jpCcd9G97ge7Vmi2f
+         fapSvxKQxulDpWo8wdGBkzlvASoyx/yj2S5xW/tH9UA6ZIPMm6by5YextAUTGVtMe7Yo
+         LbJuCHh4T5mmUAJEtuAbZ2mJATkvwPuTSEx0woTUXsgDULshV2RmMtaJ4Kj8c66wuJ2w
+         YXRvGXaXpm0vJ2h/DPkFZVKNw1dKmHXQbo0Ke6BM8umUx8VffpQxz06xZZv3v00OkIAY
+         A37w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798714853; x=1799319653;
+        h=content-type:mime-version:date:content-transfer-encoding:message-id
+         :subject:references:in-reply-to:reply-to:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=IZ364qFkQ7zAYuKO4PwbqAIZOlDFCusRcmM37VcfwTk=;
+        b=TN7Ds3G1UMOnM6zxlbemEKXbrZSn3e8gJZdofUo6S6vRE83UZ5M3sbs5KC6sVLZDCm
+         PVbSNVyQmWswMfROTJA/gGHvlZ4oKOuqAdEcT63pspiFZpyRVLlxYWYa49YHGF/+lkO1
+         axCO188sZaDm/M3AIdu4r7e+JZKaEN/Y3qTv5coNGk6EId6rA+pp7LapqU7rVaIcw382
+         A8S6LCQ9CnZ+/GLwx6sya5ToJlKOhFiBftS96/GJj2YejSTeAt/dkEXSFmRswTIp5X66
+         jQB5C+NUTC0P10bXYy9N5BQKIM7erXOwwMvoanJN74OXmdcGbI+3ndL551FdyaA+5IdU
+         JClw==
+X-Gm-Message-State: AB4q+uGR5wDh1gi4p3OJCN1Tbpybpi3Eq1GD2/RYqoOnlLQ/DeRPezf5
+	Efrujbkb510zACG0oIJvjAGR8/rKai7OWYRNdFTWqvu3uClDVck6MKt53rmN
+X-Gm-Gg: AZFdTZcos2bkntmWFBW1MfuiodM0RQOgSPFekG9UB8QjAJNbyOL9sVnfVPfal/DJN4+
+	iVMo6chLGAyj8DNzcD+nBZg0K/YdsPf8B5Wa06F7Pj7G35SHARuXqgwc/j3t+sIJGUTX9lo4Kh+
+	yqxgvwiDLV9eNjof7AJIzTmMB7wP45mvdWaScKH5iL0XYSwsT/8X3nIjC/M4MI6BrNrEwlCqoSs
+	BXhSYKE/sjY+/cCe2AxX1HO90t/88Nju6hth4Az8Y2YMSQ3HYhz0zPxxLB+KkD9UYPZd4j5zQLy
+	J9JjQdUMwUnXYNo9Z+a5aHww43sJ/NXBi70/lAgWESPALBeO3aFj4J8e7FgdAReLYbkPiIB3Vu4
+	0sWWMDmqSe9iz/XXtZXlFGPifEphfvQyJtQH7iwCDr54LXo6a2904Z9cGwP5+lto5q7l0vWaj91
+	NDUOtzs71VoqMmw3FLP+4tDH2UgYB2emCbbcDaxHjJ3e1VBPE0HmZOAMyjK6xuuH1myUqaBgoeL
+	Opc44sNA14TXJGE1sVznvfKgxMS+TAd0vZBuJsp/IigqhQcF5fr0jEz8KIPLqf2Xm6m2BXwCM+u
+	FExSv4+0CoHeeREPFaX+Ny3Qpo4FoNpZ7g0MLN7VuA4FzW0gVfV/bCur2fLz
+X-Received: by 2002:a17:90a:c10f:b0:3bb:f26d:4b56 with SMTP id 98e67ed59e1d1-3bbf26d4c06mr19737585a91.13.1798714853082;
+        Thu, 31 Dec 2026 03:00:53 -0800 (PST)
+Received: from github.com ([20.3.85.219])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bcbda8ac21sm7770188a91.1.2026.12.31.03.00.52
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 31 Dec 2026 03:00:52 -0800 (PST)
+From: MPTCP CI <wpasupplicant.patchew@gmail.com>
+To: =?UTF-8?Q?Ricardo_B=2E_Marli=C3=A8re?= <ricardo@marliere.net>
+Cc: mptcp@lists.linux.dev
+Reply-To: mptcp@lists.linux.dev
+In-Reply-To:
+ <20261231-selftests-net-mptcp-diag_listeners-v2-1-98a3b5511f28@marliere.net>
+References:
+ <20261231-selftests-net-mptcp-diag_listeners-v2-1-98a3b5511f28@marliere.net>
+Subject: Re: [PATCH v2] selftests: mptcp: diag: Wait for all listeners
+Message-ID: <66972f5e-be2a-080b-22fe-b30e960cd455@gmail.com>
+Content-Transfer-Encoding: quoted-printable
+Date: Thu, 31 Dec 2026 11:00:51 +0000
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -51,146 +99,62 @@ List-Unsubscribe: <mailto:mptcp+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird Beta
-Subject: Re: [PATCH bpf v3 1/2] bpf, lsm: fix bpf_setsockopt() on a half set
- up child in inet_csk_clone
-Content-Language: fr
-To: Stanislav Fomichev <sdf.kernel@gmail.com>,
- Jiayuan Chen <jiayuan.chen@linux.dev>
-Cc: bpf@vger.kernel.org, Eric Dumazet <edumazet@kernel.org>,
- Neal Cardwell <ncardwell@google.com>, Kuniyuki Iwashima <kuniyu@google.com>,
- "David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
- Mat Martineau <martineau@kernel.org>, Geliang Tang <geliang@kernel.org>,
- Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>,
- Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>,
- Kumar Kartikeya Dwivedi <memxor@gmail.com>,
- Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>,
- Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>,
- Emil Tsalapatis <emil@etsalapatis.com>,
- Ihor Solodrai <ihor.solodrai@linux.dev>, Shuah Khan <shuah@kernel.org>,
- Xu Kuohai <xukuohai@huawei.com>, Stanislav Fomichev <sdf@fomichev.me>,
- netdev@vger.kernel.org, mptcp@lists.linux.dev,
- linux-kselftest@vger.kernel.org
-References: <20261130041156.295524-1-jiayuan.chen@linux.dev>
- <aw210V3gzbekQ0zu@devvm16445.scu0.facebook.com>
-From: Matthieu Baerts <matttbe@kernel.org>
-Autocrypt: addr=matttbe@kernel.org; keydata=
- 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
- lzVbFe7fduHbABmYz9cefQpO7wDE/Q==
-Organization: NGI0 Core
-In-Reply-To: <aw210V3gzbekQ0zu@devvm16445.scu0.facebook.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
 
-Hi Stan, Jiayuan,
+Hi Ricardo,
 
-(sorry for the delay, I missed your question)
+Thank you for your modifications, that's great!
 
-On 30/11/2026 18:45, Stanislav Fomichev wrote:
-> On 11/30, Jiayuan Chen wrote:
->> security_inet_csk_clone() is called at the end of inet_csk_clone_lock().
->> The child is locked, which is why the hook is in
->> bpf_lsm_locked_sockopt_hooks, but it is not set up yet. So
->> bpf_setsockopt() from a lsm_cgroup prog is wrong there for:
->>
->>  - SO_KEEPALIVE, TCP_KEEPIDLE: arm the keepalive timer before
->>    tcp_init_xmit_timers() sets it up.
->>  - IPV6_TCLASS: writes to the ipv6_pinfo of the listener.
->>  - TCP_CONGESTION: puts icsk->icsk_ca_ops, which the child holds no
->>    reference on.
+Our CI did some validations and here is its report:
 
-(...)
+- KVM Validation: normal (except selftest_mptcp_join): Success! =E2=9C=85
+- KVM Validation: normal (only selftest_mptcp_join): Success! =E2=9C=85
+- KVM Validation: debug (except selftest_mptcp_join): Success! =E2=9C=85
+- KVM Validation: debug (only selftest_mptcp_join): Success! =E2=9C=85
+- KVM Validation: btf-normal (only bpftest_all): Success! =E2=9C=85
+- KVM Validation: btf-debug (only bpftest_all): Success! =E2=9C=85
+- Perf: Unstable: error:sched-mem-pressure regression:sched-baseline(4) =
+regression:sched-bbr(6) regression:sched-clientlim regression:sched-loss(4)=
+ regression:sched-mem-pressure regression:sched-rmem regression:sched-rr(7)=
+ regression:sched-serverlim(4) =E2=9A=A0=EF=B8=8F  (8 improvements, 83 new =
+outliers to review)
+- Task: https://github.com/multipath-tcp/mptcp_net-next=
+/actions/runs/52945764081
 
->> diff --git a/net/mptcp/subflow.c b/net/mptcp/subflow.c
->> index 00677fb3efcd..a0fd3ce812c8 100644
->> --- a/net/mptcp/subflow.c
->> +++ b/net/mptcp/subflow.c
->> @@ -1602,6 +1602,10 @@ static void subflow_write_space(struct sock *ssk)
->>  {
->>  	struct sock *sk = mptcp_subflow_ctx(ssk)->conn;
->>  
->> +	/* bpf_setsockopt() on a passive subflow that has no msk yet */
-> 
-> This one maybe reword to '/* bpf_setsockopt from security_inet_csk_clone */'?
-> (unless MPTCP people have some ideas how to make it work properly)
-
-@Stan: I don't have a better idea than this NULL check, and I think
-nothing is lost by returning early here, e.g.
-
-- SO_SNDBUF: the value is kept on the subflow, and the msk takes it into
-  account later
-
-- TCP_NOTSENT_LOWAT: sk_write_space() is only called to wake up writers,
-  and there are none yet
-
-Maybe setting "conn" before the LSM hook could help, but I don't think
-it is a good idea: it looks complex and wouldn't fit well here.
-
-(About the comment, I would keep the current one: a BPF CC can also
-reach this check without the LSM hook according to the commit message, no?)
+Initiator: Patchew Applier
+Commits: https://github.com/multipath-tcp/mptcp_net-next/commits/1bc7f6b693=
+ab
+Patchwork: https://patchwork.kernel.org/project/mptcp/list/?=
+series=3D1257758
 
 
-@Jiayuan: thank you for this fix! It looks like this NULL deref is a
-different bug, reachable since v5.15 without the LSM hook. Can you
-eventually fix it in a dedicated patch of this series, with only the
-second Fixes tag, please?
+If there are some issues, you can reproduce them using =
+the same environment as
+the one used by the CI thanks to a docker image, e.=
+g.:
 
-That will also help the backports: this check can be applied as is,
-while moving the LSM hook needs more work in the stable versions still
-having DCCP and chtls.
+    $ cd [kernel source code]
+    $ docker run -v "${PWD}:${PWD}:rw" =
+-w "${PWD}" --privileged --rm -it \
+        --pull always =
+mptcp/mptcp-upstream-virtme-docker:latest \
+        auto-normal
+
+For more details:
+
+    https://github.com/multipath-tcp/mptcp-upstream-virt=
+me-docker
 
 
-BTW, and not for this series: from what I see in the code (not tested),
-a BPF CC can also call bpf_tcp_send_ack() from set_state(), when it is
-called by tcp_ca_openreq_child(). If yes, mptcp_established_options()
-would then use the same NULL msk. But if I'm not mistaken, it doesn't
-look safe with plain TCP either: rcv_mss is still 0, so
-__tcp_select_window() would divide by 0 without window scaling, no?
-Should this helper be refused at this stage?
+Please note that despite all the efforts that have been already=
+ done to have a
+stable tests suite when executed on a public CI like here, =
+it is possible some
+reported issues are not due to your modifications. =
+Still, do not hesitate to
+help us improve that ;-)
 
 Cheers,
-Matt
--- 
-Sponsored by the NGI0 Core fund.
-
+MPTCP GH Action bot
+Bot operated by Matthieu Baerts (NGI0 =
+Core)
