@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798719609;
-	b=njFqQ5UWhj3AhvAtNlm8bj2xdDJIchH2Z0NJtp+a/QZFRk+1w3k9H67GQjuRMAvBXT72
-	 1UmkM2Req/nQtUd24Q3D1epglhM6kacja/1fQlL4Aehvs+FohOC7gL8VsC0SU/2RCpqlD
-	 BMrqYuaFmTqhU0sOBVsyIqf56oBDuPCXnbNRMC+b2oooKVemanm9LgObtcsVYsNLbrtF0
-	 dqwcP3395zsbxrwTJryDWq3nhJcFmcVqnNZKSgEDO6FY2i0NxwOE9cpdM9PvFLbCkqfLy
-	 kTgIsjaeA7o9sYKK6YBbQRmNgU/IG+A5lgETx41mA6RVmiefNx3rlGTTAbxxWy90ZVw==
+	t=1798719906;
+	b=oqqkoSvKJOnF08G+2knhz8OHul4NJXjvNSrBAdDucZ+f2Uiet4MR7CXZ9vX39HQSaMuE
+	 iRRcFJNOKrzPLfk5cTG36eE/Y/Gr81Cy+XVEJEFKNnUPkmeORWClRJ+RCy8KMyHWxy0ca
+	 riJeAoZRIE8Ibn1oq2g0/+jB9pAgGMmF8u2NJwYlKdzY2s7wtb6jC8/UUtLgYY/Sfu8YJ
+	 L38WBo2uTgcBjdoQobY7YLoFlhwOjr2+cYrIpchhRGI00+NB9JHhBmvZNeKbNlp3/TLhn
+	 FngxrBXQh8was6Q0C1TetCvSaEEyhPUdXtW2QxF/OMNbiNdON2uNywwzxG77IdhHI+Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798719609;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798719906;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:Content-Language:To:References:From:Cc:Autocrypt:Organization:
+	 Subject:Content-Language:From:To:Cc:References:Autocrypt:Organization:
 	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=NRh/tyvSzkmoWqGYG9PCh5wv8RdgvxkKBukBEqorZbU=;
-	b=gb9XO/yNHMzWS/wRqAEtRXcbJidAFWxfzBenj1cFzoZS7N9rtfhBID6mYeldeMEJwVe1
-	 Uds7q7dRvAZ+nVzRuo88K2f6j/y5phyNFVvzAYCE1/WHgg9y+umG5l+0yO13I2Lg7N1Vv
-	 WeEo2GP5S0p23vVrHWJZ4cGNPhdhBD0P9F8rkXM2vB9Mo6Dk4QAsAoiaQBFo3Bh6xBoUJ
-	 cR580KSms5dNSZeGGx7ZMwXt1O2nmm3XO3uS4+f97sCs22aWeI+yIe32zzS71QkKFIPrR
-	 E63ObrArKWyWLbrkYS2Gse0T9HYfuPLhWMuRytEKa1DaBfMD1WPuFCLhiiSmTUEVExQ==
+	bh=4nS/pyv3vAPjBGJcs7U/nvgcF5rrisKFhIT2Pka2VI0=;
+	b=ke0MCcrW+kTq1lIz1QHTGkWh/oK2ESHOr4X5KAHQAfbZa5QVvST6+nFu2UFi3VWFEHQg
+	 q3ZH9balF7xlA9lvFDPLXOevsEMH3ZXi3z/vhT5vY02WzPGkfdQc9rj+Io5SunmVFgSFK
+	 7jQ7pNnHTL9hqqnBkOhEMq9UauZFg8W6ATkm1DT2qvlqi08S59xx4BzwSqXoBgJ8T91OJ
+	 ZYehBnnPpSg7rgx5CZ7Roo5rI9bKtMrJ/ZJ8niBlxov5FFymTaBCHp59UFhwaFQ/tcuQg
+	 H3h2erE4+SDUJ/waDpqZUalwj2Ax9qTQr1fnEEsa2DalINliZqVeFfllByEwjGufVig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QxSqcV0c;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ggkibdEs;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA88E606A31F
-	for <mptcp@lists.linux.dev>; Thu, 31 Dec 2026 12:20:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E8DD606A31F
+	for <mptcp@lists.linux.dev>; Thu, 31 Dec 2026 12:25:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QxSqcV0c
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1085F1F000DA;
-	Thu, 31 Dec 2026 12:20:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ggkibdEs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4605A1F000DA;
+	Thu, 31 Dec 2026 12:25:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798719608;
-	bh=NRh/tyvSzkmoWqGYG9PCh5wv8RdgvxkKBukBEqorZbU=;
-	h=Date:Subject:To:References:From:Cc:In-Reply-To;
-	b=QxSqcV0c5AFDKNUU+s9wm+EqjR/I8wbYHAOMLvARu4Ew2l+07Sj2qbYsC5XqX+AJc
-	 4kAWVVP6w+lZd0UvLGXOtFikMzcBFDWeW9Yrm5KFYBsrYfjhEpEPEvbLyGm4mIrPVz
-	 e0MnC0RIa1uOflCvptYmcc1SLLumF4qOutxmrFouLiOVOEBN+dX3KcAIrpgH4l6ShU
-	 QDLoZdG+AwYfNjJxCfOKhfOS0p+Jp7pB8yHo+vXux8+UUy/GwvBj7L6wriHYamd7Dw
-	 H8mhBmwnS04FN58LjOCenUPGpzyzS/hQX176yluoJObHXHVH7DlCimT556mhYxEGcC
-	 X+Jz6HPLcOwHg==
-Message-ID: <a02cd3e0-c932-439c-afaf-95292d95b40a@kernel.org>
-Date: Thu, 31 Dec 2026 13:20:06 +0100
+	s=k20260515; t=1798719905;
+	bh=4nS/pyv3vAPjBGJcs7U/nvgcF5rrisKFhIT2Pka2VI0=;
+	h=Date:Subject:From:To:Cc:References:In-Reply-To;
+	b=ggkibdEsUf0KiqbJfR6yVqB9it6XUJS06f7ikyM+zo3GlcTp0FPf0XtMZ/AxiLkeh
+	 TfkaoI3mcjfW405cfQ6PpIub6wJWHt9OERLafHS7TqFh2MMaZT+mr18GLumzg1h3nY
+	 jcFC/1QaM+7DyBml8A/HaadYs57ZZV5h0qb/KptEmjW2Os5G91GQWjT9TbXXhz2k5Q
+	 mtm/0JcaquKy9RowOqLw9SFHfJfzeTHyFYlFiUAwHTxa/qY9KQFmnKuk2VXC6Lof1T
+	 etWce+5/RvSiQT5P4GEFZTFB0+WZTTfdm3TNkVglTW/gqt/CypEpmzids9ILgtEMuq
+	 yqtJSENgsL93g==
+Message-ID: <9c404f17-0990-457e-b314-5e8d3ddfa157@kernel.org>
+Date: Thu, 31 Dec 2026 13:25:03 +0100
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -55,10 +55,11 @@ User-Agent: Mozilla Thunderbird Beta
 Subject: Re: [PATCH mptcp-net v2] mptcp: apply cgroup sock_create settings to
  the first subflow
 Content-Language: fr
-To: Hungyu Lin <dennylin0707@gmail.com>
-References: <20261229213901.15625-1-dennylin0707@gmail.com>
 From: Matthieu Baerts <matttbe@kernel.org>
+To: Hungyu Lin <dennylin0707@gmail.com>
 Cc: mptcp@lists.linux.dev
+References: <20261229213901.15625-1-dennylin0707@gmail.com>
+ <a02cd3e0-c932-439c-afaf-95292d95b40a@kernel.org>
 Autocrypt: addr=matttbe@kernel.org; keydata=
  xsFNBFXj+ekBEADxVr99p2guPcqHFeI/JcFxls6KibzyZD5TQTyfuYlzEp7C7A9swoK5iCvf
  YBNdx5Xl74NLSgx6y/1NiMQGuKeu+2BmtnkiGxBNanfXcnl4L4Lzz+iXBvvbtCbynnnqDDqU
@@ -103,25 +104,37 @@ Autocrypt: addr=matttbe@kernel.org; keydata=
  JY6dglzGKnCi/zsmp2+1w559frz4+IC7j/igvJGX4KDDKUs0mlld8J2u2sBXv7CGxdzQoHaz
  lzVbFe7fduHbABmYz9cefQpO7wDE/Q==
 Organization: NGI0 Core
-In-Reply-To: <20261229213901.15625-1-dennylin0707@gmail.com>
+In-Reply-To: <a02cd3e0-c932-439c-afaf-95292d95b40a@kernel.org>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-Hi Hungyu,
+On 31/12/2026 13:20, Matthieu Baerts wrote:
+> Hi Hungyu,
+> 
+> On 29/12/2026 22:39, Hungyu Lin wrote:
+>> "ip vrf exec" attaches a BPF_CGROUP_INET_SOCK_CREATE program that binds
+>> each new AF_INET and AF_INET6 socket to the VRF device. Such a program
+>> can also set the mark and the priority. It is not run for kernel sockets,
+>> so with MPTCP it only changes the MPTCP socket, and not the first
+>> subflow, created later with sock_create_kern(). Nothing fixes this up
+>> afterwards, unless an option like SO_KEEPALIVE was set before: the
+>> options are copied only if setsockopt_seq differs, and it starts at 0 on
+>> both sides.
+> 
+> Thank you for the v2, it looks good to me:
 
-On 29/12/2026 22:39, Hungyu Lin wrote:
-> "ip vrf exec" attaches a BPF_CGROUP_INET_SOCK_CREATE program that binds
-> each new AF_INET and AF_INET6 socket to the VRF device. Such a program
-> can also set the mark and the priority. It is not run for kernel sockets,
-> so with MPTCP it only changes the MPTCP socket, and not the first
-> subflow, created later with sock_create_kern(). Nothing fixes this up
-> afterwards, unless an option like SO_KEEPALIVE was set before: the
-> options are copied only if setsockopt_seq differs, and it starts at 0 on
-> both sides.
+New patches for t/upstream-net and t/upstream:
+- f170e013b2c0: mptcp: apply cgroup sock_create settings to the first
+subflow
+- Results: c138f1e24db8..5322926d6221 (export-net)
+- Results: 2b4afc04d232..c1737afacc08 (export)
 
-Thank you for the v2, it looks good to me:
+Tests are now in progress:
 
-Reviewed-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
+- export-net:
+https://github.com/multipath-tcp/mptcp_net-next/commit/4bacaa20b078b3220ea070842e7ecd1e428f4f4f/checks
+- export:
+https://github.com/multipath-tcp/mptcp_net-next/commit/4ae5baebe6f2f13c3aba4466f62714a0d5a922e4/checks
 
 Cheers,
 Matt
