@@ -1,55 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798711172;
-	b=n+QFZ5FvLqXvSabbrkc+nwo6ySCCQGKiBTR/y1AimLCdqVP3F8LfiFxb7hkpbS7GcdFv
-	 09bMm1CRulr3LPzhJyxBalxVQSrW/ihyInNv40VIsUJ2DR10ETXm/fES5G0yTbDzExwhp
-	 SOygtYCG+BMQse7ubkxOasn+y0oH9pHpLv6N44h8vVNJ2am5fmnAUDOccqfP/1OACfLZP
-	 gE4kaVD9vJjoLoymhtLNlF7OjmC/RtGvehIZ/1tXGSthKDqcBpPD6PJFL0lu/r1V120/Y
-	 hf/rPqLlO4nNq469qt2cu9hglW0DbQ3/MuLX0myQH0qY9QcgDZZM2guMHIPzhJ6+ihw==
+	t=1798712145;
+	b=x44kYTh9OW08uQvCvGwUlTmdtW6p7m/qwYhzq4LqGTuHBV1X8OGlXgzzq0YyejVXfWzP
+	 ZUie7MVDehodMNLCo2fH97jqtjtQEn30lS+7Vz/Bk28SiXcpMYOmh95FTGNstx4T5SKHl
+	 AfWzOYD9yOHfUN+awrqS1BFmm7k/k28fZRuHIZ/e00GEUh75XEjoo1qKVoxOIQc68eAnX
+	 yHdn1CMwYMN4aFyS0ZOVoD/v1U3aXv2CBGVb+xPBH5g1ztVh5ADSlcVCdxk7lqF5bbZ64
+	 mVBP+EZ+G88je/XbS/8z1JJg5VwJy9qT/Xw02Vm78kuftwzfTYpV5czV3KXUo/r0EmQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798711172;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=K7EDQrE6R3QE5xLfNwQtytt+UxeALOwAaHkrChqaET8=;
-	b=J2HjQdMlvCSdJarQkcF1lN6SThNt9pH7szyLRcj5movMw/AxCK5k3QVP10yEzg/rP580
-	 FALImWsN3Ne5m0FNB9a63tHpHihK5EVXxONYpPIQuaI4WyPBLYAdioCnb1yVhaYw0eUzO
-	 zFTtAbp5rzANEbgyGtLYsv8Zwdz0mvhIesb2CpDH3jo43+K0rkxd6jqmiUEMVP5tylJsq
-	 PRKQ4/XFyo2I5OkM3MqKaC4wUrE4KBzc53sL1a8k9f/z0niH3dUMCWfs6EbSetSeU1aUt
-	 VuPbrMc0O247DUuIc7iB1kUpE9HfJ64HD9NYZXIrKo2hoIJQgTZwIwYZOAFYmt1xYww==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798712145;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:Content-Language:To:Cc:References:From:Autocrypt:Organization:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=LK6t8zoibiLC+hZ5OCV27bsAZ07dbgneW+TQ9Hu17nY=;
+	b=ZFMWT+LLH0TOei1QM/An8Oz2WIwEJJmGZP6S6Kt9Ef0zccUvlGjpXZsgRyseRnRbTGEN
+	 i98VVTvFaGE6AIVuUf3OCTpUdACkR2bXvh85F8yVRtyAqbsrOAZUHh1JYbV5guZP3rsnY
+	 o4ZCW9TvTAQ0ynA8R8q9csMNRv0bZ3amNoGZTpwRgM+3xQ3EE1RgdM/c++OGzRXVFY9Yy
+	 JueLek0yz1R/T7IKY1j4Q0v4tSvtROhoh20/q/YhNc6DNYrfuGdcfvtkUb+kduKdqPj5k
+	 UGCMeUB7ldEdVMTTQYxEUf6xwZjiC+1mDscTuSFD4cmDbWX3RDhS8KM2xh9mDgooCdw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hSVzca3J;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OjKCWtyE;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E296606A685
-	for <mptcp@lists.linux.dev>; Thu, 31 Dec 2026 09:59:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D843606A31F;
+	Thu, 31 Dec 2026 10:15:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hSVzca3J
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CCA121F000DA;
-	Thu, 31 Dec 2026 09:59:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OjKCWtyE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9E7991F000DA;
+	Thu, 31 Dec 2026 10:15:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798711171;
-	bh=K7EDQrE6R3QE5xLfNwQtytt+UxeALOwAaHkrChqaET8=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=hSVzca3J5OK/nKpFwnzeDMZm5TI9jR2rjmj3SLhZcfPRkcbSl0AI5rn9mkmWDlRiR
-	 g0h5Ie+rddx0oKuvRa17kgH6ieJ4T3rYC5SQwUX7rgRWwrCof6BlHcfCgZmF2GzmLp
-	 7F8hgg/xdPAoeKz1JKNamZkmPatcz5utNc0+MJxdyQQ3OJmQ59jnm+M+Q+iyC9zQgB
-	 2pPLjMRMOavKtjiddBI/c3qj3zd/yKoEXMYgtzlQGd6zqLzlP3KJq771TDijr69TGk
-	 rOsHSNoK5tsqAYaj2GR19mUxuyUUUBRiBdV3ieT99zBw8s9hT2s0oBRsesUSFNaaXM
-	 VrUWmMnSOO0Dw==
-Message-ID: <sashiko-outbox-293832@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] selftests: mptcp: diag: Wait for all listeners
-Reply-To: sashiko-reviews@lists.linux.dev
-To: =?utf-8?b?UmljYXJkbyBCLiBNYXJsacOocmUgKFNVU0Up?= <ricardo@marliere.net>
-Cc: mptcp@lists.linux.dev
-In-Reply-To: <20261231-selftests-net-mptcp-diag_listeners-v2-1-98a3b5511f28@marliere.net>
-References: <20261231-selftests-net-mptcp-diag_listeners-v2-1-98a3b5511f28@marliere.net>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1798712144;
+	bh=LK6t8zoibiLC+hZ5OCV27bsAZ07dbgneW+TQ9Hu17nY=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=OjKCWtyEZptmyHWlM05h0pRwPJT0IqFgYm9J5y+CFxq3kaBGXnEHXk55AqsdTY+R1
+	 GYyneEoQZVJ45tAbIslpQpFV54LBAnXXjhf4WMSl7Qm4D7t+TOPUySqked4ipk5b0v
+	 uDqO+U2HXHHRl4Vkf2QrATpNvmaXJad3cFRtqmy55BZJ73LqNp5wQFE5TzK58nIk8w
+	 eH6dX+/qIp2JykN7FqhMM4bghCpJeVpxZhk0vxDQeZuwecDjRmEDCQ4E6aelZMYTu7
+	 FYj0oeUgwygQc9p1UfOg5HksHQcvaPLShPch2d5pduGE1ZsJx2AMy+q9ZUgx6N/Wmv
+	 ghzoZQ9waTlnQ==
+Message-ID: <50404afb-acea-44e7-a8ee-4b50491e4193@kernel.org>
+Date: Thu, 31 Dec 2026 11:15:34 +0100
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -59,91 +51,99 @@ List-Unsubscribe: <mailto:mptcp+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 31 Dec 2026 09:59:31 +0000
+User-Agent: Mozilla Thunderbird Beta
+Subject: Re: [PATCH net 01/11] mptcp: reset MP_JOIN subflows on simult connect
+Content-Language: fr
+To: netdev-bot+sashiko@kernel.org
+Cc: martineau@kernel.org, geliang@kernel.org, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
+ horms@kernel.org, fw@strlen.de, cuitao@kylinos.cn, netdev@vger.kernel.org,
+ mptcp@lists.linux.dev, stable@vger.kernel.org
+References: <20261230-net-mptcp-misc-fixes-7-5-rc1-v1-1-ab56669a26ee@kernel.org>
+ <179867515210.2435140.17488578973868438005@kernel.org>
+From: Matthieu Baerts <matttbe@kernel.org>
+Autocrypt: addr=matttbe@kernel.org; keydata=
+ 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
+ lzVbFe7fduHbABmYz9cefQpO7wDE/Q==
+Organization: NGI0 Core
+In-Reply-To: <179867515210.2435140.17488578973868438005@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Low] selftests: mptcp: missing Fixes trailer for diag.sh listener
-  wait fix
-- [Low] selftests: mptcp: wait_listener_nr() reimplements slowwait()
-  polling loop
---
+Hello,
 
-commit c9b3a782232a5b83e6c28a0d0c944658fbb25f8a
-Author: Ricardo B. Marli=C3=A8re (SUSE) <ricardo@marliere.net>
+On 31/12/2026 00:59, netdev-bot+sashiko@kernel.org wrote:
 
-> selftests: mptcp: diag: Wait for all listeners
->
-> The "many listener sockets" check starts 100 mptcp_connect servers in the
-> background and only waits for the last port to listen before counting the
-> listening sockets. The servers are independent processes, so the earlier
-> ones are not guaranteed to be listening when the last one is. On a loaded
-> or low-CPU machine, ss then reports fewer than 100 sockets and both "many
-> listener sockets" subtests fail, e.g.:
->
->   31 many listener sockets - mptcp      [FAIL] expected 100 found 88
->   32 many listener sockets - subflows   [FAIL] expected 100 found 98
->
-> Commit f05d2283d111 ("selftests: mptcp: diag: avoid extra waiting")
-> replaced a wait for each port with this wait for the last one, since
-> listing all sockets once per port is slow enough on debug kernels for the
-> listeners to reach their poll timeout.
->
-> The "many msk socket present" check before it starts 100 servers the
-> same way. A client whose server is not listening yet fails to connect
-> and exits, so the expected number of msk sockets is never reached.
->
-> Instead, in both places, count the listening TCP sockets with one ss
-> call every 100 ms until all servers are listening, for at most 10
-> seconds.
->
-> The listener failure was reproduced in a VM with a single vCPU and CPU
-> load, with 2 failures in 10 runs. With the script and three busy loops
-> pinned to a single CPU, the old check failed 1 of 5 runs and the new one
-> passed 15 of 15. The msk failure was not observed. With both changes,
-> 10 of 10 runs passed under the same load.
->
-> Signed-off-by: Ricardo B. Marli=C3=A8re (SUSE) <ricardo@marliere.net>
+(...)
 
-[Severity: Low]
-This fixes two listener startup races in diag.sh.  Should this include
-Fixes trailers?
+>> diff --git a/net/mptcp/subflow.c b/net/mptcp/subflow.c
+>> index 0352a7ea8960f..d9f88f73ab157 100644
+>> --- a/net/mptcp/subflow.c
+>> +++ b/net/mptcp/subflow.c
+>> @@ -1987,6 +1987,15 @@ static void subflow_state_change(struct sock *sk)
+>>  
+>>  	__subflow_state_change(sk);
+>>  
+>> +	/* simult connect: the peer's HMAC was never checked */
+>> +	if (unlikely(subflow->request_join && !subflow->mp_join &&
+>> +		     sk->sk_state == TCP_ESTABLISHED)) {
+>> +		MPTCP_INC_STATS(sock_net(sk), MPTCP_MIB_MPJOINSYNACKNOMPJOIN);
+> 
+> [Severity: Low]
+> This isn't a functional bug, but should the descriptions of
+> MPTCP_MIB_MPJOINSYNACKNOMPJOIN be widened now that it is also incremented
+> when no SYN/ACK has been received?
 
-  Fixes: f05d2283d111 ("selftests: mptcp: diag: avoid extra waiting")
-  Fixes: 0cd33c5ffec1 ("selftests: mptcp: fix diag instability")
+(...)
 
-> diff --git a/tools/testing/selftests/net/mptcp/diag.sh b/tools/testing/se=
-lftests/net/mptcp/diag.sh
-> index 27cbda68144e8..de5e6c91e96d0 100755
-> --- a/tools/testing/selftests/net/mptcp/diag.sh
-> +++ b/tools/testing/selftests/net/mptcp/diag.sh
-> @@ -92,6 +92,18 @@ chk_listener_nr()
->  	__chk_nr "ss -nlHtON $ns | wc -l" "$expected" "$msg - subflows"
->  }
-> =20
-> +# The servers start in the background, wait until all of them are listen=
-ing.
-> +wait_listener_nr()
-> +{
-> +	local expected=3D$1
-> +	local i
-> +
-> +	for i in $(seq 100); do
-> +		[ "$(ss -nlHtON $ns | wc -l)" -ge "$expected" ] && return
-> +		sleep 0.1
-> +	done
-> +}
+> Could the two comments be updated to mention the simultaneous connect case,
+> or would a separate counter be preferable?
 
-[Severity: Low]
-Can wait_listener_nr() reuse slowwait() from
-tools/testing/selftests/net/lib.sh, which is already sourced through
-mptcp_lib.sh?
+Neither: here too, no SYN/ACK with a valid MP_JOIN has been received,
+see the notes. And this case is too rare to have its own counter.
 
-Besides avoiding a hand-rolled polling loop, slowwait() bounds elapsed
-wall-clock time.  Here, 100 iterations of ss, wc, and sleep 0.1 can
-exceed the intended 10-second cap on slow or debug kernels if a server
-fails to bind, letting healthy listeners hit timeout_poll first.
+Cheers,
+Matt
+-- 
+Sponsored by the NGI0 Core fund.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261231-selftests-=
-net-mptcp-diag_listeners-v2-1-98a3b5511f28@marliere.net?part=3D1
