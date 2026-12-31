@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798717894;
-	b=IpVMC9GsAr43m8+pO3M488K5mBu+1xAl33KMwExj8959WPPLL+SVaVg2pzL4z1M2yd/E
-	 lrBSBWfzeoJlWJcl+GHfrfhDd14q6BjkRcOzqi1wupCEfLzZZhUra76RlA2dYv6R6J4lp
-	 oFcbBbavyR7DYP8HPHpAxfyGowgw6kjglCmJ1IVTTE8cPojXIzMGD8MTcweodGJ3yrr1E
-	 +p86lDWgEXzK39QOPRWDQZweKRQiGQx2BkTfkrY0yj/OyTS3SNagmnbmfD2Otn/KR3k3i
-	 HCpMTxXaA97MMw6LCjDheKXZl89w314yDDXfHjlkz39MNoPKJTgejs/MyydeWjuCVkA==
+	t=1798718803;
+	b=ciloCFPAb2zp0SNf9oF5Grqm5dB4Xs5tDdWOmBhICTkZ/Z+9Fle2NE0AxDTDRW2GL7I4
+	 3tJ/qyEPkm/WdYD8md8hFRmvSwqgs+Ghi8Zg2MspvkVtg99Rj+1XbAggzmRMWXXqWsqII
+	 6bxxRZngSY7X4l34K2T+H7RK4JFDi2NeTiEfHi5Zje+/G0WJ0VbY4u0lKtyuEpJHXOZdM
+	 /HoE94uhB7kqfB7qPwqZ5c1MuzBhzl/RgEcdYnpecofuO45H8zMuiYFUBpW2TKvuW5ltA
+	 VRz9FfwSrVrbqTfGAR08beBQVtfTL/0QdyJAl5dcq7fFH9P6HjwiWh1SmPW/ewGT9tQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798717894;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798718803;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:Content-Language:To:Cc:References:From:Autocrypt:Organization:
 	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=pu78SoJ6rX1X4ejzq/v8C6ZdcoMzEDgw0u9G6VgGI0E=;
-	b=4vhr5nR6SVxU0Ek9PoO1F6D00fs7g0WHP9zTsQCUmFIzNlvR0ii+m/NEcSoJFYtBHvjv
-	 Kgzl71r6QJ6DoqM/A+IgEwYbQif7YeI+mkvLNAj+1rl1d2lQqBQOsmNsrk+2L6xY7Fibr
-	 ymRx/1rA6Bjz4yiD/I/xhwLoLaAxw641isRTdnyMAlOuXmgzlhCK+5JZtndFbTZ/fjVcI
-	 lHkTnA++2+/UnygFivIpB8oXUpKV8IcpEc14whbd3pGgsKq+zhbZqcZrTTzqU6edDslqu
-	 KknmPxEeZBaCtD4qpFe2K/rLLFqramBXDHoRWmIiQlJx1Utq2qghgJjLF+nHQK0PKrQ==
+	bh=U6WFJiuFahQ91YoRiJseIfAbAXm1qyR8Luj/9rZWqwI=;
+	b=Y3xlRS5fkkgsTQVBnZrWl+15/7z2KjF95EngWARVck/JMbF62SFbUf/7KX/khDNkIm/P
+	 WLDhnie5Y1m8FhOikNs1aCnsZ+v4tx4ijGEIm14iWaE9CCRISBJzfHax/3az8np6rnuN3
+	 QIaTWv6bOODmDJIgY7BTMh9kCLeqinHjKshroLSTMR6p4a7ly2MdBVe/owETXnNVphjC+
+	 Q30bGVXO9BotTLD3c8Mrj2wu/eEtYC3TPoPkY4T2btcVPk1x0is6unuAMd3cBzzYIzFIf
+	 r4JXFJUlPkqNR4ynvu65+e+99ZKiepR/TUasLdfXAOeLF/oerWhbxkb/uEe5DX7E/Fg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kIT8Syfo;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PIqmXFWO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0EACC606A31F;
-	Thu, 31 Dec 2026 11:51:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECC16606A686
+	for <mptcp@lists.linux.dev>; Thu, 31 Dec 2026 12:06:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kIT8Syfo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AB9181F000DB;
-	Thu, 31 Dec 2026 11:51:30 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PIqmXFWO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A6CE21F000E8;
+	Thu, 31 Dec 2026 12:06:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798717893;
-	bh=pu78SoJ6rX1X4ejzq/v8C6ZdcoMzEDgw0u9G6VgGI0E=;
+	s=k20260515; t=1798718802;
+	bh=U6WFJiuFahQ91YoRiJseIfAbAXm1qyR8Luj/9rZWqwI=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=kIT8SyfoETn8tE348kafUgoUA3shZUKfJb1bPdVOa3/GFCzZ4c2OiVj3xbHAWjHPf
-	 jf5ZTbTjXVHnsbj8M33wWLZ+sfoLCMR1bxM8Pxi7fTf8yE+rKiYkhINS1RfAAXabfR
-	 fpGPKuwXRSxrDmz2NyXeLJYlXSmWUy9aGOfy6LLfxhmM1HEnq/Y1P65mkurk1cJV+i
-	 jfRVDR7SsJ70V5i6Sdwk1UcPp4FbZKjL+Y6LRoAtt0wNO4NCv2WFueVeruBGj43wEd
-	 u5139w1U8mMmjhli1cV8dmcO5XoPKT+akTPYTITTwJMM0Vb9a6ERn9mrclP5T7fBC/
-	 V8xxXRaQgkq2A==
-Message-ID: <299407da-c6c9-4716-a602-8e9f1ae70b17@kernel.org>
-Date: Thu, 31 Dec 2026 12:51:27 +0100
+	b=PIqmXFWO4ARcOvG72kokPDTyNu73EsLR9HLxczIrajILO0hP6IwqsETtTukQ7CCZa
+	 lUy3kCffOHNkGFgRnr0C6eJM/75P5TNQZVYxdTk+/GXfE0gA8THc2Pd1OlPVqxPX95
+	 loEbjTGMsI70GM+1TRrdIAyIgvQyeoEKoc6/Pn5Vfpf84njHsW4ejXBMwQ3D7u6bTD
+	 8tvS2qWFrhRqvbyWNmw3nSFBMON5mey6C7Vc14vEh+/uSz01rfLYJNDdmpDs0z9tl9
+	 2SwTilI9TwaAJNevNET2k7aQrrrLXwTFVZqbHQCT8YfvJ2qwmD0EdH70TSWK0SQB0x
+	 EUXC10/PfnWsg==
+Message-ID: <b254c5f2-d3fe-4b73-b7d9-80a70b3cf2b8@kernel.org>
+Date: Thu, 31 Dec 2026 13:06:39 +0100
 X-Mailing-List: mptcp@lists.linux.dev
 List-Id: <mptcp.lists.linux.dev>
 List-Post: <mailto:mptcp@lists.linux.dev>
@@ -52,18 +52,13 @@ List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird Beta
-Subject: Re: [PATCH v2] selftests: mptcp: diag: Wait for all listeners
+Subject: Re: [PATCH mptcp-next v2] mptcp: reset sendmsg info when switching
+ subflows
 Content-Language: fr
-To: =?UTF-8?B?UmljYXJkbyBCLiBNYXJsacOocmUgKFNVU0Up?= <ricardo@marliere.net>
+To: Minghui Zhang <zhangminghui01@kylinos.cn>
 Cc: Mat Martineau <martineau@kernel.org>, Geliang Tang <geliang@kernel.org>,
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>,
- Shuah Khan <shuah@kernel.org>, netdev@vger.kernel.org,
- mptcp@lists.linux.dev, linux-kselftest@vger.kernel.org
-References: <20261231-selftests-net-mptcp-diag_listeners-v2-1-98a3b5511f28@marliere.net>
- <8648a31e-c9fc-4cf3-b4fa-171e97eb9f04@kernel.org>
- <DNYW57GL11DZ.2P4PPVP9XUVKK@marliere.net>
+ mptcp@lists.linux.dev, Sashiko <sashiko-bot@kernel.org>
+References: <20261229092951.778075-1-zhangminghui01@kylinos.cn>
 From: Matthieu Baerts <matttbe@kernel.org>
 Autocrypt: addr=matttbe@kernel.org; keydata=
  xsFNBFXj+ekBEADxVr99p2guPcqHFeI/JcFxls6KibzyZD5TQTyfuYlzEp7C7A9swoK5iCvf
@@ -109,59 +104,35 @@ Autocrypt: addr=matttbe@kernel.org; keydata=
  JY6dglzGKnCi/zsmp2+1w559frz4+IC7j/igvJGX4KDDKUs0mlld8J2u2sBXv7CGxdzQoHaz
  lzVbFe7fduHbABmYz9cefQpO7wDE/Q==
 Organization: NGI0 Core
-In-Reply-To: <DNYW57GL11DZ.2P4PPVP9XUVKK@marliere.net>
+In-Reply-To: <20261229092951.778075-1-zhangminghui01@kylinos.cn>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: 7bit
 
-On 31/12/2026 12:45, Ricardo B. Marlière (SUSE) wrote:
-> On Thu Dec 31, 2026 at 8:42 AM -03, Matthieu Baerts wrote:
->> Hi Ricardo,
->>
->> On 31/12/2026 10:53, Ricardo B. Marlière (SUSE) wrote:
->>> The "many listener sockets" check starts 100 mptcp_connect servers in the
->>> background and only waits for the last port to listen before counting the
->>> listening sockets. The servers are independent processes, so the earlier
->>> ones are not guaranteed to be listening when the last one is. On a loaded
->>> or low-CPU machine, ss then reports fewer than 100 sockets and both "many
->>> listener sockets" subtests fail, e.g.:
->>>
->>>   31 many listener sockets - mptcp      [FAIL] expected 100 found 88
->>>   32 many listener sockets - subflows   [FAIL] expected 100 found 98
->>>
->>> Commit f05d2283d111 ("selftests: mptcp: diag: avoid extra waiting")
->>> replaced a wait for each port with this wait for the last one, since
->>> listing all sockets once per port is slow enough on debug kernels for the
->>> listeners to reach their poll timeout.
->>>
->>> The "many msk socket present" check before it starts 100 servers the
->>> same way. A client whose server is not listening yet fails to connect
->>> and exits, so the expected number of msk sockets is never reached.
->>>
->>> Instead, in both places, count the listening TCP sockets with one ss
->>> call every 100 ms until all servers are listening, for at most 10
->>> seconds.
->>
->> Thank you for the patch, it looks good to me:
->>
->> Reviewed-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
+Hi Minghui,
+
+On 29/12/2026 10:29, Minghui Zhang wrote:
+> BPF schedulers (currently only in the MPTCP tree) can mark several
+> subflows for one send; the in-kernel scheduler only picks one
+> sendable subflow at a time. If the previous subflow takes all the
+> data, or the next subflow cannot send, mss_now is not updated for the
+> next subflow. mptcp_push_release() may then call tcp_push() with the
+> previous MSS. The next subflow may still have queued data, so the
+> wrong MSS can be used.
 > 
-> Thanks! Would you prefer to use slowwait instead, as sashiko pointed out?
+> Reset mss_now after releasing the previous subflow and before locking
+> the next one. mptcp_push_release() skips tcp_push() when mss_now is 0.
+> size_goal needs no reset: it is not used when mss_now is 0, and
+> tcp_send_mss() sets both.
 
-No, that's fine without, slowwait is currently not used in MPTCP
-selftests, and what you did is similar to other helpers from this file.
+Thank you, it looks good to me:
 
->> @Net maintainers: please apply this directly in net-next (I suppose,
->> even if it would help other CIs to have it in -net to avoid flaky
->> results for a few months :) ), and ideally add:
->>
->> Fixes: f05d2283d111 ("selftests: mptcp: diag: avoid extra waiting")
-> 
-> I was told to not use Fixes: for selftests before.
+Reviewed-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
 
-Oh! For MPTCP, I prefer to have them. Because I care about the tests
-running on older versions (we have a CI validating them), I would also
-prefer to have the Cc stable, but I'm fine without it (what is usually
-done in Netdev).
+Only the MSS is reset now, so I suggest changing the title to:
+
+  mptcp: reset the MSS when switching subflows
+
+No need to send a v3 for that: I can do it when applying the patch.
 
 Cheers,
 Matt
