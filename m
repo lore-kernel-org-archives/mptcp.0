@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798764720;
-	b=RHHgiE3o1IZ6kBEYLjBX8tr3RMaMLauZYb5yU/sMkg8TtxQkrFCX56M2YCCpQZdqdNXd
-	 ktdvUas9XvJheSkk2JokwewWTkKn1+02rQcgXMaEKsSyDMZhL4bT7GIGbIZln7q8evBB1
-	 R4/epFLsAOmtFdc1GuxcUxGKkARcLPiuZ2PxbyAoI6wInC9sxUY9JsozJYVxJagLjNo4v
-	 Chreo3b3q9xHlQHFzTHapkRPyLLn8AGQ+0OBo8NiuqB7OoiauNWoBGysMGzyYskWpFDzz
-	 kYdrfRot+knwfzwQi4EW1YHs9aeBBr+i+tFldJiYmc4Wm5T7sQqAvd+989J2x3wZmVw==
+	t=1798764721;
+	b=ZCQ5juIeQWb2pZawADLJwjz5dlFdEWzS8LkRz57MJmu0fhGE00ahWgWWEd8RM6Vd7Fux
+	 Uqi93yP13ZWQpyrFXRPK7MD58bcXYH06uH5mIvJBVA4Yn3cIuwlbnjfA9Wu6CIs6AmWW9
+	 daFCSWEbaIIdunaG4jD3K1BJXIXtsZ9a76QqL9Xl96GWuXfEf4Ezc20avOuqVeOsd3/aK
+	 eHb5UnZ0DEFH9vsra6+fO2V58uZPAFcH2/RSePDHxoaPNo7u4fnKQ7Tduk5eFldJ7bAsx
+	 NVHQUcfRDXP+kKY+jcmTJ91oZ7AYY4mHnCGIiXzkBkC5Szgm0qoTb1h2J75qdH4X1qA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798764720;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798764721;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=hWUsEK9tnRvsstT69xkdrwsDx6hDsLSAmwhjkzPN6CY=;
-	b=C1tW3oeC2y5Z2eWB0qXsIqdMO+/joSj7vo62Pq5bGGByBtIDcomgQi3IKGVYIHG036+b
-	 /pQNwoD+RxIRd8y2bDvXnRA3Qn98qrAU5e1mNp/oUCokCMI7rHYEhHd3zsecG4T5sg0xu
-	 JIjhqly/fhR1I4mYFgaqQ6pyyt/tqKRwtvGYTY7fPncvtv2zm2ArOA+MRAe011ZPXDxmp
-	 j85D6Aour8k58xY+bZq8dcvnog2KSMpAR6MYDaCYIrMSyORkjcT/KDmU4xI/CPlM5v4xN
-	 wKSu1noVb8RJEl5cTU+OX/dEcSAysRc/s/wwGbRxfjG8Wr9eoHgrzN/p53rChMpO+og==
+	bh=bCJPCHSjOB9ZU5mQZmyWBmmjGKCfoxjYAkcm/dw8ue4=;
+	b=EMWyh3KMpzj9eRlDJhM43hH2yu0qB4mzRqvhvzBYWuR9O91/1kPqKRlaFUEO0+/2ZFGo
+	 fiKqT1nRYnmzM3jz1wgse8qoeozUkApioJf1tZ5D0BIxWdDjo3NIS6p9erETbm1T6+cM5
+	 LHnpVCdfKok4uzXH9TumHHqhGBGWOsOHN9xRergY9us4q7o5p9BSdZ4w+3wDY1TZ+YSez
+	 YLirkWmT9i2EVABtZsGzhNCyHuOxV9seyTSOZ3vOcKXgPtKZOiKLE3XKriwTW5fWFttVU
+	 /WZb4ysDn6TkUBkyFIYLvAQCHjBJN+Vq1gq3l3Uqt+JXxSHN6E54Kap+UvtjtZJmNZg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SZ43MJpm;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nCIyaQDs;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0B21606A31F
-	for <mptcp@lists.linux.dev>; Fri,  1 Jan 2027 00:52:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6801606A31F
+	for <mptcp@lists.linux.dev>; Fri,  1 Jan 2027 00:52:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SZ43MJpm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 754241F000CA;
-	Fri,  1 Jan 2027 00:52:00 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nCIyaQDs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 408751F000D8;
+	Fri,  1 Jan 2027 00:52:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798764720;
-	bh=hWUsEK9tnRvsstT69xkdrwsDx6hDsLSAmwhjkzPN6CY=;
+	s=k20260515; t=1798764721;
+	bh=bCJPCHSjOB9ZU5mQZmyWBmmjGKCfoxjYAkcm/dw8ue4=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=SZ43MJpmkSbntHbcbiCjZ8OE/5CYwHZO8hYHauUI7RQTZLRsON8B0Jqd9NwUxIPDV
-	 7PFDak3t2jdMhtZrILRqRPNsCkuHejFLUtYd/vXZMN3GtPKNZQzkzMDR3qoZxWGold
-	 tE6iIhaA5IO3ip9c0UBAzpJdjtDxzTfAdujnJiedLhPRl8oSw2lOQHjt9s1cZmOtze
-	 Ff/V8hfUrm8G3AZ9Juu4WKuq2XlAFgwyCYwaBL334sdw6MDJU1qhLyruh4UeCSXmEc
-	 JL6/R5/G0Ikq0r6NynHARP4Su/HsTN9f8jNCROdTaZQtWFnpbZcUhqdS4H6f+eveYN
-	 YaUWQF406Fe+g==
-Subject: Re: [PATCH mptcp-next mptcp-net v2 5/8] mptcp: propagate rcvbuf to
- new subflows
+	b=nCIyaQDs5uHHSe68clT0IOQCcK//HbJjhAT87yHkoGBFNUW7d55Gha8y9i47HAc38
+	 cCF9mm+E4tmmcy8zR9aj4H8uGzQEetMUKX6Dts098aW1/kIhzP1ZnSpgXhafLn++ov
+	 z/rgfGuRdxa+PiMG6wF+MzIO3+ds0OxP7n/8FmUIzAP4xH/K3qnUWmncpieHcUEBpo
+	 pMnba4+aFR8dunHiCau1SzGTetaBmS6cGfW+bRsf25EyRgZPVo4VmkTkMBZDi7xugw
+	 KfWEUp2+sBfd9jb3P/Yerym6FrjdN0KhcjS1X9Jxzl6fiQI3CsltzT3gY9brZ7ljKC
+	 +t0uK76x5YYog==
+Subject: Re: [PATCH mptcp-next mptcp-net v2 6/8] mptcp: csum: update snd_nxt
+ before a rtx
 From: netdev-bot+sashiko@kernel.org
 To: matttbe@kernel.org
 Cc: mptcp@lists.linux.dev, kuba@kernel.org
 Date: Fri, 01 Jan 2027 00:52:00 +0000
-Message-ID: <179876472004.3131.12298663633519258621@kernel.org>
-In-Reply-To: <20261230-mptcp-rcv-small-skbs-v2-5-13c35b87e269@kernel.org>
-References: <20261230-mptcp-rcv-small-skbs-v2-5-13c35b87e269@kernel.org>
-X-sashiko-severity: Medium
+Message-ID: <179876472081.3131.7446472695634860812@kernel.org>
+In-Reply-To: <20261230-mptcp-rcv-small-skbs-v2-6-13c35b87e269@kernel.org>
+References: <20261230-mptcp-rcv-small-skbs-v2-6-13c35b87e269@kernel.org>
+X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: mptcp@lists.linux.dev
@@ -62,144 +62,235 @@ List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 1
+Low priority / nit picks for your consideration:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+- [Low] The comment moved into the new helper mptcp_update_snd_nxt() in
+  net/mptcp/protocol.c no longer matches the code.
 
-- [Medium] mptcp: mptcp_subflow_joined() clobbers non-wscale window_clamp
-- [Low] The comment added in mptcp_subflow_joined()
-  (net/mptcp/protocol.c:1134), "else, not updated until the msk rcvbuf…
+Pre-existing issues:
+- [Medium] This problem wasn't introduced by this patch, but at this
+  commit __mptcp_retrans() in net/mptcp/protocol.c does not send a…
+- [Low] This problem wasn't introduced by this patch, but when a csum-
+  enabled retransmission sends new data, neither __mptcp_push_retrans()…
+- [Low] This problem wasn't introduced by this patch, but with checksums
+  enabled, __mptcp_push_retrans() in net/mptcp/protocol.c increments…
+- [Low] This problem wasn't introduced by this patch, but msk->snd_nxt is
+  a u64 written with WRITE_ONCE() without the msk data lock, e.g. in…
 
 --
 
-mptcp: propagate rcvbuf to new subflows
+mptcp: csum: update snd_nxt before a rtx
 
-A subflow joining late starts with the default receive buffer size and can
-keep it until the end of the connection, which limits its throughput. This
-patch gives the receive buffer of the MPTCP socket to a subflow when it joins
-the connection, if that buffer is bigger and SO_RCVBUF was not set on the
-subflow.
+With checksums enabled, an MPTCP-level retransmission can also send new data,
+but snd_nxt was only updated after the subflow had been released, so a quick
+DATA_ACK for this data could be ignored. This commit updates snd_nxt just
+before the data is pushed, using a new mptcp_update_snd_nxt() helper. The new
+data is now counted in bytes_sent instead of bytes_retrans.
 
 > diff --git a/net/mptcp/protocol.c b/net/mptcp/protocol.c
-> index b131777aa5dcb..c14a664087db8 100644
+> index c14a664087db8..eaa43515378e3 100644
 > --- a/net/mptcp/protocol.c
 > +++ b/net/mptcp/protocol.c
+> @@ -1835,18 +1835,8 @@ static void mptcp_push_release(struct sock *ssk, struct mptcp_sendmsg_info *info
+>  	release_sock(ssk);
+>  }
+>  
+> -static void mptcp_update_post_push(struct mptcp_sock *msk,
+> -				   struct mptcp_data_frag *dfrag,
+> -				   u32 sent)
+> +static void mptcp_update_snd_nxt(struct mptcp_sock *msk, u64 snd_nxt_new)
+>  {
+> -	u64 snd_nxt_new = dfrag->data_seq;
+> -
+> -	dfrag->already_sent += sent;
+> -
+> -	msk->snd_burst -= sent;
+> -
+> -	snd_nxt_new += dfrag->already_sent;
+> -
+>  	/* snd_nxt_new can be smaller than snd_nxt in case mptcp
+>  	 * is recovering after a failover. In that event, this re-sends
+>  	 * old segments.
+
+[Severity: Low]
+This isn't a runtime bug, but does the comment kept in mptcp_update_snd_nxt()
+in net/mptcp/protocol.c still match the code? It continues with:
+
+	 * Thus compute snd_nxt_new candidate based on
+	 * the dfrag->data_seq that was sent and the data
+	 * that has been handed to the subflow for transmission
+	 * and skip update in case it was old dfrag.
+
+The new helper has no dfrag and computes nothing, as snd_nxt_new is now an
+argument. The computation is done by the callers, mptcp_update_post_push() and
+__mptcp_push_retrans().
+
+The comment also presents old segments as a failover case only, while the new
+caller in __mptcp_push_retrans() normally passes a value at or below snd_nxt.
+
+Could the comment only explain why old data is skipped, with the computation
+part moved to the callers?
 
 [ ... ]
 
-> @@ -1129,6 +1131,12 @@ static void mptcp_subflow_joined(struct mptcp_sock *msk, struct sock *ssk)
->  	/* an active join is added once fully established, see options.c */
->  	if (!mptcp_subflow_ctx(ssk)->request_join)
->  		set_bit(MPTCP_JOINED, &msk->flags);
-> +	/* else, not updated until the msk rcvbuf grows again */
+> @@ -3195,7 +3196,9 @@ static int __mptcp_push_retrans(struct sock *sk, struct mptcp_data_frag *dfrag,
+>  
+>  			lock_sock(ssk);
+>  
+> -			/* limit retransmission to the bytes already sent on some subflows */
+> +			/* limit retransmission to the bytes already sent on
+> +			 * some subflows, or to a whole fragment with csum
+> +			 */
+>  			info.sent = offset;
+>  			info.limit = READ_ONCE(msk->csum_enabled) ? dfrag->data_len :
+>  								    dfrag->already_sent;
 
 [Severity: Low]
-This isn't a runtime bug, but does this comment in mptcp_subflow_joined()
-match the current code in net/mptcp/protocol.c?
+This is a pre-existing issue, but can MPTCP_MIB_RETRANSSEGS (MPTCPRetrans) be
+incremented here for chunks which only carry new data?
 
-mptcp_rcvbuf_grow() now returns true even when the msk sk_rcvbuf is already
-big enough and is left unmodified:
+With checksums enabled, info.limit is dfrag->data_len, so the loop in
+__mptcp_push_retrans() in net/mptcp/protocol.c can continue past the data
+already sent:
 
-	if (rcvbuf > sk->sk_rcvbuf)
-		WRITE_ONCE(sk->sk_rcvbuf, rcvbuf);
-	return true;
+	while (info.sent < info.limit) {
+		ret = mptcp_sendmsg_frag(sk, ssk, dfrag, &info);
+		if (ret <= 0)
+			break;
 
-mptcp_rcv_space_adjust() then updates each initialised subflow. It only skips
-this step when no more data was read per RTT than before:
+		MPTCP_INC_STATS(sock_net(sk), MPTCP_MIB_RETRANSSEGS);
+		copied += ret;
+		info.sent += ret;
+	}
 
-	if (copied <= msk->rcvq_space.space)
-		goto new_measure;
+mptcp_sendmsg_frag() bounds each copy, e.g. with info->size_goal, so a
+partly sent fragment can need several iterations. Once one of them has reached
+the original snd_nxt, the next one only carries data that was never sent
+before, but it is still counted.
+
+net/mptcp/mib.h documents this counter as "Segments retransmitted at the
+MPTCP-level". This patch excludes the new data from bytes_retrans, but not
+from this counter, so the two statistics now follow different definitions.
+
+Should the increment be skipped when the chunk starts at or beyond snd_nxt?
+
+> @@ -3225,6 +3228,9 @@ static int __mptcp_push_retrans(struct sock *sk, struct mptcp_data_frag *dfrag,
+>  			}
+>  			if (copied) {
+>  				len = max(copied, len);
+> +				/* with csum, new data can be sent and acked */
+> +				mptcp_update_snd_nxt(msk, dfrag->data_seq +
+> +							  info.sent);
+
+[Severity: Low]
+This isn't a bug introduced by this patch, but should msk->last_data_sent also
+be refreshed when a csum-enabled retransmission sends new data?
+
+The push path does that in __subflow_push_pending() in net/mptcp/protocol.c:
+
+	if (err > 0)
+		msk->last_data_sent = tcp_jiffies32;
+
+Neither __mptcp_push_retrans() nor __mptcp_retrans() has an equivalent.
+
+The new data is now counted in bytes_sent via mptcp_update_snd_nxt(). When
+mptcp_diag_fill_info() in net/mptcp/sockopt.c exports both values, userspace
+can then see mptcpi_bytes_sent increase while mptcpi_last_data_sent still
+reports the time since an older send.
+
+[Severity: Low]
+This is a pre-existing issue, but can ack_update_msk() see a torn snd_nxt on
+32-bit architectures?
+
+msk->snd_nxt is a u64, and mptcp_update_snd_nxt() in net/mptcp/protocol.c
+writes it here without the msk data lock:
+
+	WRITE_ONCE(msk->snd_nxt, snd_nxt_new);
+
+ack_update_msk() in net/mptcp/options.c reads it while holding only the data
+lock and the lock of the subflow receiving the ACK:
+
+	snd_nxt = READ_ONCE(msk->snd_nxt);
 	...
-	if (mptcp_rcvbuf_grow(sk, copied)) {
-		...
-			if (tcp_sk(ssk)->rcvq_space.space)
-				tcp_rcvbuf_grow(ssk, copied);
+	if (unlikely(before64(snd_nxt, old_snd_una) ||
+		     after64(new_snd_una, snd_nxt)))
+		new_snd_una = old_snd_una;
 
-tcp_rcvbuf_grow() compares its target with the subflow's own sk_rcvbuf, so
-the subflow buffer can grow while the msk one stays the same.
+If the DATA_ACK arrives on another subflow, the two sides share no lock. The
+comment in include/asm-generic/rwonce.h mentions that 64-bit accesses can be
+split into two 32-bit ones on some 32-bit architectures.
 
-In the other direction, mptcp_clamp_window() can raise the msk sk_rcvbuf
-without updating any subflow.
+For example, when snd_nxt goes from 0x1fffffff0 to 0x200000010, the reader
+could see 0x100000010. Would a valid DATA_ACK for older data then be ignored,
+delaying the release of the acked data until the next DATA_ACK?
 
-The commit message has the same mismatch for the tree this patch applies to:
+The same unlocked write was already done in __mptcp_retrans() and
+mptcp_update_post_push() before this patch.
 
-  "The receive buffer of the subflows is only updated when the one of the
-  MPTCP socket grows."
+>  				tcp_push(ssk, 0, info.mss_now, tcp_sk(ssk)->nonagle,
+>  					 info.size_goal);
+>  				msk->allow_infinite_fallback = false;
 
-The notes below the --- line do describe the current behaviour, but they are
-lost when the patch is applied. Could that explanation be moved into the
-commit message?
+[ ... ]
 
-The leading "else" can also be read as belonging to the request_join check
-just above. Would something like this be clearer?
-
-	/* otherwise, the subflow keeps its default rcvbuf until more data
-	 * is read per RTT than before, see mptcp_rcv_space_adjust()
-	 */
-
-The change itself still looks needed, as a transfer in steady state does not
-read more per RTT than before.
-
-> +	if (rcvbuf > ssk->sk_rcvbuf &&
-> +	    !(ssk->sk_userlocks & SOCK_RCVBUF_LOCK)) {
-> +		WRITE_ONCE(ssk->sk_rcvbuf, rcvbuf);
-> +		tcp_set_rcvbuf(ssk, rcvbuf);
-> +	}
+> @@ -3275,14 +3282,10 @@ static void __mptcp_retrans(struct sock *sk)
+>  			goto clear_scheduled;
+>  
+>  		retrans_seq += len;
+> -		msk->bytes_retrans += len;
+> +		/* With csum enabled, retransmission can send new data. */
+> +		msk->bytes_retrans += len - (msk->snd_nxt - snd_nxt);
+>  		dfrag->already_sent = max_t(u16, dfrag->already_sent,
+>  					    retrans_seq - dfrag->data_seq);
+> -
+> -		/* With csum enabled, retransmission can send new data. */
+> -		sent_seq = dfrag->already_sent + dfrag->data_seq;
+> -		if (after64(sent_seq, msk->snd_nxt))
+> -			WRITE_ONCE(msk->snd_nxt, sent_seq);
+>  		if (dfrag == msk->first_pending &&
+>  		    dfrag->already_sent == dfrag->data_len)
+>  			msk->first_pending = mptcp_send_next(sk);
 
 [Severity: Medium]
-Can this overwrite the 64 KB limit set on window_clamp when window
-scaling has not been negotiated on the new subflow?
+This isn't a bug introduced by this patch, but can a pending DATA_FIN be
+delayed when __mptcp_retrans() in net/mptcp/protocol.c sends the last new
+data?
 
-If the peer omits the Window Scale option in the MP_JOIN SYN or SYN-ACK,
-rcv_wscale is 0, and TCP caps the clamp shortly before
-mptcp_subflow_joined() is called. For a passive join, this is done in
-tcp_create_openreq_child():
+With checksums enabled, if shutdown(SHUT_WR) or close() is called while the
+tail of the last fragment is still unsent:
 
-	newtp->window_clamp = min(newtp->window_clamp, 65535U);
+__mptcp_wr_shutdown()
+    increments write_seq and sets snd_data_fin_enable
+    mptcp_check_send_data_fin()
+        returns early, mptcp_send_head() is not NULL
 
-tcp_rcv_synsent_state_process() does the same for an active join.
+mptcp_worker()
+    mptcp_check_send_data_fin()
+        returns early for the same reason
+    __mptcp_retrans()
+        __mptcp_push_retrans()
+            sends the unsent tail, snd_nxt is now write_seq - 1
+        msk->first_pending = mptcp_send_next(sk), which is NULL
 
-tcp_set_rcvbuf() then calls tcp_set_window_clamp(), which doesn't take
-rcv_wscale into account. window_clamp goes from at most 65535 to
-tcp_win_from_space(ssk, rcvbuf), e.g. around 3 MB if the msk sk_rcvbuf
-has reached the default tcp_rmem[2] of 6 MB.
+At this point, all the conditions in mptcp_check_send_data_fin() to send the
+DATA_FIN are satisfied, but the function is not called.
+mptcp_check_and_set_pending() does nothing either, as there is no send head.
 
-rcv_ssthresh can then grow well above 64 KB. tcp_select_window() stores
-the new window in tp->rcv_wnd, and updates tp->rcv_mwnd_seq, before
-limiting the value written in the TCP header to 65535. The subflow ends
-up tracking a much bigger window than the one seen by the peer:
+The push paths do handle this case: __mptcp_push_pending() calls
+mptcp_check_send_data_fin(), and __mptcp_subflow_push_pending() schedules the
+worker.
 
-- When __tcp_select_window() returns 0, tcp_select_window() refuses to
-  shrink the offered window without window scaling. It can then continue
-  to announce 65535 instead of a zero window, until the subflow receive
-  buffer is full and packets are dropped.
+Does the DATA_FIN then have to wait for a later worker run, typically one
+MPTCP retransmission timeout?
 
-- tcp_sequence() and tcp_data_queue() accept segments far beyond the
-  announced window, which weakens the RFC 5961 protection against blind
-  injections on this subflow.
-
-- mptcp_set_rwin() advances msk->rcv_wnd_sent using the inflated
-  tp->rcv_wnd.
-
-The memory usage is still bounded by the subflow sk_rcvbuf, so this is
-about wrong window accounting, not a crash or an unbounded allocation.
-
-The missing limit is not specific to this patch: tcp_measure_rcv_mss()
-and tcp_rcvbuf_grow() can also raise window_clamp without looking at
-rcv_wscale. But the new code makes this happen as soon as such a subflow
-joins, if the msk buffer has already grown.
-
-Should the U16_MAX << rcv_wscale limit be enforced on the TCP side, when
-updating window_clamp or rcv_wnd on an established socket, to cover all
-these paths? Or would you prefer to limit the clamp here first, and
-handle the TCP side separately?
+This is resolved later in the series by the patch "mptcp: csum: send the
+DATA_FIN after a rtx", which adds the missing call right after first_pending
+is advanced. Its commit message reports a reproduction with a delay of about
+207 ms.
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261230-mptcp-rcv-small-skbs-v2-0-13c35b87e269%40kernel.org
