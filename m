@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798764719;
-	b=H9Y5uihfmgBJQ6HRJNUvqJB9NdNYXN+lOx541GioD22OkYjX6LeFT8IF5XXLyQS1NGgR
-	 3N0u58wIt9ywUb3OUsg1CufOWL4PMtWQZTwTPzpjXAk5O2suTJgO4+SQH00FNtL9WyUU5
-	 u5yKc7rFfUU2lSletL/DrVLflnW/UYJXhu6MVIkUHCNXmRPAayMygL7LMI06pV3TcOBg9
-	 LxE3gxWbuVfo8AcfCTtNUI+zLhXMr5FMLOKW55UYDwwWKxWbaF9XOdlRuG/S/Xqv1aPJw
-	 Xn+7gmpjjWu3xXlMVXYns30uS4cyOEpNiAGDRY6KBePAo+ztuHDd6Nhkv5RlRVm/W8A==
+	t=1798764720;
+	b=dC5F/Wz/5MdOvepbiOpWmFgtCP3uO/P0459h6A+NlRlr25i4qpVv035PqpmRCtTVuGc6
+	 uJvfXZM9EOQZTXArCBmlJZ1D/CtEQHcNBc54DaChCa8W4S7n4byA6bazwOsLWs8wkdPGo
+	 a1STwL4iv3TYhTHx3Pk1CWevcod1Y649DbMmw1Eqd4KgpWaZ1r5GpN3YoHtwS6+V9LPoX
+	 0mmyNOrMHoPf31Yosmz5n9ANeZlntWT2JQN0cdQX9SUQwxdGXe5QKyt6V6I7oYGjY5olK
+	 HmfLmI0OMKHT99IGCypyXD1SMQYxNqlrWi6m9TMBBWbH+OR5Ee5mxKCeKug0BYkhJ4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798764719;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798764720;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=lZ1jcfIqfxdXBiMn3wQ/y7THuF7XRRvX+06+PDtGCiU=;
-	b=o+cJ7UpOIacuQjABjLj7eigwVo8F3h/dU7QvzqPkMubzmGBsvw0vtyutgcKHnLpZzrE7
-	 FGlI+dieqifOJszDgmSz/GnN2jhv69YnLPBcOvKl5y6qFqVKC3CqXJvXvsTX/PuLbrsCB
-	 wDGEoitFn+ddM8wI9vpWvDu6TQfV7xYcDohfnYE7E4jVsGNxY08CPZztdG6h24gKfAdZY
-	 sdPqF6jw13lW2kZQtyDH9zIhCi5vtlJtmdZ2hdAcP6Ne6PF2Er8L2Gv1UqEA8E9U8R1Tq
-	 yMsM2znXKQ/CYnlvkxJ1ze2yZHf2mza22zD1zAVIBrAJr+OgLD9AitTYqunwhTZ1jRg==
+	bh=nTHsdWQxVCsNyWZf2taU8FMUzzCjPKVpsyZBozdPnc8=;
+	b=jEd3gZZqfEa4/SBtwBrtF4w+rfwWAOpL25MShHYdbOsmv0MwGpbmmEV6An/kzPUBID+4
+	 1b6213bp/kPKvZ5wbttFqk3129GJFVGRlXF0r12qXl7VVi9d2h7oVRBaFR0m7h/OWvHSA
+	 vu620u4NG47HU6vQc6mbwMqrGHJfw3gq5QG5TXwh8nNFTGefaZbHmHTeO6G00p5OJL+kD
+	 NcEHPKUxoLidcYkkVGGwmoFr36NP5RhkDgqEH2tGqH283st9vj9gH+VnqWGPsnjBvC6WT
+	 wWliNyXIPWPxozzYvvkmBWpmVE5Ivw4A60fJcIoFNIJnlNC/gXkBG5JLpfkquMFTW6Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hWszGso5;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PM0ekslS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72A2A606A31F
-	for <mptcp@lists.linux.dev>; Fri,  1 Jan 2027 00:51:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7798B606A31F
+	for <mptcp@lists.linux.dev>; Fri,  1 Jan 2027 00:52:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hWszGso5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0200F1F000CA;
-	Fri,  1 Jan 2027 00:51:58 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PM0ekslS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B1C8F1F000C4;
+	Fri,  1 Jan 2027 00:51:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1798764719;
-	bh=lZ1jcfIqfxdXBiMn3wQ/y7THuF7XRRvX+06+PDtGCiU=;
+	bh=nTHsdWQxVCsNyWZf2taU8FMUzzCjPKVpsyZBozdPnc8=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=hWszGso5MpY+xqfS4h/eksFi61I3f0AMUR7wTDJajOSDdowhmRoMYMC0rjXkdTXlF
-	 u7CsWOCONc7Vha5aZY19imYpeVH6WRA1aQ/gVLnYBDw2oQYEyyXJ1M6oKis/p34mdL
-	 PCkWYT0n6M0Sec02I852TPiF2n6NqkpJyMTkaiRzDaXfPdT+NqlEamvpEOCyXZXsRP
-	 aJx8KBR7AIcW6gsu3xuedGL92UMLrk1Pu5K2+e+3dnjq48b8ntx8G8jJIf++O6Phxd
-	 +AEJDqJJ2nzHZEBO+wPuYg8l7mwnF11+iAzSzVrLjQke/C0juFhbc/q/oK24MwJWIC
-	 VIvkQBVUeZaWA==
+	b=PM0ekslSzGfXTfaDNFpT1t3Al0TuAhSmxQ1accEXZI3t9hKAgd+91SgRshOffh5Xp
+	 03TKz6yANODNLeJZiXRmx+TJEjSuIslpE199m9j4Cj+hlkuBXO1Nrqy+AJhD1NNK0q
+	 gqZb3QOd16DpgQkuwnHWZtO/i3oKZHYFQMfuUVqWi2rnaFRt8Eq7/CiqfkwdHP6aqb
+	 0Ku3//zq7kTPburtJYFsTIiMN+38CkgXZtyDP/lj30rbUUt/EjaDsNs01AVieTSv7e
+	 xKnRPNcBKyMtYi0KPDgDdjNjRiXUt5sDnAFG6I/yccuzAJmY+tDkuEmYBx3a9hTkDR
+	 fdNGk1SD+1+qg==
 Subject:
- Re: [PATCH mptcp-net v2 2/8] mptcp: don't drop small skbs in the backlog
+ Re: [PATCH mptcp-net v2 4/8] mptcp: fix SO_RCVLOWAT hangs with small skbs
 From: netdev-bot+sashiko@kernel.org
 To: matttbe@kernel.org
 Cc: mptcp@lists.linux.dev, kuba@kernel.org
-Date: Fri, 01 Jan 2027 00:51:58 +0000
-Message-ID: <179876471860.3131.14347387138744177792@kernel.org>
-In-Reply-To: <20261230-mptcp-rcv-small-skbs-v2-2-13c35b87e269@kernel.org>
-References: <20261230-mptcp-rcv-small-skbs-v2-2-13c35b87e269@kernel.org>
-X-sashiko-severity: Low
+Date: Fri, 01 Jan 2027 00:51:59 +0000
+Message-ID: <179876471931.3131.9523798645337162842@kernel.org>
+In-Reply-To: <20261230-mptcp-rcv-small-skbs-v2-4-13c35b87e269@kernel.org>
+References: <20261230-mptcp-rcv-small-skbs-v2-4-13c35b87e269@kernel.org>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: mptcp@lists.linux.dev
@@ -62,189 +62,279 @@ List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+Thank you for your contribution! Sashiko AI review found 6 potential
+issue(s) to consider.
 
-Low priority / nit picks for your consideration:
+Critical: 0 · High: 0 · Medium: 5 · Low: 1
 
-- [Low] mptcp_max_rcvbuf() (net/mptcp/protocol.c:304) adds a lockless
-  READ_ONCE(sk->sk_userlocks), but the writers of this field still use…
-- [Low] mptcp: data race on sk_memcg during accept() in
-  mptcp_max_rcvbuf()
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Pre-existing issues:
-- [Low] This problem wasn't introduced by this patch, but __mptcp_space()
-  (net/mptcp/protocol.h:451) computes sk_rcvbuf - backlog_len -…
+- [Medium] The backport note in the commit message is incomplete.
+- [Medium] After a fallback to TCP, the new closed-window test in
+  mptcp_epollin_ready() does not work, and a reader using SO_RCVLOWAT…
+- [Medium] mptcp_data_queue_ofo() drops out-of-order data over the memory
+  limits without waking the reader.
+- [Medium] The closed-window condition in mptcp_epollin_ready() can miss
+  a zero window that was really announced to the peer.
+- [Medium] If the first received data fills the whole announced window,
+  the reader can still sleep forever.
+- [Low] The new comment in mptcp_epollin_ready(), 'Or no more data can
+  come: buffer almost full, or closed window', does not fully match the…
 
 --
 
-mptcp: don't drop small skbs in the backlog
+mptcp: fix SO_RCVLOWAT hangs with small skbs
 
-This commit raises the point at which skbs are dropped from the MPTCP
-backlog while the socket is owned by the user. A new helper,
-mptcp_max_rcvbuf(), returns the value sk_rcvbuf could be raised to, up to
-tcp_rmem[2], and __mptcp_add_backlog() now only drops an skb when
-backlog_len is above that value as well. mptcp_clamp_window() is converted
-to use the same helper.
+This commit wakes up a reader using SO_RCVLOWAT when the MPTCP receive buffer
+is almost full, or when the announced window has been fully used, even if less
+data than the low watermark is available. It also wakes up the reader when
+data is dropped over the memory limits, in __mptcp_move_skb() and, after a
+fallback to TCP, in mptcp_over_limit().
 
-> diff --git a/net/mptcp/protocol.c b/net/mptcp/protocol.c
-> index bc24c6354e2b3..8423cebd9844c 100644
-> --- a/net/mptcp/protocol.c
-> +++ b/net/mptcp/protocol.c
-> @@ -297,16 +297,24 @@ static bool mptcp_can_ingest(const struct sock *sk)
->  	       __mptcp_check_fallback(mptcp_sk(sk));
->  }
->  
-> +static int mptcp_max_rcvbuf(const struct sock *sk)
-> +{
-> +	int rcvbuf = READ_ONCE(sk->sk_rcvbuf);
-> +
-> +	if (READ_ONCE(sk->sk_userlocks) & SOCK_RCVBUF_LOCK ||
-
-[Severity: Low]
-Should the writers of sk_userlocks use WRITE_ONCE() to pair with this new
-lockless READ_ONCE() in mptcp_max_rcvbuf()?
-
-The new caller, __mptcp_add_backlog(), runs when the msk is owned by another
-context, so it can overlap with a setsockopt() on the same msk:
-
-CPU0
-setsockopt(SO_RCVBUF)
-  sock_setsockopt()
-    __sock_set_rcvbuf()
-      sk->sk_userlocks |= SOCK_RCVBUF_LOCK;
-
-CPU1
-mptcp_data_ready()
-  __mptcp_move_skbs_from_subflow()
-    __mptcp_add_backlog()
-      mptcp_max_rcvbuf()
-        READ_ONCE(sk->sk_userlocks)
-
-CPU0 owns the socket but doesn't hold the slock, so the mptcp_data_lock()
-taken on CPU1 doesn't serialize the two accesses.
-
-SO_SNDBUF has the same plain update in net/core/sock.c:sk_setsockopt():
-
-	sk->sk_userlocks |= SOCK_SNDBUF_LOCK;
-
-There is no functional damage expected here: sk_userlocks is a u8, and a
-stale value only affects one backlog decision. But could strict KCSAN
-configurations report this as a data race?
-
-> +	    tcp_under_memory_pressure(sk) ||
-> +	    sk_memory_allocated(sk) >= sk_prot_mem_limits(sk, 0))
-> +		return rcvbuf;
-> +
-> +	return max(rcvbuf, READ_ONCE(sock_net(sk)->ipv4.sysctl_tcp_rmem[2]));
-> +}
-> +
-
-[Severity: Low]
-Can this tcp_under_memory_pressure() call race with the assignment of
-sk->sk_memcg during accept()?
-
-With the new call from __mptcp_add_backlog(), mptcp_max_rcvbuf() runs
-while the msk is owned by another context. For a passive connection,
-that owner can be mptcp_stream_accept(), which sets sk_memcg on the new
-msk after the initial subflow is already able to receive data:
-
-CPU0
-mptcp_stream_accept()
-  lock_sock(newsk)
-  __inet_accept()
-    mem_cgroup_sk_alloc(newsk)
-      sk->sk_memcg = memcg;
-
-CPU1
-mptcp_data_ready()
-  __mptcp_move_skbs_from_subflow()
-    __mptcp_add_backlog()
-      mptcp_max_rcvbuf()
-        tcp_under_memory_pressure()
-          mem_cgroup_sk_enabled()
-            mem_cgroup_from_sk()
-              return sk->sk_memcg;
-          mem_cgroup_sk_under_memory_pressure()
-
-CPU0 owns the socket but doesn't hold the slock, so the
-mptcp_data_lock() taken on CPU1 doesn't serialize the two accesses. Both
-the store in mem_cgroup_sk_alloc() and the loads in mem_cgroup_from_sk()
-are plain, and the loaded pointer is then dereferenced in
-mem_cgroup_sk_under_memory_pressure().
-
-Before this patch, it looks like tcp_under_memory_pressure() was not
-called on an msk owned by another context: mptcp_clamp_window() needs
-the socket to be owned by the caller.
-
-No crash is expected in practice: sk_memcg only goes from NULL to a
-memcg already pinned by css_tryget(), and aligned pointer accesses are
-not torn on the supported architectures. The window is also narrow, as
-the backlog has to go over the limit between lock_sock() and the end of
-mem_cgroup_sk_alloc(), with the accepting task in a non-root memcg. But
-KCSAN could report this as a data race.
-
-Would it make sense to annotate these accesses, with a WRITE_ONCE() in
-mem_cgroup_sk_alloc() and a READ_ONCE() in mem_cgroup_from_sk()? Or
-would you prefer to avoid looking at the memcg from the backlog path
-when the msk is owned by someone else?
+> Like TCP, also do that when dropping data over the
+> memory limits: the receive buffer can already be full if SO_RCVBUF has
+> been lowered while the reader was waiting.
 
 [ ... ]
 
-> @@ -791,7 +799,8 @@ static void __mptcp_add_backlog(struct sock *sk,
->  	limit = READ_ONCE(sk->sk_rcvbuf);
->  	limit += (limit >> 1) + 64 * 1024;
->  	limit = min_t(u64, limit, UINT_MAX);
-> -	if (msk->backlog_len > limit && !__mptcp_check_fallback(msk)) {
-> +	if (msk->backlog_len > limit && !__mptcp_check_fallback(msk) &&
-> +	    msk->backlog_len > mptcp_max_rcvbuf(sk)) {
+> The data
+> is only dropped since commit e0e4d56b0505 ("mptcp: explicitly drop over
+> memory limits"), in v7.3: only mptcp_epollin_ready() has to be modified
+> before that.
 
-[Severity: Low]
-This is a pre-existing issue, but can the subtraction in __mptcp_space() wrap
-to a large positive value when backlog_len gets this big?
+[Severity: Medium]
+Is this backport note complete for the case where SO_RCVBUF is lowered while
+the reader is waiting?
 
-net/mptcp/protocol.h:__mptcp_space() {
-	return mptcp_win_from_space(sk, READ_ONCE(sk->sk_rcvbuf) -
-				    READ_ONCE(mptcp_sk(sk)->backlog_len) -
-				    sk_rmem_alloc_get(sk));
+Before e0e4d56b0505, data over the limit is not dropped, but it is not moved
+to the msk either. In the parent of that commit, the skb goes to the backlog
+and the return value stays false:
+
+net/mptcp/protocol.c:__mptcp_move_skbs_from_subflow() {
+    ...
+	if (own_msk && sk_rmem_alloc_get(sk) < sk->sk_rcvbuf) {
+		mptcp_subflow_lend_fwdmem(subflow, skb);
+		ret |= __mptcp_move_skb(sk, skb);
+	} else {
+		__mptcp_add_backlog(sk, subflow, skb);
+	}
+    ...
 }
 
-backlog_len is a u32, so this is computed in unsigned arithmetic and then
-converted to int. If backlog_len + sk_rmem_alloc - sk_rcvbuf exceeds 2^31,
-the result becomes positive, and __tcp_select_window() can advertise a
-non-zero window while the socket is over its limits.
+mptcp_data_ready() then skips the modified helper:
 
-This was already reachable before this patch with a large enough sk_rcvbuf,
-via the 1.5 * sk_rcvbuf + 64 KB limit. The new ceiling extends it to smaller
-sk_rcvbuf values when tcp_rmem[2] is within about one skb truesize of
-INT_MAX, because the check above is done before delta is added to
-backlog_len.
+	if (move_skbs_to_msk(msk, ssk) && mptcp_epollin_ready(sk))
+		sk->sk_data_ready(sk);
 
-For example, while the backlog is being spooled:
+At the commit in the Fixes tag, 5684ab1a0eff, mptcp_data_ready() returns even
+earlier:
 
-  sk_rcvbuf     = 1073741824
-  backlog_len   = 2147483648
-  sk_rmem_alloc = 1073743872
+	/* over limit? can't append more skbs to msk, Also, no need to wake-up*/
+	if (__mptcp_rmem(sk) > sk_rbuf) {
+		MPTCP_INC_STATS(sock_net(sk), MPTCP_MIB_RCVPRUNED);
+		return;
+	}
 
-  computed space = +2147481600
+If SO_RCVBUF is lowered below the current sk_rmem_alloc while an epoll reader
+waits with less than SO_RCVLOWAT bytes queued, would a backport changing only
+mptcp_epollin_ready() still leave this reader asleep?
 
-Both mptcp_move_skbs() and mptcp_release_cb() only subtract the moved sizes
-from backlog_len after the loop, so skbs already moved are counted in both
-backlog_len and sk_rmem_alloc until then:
+Could the note say that this over-limit path also needs a wake-up on these
+kernels, or that this scenario is not fixed there?
 
-	WRITE_ONCE(msk->backlog_len, msk->backlog_len - moved);
+[ ... ]
 
-This needs an extreme tcp_rmem[2] setting, and the effect looks limited to a
-transient, too large receive window, with the extra data possibly dropped and
-retransmitted.
+> diff --git a/net/mptcp/protocol.c b/net/mptcp/protocol.c
+> index 9bf4dccdf16df..b131777aa5dcb 100644
+> --- a/net/mptcp/protocol.c
+> +++ b/net/mptcp/protocol.c
+> @@ -490,6 +490,7 @@ static bool __mptcp_move_skb(struct sock *sk, struct sk_buff *skb)
+>  insert:
+>  		if (!mptcp_try_rmem_schedule(sk, skb)) {
+>  			MPTCP_INC_STATS(sock_net(sk), MPTCP_MIB_RCVPRUNED);
+> +			sk->sk_data_ready(sk);
+>  			mptcp_drop(sk, skb);
+>  			return false;
+>  		}
 
-Would it make sense to do this computation in a signed 64-bit type and clamp
-the result before passing it to mptcp_win_from_space()?
+[Severity: Medium]
+Should the out-of-order drop in mptcp_data_queue_ofo() also wake up the
+reader?
 
->  		__MPTCP_INC_STATS(sock_net(sk), MPTCP_MIB_BACKLOGDROP);
->  		kfree_skb_reason(skb, SKB_DROP_REASON_SOCKET_BACKLOG);
->  		return;
+The commit message says "Like TCP, also do that when dropping data over the
+memory limits", but this drop uses the same check and the same counter, and
+has no wake-up:
+
+net/mptcp/protocol.c:mptcp_data_queue_ofo() {
+    ...
+	if (!mptcp_try_rmem_schedule(sk, skb)) {
+		MPTCP_INC_STATS(sock_net(sk), MPTCP_MIB_RCVPRUNED);
+		mptcp_drop(sk, skb);
+		return;
+	}
+    ...
+}
+
+The TCP counterpart, tcp_data_queue_ofo(), calls sk_data_ready() before
+dropping the skb.
+
+__mptcp_move_skb() also returns false for the out-of-order branch, so
+mptcp_data_ready() and mptcp_move_skbs() do not evaluate mptcp_epollin_ready()
+when only out-of-order data has been received.
+
+If some in-order data is queued below SO_RCVLOWAT with a hole after it, and
+out-of-order data from another subflow is dropped here because sk_rmem_alloc
+is over sk_rcvbuf, does an existing waiter stay asleep until the hole is
+filled?
+
+This looks like a delayed wake-up rather than a permanent hang, because the
+data filling the hole is either accepted, or dropped with the new wake-up.
+
+> diff --git a/net/mptcp/protocol.h b/net/mptcp/protocol.h
+> index 9b0abbc6ad4ce..da7aa174a526e 100644
+> --- a/net/mptcp/protocol.h
+> +++ b/net/mptcp/protocol.h
+> @@ -914,16 +914,16 @@ static inline u64 mptcp_data_avail(const struct mptcp_sock *msk)
+>  
+>  static inline bool mptcp_epollin_ready(const struct sock *sk)
+>  {
+
+[ ... ]
+
+> -	/* mptcp doesn't have to deal with small skbs in the receive queue,
+> -	 * as it can always coalesce them
+> -	 */
+> -	return (data_avail >= sk->sk_rcvlowat) ||
+> -		tcp_under_memory_pressure(sk);
+> +	/* Or no more data can come: buffer almost full, or closed window */
+
+[Severity: Low]
+This isn't a runtime issue, but could this comment in mptcp_epollin_ready()
+also mention memory pressure?
+
+tcp_rmem_pressure() first returns true under global or memcg memory pressure,
+whatever the buffer usage is:
+
+include/net/tcp.h:tcp_rmem_pressure() {
+    ...
+	if (tcp_under_memory_pressure(sk))
+		return true;
+    ...
+}
+
+With the explicit tcp_under_memory_pressure() call removed, nothing here says
+that this is one of the wake-up reasons.
+
+Is "no more data can come" also too strong for the 7/8 threshold?
+mptcp_can_ingest() still accepts data until sk_rmem_alloc exceeds the full
+sk_rcvbuf. Describing these as early wake-up conditions would match the code.
+
+> +	return data_avail >= READ_ONCE(sk->sk_rcvlowat) ||
+> +	       tcp_rmem_pressure(sk) ||
+> +	       READ_ONCE(msk->ack_seq) == atomic64_read(&msk->rcv_wnd_sent);
+
+[Severity: Medium]
+Can a reader using SO_RCVLOWAT still sleep forever after a fallback to TCP,
+because rcv_wnd_sent is no longer updated?
+
+During the connection, rcv_wnd_sent is only advanced by mptcp_set_rwin(), when
+a DSS ACK is written. In fallback, mptcp_established_options() returns early,
+and mptcp_write_options() takes this branch:
+
+	} else if (unlikely(!opts->suboptions)) {
+		/* Fallback to TCP */
+		mptcp_track_rwin(tp);
+		return;
+	}
+
+mptcp_track_rwin() only updates msk->old_wspace. __mptcp_move_skb() continues
+to advance ack_seq, so the equality says nothing about the current window.
+
+If __tcp_select_window() returns 0 because free_space < mss, while
+sk_rmem_alloc is at most 7/8 of sk_rcvbuf and data_avail is below sk_rcvlowat,
+are all three conditions false for the last in-sequence data?
+
+The peer would then only send zero-window probes without new data, and
+mptcp_over_limit() would not reach its new wake-up, as the limits are not
+exceeded.
+
+This limitation is mentioned in the notes below the --- line, but the commit
+message ("or when the announced window has been fully used") and the comment
+above ("or closed window") have no such restriction.
+
+Could the fallback case be handled here, for example by checking the window of
+the single remaining subflow, or could the limitation be stated in the commit
+message and in the comment?
+
+[Severity: Medium]
+What happens in mptcp_epollin_ready() if the first received data fills the
+whole announced window, before the first DATA_ACK is sent?
+
+subflow_set_remote_key() in net/mptcp/subflow.c initialises rcv_wnd_sent
+without the window already announced during the handshake:
+
+	atomic64_set(&msk->rcv_wnd_sent, subflow->iasn);
+
+With a first block of N bytes, below sk_rcvlowat and without rmem pressure,
+the sequence on the TCP slow path looks like this:
+
+tcp_data_queue()
+  mptcp_data_ready()
+    __mptcp_move_skb()        ack_seq = iasn + N
+    mptcp_epollin_ready()     rcv_wnd_sent is still iasn: false
+tcp_ack_snd_check()
+  mptcp_set_rwin()            rcv_wnd_sent = ack_seq + 0
+
+The equality becomes true in mptcp_set_rwin(), but does anything evaluate it
+again for a reader that is already sleeping?
+
+An MPTCP-level window probe from a Linux peer resends one old byte.
+__mptcp_move_skb() treats it as duplicate data and returns false, so the
+readiness is not checked at that point either.
+
+This needs a receive buffer small enough to be filled before the first
+DATA_ACK. The notes below the --- line mention it for a SO_RCVBUF of 2 KB, but
+the commit message presents the fully used window as handled. Could the
+limitation be stated there, if it is not handled here?
+
+[Severity: Medium]
+Can this equality in mptcp_epollin_ready() also miss a zero window that was
+really announced to the peer, due to the window scaling?
+
+When TCP selects a zero window while the MPTCP right edge already announced is
+slightly ahead of ack_seq, the remaining window is restored, then rounded
+down:
+
+net/mptcp/options.c:mptcp_set_rwin() {
+    ...
+		rcv_wnd_new = rcv_wnd_old;
+		win = rcv_wnd_old - ack_seq;
+		new_win = min_t(u64, win, U32_MAX);
+    ...
+		/* RFC1323 scaling applied */
+		new_win >>= tp->rx_opt.rcv_wscale;
+		th->window = htons(new_win);
+    ...
+}
+
+With 64 bytes left and a rcv_wscale of 7, the TCP header carries a window of
+0, while rcv_wnd_sent stays 64 bytes ahead of ack_seq.
+
+If these last bytes are already queued in the peer's subflow at this moment,
+they are blocked by the zero window, and ack_seq cannot reach rcv_wnd_sent.
+Would the reader then stay asleep, unless tcp_rmem_pressure() is true?
+
+This has not been reproduced, and the notes below the --- line describe it as
+theoretical. Each step looks possible from reading the code, and nothing was
+found that rules out the full sequence.
+
+>  }
+>  
+>  int mptcp_set_rcvlowat(struct sock *sk, int val);
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261230-mptcp-rcv-small-skbs-v2-0-13c35b87e269%40kernel.org
