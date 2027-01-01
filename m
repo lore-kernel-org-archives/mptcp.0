@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798764720;
-	b=dC5F/Wz/5MdOvepbiOpWmFgtCP3uO/P0459h6A+NlRlr25i4qpVv035PqpmRCtTVuGc6
-	 uJvfXZM9EOQZTXArCBmlJZ1D/CtEQHcNBc54DaChCa8W4S7n4byA6bazwOsLWs8wkdPGo
-	 a1STwL4iv3TYhTHx3Pk1CWevcod1Y649DbMmw1Eqd4KgpWaZ1r5GpN3YoHtwS6+V9LPoX
-	 0mmyNOrMHoPf31Yosmz5n9ANeZlntWT2JQN0cdQX9SUQwxdGXe5QKyt6V6I7oYGjY5olK
-	 HmfLmI0OMKHT99IGCypyXD1SMQYxNqlrWi6m9TMBBWbH+OR5Ee5mxKCeKug0BYkhJ4g==
+	b=RHHgiE3o1IZ6kBEYLjBX8tr3RMaMLauZYb5yU/sMkg8TtxQkrFCX56M2YCCpQZdqdNXd
+	 ktdvUas9XvJheSkk2JokwewWTkKn1+02rQcgXMaEKsSyDMZhL4bT7GIGbIZln7q8evBB1
+	 R4/epFLsAOmtFdc1GuxcUxGKkARcLPiuZ2PxbyAoI6wInC9sxUY9JsozJYVxJagLjNo4v
+	 Chreo3b3q9xHlQHFzTHapkRPyLLn8AGQ+0OBo8NiuqB7OoiauNWoBGysMGzyYskWpFDzz
+	 kYdrfRot+knwfzwQi4EW1YHs9aeBBr+i+tFldJiYmc4Wm5T7sQqAvd+989J2x3wZmVw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798764720;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=nTHsdWQxVCsNyWZf2taU8FMUzzCjPKVpsyZBozdPnc8=;
-	b=jEd3gZZqfEa4/SBtwBrtF4w+rfwWAOpL25MShHYdbOsmv0MwGpbmmEV6An/kzPUBID+4
-	 1b6213bp/kPKvZ5wbttFqk3129GJFVGRlXF0r12qXl7VVi9d2h7oVRBaFR0m7h/OWvHSA
-	 vu620u4NG47HU6vQc6mbwMqrGHJfw3gq5QG5TXwh8nNFTGefaZbHmHTeO6G00p5OJL+kD
-	 NcEHPKUxoLidcYkkVGGwmoFr36NP5RhkDgqEH2tGqH283st9vj9gH+VnqWGPsnjBvC6WT
-	 wWliNyXIPWPxozzYvvkmBWpmVE5Ivw4A60fJcIoFNIJnlNC/gXkBG5JLpfkquMFTW6Q==
+	bh=hWUsEK9tnRvsstT69xkdrwsDx6hDsLSAmwhjkzPN6CY=;
+	b=C1tW3oeC2y5Z2eWB0qXsIqdMO+/joSj7vo62Pq5bGGByBtIDcomgQi3IKGVYIHG036+b
+	 /pQNwoD+RxIRd8y2bDvXnRA3Qn98qrAU5e1mNp/oUCokCMI7rHYEhHd3zsecG4T5sg0xu
+	 JIjhqly/fhR1I4mYFgaqQ6pyyt/tqKRwtvGYTY7fPncvtv2zm2ArOA+MRAe011ZPXDxmp
+	 j85D6Aour8k58xY+bZq8dcvnog2KSMpAR6MYDaCYIrMSyORkjcT/KDmU4xI/CPlM5v4xN
+	 wKSu1noVb8RJEl5cTU+OX/dEcSAysRc/s/wwGbRxfjG8Wr9eoHgrzN/p53rChMpO+og==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PM0ekslS;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SZ43MJpm;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7798B606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0B21606A31F
 	for <mptcp@lists.linux.dev>; Fri,  1 Jan 2027 00:52:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PM0ekslS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B1C8F1F000C4;
-	Fri,  1 Jan 2027 00:51:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SZ43MJpm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 754241F000CA;
+	Fri,  1 Jan 2027 00:52:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798764719;
-	bh=nTHsdWQxVCsNyWZf2taU8FMUzzCjPKVpsyZBozdPnc8=;
+	s=k20260515; t=1798764720;
+	bh=hWUsEK9tnRvsstT69xkdrwsDx6hDsLSAmwhjkzPN6CY=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=PM0ekslSzGfXTfaDNFpT1t3Al0TuAhSmxQ1accEXZI3t9hKAgd+91SgRshOffh5Xp
-	 03TKz6yANODNLeJZiXRmx+TJEjSuIslpE199m9j4Cj+hlkuBXO1Nrqy+AJhD1NNK0q
-	 gqZb3QOd16DpgQkuwnHWZtO/i3oKZHYFQMfuUVqWi2rnaFRt8Eq7/CiqfkwdHP6aqb
-	 0Ku3//zq7kTPburtJYFsTIiMN+38CkgXZtyDP/lj30rbUUt/EjaDsNs01AVieTSv7e
-	 xKnRPNcBKyMtYi0KPDgDdjNjRiXUt5sDnAFG6I/yccuzAJmY+tDkuEmYBx3a9hTkDR
-	 fdNGk1SD+1+qg==
-Subject:
- Re: [PATCH mptcp-net v2 4/8] mptcp: fix SO_RCVLOWAT hangs with small skbs
+	b=SZ43MJpmkSbntHbcbiCjZ8OE/5CYwHZO8hYHauUI7RQTZLRsON8B0Jqd9NwUxIPDV
+	 7PFDak3t2jdMhtZrILRqRPNsCkuHejFLUtYd/vXZMN3GtPKNZQzkzMDR3qoZxWGold
+	 tE6iIhaA5IO3ip9c0UBAzpJdjtDxzTfAdujnJiedLhPRl8oSw2lOQHjt9s1cZmOtze
+	 Ff/V8hfUrm8G3AZ9Juu4WKuq2XlAFgwyCYwaBL334sdw6MDJU1qhLyruh4UeCSXmEc
+	 JL6/R5/G0Ikq0r6NynHARP4Su/HsTN9f8jNCROdTaZQtWFnpbZcUhqdS4H6f+eveYN
+	 YaUWQF406Fe+g==
+Subject: Re: [PATCH mptcp-next mptcp-net v2 5/8] mptcp: propagate rcvbuf to
+ new subflows
 From: netdev-bot+sashiko@kernel.org
 To: matttbe@kernel.org
 Cc: mptcp@lists.linux.dev, kuba@kernel.org
-Date: Fri, 01 Jan 2027 00:51:59 +0000
-Message-ID: <179876471931.3131.9523798645337162842@kernel.org>
-In-Reply-To: <20261230-mptcp-rcv-small-skbs-v2-4-13c35b87e269@kernel.org>
-References: <20261230-mptcp-rcv-small-skbs-v2-4-13c35b87e269@kernel.org>
+Date: Fri, 01 Jan 2027 00:52:00 +0000
+Message-ID: <179876472004.3131.12298663633519258621@kernel.org>
+In-Reply-To: <20261230-mptcp-rcv-small-skbs-v2-5-13c35b87e269@kernel.org>
+References: <20261230-mptcp-rcv-small-skbs-v2-5-13c35b87e269@kernel.org>
 X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -62,10 +62,10 @@ List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 6 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 · Medium: 5 · Low: 1
+Critical: 0 · High: 0 · Medium: 1 · Low: 1
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -73,268 +73,133 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] The backport note in the commit message is incomplete.
-- [Medium] After a fallback to TCP, the new closed-window test in
-  mptcp_epollin_ready() does not work, and a reader using SO_RCVLOWAT…
-- [Medium] mptcp_data_queue_ofo() drops out-of-order data over the memory
-  limits without waking the reader.
-- [Medium] The closed-window condition in mptcp_epollin_ready() can miss
-  a zero window that was really announced to the peer.
-- [Medium] If the first received data fills the whole announced window,
-  the reader can still sleep forever.
-- [Low] The new comment in mptcp_epollin_ready(), 'Or no more data can
-  come: buffer almost full, or closed window', does not fully match the…
+- [Medium] mptcp: mptcp_subflow_joined() clobbers non-wscale window_clamp
+- [Low] The comment added in mptcp_subflow_joined()
+  (net/mptcp/protocol.c:1134), "else, not updated until the msk rcvbuf…
 
 --
 
-mptcp: fix SO_RCVLOWAT hangs with small skbs
+mptcp: propagate rcvbuf to new subflows
 
-This commit wakes up a reader using SO_RCVLOWAT when the MPTCP receive buffer
-is almost full, or when the announced window has been fully used, even if less
-data than the low watermark is available. It also wakes up the reader when
-data is dropped over the memory limits, in __mptcp_move_skb() and, after a
-fallback to TCP, in mptcp_over_limit().
-
-> Like TCP, also do that when dropping data over the
-> memory limits: the receive buffer can already be full if SO_RCVBUF has
-> been lowered while the reader was waiting.
-
-[ ... ]
-
-> The data
-> is only dropped since commit e0e4d56b0505 ("mptcp: explicitly drop over
-> memory limits"), in v7.3: only mptcp_epollin_ready() has to be modified
-> before that.
-
-[Severity: Medium]
-Is this backport note complete for the case where SO_RCVBUF is lowered while
-the reader is waiting?
-
-Before e0e4d56b0505, data over the limit is not dropped, but it is not moved
-to the msk either. In the parent of that commit, the skb goes to the backlog
-and the return value stays false:
-
-net/mptcp/protocol.c:__mptcp_move_skbs_from_subflow() {
-    ...
-	if (own_msk && sk_rmem_alloc_get(sk) < sk->sk_rcvbuf) {
-		mptcp_subflow_lend_fwdmem(subflow, skb);
-		ret |= __mptcp_move_skb(sk, skb);
-	} else {
-		__mptcp_add_backlog(sk, subflow, skb);
-	}
-    ...
-}
-
-mptcp_data_ready() then skips the modified helper:
-
-	if (move_skbs_to_msk(msk, ssk) && mptcp_epollin_ready(sk))
-		sk->sk_data_ready(sk);
-
-At the commit in the Fixes tag, 5684ab1a0eff, mptcp_data_ready() returns even
-earlier:
-
-	/* over limit? can't append more skbs to msk, Also, no need to wake-up*/
-	if (__mptcp_rmem(sk) > sk_rbuf) {
-		MPTCP_INC_STATS(sock_net(sk), MPTCP_MIB_RCVPRUNED);
-		return;
-	}
-
-If SO_RCVBUF is lowered below the current sk_rmem_alloc while an epoll reader
-waits with less than SO_RCVLOWAT bytes queued, would a backport changing only
-mptcp_epollin_ready() still leave this reader asleep?
-
-Could the note say that this over-limit path also needs a wake-up on these
-kernels, or that this scenario is not fixed there?
-
-[ ... ]
+A subflow joining late starts with the default receive buffer size and can
+keep it until the end of the connection, which limits its throughput. This
+patch gives the receive buffer of the MPTCP socket to a subflow when it joins
+the connection, if that buffer is bigger and SO_RCVBUF was not set on the
+subflow.
 
 > diff --git a/net/mptcp/protocol.c b/net/mptcp/protocol.c
-> index 9bf4dccdf16df..b131777aa5dcb 100644
+> index b131777aa5dcb..c14a664087db8 100644
 > --- a/net/mptcp/protocol.c
 > +++ b/net/mptcp/protocol.c
-> @@ -490,6 +490,7 @@ static bool __mptcp_move_skb(struct sock *sk, struct sk_buff *skb)
->  insert:
->  		if (!mptcp_try_rmem_schedule(sk, skb)) {
->  			MPTCP_INC_STATS(sock_net(sk), MPTCP_MIB_RCVPRUNED);
-> +			sk->sk_data_ready(sk);
->  			mptcp_drop(sk, skb);
->  			return false;
->  		}
-
-[Severity: Medium]
-Should the out-of-order drop in mptcp_data_queue_ofo() also wake up the
-reader?
-
-The commit message says "Like TCP, also do that when dropping data over the
-memory limits", but this drop uses the same check and the same counter, and
-has no wake-up:
-
-net/mptcp/protocol.c:mptcp_data_queue_ofo() {
-    ...
-	if (!mptcp_try_rmem_schedule(sk, skb)) {
-		MPTCP_INC_STATS(sock_net(sk), MPTCP_MIB_RCVPRUNED);
-		mptcp_drop(sk, skb);
-		return;
-	}
-    ...
-}
-
-The TCP counterpart, tcp_data_queue_ofo(), calls sk_data_ready() before
-dropping the skb.
-
-__mptcp_move_skb() also returns false for the out-of-order branch, so
-mptcp_data_ready() and mptcp_move_skbs() do not evaluate mptcp_epollin_ready()
-when only out-of-order data has been received.
-
-If some in-order data is queued below SO_RCVLOWAT with a hole after it, and
-out-of-order data from another subflow is dropped here because sk_rmem_alloc
-is over sk_rcvbuf, does an existing waiter stay asleep until the hole is
-filled?
-
-This looks like a delayed wake-up rather than a permanent hang, because the
-data filling the hole is either accepted, or dropped with the new wake-up.
-
-> diff --git a/net/mptcp/protocol.h b/net/mptcp/protocol.h
-> index 9b0abbc6ad4ce..da7aa174a526e 100644
-> --- a/net/mptcp/protocol.h
-> +++ b/net/mptcp/protocol.h
-> @@ -914,16 +914,16 @@ static inline u64 mptcp_data_avail(const struct mptcp_sock *msk)
->  
->  static inline bool mptcp_epollin_ready(const struct sock *sk)
->  {
 
 [ ... ]
 
-> -	/* mptcp doesn't have to deal with small skbs in the receive queue,
-> -	 * as it can always coalesce them
-> -	 */
-> -	return (data_avail >= sk->sk_rcvlowat) ||
-> -		tcp_under_memory_pressure(sk);
-> +	/* Or no more data can come: buffer almost full, or closed window */
+> @@ -1129,6 +1131,12 @@ static void mptcp_subflow_joined(struct mptcp_sock *msk, struct sock *ssk)
+>  	/* an active join is added once fully established, see options.c */
+>  	if (!mptcp_subflow_ctx(ssk)->request_join)
+>  		set_bit(MPTCP_JOINED, &msk->flags);
+> +	/* else, not updated until the msk rcvbuf grows again */
 
 [Severity: Low]
-This isn't a runtime issue, but could this comment in mptcp_epollin_ready()
-also mention memory pressure?
+This isn't a runtime bug, but does this comment in mptcp_subflow_joined()
+match the current code in net/mptcp/protocol.c?
 
-tcp_rmem_pressure() first returns true under global or memcg memory pressure,
-whatever the buffer usage is:
+mptcp_rcvbuf_grow() now returns true even when the msk sk_rcvbuf is already
+big enough and is left unmodified:
 
-include/net/tcp.h:tcp_rmem_pressure() {
-    ...
-	if (tcp_under_memory_pressure(sk))
-		return true;
-    ...
-}
+	if (rcvbuf > sk->sk_rcvbuf)
+		WRITE_ONCE(sk->sk_rcvbuf, rcvbuf);
+	return true;
 
-With the explicit tcp_under_memory_pressure() call removed, nothing here says
-that this is one of the wake-up reasons.
+mptcp_rcv_space_adjust() then updates each initialised subflow. It only skips
+this step when no more data was read per RTT than before:
 
-Is "no more data can come" also too strong for the 7/8 threshold?
-mptcp_can_ingest() still accepts data until sk_rmem_alloc exceeds the full
-sk_rcvbuf. Describing these as early wake-up conditions would match the code.
+	if (copied <= msk->rcvq_space.space)
+		goto new_measure;
+	...
+	if (mptcp_rcvbuf_grow(sk, copied)) {
+		...
+			if (tcp_sk(ssk)->rcvq_space.space)
+				tcp_rcvbuf_grow(ssk, copied);
 
-> +	return data_avail >= READ_ONCE(sk->sk_rcvlowat) ||
-> +	       tcp_rmem_pressure(sk) ||
-> +	       READ_ONCE(msk->ack_seq) == atomic64_read(&msk->rcv_wnd_sent);
+tcp_rcvbuf_grow() compares its target with the subflow's own sk_rcvbuf, so
+the subflow buffer can grow while the msk one stays the same.
 
-[Severity: Medium]
-Can a reader using SO_RCVLOWAT still sleep forever after a fallback to TCP,
-because rcv_wnd_sent is no longer updated?
+In the other direction, mptcp_clamp_window() can raise the msk sk_rcvbuf
+without updating any subflow.
 
-During the connection, rcv_wnd_sent is only advanced by mptcp_set_rwin(), when
-a DSS ACK is written. In fallback, mptcp_established_options() returns early,
-and mptcp_write_options() takes this branch:
+The commit message has the same mismatch for the tree this patch applies to:
 
-	} else if (unlikely(!opts->suboptions)) {
-		/* Fallback to TCP */
-		mptcp_track_rwin(tp);
-		return;
-	}
+  "The receive buffer of the subflows is only updated when the one of the
+  MPTCP socket grows."
 
-mptcp_track_rwin() only updates msk->old_wspace. __mptcp_move_skb() continues
-to advance ack_seq, so the equality says nothing about the current window.
+The notes below the --- line do describe the current behaviour, but they are
+lost when the patch is applied. Could that explanation be moved into the
+commit message?
 
-If __tcp_select_window() returns 0 because free_space < mss, while
-sk_rmem_alloc is at most 7/8 of sk_rcvbuf and data_avail is below sk_rcvlowat,
-are all three conditions false for the last in-sequence data?
+The leading "else" can also be read as belonging to the request_join check
+just above. Would something like this be clearer?
 
-The peer would then only send zero-window probes without new data, and
-mptcp_over_limit() would not reach its new wake-up, as the limits are not
-exceeded.
+	/* otherwise, the subflow keeps its default rcvbuf until more data
+	 * is read per RTT than before, see mptcp_rcv_space_adjust()
+	 */
 
-This limitation is mentioned in the notes below the --- line, but the commit
-message ("or when the announced window has been fully used") and the comment
-above ("or closed window") have no such restriction.
+The change itself still looks needed, as a transfer in steady state does not
+read more per RTT than before.
 
-Could the fallback case be handled here, for example by checking the window of
-the single remaining subflow, or could the limitation be stated in the commit
-message and in the comment?
+> +	if (rcvbuf > ssk->sk_rcvbuf &&
+> +	    !(ssk->sk_userlocks & SOCK_RCVBUF_LOCK)) {
+> +		WRITE_ONCE(ssk->sk_rcvbuf, rcvbuf);
+> +		tcp_set_rcvbuf(ssk, rcvbuf);
+> +	}
 
 [Severity: Medium]
-What happens in mptcp_epollin_ready() if the first received data fills the
-whole announced window, before the first DATA_ACK is sent?
+Can this overwrite the 64 KB limit set on window_clamp when window
+scaling has not been negotiated on the new subflow?
 
-subflow_set_remote_key() in net/mptcp/subflow.c initialises rcv_wnd_sent
-without the window already announced during the handshake:
+If the peer omits the Window Scale option in the MP_JOIN SYN or SYN-ACK,
+rcv_wscale is 0, and TCP caps the clamp shortly before
+mptcp_subflow_joined() is called. For a passive join, this is done in
+tcp_create_openreq_child():
 
-	atomic64_set(&msk->rcv_wnd_sent, subflow->iasn);
+	newtp->window_clamp = min(newtp->window_clamp, 65535U);
 
-With a first block of N bytes, below sk_rcvlowat and without rmem pressure,
-the sequence on the TCP slow path looks like this:
+tcp_rcv_synsent_state_process() does the same for an active join.
 
-tcp_data_queue()
-  mptcp_data_ready()
-    __mptcp_move_skb()        ack_seq = iasn + N
-    mptcp_epollin_ready()     rcv_wnd_sent is still iasn: false
-tcp_ack_snd_check()
-  mptcp_set_rwin()            rcv_wnd_sent = ack_seq + 0
+tcp_set_rcvbuf() then calls tcp_set_window_clamp(), which doesn't take
+rcv_wscale into account. window_clamp goes from at most 65535 to
+tcp_win_from_space(ssk, rcvbuf), e.g. around 3 MB if the msk sk_rcvbuf
+has reached the default tcp_rmem[2] of 6 MB.
 
-The equality becomes true in mptcp_set_rwin(), but does anything evaluate it
-again for a reader that is already sleeping?
+rcv_ssthresh can then grow well above 64 KB. tcp_select_window() stores
+the new window in tp->rcv_wnd, and updates tp->rcv_mwnd_seq, before
+limiting the value written in the TCP header to 65535. The subflow ends
+up tracking a much bigger window than the one seen by the peer:
 
-An MPTCP-level window probe from a Linux peer resends one old byte.
-__mptcp_move_skb() treats it as duplicate data and returns false, so the
-readiness is not checked at that point either.
+- When __tcp_select_window() returns 0, tcp_select_window() refuses to
+  shrink the offered window without window scaling. It can then continue
+  to announce 65535 instead of a zero window, until the subflow receive
+  buffer is full and packets are dropped.
 
-This needs a receive buffer small enough to be filled before the first
-DATA_ACK. The notes below the --- line mention it for a SO_RCVBUF of 2 KB, but
-the commit message presents the fully used window as handled. Could the
-limitation be stated there, if it is not handled here?
+- tcp_sequence() and tcp_data_queue() accept segments far beyond the
+  announced window, which weakens the RFC 5961 protection against blind
+  injections on this subflow.
 
-[Severity: Medium]
-Can this equality in mptcp_epollin_ready() also miss a zero window that was
-really announced to the peer, due to the window scaling?
+- mptcp_set_rwin() advances msk->rcv_wnd_sent using the inflated
+  tp->rcv_wnd.
 
-When TCP selects a zero window while the MPTCP right edge already announced is
-slightly ahead of ack_seq, the remaining window is restored, then rounded
-down:
+The memory usage is still bounded by the subflow sk_rcvbuf, so this is
+about wrong window accounting, not a crash or an unbounded allocation.
 
-net/mptcp/options.c:mptcp_set_rwin() {
-    ...
-		rcv_wnd_new = rcv_wnd_old;
-		win = rcv_wnd_old - ack_seq;
-		new_win = min_t(u64, win, U32_MAX);
-    ...
-		/* RFC1323 scaling applied */
-		new_win >>= tp->rx_opt.rcv_wscale;
-		th->window = htons(new_win);
-    ...
-}
+The missing limit is not specific to this patch: tcp_measure_rcv_mss()
+and tcp_rcvbuf_grow() can also raise window_clamp without looking at
+rcv_wscale. But the new code makes this happen as soon as such a subflow
+joins, if the msk buffer has already grown.
 
-With 64 bytes left and a rcv_wscale of 7, the TCP header carries a window of
-0, while rcv_wnd_sent stays 64 bytes ahead of ack_seq.
-
-If these last bytes are already queued in the peer's subflow at this moment,
-they are blocked by the zero window, and ack_seq cannot reach rcv_wnd_sent.
-Would the reader then stay asleep, unless tcp_rmem_pressure() is true?
-
-This has not been reproduced, and the notes below the --- line describe it as
-theoretical. Each step looks possible from reading the code, and nothing was
-found that rules out the full sequence.
-
->  }
->  
->  int mptcp_set_rcvlowat(struct sock *sk, int val);
+Should the U16_MAX << rcv_wscale limit be enforced on the TCP side, when
+updating window_clamp or rcv_wnd on an established socket, to cover all
+these paths? Or would you prefer to limit the clamp here first, and
+handle the TCP side separately?
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261230-mptcp-rcv-small-skbs-v2-0-13c35b87e269%40kernel.org
