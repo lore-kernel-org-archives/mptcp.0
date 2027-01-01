@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798802253;
-	b=WSNrBUaeE/tg/FqF0pgXbHH3ybV34Cltp0onepInDm5a75IGBkEaAS9rA+O1aY5xSCsT
-	 Vjub+P2DNAyPOZZ20Sx5Orjs9alFqsrEyFMLjs4sAyB3wwWdWzYY+HM6RFnvvC6soNXLd
-	 Xbptx3nwIay2Jmgkn7joDShXii+1pUfZm1dgLbVwcLUhlADVeSa5DHviPG+jCyskdmFgI
-	 G2sk9utVZ5YDJaX6MA0Y6a/9Q102r6R+Tmmju3qLZBLddJWzbL6lO1Cv0VUIQkN7KRWoa
-	 GCDxzl1Hie6KVirig422I1MEIsl31MAX2JhZ+lbsQNKL38kEEvKsWopT5fI+hzjlP8w==
+	b=FGMSOZ57UOLviDB1AEzR9m224+LCYaziBOd2imveHXyuO4hnQYRf4HDQl/IJcP8OGzzs
+	 N03y8RCuC6Oi2h2+OVJ4rvXINk07JoLZNywSntu/cvSrZRa5DgKJaKfiRTdLByvDN5wZA
+	 CyO6L8wcmtn/mKUJiMJskVq6tMDMujD4/D3gsUTKBc+3ajH46oPp3n3LnoyVDiLKIQLVO
+	 WZwn3GQyahrXfOHq52zG5gkI8w0aYQ4nPclFlWDF3kPh0sJoVHZxbTRSOE8o9tVk5AnBN
+	 JumzuI78R7CVmzMYd3BHKgmvtIHQsSFxGKPjdvZaVQHQMysQDT1mXrfNmjAJm9mSNXA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798802253;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=/AdVq9qJjqiWwhT7cl16vSmCMhwyvv05MhMNnxLbbYk=;
-	b=SoAfMbM3D5kK9FEn2H8RCrOYvV3lODzqduZ/GPbgwehlBAk0qCmEzByNCp4xS5dJ9pF3
-	 Qx9dK4dWi0ZK0/lm6Zttz0KRONuA6kcUGW3N5DYDiz1FOG6HxPHOLs5oJmRm4auFtBbD1
-	 JP8SPTdM0Ijds2OWUMiahfr/bfYQTDTXXf5oemHVAYW8CpE3MGaRkM2wNhS/14nroGq5w
-	 qXcxo3qGSjNYQIXHQh1XpkKuNn/TWM2AVN4HbyRnRttPKf7N1Vm0NOtWBVhM40B8qkpyg
-	 VeSQJqd9YPV5zKT6D3gImO9zEmTTOW+gY0p4LuQhDwRUA2G5RmAgn0xytQU/rXETKcQ==
+	bh=N51rfK7wd/YoINiXg9nTgjd2lbwG/TNDd7EmPgtzlk0=;
+	b=DCmhxDtlbH5YjZUlPA98FEcegsiUKV8oPi0laMXDZGk2iIuxYLjc4eRNkwXNXV/XoWx3
+	 o26bgh6NHnqAleVkWDHBZcwU8Q87f2Y7Ph2pp+Yjywg7Z5W+Z4W82RNhRdVmPo+f11aOv
+	 P2hPJJ0zMxY4REzn7DS5mnYF3nsmsCRy4urCcM11vXCZC5Icx3O2ACeVjYJD7oExOEyaU
+	 YxsD/L8DNPdggH9rsPwfeQe744h3igAsQBrT+5xHlAH64YkJiFhVcGwSmn6zKbkZdq1/V
+	 zaJbXTHgfNT9bVViqh2SiBZrn7LV9vunzo9iPZw/WXXEYLieZgzSuBspzKZmQ1iKtUw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mmGIMgLb;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PRKoMyDZ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C181606A31F
-	for <mptcp@lists.linux.dev>; Fri,  1 Jan 2027 11:17:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94C61606A31F
+	for <mptcp@lists.linux.dev>; Fri,  1 Jan 2027 11:17:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mmGIMgLb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 58A0B1F000E1;
-	Fri,  1 Jan 2027 11:17:32 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PRKoMyDZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3461A1F000CA;
+	Fri,  1 Jan 2027 11:17:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798802252;
-	bh=/AdVq9qJjqiWwhT7cl16vSmCMhwyvv05MhMNnxLbbYk=;
+	s=k20260515; t=1798802253;
+	bh=N51rfK7wd/YoINiXg9nTgjd2lbwG/TNDd7EmPgtzlk0=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=mmGIMgLb9CZ50xWLDqT65iOfe18AehOnx5MkIfj17AbX6zlzPZD3xE4a8/BkEyE7n
-	 VkFEthTJdiDYqFd1kaUKfb0/gOGZQs7zCaRH/kWShIAhhxQDeYvAGSxLQUrAALGTTZ
-	 IqvEQ+NW5pMwPVz2gTAp49Cn4iv9QfAdF0fRIcBJZzsrY4AztUDCwXw5d6HFpGuz2C
-	 WSPq5ietOTNcic6r2udY0aVXyuRelDNBxx3YILJWYb+LdCP31oWzjeX/W5Hmfap8nY
-	 aqh/1GJq0wBuxwysIutYLUdypAXND7squ2LA5oWz6oGw08EVSo6n1mkfN3hV3FXmYA
-	 WUSsyrR40WNJQ==
-Subject: Re: [PATCH mptcp-next mptcp-net v11 12/21] selftests: mptcp: join:
- fix userspace_pm_rm_addr helper
+	b=PRKoMyDZDdTIBcETujEi5lypICKcU3dpGjMPfgJyCMbQUS0A3uJFUJgyj9l/Ehfh9
+	 LcB55+2y1DS9BKjPdINAndy32v+wemSXLZ3QxmBz61z2fW+8/qJ8IQHl/ZhYskgv5p
+	 iS2gtHybpWTME4sUo3Bq+KLsgkJ8dQ+4IVa29kcCWrXHt8PvpcfZWJ1Mgcs0nM7bxY
+	 Rch6HCPnT347x2ML6mvjzrKHUNAujzEF89SHgN3U2y1GpvYPBV7BrfXv1Oq2ziDyvx
+	 4rdC9s6SEhsxFECZjCSxR/YNB3tofRpbsnua8bYd4b67IwlQOUifKmDud6Ircuxqr3
+	 SCpPlBJbixLEw==
+Subject: Re: [PATCH mptcp-next mptcp-net v11 15/21] mptcp: pm: userspace: keep
+ known addr on connect error
 From: netdev-bot+sashiko@kernel.org
 To: matttbe@kernel.org
 Cc: mptcp@lists.linux.dev, geliang@kernel.org, kuba@kernel.org
-Date: Fri, 01 Jan 2027 11:17:31 +0000
-Message-ID: <179880225194.3131.3029268596570162563@kernel.org>
-In-Reply-To: <20261230-mptcp-pm-userspace-id0-case-v11-12-22f201fcdea3@kernel.org>
-References: <20261230-mptcp-pm-userspace-id0-case-v11-12-22f201fcdea3@kernel.org>
-X-sashiko-severity: Low
+Date: Fri, 01 Jan 2027 11:17:32 +0000
+Message-ID: <179880225273.3131.6522708083264611407@kernel.org>
+In-Reply-To: <20261230-mptcp-pm-userspace-id0-case-v11-15-22f201fcdea3@kernel.org>
+References: <20261230-mptcp-pm-userspace-id0-case-v11-15-22f201fcdea3@kernel.org>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: mptcp@lists.linux.dev
@@ -62,96 +62,234 @@ List-Owner: <mailto:mptcp+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-Low priority / nit picks for your consideration:
+Critical: 0 · High: 0 · Medium: 2 (1) · Low: 0 (1)
 
-- [Low] In userspace_tests()
-  (tools/testing/selftests/net/mptcp/mptcp_join.sh), subtest 'userspace…
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Medium] At this commit, mptcp_userspace_pm_append_new_local_addr()
+  sets *is_new = true for a newly added ID0 entry too.
+- [Medium] In mptcp_pm_nl_subflow_create_doit(), is_new only proves that
+  this request added the entry.
+
+Pre-existing issues:
+- [Medium] This problem wasn't introduced by this patch, but
+  mptcp_pm_nl_announce_doit() (net/mptcp/pm_userspace.c:282-299) returns…
+- [Low] This problem wasn't introduced by this patch, but when
+  MPTCP_PM_CMD_SUBFLOW_CREATE uses any address (0.0.0.0 or ::), the…
 
 --
 
-selftests: mptcp: join: fix userspace_pm_rm_addr helper
+mptcp: pm: userspace: keep known addr on connect error
 
-This commit makes userspace_pm_rm_addr() check the RmAddr counter on the
-receiver side instead of the sender side, so that it no longer waits for the
-whole timeout. It also adds explicit waits for the SUB_CLOSED event in the
-userspace PM subtests that remove an address or destroy a subflow, before
-their counters are checked.
+When a userspace-requested subflow fails to connect, the local address entry
+was removed from the list even if it was there before the request. This patch
+adds an is_new output parameter to mptcp_userspace_pm_append_new_local_addr(),
+and only removes the entry on error if it was added for this new subflow.
 
-> diff --git a/tools/testing/selftests/net/mptcp/mptcp_join.sh b/tools/testing/selftests/net/mptcp/mptcp_join.sh
-> index 04011c6ae9888..605991b908f6d 100755
-> --- a/tools/testing/selftests/net/mptcp/mptcp_join.sh
-> +++ b/tools/testing/selftests/net/mptcp/mptcp_join.sh
+> diff --git a/net/mptcp/pm_userspace.c b/net/mptcp/pm_userspace.c
+> index bdfc75d71430d..23f99046f5aae 100644
+> --- a/net/mptcp/pm_userspace.c
+> +++ b/net/mptcp/pm_userspace.c
 
 [ ... ]
 
-> @@ -4189,6 +4195,7 @@ userspace_tests()
->  			"subflow"
->  		userspace_pm_chk_get_addr "${ns2}" "20" "id 20 flags subflow 10.0.3.2"
->  		userspace_pm_rm_sf $ns2 10.0.3.2 $MPTCP_LIB_EVENT_SUB_ESTABLISHED
-> +		wait_event ns1 MPTCP_LIB_EVENT_SUB_CLOSED 1
+> @@ -124,6 +124,8 @@ static int mptcp_userspace_pm_append_new_local_addr(struct mptcp_sock *msk,
+>  		/* The initial ID0 is not counted, like with the in-kernel PM */
+>  		if (!is_init_id0(e))
+>  			msk->pm.local_addr_used++;
+> +		if (is_new)
+> +			*is_new = true;
+
+[Severity: Medium]
+Can a newly added ID0 entry be left in the list after a connect error?
+
+Here, is_new is also set to true for an ID0 entry, and
+mptcp_pm_nl_subflow_create_doit() forces the port to 0 for ID 0 requests:
+
+	if (!entry.addr.id)
+		entry.addr.port = 0;
+
+The rollback then calls mptcp_userspace_pm_delete_local_addr(), which returns
+success without removing anything in this case:
+
+net/mptcp/pm_userspace.c:mptcp_userspace_pm_delete_local_addr() {
+	...
+	/* Linked to the initial subflow: only removed with RM_ADDR */
+	if (is_init_id0(entry))
+		return 0;
+	...
+}
+
+This would happen when the daemon sends MPTCP_PM_CMD_REMOVE for ID 0, then
+MPTCP_PM_CMD_SUBFLOW_CREATE with ID 0 to an unreachable destination. Using
+ID 0 with another address then fails with -EINVAL until ID 0 is removed again.
+
+The notes below the commit message mention this case, and it looks resolved
+later in the series by "mptcp: pm: userspace: keep addr on subflow destroy",
+which drops this early return.
+
+>  		ret = e->addr.id;
+>  	} else if (addr_match && id_match) {
+>  		ret = entry->addr.id;
+> @@ -177,7 +179,7 @@ mptcp_userspace_pm_lookup_addr_by_id(struct mptcp_sock *msk, unsigned int id)
+>  static int mptcp_pm_userspace_get_local_id(struct mptcp_sock *msk,
+>  					   struct mptcp_pm_addr_entry *skc)
+>  {
+> -	return mptcp_userspace_pm_append_new_local_addr(msk, skc, true);
+> +	return mptcp_userspace_pm_append_new_local_addr(msk, skc, true, NULL);
 
 [Severity: Low]
-Can this wait in userspace_tests() return before ns1 has updated the counter
-that is checked next?
+This is a pre-existing issue, but can the entry added here for a routed
+address be left behind when the connect fails?
 
-The notes below the commit message already mention that the event is sent just
-before the counters are decremented, and that a race is only theoretical. It
-does look very unlikely, and this is still better than having no wait for ns1
-here.
+When MPTCP_PM_CMD_SUBFLOW_CREATE uses any address (0.0.0.0 or ::),
+__mptcp_subflow_connect() sets local_id to -1, and the ID is picked after the
+routing:
 
-In net/mptcp/protocol.c, the event is sent first:
+tcp_connect()
+  subflow_rebuild_header()
+    subflow_chk_local_id()
+      mptcp_pm_get_local_id()
+        mptcp_pm_userspace_get_local_id()
+          mptcp_userspace_pm_append_new_local_addr(msk, skc, true, NULL)
 
-mptcp_close_ssk() {
+If the routed address is not in the list yet, a second entry is added, and the
+caller is not told about it. tcp_connect() can still fail after that:
+
+net/ipv4/tcp_output.c:tcp_connect() {
 	...
-	if (sk->sk_state == TCP_ESTABLISHED)
-		mptcp_event(MPTCP_EVENT_SUB_CLOSED, msk, ssk, GFP_KERNEL);
-	...
-	mptcp_pm_subflow_check_next(msk, subflow);
-	...
-}
-
-and extra_subflows is only decremented afterwards, in
-mptcp_pm_subflow_check_next()->__mptcp_pm_close_subflow().
-
-The msk socket lock held by the worker doesn't seem to order the reader, as
-the counter is read before taking that lock in net/mptcp/sockopt.c:
-
-mptcp_diag_fill_info() {
-	...
-	info->mptcpi_extra_subflows = READ_ONCE(msk->pm.extra_subflows);
-	...
-	slow = lock_sock_fast(sk);
+	buff = tcp_stream_alloc_skb(sk, sk->sk_allocation, true);
+	if (unlikely(!buff))
+		return -ENOBUFS;
 	...
 }
 
-In the "userspace pm create destroy subflow" subtest, the commands between
-this wait and the first counter check either act on ns2 or only read MIB
-counters:
+In this case, mptcp_pm_nl_subflow_create_doit() only removes the entry for the
+any address. The routed address keeps its automatically assigned ID until the
+daemon removes it with MPTCP_PM_CMD_REMOVE.
 
-	userspace_pm_chk_dump_addr "${ns2}" ...
-	chk_rm_nr 0 1
-	chk_mptcp_info subflows 0 subflows 0
+The notes below the commit message list this case as not handled and not new.
 
-If the ns1 worker is stalled between the event and the decrement until
-chk_mptcp_info runs, could ss report subflows=1 for ns1, and the subtest fail
-spuriously?
+>  }
+>  
+>  static bool mptcp_pm_userspace_get_priority(struct mptcp_sock *msk,
+> @@ -277,7 +279,8 @@ int mptcp_pm_nl_announce_doit(struct sk_buff *skb, struct genl_info *info)
+>  		goto announce_err;
+>  	}
+>  
+> -	err = mptcp_userspace_pm_append_new_local_addr(msk, &addr_val, false);
+> +	err = mptcp_userspace_pm_append_new_local_addr(msk, &addr_val, false,
+> +						       NULL);
+>  	if (err < 0) {
+>  		NL_SET_ERR_MSG_ATTR(info->extack, addr,
+>  				    "did not match address and id");
 
-The "userspace pm add & remove address" subtest has the same ordering after
-its wait_event ns1 MPTCP_LIB_EVENT_SUB_CLOSED 2. There, the ns1 address dump
-that follows takes the msk lock and waits for the worker, so it only looks
-exposed when that dump is skipped because the mptcp_userspace_pm_dump_addr
-symbol is missing.
+[Severity: Medium]
+This isn't a bug introduced by this patch, but should
+mptcp_pm_nl_announce_doit() return an error when no ADD_ADDR is scheduled?
 
-Would polling the expected subflow counter with a bounded retry, instead of
-relying on the event, close this window?
+Just after this append, the return value of mptcp_pm_announced_alloc() only
+decides whether the announcement is sent:
 
->  		userspace_pm_chk_dump_addr "${ns2}" \
->  			"" \
->  			"after rm_sf 20"
+net/mptcp/pm_userspace.c:mptcp_pm_nl_announce_doit() {
+	...
+	if (mptcp_pm_announced_alloc(msk, &addr_val.addr)) {
+		mptcp_pm_announce_addr(msk, &addr_val.addr, false);
+		mptcp_pm_addr_send_ack(msk);
+	}
+
+	spin_unlock_bh(&msk->pm.lock);
+
+	err = 0;
+	...
+}
+
+mptcp_pm_announced_alloc() returns false when its GFP_ATOMIC allocation fails:
+
+net/mptcp/pm.c:mptcp_pm_announced_alloc() {
+	...
+	add_entry = kmalloc_obj(*add_entry, GFP_ATOMIC);
+	if (!add_entry)
+		return false;
+	...
+}
+
+The daemon is then told that MPTCP_PM_CMD_ANNOUNCE succeeded, while nothing was
+announced and the local address entry stays in the list.
+
+[ ... ]
+
+> @@ -449,7 +453,8 @@ int mptcp_pm_nl_subflow_create_doit(struct sk_buff *skb, struct genl_info *info)
+>  	msk->pm.extra_subflows++;
+>  	spin_unlock_bh(&msk->pm.lock);
+>  
+> -	err = mptcp_userspace_pm_append_new_local_addr(msk, &entry, false);
+> +	err = mptcp_userspace_pm_append_new_local_addr(msk, &entry, false,
+> +						       &is_new);
+>  	if (err < 0) {
+>  		mptcp_pm_close_subflow(msk);
+>  		NL_SET_ERR_MSG_ATTR(info->extack, laddr,
+> @@ -461,9 +466,11 @@ int mptcp_pm_nl_subflow_create_doit(struct sk_buff *skb, struct genl_info *info)
+>  	if (err) {
+>  		GENL_SET_ERR_MSG_FMT(info, "connect error: %d", err);
+>  
+> -		spin_lock_bh(&msk->pm.lock);
+> -		mptcp_userspace_pm_delete_local_addr(msk, &entry);
+> -		spin_unlock_bh(&msk->pm.lock);
+> +		if (is_new) {
+> +			spin_lock_bh(&msk->pm.lock);
+> +			mptcp_userspace_pm_delete_local_addr(msk, &entry);
+> +			spin_unlock_bh(&msk->pm.lock);
+> +		}
+
+[Severity: Medium]
+Is is_new enough to know that the entry is still unused at this point?
+
+pm.lock is dropped at the end of mptcp_userspace_pm_append_new_local_addr(),
+and only taken again here, after __mptcp_subflow_connect() has returned. In
+between, an MP_JOIN SYN handled in softirq can pick the new entry, because
+subflow_token_join_request() does not take the msk socket lock:
+
+CPU0
+mptcp_pm_nl_subflow_create_doit()
+  mptcp_userspace_pm_append_new_local_addr()
+    adds address A with ID X, is_new = true
+    drops pm.lock
+
+CPU1
+subflow_token_join_request()
+  mptcp_pm_get_local_id()
+    mptcp_userspace_pm_append_new_local_addr(), needs_id = true
+      finds the entry for A, returns X
+  subflow_req->local_id = X
+
+CPU0
+  __mptcp_subflow_connect() returns an error
+  mptcp_userspace_pm_delete_local_addr()
+    removes and frees the entry for A
+
+The incoming subflow would then use ID X with no matching entry. A later
+MPTCP_PM_CMD_REMOVE for X fails with -EINVAL and no RM_ADDR can be sent, which
+is the symptom described in the commit message. ID X can also be linked to
+another address while this subflow is still using it.
+
+This window existed before the patch, and the notes below the commit message
+list it as not handled. But the commit message justifies the removal with "the
+other peer doesn't know this address ID", which would not hold in this case.
+
+Could the error path check, under pm.lock, that the entry is not in use before
+removing it?
+
+>  	}
+>  
+>  release_sock:
 
 [ ... ]
 
